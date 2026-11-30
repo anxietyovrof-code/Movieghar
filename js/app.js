@@ -1086,7 +1086,13 @@ function renderRepoList() {
 }
 function importJsonText(text) {
   let data;
-  try { data = JSON.parse(text); } catch (e) { toast(t('importFail')); return; }
+  try { data = JSON.parse(text); } catch (e) {
+    // Not JSON — if a repo link was pasted here instead, add it as a repo,
+    // so a repo can be added from either box.
+    const m = String(text || '').match(/https?:\/\/[^\s"']+/i);
+    if (m) { addCustomRepo(m[0].replace(/[),.]+$/, '')); return; }
+    toast(t('importFail')); return;
+  }
   const arr = Array.isArray(data) ? data : (data.movies || data.items || []);
   if (!Array.isArray(arr) || !arr.length) { toast(t('importFail')); return; }
   let added = 0;
