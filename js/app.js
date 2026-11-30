@@ -76,6 +76,18 @@ const LS = {
   set(k, v) { try { localStorage.setItem('cg_' + k, JSON.stringify(v)); } catch (e) { /* storage full — ignore */ } },
   del(k) { try { localStorage.removeItem('cg_' + k); } catch (e) {} }
 };
+/* Owner's repos only: no built-in providers. These three repos are always
+   present (merged with anything the owner adds later). */
+const USER_REPOS = [
+  { url: 'https://raw.githubusercontent.com/admknight/CloudstreamExtensions/refs/heads/master/repo.json', name: 'Adam Knight Mega Repo', enabled: true },
+  { url: 'https://raw.githubusercontent.com/Luna712/Luna712-CloudStream-Extensions/28885d17ceb7f24782b732b6056085c14c1fd027/repo.json', name: "Luna712's CloudStream extension repository", enabled: true },
+  { url: 'https://raw.githubusercontent.com/recloudstream/extensions/master/repo.json', name: 'Cloudstream providers repository', enabled: true }
+];
+function ensureUserRepos(saved) {
+  const list = Array.isArray(saved) ? saved.slice() : [];
+  for (const r of USER_REPOS) if (!list.some(x => x.url === r.url)) list.push({ url: r.url, name: r.name, enabled: r.enabled });
+  return list;
+}
 const S = {
   settings: Object.assign({ lang: 'bn', theme: 'gold', density: 'comfortable', hero: true, autoNext: true }, LS.get('settings', {})),
   tab: 'home', query: '', filters: { genre: '', lang: '', year: '', provider: '', sort: 'rating' },
@@ -83,7 +95,7 @@ const S = {
   providers: [], syncLog: [], syncState: 'saved',
   watchlist: new Set(LS.get('watchlist', [])), favorites: new Set(LS.get('favorites', [])),
   history: LS.get('history', []), progress: LS.get('progress', {}),
-  customTitles: LS.get('titles', []), customRepos: LS.get('repos', []),
+  customTitles: LS.get('titles', []), customRepos: ensureUserRepos(LS.get('repos', [])),
   tmdbKey: '', tmdbTrending: [],
   heroIdx: 0, heroTimer: null, gridShown: 48,
   currentItem: null, currentEp: null, detailItem: null
@@ -191,7 +203,7 @@ function refreshLibrary() {
 
 /* ---------------- Mega Repo & providers ---------------- */
 const BAKED_REPO_URL = 'data/mega-repo/repo.json';
-const LIVE_REPO_URL = 'https://raw.githubusercontent.com/anxietyovrof-code/cinemaghar/main/repo.json';
+const LIVE_REPO_URL = ''; // live mega-repo sync disabled by the owner — only the owner's own repos are used.
 function logSync(msg, kind) {
   const entry = { time: new Date().toLocaleTimeString(), msg, kind: kind || 'info' };
   S.syncLog.unshift(entry); if (S.syncLog.length > 60) S.syncLog.pop();
@@ -206,15 +218,8 @@ function renderSyncLog() {
   const mega = $('#megaLog'); if (mega) { mega.textContent = ''; for (const e of S.syncLog.slice(0, 20)) mega.append(h('div', { text: '[' + e.time + '] ' + e.msg })); }
 }
 function defaultProviders() {
-  return [
-    { id: 'archive-org', name: 'Internet Archive — Public Domain Films', type: 'playback', cost: 'free', status: 'stable', enabled: true, health: 'unknown', description: 'Full-length public-domain classic films. Direct MP4 playback, free, no key needed.', source: 'baked' },
-    { id: 'blender-open-movies', name: 'Blender Open Movies', type: 'playback', cost: 'free', status: 'stable', enabled: true, health: 'unknown', description: 'Open movies from Blender Foundation and Blender Studio (CC-BY). Direct MP4 playback, free.', source: 'baked' },
-    { id: 'cinemaghar-feed', name: 'Cinema Ghor Free Movie Feed', type: 'playback', cost: 'free', status: 'stable', enabled: true, health: 'unknown', description: 'The built-in feed of real full films (Blender open movies, public-domain classics).', source: 'baked' },
-    { id: 'youtube-official', name: 'YouTube Official Embeds', type: 'embed', cost: 'free', status: 'stable', enabled: true, health: 'unknown', description: 'Official YouTube embeds only — trailers and public videos from official channels.', source: 'baked' },
-    { id: 'tmdb-discover', name: 'TMDb Discover', type: 'metadata', cost: 'free', status: 'stable', enabled: true, health: 'needs_key', description: 'Worldwide metadata: trending, search, cast, ratings. Needs a free TMDb API key.', source: 'baked' },
-    { id: 'watch-providers', name: 'Legal Watch Providers (Link-Out)', type: 'link-out', cost: 'subscription', status: 'stable', enabled: true, health: 'needs_key', description: 'Where to legally watch a title. Link-out only. Needs a free TMDb API key.', source: 'baked' },
-    { id: 'user-uploads', name: 'My Uploads — Own & Licensed Content', type: 'playback', cost: 'free', status: 'stable', enabled: true, health: 'ok', description: 'Your own uploaded and licensed videos, added through the admin panel.', source: 'baked' }
-  ];
+  // Owner's choice: no built-in providers — only the owner's own repos.
+  return [];
 }
 async function loadBakedProviders() {
   try {
@@ -229,7 +234,7 @@ async function loadBakedProviders() {
     if (!S.providers.length) throw new Error('empty plugins.json');
   } catch (e) {
     S.providers = defaultProviders();
-    logSync('baked plugins.json unavailable — using built-in provider list', 'warn');
+    logSync('no built-in providers — owner repos only', 'info');
   }
   renderProviders();
 }
@@ -260,7 +265,7 @@ async function syncMegaRepo(live) {
   logSync(t('syncing'), 'info');
   $('#syncPill').textContent = t('syncing');
   let usedLive = false;
-  if (live !== false) {
+  if (live !== false && LIVE_REPO_URL) {
     try {
       const repo = await fetchJSON(LIVE_REPO_URL, 8000);
       const listUrl = (repo.pluginLists || [])[0];
@@ -289,14 +294,16 @@ async function syncMegaRepo(live) {
   saveProviderEnabled();
   renderProviders(); renderSyncPill();
   for (const p of S.providers) checkHealth(p).then(renderProviders);
-  // refresh feed from live source if available
-  try {
-    const feed = await fetchJSON('https://raw.githubusercontent.com/anxietyovrof-code/cinemaghar/main/sample-repo.json', 8000);
-    const items = (feed.movies || []).filter(isRealFilm).map((m, i) => feedItemToTitle(m, i, 'cinemaghar-feed'));
-    S.catalog = dedupe(items);
-    refreshLibrary();
-    if (usedLive) logSync('feed refreshed — ' + S.catalog.length + ' real films', 'ok');
-  } catch (e) { /* keep baked feed */ }
+  // refresh feed from live source if available (disabled when no live repo)
+  if (LIVE_REPO_URL) {
+    try {
+      const feed = await fetchJSON('https://raw.githubusercontent.com/anxietyovrof-code/cinemaghar/main/sample-repo.json', 8000);
+      const items = (feed.movies || []).filter(isRealFilm).map((m, i) => feedItemToTitle(m, i, 'cinemaghar-feed'));
+      S.catalog = dedupe(items);
+      refreshLibrary();
+      if (usedLive) logSync('feed refreshed — ' + S.catalog.length + ' real films', 'ok');
+    } catch (e) { /* keep baked feed */ }
+  }
   renderSyncPill();
 }
 function renderSyncPill() {
@@ -1362,6 +1369,7 @@ async function init() {
   await loadBakedCatalog();
   await loadUploads();
   await loadCustomRepos();
+  LS.set('repos', S.customRepos); // persist the owner's pre-loaded repos
   renderAll();
   restartHeroTimer();
   syncMegaRepo(true); // live sync in background; failure keeps the baked catalog
