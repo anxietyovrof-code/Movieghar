@@ -967,6 +967,19 @@ openPlayer = async function (item, opts) {
 };
 
 /* ---------------- Extensions: custom repos + JSON import ---------------- */
+/* CloudStream-format repos ship plugins.json as a bare array and use
+   `internalName` instead of `id`; Cinema Ghor repos use { plugins: [...] }
+   with `id`. Accept both, so any repo can be added. */
+function normalizePluginList(payload) {
+  if (Array.isArray(payload)) return payload;
+  if (payload && Array.isArray(payload.plugins)) return payload.plugins;
+  return [];
+}
+function providerIdFor(p) {
+  if (p.id) return String(p.id);
+  const base = p.internalName || p.name || 'provider';
+  return 'cs-' + String(base).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
 async function addCustomRepo(url) {
   if (!/^https?:\/\//i.test(url)) { toast(t('importFail')); return; }
   try {
@@ -974,14 +987,15 @@ async function addCustomRepo(url) {
     const listUrl = (repo.pluginLists || [])[0];
     if (!listUrl) throw new Error('no pluginLists');
     const plugins = await fetchJSON(listUrl, 10000);
-    if (!plugins.plugins || !plugins.plugins.length) throw new Error('no plugins');
+    const list = normalizePluginList(plugins);
+    if (!list.length) throw new Error('no plugins');
     const saved = LS.get('providerEnabled', {});
     let added = 0;
-    for (const p of plugins.plugins) {
+    for (const p of list) {
       // Fully open-ended: a custom repo may reuse an id from a built-in
       // provider — it gets a unique suffixed id instead of being dropped.
-      let pid = p.id;
-      if (S.providers.some(x => x.id === pid)) { let n = 2; while (S.providers.some(x => x.id === p.id + '@custom' + n)) n++; pid = p.id + '@custom' + n; }
+      let pid = providerIdFor(p);
+      if (S.providers.some(x => x.id === pid)) { let n = 2; while (S.providers.some(x => x.id === pid + '@custom' + n)) n++; pid = pid + '@custom' + n; }
       const prov = { id: pid, name: p.name, type: p.type, cost: p.cost, status: p.status, enabled: saved[pid] !== false, health: p.requiresApiKey ? 'needs_key' : 'unknown', description: p.description || '', source: 'custom', manifest: p, repoUrl: url };
       S.providers.push(prov);
       added++;
@@ -1016,9 +1030,9 @@ async function loadCustomRepos() {
       if (!listUrl) continue;
       const plugins = await fetchJSON(listUrl, 8000);
       const saved = LS.get('providerEnabled', {});
-      for (const p of (plugins.plugins || [])) {
-        let pid = p.id;
-        if (S.providers.some(x => x.id === pid)) { let n = 2; while (S.providers.some(x => x.id === p.id + '@custom' + n)) n++; pid = p.id + '@custom' + n; }
+      for (const p of normalizePluginList(plugins)) {
+        let pid = providerIdFor(p);
+        if (S.providers.some(x => x.id === pid)) { let n = 2; while (S.providers.some(x => x.id === pid + '@custom' + n)) n++; pid = pid + '@custom' + n; }
         const prov = { id: pid, name: p.name, type: p.type, cost: p.cost, status: p.status, enabled: saved[pid] !== false && r.enabled !== false, health: p.requiresApiKey ? 'needs_key' : 'unknown', description: p.description || '', source: 'custom', manifest: p, repoUrl: r.url };
         S.providers.push(prov);
         loadProviderFeed(prov);
