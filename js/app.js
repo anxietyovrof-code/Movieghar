@@ -1,0 +1,1357 @@
+/* ============================================================================
+   Cinema Ghor — standalone build (static hosting / GitHub Pages)
+   Pure static: no server, no build step. Library + settings live in the
+   visitor's own browser (localStorage / IndexedDB).
+   SECURITY: no eval, no innerHTML with data (textContent/createElement only),
+   video URLs allowlisted, PIN stored only as PBKDF2 hash.
+   Content: only free / public-domain / authorized providers. No piracy.
+   ============================================================================ */
+'use strict';
+
+/* ---------------- helpers ---------------- */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  if (attrs) for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'class') el.className = v;
+    else if (k === 'text') el.textContent = v;
+    else if (k === 'html') el.textContent = v; // never raw HTML
+    else if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2), v);
+    else if (k === 'dataset') for (const [dk, dv] of Object.entries(v)) el.dataset[dk] = dv;
+    else el.setAttribute(k, v);
+  }
+  for (const kid of kids.flat(9)) {
+    if (kid == null) continue;
+    el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+  }
+  return el;
+}
+const norm = s => String(s || '').trim().toLowerCase().replace(/[^a-z0-9\u0980-\u09ff]+/g, ' ').trim();
+const fmtTime = s => { if (!isFinite(s) || s == null) return '0:00'; s = Math.max(0, Math.floor(s)); const m = Math.floor(s / 60), ss = String(s % 60).padStart(2, '0'); const hh = Math.floor(m / 60); return hh ? hh + ':' + String(m % 60).padStart(2, '0') + ':' + ss : m + ':' + ss; };
+const fmtMB = b => b == null ? '' : (b / 1048576).toFixed(0) + ' MB';
+const esc = s => String(s == null ? '' : s);
+let toastTimer = null;
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+}
+function debounce(fn, ms) { let id; return (...a) => { clearTimeout(id); id = setTimeout(() => fn(...a), ms); }; }
+async function fetchJSON(url, timeoutMs) {
+  const c = new AbortController(); const id = setTimeout(() => c.abort(), timeoutMs || 9000);
+  try { const r = await fetch(url, { signal: c.signal }); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); }
+  finally { clearTimeout(id); }
+}
+
+/* ---------------- i18n ---------------- */
+const LANGS = [
+  ['bn', 'বাংলা'], ['en', 'English'], ['hi', 'हिन्दी'], ['es', 'Español'],
+  ['ar', 'العربية'], ['pt', 'Português'], ['fr', 'Français'], ['de', 'Deutsch'],
+  ['tr', 'Türkçe'], ['ru', 'Русский']
+];
+const I18N = {
+  bn: { home: 'হোম', movies: 'মুভি', series: 'সিরিজ', other: 'অন্যান্য', discover: 'ডিসকভার', archive: 'আর্কাইভ', watchlist: 'ওয়াচলিস্ট', history: 'হিস্টরি', settings: 'সেটিংস', admin: 'অ্যাডমিন', searchPh: 'মুভি খুঁজুন…', play: 'চালান', details: 'বিস্তারিত', favorite: 'প্রিয়', download: 'ডাউনলোড', retry: 'আবার চেষ্টা করুন', openSource: 'সোর্সে খুলুন', cancel: 'বাতিল', connect: 'যুক্ত করুন', trending: 'ট্রেন্ডিং', allTitles: 'সব টাইটেল', noResults: 'কিছু পাওয়া যায়নি।', loadMore: 'আরও লোড করুন', continueWatching: 'চালিয়ে দেখুন', providers: 'প্রোভাইডার ও মেগা রেপো', source: 'সোর্স', sortRating: 'রেটিং অনুযায়ী', sortYear: 'সাল অনুযায়ী', sortName: 'নাম অনুযায়ী', sortNewest: 'নতুন আগে', language: 'ভাষা', accentTheme: 'অ্যাকসেন্ট থিম', density: 'কার্ড ঘনত্ব', densityComfort: 'আরামদায়ক', densityCompact: 'কমপ্যাক্ট', showHero: 'হিরো ব্যানার দেখান', autoNext: 'পরের পর্ব নিজে থেকে চালু করুন', settingsHint: 'সেটিংস এই ডিভাইসেই সংরক্ষিত হয়।', titles: 'টাইটেল', upload: 'আপলোড', repos: 'রিপোজিটরি', megaRepo: 'মেগা রেপো', security: 'সিকিউরিটি', pinSetupText: 'প্রথমবার অ্যাডমিন PIN সেট করুন (কমপক্ষে ৪ সংখ্যা, 1234/0000 নয়)।', pinUnlockText: 'অ্যাডমিন খুলতে PIN দিন।', pinPh: 'PIN', pinPh2: 'আবার PIN দিন', setPin: 'PIN সেট করুন', unlock: 'আনলক', changePin: 'PIN পরিবর্তন', lockNow: 'এখনই লক করুন', wipeData: 'সব লোকাল ডেটা মুছুন', securityNote: 'PIN শুধু PBKDF2 হ্যাশ হিসেবে সংরক্ষিত হয়। ভুল PIN ৫ বার দিলে অ্যাডমিন ১৫ মিনিট লক থাকে। ৩০ মিনিট নিষ্ক্রিয় থাকলে সেশন নিজে থেকে লক হয়।', addTitle: 'টাইটেল যোগ করুন', fName: 'নাম *', fGenre: 'জনরা', fYear: 'সাল', fLang: 'ভাষা', fVideo: 'ভিডিও লিংক (http/https)', fPoster: 'পোস্টার লিংক (ঐচ্ছিক)', fDesc: 'বর্ণনা', uploadText: 'নিজের ভিডিও/পোস্টার/সাবটাইটেল আপলোড করুন — এই ডিভাইসেই সংরক্ষিত হবে। শুধু নিজের বা লাইসেন্সপ্রাপ্ত কনটেন্ট আপলোড করুন।', videoFile: 'ভিডিও ফাইল (video/*, সর্বোচ্চ 200MB)', posterFile: 'পোস্টার ছবি (image/*)', subFile: 'সাবটাইটেল (.srt / .vtt)', saveUpload: 'আপলোড সংরক্ষণ করুন', repoUrl: 'রিপোজিটরি URL (repo.json)', addRepo: 'রিপো যোগ করুন', jsonImport: 'JSON পেস্ট-ইমপোর্ট (সর্বোচ্চ ৫০০)', importJson: 'ইমপোর্ট করুন', syncNow: 'এখনই সিঙ্ক করুন', footerNote: 'শুধু ফ্রি, পাবলিক ডোমেইন ও অনুমোদিত কনটেন্ট — কোনো পাইরেটেড সোর্স নয়।', footerFine: 'লাইব্রেরি ও সেটিংস এই ডিভাইসের ব্রাউজারে সংরক্ষিত থাকে।', tmdbKeyPh: 'TMDb API key (optional)', tmdbNotConfigured: 'TMDb এখনো যুক্ত হয়নি — উপরে আপনার ফ্রি API key দিন। key শুধু এই সেশনের মেমরিতে থাকে, কোথাও সংরক্ষিত হয় না।', loading: 'লোড হচ্ছে…', loadError: 'ভিডিওটা লোড হয়নি — নেটওয়ার্ক ধীর হলে বা সার্ভার ব্যস্ত থাকলে এমন হয়। আবার চেষ্টা করুন, অথবা সরাসরি সোর্স লিংকে খুলে দেখুন।', syncOk: 'মেগা রেপো সিঙ্ক হয়েছে', syncFail: 'লাইভ সিঙ্ক হয়নি — সংরক্ষিত ক্যাটালগ চলছে', bakedCatalog: 'সংরক্ষিত ক্যাটালগ', addedWatch: 'ওয়াচলিস্টে যোগ হয়েছে', removedWatch: 'ওয়াচলিস্ট থেকে সরানো হয়েছে', addedFav: 'প্রিয় তালিকায় যোগ হয়েছে', removedFav: 'প্রিয় তালিকা থেকে সরানো হয়েছে', pinSet: 'PIN সেট হয়েছে', pinWrong: 'ভুল PIN', pinWeak: 'দুর্বল PIN — অন্য PIN দিন', pinMismatch: 'দুটি PIN মেলেনি', pinChanged: 'PIN পরিবর্তন হয়েছে', lockedOut: 'অনেকবার ভুল PIN — ১৫ মিনিট লক', unlocked: 'অ্যাডমিন আনলক হয়েছে', importOk: 'ইমপোর্ট সম্পন্ন হয়েছে', importFail: 'ইমপোর্ট ব্যর্থ — JSON যাচাই করুন', repoAdded: 'রিপো যোগ হয়েছে', repoRemoved: 'রিপো সরানো হয়েছে', syncing: 'সিঙ্ক হচ্ছে…', downloaded: 'ডাউনলোড সম্পন্ন', dlFailed: 'ডাউনলোড ব্যর্থ হয়েছে', nextEp: 'পরের পর্ব', quality: 'কোয়ালিটি', speed: 'গতি', subs: 'সাবটাইটেল', audio: 'অডিও', noSubs: 'সাবটাইটেল নেই', subLoaded: 'সাবটাইটেল লোড হয়েছে', uploadSaved: 'আপলোড সংরক্ষিত হয়েছে', titleSaved: 'টাইটেল সংরক্ষিত হয়েছে', titleDeleted: 'টাইটেল মোছা হয়েছে', confirmDelete: 'মুছে ফেলবেন?', episodes: 'পর্ব', season: 'পর্ব', noKey: 'key ছাড়া Discover কাজ করবে না', searching: 'খুঁজছি…', archiveNote: 'Internet Archive-এর পাবলিক ডোমেইন ফিচার ফিল্ম — ২৯,৬৫৭টি আসল সিনেমা।', providersNote: 'প্রোভাইডারগুলো শুধু ডেটা — কোনো কোড চালানো হয় না।', localOnly: 'এই ডিভাইসে', resumeFrom: 'এখান থেকে চালিয়ে দেখুন', watchProviders: 'কোথায় দেখবেন (আইনি)', noAudioTracks: 'অন্য অডিও ট্র্যাক নেই', liveSync: 'লাইভ সিঙ্ক', savedCatalog: 'সংরক্ষিত ক্যাটালগ' },
+  en: { home: 'Home', movies: 'Movies', series: 'Series', other: 'Other', discover: 'Discover', archive: 'Archive', watchlist: 'Watchlist', history: 'History', settings: 'Settings', admin: 'Admin', searchPh: 'Search movies…', play: 'Play', details: 'Details', favorite: 'Favorite', download: 'Download', retry: 'Try again', openSource: 'Open source', cancel: 'Cancel', connect: 'Connect', trending: 'Trending', allTitles: 'All titles', noResults: 'Nothing found.', loadMore: 'Load more', continueWatching: 'Continue watching', providers: 'Providers & Mega Repo', source: 'Source', sortRating: 'By rating', sortYear: 'By year', sortName: 'By name', sortNewest: 'Newest first', language: 'Language', accentTheme: 'Accent theme', density: 'Card density', densityComfort: 'Comfortable', densityCompact: 'Compact', showHero: 'Show hero banner', autoNext: 'Autoplay next episode', settingsHint: 'Settings are saved on this device only.', titles: 'Titles', upload: 'Upload', repos: 'Repositories', megaRepo: 'Mega Repo', security: 'Security', pinSetupText: 'Set your admin PIN for the first time (at least 4 digits, not 1234/0000).', pinUnlockText: 'Enter your PIN to open admin.', pinPh: 'PIN', pinPh2: 'PIN again', setPin: 'Set PIN', unlock: 'Unlock', changePin: 'Change PIN', lockNow: 'Lock now', wipeData: 'Erase all local data', securityNote: 'The PIN is stored only as a PBKDF2 hash. 5 wrong attempts lock admin for 15 minutes. The session auto-locks after 30 minutes idle.', addTitle: 'Add title', fName: 'Name *', fGenre: 'Genre', fYear: 'Year', fLang: 'Language', fVideo: 'Video link (http/https)', fPoster: 'Poster link (optional)', fDesc: 'Description', uploadText: 'Upload your own video / poster / subtitle — saved on this device only. Upload only content you own or are licensed to share.', videoFile: 'Video file (video/*, max 200MB)', posterFile: 'Poster image (image/*)', subFile: 'Subtitle (.srt / .vtt)', saveUpload: 'Save upload', repoUrl: 'Repository URL (repo.json)', addRepo: 'Add repository', jsonImport: 'JSON paste-import (max 500)', importJson: 'Import', syncNow: 'Sync now', footerNote: 'Only free, public-domain and authorized content — no pirated sources.', footerFine: 'Library and settings are stored in this device’s browser.', tmdbKeyPh: 'TMDb API key (optional)', tmdbNotConfigured: 'TMDb is not connected yet — enter your free API key above. The key lives only in this session’s memory, it is never saved.', loading: 'Loading…', loadError: 'The video failed to load — this happens on a slow network or a busy server. Try again, or open the source link directly.', syncOk: 'Mega Repo synced', syncFail: 'Live sync failed — saved catalog is running', bakedCatalog: 'Saved catalog', addedWatch: 'Added to watchlist', removedWatch: 'Removed from watchlist', addedFav: 'Added to favorites', removedFav: 'Removed from favorites', pinSet: 'PIN set', pinWrong: 'Wrong PIN', pinWeak: 'Weak PIN — choose another', pinMismatch: 'PINs do not match', pinChanged: 'PIN changed', lockedOut: 'Too many wrong PINs — locked for 15 minutes', unlocked: 'Admin unlocked', importOk: 'Import complete', importFail: 'Import failed — check the JSON', repoAdded: 'Repository added', repoRemoved: 'Repository removed', syncing: 'Syncing…', downloaded: 'Download complete', dlFailed: 'Download failed', nextEp: 'Next episode', quality: 'Quality', speed: 'Speed', subs: 'Subtitles', audio: 'Audio', noSubs: 'No subtitles', subLoaded: 'Subtitle loaded', uploadSaved: 'Upload saved', titleSaved: 'Title saved', titleDeleted: 'Title deleted', confirmDelete: 'Delete it?', episodes: 'Episodes', season: 'Episode', noKey: 'Discover needs a key', searching: 'Searching…', archiveNote: 'Internet Archive public-domain feature films — 29,657 real films.', providersNote: 'Providers are data only — no code is ever executed.', localOnly: 'On this device', resumeFrom: 'Resume from here', watchProviders: 'Where to watch (legal)', noAudioTracks: 'No alternate audio tracks', liveSync: 'Live sync', savedCatalog: 'Saved catalog' },
+  hi: { home: 'होम', movies: 'फ़िल्में', series: 'सीरीज़', other: 'अन्य', discover: 'डिस्कवर', archive: 'आर्काइव', watchlist: 'वॉचलिस्ट', history: 'इतिहास', settings: 'सेटिंग्स', admin: 'एडमिन', searchPh: 'फ़िल्म खोजें…', play: 'चलाएँ', details: 'विवरण', favorite: 'पसंदीदा', download: 'डाउनलोड', retry: 'फिर से कोशिश करें', openSource: 'सोर्स खोलें', cancel: 'रद्द करें', connect: 'जोड़ें', trending: 'ट्रेंडिंग', allTitles: 'सभी शीर्षक', noResults: 'कुछ नहीं मिला।', loadMore: 'और लोड करें', continueWatching: 'देखना जारी रखें', providers: 'प्रोवाइडर और मेगा रेपो', source: 'सोर्स', sortRating: 'रेटिंग अनुसार', sortYear: 'साल अनुसार', sortName: 'नाम अनुसार', sortNewest: 'नया पहले', language: 'भाषा', accentTheme: 'एक्सेंट थीम', density: 'कार्ड घनत्व', densityComfort: 'आरामदायक', densityCompact: 'कॉम्पैक्ट', showHero: 'हीरो बैनर दिखाएँ', autoNext: 'अगला एपिसोड अपने आप चलाएँ', settingsHint: 'सेटिंग्स इसी डिवाइस पर सहेजी जाती हैं।', titles: 'शीर्षक', upload: 'अपलोड', repos: 'रिपॉज़िटरी', megaRepo: 'मेगा रेपो', security: 'सुरक्षा', pinSetupText: 'पहली बार एडमिन PIN सेट करें (कम से कम 4 अंक, 1234/0000 नहीं)।', pinUnlockText: 'एडमिन खोलने के लिए PIN डालें।', pinPh: 'PIN', pinPh2: 'PIN फिर से', setPin: 'PIN सेट करें', unlock: 'अनलॉक', changePin: 'PIN बदलें', lockNow: 'अभी लॉक करें', wipeData: 'सभी लोकल डेटा मिटाएँ', securityNote: 'PIN केवल PBKDF2 हैश के रूप में सहेजा जाता है। 5 गलत प्रयासों पर एडमिन 15 मिनट के लिए लॉक हो जाता है। 30 मिनट निष्क्रिय रहने पर सत्र अपने आप लॉक हो जाता है।', addTitle: 'शीर्षक जोड़ें', fName: 'नाम *', fGenre: 'शैली', fYear: 'साल', fLang: 'भाषा', fVideo: 'वीडियो लिंक (http/https)', fPoster: 'पोस्टर लिंक (वैकल्पिक)', fDesc: 'विवरण', uploadText: 'अपना वीडियो / पोस्टर / सबटाइटल अपलोड करें — इसी डिवाइस पर सहेजा जाएगा। केवल अपना या लाइसेंस प्राप्त कंटेंट अपलोड करें।', videoFile: 'वीडियो फ़ाइल (video/*, अधिकतम 200MB)', posterFile: 'पोस्टर छवि (image/*)', subFile: 'सबटाइटल (.srt / .vtt)', saveUpload: 'अपलोड सहेजें', repoUrl: 'रिपॉज़िटरी URL (repo.json)', addRepo: 'रिपो जोड़ें', jsonImport: 'JSON पेस्ट-इम्पोर्ट (अधिकतम 500)', importJson: 'इम्पोर्ट करें', syncNow: 'अभी सिंक करें', footerNote: 'केवल मुफ़्त, पब्लिक डोमेन और अधिकृत कंटेंट — कोई पायरेटेड सोर्स नहीं।', footerFine: 'लाइब्रेरी और सेटिंग्स इस डिवाइस के ब्राउज़र में सहेजी जाती हैं।', tmdbKeyPh: 'TMDb API key (optional)', tmdbNotConfigured: 'TMDb अभी जुड़ा नहीं है — ऊपर अपनी मुफ़्त API key डालें। key केवल इस सत्र की मेमोरी में रहती है, कहीं सहेजी नहीं जाती।', loading: 'लोड हो रहा है…', loadError: 'वीडियो लोड नहीं हुआ — धीमा नेटवर्क या व्यस्त सर्वर होने पर ऐसा होता है। फिर से कोशिश करें, या सोर्स लिंक सीधे खोलें।', syncOk: 'मेगा रेपो सिंक हुआ', syncFail: 'लाइव सिंक नहीं हुआ — सहेजा गया कैटलॉग चल रहा है', bakedCatalog: 'सहेजा गया कैटलॉग', addedWatch: 'वॉचलिस्ट में जोड़ा गया', removedWatch: 'वॉचलिस्ट से हटाया गया', addedFav: 'पसंदीदा में जोड़ा गया', removedFav: 'पसंदीदा से हटाया गया', pinSet: 'PIN सेट हुआ', pinWrong: 'गलत PIN', pinWeak: 'कमज़ोर PIN — दूसरा चुनें', pinMismatch: 'PIN मेल नहीं खाते', pinChanged: 'PIN बदल गया', lockedOut: 'कई गलत PIN — 15 मिनट के लिए लॉक', unlocked: 'एडमिन अनलॉक हुआ', importOk: 'इम्पोर्ट पूरा हुआ', importFail: 'इम्पोर्ट विफल — JSON जाँचें', repoAdded: 'रिपो जोड़ा गया', repoRemoved: 'रिपो हटाया गया', syncing: 'सिंक हो रहा है…', downloaded: 'डाउनलोड पूरा', dlFailed: 'डाउनलोड विफल', nextEp: 'अगला एपिसोड', quality: 'क्वालिटी', speed: 'गति', subs: 'सबटाइटल', audio: 'ऑडियो', noSubs: 'सबटाइटल नहीं', subLoaded: 'सबटाइटल लोड हुआ', uploadSaved: 'अपलोड सहेजा गया', titleSaved: 'शीर्षक सहेजा गया', titleDeleted: 'शीर्षक हटाया गया', confirmDelete: 'हटाएँ?', episodes: 'एपिसोड', season: 'एपिसोड', noKey: 'Discover के लिए key चाहिए', searching: 'खोज रहे हैं…', archiveNote: 'Internet Archive पब्लिक डोमेन फीचर फ़िल्में — 29,657 असली फ़िल्में।', providersNote: 'प्रोवाइडर केवल डेटा हैं — कोई कोड कभी नहीं चलाया जाता।', localOnly: 'इस डिवाइस पर', resumeFrom: 'यहाँ से फिर से देखें', watchProviders: 'कहाँ देखें (कानूनी)', noAudioTracks: 'अन्य ऑडियो ट्रैक नहीं', liveSync: 'लाइव सिंक', savedCatalog: 'सहेजा गया कैटलॉग' },
+  es: { home: 'Inicio', movies: 'Películas', series: 'Series', other: 'Otros', discover: 'Descubrir', archive: 'Archivo', watchlist: 'Mi lista', history: 'Historial', settings: 'Ajustes', admin: 'Admin', searchPh: 'Buscar películas…', play: 'Reproducir', details: 'Detalles', favorite: 'Favorito', download: 'Descargar', retry: 'Reintentar', openSource: 'Abrir fuente', cancel: 'Cancelar', connect: 'Conectar', trending: 'Tendencias', allTitles: 'Todos los títulos', noResults: 'No se encontró nada.', loadMore: 'Cargar más', continueWatching: 'Seguir viendo', providers: 'Proveedores y Mega Repo', source: 'Fuente', sortRating: 'Por valoración', sortYear: 'Por año', sortName: 'Por nombre', sortNewest: 'Más recientes', language: 'Idioma', accentTheme: 'Tema de acento', density: 'Densidad de tarjetas', densityComfort: 'Cómoda', densityCompact: 'Compacta', showHero: 'Mostrar banner principal', autoNext: 'Reproducir el siguiente episodio', settingsHint: 'Los ajustes se guardan solo en este dispositivo.', titles: 'Títulos', upload: 'Subir', repos: 'Repositorios', megaRepo: 'Mega Repo', security: 'Seguridad', pinSetupText: 'Establece tu PIN de administrador por primera vez (al menos 4 dígitos, no 1234/0000).', pinUnlockText: 'Introduce el PIN para abrir el admin.', pinPh: 'PIN', pinPh2: 'Repite el PIN', setPin: 'Establecer PIN', unlock: 'Desbloquear', changePin: 'Cambiar PIN', lockNow: 'Bloquear ahora', wipeData: 'Borrar todos los datos locales', securityNote: 'El PIN se guarda solo como hash PBKDF2. 5 intentos fallidos bloquean el admin 15 minutos. La sesión se bloquea sola tras 30 minutos de inactividad.', addTitle: 'Añadir título', fName: 'Nombre *', fGenre: 'Género', fYear: 'Año', fLang: 'Idioma', fVideo: 'Enlace de vídeo (http/https)', fPoster: 'Enlace de póster (opcional)', fDesc: 'Descripción', uploadText: 'Sube tu propio vídeo / póster / subtítulo — se guarda solo en este dispositivo. Sube solo contenido propio o con licencia.', videoFile: 'Archivo de vídeo (video/*, máx. 200MB)', posterFile: 'Imagen de póster (image/*)', subFile: 'Subtítulo (.srt / .vtt)', saveUpload: 'Guardar subida', repoUrl: 'URL del repositorio (repo.json)', addRepo: 'Añadir repositorio', jsonImport: 'Importar JSON pegado (máx. 500)', importJson: 'Importar', syncNow: 'Sincronizar ahora', footerNote: 'Solo contenido gratuito, de dominio público y autorizado — sin fuentes piratas.', footerFine: 'La biblioteca y los ajustes se guardan en el navegador de este dispositivo.', tmdbKeyPh: 'Clave API de TMDb (opcional)', tmdbNotConfigured: 'TMDb aún no está conectado — introduce tu clave API gratuita arriba. La clave vive solo en la memoria de esta sesión, nunca se guarda.', loading: 'Cargando…', loadError: 'El vídeo no se cargó — pasa con red lenta o servidor ocupado. Inténtalo de nuevo o abre la fuente directamente.', syncOk: 'Mega Repo sincronizado', syncFail: 'La sincronización en vivo falló — se usa el catálogo guardado', bakedCatalog: 'Catálogo guardado', addedWatch: 'Añadido a Mi lista', removedWatch: 'Quitado de Mi lista', addedFav: 'Añadido a favoritos', removedFav: 'Quitado de favoritos', pinSet: 'PIN establecido', pinWrong: 'PIN incorrecto', pinWeak: 'PIN débil — elige otro', pinMismatch: 'Los PIN no coinciden', pinChanged: 'PIN cambiado', lockedOut: 'Demasiados PIN incorrectos — bloqueado 15 minutos', unlocked: 'Admin desbloqueado', importOk: 'Importación completa', importFail: 'Importación fallida — revisa el JSON', repoAdded: 'Repositorio añadido', repoRemoved: 'Repositorio eliminado', syncing: 'Sincronizando…', downloaded: 'Descarga completa', dlFailed: 'La descarga falló', nextEp: 'Siguiente episodio', quality: 'Calidad', speed: 'Velocidad', subs: 'Subtítulos', audio: 'Audio', noSubs: 'Sin subtítulos', subLoaded: 'Subtítulo cargado', uploadSaved: 'Subida guardada', titleSaved: 'Título guardado', titleDeleted: 'Título eliminado', confirmDelete: '¿Eliminar?', episodes: 'Episodios', season: 'Episodio', noKey: 'Descubrir necesita una clave', searching: 'Buscando…', archiveNote: 'Películas de dominio público de Internet Archive — 29.657 películas reales.', providersNote: 'Los proveedores son solo datos — nunca se ejecuta código.', localOnly: 'En este dispositivo', resumeFrom: 'Continuar desde aquí', watchProviders: 'Dónde ver (legal)', noAudioTracks: 'Sin pistas de audio alternativas', liveSync: 'Sincronización en vivo', savedCatalog: 'Catálogo guardado' },
+  ar: { home: 'الرئيسية', movies: 'أفلام', series: 'مسلسلات', other: 'أخرى', discover: 'اكتشف', archive: 'الأرشيف', watchlist: 'قائمتي', history: 'السجل', settings: 'الإعدادات', admin: 'المسؤول', searchPh: 'ابحث عن فيلم…', play: 'تشغيل', details: 'التفاصيل', favorite: 'مفضل', download: 'تنزيل', retry: 'حاول مجددًا', openSource: 'افتح المصدر', cancel: 'إلغاء', connect: 'اتصال', trending: 'رائج', allTitles: 'كل العناوين', noResults: 'لم يتم العثور على شيء.', loadMore: 'تحميل المزيد', continueWatching: 'متابعة المشاهدة', providers: 'المزوّدون وميغا ريبو', source: 'المصدر', sortRating: 'حسب التقييم', sortYear: 'حسب السنة', sortName: 'حسب الاسم', sortNewest: 'الأحدث أولًا', language: 'اللغة', accentTheme: 'لون التمييز', density: 'كثافة البطاقات', densityComfort: 'مريحة', densityCompact: 'مدمجة', showHero: 'إظهار البانر الرئيسي', autoNext: 'تشغيل الحلقة التالية تلقائيًا', settingsHint: 'تُحفظ الإعدادات على هذا الجهاز فقط.', titles: 'العناوين', upload: 'رفع', repos: 'المستودعات', megaRepo: 'ميغا ريبو', security: 'الأمان', pinSetupText: 'عيّن رمز PIN للمسؤول لأول مرة (4 أرقام على الأقل، ليس 1234/0000).', pinUnlockText: 'أدخل PIN لفتح لوحة المسؤول.', pinPh: 'PIN', pinPh2: 'PIN مرة أخرى', setPin: 'تعيين PIN', unlock: 'فتح', changePin: 'تغيير PIN', lockNow: 'قفل الآن', wipeData: 'مسح كل البيانات المحلية', securityNote: 'يُحفظ PIN فقط كهاش PBKDF2. 5 محاولات خاطئة تقفل المسؤول 15 دقيقة. وتُقفل الجلسة تلقائيًا بعد 30 دقيقة من الخمول.', addTitle: 'أضف عنوانًا', fName: 'الاسم *', fGenre: 'النوع', fYear: 'السنة', fLang: 'اللغة', fVideo: 'رابط الفيديو (http/https)', fPoster: 'رابط الملصق (اختياري)', fDesc: 'الوصف', uploadText: 'ارفع الفيديو / الملصق / الترجمة الخاصة بك — تُحفظ على هذا الجهاز فقط. ارفع فقط محتوى تملكه أو مرخّصًا لك.', videoFile: 'ملف فيديو (video/*، حد أقصى 200MB)', posterFile: 'صورة الملصق (image/*)', subFile: 'ترجمة (.srt / .vtt)', saveUpload: 'حفظ الرفع', repoUrl: 'رابط المستودع (repo.json)', addRepo: 'أضف مستودعًا', jsonImport: 'استيراد JSON باللصق (حد أقصى 500)', importJson: 'استيراد', syncNow: 'زامن الآن', footerNote: 'محتوى مجاني وملك عام ومصرّح به فقط — بلا مصادر مقرصنة.', footerFine: 'تُحفظ المكتبة والإعدادات في متصفح هذا الجهاز.', tmdbKeyPh: 'مفتاح TMDb API (اختياري)', tmdbNotConfigured: 'لم يتم توصيل TMDb بعد — أدخل مفتاح API المجاني أعلاه. يبقى المفتاح في ذاكرة هذه الجلسة فقط ولا يُحفظ أبدًا.', loading: 'جارٍ التحميل…', loadError: 'تعذّر تحميل الفيديو — يحدث هذا مع شبكة بطيئة أو خادم مشغول. حاول مجددًا أو افتح رابط المصدر مباشرة.', syncOk: 'تمت مزامنة ميغا ريبو', syncFail: 'فشلت المزامنة المباشرة — يعمل الكتالوج المحفوظ', bakedCatalog: 'الكتالوج المحفوظ', addedWatch: 'أُضيف إلى قائمتي', removedWatch: 'أُزيل من قائمتي', addedFav: 'أُضيف إلى المفضلة', removedFav: 'أُزيل من المفضلة', pinSet: 'تم تعيين PIN', pinWrong: 'PIN خاطئ', pinWeak: 'PIN ضعيف — اختر آخر', pinMismatch: 'PIN غير متطابق', pinChanged: 'تم تغيير PIN', lockedOut: 'محاولات خاطئة كثيرة — مقفل 15 دقيقة', unlocked: 'تم فتح المسؤول', importOk: 'اكتمل الاستيراد', importFail: 'فشل الاستيراد — تحقق من JSON', repoAdded: 'تمت إضافة المستودع', repoRemoved: 'تمت إزالة المستودع', syncing: 'جارٍ المزامنة…', downloaded: 'اكتمل التنزيل', dlFailed: 'فشل التنزيل', nextEp: 'الحلقة التالية', quality: 'الجودة', speed: 'السرعة', subs: 'الترجمة', audio: 'الصوت', noSubs: 'لا توجد ترجمة', subLoaded: 'تم تحميل الترجمة', uploadSaved: 'تم حفظ الرفع', titleSaved: 'تم حفظ العنوان', titleDeleted: 'تم حذف العنوان', confirmDelete: 'حذف؟', episodes: 'الحلقات', season: 'حلقة', noKey: 'اكتشف يحتاج مفتاحًا', searching: 'جارٍ البحث…', archiveNote: 'أفلام الملك العام من Internet Archive — 29,657 فيلمًا حقيقيًا.', providersNote: 'المزوّدون بيانات فقط — لا يُنفَّذ أي كود أبدًا.', localOnly: 'على هذا الجهاز', resumeFrom: 'استئناف من هنا', watchProviders: 'أين تشاهد (قانوني)', noAudioTracks: 'لا توجد مسارات صوتية بديلة', liveSync: 'مزامنة مباشرة', savedCatalog: 'كتالوج محفوظ' },
+  pt: { home: 'Início', movies: 'Filmes', series: 'Séries', other: 'Outros', discover: 'Descobrir', archive: 'Arquivo', watchlist: 'Minha lista', history: 'Histórico', settings: 'Ajustes', admin: 'Admin', searchPh: 'Buscar filmes…', play: 'Reproduzir', details: 'Detalhes', favorite: 'Favorito', download: 'Baixar', retry: 'Tentar novamente', openSource: 'Abrir fonte', cancel: 'Cancelar', connect: 'Conectar', trending: 'Em alta', allTitles: 'Todos os títulos', noResults: 'Nada encontrado.', loadMore: 'Carregar mais', continueWatching: 'Continuar assistindo', providers: 'Provedores e Mega Repo', source: 'Fonte', sortRating: 'Por avaliação', sortYear: 'Por ano', sortName: 'Por nome', sortNewest: 'Mais recentes', language: 'Idioma', accentTheme: 'Tema de destaque', density: 'Densidade dos cartões', densityComfort: 'Confortável', densityCompact: 'Compacta', showHero: 'Mostrar banner principal', autoNext: 'Reproduzir o próximo episódio', settingsHint: 'As configurações são salvas apenas neste dispositivo.', titles: 'Títulos', upload: 'Enviar', repos: 'Repositórios', megaRepo: 'Mega Repo', security: 'Segurança', pinSetupText: 'Defina o PIN de administrador pela primeira vez (mín. 4 dígitos, não 1234/0000).', pinUnlockText: 'Digite o PIN para abrir o admin.', pinPh: 'PIN', pinPh2: 'PIN novamente', setPin: 'Definir PIN', unlock: 'Desbloquear', changePin: 'Alterar PIN', lockNow: 'Bloquear agora', wipeData: 'Apagar todos os dados locais', securityNote: 'O PIN é salvo apenas como hash PBKDF2. 5 tentativas erradas bloqueiam o admin por 15 minutos. A sessão bloqueia sozinha após 30 minutos de inatividade.', addTitle: 'Adicionar título', fName: 'Nome *', fGenre: 'Gênero', fYear: 'Ano', fLang: 'Idioma', fVideo: 'Link do vídeo (http/https)', fPoster: 'Link do pôster (opcional)', fDesc: 'Descrição', uploadText: 'Envie seu vídeo / pôster / legenda — salvo apenas neste dispositivo. Envie só conteúdo próprio ou licenciado.', videoFile: 'Arquivo de vídeo (video/*, máx. 200MB)', posterFile: 'Imagem do pôster (image/*)', subFile: 'Legenda (.srt / .vtt)', saveUpload: 'Salvar envio', repoUrl: 'URL do repositório (repo.json)', addRepo: 'Adicionar repositório', jsonImport: 'Importar JSON colado (máx. 500)', importJson: 'Importar', syncNow: 'Sincronizar agora', footerNote: 'Apenas conteúdo gratuito, de domínio público e autorizado — sem fontes piratas.', footerFine: 'A biblioteca e as configurações ficam no navegador deste dispositivo.', tmdbKeyPh: 'Chave da API TMDb (opcional)', tmdbNotConfigured: 'O TMDb ainda não está conectado — digite sua chave API gratuita acima. A chave fica só na memória desta sessão, nunca é salva.', loading: 'Carregando…', loadError: 'O vídeo não carregou — acontece com rede lenta ou servidor ocupado. Tente novamente ou abra a fonte diretamente.', syncOk: 'Mega Repo sincronizado', syncFail: 'A sincronização ao vivo falhou — catálogo salvo em uso', bakedCatalog: 'Catálogo salvo', addedWatch: 'Adicionado à Minha lista', removedWatch: 'Removido da Minha lista', addedFav: 'Adicionado aos favoritos', removedFav: 'Removido dos favoritos', pinSet: 'PIN definido', pinWrong: 'PIN errado', pinWeak: 'PIN fraco — escolha outro', pinMismatch: 'Os PINs não coincidem', pinChanged: 'PIN alterado', lockedOut: 'Muitas tentativas erradas — bloqueado por 15 minutos', unlocked: 'Admin desbloqueado', importOk: 'Importação concluída', importFail: 'Falha na importação — verifique o JSON', repoAdded: 'Repositório adicionado', repoRemoved: 'Repositório removido', syncing: 'Sincronizando…', downloaded: 'Download concluído', dlFailed: 'Falha no download', nextEp: 'Próximo episódio', quality: 'Qualidade', speed: 'Velocidade', subs: 'Legendas', audio: 'Áudio', noSubs: 'Sem legendas', subLoaded: 'Legenda carregada', uploadSaved: 'Envio salvo', titleSaved: 'Título salvo', titleDeleted: 'Título excluído', confirmDelete: 'Excluir?', episodes: 'Episódios', season: 'Episódio', noKey: 'Descobrir precisa de uma chave', searching: 'Buscando…', archiveNote: 'Filmes de domínio público do Internet Archive — 29.657 filmes reais.', providersNote: 'Provedores são apenas dados — nenhum código é executado.', localOnly: 'Neste dispositivo', resumeFrom: 'Continuar daqui', watchProviders: 'Onde assistir (legal)', noAudioTracks: 'Sem faixas de áudio alternativas', liveSync: 'Sincronização ao vivo', savedCatalog: 'Catálogo salvo' },
+  fr: { home: 'Accueil', movies: 'Films', series: 'Séries', other: 'Autres', discover: 'Découvrir', archive: 'Archives', watchlist: 'Ma liste', history: 'Historique', settings: 'Réglages', admin: 'Admin', searchPh: 'Rechercher des films…', play: 'Lecture', details: 'Détails', favorite: 'Favori', download: 'Télécharger', retry: 'Réessayer', openSource: 'Ouvrir la source', cancel: 'Annuler', connect: 'Connecter', trending: 'Tendances', allTitles: 'Tous les titres', noResults: 'Aucun résultat.', loadMore: 'Charger plus', continueWatching: 'Reprendre', providers: 'Fournisseurs et Mega Repo', source: 'Source', sortRating: 'Par note', sortYear: 'Par année', sortName: 'Par nom', sortNewest: 'Plus récents', language: 'Langue', accentTheme: 'Thème d’accent', density: 'Densité des cartes', densityComfort: 'Confortable', densityCompact: 'Compacte', showHero: 'Afficher la bannière', autoNext: 'Lire l’épisode suivant', settingsHint: 'Les réglages sont enregistrés sur cet appareil uniquement.', titles: 'Titres', upload: 'Importer', repos: 'Dépôts', megaRepo: 'Mega Repo', security: 'Sécurité', pinSetupText: 'Définissez votre code PIN admin pour la première fois (min. 4 chiffres, pas 1234/0000).', pinUnlockText: 'Saisissez le PIN pour ouvrir l’admin.', pinPh: 'PIN', pinPh2: 'PIN à nouveau', setPin: 'Définir le PIN', unlock: 'Déverrouiller', changePin: 'Changer le PIN', lockNow: 'Verrouiller', wipeData: 'Effacer toutes les données locales', securityNote: 'Le PIN est stocké uniquement en hachage PBKDF2. 5 erreurs verrouillent l’admin 15 minutes. La session se verrouille seule après 30 minutes d’inactivité.', addTitle: 'Ajouter un titre', fName: 'Nom *', fGenre: 'Genre', fYear: 'Année', fLang: 'Langue', fVideo: 'Lien vidéo (http/https)', fPoster: 'Lien d’affiche (facultatif)', fDesc: 'Description', uploadText: 'Importez votre vidéo / affiche / sous-titre — enregistré sur cet appareil uniquement. Importez uniquement du contenu que vous possédez ou sous licence.', videoFile: 'Fichier vidéo (video/*, max 200 Mo)', posterFile: 'Image d’affiche (image/*)', subFile: 'Sous-titre (.srt / .vtt)', saveUpload: 'Enregistrer', repoUrl: 'URL du dépôt (repo.json)', addRepo: 'Ajouter un dépôt', jsonImport: 'Import JSON collé (max 500)', importJson: 'Importer', syncNow: 'Synchroniser', footerNote: 'Contenu gratuit, domaine public et autorisé uniquement — aucune source piratée.', footerFine: 'La bibliothèque et les réglages sont stockés dans le navigateur de cet appareil.', tmdbKeyPh: 'Clé API TMDb (facultatif)', tmdbNotConfigured: 'TMDb n’est pas encore connecté — saisissez votre clé API gratuite ci-dessus. La clé ne vit que dans la mémoire de cette session, jamais enregistrée.', loading: 'Chargement…', loadError: 'La vidéo n’a pas chargé — réseau lent ou serveur occupé. Réessayez ou ouvrez la source directement.', syncOk: 'Mega Repo synchronisé', syncFail: 'Synchro en direct échouée — catalogue sauvegardé utilisé', bakedCatalog: 'Catalogue sauvegardé', addedWatch: 'Ajouté à Ma liste', removedWatch: 'Retiré de Ma liste', addedFav: 'Ajouté aux favoris', removedFav: 'Retiré des favoris', pinSet: 'PIN défini', pinWrong: 'Mauvais PIN', pinWeak: 'PIN faible — choisissez-en un autre', pinMismatch: 'Les PIN ne correspondent pas', pinChanged: 'PIN modifié', lockedOut: 'Trop d’erreurs — verrouillé 15 minutes', unlocked: 'Admin déverrouillé', importOk: 'Import terminé', importFail: 'Échec de l’import — vérifiez le JSON', repoAdded: 'Dépôt ajouté', repoRemoved: 'Dépôt supprimé', syncing: 'Synchronisation…', downloaded: 'Téléchargement terminé', dlFailed: 'Échec du téléchargement', nextEp: 'Épisode suivant', quality: 'Qualité', speed: 'Vitesse', subs: 'Sous-titres', audio: 'Audio', noSubs: 'Pas de sous-titres', subLoaded: 'Sous-titre chargé', uploadSaved: 'Import enregistré', titleSaved: 'Titre enregistré', titleDeleted: 'Titre supprimé', confirmDelete: 'Supprimer ?', episodes: 'Épisodes', season: 'Épisode', noKey: 'Découvrir nécessite une clé', searching: 'Recherche…', archiveNote: 'Films du domaine public d’Internet Archive — 29 657 vrais films.', providersNote: 'Les fournisseurs sont des données uniquement — aucun code n’est exécuté.', localOnly: 'Sur cet appareil', resumeFrom: 'Reprendre ici', watchProviders: 'Où regarder (légal)', noAudioTracks: 'Pas d’autre piste audio', liveSync: 'Synchro en direct', savedCatalog: 'Catalogue sauvegardé' },
+  de: { home: 'Start', movies: 'Filme', series: 'Serien', other: 'Sonstige', discover: 'Entdecken', archive: 'Archiv', watchlist: 'Merkliste', history: 'Verlauf', settings: 'Einstellungen', admin: 'Admin', searchPh: 'Filme suchen…', play: 'Abspielen', details: 'Details', favorite: 'Favorit', download: 'Herunterladen', retry: 'Erneut versuchen', openSource: 'Quelle öffnen', cancel: 'Abbrechen', connect: 'Verbinden', trending: 'Trends', allTitles: 'Alle Titel', noResults: 'Nichts gefunden.', loadMore: 'Mehr laden', continueWatching: 'Weiter ansehen', providers: 'Anbieter & Mega Repo', source: 'Quelle', sortRating: 'Nach Bewertung', sortYear: 'Nach Jahr', sortName: 'Nach Name', sortNewest: 'Neueste zuerst', language: 'Sprache', accentTheme: 'Akzent-Theme', density: 'Kartendichte', densityComfort: 'Komfortabel', densityCompact: 'Kompakt', showHero: 'Hero-Banner zeigen', autoNext: 'Nächste Folge automatisch abspielen', settingsHint: 'Einstellungen werden nur auf diesem Gerät gespeichert.', titles: 'Titel', upload: 'Hochladen', repos: 'Repositories', megaRepo: 'Mega Repo', security: 'Sicherheit', pinSetupText: 'Lege deine Admin-PIN erstmals fest (mind. 4 Ziffern, nicht 1234/0000).', pinUnlockText: 'Gib die PIN ein, um den Admin zu öffnen.', pinPh: 'PIN', pinPh2: 'PIN erneut', setPin: 'PIN festlegen', unlock: 'Entsperren', changePin: 'PIN ändern', lockNow: 'Jetzt sperren', wipeData: 'Alle lokalen Daten löschen', securityNote: 'Die PIN wird nur als PBKDF2-Hash gespeichert. 5 falsche Versuche sperren den Admin 15 Minuten. Die Sitzung sperrt sich nach 30 Minuten Inaktivität selbst.', addTitle: 'Titel hinzufügen', fName: 'Name *', fGenre: 'Genre', fYear: 'Jahr', fLang: 'Sprache', fVideo: 'Videolink (http/https)', fPoster: 'Posterlink (optional)', fDesc: 'Beschreibung', uploadText: 'Lade dein Video / Poster / Untertitel hoch — nur auf diesem Gerät gespeichert. Lade nur eigene oder lizenzierte Inhalte hoch.', videoFile: 'Videodatei (video/*, max. 200 MB)', posterFile: 'Posterbild (image/*)', subFile: 'Untertitel (.srt / .vtt)', saveUpload: 'Upload speichern', repoUrl: 'Repository-URL (repo.json)', addRepo: 'Repository hinzufügen', jsonImport: 'JSON per Einfügen importieren (max. 500)', importJson: 'Importieren', syncNow: 'Jetzt synchronisieren', footerNote: 'Nur kostenlose, gemeinfreie und autorisierte Inhalte — keine Raubkopien.', footerFine: 'Bibliothek und Einstellungen werden im Browser dieses Geräts gespeichert.', tmdbKeyPh: 'TMDb-API-Schlüssel (optional)', tmdbNotConfigured: 'TMDb ist noch nicht verbunden — gib oben deinen kostenlosen API-Schlüssel ein. Der Schlüssel lebt nur im Speicher dieser Sitzung, er wird nie gespeichert.', loading: 'Lädt…', loadError: 'Das Video konnte nicht geladen werden — bei langsamem Netz oder ausgelastetem Server. Versuche es erneut oder öffne die Quelle direkt.', syncOk: 'Mega Repo synchronisiert', syncFail: 'Live-Sync fehlgeschlagen — gespeicherter Katalog läuft', bakedCatalog: 'Gespeicherter Katalog', addedWatch: 'Zur Merkliste hinzugefügt', removedWatch: 'Von Merkliste entfernt', addedFav: 'Zu Favoriten hinzugefügt', removedFav: 'Aus Favoriten entfernt', pinSet: 'PIN festgelegt', pinWrong: 'Falsche PIN', pinWeak: 'Schwache PIN — wähle eine andere', pinMismatch: 'PINs stimmen nicht überein', pinChanged: 'PIN geändert', lockedOut: 'Zu viele falsche PINs — 15 Minuten gesperrt', unlocked: 'Admin entsperrt', importOk: 'Import abgeschlossen', importFail: 'Import fehlgeschlagen — JSON prüfen', repoAdded: 'Repository hinzugefügt', repoRemoved: 'Repository entfernt', syncing: 'Synchronisiere…', downloaded: 'Download abgeschlossen', dlFailed: 'Download fehlgeschlagen', nextEp: 'Nächste Folge', quality: 'Qualität', speed: 'Geschwindigkeit', subs: 'Untertitel', audio: 'Audio', noSubs: 'Keine Untertitel', subLoaded: 'Untertitel geladen', uploadSaved: 'Upload gespeichert', titleSaved: 'Titel gespeichert', titleDeleted: 'Titel gelöscht', confirmDelete: 'Löschen?', episodes: 'Folgen', season: 'Folge', noKey: 'Entdecken braucht einen Schlüssel', searching: 'Suche…', archiveNote: 'Gemeinfreie Spielfilme von Internet Archive — 29.657 echte Filme.', providersNote: 'Anbieter sind nur Daten — es wird nie Code ausgeführt.', localOnly: 'Auf diesem Gerät', resumeFrom: 'Hier fortsetzen', watchProviders: 'Wo legal ansehen', noAudioTracks: 'Keine weiteren Audiospuren', liveSync: 'Live-Sync', savedCatalog: 'Gespeicherter Katalog' },
+  tr: { home: 'Ana Sayfa', movies: 'Filmler', series: 'Diziler', other: 'Diğer', discover: 'Keşfet', archive: 'Arşiv', watchlist: 'İzleme Listesi', history: 'Geçmiş', settings: 'Ayarlar', admin: 'Yönetici', searchPh: 'Film ara…', play: 'Oynat', details: 'Detaylar', favorite: 'Favori', download: 'İndir', retry: 'Tekrar dene', openSource: 'Kaynağı aç', cancel: 'İptal', connect: 'Bağlan', trending: 'Trendler', allTitles: 'Tüm başlıklar', noResults: 'Bir şey bulunamadı.', loadMore: 'Daha fazla yükle', continueWatching: 'İzlemeye devam et', providers: 'Sağlayıcılar ve Mega Repo', source: 'Kaynak', sortRating: 'Puana göre', sortYear: 'Yıla göre', sortName: 'Ada göre', sortNewest: 'Önce yeniler', language: 'Dil', accentTheme: 'Vurgu teması', density: 'Kart yoğunluğu', densityComfort: 'Rahat', densityCompact: 'Kompakt', showHero: 'Hero banner göster', autoNext: 'Sonraki bölümü otomatik oynat', settingsHint: 'Ayarlar yalnızca bu cihazda saklanır.', titles: 'Başlıklar', upload: 'Yükle', repos: 'Depolar', megaRepo: 'Mega Repo', security: 'Güvenlik', pinSetupText: 'Yönetici PIN’ini ilk kez belirle (en az 4 rakam, 1234/0000 değil).', pinUnlockText: 'Yöneticiyi açmak için PIN gir.', pinPh: 'PIN', pinPh2: 'PIN tekrar', setPin: 'PIN belirle', unlock: 'Kilidi aç', changePin: 'PIN değiştir', lockNow: 'Şimdi kilitle', wipeData: 'Tüm yerel verileri sil', securityNote: 'PIN yalnızca PBKDF2 hash olarak saklanır. 5 yanlış deneme yöneticiyi 15 dakika kilitler. Oturum 30 dakika hareketsizlikte kendi kendine kilitlenir.', addTitle: 'Başlık ekle', fName: 'Ad *', fGenre: 'Tür', fYear: 'Yıl', fLang: 'Dil', fVideo: 'Video bağlantısı (http/https)', fPoster: 'Poster bağlantısı (isteğe bağlı)', fDesc: 'Açıklama', uploadText: 'Kendi videonu / posterini / altyazını yükle — yalnızca bu cihazda saklanır. Yalnızca sahip olduğun veya lisanslı içerik yükle.', videoFile: 'Video dosyası (video/*, maks. 200MB)', posterFile: 'Poster görseli (image/*)', subFile: 'Altyazı (.srt / .vtt)', saveUpload: 'Yüklemeyi kaydet', repoUrl: 'Depo URL’si (repo.json)', addRepo: 'Depo ekle', jsonImport: 'JSON yapıştır-aktar (maks. 500)', importJson: 'İçe aktar', syncNow: 'Şimdi eşitle', footerNote: 'Yalnızca ücretsiz, kamu malı ve yetkili içerik — korsan kaynak yok.', footerFine: 'Kütüphane ve ayarlar bu cihazın tarayıcısında saklanır.', tmdbKeyPh: 'TMDb API anahtarı (isteğe bağlı)', tmdbNotConfigured: 'TMDb henüz bağlı değil — yukarıya ücretsiz API anahtarını gir. Anahtar yalnızca bu oturumun belleğinde kalır, asla kaydedilmez.', loading: 'Yükleniyor…', loadError: 'Video yüklenemedi — yavaş ağda veya yoğun sunucuda olur. Tekrar dene veya kaynak bağlantısını doğrudan aç.', syncOk: 'Mega Repo eşitlendi', syncFail: 'Canlı eşitleme olmadı — kayıtlı katalog çalışıyor', bakedCatalog: 'Kayıtlı katalog', addedWatch: 'İzleme listesine eklendi', removedWatch: 'İzleme listesinden çıkarıldı', addedFav: 'Favorilere eklendi', removedFav: 'Favorilerden çıkarıldı', pinSet: 'PIN belirlendi', pinWrong: 'Yanlış PIN', pinWeak: 'Zayıf PIN — başka seç', pinMismatch: 'PIN’ler eşleşmiyor', pinChanged: 'PIN değiştirildi', lockedOut: 'Çok fazla yanlış PIN — 15 dakika kilitli', unlocked: 'Yönetici açıldı', importOk: 'Aktarma tamamlandı', importFail: 'Aktarma başarısız — JSON’u kontrol et', repoAdded: 'Depo eklendi', repoRemoved: 'Depo kaldırıldı', syncing: 'Eşitleniyor…', downloaded: 'İndirme tamamlandı', dlFailed: 'İndirme başarısız', nextEp: 'Sonraki bölüm', quality: 'Kalite', speed: 'Hız', subs: 'Altyazılar', audio: 'Ses', noSubs: 'Altyazı yok', subLoaded: 'Altyazı yüklendi', uploadSaved: 'Yükleme kaydedildi', titleSaved: 'Başlık kaydedildi', titleDeleted: 'Başlık silindi', confirmDelete: 'Silinsin mi?', episodes: 'Bölümler', season: 'Bölüm', noKey: 'Keşfet için anahtar gerekir', searching: 'Aranıyor…', archiveNote: 'Internet Archive kamu malı filmleri — 29.657 gerçek film.', providersNote: 'Sağlayıcılar yalnızca veridir — kod asla çalıştırılmaz.', localOnly: 'Bu cihazda', resumeFrom: 'Buradan devam et', watchProviders: 'Nereden izlenir (yasal)', noAudioTracks: 'Başka ses parçası yok', liveSync: 'Canlı eşitleme', savedCatalog: 'Kayıtlı katalog' },
+  ru: { home: 'Главная', movies: 'Фильмы', series: 'Сериалы', other: 'Другое', discover: 'Обзор', archive: 'Архив', watchlist: 'Смотреть позже', history: 'История', settings: 'Настройки', admin: 'Админ', searchPh: 'Поиск фильмов…', play: 'Смотреть', details: 'Подробнее', favorite: 'В избранное', download: 'Скачать', retry: 'Повторить', openSource: 'Открыть источник', cancel: 'Отмена', connect: 'Подключить', trending: 'В тренде', allTitles: 'Все названия', noResults: 'Ничего не найдено.', loadMore: 'Загрузить ещё', continueWatching: 'Продолжить просмотр', providers: 'Провайдеры и Mega Repo', source: 'Источник', sortRating: 'По рейтингу', sortYear: 'По году', sortName: 'По названию', sortNewest: 'Сначала новые', language: 'Язык', accentTheme: 'Акцентная тема', density: 'Плотность карточек', densityComfort: 'Комфортно', densityCompact: 'Компактно', showHero: 'Показывать баннер', autoNext: 'Автовоспроизведение следующей серии', settingsHint: 'Настройки хранятся только на этом устройстве.', titles: 'Названия', upload: 'Загрузка', repos: 'Репозитории', megaRepo: 'Mega Repo', security: 'Безопасность', pinSetupText: 'Установите PIN администратора впервые (минимум 4 цифры, не 1234/0000).', pinUnlockText: 'Введите PIN, чтобы открыть админ-панель.', pinPh: 'PIN', pinPh2: 'PIN ещё раз', setPin: 'Установить PIN', unlock: 'Разблокировать', changePin: 'Сменить PIN', lockNow: 'Заблокировать', wipeData: 'Стереть все локальные данные', securityNote: 'PIN хранится только как PBKDF2-хэш. 5 неверных попыток блокируют админ-панель на 15 минут. Сеанс сам блокируется после 30 минут бездействия.', addTitle: 'Добавить название', fName: 'Название *', fGenre: 'Жанр', fYear: 'Год', fLang: 'Язык', fVideo: 'Ссылка на видео (http/https)', fPoster: 'Ссылка на постер (необязательно)', fDesc: 'Описание', uploadText: 'Загрузите своё видео / постер / субтитры — хранится только на этом устройстве. Загружайте только свой или лицензированный контент.', videoFile: 'Видеофайл (video/*, макс. 200 МБ)', posterFile: 'Изображение постера (image/*)', subFile: 'Субтитры (.srt / .vtt)', saveUpload: 'Сохранить загрузку', repoUrl: 'URL репозитория (repo.json)', addRepo: 'Добавить репозиторий', jsonImport: 'Импорт JSON вставкой (макс. 500)', importJson: 'Импортировать', syncNow: 'Синхронизировать', footerNote: 'Только бесплатный контент, общественное достояние и авторизованные источники — без пиратства.', footerFine: 'Библиотека и настройки хранятся в браузере этого устройства.', tmdbKeyPh: 'Ключ API TMDb (необязательно)', tmdbNotConfigured: 'TMDb ещё не подключён — введите бесплатный ключ API выше. Ключ живёт только в памяти этой сессии и нигде не сохраняется.', loading: 'Загрузка…', loadError: 'Видео не загрузилось — бывает при медленной сети или занятом сервере. Попробуйте ещё раз или откройте ссылку источника напрямую.', syncOk: 'Mega Repo синхронизирован', syncFail: 'Живая синхронизация не удалась — работает сохранённый каталог', bakedCatalog: 'Сохранённый каталог', addedWatch: 'Добавлено в «Смотреть позже»', removedWatch: 'Удалено из «Смотреть позже»', addedFav: 'Добавлено в избранное', removedFav: 'Удалено из избранного', pinSet: 'PIN установлен', pinWrong: 'Неверный PIN', pinWeak: 'Слабый PIN — выберите другой', pinMismatch: 'PIN не совпадают', pinChanged: 'PIN изменён', lockedOut: 'Слишком много неверных PIN — заблокировано на 15 минут', unlocked: 'Админ-панель разблокирована', importOk: 'Импорт завершён', importFail: 'Ошибка импорта — проверьте JSON', repoAdded: 'Репозиторий добавлен', repoRemoved: 'Репозиторий удалён', syncing: 'Синхронизация…', downloaded: 'Загрузка завершена', dlFailed: 'Ошибка загрузки', nextEp: 'Следующая серия', quality: 'Качество', speed: 'Скорость', subs: 'Субтитры', audio: 'Аудио', noSubs: 'Нет субтитров', subLoaded: 'Субтитры загружены', uploadSaved: 'Загрузка сохранена', titleSaved: 'Название сохранено', titleDeleted: 'Название удалено', confirmDelete: 'Удалить?', episodes: 'Серии', season: 'Серия', noKey: 'Для обзора нужен ключ', searching: 'Поиск…', archiveNote: 'Фильмы общественного достояния из Internet Archive — 29 657 настоящих фильмов.', providersNote: 'Провайдеры — только данные, код никогда не выполняется.', localOnly: 'На этом устройстве', resumeFrom: 'Продолжить отсюда', watchProviders: 'Где смотреть (легально)', noAudioTracks: 'Нет других аудиодорожек', liveSync: 'Живая синхронизация', savedCatalog: 'Сохранённый каталог' }
+};
+function t(key) { const lang = S.settings.lang; const d = I18N[lang] || I18N.bn; return d[key] || I18N.en[key] || key; }
+function applyI18n() {
+  document.documentElement.lang = S.settings.lang;
+  $$('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  $$('[data-i18n-ph]').forEach(el => { el.setAttribute('placeholder', t(el.dataset.i18nPh)); });
+  document.title = 'সিনেমাঘর — Cinema Ghor';
+}
+
+/* ---------------- settings & storage ---------------- */
+const THEMES = [['gold', '#e8b64c'], ['crimson', '#ff4d6d'], ['emerald', '#2dd4a7'], ['sapphire', '#5b8cff'], ['violet', '#a78bfa'], ['rose', '#f472b6']];
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem('cg_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('cg_' + k, JSON.stringify(v)); } catch (e) { /* storage full — ignore */ } },
+  del(k) { try { localStorage.removeItem('cg_' + k); } catch (e) {} }
+};
+const S = {
+  settings: Object.assign({ lang: 'bn', theme: 'gold', density: 'comfortable', hero: true, autoNext: true }, LS.get('settings', {})),
+  tab: 'home', query: '', filters: { genre: '', lang: '', year: '', provider: '', sort: 'rating' },
+  catalog: [], iaItems: [], iaPage: 0, iaTotal: 0, iaLoading: false, iaDone: false, iaQuery: '',
+  providers: [], syncLog: [], syncState: 'saved',
+  watchlist: new Set(LS.get('watchlist', [])), favorites: new Set(LS.get('favorites', [])),
+  history: LS.get('history', []), progress: LS.get('progress', {}),
+  customTitles: LS.get('titles', []), customRepos: LS.get('repos', []),
+  tmdbKey: '', tmdbTrending: [],
+  heroIdx: 0, heroTimer: null, gridShown: 48,
+  currentItem: null, currentEp: null, detailItem: null
+};
+function saveSettings() { LS.set('settings', S.settings); }
+function applySettings() {
+  document.documentElement.dataset.theme = S.settings.theme;
+  document.documentElement.dataset.density = S.settings.density;
+  $('#hero').style.display = S.settings.hero ? '' : 'none';
+  applyI18n();
+}
+
+/* IndexedDB for uploads (video/poster blobs) */
+const IDB = {
+  db: null,
+  open() {
+    return new Promise((res, rej) => {
+      if (this.db) return res(this.db);
+      const rq = indexedDB.open('cg_uploads', 1);
+      rq.onupgradeneeded = () => { rq.result.createObjectStore('files', { keyPath: 'id' }); };
+      rq.onsuccess = () => { this.db = rq.result; res(this.db); };
+      rq.onerror = () => rej(rq.error);
+    });
+  },
+  async put(rec) { const db = await this.open(); return new Promise((res, rej) => { const tx = db.transaction('files', 'readwrite'); tx.objectStore('files').put(rec); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); },
+  async all() { const db = await this.open(); return new Promise((res, rej) => { const rq = db.transaction('files').objectStore('files').getAll(); rq.onsuccess = () => res(rq.result || []); rq.onerror = () => rej(rq.error); }); },
+  async del(id) { const db = await this.open(); return new Promise((res, rej) => { const tx = db.transaction('files', 'readwrite'); tx.objectStore('files').delete(id); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); },
+  async clear() { const db = await this.open(); return new Promise((res, rej) => { const tx = db.transaction('files', 'readwrite'); tx.objectStore('files').clear(); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); }
+};
+
+/* ---------------- URL allowlist & validation ---------------- */
+const VIDEO_HOSTS = ['archive.org', 'media.w3.org', 'vjs.zencdn.net', 'interactive-examples.mdn.mozilla.net', 'download.blender.org'];
+function isAllowedVideoUrl(u) {
+  try {
+    const url = new URL(u, location.href);
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') return false;
+    if (url.protocol === 'http:' && location.protocol === 'https:') return false; // no mixed content
+    if (url.hostname === location.hostname) return true; // same-origin relative assets
+    const host = url.hostname.toLowerCase();
+    if (VIDEO_HOSTS.includes(host)) return true;
+    if (host.endsWith('.archive.org') || host.endsWith('.w3.org') || host.endsWith('.blender.org')) return true;
+    return false;
+  } catch (e) { return false; }
+}
+function isAllowedImageUrl(u) {
+  try {
+    const url = new URL(u, location.href);
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') return false;
+    return true; // posters: any https image host is fine for <img>
+  } catch (e) { return false; }
+}
+const DEMO_RE = /sample|trailer|demo|test\s*clip|teaser/i;
+function isRealFilm(item) { return item && item.name && !DEMO_RE.test(item.name); }
+function dedupe(items) {
+  const seen = new Set(); const out = [];
+  for (const it of items) {
+    const k = norm(it.name) + '|' + (it.year || '');
+    if (seen.has(k)) continue; seen.add(k); out.push(it);
+  }
+  return out;
+}
+function iaIdFromUrl(u) { const m = String(u || '').match(/archive\.org\/download\/([^\/]+)\//); return m ? decodeURIComponent(m[1]) : null; }
+function posterFor(item) {
+  if (item.poster && isAllowedImageUrl(item.poster)) return item.poster;
+  const id = item.iaId || iaIdFromUrl(item.videoUrl);
+  if (id) return 'https://archive.org/services/img/' + encodeURIComponent(id);
+  return null;
+}
+
+/* ---------------- catalog ---------------- */
+function feedItemToTitle(m, i, providerId) {
+  return {
+    id: 'feed-' + providerId + '-' + i,
+    name: m.name, kind: m.kind === 'series' ? 'series' : (m.kind === 'other' ? 'other' : 'movie'),
+    genre: m.genre || '', year: m.year || null, language: m.language || '',
+    description: m.description || '', rating: typeof m.rating === 'number' ? m.rating : null,
+    videoUrl: m.videoUrl || '', poster: m.poster || null,
+    provider: providerId, providerName: providerName(providerId),
+    iaId: iaIdFromUrl(m.videoUrl)
+  };
+}
+function providerName(id) {
+  const p = S.providers.find(x => x.id === id);
+  return p ? p.name : id;
+}
+async function loadBakedCatalog() {
+  try {
+    const feed = await fetchJSON('data/feed.json', 5000);
+    const items = (feed.movies || []).filter(isRealFilm).map((m, i) => feedItemToTitle(m, i, 'cinemaghar-feed'));
+    S.catalog = dedupe(items);
+  } catch (e) {
+    S.catalog = [];
+    logSync('feed.json load failed: ' + e.message, 'warn');
+  }
+  // user-added titles + uploads are merged in refreshLibrary()
+  refreshLibrary();
+}
+function refreshLibrary() {
+  const uploads = S.uploadItems || [];
+  const base = S.catalog.filter(x => !x.local);
+  S.library = dedupe([...S.customTitles, ...uploads, ...base]);
+  buildFilterOptions();
+  renderAll();
+}
+
+/* ---------------- Mega Repo & providers ---------------- */
+const BAKED_REPO_URL = 'data/mega-repo/repo.json';
+const LIVE_REPO_URL = 'https://raw.githubusercontent.com/anxietyovrof-code/cinemaghar/main/repo.json';
+function logSync(msg, kind) {
+  const entry = { time: new Date().toLocaleTimeString(), msg, kind: kind || 'info' };
+  S.syncLog.unshift(entry); if (S.syncLog.length > 60) S.syncLog.pop();
+  renderSyncLog();
+}
+function renderSyncLog() {
+  const log = $('#syncLog'); if (!log) return;
+  log.textContent = '';
+  for (const e of S.syncLog.slice(0, 12)) {
+    log.append(h('div', { text: '[' + e.time + '] ' + e.msg }));
+  }
+  const mega = $('#megaLog'); if (mega) { mega.textContent = ''; for (const e of S.syncLog.slice(0, 20)) mega.append(h('div', { text: '[' + e.time + '] ' + e.msg })); }
+}
+function defaultProviders() {
+  return [
+    { id: 'archive-org', name: 'Internet Archive — Public Domain Films', type: 'playback', cost: 'free', status: 'stable', enabled: true, health: 'unknown', description: 'Full-length public-domain classic films. Direct MP4 playback, free, no key needed.', source: 'baked' },
+    { id: 'blender-open-movies', name: 'Blender Open Movies', type: 'playback', cost: 'free', status: 'stable', enabled: true, health: 'unknown', description: 'Open movies from Blender Foundation and Blender Studio (CC-BY). Direct MP4 playback, free.', source: 'baked' },
+    { id: 'cinemaghar-feed', name: 'Cinema Ghor Free Movie Feed', type: 'playback', cost: 'free', status: 'stable', enabled: true, health: 'unknown', description: 'The built-in feed of real full films (Blender open movies, public-domain classics).', source: 'baked' },
+    { id: 'youtube-official', name: 'YouTube Official Embeds', type: 'embed', cost: 'free', status: 'stable', enabled: true, health: 'unknown', description: 'Official YouTube embeds only — trailers and public videos from official channels.', source: 'baked' },
+    { id: 'tmdb-discover', name: 'TMDb Discover', type: 'metadata', cost: 'free', status: 'stable', enabled: true, health: 'needs_key', description: 'Worldwide metadata: trending, search, cast, ratings. Needs a free TMDb API key.', source: 'baked' },
+    { id: 'watch-providers', name: 'Legal Watch Providers (Link-Out)', type: 'link-out', cost: 'subscription', status: 'stable', enabled: true, health: 'needs_key', description: 'Where to legally watch a title. Link-out only. Needs a free TMDb API key.', source: 'baked' },
+    { id: 'user-uploads', name: 'My Uploads — Own & Licensed Content', type: 'playback', cost: 'free', status: 'stable', enabled: true, health: 'ok', description: 'Your own uploaded and licensed videos, added through the admin panel.', source: 'baked' }
+  ];
+}
+async function loadBakedProviders() {
+  try {
+    const plugins = await fetchJSON('data/mega-repo/plugins.json', 5000);
+    const saved = LS.get('providerEnabled', {});
+    S.providers = (plugins.plugins || []).map(p => ({
+      id: p.id, name: p.name, type: p.type, cost: p.cost, status: p.status,
+      enabled: saved[p.id] !== false,
+      health: p.requiresApiKey ? 'needs_key' : 'unknown',
+      description: p.description || '', source: 'baked', manifest: p
+    }));
+    if (!S.providers.length) throw new Error('empty plugins.json');
+  } catch (e) {
+    S.providers = defaultProviders();
+    logSync('baked plugins.json unavailable — using built-in provider list', 'warn');
+  }
+  renderProviders();
+}
+function saveProviderEnabled() {
+  const m = {}; for (const p of S.providers) m[p.id] = p.enabled;
+  LS.set('providerEnabled', m);
+}
+async function checkHealth(p) {
+  const urls = {
+    'archive-org': 'https://archive.org/',
+    'blender-open-movies': 'https://download.blender.org/',
+    'cinemaghar-feed': 'https://raw.githubusercontent.com/anxietyovrof-code/cinemaghar/main/sample-repo.json',
+    'youtube-official': 'https://www.youtube.com/oembed',
+    'tmdb-discover': 'https://api.themoviedb.org/3/configuration',
+    'watch-providers': 'https://api.themoviedb.org/3/configuration',
+    'user-uploads': null
+  };
+  if (!urls[p.id]) { p.health = 'ok'; return; }
+  if (p.id === 'tmdb-discover' || p.id === 'watch-providers') { p.health = S.tmdbKey ? 'unknown' : 'needs_key'; return; }
+  try {
+    const c = new AbortController(); const id = setTimeout(() => c.abort(), 6000);
+    const r = await fetch(urls[p.id], { method: 'HEAD', signal: c.signal, mode: 'no-cors' }).catch(() => null);
+    clearTimeout(id);
+    p.health = 'ok';
+  } catch (e) { p.health = 'unknown'; }
+}
+async function syncMegaRepo(live) {
+  logSync(t('syncing'), 'info');
+  $('#syncPill').textContent = t('syncing');
+  let usedLive = false;
+  if (live !== false) {
+    try {
+      const repo = await fetchJSON(LIVE_REPO_URL, 8000);
+      const listUrl = (repo.pluginLists || [])[0];
+      if (listUrl) {
+        const plugins = await fetchJSON(listUrl, 8000);
+        if (plugins.plugins && plugins.plugins.length) {
+          const saved = LS.get('providerEnabled', {});
+          const liveProviders = plugins.plugins.map(p => ({
+            id: p.id, name: p.name, type: p.type, cost: p.cost, status: p.status,
+            enabled: saved[p.id] !== false,
+            health: p.requiresApiKey ? 'needs_key' : 'unknown',
+            description: p.description || '', source: 'live', manifest: p
+          }));
+          // keep custom-repo providers
+          const custom = S.providers.filter(p => p.source === 'custom');
+          S.providers = [...liveProviders, ...custom];
+          usedLive = true;
+          logSync(t('syncOk') + ' — ' + liveProviders.length + ' providers', 'ok');
+        }
+      }
+    } catch (e) {
+      logSync('live sync failed (' + e.message + ') — keeping saved catalog', 'warn');
+    }
+  }
+  S.syncState = usedLive ? 'live' : 'saved';
+  saveProviderEnabled();
+  renderProviders(); renderSyncPill();
+  for (const p of S.providers) checkHealth(p).then(renderProviders);
+  // refresh feed from live source if available
+  try {
+    const feed = await fetchJSON('https://raw.githubusercontent.com/anxietyovrof-code/cinemaghar/main/sample-repo.json', 8000);
+    const items = (feed.movies || []).filter(isRealFilm).map((m, i) => feedItemToTitle(m, i, 'cinemaghar-feed'));
+    S.catalog = dedupe(items);
+    refreshLibrary();
+    if (usedLive) logSync('feed refreshed — ' + S.catalog.length + ' real films', 'ok');
+  } catch (e) { /* keep baked feed */ }
+  renderSyncPill();
+}
+function renderSyncPill() {
+  const pill = $('#syncPill'); if (!pill) return;
+  if (S.syncState === 'live') { pill.textContent = '● ' + t('liveSync') + ' · ' + S.library.length + ' ' + t('allTitles').toLowerCase(); pill.className = 'sync-pill ok'; }
+  else { pill.textContent = '● ' + t('savedCatalog') + ' · ' + S.library.length + ' ' + t('allTitles').toLowerCase(); pill.className = 'sync-pill warn'; }
+}
+function renderProviders() {
+  const wrap = $('#providers'); if (!wrap) return;
+  wrap.textContent = '';
+  for (const p of S.providers) {
+    const card = h('div', { class: 'provider' });
+    card.append(h('h3', { text: p.name }));
+    card.append(h('p', { text: p.description }));
+    const row = h('div', { class: 'row-line' });
+    const healthTxt = p.health === 'ok' ? '● Connected' : p.health === 'needs_key' ? '● Needs key' : p.enabled ? '● On' : '○ Off';
+    row.append(h('span', { class: 'pill ' + (p.health === 'ok' ? 'ok' : p.health === 'needs_key' ? 'warn' : p.enabled ? 'ok' : 'off'), text: healthTxt + ' · ' + p.type }));
+    const sw = h('input', { class: 'switch', type: 'checkbox', role: 'switch', 'aria-label': p.name });
+    sw.checked = p.enabled;
+    sw.addEventListener('change', () => { p.enabled = sw.checked; saveProviderEnabled(); renderProviders(); renderAll(); });
+    row.append(sw);
+    card.append(row);
+    wrap.append(card);
+  }
+  const mega = $('#megaProviders'); if (mega) { mega.textContent = ''; for (const p of S.providers) mega.append(h('div', { class: 'admin-item' }, h('span', { text: p.name + ' — ' + p.type }), h('span', { class: 'pill ' + (p.enabled ? 'ok' : 'off'), text: p.enabled ? 'On' : 'Off' }))); }
+  const ms = $('#megaStatus'); if (ms) ms.textContent = t('providersNote') + ' ' + (S.syncState === 'live' ? t('liveSync') : t('savedCatalog')) + '.';
+}
+
+/* ---------------- Internet Archive ---------------- */
+const IA_SEARCH = 'https://archive.org/advancedsearch.php';
+const IA_META = 'https://archive.org/metadata/';
+function iaQuery(q, page) {
+  const params = new URLSearchParams();
+  params.set('q', q ? 'collection:(feature_films) AND mediatype:(movies) AND title:(' + q + ')' : 'collection:(feature_films) AND mediatype:(movies)');
+  params.set('fl[]', 'identifier'); params.append('fl[]', 'title'); params.append('fl[]', 'year'); params.append('fl[]', 'description'); params.append('fl[]', 'creator');
+  params.set('rows', '48'); params.set('page', String(page)); params.set('output', 'json');
+  return IA_SEARCH + '?' + params.toString();
+}
+async function loadIaPage(page, query) {
+  if (S.iaLoading || S.iaDone) return;
+  S.iaLoading = true;
+  try {
+    const data = await fetchJSON(iaQuery(query || '', page), 12000);
+    const docs = (data.response && data.response.docs) || [];
+    S.iaTotal = (data.response && data.response.numFound) || 0;
+    const items = docs.map(d => ({
+      id: 'ia-' + d.identifier, name: d.title, kind: 'movie',
+      genre: '', year: d.year ? parseInt(d.year, 10) : null, language: '',
+      description: (d.description || '').slice(0, 500), rating: null,
+      videoUrl: '', poster: 'https://archive.org/services/img/' + encodeURIComponent(d.identifier),
+      provider: 'archive-org', providerName: 'Internet Archive — Public Domain Films',
+      iaId: d.identifier
+    }));
+    S.iaItems = page === 1 ? items : dedupe([...S.iaItems, ...items]);
+    S.iaPage = page;
+    if (docs.length < 48 || S.iaItems.length >= S.iaTotal) S.iaDone = true;
+    if (S.tab === 'archive') renderArchiveGrid(); else renderGrid();
+  } catch (e) {
+    logSync('Archive load failed: ' + e.message, 'warn');
+  } finally { S.iaLoading = false; }
+}
+/* Resolve the smallest playable MP4 for an IA item (512kb derivative first). */
+async function resolveIaCandidates(iaId) {
+  const meta = await fetchJSON(IA_META + encodeURIComponent(iaId), 12000);
+  const files = (meta.files || []).filter(f => {
+    if (!f.name || !/\.mp4$/i.test(f.name)) return false;
+    if (/_djvu|_text|_jp2|_scandata|_files\.xml/i.test(f.name)) return false;
+    if (f.format && !/h\.264|MPEG-4/i.test(f.format)) return false;
+    return true;
+  });
+  if (!files.length) return [];
+  files.sort((a, b) => {
+    const a512 = /512kb/i.test(a.name) ? 0 : 1, b512 = /512kb/i.test(b.name) ? 0 : 1;
+    if (a512 !== b512) return a512 - b512;
+    return (a.size || 0) - (b.size || 0);
+  });
+  return files.map(f => {
+    const m = f.name.match(/(\d{3,4})p/i);
+    const label = /512kb/i.test(f.name) ? '512kb · ' + fmtMB(f.size) : (m ? m[1] + 'p · ' + fmtMB(f.size) : fmtMB(f.size));
+    return { label, url: 'https://archive.org/download/' + encodeURIComponent(iaId) + '/' + encodeURIComponent(f.name).replace(/%2F/g, '/'), size: f.size || 0 };
+  });
+}
+async function resolveCandidates(item) {
+  if (item.localBlobUrl) return [{ label: 'Local · ' + fmtMB(item.localSize || 0), url: item.localBlobUrl, size: item.localSize || 0 }];
+  if (item.youtubeId) return [];
+  if (item.iaId) {
+    const c = await resolveIaCandidates(item.iaId);
+    if (c.length) return c;
+    if (item.videoUrl && isAllowedVideoUrl(item.videoUrl)) return [{ label: 'Original', url: item.videoUrl, size: 0 }];
+    return [];
+  }
+  if (item.videoUrl && isAllowedVideoUrl(item.videoUrl)) return [{ label: 'Original', url: item.videoUrl, size: 0 }];
+  return [];
+}
+
+/* ---------------- rendering ---------------- */
+function providerEnabled(id) { const p = S.providers.find(x => x.id === id); return !p || p.enabled; }
+function visibleLibrary() {
+  return S.library.filter(it => providerEnabled(it.provider));
+}
+function filteredItems() {
+  let items = visibleLibrary();
+  const q = norm(S.query);
+  if (q) items = items.filter(it => norm(it.name).includes(q) || norm(it.description).includes(q) || norm(it.genre).includes(q));
+  const f = S.filters;
+  if (f.genre) items = items.filter(it => it.genre === f.genre);
+  if (f.lang) items = items.filter(it => it.language === f.lang);
+  if (f.year) items = items.filter(it => String(it.year) === f.year);
+  if (f.provider) items = items.filter(it => it.provider === f.provider);
+  if (S.tab === 'movies') items = items.filter(it => it.kind === 'movie');
+  if (S.tab === 'series') items = items.filter(it => it.kind === 'series');
+  if (S.tab === 'other') items = items.filter(it => it.kind === 'other');
+  if (S.tab === 'watchlist') items = items.filter(it => S.watchlist.has(it.id));
+  if (S.tab === 'history') { const ids = S.history.slice().reverse(); items = ids.map(id => items.find(x => x.id === id)).filter(Boolean); }
+  const s = f.sort;
+  items = items.slice();
+  if (s === 'rating') items.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+  else if (s === 'year') items.sort((a, b) => (b.year || 0) - (a.year || 0));
+  else if (s === 'name') items.sort((a, b) => a.name.localeCompare(b.name));
+  else if (s === 'newest') items.sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0));
+  return items;
+}
+function cardEl(item, opts) {
+  const card = h('div', { class: 'card', role: 'button', tabindex: '0', onclick: () => openDetail(item) });
+  card.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openDetail(item); } });
+  const poster = h('div', { class: 'card-poster' });
+  const p = posterFor(item);
+  if (p) {
+    const img = h('img', { src: p, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' });
+    img.addEventListener('error', () => { poster.textContent = ''; poster.append(h('span', { class: 'ph-title', text: item.name })); });
+    poster.append(img);
+  } else poster.append(h('span', { class: 'ph-title', text: item.name }));
+  poster.append(h('span', { class: 'card-badge', text: (item.kind === 'series' ? t('series') : item.kind === 'other' ? t('other') : t('movies')) + (item.providerName ? ' · ' + item.providerName.split(' — ')[0] : '') }));
+  if (item.rating) poster.append(h('span', { class: 'card-rating', text: '★ ' + item.rating.toFixed(1) }));
+  const prog = S.progress[item.id];
+  if (prog && prog.frac > 0.02 && prog.frac < 0.95) {
+    const bar = h('div', { class: 'card-progress' }); bar.append(h('i', {})); bar.firstChild.style.width = Math.round(prog.frac * 100) + '%';
+    poster.append(bar);
+    poster.append(h('span', { class: 'continue-badge', text: t('resumeFrom') + ' · ' + fmtTime(prog.t) }));
+  }
+  card.append(poster);
+  const body = h('div', { class: 'card-body' });
+  body.append(h('p', { class: 'card-name', text: item.name }));
+  body.append(h('p', { class: 'card-sub', text: [item.year || '', item.genre || '', item.language || ''].filter(Boolean).join(' · ') || ' ' }));
+  card.append(body);
+  const acts = h('div', { class: 'card-actions' });
+  const wBtn = h('button', { class: 'icon-btn', type: 'button', 'aria-label': t('watchlist'), text: S.watchlist.has(item.id) ? '✓' : '+' });
+  wBtn.addEventListener('click', ev => { ev.stopPropagation(); toggleWatchlist(item); wBtn.textContent = S.watchlist.has(item.id) ? '✓' : '+'; });
+  const fBtn = h('button', { class: 'icon-btn', type: 'button', 'aria-label': t('favorite'), text: S.favorites.has(item.id) ? '♥' : '♡' });
+  fBtn.addEventListener('click', ev => { ev.stopPropagation(); toggleFavorite(item); fBtn.textContent = S.favorites.has(item.id) ? '♥' : '♡'; });
+  acts.append(wBtn, fBtn);
+  card.append(acts);
+  return card;
+}
+function renderGrid() {
+  const grid = $('#grid'); const empty = $('#gridEmpty');
+  const items = filteredItems();
+  grid.textContent = '';
+  const shown = items.slice(0, S.gridShown);
+  for (const it of shown) grid.append(cardEl(it));
+  let iaShown = [];
+  if (S.query && S.iaQuery === S.query && S.iaItems.length) {
+    const localIds = new Set(shown.map(x => x.id));
+    iaShown = S.iaItems.filter(x => !localIds.has(x.id)).slice(0, 24);
+    if (iaShown.length) {
+      grid.append(h('h3', { text: t('archive') + ' — ' + t('searching').replace('…', ''), style: 'grid-column:1/-1;margin:.6rem 0 0' }));
+      for (const it of iaShown) grid.append(cardEl(it));
+    }
+  }
+  empty.hidden = items.length > 0 || iaShown.length > 0;
+  $('#loadMore').style.display = items.length > S.gridShown ? '' : 'none';
+  $('#gridTitle').textContent = S.tab === 'watchlist' ? t('watchlist') : S.tab === 'history' ? t('history') : S.tab === 'movies' ? t('movies') : S.tab === 'series' ? t('series') : S.tab === 'other' ? t('other') : t('allTitles');
+}
+function renderContinue() {
+  const sec = $('#continueSec'); const row = $('#continueRow');
+  const items = visibleLibrary().filter(it => { const p = S.progress[it.id]; return p && p.frac > 0.02 && p.frac < 0.95; });
+  sec.hidden = !items.length;
+  row.textContent = '';
+  for (const it of items.slice(0, 12)) row.append(cardEl(it));
+}
+function renderTrending() {
+  const row = $('#trendingRow'); row.textContent = '';
+  const items = visibleLibrary().slice().sort((a, b) => (b.rating || 0) - (a.rating || 0)).slice(0, 14);
+  for (const it of items) row.append(cardEl(it));
+}
+function buildFilterOptions() {
+  const lib = visibleLibrary();
+  const genres = [...new Set(lib.map(x => x.genre).filter(Boolean))].sort();
+  const langs = [...new Set(lib.map(x => x.language).filter(Boolean))].sort();
+  const years = [...new Set(lib.map(x => x.year).filter(Boolean))].sort((a, b) => b - a);
+  const fill = (sel, list, allLabel) => {
+    const el = $(sel); const cur = el.value;
+    el.textContent = '';
+    el.append(h('option', { value: '', text: allLabel }));
+    for (const v of list) el.append(h('option', { value: String(v), text: String(v) }));
+    el.value = list.includes(cur) || cur === '' ? cur : '';
+  };
+  fill('#filterGenre', genres, '— ' + t('movies') + ' · Genre —');
+  fill('#filterLang', langs, '— Language —');
+  fill('#filterYear', years, '— Year —');
+  const provSel = $('#filterProvider'); const provCur = provSel.value;
+  provSel.textContent = ''; provSel.append(h('option', { value: '', text: '— Provider —' }));
+  for (const p of S.providers) if (p.enabled) provSel.append(h('option', { value: p.id, text: p.name }));
+  provSel.value = provCur || '';
+}
+
+/* hero */
+function heroItems() {
+  return visibleLibrary().filter(it => posterFor(it)).slice(0, 5);
+}
+function renderHero() {
+  const items = heroItems();
+  const hero = $('#hero');
+  if (!items.length || !S.settings.hero) { hero.style.display = 'none'; return; }
+  hero.style.display = '';
+  const it = items[S.heroIdx % items.length];
+  const img = $('#heroImg');
+  img.src = posterFor(it) || '';
+  img.alt = it.name;
+  $('#heroKicker').textContent = (it.providerName || '') + (it.rating ? ' · ★ ' + it.rating.toFixed(1) : '');
+  $('#heroTitle').textContent = it.name;
+  $('#heroMeta').textContent = [it.year || '', it.genre || '', it.language || '', it.kind === 'series' ? t('series') : t('movies')].filter(Boolean).join(' · ');
+  $('#heroDesc').textContent = it.description || '';
+  $('#heroPlay').onclick = () => openPlayer(it);
+  $('#heroInfo').onclick = () => openDetail(it);
+  $('#heroWatch').onclick = () => toggleWatchlist(it);
+  const dots = $('#heroDots'); dots.textContent = '';
+  items.forEach((_, i) => {
+    const d = h('button', { type: 'button', class: i === S.heroIdx % items.length ? 'active' : '', 'aria-label': 'Slide ' + (i + 1) });
+    d.addEventListener('click', () => { S.heroIdx = i; renderHero(); restartHeroTimer(); });
+    dots.append(d);
+  });
+}
+function restartHeroTimer() {
+  clearInterval(S.heroTimer);
+  if (!S.settings.hero) return;
+  S.heroTimer = setInterval(() => { S.heroIdx++; renderHero(); }, 6000);
+}
+
+/* archive grid */
+function renderArchiveGrid() {
+  if (S.tab !== 'archive') return;
+  const grid = $('#grid'); const empty = $('#gridEmpty');
+  grid.textContent = '';
+  for (const it of S.iaItems) grid.append(cardEl(it));
+  empty.hidden = S.iaItems.length > 0;
+  $('#gridTitle').textContent = t('archive') + (S.iaTotal ? ' · ' + S.iaTotal.toLocaleString() : '');
+  $('#loadMore').style.display = S.iaDone ? 'none' : '';
+  renderSyncPill();
+}
+
+/* detail */
+function openDetail(item) {
+  S.detailItem = item;
+  const m = $('#detailModal');
+  $('#detailTitle').textContent = item.name;
+  const poster = posterFor(item);
+  const img = $('#detailPoster');
+  if (poster) { img.src = poster; img.style.display = ''; } else { img.style.display = 'none'; }
+  $('#detailMeta').textContent = [item.year || '', item.genre || '', item.language || '', item.kind === 'series' ? t('series') : item.kind === 'other' ? t('other') : t('movies'), item.rating ? '★ ' + item.rating.toFixed(1) : '', item.providerName || ''].filter(Boolean).join(' · ');
+  $('#detailDesc').textContent = item.description || '';
+  $('#detailPlay').onclick = () => { closeModal('detailModal'); openPlayer(item); };
+  $('#detailWatch').onclick = () => toggleWatchlist(item);
+  $('#detailFav').onclick = () => toggleFavorite(item);
+  $('#detailDl').onclick = () => startDownload(item);
+  const src = $('#detailSource');
+  src.textContent = item.videoUrl || item.providerName || '';
+  src.href = item.videoUrl && isAllowedVideoUrl(item.videoUrl) ? item.videoUrl : '#';
+  const prov = $('#detailProviders');
+  prov.textContent = '';
+  prov.append(h('span', { text: t('providers') + ': ' + (item.providerName || item.provider || '') + ' · ' + t('localOnly') }));
+  const eps = $('#detailEpisodes');
+  if (item.episodes && item.episodes.length) {
+    eps.hidden = false; eps.textContent = '';
+    eps.append(h('h3', { text: t('episodes') + ' (' + item.episodes.length + ')' }));
+    item.episodes.forEach((ep, i) => {
+      const b = h('button', { class: 'episode', type: 'button' });
+      if (ep.poster) b.append(h('img', { src: ep.poster, alt: '', loading: 'lazy' }));
+      const tx = h('div', {});
+      tx.append(h('div', { class: 'ep-n', text: t('season') + ' ' + (i + 1) }));
+      tx.append(h('div', { class: 'ep-t', text: ep.title }));
+      if (ep.note) tx.append(h('div', { class: 'ep-note', text: ep.note }));
+      b.append(tx);
+      b.addEventListener('click', () => { closeModal('detailModal'); openPlayer(item, { episodeIndex: i }); });
+      eps.append(b);
+    });
+  } else eps.hidden = true;
+  m.hidden = false;
+  document.body.style.overflow = 'hidden';
+  if (S.tmdbKey && (item.tmdbId || item.name)) loadWatchProviders(item);
+}
+async function loadWatchProviders(item) {
+  if (!item.tmdbId) return;
+  try {
+    const data = await fetchJSON('https://api.themoviedb.org/3/movie/' + item.tmdbId + '/watch/providers?api_key=' + encodeURIComponent(S.tmdbKey), 8000);
+    const prov = $('#detailProviders'); if (!prov || S.detailItem !== item) return;
+    const regions = data.results || {};
+    const r = regions.BD || regions.US || Object.values(regions)[0];
+    if (!r) return;
+    prov.append(h('div', { text: t('watchProviders') + ': ' + (r.flatrate || []).map(x => x.provider_name).join(', ') + (r.link ? ' — ' + r.link : '') }));
+  } catch (e) { /* optional */ }
+}
+
+/* watchlist / favorites / history */
+function toggleWatchlist(item) {
+  if (S.watchlist.has(item.id)) { S.watchlist.delete(item.id); toast(t('removedWatch')); }
+  else { S.watchlist.add(item.id); toast(t('addedWatch')); }
+  LS.set('watchlist', [...S.watchlist]); renderAll();
+}
+function toggleFavorite(item) {
+  if (S.favorites.has(item.id)) { S.favorites.delete(item.id); toast(t('removedFav')); }
+  else { S.favorites.add(item.id); toast(t('addedFav')); }
+  LS.set('favorites', [...S.favorites]); renderAll();
+}
+function recordHistory(item) {
+  S.history = [item.id, ...S.history.filter(x => x !== item.id)].slice(0, 100);
+  LS.set('history', S.history);
+}
+function saveProgress(item, time, dur) {
+  if (!dur || dur <= 0) return;
+  S.progress[item.id] = { t: Math.floor(time), d: Math.floor(dur), frac: time / dur };
+  LS.set('progress', S.progress);
+}
+
+function renderAll() {
+  renderHero(); renderContinue(); renderTrending();
+  if (S.tab === 'archive') renderArchiveGrid(); else renderGrid();
+  renderSyncPill();
+}
+function setTab(tab) {
+  S.tab = tab; S.gridShown = 48;
+  $$('#tabs .tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  const disc = $('#discoverSec');
+  disc.hidden = tab !== 'discover';
+  $('#trendingSec').style.display = (tab === 'home' || tab === 'movies' || tab === 'series' || tab === 'other') ? '' : 'none';
+  $('#continueSec').style.display = tab === 'home' ? '' : 'none';
+  if (tab === 'archive') {
+    if (!S.iaItems.length) loadIaPage(1, '');
+    renderArchiveGrid();
+  } else if (tab === 'discover') {
+    renderDiscoverState();
+  } else renderGrid();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ---------------- player ---------------- */
+const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, tapTimer: null, tapCount: 0, lastSave: 0 };
+const video = () => $('#playerVideo');
+function showModal(id) { $('#' + id).hidden = false; }
+function closeModal(id) { $('#' + id).hidden = true; if (id === 'playerModal') stopPlayer(); if (id === 'detailModal') document.body.style.overflow = ''; }
+function stopPlayer() {
+  const v = video();
+  try { v.pause(); } catch (e) {}
+  v.removeAttribute('src'); v.load();
+  if (P.subTrack) { P.subTrack.remove(); P.subTrack = null; }
+  if (P.ytFrame) { P.ytFrame.remove(); P.ytFrame = null; }
+  v.style.display = '';
+  clearInterval(P.watchTimer); P.watchTimer = null;
+  document.body.style.overflow = '';
+  if (P.dlAbort) { P.dlAbort.abort(); P.dlAbort = null; }
+  $('#playerDl').hidden = true;
+  $('#playerError').hidden = true;
+  $('#playerLoading').style.display = '';
+}
+function currentEpItem() {
+  const it = P.item; if (!it) return null;
+  if (it.episodes && it.episodes.length) {
+    const ep = it.episodes[P.epIndex] || it.episodes[0];
+    return Object.assign({}, it, { videoUrl: ep.video || ep.videoUrl || it.videoUrl, poster: ep.poster || it.poster, name: it.name + ' — ' + ep.title, episodeTitle: ep.title });
+  }
+  return it;
+}
+async function openPlayer(item, opts) {
+  opts = opts || {};
+  P.item = item; P.epIndex = opts.episodeIndex || 0; P.retried = false; P.stallStart = null; P.candIdx = 0;
+  const epItem = currentEpItem();
+  $('#playerTitle').textContent = epItem.name;
+  $('#playerError').hidden = true;
+  $('#playerLoading').style.display = '';
+  $('#playerLoadingText').textContent = t('loading');
+  $('#ctrlNext').hidden = !(item.episodes && item.episodes.length > 1);
+  showModal('playerModal');
+  document.body.style.overflow = 'hidden';
+  recordHistory(item);
+  if (epItem.youtubeId) { playYoutube(epItem); return; }
+  const v = video();
+  v.style.display = '';
+  $('#playerLoading').style.display = '';
+  try {
+    P.candidates = await resolveCandidates(epItem);
+  } catch (e) { P.candidates = []; }
+  if (!P.candidates.length) { showPlayerError(epItem); return; }
+  loadCandidate(0, epItem);
+}
+function playYoutube(epItem) {
+  const v = video(); v.style.display = 'none';
+  $('#playerLoading').style.display = 'none';
+  const wrap = $('#playerWrap');
+  if (P.ytFrame) P.ytFrame.remove();
+  P.ytFrame = h('iframe', { src: 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(epItem.youtubeId) + '?autoplay=1&rel=0', allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture', allowfullscreen: 'true', title: epItem.name });
+  P.ytFrame.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2';
+  wrap.append(P.ytFrame);
+  $('#playerControls').style.display = 'none';
+}
+function loadCandidate(idx, epItem) {
+  epItem = epItem || currentEpItem();
+  P.candIdx = idx;
+  const c = P.candidates[idx];
+  if (!c) { showPlayerError(epItem); return; }
+  const v = video();
+  v.poster = posterFor(epItem) || '';
+  v.src = c.url;
+  v.preload = 'auto';
+  $('#playerLoading').style.display = '';
+  $('#playerLoadingText').textContent = t('loading');
+  $('#playerError').hidden = true;
+  $('#ctrlQuality').textContent = c.label.split('·')[0].trim() || 'Auto';
+  // resume
+  const prog = S.progress[P.item.id + (P.item.episodes ? ':' + P.epIndex : '')] || S.progress[P.item.id];
+  const resumeAt = prog && prog.frac > 0.02 && prog.frac < 0.95 ? prog.t : 0;
+  const onMeta = () => {
+    v.removeEventListener('loadedmetadata', onMeta);
+    if (resumeAt > 0 && v.duration > resumeAt + 5) v.currentTime = resumeAt;
+    v.play().catch(() => { /* autoplay blocked — user taps play */ });
+  };
+  v.addEventListener('loadedmetadata', onMeta);
+  v.play().catch(() => {});
+  startWatchdog(epItem);
+}
+function startWatchdog(epItem) {
+  clearInterval(P.watchTimer);
+  P.stallStart = Date.now(); P.lastBuffered = 0;
+  const v = video();
+  P.watchTimer = setInterval(() => {
+    if ($('#playerModal').hidden) { clearInterval(P.watchTimer); return; }
+    if (v.paused || v.ended) return;
+    if (P.stallStart && Date.now() - P.stallStart > 80000) {
+      clearInterval(P.watchTimer);
+      if (!P.retried) { P.retried = true; const next = P.candIdx + 1; if (next < P.candidates.length) { loadCandidate(next); return; } }
+      showPlayerError(epItem);
+    }
+  }, 2000);
+}
+function showPlayerError(epItem) {
+  $('#playerLoading').style.display = 'none';
+  $('#playerError').hidden = false;
+  $('#playerErrorText').textContent = t('loadError');
+  $('#playerRetry').onclick = () => { $('#playerError').hidden = true; P.retried = false; loadCandidate(0); };
+  $('#playerOpenSrc').onclick = () => {
+    const url = (P.candidates[P.candIdx] && P.candidates[P.candIdx].url) || (epItem && epItem.videoUrl) || '';
+    if (url && isAllowedVideoUrl(url)) window.open(url, '_blank', 'noopener');
+  };
+}
+function updateSeekUI() {
+  const v = video();
+  if (!v.duration) return;
+  $('#timeCur').textContent = fmtTime(v.currentTime);
+  $('#timeDur').textContent = fmtTime(v.duration);
+  const bar = $('#seekBar');
+  if (document.activeElement !== bar) bar.value = String((v.currentTime / v.duration) * 100);
+}
+function togglePlay() { const v = video(); if (v.paused) v.play().catch(() => {}); else v.pause(); }
+function skipBy(sec) { const v = video(); v.currentTime = Math.max(0, Math.min((v.duration || 0), v.currentTime + sec)); }
+function showGesture(text) {
+  const g = $('#playerGesture');
+  g.textContent = text; g.style.cssText = 'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:800;color:#fff;text-shadow:0 2px 10px #000;pointer-events:none;z-index:4';
+  setTimeout(() => { g.textContent = ''; g.style.cssText = ''; }, 450);
+}
+function openPlayerMenu(kind) {
+  const menu = $('#playerMenu');
+  menu.textContent = '';
+  const v = video();
+  const add = (label, active, fn) => { const b = h('button', { type: 'button', class: active ? 'active' : '', text: label }); b.addEventListener('click', () => { menu.hidden = true; fn(); }); menu.append(b); };
+  if (kind === 'quality') {
+    menu.append(h('div', { text: t('quality'), style: 'padding:.4rem .7rem;font-weight:700;color:var(--muted);font-size:.8rem' }));
+    P.candidates.forEach((c, i) => add(c.label, i === P.candIdx, () => loadCandidate(i)));
+  } else if (kind === 'speed') {
+    menu.append(h('div', { text: t('speed'), style: 'padding:.4rem .7rem;font-weight:700;color:var(--muted);font-size:.8rem' }));
+    [0.5, 0.75, 1, 1.25, 1.5, 2].forEach(s => add(s + '×', v.playbackRate === s, () => { v.playbackRate = s; $('#ctrlSpeed').textContent = s + '×'; }));
+  } else if (kind === 'subs') {
+    menu.append(h('div', { text: t('subs'), style: 'padding:.4rem .7rem;font-weight:700;color:var(--muted);font-size:.8rem' }));
+    add(t('noSubs'), !P.subTrack, () => { if (P.subTrack) { P.subTrack.remove(); P.subTrack = null; } });
+    add('＋ Upload .srt / .vtt…', false, () => pickSubtitleFile());
+    const it = P.item;
+    if (it && it.subs) it.subs.forEach(s => add(s.label || 'Subtitle', false, () => attachSubtitle(s.text, s.label)));
+  } else if (kind === 'audio') {
+    menu.append(h('div', { text: t('audio'), style: 'padding:.4rem .7rem;font-weight:700;color:var(--muted);font-size:.8rem' }));
+    const tracks = v.audioTracks;
+    if (tracks && tracks.length > 1) {
+      for (let i = 0; i < tracks.length; i++) {
+        add((tracks[i].label || ('Track ' + (i + 1))) + (tracks[i].language ? ' · ' + tracks[i].language : ''), tracks[i].enabled, (() => { const idx = i; return () => { for (let j = 0; j < tracks.length; j++) tracks[j].enabled = j === idx; }; })());
+      }
+    } else add(t('noAudioTracks'), true, () => {});
+  } else if (kind === 'download') {
+    menu.append(h('div', { text: t('download'), style: 'padding:.4rem .7rem;font-weight:700;color:var(--muted);font-size:.8rem' }));
+    P.candidates.forEach((c, i) => add('↓ ' + c.label, false, () => startDownload(P.item, c.url, c.label)));
+  }
+  menu.hidden = false;
+}
+function srtToVtt(text) {
+  return 'WEBVTT\n\n' + text.replace(/\r\n/g, '\n').replace(/(\d+:\d+:\d+),(\d+)/g, '$1.$2').replace(/^\d+\s*$/gm, '').trim();
+}
+function attachSubtitle(text, label) {
+  const v = video();
+  if (P.subTrack) P.subTrack.remove();
+  const vtt = srtToVtt(text);
+  const url = URL.createObjectURL(new Blob([vtt], { type: 'text/vtt' }));
+  const track = h('track', { kind: 'subtitles', label: label || 'Subtitle', srclang: 'bn', src: url });
+  track.setAttribute('default', '');
+  v.append(track);
+  track.addEventListener('load', () => { try { track.track.mode = 'showing'; } catch (e) {} });
+  P.subTrack = track;
+  toast(t('subLoaded'));
+}
+function pickSubtitleFile() {
+  const inp = h('input', { type: 'file', accept: '.srt,.vtt' });
+  inp.addEventListener('change', async () => {
+    const f = inp.files && inp.files[0]; if (!f) return;
+    if (!/\.srt$|\.vtt$/i.test(f.name)) { toast(t('importFail')); return; }
+    const text = await f.text();
+    attachSubtitle(text, f.name);
+  });
+  inp.click();
+}
+/* download with progress + cancel */
+async function startDownload(item, url, label) {
+  if (!url) {
+    const cands = await resolveCandidates(item);
+    if (!cands.length) { toast(t('dlFailed')); return; }
+    url = cands[cands.length - 1].url; label = cands[cands.length - 1].label;
+  }
+  if (!isAllowedVideoUrl(url)) { toast(t('dlFailed')); return; }
+  const dl = $('#playerDl'); dl.hidden = false;
+  $('#dlLabel').textContent = item.name + ' — ' + (label || '');
+  const bar = $('#dlBar'); const pct = $('#dlPct');
+  const abort = new AbortController(); P.dlAbort = abort;
+  $('#dlCancel').onclick = () => { abort.abort(); };
+  try {
+    const r = await fetch(url, { signal: abort.signal });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const total = parseInt(r.headers.get('content-length') || '0', 10);
+    const reader = r.body.getReader();
+    const chunks = []; let got = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      chunks.push(value); got += value.length;
+      if (total) { const p = Math.round(got / total * 100); bar.value = p; pct.textContent = p + '%'; }
+      else pct.textContent = fmtMB(got);
+    }
+    const blob = new Blob(chunks, { type: 'video/mp4' });
+    const a = h('a', { href: URL.createObjectURL(blob), download: (item.name || 'video').replace(/[\\/:*?"<>|]+/g, '_') + '.mp4' });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    toast(t('downloaded'));
+  } catch (e) {
+    if (e.name !== 'AbortError') toast(t('dlFailed'));
+  } finally { dl.hidden = true; P.dlAbort = null; }
+}
+function bindPlayer() {
+  const v = video();
+  // persistent video listeners (attached once — never inside loadCandidate)
+  v.addEventListener('progress', () => { P.stallStart = null; try { const b = v.buffered; if (b.length) P.lastBuffered = b.end(b.length - 1); } catch (e) {} });
+  v.addEventListener('timeupdate', () => {
+    const now = Date.now();
+    if (P.item && now - (P.lastSave || 0) > 5000) { P.lastSave = now; saveProgress(P.item, v.currentTime, v.duration); }
+    P.stallStart = null;
+    updateSeekUI();
+  });
+  v.addEventListener('waiting', () => { if (!P.stallStart) P.stallStart = Date.now(); });
+  v.addEventListener('stalled', () => { if (!P.stallStart) P.stallStart = Date.now(); });
+  v.addEventListener('canplay', () => { $('#playerLoading').style.display = 'none'; });
+  v.addEventListener('playing', () => { $('#playerLoading').style.display = 'none'; $('#ctrlPlay').textContent = '❚❚'; P.stallStart = null; });
+  v.addEventListener('pause', () => { $('#ctrlPlay').textContent = '▶'; });
+  v.addEventListener('error', () => {
+    if ($('#playerModal').hidden || !P.item) return;
+    if (!P.retried) { P.retried = true; const next = P.candIdx + 1; if (next < P.candidates.length) { loadCandidate(next); return; } }
+    showPlayerError(currentEpItem());
+  });
+  v.addEventListener('ended', () => {
+    if (!P.item) return;
+    saveProgress(P.item, v.duration, v.duration);
+    if (P.item.episodes && P.epIndex + 1 < P.item.episodes.length && S.settings.autoNext) { P.epIndex++; openPlayer(P.item, { episodeIndex: P.epIndex }); }
+  });
+  $('#playerBack').addEventListener('click', () => closeModal('playerModal'));
+  $('#ctrlPlay').addEventListener('click', togglePlay);
+  $('#ctrlBack10').addEventListener('click', () => skipBy(-10));
+  $('#ctrlFwd10').addEventListener('click', () => skipBy(10));
+  $('#ctrlSpeed').addEventListener('click', () => openPlayerMenu('speed'));
+  $('#ctrlQuality').addEventListener('click', () => openPlayerMenu('quality'));
+  $('#ctrlSubs').addEventListener('click', () => openPlayerMenu('subs'));
+  $('#ctrlAudio').addEventListener('click', () => openPlayerMenu('audio'));
+  $('#ctrlNext').addEventListener('click', () => { if (P.item && P.item.episodes && P.epIndex + 1 < P.item.episodes.length) { P.epIndex++; openPlayer(P.item, { episodeIndex: P.epIndex }); } });
+  $('#ctrlPip').addEventListener('click', async () => { try { if (document.pictureInPictureElement) await document.exitPictureInPicture(); else await v.requestPictureInPicture(); } catch (e) { toast(t('dlFailed')); } });
+  $('#ctrlFull').addEventListener('click', () => {
+    const wrap = $('#playerWrap');
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    else wrap.requestFullscreen().catch(() => {});
+  });
+  $('#playerLock').addEventListener('click', () => { $('#playerWrap').classList.toggle('locked'); });
+  $('#seekBar').addEventListener('input', ev => { if (v.duration) v.currentTime = (parseFloat(ev.target.value) / 100) * v.duration; });
+  v.addEventListener('click', () => togglePlay());
+  // center-tap / double-tap gestures on the gesture layer
+  const g = $('#playerGesture');
+  g.addEventListener('pointerup', ev => {
+    const rect = g.getBoundingClientRect();
+    const x = (ev.clientX - rect.left) / rect.width;
+    P.tapCount++;
+    if (P.tapTimer) clearTimeout(P.tapTimer);
+    P.tapTimer = setTimeout(() => {
+      if (P.tapCount === 1) togglePlay();
+      else if (P.tapCount >= 2) {
+        if (x < 0.35) { skipBy(-10); showGesture('−10s'); }
+        else if (x > 0.65) { skipBy(10); showGesture('+10s'); }
+        else togglePlay();
+      }
+      P.tapCount = 0;
+    }, 260);
+  });
+  document.addEventListener('keydown', ev => {
+    if ($('#playerModal').hidden) return;
+    if (ev.key === 'Escape') closeModal('playerModal');
+    else if (ev.key === ' ') { ev.preventDefault(); togglePlay(); }
+    else if (ev.key === 'ArrowRight') skipBy(10);
+    else if (ev.key === 'ArrowLeft') skipBy(-10);
+    else if (ev.key === 'f') $('#ctrlFull').click();
+  });
+}
+
+/* ---------------- TMDb Discover (key in memory only, never saved) ---------------- */
+function renderDiscoverState() {
+  const box = $('#tmdbState');
+  if (!S.tmdbKey) { box.textContent = t('tmdbNotConfigured'); box.className = 'notice warn'; $('#tmdbRow').textContent = ''; return; }
+  box.textContent = t('discover') + ' · TMDb ● Connected';
+  box.className = 'notice';
+  loadTmdbTrending();
+}
+async function tmdbFetch(path) {
+  return fetchJSON('https://api.themoviedb.org/3' + path + (path.includes('?') ? '&' : '?') + 'api_key=' + encodeURIComponent(S.tmdbKey) + '&language=' + encodeURIComponent(S.settings.lang), 10000);
+}
+async function loadTmdbTrending() {
+  try {
+    const data = await tmdbFetch('/trending/movie/week');
+    S.tmdbTrending = (data.results || []).slice(0, 18).map(m => ({
+      id: 'tmdb-' + m.id, tmdbId: m.id, name: m.title || m.name, kind: 'movie',
+      genre: '', year: (m.release_date || '').slice(0, 4) ? parseInt((m.release_date || '').slice(0, 4), 10) : null,
+      language: m.original_language || '', description: m.overview || '', rating: m.vote_average || null,
+      videoUrl: '', poster: m.poster_path ? 'https://image.tmdb.org/t/p/w342' + m.poster_path : null,
+      provider: 'tmdb-discover', providerName: 'TMDb Discover'
+    }));
+    const row = $('#tmdbRow'); row.textContent = '';
+    for (const it of S.tmdbTrending) row.append(cardEl(it));
+  } catch (e) { $('#tmdbState').textContent = t('loadError'); }
+}
+async function playTmdbTrailer(item) {
+  try {
+    const data = await tmdbFetch('/movie/' + item.tmdbId + '/videos');
+    const v = (data.results || []).find(x => x.site === 'YouTube' && /trailer/i.test(x.type)) || (data.results || []).find(x => x.site === 'YouTube');
+    if (!v) { toast(t('noResults')); return; }
+    openPlayer(Object.assign({}, item, { youtubeId: v.key, name: item.name + ' — Trailer' }));
+  } catch (e) { toast(t('loadError')); }
+}
+// TMDb items have no direct video: route their Play through the trailer lookup.
+const _openPlayer = openPlayer;
+openPlayer = async function (item, opts) {
+  if (item && item.tmdbId && !item.videoUrl && !item.youtubeId) { playTmdbTrailer(item); return; }
+  return _openPlayer(item, opts);
+};
+
+/* ---------------- Extensions: custom repos + JSON import ---------------- */
+async function addCustomRepo(url) {
+  if (!/^https?:\/\//i.test(url)) { toast(t('importFail')); return; }
+  try {
+    const repo = await fetchJSON(url, 10000);
+    const listUrl = (repo.pluginLists || [])[0];
+    if (!listUrl) throw new Error('no pluginLists');
+    const plugins = await fetchJSON(listUrl, 10000);
+    if (!plugins.plugins || !plugins.plugins.length) throw new Error('no plugins');
+    const saved = LS.get('providerEnabled', {});
+    let added = 0;
+    for (const p of plugins.plugins) {
+      // Fully open-ended: a custom repo may reuse an id from a built-in
+      // provider — it gets a unique suffixed id instead of being dropped.
+      let pid = p.id;
+      if (S.providers.some(x => x.id === pid)) { let n = 2; while (S.providers.some(x => x.id === p.id + '@custom' + n)) n++; pid = p.id + '@custom' + n; }
+      const prov = { id: pid, name: p.name, type: p.type, cost: p.cost, status: p.status, enabled: saved[pid] !== false, health: p.requiresApiKey ? 'needs_key' : 'unknown', description: p.description || '', source: 'custom', manifest: p, repoUrl: url };
+      S.providers.push(prov);
+      added++;
+      loadProviderFeed(prov);
+    }
+    S.customRepos = S.customRepos.filter(r => r.url !== url);
+    S.customRepos.push({ url, name: repo.name || url, enabled: true });
+    LS.set('repos', S.customRepos);
+    renderProviders(); renderRepoList(); renderSyncPill();
+    logSync('repo added: ' + (repo.name || url) + ' — ' + added + ' providers', 'ok');
+    toast(t('repoAdded'));
+  } catch (e) { toast(t('importFail') + ' — ' + e.message); }
+}
+/* Load a provider's movie feed into the catalog (direct-mp4-feed providers). */
+async function loadProviderFeed(provider) {
+  const feedUrl = provider.manifest && provider.manifest.adapter && provider.manifest.adapter.feedUrl;
+  if (!feedUrl || !/^https?:\/\//i.test(feedUrl)) return;
+  try {
+    const feed = await fetchJSON(feedUrl, 10000);
+    const items = (feed.movies || feed.items || []).filter(isRealFilm).map((m, i) => feedItemToTitle(m, i, provider.id));
+    if (!items.length) return;
+    S.catalog = dedupe([...S.catalog, ...items]);
+    refreshLibrary();
+    logSync('feed loaded: ' + provider.name + ' — ' + items.length + ' films', 'ok');
+  } catch (e) { logSync('feed failed: ' + provider.name + ' (' + e.message + ')', 'warn'); }
+}
+async function loadCustomRepos() {
+  for (const r of S.customRepos) {
+    try {
+      const repo = await fetchJSON(r.url, 8000);
+      const listUrl = (repo.pluginLists || [])[0];
+      if (!listUrl) continue;
+      const plugins = await fetchJSON(listUrl, 8000);
+      const saved = LS.get('providerEnabled', {});
+      for (const p of (plugins.plugins || [])) {
+        let pid = p.id;
+        if (S.providers.some(x => x.id === pid)) { let n = 2; while (S.providers.some(x => x.id === p.id + '@custom' + n)) n++; pid = p.id + '@custom' + n; }
+        const prov = { id: pid, name: p.name, type: p.type, cost: p.cost, status: p.status, enabled: saved[pid] !== false && r.enabled !== false, health: p.requiresApiKey ? 'needs_key' : 'unknown', description: p.description || '', source: 'custom', manifest: p, repoUrl: r.url };
+        S.providers.push(prov);
+        loadProviderFeed(prov);
+      }
+    } catch (e) { logSync('custom repo failed: ' + r.url, 'warn'); }
+  }
+  renderProviders(); renderRepoList();
+}
+function removeCustomRepo(url) {
+  S.customRepos = S.customRepos.filter(x => x.url !== url);
+  const ids = S.providers.filter(p => p.repoUrl === url).map(p => p.id);
+  S.providers = S.providers.filter(p => p.repoUrl !== url);
+  S.catalog = S.catalog.filter(it => !ids.includes(it.provider));
+  LS.set('repos', S.customRepos);
+  saveProviderEnabled(); renderProviders(); refreshLibrary();
+}
+function renderRepoList() {
+  const list = $('#repoList'); if (!list) return;
+  list.textContent = '';
+  for (const r of S.customRepos) {
+    const row = h('div', { class: 'admin-item' });
+    row.append(h('span', { text: (r.enabled === false ? '○ ' : '● ') + r.name + ' — ' + r.url }));
+    const sw = h('input', { class: 'switch', type: 'checkbox', role: 'switch', 'aria-label': 'Enable ' + r.name });
+    sw.checked = r.enabled !== false;
+    sw.addEventListener('change', () => {
+      r.enabled = sw.checked; LS.set('repos', S.customRepos);
+      for (const p of S.providers) if (p.repoUrl === r.url) p.enabled = sw.checked;
+      saveProviderEnabled(); renderProviders(); renderRepoList(); renderAll();
+    });
+    const edit = h('button', { class: 'btn ghost', type: 'button', text: 'Edit' });
+    edit.addEventListener('click', () => {
+      row.textContent = '';
+      const inp = h('input', { type: 'url', value: r.url });
+      const save = h('button', { class: 'btn primary', type: 'button', text: 'Save' });
+      const cancel = h('button', { class: 'btn ghost', type: 'button', text: 'Cancel' });
+      save.addEventListener('click', async () => {
+        const nu = inp.value.trim();
+        if (!nu || nu === r.url) { renderRepoList(); return; }
+        removeCustomRepo(r.url);
+        await addCustomRepo(nu);
+        renderRepoList();
+      });
+      cancel.addEventListener('click', renderRepoList);
+      row.append(inp, save, cancel);
+      inp.focus();
+    });
+    const del = h('button', { class: 'btn ghost', type: 'button', text: '✕' });
+    del.addEventListener('click', () => { removeCustomRepo(r.url); renderRepoList(); toast(t('repoRemoved')); });
+    row.append(sw, edit, del); list.append(row);
+  }
+}
+function importJsonText(text) {
+  let data;
+  try { data = JSON.parse(text); } catch (e) { toast(t('importFail')); return; }
+  const arr = Array.isArray(data) ? data : (data.movies || data.items || []);
+  if (!Array.isArray(arr) || !arr.length) { toast(t('importFail')); return; }
+  let added = 0;
+  for (const m of arr.slice(0, 500)) {
+    if (!m || typeof m.name !== 'string' || !m.name.trim()) continue;
+    if (!m.videoUrl || !isAllowedVideoUrl(m.videoUrl)) continue;
+    if (!isRealFilm(m)) continue;
+    const item = {
+      id: 'custom-' + Date.now() + '-' + added,
+      name: m.name.slice(0, 200), kind: m.kind === 'series' ? 'series' : (m.kind === 'other' ? 'other' : 'movie'),
+      genre: String(m.genre || '').slice(0, 60), year: (m.year >= 1900 && m.year <= 2100) ? m.year : null,
+      language: String(m.language || '').slice(0, 40), description: String(m.description || '').slice(0, 2000),
+      rating: (typeof m.rating === 'number' && m.rating >= 0 && m.rating <= 10) ? m.rating : null,
+      videoUrl: m.videoUrl, poster: m.poster && isAllowedImageUrl(m.poster) ? m.poster : null,
+      provider: 'user-uploads', providerName: 'My Uploads — Own & Licensed Content', addedAt: Date.now()
+    };
+    S.customTitles.push(item); added++;
+  }
+  LS.set('titles', S.customTitles);
+  refreshLibrary(); renderAdminTitles();
+  toast(t('importOk') + ' — ' + added);
+}
+
+/* ---------------- Admin: PBKDF2 PIN ---------------- */
+const WEAK_PINS = new Set(['1234', '0000', '1111', '2222', '3333', '4444', '5555', '6666', '7777', '8888', '9999', '123456', '000000', '1212', '1122', '4321', '12345', '0123']);
+function isWeakPin(pin) {
+  if (pin.length < 4) return true;
+  if (WEAK_PINS.has(pin)) return true;
+  if (/^(\d)\1+$/.test(pin)) return true;
+  let asc = true, desc = true;
+  for (let i = 1; i < pin.length; i++) { if (parseInt(pin[i], 10) !== parseInt(pin[i - 1], 10) + 1) asc = false; if (parseInt(pin[i], 10) !== parseInt(pin[i - 1], 10) - 1) desc = false; }
+  return asc || desc;
+}
+function b64(buf) { return btoa(String.fromCharCode(...new Uint8Array(buf))); }
+function unb64(s) { return Uint8Array.from(atob(s), c => c.charCodeAt(0)); }
+async function pbkdf2(pin, saltB64) {
+  const salt = saltB64 ? unb64(saltB64) : crypto.getRandomValues(new Uint8Array(16));
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' }, key, 256);
+  return { salt: b64(salt), hash: b64(bits) };
+}
+function pinFails() { return LS.get('pinFails', { count: 0, lockUntil: 0 }); }
+function adminSessionValid() { return (LS.get('adminSession', 0) || 0) > Date.now(); }
+function setAdminSession() { LS.set('adminSession', Date.now() + 30 * 60 * 1000); }
+function clearAdminSession() { LS.set('adminSession', 0); }
+function openAdmin() {
+  showModal('adminModal');
+  const fails = pinFails();
+  const locked = fails.lockUntil > Date.now();
+  const hasPin = !!LS.get('pin', null);
+  $('#pinSetup').hidden = hasPin;
+  $('#pinUnlock').hidden = !hasPin;
+  $('#adminPanel').hidden = true;
+  if (hasPin && locked) {
+    const mins = Math.ceil((fails.lockUntil - Date.now()) / 60000);
+    $('#pinHint').textContent = t('lockedOut') + ' (' + mins + ' min)';
+  } else $('#pinHint').textContent = '';
+  if (hasPin && !locked && adminSessionValid()) showAdminPanel();
+  if (!hasPin) $('#pinNew').focus();
+}
+function showAdminPanel() {
+  $('#pinSetup').hidden = true; $('#pinUnlock').hidden = true; $('#adminPanel').hidden = false;
+  renderAdminTitles(); renderRepoList(); renderProviders(); renderUploadList();
+  setAdminSession();
+}
+async function setupPin() {
+  const a = $('#pinNew').value.trim(), b = $('#pinNew2').value.trim();
+  if (a !== b) { toast(t('pinMismatch')); return; }
+  if (!/^\d{4,12}$/.test(a) || isWeakPin(a)) { toast(t('pinWeak')); return; }
+  const rec = await pbkdf2(a);
+  LS.set('pin', rec);
+  LS.set('pinFails', { count: 0, lockUntil: 0 });
+  setAdminSession();
+  toast(t('pinSet')); showAdminPanel();
+}
+async function unlockPin() {
+  const fails = pinFails();
+  if (fails.lockUntil > Date.now()) { $('#pinHint').textContent = t('lockedOut'); return; }
+  const rec = LS.get('pin', null); if (!rec) return;
+  const pin = $('#pinInput').value.trim();
+  const chk = await pbkdf2(pin, rec.salt);
+  if (chk.hash === rec.hash) {
+    LS.set('pinFails', { count: 0, lockUntil: 0 });
+    setAdminSession();
+    $('#pinInput').value = '';
+    toast(t('unlocked')); showAdminPanel();
+  } else {
+    const n = fails.count + 1;
+    if (n >= 5) { LS.set('pinFails', { count: 0, lockUntil: Date.now() + 15 * 60 * 1000 }); $('#pinHint').textContent = t('lockedOut'); }
+    else { LS.set('pinFails', { count: n, lockUntil: 0 }); $('#pinHint').textContent = t('pinWrong') + ' (' + (5 - n) + ' ' + t('retry') + ')'; }
+    toast(t('pinWrong'));
+  }
+}
+function renderAdminTitles() {
+  const list = $('#adminTitleList'); if (!list) return;
+  list.textContent = '';
+  const items = [...S.customTitles, ...(S.uploadItems || [])];
+  if (!items.length) { list.append(h('p', { class: 'hint', text: '—' })); return; }
+  for (const it of items) {
+    const row = h('div', { class: 'admin-item' });
+    row.append(h('span', { text: it.name + ' · ' + it.kind + (it.year ? ' · ' + it.year : '') }));
+    const del = h('button', { class: 'btn ghost', type: 'button', text: '✕' });
+    del.addEventListener('click', async () => {
+      if (!confirm(t('confirmDelete'))) return;
+      if (it.uploadId) { await IDB.del(it.uploadId); await loadUploads(); }
+      else { S.customTitles = S.customTitles.filter(x => x.id !== it.id); LS.set('titles', S.customTitles); refreshLibrary(); }
+      renderAdminTitles(); renderUploadList();
+      toast(t('titleDeleted'));
+    });
+    row.append(del); list.append(row);
+  }
+}
+function renderUploadList() {
+  const list = $('#uploadList'); if (!list) return;
+  list.textContent = '';
+  for (const it of (S.uploadItems || [])) {
+    const row = h('div', { class: 'admin-item' });
+    row.append(h('span', { text: it.name + ' · ' + fmtMB(it.localSize || 0) }));
+    const del = h('button', { class: 'btn ghost', type: 'button', text: '✕' });
+    del.addEventListener('click', async () => { if (!confirm(t('confirmDelete'))) return; await IDB.del(it.uploadId); await loadUploads(); renderAdminTitles(); renderUploadList(); });
+    row.append(del); list.append(row);
+  }
+}
+async function loadUploads() {
+  try {
+    const recs = await IDB.all();
+    S.uploadItems = recs.map(r => ({
+      id: 'upload-' + r.id, uploadId: r.id, name: r.name, kind: r.kind || 'movie',
+      genre: '', year: r.year || null, language: '', description: r.description || '',
+      rating: null, videoUrl: '', poster: null, provider: 'user-uploads',
+      providerName: 'My Uploads — Own & Licensed Content',
+      localBlobUrl: URL.createObjectURL(r.videoBlob), localSize: r.videoBlob.size,
+      localPosterUrl: r.posterBlob ? URL.createObjectURL(r.posterBlob) : null,
+      subs: r.subText ? [{ label: 'Subtitle', text: r.subText }] : []
+    }));
+    for (const it of S.uploadItems) if (it.localPosterUrl) it.poster = it.localPosterUrl;
+  } catch (e) { S.uploadItems = []; }
+  refreshLibrary();
+}
+async function saveUpload() {
+  const vf = $('#upVideo').files[0];
+  const pf = $('#upPoster').files[0];
+  const sf = $('#upSub').files[0];
+  if (!vf) { toast(t('videoFile')); return; }
+  if (vf.type && !vf.type.startsWith('video/')) { toast(t('importFail')); return; }
+  if (vf.size > 200 * 1024 * 1024) { toast(t('importFail')); return; }
+  if (pf && pf.type && !pf.type.startsWith('image/')) { toast(t('importFail')); return; }
+  const id = 'u' + Date.now();
+  const name = vf.name.replace(/\.[^.]+$/, '') || 'Upload';
+  let subText = '';
+  if (sf) { if (!/\.srt$|\.vtt$/i.test(sf.name)) { toast(t('importFail')); return; } subText = await sf.text(); }
+  await IDB.put({ id, name, kind: 'movie', videoBlob: vf, posterBlob: pf || null, subText, created: Date.now() });
+  $('#upVideo').value = ''; $('#upPoster').value = ''; $('#upSub').value = '';
+  await loadUploads(); renderUploadList(); renderAdminTitles();
+  toast(t('uploadSaved'));
+}
+
+/* ---------------- settings modal ---------------- */
+function buildSettingsModal() {
+  const langSel = $('#setLang');
+  langSel.textContent = '';
+  for (const [code, label] of LANGS) langSel.append(h('option', { value: code, text: label }));
+  langSel.value = S.settings.lang;
+  const sw = $('#themeSwatches'); sw.textContent = '';
+  for (const [name, color] of THEMES) {
+    const b = h('button', { type: 'button', class: 'swatch' + (S.settings.theme === name ? ' active' : ''), 'aria-label': name });
+    b.style.background = color;
+    b.addEventListener('click', () => { S.settings.theme = name; saveSettings(); applySettings(); buildSettingsModal(); renderAll(); });
+    sw.append(b);
+  }
+  $('#setDensity').value = S.settings.density;
+  $('#setHero').checked = S.settings.hero;
+  $('#setAutoNext').checked = S.settings.autoNext;
+}
+
+/* ---------------- init & wiring ---------------- */
+function renderSearchIa() {
+  if (!S.query || S.tab === 'archive') return;
+  S.iaQuery = S.query;
+  loadIaPage(1, S.query);
+}
+function bindEvents() {
+  $$('#tabs .tab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+  $$('.admin-tabs .tab').forEach(b => b.addEventListener('click', () => {
+    $$('.admin-tabs .tab').forEach(x => x.classList.toggle('active', x === b));
+    ['titles', 'upload', 'repos', 'mega', 'security'].forEach(k => { $('#admin' + k[0].toUpperCase() + k.slice(1)).hidden = b.dataset.atab !== k; });
+  }));
+  $$('[data-close]').forEach(b => b.addEventListener('click', () => { closeModal(b.dataset.close); if (b.dataset.close !== 'playerModal') document.body.style.overflow = ''; }));
+  $('#brandBtn').addEventListener('click', () => setTab('home'));
+  $('#searchInput').addEventListener('input', debounce(ev => {
+    S.query = ev.target.value.trim(); S.gridShown = 48;
+    if (S.tab === 'archive') { S.iaItems = []; S.iaPage = 0; S.iaDone = false; S.iaQuery = S.query; loadIaPage(1, S.query); }
+    else { renderGrid(); if (S.query.length >= 2) renderSearchIa(); }
+  }, 350));
+  $('#searchClear').addEventListener('click', () => { $('#searchInput').value = ''; S.query = ''; renderGrid(); });
+  $('#loadMore').addEventListener('click', () => {
+    if (S.tab === 'archive') { if (!S.iaDone) loadIaPage(S.iaPage + 1, S.iaQuery); }
+    else { S.gridShown += 48; renderGrid(); }
+  });
+  [['#filterGenre', 'genre'], ['#filterLang', 'lang'], ['#filterYear', 'year'], ['#filterProvider', 'provider'], ['#filterSort', 'sort']].forEach(([sel, key]) => {
+    $(sel).addEventListener('change', ev => { S.filters[key] = ev.target.value; S.gridShown = 48; renderGrid(); });
+  });
+  $('#settingsBtn').addEventListener('click', () => { buildSettingsModal(); showModal('settingsModal'); });
+  $('#adminBtn').addEventListener('click', openAdmin);
+  $('#setLang').addEventListener('change', ev => { S.settings.lang = ev.target.value; saveSettings(); applySettings(); buildFilterOptions(); renderAll(); buildSettingsModal(); });
+  $('#setDensity').addEventListener('change', ev => { S.settings.density = ev.target.value; saveSettings(); applySettings(); });
+  $('#setHero').addEventListener('change', ev => { S.settings.hero = ev.target.checked; saveSettings(); applySettings(); renderHero(); restartHeroTimer(); });
+  $('#setAutoNext').addEventListener('change', ev => { S.settings.autoNext = ev.target.checked; saveSettings(); });
+  $('#tmdbConnect').addEventListener('click', () => {
+    const k = $('#tmdbKey').value.trim();
+    if (!k) return;
+    S.tmdbKey = k; $('#tmdbKey').value = '';
+    renderDiscoverState();
+    for (const p of S.providers) if (p.id === 'tmdb-discover' || p.id === 'watch-providers') p.health = 'unknown';
+    renderProviders();
+  });
+  $('#pinSetBtn').addEventListener('click', setupPin);
+  $('#pinUnlockBtn').addEventListener('click', unlockPin);
+  $('#pinInput').addEventListener('keydown', ev => { if (ev.key === 'Enter') unlockPin(); });
+  $('#pinChangeBtn').addEventListener('click', () => {
+    $('#adminPanel').hidden = true; $('#pinSetup').hidden = false;
+    $('#pinNew').value = ''; $('#pinNew2').value = '';
+    clearAdminSession();
+  });
+  $('#adminLockBtn').addEventListener('click', () => { clearAdminSession(); closeModal('adminModal'); toast(t('lockNow')); });
+  $('#wipeBtn').addEventListener('click', async () => {
+    if (!confirm(t('confirmDelete'))) return;
+    Object.keys(localStorage).filter(k => k.startsWith('cg_')).forEach(k => localStorage.removeItem(k));
+    await IDB.clear();
+    location.reload();
+  });
+  $('#titleForm').addEventListener('submit', ev => {
+    ev.preventDefault();
+    const name = $('#tfName').value.trim();
+    const videoUrl = $('#tfVideo').value.trim();
+    if (!name) return;
+    if (videoUrl && !isAllowedVideoUrl(videoUrl)) { toast(t('importFail')); return; }
+    const item = {
+      id: 'custom-' + Date.now(), name: name.slice(0, 200),
+      kind: $('#tfKind').value, genre: $('#tfGenre').value.trim().slice(0, 60),
+      year: parseInt($('#tfYear').value, 10) || null, language: $('#tfLang').value.trim().slice(0, 40),
+      videoUrl, poster: $('#tfPoster').value.trim() || null, description: $('#tfDesc').value.trim().slice(0, 2000),
+      rating: null, provider: 'user-uploads', providerName: 'My Uploads — Own & Licensed Content', addedAt: Date.now()
+    };
+    if (item.poster && !isAllowedImageUrl(item.poster)) item.poster = null;
+    S.customTitles.push(item);
+    LS.set('titles', S.customTitles);
+    ev.target.reset();
+    refreshLibrary(); renderAdminTitles();
+    toast(t('titleSaved'));
+  });
+  $('#upAddBtn').addEventListener('click', saveUpload);
+  $('#repoAddBtn').addEventListener('click', () => { const u = $('#repoUrl').value.trim(); if (u) addCustomRepo(u); });
+  $('#jsonImportBtn').addEventListener('click', () => importJsonText($('#jsonImport').value));
+  $('#megaSyncBtn').addEventListener('click', () => syncMegaRepo(true));
+  window.addEventListener('scroll', debounce(() => {
+    if (S.tab !== 'archive' || S.iaLoading || S.iaDone) return;
+    if (window.innerHeight + window.scrollY > document.body.scrollHeight - 900) loadIaPage(S.iaPage + 1, S.iaQuery);
+  }, 200));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) renderContinue(); });
+}
+async function init() {
+  S.library = []; S.uploadItems = [];
+  applySettings();
+  bindEvents(); bindPlayer();
+  await loadBakedProviders();
+  await loadBakedCatalog();
+  await loadUploads();
+  await loadCustomRepos();
+  renderAll();
+  restartHeroTimer();
+  syncMegaRepo(true); // live sync in background; failure keeps the baked catalog
+  setTab('home');
+}
+document.addEventListener('DOMContentLoaded', init);
+
+// PWA: register the service worker so the app can be installed (Add to Home Screen) and loads fast on repeat visits.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}

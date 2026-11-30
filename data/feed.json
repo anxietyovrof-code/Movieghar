@@ -1,0 +1,315 @@
+{
+  "name": "Sample Repository — স্যাম্পল রিপো (বড় সংস্করণ)",
+  "kind": "movie_feed",
+  "version": "2.0",
+  "description": "বড় স্যাম্পল / ডেমো রিপোজিটরি — সিনেমাঘরে Extensions Add Repository দিয়ে সিঙ্ক করলেই এই মুভিগুলো লাইব্রেরিতে এসে প্লেয়ারে চলবে। সব ভিডিও ফ্রি ওপেন মুভি (Blender Foundation / Blender Studio, CC-BY) অথবা পাবলিক ডোমেইন ক্লাসিক, Internet Archive / W3C / Video.js / MDN-এর পাবলিক সার্ভার থেকে — কোনো পাইরেটেড কনটেন্ট নয়। নিজের বৈধ ভিডিও যোগ করতে চাইলে movies তালিকায় নিজের নাম ও নিজের videoUrl বসিয়ে একইভাবে ব্যবহার করুন।",
+  "movies": [
+    {
+      "name": "Big Buck Bunny — Sample Movie",
+      "kind": "movie",
+      "genre": "Animation",
+      "year": 2008,
+      "language": "English",
+      "description": "স্যাম্পল মুভি: Blender Foundation-এর ওপেন মুভি Big Buck Bunny (CC-BY 3.0)। W3C স্যাম্পল সার্ভার থেকে।",
+      "rating": 7.8,
+      "videoUrl": "https://media.w3.org/2010/05/bunny/movie.mp4"
+    },
+    {
+      "name": "Sintel — Sample Trailer",
+      "kind": "movie",
+      "genre": "Fantasy",
+      "year": 2010,
+      "language": "English",
+      "description": "স্যাম্পল ট্রেলার: Blender Foundation-এর ওপেন মুভি Sintel-এর ট্রেলার (CC-BY 3.0), W3C স্যাম্পল সার্ভার থেকে।",
+      "rating": 8.0,
+      "videoUrl": "https://media.w3.org/2010/05/sintel/trailer.mp4"
+    },
+    {
+      "name": "W3C Sample Movie — Test Clip",
+      "kind": "movie",
+      "genre": "Drama",
+      "year": null,
+      "language": "English",
+      "description": "স্যাম্পল টেস্ট ক্লিপ: W3C-এর পাবলিক স্যাম্পল ভিডিও। প্লেয়ার দ্রুত পরীক্ষা করতে ভালো।",
+      "rating": null,
+      "videoUrl": "https://media.w3.org/2010/05/video/movie_300.mp4"
+    },
+    {
+      "name": "Big Buck Bunny — Full Movie",
+      "kind": "movie",
+      "genre": "Animation",
+      "year": 2008,
+      "language": "English",
+      "description": "পুরো ওপেন মুভি: বনের তিন দুষ্টুকে শিক্ষা দেয় বিশাল খরগোশ বানি। Blender Foundation (CC-BY 3.0), Internet Archive থেকে 720p।",
+      "rating": null,
+      "videoUrl": "https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4"
+    },
+    {
+      "name": "Sintel — Full Movie",
+      "kind": "movie",
+      "genre": "Fantasy",
+      "year": 2010,
+      "language": "English",
+      "description": "পুরো ওপেন মুভি: হারিয়ে যাওয়া ছোট ড্রাগন স্কেলসকে খুঁজতে এক মেয়ের যাত্রা। Blender Foundation (CC-BY 3.0), Internet Archive থেকে।",
+      "rating": null,
+      "videoUrl": "https://archive.org/download/Sintel/sintel-2048-surround_512kb.mp4"
+    },
+    {
+      "name": "Elephants Dream — Full Movie",
+      "kind": "movie",
+      "genre": "Sci-Fi",
+      "year": 2006,
+      "language": "English",
+      "description": "পুরো ওপেন মুভি: ইতিহাসের প্রথম ওপেন মুভি — অসীম এক যন্ত্রের ভেতরে অদ্ভুত যাত্রা। Blender Foundation (CC-BY 3.0), Internet Archive থেকে।",
+      "rating": null,
+      "videoUrl": "https://archive.org/download/ElephantsDream/ed_hd_512kb.mp4"
+    },
+    {
+      "name": "Sprite Fright — Full Movie",
+      "kind": "movie",
+      "genre": "Animation",
+      "year": 2021,
+      "language": "English",
+      "description": "পুরো ওপেন মুভি: ক্যাম্পিংয়ে গিয়ে মাশরুম-ভূতদের মুখোমুখি হয় একদল তরুণ। Blender Studio (CC-BY 4.0), Internet Archive থেকে।",
+      "rating": null,
+      "videoUrl": "https://archive.org/download/sprite-fright/Sprite%20Fright%20-%20Open%20Movie%20by%20Blender%20Studio-804p.mp4"
+    },
+    {
+      "name": "His Girl Friday",
+      "kind": "movie",
+      "genre": "Comedy",
+      "year": 1940,
+      "language": "English",
+      "description": "পাবলিক ডোমেইন ক্লাসিক: পত্রিকার সম্পাদক তার সেরা রিপোর্টার প্রাক্তন স্ত্রীকে বিয়ে থেকে আটকাতে সব কৌশল খাটায়। Cary Grant ও Rosalind Russell অভিনীত, Internet Archive থেকে।",
+      "rating": null,
+      "videoUrl": "https://archive.org/download/his_girl_friday/his_girl_friday_512kb.mp4"
+    },
+    {
+      "name": "Night of the Living Dead",
+      "kind": "movie",
+      "genre": "Horror",
+      "year": 1968,
+      "language": "English",
+      "description": "পাবলিক ডোমেইন ক্লাসিক: George Romero-র বিখ্যাত জম্বি হরর — এক খামারবাড়িতে রাতভর বেঁচে থাকার লড়াই। Internet Archive থেকে।",
+      "rating": null,
+      "videoUrl": "https://archive.org/download/NightOfTheLivingDead_201508/Night%20of%20the%20Living%20Dead.mp4"
+    },
+    {
+      "name": "House on Haunted Hill",
+      "kind": "movie",
+      "genre": "Horror",
+      "year": 1959,
+      "language": "English",
+      "description": "পাবলিক ডোমেইন ক্লাসিক: ভূতুড়ে বাড়িতে এক রাত কাটালেই মিলবে টাকা — Vincent Price অভিনীত হরর। Internet Archive থেকে।",
+      "rating": null,
+      "videoUrl": "https://archive.org/download/house_on_haunted_hill_ipod/house_on_haunted_hill_512kb.mp4"
+    },
+    {
+      "name": "The Little Shop of Horrors",
+      "kind": "movie",
+      "genre": "Horror",
+      "year": 1960,
+      "language": "English",
+      "description": "পাবলিক ডোমেইন ক্লাসিক: মানুষখেকো অদ্ভুত গাছ নিয়ে Roger Corman-এর হরর-কমেডি। Internet Archive থেকে।",
+      "rating": null,
+      "videoUrl": "https://archive.org/download/TheLittleShopOfHorrors/The%20Little%20Shop%20of%20Horrors.mp4"
+    },
+    {
+      "name": "Nosferatu",
+      "kind": "movie",
+      "genre": "Horror",
+      "year": 1922,
+      "language": "German",
+      "description": "পাবলিক ডোমেইন ক্লাসিক: ১৯২২ সালের বিখ্যাত নির্বাক ভ্যাম্পায়ার সিনেমা। Internet Archive থেকে।",
+      "rating": null,
+      "videoUrl": "https://archive.org/download/Nosferatu1922/Nosferatu.mp4"
+    },
+    {
+      "name": "Carnival of Souls",
+      "kind": "movie",
+      "genre": "Horror",
+      "year": 1962,
+      "language": "English",
+      "description": "পাবলিক ডোমেইন ক্লাসিক: গাড়ি দুর্ঘটনার পর থেকে এক নারীকে তাড়া করে রহস্যময় এক মূর্তি। Internet Archive থেকে।",
+      "rating": null,
+      "videoUrl": "https://archive.org/download/carnival_of_souls/carnival_of_souls_512kb.mp4"
+    },
+    {
+      "name": "The General",
+      "kind": "movie",
+      "genre": "Comedy",
+      "year": 1926,
+      "language": "English",
+      "description": "পাবলিক ডোমেইন ক্লাসিক: Buster Keaton-এর নির্বাক কমেডি — চুরি যাওয়া ট্রেন উদ্ধারে এক ইঞ্জিনিয়ারের অভিযান। Internet Archive থেকে।",
+      "rating": null,
+      "videoUrl": "https://archive.org/download/TheGeneral1926/The_General_1926_720p_512kb.mp4"
+    },
+    {
+      "name": "Battleship Potemkin",
+      "kind": "movie",
+      "genre": "Drama",
+      "year": 1925,
+      "language": "Russian",
+      "description": "পাবলিক ডোমেইন ক্লাসিক: Sergei Eisenstein-এর ঐতিহাসিক নির্বাক সিনেমা — যুদ্ধজাহাজে নাবিকদের বিদ্রোহ। Internet Archive থেকে।",
+      "rating": null,
+      "videoUrl": "https://archive.org/download/BattleshipPotemkin/Battleship_Potemkin_512kb.mp4"
+    },
+    {
+      "name": "Scarlet Street",
+      "kind": "movie",
+      "genre": "Crime",
+      "year": 1945,
+      "language": "English",
+      "description": "পাবলিক ডোমেইন ক্লাসিক: Fritz Lang-এর ফিল্ম নোয়ার — এক ক্যাশিয়ার-চিত্রশিল্পীর জীবন বদলে দেয় এক নারী। Internet Archive থেকে।",
+      "rating": null,
+      "videoUrl": "https://archive.org/download/ScarletStreet/Scarlet_Street_512kb.mp4"
+    },
+    {
+      "name": "Suddenly",
+      "kind": "movie",
+      "genre": "Thriller",
+      "year": 1954,
+      "language": "English",
+      "description": "পাবলিক ডোমেইন ক্লাসিক: প্রেসিডেন্টকে হত্যার ছক নিয়ে থ্রিলার, Frank Sinatra অভিনীত। Internet Archive থেকে।",
+      "rating": null,
+      "videoUrl": "https://archive.org/download/suddenly/suddenly_512kb.mp4"
+    },
+    {
+      "name": "The Iron Mask",
+      "kind": "movie",
+      "genre": "Adventure",
+      "year": 1929,
+      "language": "English",
+      "description": "পাবলিক ডোমেইন ক্লাসিক: Douglas Fairbanks অভিনীত মাস্কেটিয়ারদের অভিযান। Internet Archive থেকে।",
+      "rating": null,
+      "videoUrl": "https://archive.org/download/iron_mask/iron_mask_512kb.mp4"
+    },
+    {
+      "name": "The Fast and the Furious",
+      "kind": "movie",
+      "genre": "Crime",
+      "year": 1954,
+      "language": "English",
+      "description": "পাবলিক ডোমেইন ক্লাসিক: পালিয়ে বেড়ানো এক ব্যক্তি ও গাড়ির রেস নিয়ে ক্রাইম ড্রামা। Internet Archive থেকে।",
+      "rating": null,
+      "videoUrl": "https://archive.org/download/TheFastandtheFuriousJohnIreland1954goofyrip/TheFastandtheFuriousJohnIreland1954goofyrip_512kb.mp4"
+    },
+    {
+      "name": "Steamboat Willie",
+      "kind": "movie",
+      "genre": "Animation",
+      "year": 1928,
+      "language": "English",
+      "description": "পাবলিক ডোমেইন ক্লাসিক: ১৯২৮ সালের বিখ্যাত কার্টুন — স্টিমবোটের ক্যাপ্টেনের মজার কাণ্ড। Internet Archive থেকে।",
+      "rating": null,
+      "videoUrl": "https://archive.org/download/SteamboatWillie/Steamboat%20Willie.mp4"
+    },
+    {
+      "name": "Cosmos Laundromat — Series Demo",
+      "kind": "series",
+      "genre": "Sci-Fi",
+      "year": 2015,
+      "language": "English",
+      "description": "সিরিজ-ধরনের ডেমো এন্ট্রি: kind = series দিলে আইটেমটি সিরিজ ট্যাবে যাবে। Blender-এর ওপেন শর্ট ফিল্ম Cosmos Laundromat (Internet Archive থেকে)।",
+      "rating": null,
+      "videoUrl": "https://archive.org/download/cosmos-laundromat/Cosmos%20Laundromat.mp4"
+    },
+    {
+      "name": "Coffee Run — Series Demo",
+      "kind": "series",
+      "genre": "Animation",
+      "year": 2020,
+      "language": "English",
+      "description": "সিরিজ-ধরনের ডেমো এন্ট্রি: Blender Studio-র ওপেন শর্ট ফিল্ম Coffee Run (CC-BY-ND 4.0), Internet Archive থেকে।",
+      "rating": null,
+      "videoUrl": "https://archive.org/download/coffee-run/Coffee%20Run.mp4"
+    },
+    {
+      "name": "Wing It! — Series Demo",
+      "kind": "series",
+      "genre": "Animation",
+      "year": 2023,
+      "language": "English",
+      "description": "সিরিজ-ধরনের ডেমো এন্ট্রি: Blender Studio-র ওপেন শর্ট ফিল্ম Wing It! (CC-BY 4.0), Internet Archive থেকে।",
+      "rating": null,
+      "videoUrl": "https://archive.org/download/wing_it/wing_it.mp4"
+    },
+    {
+      "name": "Oceans — Sample Clip",
+      "kind": "other",
+      "genre": "Nature",
+      "year": null,
+      "language": "English",
+      "description": "স্যাম্পল ক্লিপ: Video.js-এর ডেমো ভিডিও। kind = other দিলে আইটেমটি 'অন্যান্য' ট্যাবে যাবে — সেটা দেখানোর জন্য এই ডেমো এন্ট্রি।",
+      "rating": null,
+      "videoUrl": "https://vjs.zencdn.net/v/oceans.mp4"
+    },
+    {
+      "name": "Flower — CC0 Sample",
+      "kind": "other",
+      "genre": "Nature",
+      "year": null,
+      "language": "",
+      "description": "ছোট স্যাম্পল ক্লিপ: MDN-এর CC0 ডেমো ভিডিও (Flower)। খুব ছোট ফাইল, তাই প্লেয়ার দ্রুত পরীক্ষা করতে ভালো।",
+      "rating": null,
+      "videoUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+    }
+  ],
+  "extensions_example": [
+    {
+      "_note_bn": "নিচের অংশটি শুধু উদাহরণ — সিনেমাঘরের অ্যাডমিন প্যানেলে এক্সটেনশন যোগ করার সময় এই ফরম্যাটে নাম, ধরন ও items দিতে হয়। এই অংশটি মুভি ইমপোর্টে ব্যবহার হয় না।",
+      "name": "Sample Language Pack",
+      "kind": "language_pack",
+      "version": "1.0",
+      "items": [
+        "বাংলা",
+        "English",
+        "हिन्दी"
+      ]
+    },
+    {
+      "name": "Sample Genre Pack",
+      "kind": "genre_pack",
+      "version": "1.0",
+      "items": [
+        "Animation",
+        "Fantasy",
+        "Nature",
+        "Drama",
+        "Horror",
+        "Comedy",
+        "Crime",
+        "Thriller",
+        "Adventure",
+        "Sci-Fi"
+      ]
+    },
+    {
+      "name": "Sample Download Servers",
+      "kind": "download_servers",
+      "version": "1.0",
+      "items": [
+        "Server 1 — Internet Archive",
+        "Server 2 — Sample"
+      ]
+    }
+  ],
+  "how_to_use_bn": [
+    "১) সিনেমাঘর সাইটে অ্যাডমিন ট্যাবে যান, PIN দিয়ে আনলক করুন।",
+    "২) '🧩 এক্সটেনশন ও রিপোজিটরি' সেকশনে এই ফাইলের পুরো JSON কপি করে JSON পেস্ট-ইমপোর্টে বসান — একবারেই সব আইটেম লাইব্রেরিতে আসবে (একবারে সর্বোচ্চ ৫০০টি)।",
+    "৩) অথবা এই ফাইলটি কোথাও হোস্ট করে তার লিংক রিপোজিটরি হিসেবে যোগ করলে 'সিঙ্ক' চাপলেই movies তালিকার আইটেমগুলো লাইব্রেরিতে আসবে।",
+    "৪) লাইব্রেরি থেকে যেকোনো আইটেমে চাপ দিলেই প্লেয়ারে ভিডিও চলবে। পাবলিক ডোমেইন ক্লাসিকগুলো পুরো সিনেমা, তাই লোড হতে একটু সময় লাগতে পারে।",
+    "৫) প্রতিটি আইটেমে name ও videoUrl থাকা বাধ্যতামূলক; videoUrl অবশ্যই public http/https লিংক হতে হবে। একই name + year আগেই থাকলে সেটি স্কিপ হবে।",
+    "৬) নিজের কনটেন্ট যোগ করতে movies-এ নিজের বৈধ ভিডিওর এন্ট্রি যোগ করুন — kind হতে পারে movie, series বা other।"
+  ],
+  "field_guide": {
+    "name": "আইটেমের নাম (বাধ্যতামূলক, সর্বোচ্চ ২০০ অক্ষর)",
+    "videoUrl": "সরাসরি ভিডিও ফাইলের public http/https লিংক (বাধ্যতামূলক)",
+    "kind": "movie | series | other",
+    "genre": "জনরা (ঐচ্ছিক, সর্বোচ্চ ৬০ অক্ষর)",
+    "year": "সাল 1900–2100 (ঐচ্ছিক, না জানলে null)",
+    "language": "ভাষা (ঐচ্ছিক, সর্বোচ্চ ৪০ অক্ষর)",
+    "description": "বর্ণনা (ঐচ্ছিক, সর্বোচ্চ ২০০০ অক্ষর)",
+    "rating": "রেটিং 0–10 (ঐচ্ছিক, না দিলে null)"
+  }
+}
