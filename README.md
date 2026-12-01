@@ -15,7 +15,6 @@ server, no `npm install`. Just upload this folder and open `index.html`.
 | 10 UI languages: বাংলা, English, हिन्दी, Español, العربية, Português, Français, Deutsch, Türkçe, Русский | Settings ⚙ |
 | Library: Movies / Series / Other, search, genre / language / year / provider filters, sort | Home tabs |
 | Favorites, Watchlist, Watch history, Continue Watching (resume per device) | Tabs + cards |
-| Archive tab: Internet Archive films from 2000–2026 only (1,613 films, infinite scroll) + 4 built-in 2000+ open movies on Home | আর্কাইভ tab |
 | Owner's repos only: no built-in providers — only repositories the owner adds | Admin → Repositories |
 | Universal Search: local library + added repos | Top search bar |
 | Mega Repo: no built-in providers; the owner's three repos are pre-loaded, any repo can be added, enabled/disabled, deleted | Providers section + Admin → Repositories |
@@ -71,10 +70,8 @@ and only free / public-domain / authorized sources.
 
 **Can:**
 - Run anywhere static hosting works, including free GitHub Pages.
-- Play videos from the owner's own added repositories and uploads, plus the
-  Archive tab (Internet Archive films, 2000–2026 only) and 4 built-in 2000+
-  open movies. There are no built-in providers — movies come from the owner's
-  repos, uploads, the Archive tab and the built-in 2000+ feed.
+- Play videos from the owner's own added repositories and uploads. There are
+  no built-in providers — movies come only from repos the owner adds.
 - Load any additional provider through the CloudStream-style extension system:
   add a repository URL and the app reads its `repo.json` → `plugins.json` →
   manifests. Manifests are **data only — never executed as code**.
