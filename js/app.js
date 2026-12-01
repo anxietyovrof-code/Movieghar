@@ -337,7 +337,7 @@ const IA_SEARCH = 'https://archive.org/advancedsearch.php';
 const IA_META = 'https://archive.org/metadata/';
 function iaQuery(q, page) {
   const params = new URLSearchParams();
-  params.set('q', q ? 'collection:(feature_films) AND mediatype:(movies) AND title:(' + q + ')' : 'collection:(feature_films) AND mediatype:(movies)');
+  params.set('q', q ? 'collection:(feature_films) AND mediatype:(movies) AND year:[2000 TO 2026] AND title:(' + q + ')' : 'collection:(feature_films) AND mediatype:(movies) AND year:[2000 TO 2026]');
   params.set('fl[]', 'identifier'); params.append('fl[]', 'title'); params.append('fl[]', 'year'); params.append('fl[]', 'description'); params.append('fl[]', 'creator');
   params.set('rows', '48'); params.set('page', String(page)); params.set('output', 'json');
   return IA_SEARCH + '?' + params.toString();
