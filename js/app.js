@@ -1,5 +1,5 @@
 /* ============================================================================
-   Cinema Ghor — standalone build (static hosting / GitHub Pages)
+   সিনেমা ঝুলি (CinemaJhuli) — standalone build (static hosting / GitHub Pages)
    Pure static: no server, no build step. Library + settings live in the
    visitor's own browser (localStorage / IndexedDB).
    SECURITY: no eval, no innerHTML with data (textContent/createElement only),
@@ -66,7 +66,7 @@ function applyI18n() {
   document.documentElement.lang = S.settings.lang;
   $$('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
   $$('[data-i18n-ph]').forEach(el => { el.setAttribute('placeholder', t(el.dataset.i18nPh)); });
-  document.title = 'সিনেমাঘর — Cinema Ghor';
+  document.title = 'সিনেমা ঝুলি — CinemaJhuli';
 }
 
 /* ---------------- settings & storage ---------------- */
@@ -975,7 +975,7 @@ openPlayer = async function (item, opts) {
 
 /* ---------------- Extensions: custom repos + JSON import ---------------- */
 /* CloudStream-format repos ship plugins.json as a bare array and use
-   `internalName` instead of `id`; Cinema Ghor repos use { plugins: [...] }
+   `internalName` instead of `id`; CinemaJhuli repos use { plugins: [...] }
    with `id`. Accept both, so any repo can be added. */
 function normalizePluginList(payload) {
   if (Array.isArray(payload)) return payload;

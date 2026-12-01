@@ -1,11 +1,11 @@
-# সিনেমাঘর — Cinema Ghor (Standalone)
+# সিনেমা ঝুলি — CinemaJhuli (Standalone)
 
-A complete, standalone Cinema Ghor website that runs on **any static hosting** —
+A complete, standalone সিনেমা ঝুলি website that runs on **any static hosting** —
 GitHub Pages (free), Netlify, Vercel, or any plain web server. No build step, no
 server, no `npm install`. Just upload this folder and open `index.html`.
 
 > **No Rafi series, no "View" video in this build** — by the owner's decision.
-> Movies come only through the repo extension system (see below).
+> Movies come through the repo extension system, the Archive tab and the built-in feed (see below).
 
 ## What is inside
 
@@ -15,6 +15,7 @@ server, no `npm install`. Just upload this folder and open `index.html`.
 | 10 UI languages: বাংলা, English, हिन्दी, Español, العربية, Português, Français, Deutsch, Türkçe, Русский | Settings ⚙ |
 | Library: Movies / Series / Other, search, genre / language / year / provider filters, sort | Home tabs |
 | Favorites, Watchlist, Watch history, Continue Watching (resume per device) | Tabs + cards |
+| Archive tab: Internet Archive feature films (29,657 films, live search + infinite scroll) + 4 built-in open movies on Home | আর্কাইভ tab |
 | Owner's repos only: no built-in providers — only repositories the owner adds | Admin → Repositories |
 | Universal Search: local library + added repos | Top search bar |
 | Mega Repo: no built-in providers; the owner's three repos are pre-loaded, any repo can be added, enabled/disabled, deleted | Providers section + Admin → Repositories |
@@ -70,8 +71,10 @@ and only free / public-domain / authorized sources.
 
 **Can:**
 - Run anywhere static hosting works, including free GitHub Pages.
-- Play videos from the owner's own added repositories and uploads. There are
-  no built-in providers — movies come only from repos the owner adds.
+- Play videos from the owner's own added repositories and uploads, plus the
+  Archive tab (Internet Archive feature films) and 4 built-in open movies.
+  There are no built-in providers — movies come from the owner's repos,
+  uploads, the Archive tab and the built-in feed.
 - Load any additional provider through the CloudStream-style extension system:
   add a repository URL and the app reads its `repo.json` → `plugins.json` →
   manifests. Manifests are **data only — never executed as code**.
@@ -101,7 +104,7 @@ manifest.webmanifest  — PWA install info (name, icons, pure-black theme)
 sw.js                 — service worker: installable app + fast repeat loads
 icons/                — app icons (icon.svg + 192 / 512 / maskable / Apple touch icon)
 TROUBLESHOOTING.md    — every known issue and how to fix it
-data/feed.json        — built-in movie feed (25 entries; app shows only real full films)
+data/feed.json        — built-in movie feed (4 open movies; baked catalog, shows even if live sync fails)
 data/mega-repo/       — baked repo.json, plugins.json, extensions/*.json (7 providers)
 .nojekyll            — GitHub Pages: serve files as-is
 README.md             — this file
