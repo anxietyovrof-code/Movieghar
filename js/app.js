@@ -70,7 +70,7 @@ function applyI18n() {
 }
 
 /* ---------------- settings & storage ---------------- */
-const THEMES = [['gold', '#e8b64c'], ['crimson', '#ff4d6d'], ['emerald', '#2dd4a7'], ['sapphire', '#5b8cff'], ['violet', '#a78bfa'], ['rose', '#f472b6']];
+const THEMES = [['aurora', 'linear-gradient(135deg,#8b5cf6,#ec4899,#38bdf8)'], ['gold', '#e8b64c'], ['crimson', '#ff4d6d'], ['emerald', '#2dd4a7'], ['sapphire', '#5b8cff'], ['violet', '#a78bfa'], ['rose', '#f472b6']];
 const LS = {
   get(k, d) { try { const v = localStorage.getItem('cg_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem('cg_' + k, JSON.stringify(v)); } catch (e) { /* storage full — ignore */ } },
@@ -89,7 +89,7 @@ function ensureUserRepos(saved) {
   return list;
 }
 const S = {
-  settings: Object.assign({ lang: 'en', theme: 'gold', density: 'comfortable', hero: true, autoNext: true }, LS.get('settings', {})),
+  settings: Object.assign({ lang: 'en', theme: 'aurora', density: 'comfortable', hero: true, autoNext: true }, LS.get('settings', {})),
   tab: 'home', query: '', filters: { genre: '', lang: '', year: '', provider: '', sort: 'rating' },
   catalog: [], iaItems: [], iaPage: 0, iaTotal: 0, iaLoading: false, iaDone: false, iaQuery: '',
   providers: [], syncLog: [], syncState: 'saved',
