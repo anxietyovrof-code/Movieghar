@@ -127,7 +127,7 @@ const IDB = {
 };
 
 /* ---------------- URL allowlist & validation ---------------- */
-const VIDEO_HOSTS = ['archive.org', 'media.w3.org', 'vjs.zencdn.net', 'interactive-examples.mdn.mozilla.net', 'download.blender.org'];
+const VIDEO_HOSTS = ['archive.org', 'media.w3.org', 'vjs.zencdn.net', 'interactive-examples.mdn.mozilla.net', 'download.blender.org', 'streaming.madanichannel.tv'];
 function isAllowedVideoUrl(u) {
   try {
     const url = new URL(u, location.href);
@@ -600,6 +600,7 @@ const LIVE_CHANNELS = [
   { name: 'FRANCE 24 English', nameBn: 'ফ্রান্স ২৪ ইংলিশ', cat: 'intl', youtubeId: 'HvZt-nh9sGg' },
   { name: 'Makkah Live', nameBn: 'মক্কা লাইভ', cat: 'rel', youtubeId: 'IsJTAdC3-Jw' },
   { name: 'Madinah Live', nameBn: 'মদিনা লাইভ', cat: 'rel', youtubeId: '10aUPlTW8wQ' },
+  { name: 'Madani Channel Bangla', nameBn: 'মাদানী চ্যানেল বাংলা', cat: 'rel', hlsUrl: 'https://streaming.madanichannel.tv/static/streaming-playlists/hls/d3e49b76-ac06-4689-a641-9200445b647f/master.m3u8' },
   { name: 'Al Jazeera Arabic', nameBn: 'আল জাজিরা আরবি', cat: 'intl', youtubeId: 'bNyUyrR0PHo' },
   { name: 'Al Jazeera Mubasher', nameBn: 'আল জাজিরা মুবাশির', cat: 'intl', youtubeId: 'FuzsN5HMCRE' },
   { name: 'Bloomberg TV', nameBn: 'ব্লুমবার্গ টিভি', cat: 'intl', youtubeId: 'QB5BNdBFujE' },
@@ -619,13 +620,20 @@ const LIVE_CHANNELS = [
   { name: 'Masha and the Bear', nameBn: 'মাশা অ্যান্ড দ্য বিয়ার', cat: 'kids', youtubeId: 'hNFz5B0p8x0' }
 ];
 function liveCardEl(ch) {
-  const play = () => openPlayer({ id: 'live-' + ch.youtubeId, name: ch.name + ' — ' + t('live'), youtubeId: ch.youtubeId });
+  const play = () => {
+    if (ch.hlsUrl) { openPlayer({ id: 'live-hls-' + ch.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), name: ch.name + ' — ' + t('live'), videoUrl: ch.hlsUrl }); return; }
+    openPlayer({ id: 'live-' + ch.youtubeId, name: ch.name + ' — ' + t('live'), youtubeId: ch.youtubeId });
+  };
   const card = h('div', { class: 'card', role: 'button', tabindex: '0', onclick: play });
   card.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); play(); } });
   const poster = h('div', { class: 'card-poster' });
-  const img = h('img', { src: 'https://i.ytimg.com/vi/' + ch.youtubeId + '/hqdefault.jpg', alt: '', loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer' });
-  img.addEventListener('error', () => { poster.textContent = ''; poster.append(h('span', { class: 'ph-title', text: ch.name })); });
-  poster.append(img);
+  if (ch.youtubeId) {
+    const img = h('img', { src: 'https://i.ytimg.com/vi/' + ch.youtubeId + '/hqdefault.jpg', alt: '', loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer' });
+    img.addEventListener('error', () => { poster.textContent = ''; poster.append(h('span', { class: 'ph-title', text: ch.name })); });
+    poster.append(img);
+  } else {
+    poster.append(h('span', { class: 'ph-title', text: ch.name }));
+  }
   poster.append(h('span', { class: 'live-badge', text: '● ' + t('live') }));
   card.append(poster);
   const body = h('div', { class: 'card-body' });
@@ -762,13 +770,15 @@ function setTab(tab) {
 }
 
 /* ---------------- player ---------------- */
-const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytRetried: false, ytLoaded: false, tapTimer: null, tapCount: 0, lastSave: 0 };
+const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytRetried: false, ytLoaded: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0 };
 const video = () => $('#playerVideo');
+function destroyHls() { if (P.hls) { try { P.hls.destroy(); } catch (e) {} P.hls = null; } }
 function showModal(id) { $('#' + id).hidden = false; }
 function closeModal(id) { $('#' + id).hidden = true; if (id === 'playerModal') stopPlayer(); if (id === 'detailModal') document.body.style.overflow = ''; }
 function stopPlayer() {
   const v = video();
   try { v.pause(); } catch (e) {}
+  destroyHls();
   // NOTE: do NOT call v.load() after removing src — a src-less load()
   // fires an async <video> error event, which used to surface as a
   // spurious error overlay over a freshly opened YouTube live frame.
@@ -800,6 +810,7 @@ async function openPlayer(item, opts) {
   // new player (this caused a spurious error over live TV).
   clearInterval(P.watchTimer); P.watchTimer = null;
   clearTimeout(P.ytTimer); P.ytTimer = null; P.ytRetried = false;
+  destroyHls(); // a previous HLS stream must not keep fetching under the new player
   P.item = item; P.epIndex = opts.episodeIndex || 0; P.retried = false; P.stallStart = null; P.candIdx = 0;
   const epItem = currentEpItem();
   $('#playerTitle').textContent = epItem.name;
@@ -873,7 +884,24 @@ function loadCandidate(idx, epItem) {
   if (!c) { showPlayerError(epItem); return; }
   const v = video();
   v.poster = posterFor(epItem) || '';
-  v.src = c.url;
+  destroyHls(); // retrying must not leave a previous Hls instance attached
+  if (/\.m3u8(\?|$)/i.test(c.url)) {
+    // HLS live stream: Android Chrome cannot play .m3u8 natively, so use
+    // the vendored hls.js; Safari falls back to native HLS playback.
+    if (window.Hls && Hls.isSupported()) {
+      const hls = new Hls({ maxBufferLength: 30 });
+      P.hls = hls;
+      hls.loadSource(c.url);
+      hls.attachMedia(v);
+      hls.on(Hls.Events.MANIFEST_PARSED, () => { v.play().catch(() => { /* autoplay blocked — user taps play */ }); });
+    } else if (v.canPlayType('application/vnd.apple.mpegurl')) {
+      v.src = c.url;
+    } else {
+      showPlayerError(epItem); return;
+    }
+  } else {
+    v.src = c.url;
+  }
   v.preload = 'auto';
   $('#playerLoading').style.display = '';
   $('#playerLoadingText').textContent = t('loading');
