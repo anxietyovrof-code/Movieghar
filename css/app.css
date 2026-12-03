@@ -113,6 +113,13 @@ a{color:var(--accent-2)}
 .live-badge{position:absolute;top:.45rem;right:.45rem;background:#e62117;color:#fff;font-size:.72rem;font-weight:800;padding:.15rem .5rem;border-radius:999px;box-shadow:0 0 14px rgba(230,33,23,.55)}
 .live-badge::before{content:"";display:inline-block;width:.45rem;height:.45rem;border-radius:50%;background:#fff;margin-right:.3rem;animation:liveBlink 1.4s ease-in-out infinite}
 .mine-badge{display:inline-block;margin-top:.3rem;padding:.1rem .5rem;border:1px solid var(--accent);border-radius:999px;font-size:.7rem;font-weight:700;color:var(--accent)}
+/* v27: YouTube link-out section (below the playable Live TV channels).
+   Gold badge (not the red LIVE badge) so link-outs are never mistaken
+   for playable channels; the anchor keeps card styling, no underline. */
+.yt-badge{position:absolute;top:.45rem;right:.45rem;background:var(--gradient);color:var(--on-accent);font-size:.72rem;font-weight:800;padding:.15rem .5rem;border-radius:999px;box-shadow:0 0 14px rgba(212,175,55,.4)}
+.live-linkouts{padding:1.4rem .9rem 0}
+.live-linkouts .hint{margin:.1rem 0 .8rem}
+.linkout-card{text-decoration:none;color:inherit;display:block}
 @keyframes liveBlink{0%,100%{opacity:1}50%{opacity:.25}}
 .live-cats{display:flex;flex-wrap:wrap;gap:.5rem;margin:.1rem 0 .9rem}
 .live-cat{border:1px solid var(--border);background:var(--surface-2);color:var(--muted);border-radius:999px;padding:.35rem .95rem;font-size:.85rem;font-weight:700;cursor:pointer}
