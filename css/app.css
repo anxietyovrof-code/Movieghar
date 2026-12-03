@@ -127,6 +127,18 @@ a{color:var(--accent-2)}
 .help-box summary{cursor:pointer;font-weight:700}
 .help-box ol{margin:.5rem 0 0;padding-left:1.2rem}
 .help-box li{margin:.35rem 0;color:var(--muted);font-size:.88rem;line-height:1.55}
+/* v29: M3U playlist import */
+.playlist-box{margin:.9rem 0;padding:.8rem .9rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+.playlist-box h4{margin:.1rem 0 .3rem}
+.playlist-box input,.playlist-box textarea{margin:.35rem 0}
+.pl-presets{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin:.45rem 0}
+.pl-presets .hint{margin:0}
+.pl-preset{padding:.35rem .7rem;font-size:.8rem}
+.form-row select{flex:1;min-width:9rem;width:auto}
+.pl-preview{max-height:300px;overflow:auto;margin:.5rem 0}
+.pl-item{display:flex;gap:.55rem;align-items:flex-start;padding:.35rem 0;border-bottom:1px solid var(--border);font-size:.85rem;cursor:pointer}
+.pl-item input{width:auto;accent-color:var(--accent);margin-top:.15rem;flex:none}
+.pl-item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @keyframes liveBlink{0%,100%{opacity:1}50%{opacity:.25}}
 .live-cats{display:flex;flex-wrap:wrap;gap:.5rem;margin:.1rem 0 .9rem}
 .live-cat{border:1px solid var(--border);background:var(--surface-2);color:var(--muted);border-radius:999px;padding:.35rem .95rem;font-size:.85rem;font-weight:700;cursor:pointer}

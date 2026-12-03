@@ -309,6 +309,37 @@
           </ol>
         </details>
         <p class="hint" data-i18n="channelHelp">YouTube লাইভ ID পাবেন ভিডিও লিংকের v=… অংশ থেকে (যেমন youtube.com/watch?v=AbCdEfGhIjK — AbCdEfGhIjK অংশটুকু)। m3u8 হলো IPTV/লাইভ স্ট্রিমের ঠিকানা — .m3u8 দিয়ে শেষ হয়। এখানে যোগ করা চ্যানেল শুধু এই ডিভাইসেই সংরক্ষিত হয় — অন্য ভিজিটররা দেখতে পায় না।</p>
+        <!-- v29: M3U playlist import (owner tool only, behind the admin PIN) -->
+        <div class="playlist-box" id="playlistBox">
+          <h4 data-i18n="plTitle">প্লেলিস্ট থেকে আনুন</h4>
+          <p class="hint" data-i18n="plNote">প্লেলিস্ট থেকে আনা চ্যানেল শুধু এই ডিভাইসেই থাকবে — অন্য ভিজিটররা দেখতে পাবে না।</p>
+          <input id="plUrl" maxlength="2000" data-i18n-ph="plUrlPh" placeholder="প্লেলিস্ট লিংক (.m3u / .m3u8)">
+          <!-- v29 presets: the owner's own playlists — tap to load into the
+               preview (never auto-imported). 172.31.169.169 is excluded:
+               dead/unreachable. bdix.app / link3.net are not playlists. -->
+          <div class="pl-presets" id="plPresets">
+            <span class="hint" data-i18n="plPresets">জনপ্রিয় প্লেলিস্ট:</span>
+            <button class="btn ghost pl-preset" type="button" data-url="https://iptv-org.github.io/iptv/index.m3u">IPTV-org · 11,435</button>
+            <button class="btn ghost pl-preset" type="button" data-url="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8">Free-TV · 2,190</button>
+            <button class="btn ghost pl-preset" type="button" data-url="https://nexonic-technologies.github.io/nexonic-iptv/playlists/all.m3u">Nexonic সব · 4,458</button>
+            <button class="btn ghost pl-preset" type="button" data-url="https://nexonic-technologies.github.io/nexonic-iptv/playlists/verified.m3u">Nexonic যাচাইকৃত · 4,398</button>
+            <button class="btn ghost pl-preset" type="button" data-url="https://nexonic-technologies.github.io/nexonic-iptv/playlists/vod/movies.m3u">Nexonic মুভি · 3,378</button>
+          </div>
+          <div class="form-row">
+            <button id="plFetchBtn" class="btn primary" type="button" data-i18n="plFetch">আনুন</button>
+            <button id="plPasteBtn" class="btn ghost" type="button" data-i18n="plPaste">টেক্সট থেকে আনুন</button>
+          </div>
+          <textarea id="plText" rows="4" data-i18n-ph="plTextPh" placeholder="অথবা এখানে M3U টেক্সট পেস্ট করুন…"></textarea>
+          <div class="form-row">
+            <select id="plGroup"></select>
+            <span id="plStatus" class="hint" role="status"></span>
+          </div>
+          <div id="plPreview" class="pl-preview"></div>
+          <div class="form-row" id="plActionsRow" hidden>
+            <button id="plImportBtn" class="btn primary" type="button" data-i18n="plImport">বাছাই করা চ্যানেল যোগ করুন</button>
+            <span id="plCount" class="hint"></span>
+          </div>
+        </div>
         <div id="customChannelList" class="admin-list"></div>
       </div>
       <div id="adminSecurity" class="admin-pane" hidden>
