@@ -582,22 +582,32 @@ const LIVE_CHANNELS = [
   { name: 'News24', nameBn: 'নিউজ ২৪', cat: 'bd', youtubeId: 'Cd9UTKYlTjY' },
   { name: 'Channel i', nameBn: 'চ্যানেল আই', cat: 'bd', youtubeId: 'XaFxLJiBpP8' },
   { name: 'Desh TV', nameBn: 'দেশ টিভি', cat: 'bd', youtubeId: 'zNYRUVQSNCs' },
-  // v27: BanglaVision runs its own 24/7 live channel @banglavisionlive —
-  // verified 2026-12-03: oEmbed author "BanglaVision LIVE", watch page
-  // isLiveContent:true, started 2026-12-03T13:49:04Z, one unbroken run.
-  // If this ID ever goes dead, refresh it from youtube.com/@banglavisionlive/live.
-  { name: 'BanglaVision', nameBn: 'বাংলাভিশন', cat: 'bd', youtubeId: 'IzjQdfC4Jbk' },
+  // v30: Gazi TV (GTV) promoted from link-out — verified 2026-12-03:
+  // @gtvnewsupdate/live serves a live simulcast (oEmbed author "GTV News",
+  // isLive:true, no end, max 1080p). Fresh stream (started 2026-12-03
+  // 16:03 UTC) — v32 converts it to a channel-embed so it stays always-on.
+  { name: 'Gazi TV (GTV)', nameBn: 'গাজী টিভি', cat: 'bd', youtubeId: '1j-JNE4I1Do' },
   { name: 'EKHON TV', nameBn: 'এখন টিভি', cat: 'bd', youtubeId: 'VfTpNyBbvEQ' },
   { name: 'NTV', nameBn: 'এনটিভি', cat: 'bd', youtubeId: 'bzkwxuW8Z4k' },
   { name: 'RTV', nameBn: 'আরটিভি', cat: 'bd', youtubeId: '5hN3Y1bje-c' },
   { name: 'Ekushey TV', nameBn: 'একুশে টিভি', cat: 'bd', hlsUrl: 'https://ekusheyserver.com/etvlivesn.m3u8' },
   { name: 'ARY Digital', nameBn: 'এআরওয়াই ডিজিটাল', cat: 'pk', youtubeId: '1k5dM9-_DyA' },
   { name: 'ARY News', nameBn: 'এআরওয়াই নিউজ', cat: 'pk', youtubeId: '5FW9ZVMR_7M' },
-  { name: 'Geo News', nameBn: 'জিও নিউজ', cat: 'pk', youtubeId: 'O3DPVlynUM0' },
+  // v30: Geo News ID refreshed — old O3DPVlynUM0 is dead ("This live stream
+  // recording is not available"); new t3fvgmDDmdc verified 2026-12-03:
+  // oEmbed author "Geo News", isLive:true, started 2026-06-23, one
+  // unbroken run (~3,900h), max 720p.
+  { name: 'Geo News', nameBn: 'জিও নিউজ', cat: 'pk', youtubeId: 't3fvgmDDmdc' },
   { name: 'Hum News', nameBn: 'হাম নিউজ', cat: 'pk', youtubeId: 'AHEhtZUMML8' },
   { name: '92 News', nameBn: '৯২ নিউজ', cat: 'pk', youtubeId: 'A6ZQOpoh5mc' },
   { name: 'GNN', nameBn: 'জিএনএন', cat: 'pk', youtubeId: 'Pzv58lUgiVo' },
   { name: 'BOL News', nameBn: 'বোল নিউজ', cat: 'pk', youtubeId: 'E22w0mNGfwg' },
+  // v30: Express News — verified 2026-12-03: oEmbed author "Express News",
+  // isLive:true, started 2026-05-24, one unbroken run (~4,600h), max 720p.
+  { name: 'Express News', nameBn: 'এক্সপ্রেস নিউজ', cat: 'pk', youtubeId: 'KNvaWHgOBMw' },
+  // v30: PTV News — verified 2026-12-03: oEmbed author "PTV News",
+  // isLive:true, started 2026-11-15, one unbroken run (~438h), max 720p.
+  { name: 'PTV News', nameBn: 'পিটিভি নিউজ', cat: 'pk', youtubeId: '1VoA0qpXwTM' },
   { name: 'Aaj Tak', nameBn: 'আজ তক', cat: 'in', youtubeId: 'Nq2wYlWFucg' },
   { name: 'Al Jazeera English', nameBn: 'আল জাজিরা ইংলিশ', cat: 'intl', youtubeId: 'gCNeDWCI0vo' },
   { name: 'DW News', nameBn: 'ডিডব্লিউ নিউজ', cat: 'intl', youtubeId: 'LuKwFajn37U' },
@@ -612,25 +622,36 @@ const LIVE_CHANNELS = [
   { name: 'Madinah Live', nameBn: 'মদিনা লাইভ', cat: 'rel', youtubeId: '10aUPlTW8wQ' },
   { name: 'Madani Channel Bangla', nameBn: 'মাদানী চ্যানেল বাংলা', cat: 'rel', hlsUrl: 'https://streaming.madanichannel.tv/static/streaming-playlists/hls/d3e49b76-ac06-4689-a641-9200445b647f/master.m3u8' },
   { name: 'Al Jazeera Arabic', nameBn: 'আল জাজিরা আরবি', cat: 'intl', youtubeId: 'bNyUyrR0PHo' },
-  { name: 'Al Jazeera Mubasher', nameBn: 'আল জাজিরা মুবাশির', cat: 'intl', youtubeId: 'Lwbp9WfLslc' },
+  // v30: Al Jazeera Mubasher REMOVED — stored ID Lwbp9WfLslc is dead
+  // (unplayable, ended 2026-01-31) and @aljazeeramubasher has no live
+  // stream right now. v32 will re-add it as a channel-embed.
   { name: 'Bloomberg TV', nameBn: 'ব্লুমবার্গ টিভি', cat: 'intl', youtubeId: 'QB5BNdBFujE' },
   { name: 'CGTN', nameBn: 'সিজিটিএন', cat: 'intl', youtubeId: '0i7n3r01L2U' },
   { name: 'CGTN Europe', nameBn: 'সিজিটিএন ইউরোপ', cat: 'intl', youtubeId: '8aw1QnkbgRU' },
   { name: 'Sky News Arabia', nameBn: 'স্কাই নিউজ আরবিয়া', cat: 'intl', youtubeId: 'ppgTP8xQQsM' },
   { name: 'Africanews', nameBn: 'আফ্রিকানিউজ', cat: 'intl', youtubeId: 'NQjabLGdP5g' },
   { name: 'CNN Headlines', nameBn: 'সিএনএন হেডলাইনস', cat: 'intl', youtubeId: 'GotlA1KKWoo' },
-  { name: 'ABC News Live', nameBn: 'এবিসি নিউজ লাইভ', cat: 'intl', youtubeId: 'gN0PZCe-kwQ' },
+  // v30: ABC News Live REMOVED — stored ID gN0PZCe-kwQ is dead (unplayable,
+  // ended 2024-05-21). ABC News US rotates a new live ID daily, so no
+  // stable 24/7 ID exists to store; v32's channel-embed may bring it back.
   { name: 'Al Arabiya', nameBn: 'আল আরাবিয়া', cat: 'intl', hlsUrl: 'https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8' },
   { name: 'Al Hadath', nameBn: 'আল হাদাথ', cat: 'intl', hlsUrl: 'https://live.alarabiya.net/alarabiapublish/alhadath.smil/playlist.m3u8' },
   { name: 'Al Arabiya Business', nameBn: 'আল আরাবিয়া বিজনেস', cat: 'intl', hlsUrl: 'https://live.alarabiya.net/alarabiapublish/aswaaq.smil/playlist.m3u8' },
   { name: 'Al Arabiya Programs', nameBn: 'আল আরাবিয়া প্রোগ্রামস', cat: 'intl', hlsUrl: 'https://live.alarabiya.net/alarabiapublish/aaprograms.smil/playlist.m3u8' },
+  // v30: Al Arabiya English — verified 2026-12-03: oEmbed author
+  // "Al Arabiya English", isLive:true, no end, max 1080p. Fresh stream
+  // (started 2026-12-03 16:14 UTC) — v32 converts it to a channel-embed.
+  { name: 'Al Arabiya English', nameBn: 'আল আরাবিয়া ইংলিশ', cat: 'intl', youtubeId: 'myaZvuxuNV4' },
   { name: 'India Today', nameBn: 'ইন্ডিয়া টুডে', cat: 'in', youtubeId: 'sYZtOFzM78M' },
   { name: 'Dunya News', nameBn: 'দুনিয়া নিউজ', cat: 'pk', youtubeId: 'MNBVAYMxFhI' },
-  { name: 'Express Entertainment', nameBn: 'এক্সপ্রেস এন্টারটেইনমেন্ট', cat: 'ent', youtubeId: 'wzp8iOgKgJw' },
-  { name: 'Deepto TV', nameBn: 'দীপ্ত টিভি', cat: 'ent', youtubeId: 'LeJNTq72wao' },
-  { name: 'ATN Bangla', nameBn: 'এটিএন বাংলা', cat: 'ent', youtubeId: '1Up0KmnCdks' },
+  // v30: Express Entertainment, Deepto TV, ATN Bangla and Zee TV REMOVED —
+  // their stored IDs are recordings, not live streams (each has an
+  // endTimestamp and isLive:false: Express wzp8iOgKgJw ended 2026-04-13,
+  // Deepto LeJNTq72wao ended 2026-11-07, ATN Bangla 1Up0KmnCdks ended
+  // 2025-05-06, Zee TV FzagbDutV5o ended 2024-08-26) and none of their
+  // channels has a live stream right now. v32 will re-add the ones it
+  // can resolve as channel-embeds.
   { name: 'Sony SAB', nameBn: 'সনি স্যাব', cat: 'ent', liveChannel: 'UC6-F5tO8uklgE9Zy8IvbdFw' },
-  { name: 'Zee TV', nameBn: 'জি টিভি', cat: 'ent', youtubeId: 'FzagbDutV5o' },
   { name: 'Lofi Girl', nameBn: 'লোফি গার্ল', cat: 'music', youtubeId: '4t4AQ15yj1M' },
   { name: 'Chillhop Music', nameBn: 'চিলহপ মিউজিক', cat: 'music', youtubeId: 'i6WzngxTnBA' },
   { name: 'Masha and the Bear', nameBn: 'মাশা অ্যান্ড দ্য বিয়ার', cat: 'kids', youtubeId: 'hNFz5B0p8x0' }
@@ -641,16 +662,19 @@ const LIVE_CHANNELS = [
    2026-12-03 (oEmbed author_url / channel page HTTP 200).
    Skipped: Bijoy TV (no confirmed official @handle — Wikipedia lists
    only bijoy.tv / jagobd.com/bijoytv), BTV World (shut down
-   31 Dec 2024, replaced by BTV News), BanglaVision (has live — added
-   to LIVE_CHANNELS above). Duronto TV: no confirmed @handle found
+   31 Dec 2024, replaced by BTV News). Duronto TV: no confirmed @handle found
    (its subscribe link is a tinyurl redirect) — skipped, same reason.
    Channel 9: its listed handle @channelninebd.official 404s (the
    redirect lands on /ChannelNineBD.Official = 404) — skipped, needs
-   re-verification before it can be linked. */
+   re-verification before it can be linked.
+   v30: Gazi TV (GTV) PROMOTED to LIVE_CHANNELS (live simulcast found
+   2026-12-03). BanglaVision DEMOTED here — its v27 ID IzjQdfC4Jbk was
+   only a 29-minute evening news bulletin (ended 2026-12-03 14:18 UTC),
+   not a 24/7 stream; @banglavisionlive has no live stream right now. */
 const LIVE_LINKOUTS = [
   { name: 'Boishakhi TV', nameBn: 'বৈশাখী টিভি', cat: 'bd', url: 'https://www.youtube.com/@boishakhitvbd' },
   { name: 'Maasranga TV', nameBn: 'মাছরাঙা টিভি', cat: 'bd', url: 'https://www.youtube.com/@maasrangatvofficial' },
-  { name: 'Gazi TV (GTV)', nameBn: 'গাজী টিভি', cat: 'bd', url: 'https://www.youtube.com/@gtvnewsupdate' },
+  { name: 'BanglaVision', nameBn: 'বাংলাভিশন', cat: 'bd', url: 'https://www.youtube.com/@banglavisionlive' },
   { name: 'BTV', nameBn: 'বিটিভি', cat: 'bd', url: 'https://www.youtube.com/@bangladeshtelevision-btv' },
   { name: 'Mohona TV', nameBn: 'মোহনা টিভি', cat: 'bd', url: 'https://www.youtube.com/@mohonatvltd' },
   { name: 'SA TV', nameBn: 'এসএ টিভি', cat: 'bd', url: 'https://www.youtube.com/satvbd' },
