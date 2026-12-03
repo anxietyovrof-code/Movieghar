@@ -775,29 +775,40 @@ function setTab(tab) {
 }
 
 /* ---------------- player ---------------- */
-const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytRetried: false, ytLoaded: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0 };
+/* NEW PLAYER (v20) — rebuilt from scratch, old player removed.
+   Root cause of the "Try again over every playing video" bug: the old
+   overlay's CSS was `.player-error{display:flex}` — an author display
+   rule beats the UA `[hidden]{display:none}` rule, so #playerError was
+   painted over the video on EVERY player open no matter what the JS
+   guards did (the guards only flipped the `hidden` attribute, which
+   had no visual effect). This player has NO blocking error overlay at
+   all: the only failure UI is #playerNotice, a small bar in normal
+   flow BELOW the video area (it can never cover the video), shown only
+   after a genuine playback failure. */
+const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, hls: null, tapTimer: null, tapCount: 0, lastSave: 0 };
 const video = () => $('#playerVideo');
 function destroyHls() { if (P.hls) { try { P.hls.destroy(); } catch (e) {} P.hls = null; } }
 function showModal(id) { $('#' + id).hidden = false; }
 function closeModal(id) { $('#' + id).hidden = true; if (id === 'playerModal') stopPlayer(); if (id === 'detailModal') document.body.style.overflow = ''; }
+function hideNotice() { $('#playerNotice').hidden = true; }
 function stopPlayer() {
   const v = video();
   try { v.pause(); } catch (e) {}
   destroyHls();
   // NOTE: do NOT call v.load() after removing src — a src-less load()
-  // fires an async <video> error event, which used to surface as a
-  // spurious error overlay over a freshly opened YouTube live frame.
+  // fires an async <video> error event.
   v.removeAttribute('src');
   if (P.subTrack) { P.subTrack.remove(); P.subTrack = null; }
   if (P.ytFrame) { P.ytFrame.remove(); P.ytFrame = null; }
   clearTimeout(P.ytTimer); P.ytTimer = null;
   $('#playerControls').style.display = ''; // playYoutube hides these; restore for MP4 playback
+  $('#playerGesture').style.display = ''; // playYoutube hides the gesture layer so taps reach YouTube
   v.style.display = '';
   clearInterval(P.watchTimer); P.watchTimer = null;
   document.body.style.overflow = '';
   if (P.dlAbort) { P.dlAbort.abort(); P.dlAbort = null; }
   $('#playerDl').hidden = true;
-  $('#playerError').hidden = true;
+  hideNotice();
   $('#playerLoading').style.display = '';
 }
 function currentEpItem() {
@@ -811,15 +822,14 @@ function currentEpItem() {
 async function openPlayer(item, opts) {
   opts = opts || {};
   // Clear any stale timers from a previous playback first — a leftover
-  // MP4 watchdog or YouTube startup timer must never fire over the
-  // new player (this caused a spurious error over live TV).
+  // watchdog must never fire over the new player.
   clearInterval(P.watchTimer); P.watchTimer = null;
-  clearTimeout(P.ytTimer); P.ytTimer = null; P.ytRetried = false;
+  clearTimeout(P.ytTimer); P.ytTimer = null;
   destroyHls(); // a previous HLS stream must not keep fetching under the new player
   P.item = item; P.epIndex = opts.episodeIndex || 0; P.retried = false; P.stallStart = null; P.candIdx = 0;
   const epItem = currentEpItem();
   $('#playerTitle').textContent = epItem.name;
-  $('#playerError').hidden = true;
+  hideNotice();
   $('#playerLoading').style.display = '';
   $('#playerLoadingText').textContent = t('loading');
   $('#ctrlNext').hidden = !(item.episodes && item.episodes.length > 1);
@@ -829,11 +839,12 @@ async function openPlayer(item, opts) {
   if (epItem.youtubeId) { playYoutube(epItem); return; }
   const v = video();
   v.style.display = '';
+  $('#playerGesture').style.display = '';
   $('#playerLoading').style.display = '';
   try {
     P.candidates = await resolveCandidates(epItem);
   } catch (e) { P.candidates = []; }
-  if (!P.candidates.length) { showPlayerError(epItem); return; }
+  if (!P.candidates.length) { $('#playerLoading').style.display = 'none'; showPlayerNotice(epItem); return; }
   loadCandidate(0, epItem);
 }
 function playYoutube(epItem) {
@@ -843,50 +854,38 @@ function playYoutube(epItem) {
   P.ytFrame = null;
   // The MP4 watchdog must never run under a YouTube frame.
   clearInterval(P.watchTimer); P.watchTimer = null;
-  clearTimeout(P.ytTimer); P.ytTimer = null; P.ytRetried = false;
-  $('#playerError').hidden = true;
-  // Keep the loading overlay up until the embed document loads: live
-  // YouTube embeds start slowly on the user's network, and the error
-  // overlay must never appear over a frame that is still loading.
+  clearTimeout(P.ytTimer); P.ytTimer = null;
+  hideNotice();
+  // Let taps reach YouTube's own player: the old gesture layer sat
+  // above the iframe (z-index 3 > 2) and swallowed every tap, so the
+  // user could not pause, seek or use YouTube's own controls on a live
+  // stream at all. Our bottom controls stay hidden for YouTube (they
+  // drive the <video> element, not the iframe).
+  $('#playerGesture').style.display = 'none';
+  $('#playerControls').style.display = 'none';
   $('#playerLoading').style.display = '';
   $('#playerLoadingText').textContent = t('loading');
-  const build = () => {
-    if (P.ytFrame) P.ytFrame.remove();
-    P.ytFrame = null; P.ytLoaded = false;
-    // youtube-nocookie + unsafe-url referrer: a plain embed fails with
-    // Error 153 in sandboxed in-app frames unless the page URL is sent
-    // as the Referer (proven on the private site, 2026-12-01).
-    const bust = P.ytRetried ? '&_t=' + Date.now() : '';
-    P.ytFrame = h('iframe', { src: 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(epItem.youtubeId) + '?autoplay=1&rel=0&playsinline=1' + bust, referrerpolicy: 'unsafe-url', allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture', allowfullscreen: 'true', title: epItem.name });
-    P.ytFrame.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2';
-    P.ytFrame.addEventListener('load', () => {
-      clearTimeout(P.ytTimer); P.ytTimer = null;
-      P.ytLoaded = true;
-      $('#playerLoading').style.display = 'none';
-      // The stream recovered/started: never leave a stale error
-      // overlay over a playing frame — this was the "Try again stays
-      // on top of the video on every live channel" bug.
-      $('#playerError').hidden = true;
-    });
-    wrap.append(P.ytFrame);
-  };
-  build();
-  // DEFINITIVE YouTube rule (v16): the blocking error overlay is NEVER
-  // shown for a YouTube frame — cross-origin we cannot see playback
-  // state, and the overlay was appearing over visibly playing videos.
-  // No rebuild either: restarting a slow embed only makes the hang
-  // worse. If the iframe never loads, just drop the spinner after 60s
-  // and leave the frame as-is; YouTube shows its own error inside the
-  // frame when a video genuinely fails.
-  clearTimeout(P.ytTimer);
+  // youtube-nocookie + unsafe-url referrer: a plain embed fails with
+  // Error 153 in sandboxed in-app frames unless the page URL is sent
+  // as the Referer (proven on the private site, 2026-12-01).
+  P.ytFrame = h('iframe', { src: 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(epItem.youtubeId) + '?autoplay=1&rel=0&playsinline=1', referrerpolicy: 'unsafe-url', allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture', allowfullscreen: 'true', title: epItem.name });
+  P.ytFrame.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2';
+  P.ytFrame.addEventListener('load', () => {
+    clearTimeout(P.ytTimer); P.ytTimer = null;
+    $('#playerLoading').style.display = 'none';
+  });
+  wrap.append(P.ytFrame);
+  // No error overlay, no timer, no rebuild for YouTube: cross-origin we
+  // cannot see playback state, and YouTube shows its own error inside
+  // the frame when a video genuinely fails. The loading spinner just
+  // drops after 60s if the embed is slow.
   P.ytTimer = setTimeout(() => { $('#playerLoading').style.display = 'none'; }, 60000);
-  $('#playerControls').style.display = 'none';
 }
 function loadCandidate(idx, epItem) {
   epItem = epItem || currentEpItem();
   P.candIdx = idx;
   const c = P.candidates[idx];
-  if (!c) { showPlayerError(epItem); return; }
+  if (!c) { $('#playerLoading').style.display = 'none'; showPlayerNotice(epItem); return; }
   const v = video();
   v.poster = posterFor(epItem) || '';
   destroyHls(); // retrying must not leave a previous Hls instance attached
@@ -902,7 +901,7 @@ function loadCandidate(idx, epItem) {
     } else if (v.canPlayType('application/vnd.apple.mpegurl')) {
       v.src = c.url;
     } else {
-      showPlayerError(epItem); return;
+      $('#playerLoading').style.display = 'none'; showPlayerNotice(epItem); return;
     }
   } else {
     v.src = c.url;
@@ -910,7 +909,7 @@ function loadCandidate(idx, epItem) {
   v.preload = 'auto';
   $('#playerLoading').style.display = '';
   $('#playerLoadingText').textContent = t('loading');
-  $('#playerError').hidden = true;
+  hideNotice();
   $('#ctrlQuality').textContent = c.label.split('·')[0].trim() || 'Auto';
   // resume
   const prog = S.progress[P.item.id + (P.item.episodes ? ':' + P.epIndex : '')] || S.progress[P.item.id];
@@ -935,31 +934,34 @@ function startWatchdog(epItem) {
     if (P.stallStart && Date.now() - P.stallStart > 80000) {
       clearInterval(P.watchTimer);
       if (!P.retried) { P.retried = true; const next = P.candIdx + 1; if (next < P.candidates.length) { loadCandidate(next); return; } }
-      showPlayerError(epItem);
+      $('#playerLoading').style.display = 'none';
+      showPlayerNotice(epItem);
     }
   }, 2000);
 }
-function showPlayerError(epItem) {
-  // NEVER cover a YouTube player with the blocking error overlay.
-  if (P.ytFrame) return;
+/* The ONLY failure UI in the new player: a small bar in normal flow
+   BELOW the video area (#playerNotice, a sibling of #playerWrap — never
+   positioned over the video). It appears only after a genuine failure
+   (no playable source, or the <video> element errored on every
+   candidate). YouTube items never reach it automatically — YouTube
+   renders its own error inside the frame when a video genuinely fails. */
+function showPlayerNotice(epItem) {
+  const bar = $('#playerNotice');
   $('#playerLoading').style.display = 'none';
-  $('#playerError').hidden = false;
-  $('#playerErrorText').textContent = t('loadError');
-  $('#playerRetry').onclick = () => {
-    $('#playerError').hidden = true; P.retried = false;
+  $('#playerNoticeText').textContent = t('loadError');
+  $('#playerNoticeRetry').onclick = () => {
+    hideNotice(); P.retried = false;
     const it = epItem || currentEpItem();
-    // For YouTube items the retry must rebuild the iframe fresh —
-    // loadCandidate(0) has no MP4 candidates and would just re-show
-    // the error (this made "Try again" dead on live TV).
     if (it && it.youtubeId) { playYoutube(it); return; }
     loadCandidate(0);
   };
-  $('#playerOpenSrc').onclick = () => {
+  $('#playerNoticeOpenSrc').onclick = () => {
     const it = epItem || currentEpItem();
     if (it && it.youtubeId) { window.open('https://www.youtube.com/watch?v=' + encodeURIComponent(it.youtubeId), '_blank', 'noopener'); return; }
     const url = (P.candidates[P.candIdx] && P.candidates[P.candIdx].url) || (epItem && epItem.videoUrl) || '';
     if (url && isAllowedVideoUrl(url)) window.open(url, '_blank', 'noopener');
   };
+  bar.hidden = false;
 }
 function updateSeekUI() {
   const v = video();
@@ -972,6 +974,7 @@ function updateSeekUI() {
 function togglePlay() { const v = video(); if (v.paused) v.play().catch(() => {}); else v.pause(); }
 function skipBy(sec) { const v = video(); v.currentTime = Math.max(0, Math.min((v.duration || 0), v.currentTime + sec)); }
 function showGesture(text) {
+  if (P.ytFrame) return; // YouTube is the active player — no gesture feedback over the iframe
   const g = $('#playerGesture');
   g.textContent = text; g.style.cssText = 'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:800;color:#fff;text-shadow:0 2px 10px #000;pointer-events:none;z-index:4';
   setTimeout(() => { g.textContent = ''; g.style.cssText = ''; }, 450);
@@ -1088,7 +1091,9 @@ function bindPlayer() {
     const _yt = currentEpItem(); if (_yt && _yt.youtubeId) return; // YouTube item — the <video> element is not the player
     if (!v.currentSrc) return; // src-less video (player cleanup) is never a playback failure
     if (!P.retried) { P.retried = true; const next = P.candIdx + 1; if (next < P.candidates.length) { loadCandidate(next); return; } }
-    showPlayerError(currentEpItem());
+    // Genuine failure, all candidates exhausted: small non-blocking bar
+    // BELOW the video — never an overlay over it.
+    showPlayerNotice(currentEpItem());
   });
   v.addEventListener('ended', () => {
     if (!P.item) return;
@@ -1113,7 +1118,8 @@ function bindPlayer() {
   $('#playerLock').addEventListener('click', () => { $('#playerWrap').classList.toggle('locked'); });
   $('#seekBar').addEventListener('input', ev => { if (v.duration) v.currentTime = (parseFloat(ev.target.value) / 100) * v.duration; });
   v.addEventListener('click', () => togglePlay());
-  // center-tap / double-tap gestures on the gesture layer
+  // center-tap / double-tap gestures on the gesture layer (MP4/HLS only —
+  // for YouTube the layer is hidden so taps reach YouTube's own player)
   const g = $('#playerGesture');
   g.addEventListener('pointerup', ev => {
     const rect = g.getBoundingClientRect();
@@ -1139,7 +1145,6 @@ function bindPlayer() {
     else if (ev.key === 'f') $('#ctrlFull').click();
   });
 }
-
 /* ---------------- TMDb Discover (key in memory only, never saved) ---------------- */
 function renderDiscoverState() {
   const box = $('#tmdbState');
@@ -1650,3 +1655,4 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
   });
 }
+
