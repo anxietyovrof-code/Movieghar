@@ -174,7 +174,8 @@ function feedItemToTitle(m, i, providerId) {
     genre: m.genre || '', year: m.year || null, language: m.language || '',
     description: m.description || '', rating: typeof m.rating === 'number' ? m.rating : null,
     videoUrl: m.videoUrl || '', poster: m.poster || null,
-    provider: providerId, providerName: providerName(providerId),
+    youtubeId: m.youtubeId || '',
+    provider: providerId, providerName: m.providerName || providerName(providerId),
     iaId: iaIdFromUrl(m.videoUrl)
   };
 }
