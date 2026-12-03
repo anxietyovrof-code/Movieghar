@@ -150,6 +150,10 @@
     <div class="player-top">
       <button class="icon-btn" id="playerBack" type="button" aria-label="Back">✕</button>
       <span class="player-title" id="playerTitle"></span>
+      <!-- Live channel switching (v21): only shown for live channels -->
+      <button class="icon-btn ch-switch" id="ctrlPrevCh" type="button" aria-label="Previous channel" hidden>‹</button>
+      <button class="icon-btn ch-switch wide" id="ctrlChList" type="button" aria-label="Channels" hidden>📺 <span data-i18n="channels">চ্যানেল</span></button>
+      <button class="icon-btn ch-switch" id="ctrlNextCh" type="button" aria-label="Next channel" hidden>›</button>
       <button class="icon-btn" id="playerLock" type="button" aria-label="Lock screen">🔒</button>
     </div>
     <div class="player-controls" id="playerControls">
