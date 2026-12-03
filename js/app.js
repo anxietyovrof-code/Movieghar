@@ -50,8 +50,8 @@ const LANGS = [
   ['tr', 'Türkçe'], ['ru', 'Русский']
 ];
 const I18N = {
-  bn: { home: 'হোম', movies: 'মুভি', series: 'সিরিজ', other: 'অন্যান্য', discover: 'ডিসকভার', archive: 'আর্কাইভ', watchlist: 'ওয়াচলিস্ট', history: 'হিস্টরি', settings: 'সেটিংস', admin: 'অ্যাডমিন', searchPh: 'মুভি খুঁজুন…', play: 'চালান', details: 'বিস্তারিত', favorite: 'প্রিয়', download: 'ডাউনলোড', retry: 'আবার চেষ্টা করুন', openSource: 'সোর্সে খুলুন', cancel: 'বাতিল', connect: 'যুক্ত করুন', trending: 'ট্রেন্ডিং', allTitles: 'সব টাইটেল', noResults: 'কিছু পাওয়া যায়নি।', emptyLibrary: 'এখনো কোনো টাইটেল নেই — রিপো যোগ করলে মুভি আসবে।', loadMore: 'আরও লোড করুন', continueWatching: 'চালিয়ে দেখুন', providers: 'প্রোভাইডার ও মেগা রেপো', source: 'সোর্স', sortRating: 'রেটিং অনুযায়ী', sortYear: 'সাল অনুযায়ী', sortName: 'নাম অনুযায়ী', sortNewest: 'নতুন আগে', language: 'ভাষা', accentTheme: 'অ্যাকসেন্ট থিম', density: 'কার্ড ঘনত্ব', densityComfort: 'আরামদায়ক', densityCompact: 'কমপ্যাক্ট', showHero: 'হিরো ব্যানার দেখান', autoNext: 'পরের পর্ব নিজে থেকে চালু করুন', settingsHint: 'সেটিংস এই ডিভাইসেই সংরক্ষিত হয়।', titles: 'টাইটেল', upload: 'আপলোড', repos: 'রিপোজিটরি', megaRepo: 'মেগা রেপো', security: 'সিকিউরিটি', pinSetupText: 'প্রথমবার অ্যাডমিন PIN সেট করুন (কমপক্ষে ৪ সংখ্যা, 1234/0000 নয়)।', pinUnlockText: 'অ্যাডমিন খুলতে PIN দিন।', pinPh: 'PIN', pinPh2: 'আবার PIN দিন', setPin: 'PIN সেট করুন', unlock: 'আনলক', changePin: 'PIN পরিবর্তন', lockNow: 'এখনই লক করুন', wipeData: 'সব লোকাল ডেটা মুছুন', securityNote: 'PIN শুধু PBKDF2 হ্যাশ হিসেবে সংরক্ষিত হয়। ভুল PIN ৫ বার দিলে অ্যাডমিন ১৫ মিনিট লক থাকে। ৩০ মিনিট নিষ্ক্রিয় থাকলে সেশন নিজে থেকে লক হয়।', addTitle: 'টাইটেল যোগ করুন', fName: 'নাম *', fGenre: 'জনরা', fYear: 'সাল', fLang: 'ভাষা', fVideo: 'ভিডিও লিংক (http/https)', fPoster: 'পোস্টার লিংক (ঐচ্ছিক)', fDesc: 'বর্ণনা', uploadText: 'নিজের ভিডিও/পোস্টার/সাবটাইটেল আপলোড করুন — এই ডিভাইসেই সংরক্ষিত হবে। শুধু নিজের বা লাইসেন্সপ্রাপ্ত কনটেন্ট আপলোড করুন।', videoFile: 'ভিডিও ফাইল (video/*, সর্বোচ্চ 200MB)', posterFile: 'পোস্টার ছবি (image/*)', subFile: 'সাবটাইটেল (.srt / .vtt)', saveUpload: 'আপলোড সংরক্ষণ করুন', repoUrl: 'রিপোজিটরি URL (repo.json)', addRepo: 'রিপো যোগ করুন', jsonImport: 'JSON পেস্ট-ইমপোর্ট (সর্বোচ্চ ৫০০)', importJson: 'ইমপোর্ট করুন', syncNow: 'এখনই সিঙ্ক করুন', footerNote: 'শুধু ফ্রি, পাবলিক ডোমেইন ও অনুমোদিত কনটেন্ট — কোনো পাইরেটেড সোর্স নয়।', footerFine: 'লাইব্রেরি ও সেটিংস এই ডিভাইসের ব্রাউজারে সংরক্ষিত থাকে।', tmdbKeyPh: 'TMDb API key (optional)', tmdbNotConfigured: 'TMDb এখনো যুক্ত হয়নি — উপরে আপনার ফ্রি API key দিন। key শুধু এই সেশনের মেমরিতে থাকে, কোথাও সংরক্ষিত হয় না।', loading: 'লোড হচ্ছে…', loadError: 'ভিডিওটা লোড হয়নি — নেটওয়ার্ক ধীর হলে বা সার্ভার ব্যস্ত থাকলে এমন হয়। আবার চেষ্টা করুন, অথবা সরাসরি সোর্স লিংকে খুলে দেখুন।', syncOk: 'মেগা রেপো সিঙ্ক হয়েছে', syncFail: 'লাইভ সিঙ্ক হয়নি — সংরক্ষিত ক্যাটালগ চলছে', bakedCatalog: 'সংরক্ষিত ক্যাটালগ', addedWatch: 'ওয়াচলিস্টে যোগ হয়েছে', removedWatch: 'ওয়াচলিস্ট থেকে সরানো হয়েছে', addedFav: 'প্রিয় তালিকায় যোগ হয়েছে', removedFav: 'প্রিয় তালিকা থেকে সরানো হয়েছে', pinSet: 'PIN সেট হয়েছে', pinWrong: 'ভুল PIN', pinWeak: 'দুর্বল PIN — অন্য PIN দিন', pinMismatch: 'দুটি PIN মেলেনি', pinChanged: 'PIN পরিবর্তন হয়েছে', lockedOut: 'অনেকবার ভুল PIN — ১৫ মিনিট লক', unlocked: 'অ্যাডমিন আনলক হয়েছে', importOk: 'ইমপোর্ট সম্পন্ন হয়েছে', importFail: 'ইমপোর্ট ব্যর্থ — JSON যাচাই করুন', repoAdded: 'রিপো যোগ হয়েছে', repoRemoved: 'রিপো সরানো হয়েছে', syncing: 'সিঙ্ক হচ্ছে…', downloaded: 'ডাউনলোড সম্পন্ন', dlFailed: 'ডাউনলোড ব্যর্থ হয়েছে', nextEp: 'পরের পর্ব', quality: 'কোয়ালিটি', speed: 'গতি', subs: 'সাবটাইটেল', audio: 'অডিও', noSubs: 'সাবটাইটেল নেই', subLoaded: 'সাবটাইটেল লোড হয়েছে', uploadSaved: 'আপলোড সংরক্ষিত হয়েছে', titleSaved: 'টাইটেল সংরক্ষিত হয়েছে', titleDeleted: 'টাইটেল মোছা হয়েছে', confirmDelete: 'মুছে ফেলবেন?', episodes: 'পর্ব', season: 'পর্ব', noKey: 'key ছাড়া Discover কাজ করবে না', searching: 'খুঁজছি…', archiveNote: 'Internet Archive-এর পাবলিক ডোমেইন ফিচার ফিল্ম — ২৯,৬৫৭টি আসল সিনেমা।', providersNote: 'প্রোভাইডারগুলো শুধু ডেটা — কোনো কোড চালানো হয় না।', localOnly: 'এই ডিভাইসে', resumeFrom: 'এখান থেকে চালিয়ে দেখুন', watchProviders: 'কোথায় দেখবেন (আইনি)', noAudioTracks: 'অন্য অডিও ট্র্যাক নেই', liveSync: 'লাইভ সিঙ্ক', savedCatalog: 'সংরক্ষিত ক্যাটালগ', livetv: '📺 লাইভ টিভি', live: 'লাইভ', liveTvNote: 'চ্যানেলগুলোর অফিসিয়াল YouTube লাইভ — সরাসরি সম্প্রচার।', catAll: 'সব', catBd: 'বাংলাদেশ', catPk: 'পাকিস্তান', catIn: 'ভারত', catIntl: 'আন্তর্জাতিক', catRel: 'ধর্মীয়', catEnt: 'বিনোদন', catMusic: 'গান', catKids: 'শিশু', channels: 'চ্যানেল', addChannel: 'চ্যানেল যোগ করুন', cfName: 'চ্যানেলের নাম *', cfTypeYt: 'YouTube লাইভ ID', cfTypeHls: 'HLS / IPTV (.m3u8)', cfSrcYt: 'YouTube লাইভ ID — ১১ অক্ষর (v=… এর পরের অংশ)', cfSrcHls: 'm3u8 লিংক — https://…/….m3u8', channelHelp: 'YouTube লাইভ ID পাবেন ভিডিও লিংকের v=… অংশ থেকে (যেমন youtube.com/watch?v=AbCdEfGhIjK — AbCdEfGhIjK অংশটুকু)। m3u8 হলো IPTV/লাইভ স্ট্রিমের ঠিকানা — .m3u8 দিয়ে শেষ হয়। এখানে যোগ করা চ্যানেল শুধু এই ডিভাইসেই সংরক্ষিত হয় — অন্য ভিজিটররা দেখতে পায় না।', chAdded: 'চ্যানেল যোগ হয়েছে', chRemoved: 'চ্যানেল মোছা হয়েছে', chInvalid: 'সঠিক YouTube ID (১১ অক্ষর) বা .m3u8 লিংক দিন', chExists: 'এই চ্যানেলটি আগেই যোগ করা হয়েছে', chMine: 'আমার', prevCh: 'আগের চ্যানেল', nextCh: 'পরের চ্যানেল', cast: 'কাস্ট', castYtNote: 'YouTube ভিডিও সরাসরি কাস্ট করা যায় না — ফোনের Chrome-এর ⋮ মেনু থেকে “Cast…” চাপুন, টিভি বেছে নিন, তারপর ভিডিওটি টিভিতে চলবে।', castStarted: 'টিভিতে চলছে — ফোন বন্ধ করলেও চলবে', castFailed: 'কাস্ট করা যায়নি — টিভি আর ফোন একই Wi-Fi-তে আছে কি না দেখুন', castStopped: 'কাস্ট বন্ধ হয়েছে', linkoutTitle: 'লাইভ নেই — YouTube-এ দেখুন', linkoutNote: 'এই চ্যানেলগুলোর ২৪/৭ লাইভ স্ট্রিম নেই — কার্ডে চাপ দিলে চ্যানেলের অফিসিয়াল YouTube পেজ নতুন ট্যাবে খুলবে।', watchOnYt: 'YouTube-এ দেখুন', testLink: 'লিংক যাচাই করুন', testingLink: 'যাচাই করা হচ্ছে…', testOk: 'লিংকটি কাজ করছে — স্ট্রিম লোড হয়েছে। চ্যানেলটি যোগ করতে পারেন।', testFail: 'লিংকটি চলছে না — ঠিকানাটি যাচাই করে আবার চেষ্টা করুন।', testNeedUrl: 'প্রথমে HLS ধরন বেছে .m3u8 লিংকটি পেস্ট করুন।', m3u8HelpTitle: 'm3u8 লিংক কীভাবে খুঁজবেন', m3u8Help1: 'm3u8 লিংক হলো লাইভ স্ট্রিমের ঠিকানা — এটি .m3u8 দিয়ে শেষ হয়।', m3u8Help2: 'একটি IPTV/m3u প্লেলিস্ট ফাইল (.m3u বা .m3u8) খুলুন — প্রতিটি চ্যানেলের নামের নিচের লাইনেই তার লিংক থাকে। সেটি কপি করুন।', m3u8Help3: 'অথবা Chrome-এ Chrome Web Store থেকে একটি স্ট্রিম-ডিটেক্টর এক্সটেনশন (যেমন HLS Downloader) ইনস্টল করে স্ট্রিমটি চালান — এক্সটেনশনটি .m3u8 ঠিকানাটি দেখাবে, সেটি কপি করুন।', m3u8Help4: 'উপরে HLS / IPTV (.m3u8) ধরনটি বেছে কপি করা লিংকটি পেস্ট করুন, তারপর “লিংক যাচাই করুন” চাপুন।', m3u8Help5: 'যাচাই সফল হলেই চ্যানেলটি যোগ করুন — ব্যর্থ লিংক চলবে না। শুধু অফিসিয়াল / অনুমোদিত স্ট্রিমের লিংক ব্যবহার করুন।', plTitle: 'প্লেলিস্ট থেকে আনুন', plNote: 'প্লেলিস্ট থেকে আনা চ্যানেল শুধু এই ডিভাইসেই থাকবে — অন্য ভিজিটররা দেখতে পাবে না।', plUrlPh: 'প্লেলিস্ট লিংক (.m3u / .m3u8)', plFetch: 'আনুন', plPaste: 'টেক্সট থেকে আনুন', plTextPh: 'অথবা এখানে M3U টেক্সট পেস্ট করুন…', plAllGroups: 'সব গ্রুপ', plFound: 'প্লেলিস্টে {n}টি চ্যানেল পাওয়া গেছে।', plTruncated: 'প্রথম ২০০টি দেখানো হচ্ছে — প্লেলিস্টে আরও আছে।', plSkipped: '{n}টি বাদ গেছে (খারাপ লিংক বা আগেই যোগ করা)।', plAdded: '{n}টি চ্যানেল যোগ হয়েছে।', plFetchFail: 'প্লেলিস্ট লোড করা যায়নি — লিংকটি যাচাই করুন (কিছু সার্ভার সরাসরি লোড করতে দেয় না)। বরং M3U টেক্সট পেস্ট করে চেষ্টা করুন।', plNoUrl: 'প্রথমে প্লেলিস্ট লিংক (.m3u / .m3u8) পেস্ট করুন।', plNoText: 'প্রথমে M3U টেক্সট পেস্ট করুন।', plEmpty: 'এই প্লেলিস্টে কোনো চ্যানেল পাওয়া যায়নি।', plImport: 'বাছাই করা চ্যানেল যোগ করুন', plSelected: '{n}টি বাছাই করা হয়েছে', plPresets: 'জনপ্রিয় প্লেলিস্ট:' },
-  en: { home: 'Home', movies: 'Movies', series: 'Series', other: 'Other', discover: 'Discover', archive: 'Archive', watchlist: 'Watchlist', history: 'History', settings: 'Settings', admin: 'Admin', searchPh: 'Search movies…', play: 'Play', details: 'Details', favorite: 'Favorite', download: 'Download', retry: 'Try again', openSource: 'Open source', cancel: 'Cancel', connect: 'Connect', trending: 'Trending', allTitles: 'All titles', noResults: 'Nothing found.', emptyLibrary: 'No titles yet — add a repository to bring movies here.', loadMore: 'Load more', continueWatching: 'Continue watching', providers: 'Providers & Mega Repo', source: 'Source', sortRating: 'By rating', sortYear: 'By year', sortName: 'By name', sortNewest: 'Newest first', language: 'Language', accentTheme: 'Accent theme', density: 'Card density', densityComfort: 'Comfortable', densityCompact: 'Compact', showHero: 'Show hero banner', autoNext: 'Autoplay next episode', settingsHint: 'Settings are saved on this device only.', titles: 'Titles', upload: 'Upload', repos: 'Repositories', megaRepo: 'Mega Repo', security: 'Security', pinSetupText: 'Set your admin PIN for the first time (at least 4 digits, not 1234/0000).', pinUnlockText: 'Enter your PIN to open admin.', pinPh: 'PIN', pinPh2: 'PIN again', setPin: 'Set PIN', unlock: 'Unlock', changePin: 'Change PIN', lockNow: 'Lock now', wipeData: 'Erase all local data', securityNote: 'The PIN is stored only as a PBKDF2 hash. 5 wrong attempts lock admin for 15 minutes. The session auto-locks after 30 minutes idle.', addTitle: 'Add title', fName: 'Name *', fGenre: 'Genre', fYear: 'Year', fLang: 'Language', fVideo: 'Video link (http/https)', fPoster: 'Poster link (optional)', fDesc: 'Description', uploadText: 'Upload your own video / poster / subtitle — saved on this device only. Upload only content you own or are licensed to share.', videoFile: 'Video file (video/*, max 200MB)', posterFile: 'Poster image (image/*)', subFile: 'Subtitle (.srt / .vtt)', saveUpload: 'Save upload', repoUrl: 'Repository URL (repo.json)', addRepo: 'Add repository', jsonImport: 'JSON paste-import (max 500)', importJson: 'Import', syncNow: 'Sync now', footerNote: 'Only free, public-domain and authorized content — no pirated sources.', footerFine: 'Library and settings are stored in this device’s browser.', tmdbKeyPh: 'TMDb API key (optional)', tmdbNotConfigured: 'TMDb is not connected yet — enter your free API key above. The key lives only in this session’s memory, it is never saved.', loading: 'Loading…', loadError: 'The video failed to load — this happens on a slow network or a busy server. Try again, or open the source link directly.', syncOk: 'Mega Repo synced', syncFail: 'Live sync failed — saved catalog is running', bakedCatalog: 'Saved catalog', addedWatch: 'Added to watchlist', removedWatch: 'Removed from watchlist', addedFav: 'Added to favorites', removedFav: 'Removed from favorites', pinSet: 'PIN set', pinWrong: 'Wrong PIN', pinWeak: 'Weak PIN — choose another', pinMismatch: 'PINs do not match', pinChanged: 'PIN changed', lockedOut: 'Too many wrong PINs — locked for 15 minutes', unlocked: 'Admin unlocked', importOk: 'Import complete', importFail: 'Import failed — check the JSON', repoAdded: 'Repository added', repoRemoved: 'Repository removed', syncing: 'Syncing…', downloaded: 'Download complete', dlFailed: 'Download failed', nextEp: 'Next episode', quality: 'Quality', speed: 'Speed', subs: 'Subtitles', audio: 'Audio', noSubs: 'No subtitles', subLoaded: 'Subtitle loaded', uploadSaved: 'Upload saved', titleSaved: 'Title saved', titleDeleted: 'Title deleted', confirmDelete: 'Delete it?', episodes: 'Episodes', season: 'Episode', noKey: 'Discover needs a key', searching: 'Searching…', archiveNote: 'Internet Archive public-domain feature films — 29,657 real films.', providersNote: 'Providers are data only — no code is ever executed.', localOnly: 'On this device', resumeFrom: 'Resume from here', watchProviders: 'Where to watch (legal)', noAudioTracks: 'No alternate audio tracks', liveSync: 'Live sync', savedCatalog: 'Saved catalog', livetv: '📺 Live TV', live: 'LIVE', liveTvNote: 'Official YouTube live streams of the channels.', catAll: 'All', catBd: 'Bangladesh', catPk: 'Pakistan', catIn: 'India', catIntl: 'International', catRel: 'Religious', catEnt: 'Entertainment', catMusic: 'Music', catKids: 'Kids', channels: 'Channels', addChannel: 'Add channel', cfName: 'Channel name *', cfTypeYt: 'YouTube live ID', cfTypeHls: 'HLS / IPTV (.m3u8)', cfSrcYt: 'YouTube live ID — 11 characters (the part after v=…)', cfSrcHls: 'm3u8 link — https://…/….m3u8', channelHelp: 'Find a YouTube live ID in the v=… part of a video link (e.g. youtube.com/watch?v=AbCdEfGhIjK — the AbCdEfGhIjK part). An m3u8 is an IPTV/live-stream address — it ends in .m3u8. Channels added here are saved on this device only — other visitors do not see them.', chAdded: 'Channel added', chRemoved: 'Channel removed', chInvalid: 'Enter a valid YouTube ID (11 characters) or a .m3u8 link', chExists: 'This channel was already added', chMine: 'Mine', prevCh: 'Previous channel', nextCh: 'Next channel', cast: 'Cast', castYtNote: 'YouTube videos cannot be cast directly — use Chrome’s ⋮ menu → “Cast…”, pick your TV, and the video will play there.', castStarted: 'Playing on TV — keeps playing even if the phone is closed', castFailed: 'Could not cast — check the TV and phone are on the same Wi-Fi', castStopped: 'Casting stopped', linkoutTitle: 'No live stream — watch on YouTube', linkoutNote: 'These channels have no 24/7 live stream — tap a card to open the channel’s official YouTube page in a new tab.', watchOnYt: 'Watch on YouTube', testLink: 'Test link', testingLink: 'Testing link…', testOk: 'Link works — the stream loaded. You can add the channel.', testFail: 'Link did not load — check the address and try again.', testNeedUrl: 'Choose the HLS type and paste an .m3u8 link first.', m3u8HelpTitle: 'How to find an m3u8 link', m3u8Help1: 'An m3u8 link is a live stream’s address — it ends in .m3u8.', m3u8Help2: 'Open an IPTV/m3u playlist file (.m3u or .m3u8) — the link sits on the line under each channel’s name. Copy it.', m3u8Help3: 'Or, in Chrome, install a stream-detector extension (for example HLS Downloader) from the Chrome Web Store, play the stream, and the extension will show you its .m3u8 address — copy it.', m3u8Help4: 'Choose the HLS / IPTV (.m3u8) type above, paste the copied link, then tap “Test link”.', m3u8Help5: 'Only add the channel if the test succeeds — a failed link will not play. Use only official / authorized stream links.', plTitle: 'Import from playlist', plNote: 'Playlist channels stay on this device only — other visitors will not see them.', plUrlPh: 'Playlist link (.m3u / .m3u8)', plFetch: 'Import', plPaste: 'Import from text', plTextPh: 'Or paste M3U text here…', plAllGroups: 'All groups', plFound: '{n} channels found in the playlist.', plTruncated: 'Showing the first 200 — the playlist has more.', plSkipped: '{n} skipped (bad link or already added).', plAdded: '{n} channels added.', plFetchFail: 'Could not load the playlist — check the link (some servers block direct loading). Try pasting the M3U text instead.', plNoUrl: 'Paste a playlist link (.m3u / .m3u8) first.', plNoText: 'Paste M3U text first.', plEmpty: 'No channels found in this playlist.', plImport: 'Add selected channels', plSelected: '{n} selected', plPresets: 'Popular playlists:' },
+  bn: { home: 'হোম', movies: 'মুভি', series: 'সিরিজ', other: 'অন্যান্য', discover: 'ডিসকভার', archive: 'আর্কাইভ', watchlist: 'ওয়াচলিস্ট', history: 'হিস্টরি', settings: 'সেটিংস', admin: 'অ্যাডমিন', searchPh: 'মুভি খুঁজুন…', play: 'চালান', details: 'বিস্তারিত', favorite: 'প্রিয়', download: 'ডাউনলোড', retry: 'আবার চেষ্টা করুন', openSource: 'সোর্সে খুলুন', cancel: 'বাতিল', connect: 'যুক্ত করুন', trending: 'ট্রেন্ডিং', allTitles: 'সব টাইটেল', noResults: 'কিছু পাওয়া যায়নি।', emptyLibrary: 'এখনো কোনো টাইটেল নেই — রিপো যোগ করলে মুভি আসবে।', loadMore: 'আরও লোড করুন', continueWatching: 'চালিয়ে দেখুন', providers: 'প্রোভাইডার ও মেগা রেপো', source: 'সোর্স', sortRating: 'রেটিং অনুযায়ী', sortYear: 'সাল অনুযায়ী', sortName: 'নাম অনুযায়ী', sortNewest: 'নতুন আগে', language: 'ভাষা', accentTheme: 'অ্যাকসেন্ট থিম', density: 'কার্ড ঘনত্ব', densityComfort: 'আরামদায়ক', densityCompact: 'কমপ্যাক্ট', showHero: 'হিরো ব্যানার দেখান', autoNext: 'পরের পর্ব নিজে থেকে চালু করুন', settingsHint: 'সেটিংস এই ডিভাইসেই সংরক্ষিত হয়।', titles: 'টাইটেল', upload: 'আপলোড', repos: 'রিপোজিটরি', megaRepo: 'মেগা রেপো', security: 'সিকিউরিটি', pinSetupText: 'প্রথমবার অ্যাডমিন PIN সেট করুন (কমপক্ষে ৪ সংখ্যা, 1234/0000 নয়)।', pinUnlockText: 'অ্যাডমিন খুলতে PIN দিন।', pinPh: 'PIN', pinPh2: 'আবার PIN দিন', setPin: 'PIN সেট করুন', unlock: 'আনলক', changePin: 'PIN পরিবর্তন', lockNow: 'এখনই লক করুন', wipeData: 'সব লোকাল ডেটা মুছুন', securityNote: 'PIN শুধু PBKDF2 হ্যাশ হিসেবে সংরক্ষিত হয়। ভুল PIN ৫ বার দিলে অ্যাডমিন ১৫ মিনিট লক থাকে। ৩০ মিনিট নিষ্ক্রিয় থাকলে সেশন নিজে থেকে লক হয়।', addTitle: 'টাইটেল যোগ করুন', fName: 'নাম *', fGenre: 'জনরা', fYear: 'সাল', fLang: 'ভাষা', fVideo: 'ভিডিও লিংক (http/https)', fPoster: 'পোস্টার লিংক (ঐচ্ছিক)', fDesc: 'বর্ণনা', uploadText: 'নিজের ভিডিও/পোস্টার/সাবটাইটেল আপলোড করুন — এই ডিভাইসেই সংরক্ষিত হবে। শুধু নিজের বা লাইসেন্সপ্রাপ্ত কনটেন্ট আপলোড করুন।', videoFile: 'ভিডিও ফাইল (video/*, সর্বোচ্চ 200MB)', posterFile: 'পোস্টার ছবি (image/*)', subFile: 'সাবটাইটেল (.srt / .vtt)', saveUpload: 'আপলোড সংরক্ষণ করুন', repoUrl: 'রিপোজিটরি URL (repo.json)', addRepo: 'রিপো যোগ করুন', jsonImport: 'JSON পেস্ট-ইমপোর্ট (সর্বোচ্চ ৫০০)', importJson: 'ইমপোর্ট করুন', syncNow: 'এখনই সিঙ্ক করুন', footerNote: 'শুধু ফ্রি, পাবলিক ডোমেইন ও অনুমোদিত কনটেন্ট — কোনো পাইরেটেড সোর্স নয়।', footerFine: 'লাইব্রেরি ও সেটিংস এই ডিভাইসের ব্রাউজারে সংরক্ষিত থাকে।', tmdbKeyPh: 'TMDb API key (optional)', tmdbNotConfigured: 'TMDb এখনো যুক্ত হয়নি — উপরে আপনার ফ্রি API key দিন। key শুধু এই সেশনের মেমরিতে থাকে, কোথাও সংরক্ষিত হয় না।', loading: 'লোড হচ্ছে…', loadError: 'ভিডিওটা লোড হয়নি — নেটওয়ার্ক ধীর হলে বা সার্ভার ব্যস্ত থাকলে এমন হয়। আবার চেষ্টা করুন, অথবা সরাসরি সোর্স লিংকে খুলে দেখুন।', syncOk: 'মেগা রেপো সিঙ্ক হয়েছে', syncFail: 'লাইভ সিঙ্ক হয়নি — সংরক্ষিত ক্যাটালগ চলছে', bakedCatalog: 'সংরক্ষিত ক্যাটালগ', addedWatch: 'ওয়াচলিস্টে যোগ হয়েছে', removedWatch: 'ওয়াচলিস্ট থেকে সরানো হয়েছে', addedFav: 'প্রিয় তালিকায় যোগ হয়েছে', removedFav: 'প্রিয় তালিকা থেকে সরানো হয়েছে', pinSet: 'PIN সেট হয়েছে', pinWrong: 'ভুল PIN', pinWeak: 'দুর্বল PIN — অন্য PIN দিন', pinMismatch: 'দুটি PIN মেলেনি', pinChanged: 'PIN পরিবর্তন হয়েছে', lockedOut: 'অনেকবার ভুল PIN — ১৫ মিনিট লক', unlocked: 'অ্যাডমিন আনলক হয়েছে', importOk: 'ইমপোর্ট সম্পন্ন হয়েছে', importFail: 'ইমপোর্ট ব্যর্থ — JSON যাচাই করুন', repoAdded: 'রিপো যোগ হয়েছে', repoRemoved: 'রিপো সরানো হয়েছে', syncing: 'সিঙ্ক হচ্ছে…', downloaded: 'ডাউনলোড সম্পন্ন', dlFailed: 'ডাউনলোড ব্যর্থ হয়েছে', nextEp: 'পরের পর্ব', quality: 'কোয়ালিটি', speed: 'গতি', subs: 'সাবটাইটেল', audio: 'অডিও', noSubs: 'সাবটাইটেল নেই', subLoaded: 'সাবটাইটেল লোড হয়েছে', uploadSaved: 'আপলোড সংরক্ষিত হয়েছে', titleSaved: 'টাইটেল সংরক্ষিত হয়েছে', titleDeleted: 'টাইটেল মোছা হয়েছে', confirmDelete: 'মুছে ফেলবেন?', episodes: 'পর্ব', season: 'পর্ব', noKey: 'key ছাড়া Discover কাজ করবে না', searching: 'খুঁজছি…', archiveNote: 'Internet Archive-এর পাবলিক ডোমেইন ফিচার ফিল্ম — ২৯,৬৫৭টি আসল সিনেমা।', providersNote: 'প্রোভাইডারগুলো শুধু ডেটা — কোনো কোড চালানো হয় না।', localOnly: 'এই ডিভাইসে', resumeFrom: 'এখান থেকে চালিয়ে দেখুন', watchProviders: 'কোথায় দেখবেন (আইনি)', noAudioTracks: 'অন্য অডিও ট্র্যাক নেই', liveSync: 'লাইভ সিঙ্ক', savedCatalog: 'সংরক্ষিত ক্যাটালগ', livetv: '📺 লাইভ টিভি', live: 'লাইভ', liveTvNote: 'চ্যানেলগুলোর অফিসিয়াল YouTube লাইভ — সরাসরি সম্প্রচার।', catAll: 'সব', catBd: 'বাংলাদেশ', catPk: 'পাকিস্তান', catIn: 'ভারত', catIntl: 'আন্তর্জাতিক', catRel: 'ধর্মীয়', catEnt: 'বিনোদন', catMusic: 'গান', catKids: 'শিশু', channels: 'চ্যানেল', addChannel: 'চ্যানেল যোগ করুন', cfName: 'চ্যানেলের নাম *', cfTypeYt: 'YouTube লাইভ ID', cfTypeHls: 'HLS / IPTV (.m3u8)', cfSrcYt: 'YouTube লাইভ ID — ১১ অক্ষর (v=… এর পরের অংশ)', cfSrcHls: 'm3u8 লিংক — https://…/….m3u8', channelHelp: 'YouTube লাইভ ID পাবেন ভিডিও লিংকের v=… অংশ থেকে (যেমন youtube.com/watch?v=AbCdEfGhIjK — AbCdEfGhIjK অংশটুকু)। m3u8 হলো IPTV/লাইভ স্ট্রিমের ঠিকানা — .m3u8 দিয়ে শেষ হয়। এখানে যোগ করা চ্যানেল শুধু এই ডিভাইসেই সংরক্ষিত হয় — অন্য ভিজিটররা দেখতে পায় না।', chAdded: 'চ্যানেল যোগ হয়েছে', chRemoved: 'চ্যানেল মোছা হয়েছে', chInvalid: 'সঠিক YouTube ID (১১ অক্ষর) বা .m3u8 লিংক দিন', chExists: 'এই চ্যানেলটি আগেই যোগ করা হয়েছে', chMine: 'আমার', prevCh: 'আগের চ্যানেল', nextCh: 'পরের চ্যানেল', cast: 'কাস্ট', castYtNote: 'YouTube ভিডিও সরাসরি কাস্ট করা যায় না — ফোনের Chrome-এর ⋮ মেনু থেকে “Cast…” চাপুন, টিভি বেছে নিন, তারপর ভিডিওটি টিভিতে চলবে।', castStarted: 'টিভিতে চলছে — ফোন বন্ধ করলেও চলবে', castFailed: 'কাস্ট করা যায়নি — টিভি আর ফোন একই Wi-Fi-তে আছে কি না দেখুন', castStopped: 'কাস্ট বন্ধ হয়েছে', linkoutTitle: 'লাইভ নেই — YouTube-এ দেখুন', linkoutNote: 'এই চ্যানেলগুলোর ২৪/৭ লাইভ স্ট্রিম নেই — কার্ডে চাপ দিলে চ্যানেলের অফিসিয়াল YouTube পেজ নতুন ট্যাবে খুলবে।', watchOnYt: 'YouTube-এ দেখুন', testLink: 'লিংক যাচাই করুন', testingLink: 'যাচাই করা হচ্ছে…', testOk: 'লিংকটি কাজ করছে — স্ট্রিম লোড হয়েছে। চ্যানেলটি যোগ করতে পারেন।', testFail: 'লিংকটি চলছে না — ঠিকানাটি যাচাই করে আবার চেষ্টা করুন।', testNeedUrl: 'প্রথমে HLS ধরন বেছে .m3u8 লিংকটি পেস্ট করুন।', m3u8HelpTitle: 'm3u8 লিংক কীভাবে খুঁজবেন', m3u8Help1: 'm3u8 লিংক হলো লাইভ স্ট্রিমের ঠিকানা — এটি .m3u8 দিয়ে শেষ হয়।', m3u8Help2: 'একটি IPTV/m3u প্লেলিস্ট ফাইল (.m3u বা .m3u8) খুলুন — প্রতিটি চ্যানেলের নামের নিচের লাইনেই তার লিংক থাকে। সেটি কপি করুন।', m3u8Help3: 'অথবা Chrome-এ Chrome Web Store থেকে একটি স্ট্রিম-ডিটেক্টর এক্সটেনশন (যেমন HLS Downloader) ইনস্টল করে স্ট্রিমটি চালান — এক্সটেনশনটি .m3u8 ঠিকানাটি দেখাবে, সেটি কপি করুন।', m3u8Help4: 'উপরে HLS / IPTV (.m3u8) ধরনটি বেছে কপি করা লিংকটি পেস্ট করুন, তারপর “লিংক যাচাই করুন” চাপুন।', m3u8Help5: 'যাচাই সফল হলেই চ্যানেলটি যোগ করুন — ব্যর্থ লিংক চলবে না। শুধু অফিসিয়াল / অনুমোদিত স্ট্রিমের লিংক ব্যবহার করুন।', plTitle: 'প্লেলিস্ট থেকে আনুন', plNote: 'প্লেলিস্ট থেকে আনা চ্যানেল শুধু এই ডিভাইসেই থাকবে — অন্য ভিজিটররা দেখতে পাবে না।', plUrlPh: 'প্লেলিস্ট লিংক (.m3u / .m3u8)', plFetch: 'আনুন', plPaste: 'টেক্সট থেকে আনুন', plTextPh: 'অথবা এখানে M3U টেক্সট পেস্ট করুন…', plAllGroups: 'সব গ্রুপ', plFound: 'প্লেলিস্টে {n}টি চ্যানেল পাওয়া গেছে।', plTruncated: 'প্রথম ২০০টি দেখানো হচ্ছে — প্লেলিস্টে আরও আছে।', plSkipped: '{n}টি বাদ গেছে (খারাপ লিংক বা আগেই যোগ করা)।', plAdded: '{n}টি চ্যানেল যোগ হয়েছে।', plFetchFail: 'প্লেলিস্ট লোড করা যায়নি — লিংকটি যাচাই করুন (কিছু সার্ভার সরাসরি লোড করতে দেয় না)। বরং M3U টেক্সট পেস্ট করে চেষ্টা করুন।', plNoUrl: 'প্রথমে প্লেলিস্ট লিংক (.m3u / .m3u8) পেস্ট করুন।', plNoText: 'প্রথমে M3U টেক্সট পেস্ট করুন।', plEmpty: 'এই প্লেলিস্টে কোনো চ্যানেল পাওয়া যায়নি।', plImport: 'বাছাই করা চ্যানেল যোগ করুন', plSelected: '{n}টি বাছাই করা হয়েছে', plPresets: 'জনপ্রিয় প্লেলিস্ট:', notLive: 'এই মুহূর্তে লাইভ নেই — চ্যানেলের ভিডিও দেখতে নিচের বোতাম চাপুন।', watchVideos: 'চ্যানেলের ভিডিও দেখুন', videosShort: 'ভিডিও', liveEndedReload: 'লাইভ শেষ হয়েছে — নতুন লাইভ লোড করা হচ্ছে…' },
+  en: { home: 'Home', movies: 'Movies', series: 'Series', other: 'Other', discover: 'Discover', archive: 'Archive', watchlist: 'Watchlist', history: 'History', settings: 'Settings', admin: 'Admin', searchPh: 'Search movies…', play: 'Play', details: 'Details', favorite: 'Favorite', download: 'Download', retry: 'Try again', openSource: 'Open source', cancel: 'Cancel', connect: 'Connect', trending: 'Trending', allTitles: 'All titles', noResults: 'Nothing found.', emptyLibrary: 'No titles yet — add a repository to bring movies here.', loadMore: 'Load more', continueWatching: 'Continue watching', providers: 'Providers & Mega Repo', source: 'Source', sortRating: 'By rating', sortYear: 'By year', sortName: 'By name', sortNewest: 'Newest first', language: 'Language', accentTheme: 'Accent theme', density: 'Card density', densityComfort: 'Comfortable', densityCompact: 'Compact', showHero: 'Show hero banner', autoNext: 'Autoplay next episode', settingsHint: 'Settings are saved on this device only.', titles: 'Titles', upload: 'Upload', repos: 'Repositories', megaRepo: 'Mega Repo', security: 'Security', pinSetupText: 'Set your admin PIN for the first time (at least 4 digits, not 1234/0000).', pinUnlockText: 'Enter your PIN to open admin.', pinPh: 'PIN', pinPh2: 'PIN again', setPin: 'Set PIN', unlock: 'Unlock', changePin: 'Change PIN', lockNow: 'Lock now', wipeData: 'Erase all local data', securityNote: 'The PIN is stored only as a PBKDF2 hash. 5 wrong attempts lock admin for 15 minutes. The session auto-locks after 30 minutes idle.', addTitle: 'Add title', fName: 'Name *', fGenre: 'Genre', fYear: 'Year', fLang: 'Language', fVideo: 'Video link (http/https)', fPoster: 'Poster link (optional)', fDesc: 'Description', uploadText: 'Upload your own video / poster / subtitle — saved on this device only. Upload only content you own or are licensed to share.', videoFile: 'Video file (video/*, max 200MB)', posterFile: 'Poster image (image/*)', subFile: 'Subtitle (.srt / .vtt)', saveUpload: 'Save upload', repoUrl: 'Repository URL (repo.json)', addRepo: 'Add repository', jsonImport: 'JSON paste-import (max 500)', importJson: 'Import', syncNow: 'Sync now', footerNote: 'Only free, public-domain and authorized content — no pirated sources.', footerFine: 'Library and settings are stored in this device’s browser.', tmdbKeyPh: 'TMDb API key (optional)', tmdbNotConfigured: 'TMDb is not connected yet — enter your free API key above. The key lives only in this session’s memory, it is never saved.', loading: 'Loading…', loadError: 'The video failed to load — this happens on a slow network or a busy server. Try again, or open the source link directly.', syncOk: 'Mega Repo synced', syncFail: 'Live sync failed — saved catalog is running', bakedCatalog: 'Saved catalog', addedWatch: 'Added to watchlist', removedWatch: 'Removed from watchlist', addedFav: 'Added to favorites', removedFav: 'Removed from favorites', pinSet: 'PIN set', pinWrong: 'Wrong PIN', pinWeak: 'Weak PIN — choose another', pinMismatch: 'PINs do not match', pinChanged: 'PIN changed', lockedOut: 'Too many wrong PINs — locked for 15 minutes', unlocked: 'Admin unlocked', importOk: 'Import complete', importFail: 'Import failed — check the JSON', repoAdded: 'Repository added', repoRemoved: 'Repository removed', syncing: 'Syncing…', downloaded: 'Download complete', dlFailed: 'Download failed', nextEp: 'Next episode', quality: 'Quality', speed: 'Speed', subs: 'Subtitles', audio: 'Audio', noSubs: 'No subtitles', subLoaded: 'Subtitle loaded', uploadSaved: 'Upload saved', titleSaved: 'Title saved', titleDeleted: 'Title deleted', confirmDelete: 'Delete it?', episodes: 'Episodes', season: 'Episode', noKey: 'Discover needs a key', searching: 'Searching…', archiveNote: 'Internet Archive public-domain feature films — 29,657 real films.', providersNote: 'Providers are data only — no code is ever executed.', localOnly: 'On this device', resumeFrom: 'Resume from here', watchProviders: 'Where to watch (legal)', noAudioTracks: 'No alternate audio tracks', liveSync: 'Live sync', savedCatalog: 'Saved catalog', livetv: '📺 Live TV', live: 'LIVE', liveTvNote: 'Official YouTube live streams of the channels.', catAll: 'All', catBd: 'Bangladesh', catPk: 'Pakistan', catIn: 'India', catIntl: 'International', catRel: 'Religious', catEnt: 'Entertainment', catMusic: 'Music', catKids: 'Kids', channels: 'Channels', addChannel: 'Add channel', cfName: 'Channel name *', cfTypeYt: 'YouTube live ID', cfTypeHls: 'HLS / IPTV (.m3u8)', cfSrcYt: 'YouTube live ID — 11 characters (the part after v=…)', cfSrcHls: 'm3u8 link — https://…/….m3u8', channelHelp: 'Find a YouTube live ID in the v=… part of a video link (e.g. youtube.com/watch?v=AbCdEfGhIjK — the AbCdEfGhIjK part). An m3u8 is an IPTV/live-stream address — it ends in .m3u8. Channels added here are saved on this device only — other visitors do not see them.', chAdded: 'Channel added', chRemoved: 'Channel removed', chInvalid: 'Enter a valid YouTube ID (11 characters) or a .m3u8 link', chExists: 'This channel was already added', chMine: 'Mine', prevCh: 'Previous channel', nextCh: 'Next channel', cast: 'Cast', castYtNote: 'YouTube videos cannot be cast directly — use Chrome’s ⋮ menu → “Cast…”, pick your TV, and the video will play there.', castStarted: 'Playing on TV — keeps playing even if the phone is closed', castFailed: 'Could not cast — check the TV and phone are on the same Wi-Fi', castStopped: 'Casting stopped', linkoutTitle: 'No live stream — watch on YouTube', linkoutNote: 'These channels have no 24/7 live stream — tap a card to open the channel’s official YouTube page in a new tab.', watchOnYt: 'Watch on YouTube', testLink: 'Test link', testingLink: 'Testing link…', testOk: 'Link works — the stream loaded. You can add the channel.', testFail: 'Link did not load — check the address and try again.', testNeedUrl: 'Choose the HLS type and paste an .m3u8 link first.', m3u8HelpTitle: 'How to find an m3u8 link', m3u8Help1: 'An m3u8 link is a live stream’s address — it ends in .m3u8.', m3u8Help2: 'Open an IPTV/m3u playlist file (.m3u or .m3u8) — the link sits on the line under each channel’s name. Copy it.', m3u8Help3: 'Or, in Chrome, install a stream-detector extension (for example HLS Downloader) from the Chrome Web Store, play the stream, and the extension will show you its .m3u8 address — copy it.', m3u8Help4: 'Choose the HLS / IPTV (.m3u8) type above, paste the copied link, then tap “Test link”.', m3u8Help5: 'Only add the channel if the test succeeds — a failed link will not play. Use only official / authorized stream links.', plTitle: 'Import from playlist', plNote: 'Playlist channels stay on this device only — other visitors will not see them.', plUrlPh: 'Playlist link (.m3u / .m3u8)', plFetch: 'Import', plPaste: 'Import from text', plTextPh: 'Or paste M3U text here…', plAllGroups: 'All groups', plFound: '{n} channels found in the playlist.', plTruncated: 'Showing the first 200 — the playlist has more.', plSkipped: '{n} skipped (bad link or already added).', plAdded: '{n} channels added.', plFetchFail: 'Could not load the playlist — check the link (some servers block direct loading). Try pasting the M3U text instead.', plNoUrl: 'Paste a playlist link (.m3u / .m3u8) first.', plNoText: 'Paste M3U text first.', plEmpty: 'No channels found in this playlist.', plImport: 'Add selected channels', plSelected: '{n} selected', plPresets: 'Popular playlists:', notLive: 'Not live right now — tap the button below to watch the channel’s videos.', watchVideos: 'Watch the channel’s videos', videosShort: 'Videos', liveEndedReload: 'Live stream ended — loading the new live stream…' },
   hi: { home: 'होम', movies: 'फ़िल्में', series: 'सीरीज़', other: 'अन्य', discover: 'डिस्कवर', archive: 'आर्काइव', watchlist: 'वॉचलिस्ट', history: 'इतिहास', settings: 'सेटिंग्स', admin: 'एडमिन', searchPh: 'फ़िल्म खोजें…', play: 'चलाएँ', details: 'विवरण', favorite: 'पसंदीदा', download: 'डाउनलोड', retry: 'फिर से कोशिश करें', openSource: 'सोर्स खोलें', cancel: 'रद्द करें', connect: 'जोड़ें', trending: 'ट्रेंडिंग', allTitles: 'सभी शीर्षक', noResults: 'कुछ नहीं मिला।', loadMore: 'और लोड करें', continueWatching: 'देखना जारी रखें', providers: 'प्रोवाइडर और मेगा रेपो', source: 'सोर्स', sortRating: 'रेटिंग अनुसार', sortYear: 'साल अनुसार', sortName: 'नाम अनुसार', sortNewest: 'नया पहले', language: 'भाषा', accentTheme: 'एक्सेंट थीम', density: 'कार्ड घनत्व', densityComfort: 'आरामदायक', densityCompact: 'कॉम्पैक्ट', showHero: 'हीरो बैनर दिखाएँ', autoNext: 'अगला एपिसोड अपने आप चलाएँ', settingsHint: 'सेटिंग्स इसी डिवाइस पर सहेजी जाती हैं।', titles: 'शीर्षक', upload: 'अपलोड', repos: 'रिपॉज़िटरी', megaRepo: 'मेगा रेपो', security: 'सुरक्षा', pinSetupText: 'पहली बार एडमिन PIN सेट करें (कम से कम 4 अंक, 1234/0000 नहीं)।', pinUnlockText: 'एडमिन खोलने के लिए PIN डालें।', pinPh: 'PIN', pinPh2: 'PIN फिर से', setPin: 'PIN सेट करें', unlock: 'अनलॉक', changePin: 'PIN बदलें', lockNow: 'अभी लॉक करें', wipeData: 'सभी लोकल डेटा मिटाएँ', securityNote: 'PIN केवल PBKDF2 हैश के रूप में सहेजा जाता है। 5 गलत प्रयासों पर एडमिन 15 मिनट के लिए लॉक हो जाता है। 30 मिनट निष्क्रिय रहने पर सत्र अपने आप लॉक हो जाता है।', addTitle: 'शीर्षक जोड़ें', fName: 'नाम *', fGenre: 'शैली', fYear: 'साल', fLang: 'भाषा', fVideo: 'वीडियो लिंक (http/https)', fPoster: 'पोस्टर लिंक (वैकल्पिक)', fDesc: 'विवरण', uploadText: 'अपना वीडियो / पोस्टर / सबटाइटल अपलोड करें — इसी डिवाइस पर सहेजा जाएगा। केवल अपना या लाइसेंस प्राप्त कंटेंट अपलोड करें।', videoFile: 'वीडियो फ़ाइल (video/*, अधिकतम 200MB)', posterFile: 'पोस्टर छवि (image/*)', subFile: 'सबटाइटल (.srt / .vtt)', saveUpload: 'अपलोड सहेजें', repoUrl: 'रिपॉज़िटरी URL (repo.json)', addRepo: 'रिपो जोड़ें', jsonImport: 'JSON पेस्ट-इम्पोर्ट (अधिकतम 500)', importJson: 'इम्पोर्ट करें', syncNow: 'अभी सिंक करें', footerNote: 'केवल मुफ़्त, पब्लिक डोमेन और अधिकृत कंटेंट — कोई पायरेटेड सोर्स नहीं।', footerFine: 'लाइब्रेरी और सेटिंग्स इस डिवाइस के ब्राउज़र में सहेजी जाती हैं।', tmdbKeyPh: 'TMDb API key (optional)', tmdbNotConfigured: 'TMDb अभी जुड़ा नहीं है — ऊपर अपनी मुफ़्त API key डालें। key केवल इस सत्र की मेमोरी में रहती है, कहीं सहेजी नहीं जाती।', loading: 'लोड हो रहा है…', loadError: 'वीडियो लोड नहीं हुआ — धीमा नेटवर्क या व्यस्त सर्वर होने पर ऐसा होता है। फिर से कोशिश करें, या सोर्स लिंक सीधे खोलें।', syncOk: 'मेगा रेपो सिंक हुआ', syncFail: 'लाइव सिंक नहीं हुआ — सहेजा गया कैटलॉग चल रहा है', bakedCatalog: 'सहेजा गया कैटलॉग', addedWatch: 'वॉचलिस्ट में जोड़ा गया', removedWatch: 'वॉचलिस्ट से हटाया गया', addedFav: 'पसंदीदा में जोड़ा गया', removedFav: 'पसंदीदा से हटाया गया', pinSet: 'PIN सेट हुआ', pinWrong: 'गलत PIN', pinWeak: 'कमज़ोर PIN — दूसरा चुनें', pinMismatch: 'PIN मेल नहीं खाते', pinChanged: 'PIN बदल गया', lockedOut: 'कई गलत PIN — 15 मिनट के लिए लॉक', unlocked: 'एडमिन अनलॉक हुआ', importOk: 'इम्पोर्ट पूरा हुआ', importFail: 'इम्पोर्ट विफल — JSON जाँचें', repoAdded: 'रिपो जोड़ा गया', repoRemoved: 'रिपो हटाया गया', syncing: 'सिंक हो रहा है…', downloaded: 'डाउनलोड पूरा', dlFailed: 'डाउनलोड विफल', nextEp: 'अगला एपिसोड', quality: 'क्वालिटी', speed: 'गति', subs: 'सबटाइटल', audio: 'ऑडियो', noSubs: 'सबटाइटल नहीं', subLoaded: 'सबटाइटल लोड हुआ', uploadSaved: 'अपलोड सहेजा गया', titleSaved: 'शीर्षक सहेजा गया', titleDeleted: 'शीर्षक हटाया गया', confirmDelete: 'हटाएँ?', episodes: 'एपिसोड', season: 'एपिसोड', noKey: 'Discover के लिए key चाहिए', searching: 'खोज रहे हैं…', archiveNote: 'Internet Archive पब्लिक डोमेन फीचर फ़िल्में — 29,657 असली फ़िल्में।', providersNote: 'प्रोवाइडर केवल डेटा हैं — कोई कोड कभी नहीं चलाया जाता।', localOnly: 'इस डिवाइस पर', resumeFrom: 'यहाँ से फिर से देखें', watchProviders: 'कहाँ देखें (कानूनी)', noAudioTracks: 'अन्य ऑडियो ट्रैक नहीं', liveSync: 'लाइव सिंक', savedCatalog: 'सहेजा गया कैटलॉग' },
   es: { home: 'Inicio', movies: 'Películas', series: 'Series', other: 'Otros', discover: 'Descubrir', archive: 'Archivo', watchlist: 'Mi lista', history: 'Historial', settings: 'Ajustes', admin: 'Admin', searchPh: 'Buscar películas…', play: 'Reproducir', details: 'Detalles', favorite: 'Favorito', download: 'Descargar', retry: 'Reintentar', openSource: 'Abrir fuente', cancel: 'Cancelar', connect: 'Conectar', trending: 'Tendencias', allTitles: 'Todos los títulos', noResults: 'No se encontró nada.', loadMore: 'Cargar más', continueWatching: 'Seguir viendo', providers: 'Proveedores y Mega Repo', source: 'Fuente', sortRating: 'Por valoración', sortYear: 'Por año', sortName: 'Por nombre', sortNewest: 'Más recientes', language: 'Idioma', accentTheme: 'Tema de acento', density: 'Densidad de tarjetas', densityComfort: 'Cómoda', densityCompact: 'Compacta', showHero: 'Mostrar banner principal', autoNext: 'Reproducir el siguiente episodio', settingsHint: 'Los ajustes se guardan solo en este dispositivo.', titles: 'Títulos', upload: 'Subir', repos: 'Repositorios', megaRepo: 'Mega Repo', security: 'Seguridad', pinSetupText: 'Establece tu PIN de administrador por primera vez (al menos 4 dígitos, no 1234/0000).', pinUnlockText: 'Introduce el PIN para abrir el admin.', pinPh: 'PIN', pinPh2: 'Repite el PIN', setPin: 'Establecer PIN', unlock: 'Desbloquear', changePin: 'Cambiar PIN', lockNow: 'Bloquear ahora', wipeData: 'Borrar todos los datos locales', securityNote: 'El PIN se guarda solo como hash PBKDF2. 5 intentos fallidos bloquean el admin 15 minutos. La sesión se bloquea sola tras 30 minutos de inactividad.', addTitle: 'Añadir título', fName: 'Nombre *', fGenre: 'Género', fYear: 'Año', fLang: 'Idioma', fVideo: 'Enlace de vídeo (http/https)', fPoster: 'Enlace de póster (opcional)', fDesc: 'Descripción', uploadText: 'Sube tu propio vídeo / póster / subtítulo — se guarda solo en este dispositivo. Sube solo contenido propio o con licencia.', videoFile: 'Archivo de vídeo (video/*, máx. 200MB)', posterFile: 'Imagen de póster (image/*)', subFile: 'Subtítulo (.srt / .vtt)', saveUpload: 'Guardar subida', repoUrl: 'URL del repositorio (repo.json)', addRepo: 'Añadir repositorio', jsonImport: 'Importar JSON pegado (máx. 500)', importJson: 'Importar', syncNow: 'Sincronizar ahora', footerNote: 'Solo contenido gratuito, de dominio público y autorizado — sin fuentes piratas.', footerFine: 'La biblioteca y los ajustes se guardan en el navegador de este dispositivo.', tmdbKeyPh: 'Clave API de TMDb (opcional)', tmdbNotConfigured: 'TMDb aún no está conectado — introduce tu clave API gratuita arriba. La clave vive solo en la memoria de esta sesión, nunca se guarda.', loading: 'Cargando…', loadError: 'El vídeo no se cargó — pasa con red lenta o servidor ocupado. Inténtalo de nuevo o abre la fuente directamente.', syncOk: 'Mega Repo sincronizado', syncFail: 'La sincronización en vivo falló — se usa el catálogo guardado', bakedCatalog: 'Catálogo guardado', addedWatch: 'Añadido a Mi lista', removedWatch: 'Quitado de Mi lista', addedFav: 'Añadido a favoritos', removedFav: 'Quitado de favoritos', pinSet: 'PIN establecido', pinWrong: 'PIN incorrecto', pinWeak: 'PIN débil — elige otro', pinMismatch: 'Los PIN no coinciden', pinChanged: 'PIN cambiado', lockedOut: 'Demasiados PIN incorrectos — bloqueado 15 minutos', unlocked: 'Admin desbloqueado', importOk: 'Importación completa', importFail: 'Importación fallida — revisa el JSON', repoAdded: 'Repositorio añadido', repoRemoved: 'Repositorio eliminado', syncing: 'Sincronizando…', downloaded: 'Descarga completa', dlFailed: 'La descarga falló', nextEp: 'Siguiente episodio', quality: 'Calidad', speed: 'Velocidad', subs: 'Subtítulos', audio: 'Audio', noSubs: 'Sin subtítulos', subLoaded: 'Subtítulo cargado', uploadSaved: 'Subida guardada', titleSaved: 'Título guardado', titleDeleted: 'Título eliminado', confirmDelete: '¿Eliminar?', episodes: 'Episodios', season: 'Episodio', noKey: 'Descubrir necesita una clave', searching: 'Buscando…', archiveNote: 'Películas de dominio público de Internet Archive — 29.657 películas reales.', providersNote: 'Los proveedores son solo datos — nunca se ejecuta código.', localOnly: 'En este dispositivo', resumeFrom: 'Continuar desde aquí', watchProviders: 'Dónde ver (legal)', noAudioTracks: 'Sin pistas de audio alternativas', liveSync: 'Sincronización en vivo', savedCatalog: 'Catálogo guardado' },
   ar: { home: 'الرئيسية', movies: 'أفلام', series: 'مسلسلات', other: 'أخرى', discover: 'اكتشف', archive: 'الأرشيف', watchlist: 'قائمتي', history: 'السجل', settings: 'الإعدادات', admin: 'المسؤول', searchPh: 'ابحث عن فيلم…', play: 'تشغيل', details: 'التفاصيل', favorite: 'مفضل', download: 'تنزيل', retry: 'حاول مجددًا', openSource: 'افتح المصدر', cancel: 'إلغاء', connect: 'اتصال', trending: 'رائج', allTitles: 'كل العناوين', noResults: 'لم يتم العثور على شيء.', loadMore: 'تحميل المزيد', continueWatching: 'متابعة المشاهدة', providers: 'المزوّدون وميغا ريبو', source: 'المصدر', sortRating: 'حسب التقييم', sortYear: 'حسب السنة', sortName: 'حسب الاسم', sortNewest: 'الأحدث أولًا', language: 'اللغة', accentTheme: 'لون التمييز', density: 'كثافة البطاقات', densityComfort: 'مريحة', densityCompact: 'مدمجة', showHero: 'إظهار البانر الرئيسي', autoNext: 'تشغيل الحلقة التالية تلقائيًا', settingsHint: 'تُحفظ الإعدادات على هذا الجهاز فقط.', titles: 'العناوين', upload: 'رفع', repos: 'المستودعات', megaRepo: 'ميغا ريبو', security: 'الأمان', pinSetupText: 'عيّن رمز PIN للمسؤول لأول مرة (4 أرقام على الأقل، ليس 1234/0000).', pinUnlockText: 'أدخل PIN لفتح لوحة المسؤول.', pinPh: 'PIN', pinPh2: 'PIN مرة أخرى', setPin: 'تعيين PIN', unlock: 'فتح', changePin: 'تغيير PIN', lockNow: 'قفل الآن', wipeData: 'مسح كل البيانات المحلية', securityNote: 'يُحفظ PIN فقط كهاش PBKDF2. 5 محاولات خاطئة تقفل المسؤول 15 دقيقة. وتُقفل الجلسة تلقائيًا بعد 30 دقيقة من الخمول.', addTitle: 'أضف عنوانًا', fName: 'الاسم *', fGenre: 'النوع', fYear: 'السنة', fLang: 'اللغة', fVideo: 'رابط الفيديو (http/https)', fPoster: 'رابط الملصق (اختياري)', fDesc: 'الوصف', uploadText: 'ارفع الفيديو / الملصق / الترجمة الخاصة بك — تُحفظ على هذا الجهاز فقط. ارفع فقط محتوى تملكه أو مرخّصًا لك.', videoFile: 'ملف فيديو (video/*، حد أقصى 200MB)', posterFile: 'صورة الملصق (image/*)', subFile: 'ترجمة (.srt / .vtt)', saveUpload: 'حفظ الرفع', repoUrl: 'رابط المستودع (repo.json)', addRepo: 'أضف مستودعًا', jsonImport: 'استيراد JSON باللصق (حد أقصى 500)', importJson: 'استيراد', syncNow: 'زامن الآن', footerNote: 'محتوى مجاني وملك عام ومصرّح به فقط — بلا مصادر مقرصنة.', footerFine: 'تُحفظ المكتبة والإعدادات في متصفح هذا الجهاز.', tmdbKeyPh: 'مفتاح TMDb API (اختياري)', tmdbNotConfigured: 'لم يتم توصيل TMDb بعد — أدخل مفتاح API المجاني أعلاه. يبقى المفتاح في ذاكرة هذه الجلسة فقط ولا يُحفظ أبدًا.', loading: 'جارٍ التحميل…', loadError: 'تعذّر تحميل الفيديو — يحدث هذا مع شبكة بطيئة أو خادم مشغول. حاول مجددًا أو افتح رابط المصدر مباشرة.', syncOk: 'تمت مزامنة ميغا ريبو', syncFail: 'فشلت المزامنة المباشرة — يعمل الكتالوج المحفوظ', bakedCatalog: 'الكتالوج المحفوظ', addedWatch: 'أُضيف إلى قائمتي', removedWatch: 'أُزيل من قائمتي', addedFav: 'أُضيف إلى المفضلة', removedFav: 'أُزيل من المفضلة', pinSet: 'تم تعيين PIN', pinWrong: 'PIN خاطئ', pinWeak: 'PIN ضعيف — اختر آخر', pinMismatch: 'PIN غير متطابق', pinChanged: 'تم تغيير PIN', lockedOut: 'محاولات خاطئة كثيرة — مقفل 15 دقيقة', unlocked: 'تم فتح المسؤول', importOk: 'اكتمل الاستيراد', importFail: 'فشل الاستيراد — تحقق من JSON', repoAdded: 'تمت إضافة المستودع', repoRemoved: 'تمت إزالة المستودع', syncing: 'جارٍ المزامنة…', downloaded: 'اكتمل التنزيل', dlFailed: 'فشل التنزيل', nextEp: 'الحلقة التالية', quality: 'الجودة', speed: 'السرعة', subs: 'الترجمة', audio: 'الصوت', noSubs: 'لا توجد ترجمة', subLoaded: 'تم تحميل الترجمة', uploadSaved: 'تم حفظ الرفع', titleSaved: 'تم حفظ العنوان', titleDeleted: 'تم حذف العنوان', confirmDelete: 'حذف؟', episodes: 'الحلقات', season: 'حلقة', noKey: 'اكتشف يحتاج مفتاحًا', searching: 'جارٍ البحث…', archiveNote: 'أفلام الملك العام من Internet Archive — 29,657 فيلمًا حقيقيًا.', providersNote: 'المزوّدون بيانات فقط — لا يُنفَّذ أي كود أبدًا.', localOnly: 'على هذا الجهاز', resumeFrom: 'استئناف من هنا', watchProviders: 'أين تشاهد (قانوني)', noAudioTracks: 'لا توجد مسارات صوتية بديلة', liveSync: 'مزامنة مباشرة', savedCatalog: 'كتالوج محفوظ' },
@@ -572,89 +572,106 @@ function renderArchiveGrid() {
    below: no src-less v.load(), 45s live-startup watchdog with one iframe
    rebuild, Retry rebuilds the iframe, Open Source opens the YouTube page. */
 const LIVE_CHANNELS = [
-  { name: 'Jamuna TV', nameBn: 'যমুনা টিভি', cat: 'bd', youtubeId: '0-rwSA4wMp4' },
-  { name: 'Somoy TV', nameBn: 'সময় টিভি', cat: 'bd', youtubeId: 'bqRBvWSkWsA' },
-  { name: 'Ekattor TV', nameBn: 'একাত্তর টিভি', cat: 'bd', youtubeId: '61AzOPSbhJg' },
-  { name: 'Channel 24', nameBn: 'চ্যানেল ২৪', cat: 'bd', youtubeId: 'WMlDSbd6uB0' },
-  { name: 'Independent TV', nameBn: 'ইনডিপেনডেন্ট টিভি', cat: 'bd', youtubeId: '-GpTbaAbX5w' },
-  { name: 'DBC News', nameBn: 'ডিবিসি নিউজ', cat: 'bd', youtubeId: '5dAD8uAyqdE' },
-  { name: 'ATN News', nameBn: 'এটিএন নিউজ', cat: 'bd', youtubeId: '5r1dyMd9XFE' },
-  { name: 'News24', nameBn: 'নিউজ ২৪', cat: 'bd', youtubeId: 'Cd9UTKYlTjY' },
-  { name: 'Channel i', nameBn: 'চ্যানেল আই', cat: 'bd', youtubeId: 'XaFxLJiBpP8' },
-  { name: 'Desh TV', nameBn: 'দেশ টিভি', cat: 'bd', youtubeId: 'zNYRUVQSNCs' },
+  { name: 'Jamuna TV', nameBn: 'যমুনা টিভি', cat: 'bd', youtubeId: '0-rwSA4wMp4', liveChannel: 'UCN6sm8iHiPd0cnoUardDAnw' },
+  { name: 'Somoy TV', nameBn: 'সময় টিভি', cat: 'bd', youtubeId: 'bqRBvWSkWsA', liveChannel: 'UCxHoBXkY88Tb8z1Ssj6CWsQ' },
+  { name: 'Ekattor TV', nameBn: 'একাত্তর টিভি', cat: 'bd', youtubeId: '61AzOPSbhJg', liveChannel: 'UCtqvtAVmad5zywaziN6CbfA' },
+  { name: 'Channel 24', nameBn: 'চ্যানেল ২৪', cat: 'bd', youtubeId: 'WMlDSbd6uB0', liveChannel: 'UCHLqIOMPk20w-6cFgkA90jw' },
+  { name: 'Independent TV', nameBn: 'ইনডিপেনডেন্ট টিভি', cat: 'bd', youtubeId: '-GpTbaAbX5w', liveChannel: 'UCATUkaOHwO9EP_W87zCiPbA' },
+  { name: 'DBC News', nameBn: 'ডিবিসি নিউজ', cat: 'bd', youtubeId: '5dAD8uAyqdE', liveChannel: 'UCUvXoiDEKI8VZJrr58g4VAw' },
+  { name: 'ATN News', nameBn: 'এটিএন নিউজ', cat: 'bd', youtubeId: '5r1dyMd9XFE', liveChannel: 'UC9Rgo0CrNyd7OWliLekqqGA' },
+  { name: 'News24', nameBn: 'নিউজ ২৪', cat: 'bd', youtubeId: 'Cd9UTKYlTjY', liveChannel: 'UCb2O5Uo4a26CdTE7_2QA-jA' },
+  { name: 'Channel i', nameBn: 'চ্যানেল আই', cat: 'bd', youtubeId: 'XaFxLJiBpP8', liveChannel: 'UCA9CI-VL_LzlIROr2_n4iqA' },
+  { name: 'Desh TV', nameBn: 'দেশ টিভি', cat: 'bd', youtubeId: 'zNYRUVQSNCs', liveChannel: 'UCqyt55f3byoK8rjgO0LBe4Q' },
   // v30: Gazi TV (GTV) promoted from link-out — verified 2026-12-03:
   // @gtvnewsupdate/live serves a live simulcast (oEmbed author "GTV News",
-  // isLive:true, no end, max 1080p). Fresh stream (started 2026-12-03
-  // 16:03 UTC) — v32 converts it to a channel-embed so it stays always-on.
-  { name: 'Gazi TV (GTV)', nameBn: 'গাজী টিভি', cat: 'bd', youtubeId: '1j-JNE4I1Do' },
-  { name: 'EKHON TV', nameBn: 'এখন টিভি', cat: 'bd', youtubeId: 'VfTpNyBbvEQ' },
-  { name: 'NTV', nameBn: 'এনটিভি', cat: 'bd', youtubeId: 'bzkwxuW8Z4k' },
-  { name: 'RTV', nameBn: 'আরটিভি', cat: 'bd', youtubeId: '5hN3Y1bje-c' },
+  // isLive:true, no end, max 1080p). v32 converted it to a channel-embed.
+  { name: 'Gazi TV (GTV)', nameBn: 'গাজী টিভি', cat: 'bd', youtubeId: '1j-JNE4I1Do', liveChannel: 'UCjIi0uZg4h5Ar8gvLDTrGwA' },
+  { name: 'EKHON TV', nameBn: 'এখন টিভি', cat: 'bd', youtubeId: 'VfTpNyBbvEQ', liveChannel: 'UCWVqdPTigfQ-cSNwG7O9MeA' },
+  { name: 'NTV', nameBn: 'এনটিভি', cat: 'bd', youtubeId: 'bzkwxuW8Z4k', liveChannel: 'UC0V3IJCnr6ZNjB9t_GLhFFA' },
+  { name: 'RTV', nameBn: 'আরটিভি', cat: 'bd', youtubeId: '5hN3Y1bje-c', liveChannel: 'UCR0hSGudjeZfnGL3uodU9Sw' },
+  // v32: back as channel-embeds — their stored IDs were recordings,
+  // not live streams, and neither channel has a live stream right now.
+  // The embed plays whenever they go live; the videos button covers
+  // the not-live state. IDs verified from @DeeptoTV / @ATNBangla.
+  { name: 'Deepto TV', nameBn: 'দীপ্ত টিভি', cat: 'bd', liveChannel: 'UC-xwwLWkh1Ypt90iJ7BvBew' },
+  { name: 'ATN Bangla', nameBn: 'এটিএন বাংলা', cat: 'bd', liveChannel: 'UCVg8WjB-6bgtcYmrl1hj_Fg' },
+  // v32: promoted back from link-outs as a channel-embed — its v27 ID
+  // was only a 29-minute bulletin, not 24/7; the embed plays the
+  // channel's live whenever it is on. Verified from @banglavisionlive.
+  { name: 'BanglaVision', nameBn: 'বাংলাভিশন', cat: 'bd', liveChannel: 'UCAIEufoszs1J38-pKECORRg' },
   { name: 'Ekushey TV', nameBn: 'একুশে টিভি', cat: 'bd', hlsUrl: 'https://ekusheyserver.com/etvlivesn.m3u8' },
-  { name: 'ARY Digital', nameBn: 'এআরওয়াই ডিজিটাল', cat: 'pk', youtubeId: '1k5dM9-_DyA' },
-  { name: 'ARY News', nameBn: 'এআরওয়াই নিউজ', cat: 'pk', youtubeId: '5FW9ZVMR_7M' },
+  { name: 'ARY Digital', nameBn: 'এআরওয়াই ডিজিটাল', cat: 'pk', youtubeId: '1k5dM9-_DyA', liveChannel: 'UC4JCksJF76g_MdzPVBJoC3Q' },
+  { name: 'ARY News', nameBn: 'এআরওয়াই নিউজ', cat: 'pk', youtubeId: '5FW9ZVMR_7M', liveChannel: 'UCMmpLL2ucRHAXbNHiCPyIyg' },
   // v30: Geo News ID refreshed — old O3DPVlynUM0 is dead ("This live stream
   // recording is not available"); new t3fvgmDDmdc verified 2026-12-03:
   // oEmbed author "Geo News", isLive:true, started 2026-06-23, one
   // unbroken run (~3,900h), max 720p.
-  { name: 'Geo News', nameBn: 'জিও নিউজ', cat: 'pk', youtubeId: 't3fvgmDDmdc' },
-  { name: 'Hum News', nameBn: 'হাম নিউজ', cat: 'pk', youtubeId: 'AHEhtZUMML8' },
-  { name: '92 News', nameBn: '৯২ নিউজ', cat: 'pk', youtubeId: 'A6ZQOpoh5mc' },
-  { name: 'GNN', nameBn: 'জিএনএন', cat: 'pk', youtubeId: 'Pzv58lUgiVo' },
-  { name: 'BOL News', nameBn: 'বোল নিউজ', cat: 'pk', youtubeId: 'E22w0mNGfwg' },
+  { name: 'Geo News', nameBn: 'জিও নিউজ', cat: 'pk', youtubeId: 't3fvgmDDmdc', liveChannel: 'UC_vt34wimdCzdkrzVejwX9g' },
+  { name: 'Hum News', nameBn: 'হাম নিউজ', cat: 'pk', youtubeId: 'AHEhtZUMML8', liveChannel: 'UC0Um3pnZ2WGBEeoA3BX2sKw' },
+  { name: '92 News', nameBn: '৯২ নিউজ', cat: 'pk', youtubeId: 'A6ZQOpoh5mc', liveChannel: 'UCsgC5cbz3DE2Shh34gNKiog' },
+  { name: 'GNN', nameBn: 'জিএনএন', cat: 'pk', youtubeId: 'Pzv58lUgiVo', liveChannel: 'UC35KuZBNIj4S5Ls0yjY-UHQ' },
+  { name: 'BOL News', nameBn: 'বোল নিউজ', cat: 'pk', youtubeId: 'E22w0mNGfwg', liveChannel: 'UCz2yxQJZgiB_5elTzqV7FiQ' },
   // v30: Express News — verified 2026-12-03: oEmbed author "Express News",
   // isLive:true, started 2026-05-24, one unbroken run (~4,600h), max 720p.
-  { name: 'Express News', nameBn: 'এক্সপ্রেস নিউজ', cat: 'pk', youtubeId: 'KNvaWHgOBMw' },
+  { name: 'Express News', nameBn: 'এক্সপ্রেস নিউজ', cat: 'pk', youtubeId: 'KNvaWHgOBMw', liveChannel: 'UCTur7oM6mLL0rM2k0znuZpQ' },
   // v30: PTV News — verified 2026-12-03: oEmbed author "PTV News",
   // isLive:true, started 2026-11-15, one unbroken run (~438h), max 720p.
-  { name: 'PTV News', nameBn: 'পিটিভি নিউজ', cat: 'pk', youtubeId: '1VoA0qpXwTM' },
-  { name: 'Aaj Tak', nameBn: 'আজ তক', cat: 'in', youtubeId: 'Nq2wYlWFucg' },
-  { name: 'Al Jazeera English', nameBn: 'আল জাজিরা ইংলিশ', cat: 'intl', youtubeId: 'gCNeDWCI0vo' },
-  { name: 'DW News', nameBn: 'ডিডব্লিউ নিউজ', cat: 'intl', youtubeId: 'LuKwFajn37U' },
-  { name: 'TRT World', nameBn: 'টিআরটি ওয়ার্ল্ড', cat: 'intl', youtubeId: 'inJSphFFhaw' },
-  { name: 'Sky News', nameBn: 'স্কাই নিউজ', cat: 'intl', youtubeId: '53SxFKpbKDE' },
-  { name: 'ABC News Australia', nameBn: 'এবিসি নিউজ অস্ট্রেলিয়া', cat: 'intl', youtubeId: 'vOTiJkg1voo' },
-  { name: 'Euronews English', nameBn: 'ইউরোনিউজ ইংলিশ', cat: 'intl', youtubeId: 'pykpO5kQJ98' },
-  { name: 'NHK WORLD-JAPAN', nameBn: 'এনএইচকে ওয়ার্ল্ড-জাপান', cat: 'intl', youtubeId: 'IimtbuqYIE8' },
-  { name: 'CNA', nameBn: 'সিএনএ', cat: 'intl', youtubeId: '-PWMxjBgr0k' },
-  { name: 'FRANCE 24 English', nameBn: 'ফ্রান্স ২৪ ইংলিশ', cat: 'intl', youtubeId: 'HvZt-nh9sGg' },
-  { name: 'Makkah Live', nameBn: 'মক্কা লাইভ', cat: 'rel', youtubeId: 'IsJTAdC3-Jw' },
-  { name: 'Madinah Live', nameBn: 'মদিনা লাইভ', cat: 'rel', youtubeId: '10aUPlTW8wQ' },
+  { name: 'PTV News', nameBn: 'পিটিভি নিউজ', cat: 'pk', youtubeId: '1VoA0qpXwTM', liveChannel: 'UC5RvV_LtR1dxPCVFGw6dxXA' },
+  { name: 'Aaj Tak', nameBn: 'আজ তক', cat: 'in', youtubeId: 'Nq2wYlWFucg', liveChannel: 'UCt4t-jeY85JegMlZ-E5UWtA' },
+  { name: 'Al Jazeera English', nameBn: 'আল জাজিরা ইংলিশ', cat: 'intl', youtubeId: 'gCNeDWCI0vo', liveChannel: 'UCNye-wNBqNL5ZzHSJj3l8Bg' },
+  { name: 'DW News', nameBn: 'ডিডব্লিউ নিউজ', cat: 'intl', youtubeId: 'LuKwFajn37U', liveChannel: 'UCknLrEdhRCp1aegoMqRaCZg' },
+  { name: 'TRT World', nameBn: 'টিআরটি ওয়ার্ল্ড', cat: 'intl', youtubeId: 'inJSphFFhaw', liveChannel: 'UC7fWeaHhqgM4Ry-RMpM2YYw' },
+  { name: 'Sky News', nameBn: 'স্কাই নিউজ', cat: 'intl', youtubeId: '53SxFKpbKDE', liveChannel: 'UCoMdktPbSTixAyNGwb-UYkQ' },
+  { name: 'ABC News Australia', nameBn: 'এবিসি নিউজ অস্ট্রেলিয়া', cat: 'intl', youtubeId: 'vOTiJkg1voo', liveChannel: 'UCVgO39Bk5sMo66-6o6Spn6Q' },
+  // v32: back as a channel-embed — ABC News US rotates a new live ID
+  // daily, so no stored video ID can stay valid; the channel-embed
+  // always serves the current live. Verified from @ABCNews.
+  { name: 'ABC News Live', nameBn: 'এবিসি নিউজ লাইভ', cat: 'intl', liveChannel: 'UCBi2mrWuNuyYy4gbM6fU18Q' },
+  { name: 'Euronews English', nameBn: 'ইউরোনিউজ ইংলিশ', cat: 'intl', youtubeId: 'pykpO5kQJ98', liveChannel: 'UCSrZ3UV4jOidv8ppoVuvW9Q' },
+  { name: 'NHK WORLD-JAPAN', nameBn: 'এনএইচকে ওয়ার্ল্ড-জাপান', cat: 'intl', youtubeId: 'IimtbuqYIE8', liveChannel: 'UCSPEjw8F2nQDtmUKPFNF7_A' },
+  { name: 'CNA', nameBn: 'সিএনএ', cat: 'intl', youtubeId: '-PWMxjBgr0k', liveChannel: 'UC83jt4dlz1Gjl58fzQrrKZg' },
+  { name: 'FRANCE 24 English', nameBn: 'ফ্রান্স ২৪ ইংলিশ', cat: 'intl', youtubeId: 'HvZt-nh9sGg', liveChannel: 'UCQfwfsi5VrQ8yKZ-UWmAEFg' },
+  { name: 'Makkah Live', nameBn: 'মক্কা লাইভ', cat: 'rel', youtubeId: 'IsJTAdC3-Jw', liveChannel: 'UCos52azQNBgW63_9uDJoPDA' },
+  { name: 'Madinah Live', nameBn: 'মদিনা লাইভ', cat: 'rel', youtubeId: '10aUPlTW8wQ', liveChannel: 'UCROKYPep-UuODNwyipe6JMw' },
   { name: 'Madani Channel Bangla', nameBn: 'মাদানী চ্যানেল বাংলা', cat: 'rel', hlsUrl: 'https://streaming.madanichannel.tv/static/streaming-playlists/hls/d3e49b76-ac06-4689-a641-9200445b647f/master.m3u8' },
-  { name: 'Al Jazeera Arabic', nameBn: 'আল জাজিরা আরবি', cat: 'intl', youtubeId: 'bNyUyrR0PHo' },
-  // v30: Al Jazeera Mubasher REMOVED — stored ID Lwbp9WfLslc is dead
-  // (unplayable, ended 2026-01-31) and @aljazeeramubasher has no live
-  // stream right now. v32 will re-add it as a channel-embed.
-  { name: 'Bloomberg TV', nameBn: 'ব্লুমবার্গ টিভি', cat: 'intl', youtubeId: 'QB5BNdBFujE' },
-  { name: 'CGTN', nameBn: 'সিজিটিএন', cat: 'intl', youtubeId: '0i7n3r01L2U' },
-  { name: 'CGTN Europe', nameBn: 'সিজিটিএন ইউরোপ', cat: 'intl', youtubeId: '8aw1QnkbgRU' },
-  { name: 'Sky News Arabia', nameBn: 'স্কাই নিউজ আরবিয়া', cat: 'intl', youtubeId: 'ppgTP8xQQsM' },
-  { name: 'Africanews', nameBn: 'আফ্রিকানিউজ', cat: 'intl', youtubeId: 'NQjabLGdP5g' },
-  { name: 'CNN Headlines', nameBn: 'সিএনএন হেডলাইনস', cat: 'intl', youtubeId: 'GotlA1KKWoo' },
-  // v30: ABC News Live REMOVED — stored ID gN0PZCe-kwQ is dead (unplayable,
-  // ended 2024-05-21). ABC News US rotates a new live ID daily, so no
-  // stable 24/7 ID exists to store; v32's channel-embed may bring it back.
+  { name: 'Al Jazeera Arabic', nameBn: 'আল জাজিরা আরবি', cat: 'intl', youtubeId: 'bNyUyrR0PHo', liveChannel: 'UCfiwzLy-8yKzIbsmZTzxDgw' },
+  // v32: back as a channel-embed — no live right now; the embed plays
+  // whenever the channel goes live, and the videos button covers the
+  // not-live state. Channel ID verified from @aljazeeramubasher.
+  { name: 'Al Jazeera Mubasher', nameBn: 'আল জাজিরা মুবাশের', cat: 'intl', liveChannel: 'UCCv1Pd24oPErw5S7zJWltnQ' },
+  // v30: Al Jazeera Mubasher was removed (stored ID Lwbp9WfLslc dead,
+  // ended 2026-01-31); v32 re-added it below as a channel-embed.
+  { name: 'Bloomberg TV', nameBn: 'ব্লুমবার্গ টিভি', cat: 'intl', youtubeId: 'QB5BNdBFujE', liveChannel: 'UCIALMKvObZNtJ6AmdCLP7Lg' },
+  { name: 'CGTN', nameBn: 'সিজিটিএন', cat: 'intl', youtubeId: '0i7n3r01L2U', liveChannel: 'UCgrNz-aDmcr2uuto8_DL2jg' },
+  { name: 'CGTN Europe', nameBn: 'সিজিটিএন ইউরোপ', cat: 'intl', youtubeId: '8aw1QnkbgRU', liveChannel: 'UCj0TppyxzQWm9JbMg3CP8Rg' },
+  { name: 'Sky News Arabia', nameBn: 'স্কাই নিউজ আরবিয়া', cat: 'intl', youtubeId: 'ppgTP8xQQsM', liveChannel: 'UCIJXOvggjKtCagMfxvcCzAA' },
+  { name: 'Africanews', nameBn: 'আফ্রিকানিউজ', cat: 'intl', youtubeId: 'NQjabLGdP5g', liveChannel: 'UC1_E8NeF5QHY2dtdLRBCCLA' },
+  { name: 'CNN Headlines', nameBn: 'সিএনএন হেডলাইনস', cat: 'intl', youtubeId: 'GotlA1KKWoo', liveChannel: 'UCupvZG-5ko_eiXAupbDfxWw' },
+  // v30: ABC News Live was removed (stored ID gN0PZCe-kwQ dead, ended
+  // 2024-05-21); v32 re-added it below as a channel-embed.
   { name: 'Al Arabiya', nameBn: 'আল আরাবিয়া', cat: 'intl', hlsUrl: 'https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8' },
   { name: 'Al Hadath', nameBn: 'আল হাদাথ', cat: 'intl', hlsUrl: 'https://live.alarabiya.net/alarabiapublish/alhadath.smil/playlist.m3u8' },
   { name: 'Al Arabiya Business', nameBn: 'আল আরাবিয়া বিজনেস', cat: 'intl', hlsUrl: 'https://live.alarabiya.net/alarabiapublish/aswaaq.smil/playlist.m3u8' },
   { name: 'Al Arabiya Programs', nameBn: 'আল আরাবিয়া প্রোগ্রামস', cat: 'intl', hlsUrl: 'https://live.alarabiya.net/alarabiapublish/aaprograms.smil/playlist.m3u8' },
   // v30: Al Arabiya English — verified 2026-12-03: oEmbed author
-  // "Al Arabiya English", isLive:true, no end, max 1080p. Fresh stream
-  // (started 2026-12-03 16:14 UTC) — v32 converts it to a channel-embed.
-  { name: 'Al Arabiya English', nameBn: 'আল আরাবিয়া ইংলিশ', cat: 'intl', youtubeId: 'myaZvuxuNV4' },
-  { name: 'India Today', nameBn: 'ইন্ডিয়া টুডে', cat: 'in', youtubeId: 'sYZtOFzM78M' },
-  { name: 'Dunya News', nameBn: 'দুনিয়া নিউজ', cat: 'pk', youtubeId: 'MNBVAYMxFhI' },
-  // v30: Express Entertainment, Deepto TV, ATN Bangla and Zee TV REMOVED —
-  // their stored IDs are recordings, not live streams (each has an
-  // endTimestamp and isLive:false: Express wzp8iOgKgJw ended 2026-04-13,
-  // Deepto LeJNTq72wao ended 2026-11-07, ATN Bangla 1Up0KmnCdks ended
-  // 2025-05-06, Zee TV FzagbDutV5o ended 2024-08-26) and none of their
-  // channels has a live stream right now. v32 will re-add the ones it
-  // can resolve as channel-embeds.
+  // "Al Arabiya English", isLive:true, no end, max 1080p. v32 converted
+  // it to a channel-embed.
+  { name: 'Al Arabiya English', nameBn: 'আল আরাবিয়া ইংলিশ', cat: 'intl', youtubeId: 'myaZvuxuNV4', liveChannel: 'UCIZJ9a6P_nxCFJTmL0gh_IQ' },
+  { name: 'India Today', nameBn: 'ইন্ডিয়া টুডে', cat: 'in', youtubeId: 'sYZtOFzM78M', liveChannel: 'UCYPvAwZP8pZhSMW8qs7cVCw' },
+  { name: 'Dunya News', nameBn: 'দুনিয়া নিউজ', cat: 'pk', youtubeId: 'MNBVAYMxFhI', liveChannel: 'UCnMBV5Iw4WqKILKue1nP6Hg' },
+  // v30: Express Entertainment, Deepto TV, ATN Bangla and Zee TV were
+  // removed (stored IDs were recordings, not live: Express ended
+  // 2026-04-13, Deepto 2026-11-07, ATN Bangla 2025-05-06, Zee TV
+  // 2024-08-26); v32 re-added them as channel-embeds.
+  // v32: back as channel-embeds — their stored IDs were recordings,
+  // not live streams, and neither channel has a live stream right now.
+  // IDs verified from @ExpressEntertainment / @ZeeTV.
+  { name: 'Express Entertainment', nameBn: 'এক্সপ্রেস এন্টারটেইনমেন্ট', cat: 'ent', liveChannel: 'UCU1r97baEf3JJI5fY6NtMpA' },
+  { name: 'Zee TV', nameBn: 'জি টিভি', cat: 'ent', liveChannel: 'UCppHT7SZKKvar4Oc9J4oljQ' },
   { name: 'Sony SAB', nameBn: 'সনি স্যাব', cat: 'ent', liveChannel: 'UC6-F5tO8uklgE9Zy8IvbdFw' },
-  { name: 'Lofi Girl', nameBn: 'লোফি গার্ল', cat: 'music', youtubeId: '4t4AQ15yj1M' },
-  { name: 'Chillhop Music', nameBn: 'চিলহপ মিউজিক', cat: 'music', youtubeId: 'i6WzngxTnBA' },
-  { name: 'Masha and the Bear', nameBn: 'মাশা অ্যান্ড দ্য বিয়ার', cat: 'kids', youtubeId: 'hNFz5B0p8x0' }
+  { name: 'Lofi Girl', nameBn: 'লোফি গার্ল', cat: 'music', youtubeId: '4t4AQ15yj1M', liveChannel: 'UCSJ4gkVC6NrvII8umztf0Ow' },
+  { name: 'Chillhop Music', nameBn: 'চিলহপ মিউজিক', cat: 'music', youtubeId: 'i6WzngxTnBA', liveChannel: 'UCOxqgCwgOqC2lMqC5PYz_Dg' },
+  { name: 'Masha and the Bear', nameBn: 'মাশা অ্যান্ড দ্য বিয়ার', cat: 'kids', youtubeId: 'hNFz5B0p8x0', liveChannel: 'UCu59yAFE8fM0sVNTipR4edw' }
 ];
 /* v27: Bangladeshi channels with an official YouTube channel but NO 24/7
    live stream — link-outs only. Tapping opens the channel's YouTube page
@@ -668,13 +685,11 @@ const LIVE_CHANNELS = [
    redirect lands on /ChannelNineBD.Official = 404) — skipped, needs
    re-verification before it can be linked.
    v30: Gazi TV (GTV) PROMOTED to LIVE_CHANNELS (live simulcast found
-   2026-12-03). BanglaVision DEMOTED here — its v27 ID IzjQdfC4Jbk was
-   only a 29-minute evening news bulletin (ended 2026-12-03 14:18 UTC),
-   not a 24/7 stream; @banglavisionlive has no live stream right now. */
+   2026-12-03). v32: BanglaVision promoted back to LIVE_CHANNELS as a
+   channel-embed (its v27 ID was only a 29-minute bulletin). */
 const LIVE_LINKOUTS = [
   { name: 'Boishakhi TV', nameBn: 'বৈশাখী টিভি', cat: 'bd', url: 'https://www.youtube.com/@boishakhitvbd' },
   { name: 'Maasranga TV', nameBn: 'মাছরাঙা টিভি', cat: 'bd', url: 'https://www.youtube.com/@maasrangatvofficial' },
-  { name: 'BanglaVision', nameBn: 'বাংলাভিশন', cat: 'bd', url: 'https://www.youtube.com/@banglavisionlive' },
   { name: 'BTV', nameBn: 'বিটিভি', cat: 'bd', url: 'https://www.youtube.com/@bangladeshtelevision-btv' },
   { name: 'Mohona TV', nameBn: 'মোহনা টিভি', cat: 'bd', url: 'https://www.youtube.com/@mohonatvltd' },
   { name: 'SA TV', nameBn: 'এসএ টিভি', cat: 'bd', url: 'https://www.youtube.com/satvbd' },
@@ -694,9 +709,12 @@ function customChannels() { return S.customChannels || []; }
 function liveListNow() { return [...LIVE_CHANNELS, ...customChannels()].filter(ch => S.liveCat === 'all' || ch.cat === S.liveCat); }
 function liveItemFor(ch) {
   if (ch.hlsUrl) return { id: 'live-hls-' + ch.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), name: ch.name + ' — ' + t('live'), videoUrl: ch.hlsUrl };
-  // Channel-based live embed (v23): Sony SAB has no stable live video ID —
-  // its live stream is only addressable via live_stream?channel=<channelId>.
-  if (ch.liveChannel) return { id: 'live-ch-' + ch.liveChannel, name: ch.name + ' — ' + t('live'), liveChannel: ch.liveChannel };
+  // Channel-based live embed (v23/v32): every YouTube channel now carries
+  // its channel ID (liveChannel) — the embed serves the channel's CURRENT
+  // live stream, so a finished live never leaves a dead stored video ID.
+  // The stored youtubeId rides along as the fallback if the channel
+  // embed itself fails to load (see playYoutube).
+  if (ch.liveChannel) return { id: 'live-ch-' + ch.liveChannel, name: ch.name + ' — ' + t('live'), liveChannel: ch.liveChannel, youtubeId: ch.youtubeId || '' };
   return { id: 'live-' + ch.youtubeId, name: ch.name + ' — ' + t('live'), youtubeId: ch.youtubeId };
 }
 function switchToLiveChannel(idx) {
@@ -1008,7 +1026,7 @@ function setTab(tab) {
    all: the only failure UI is #playerNotice, a small bar in normal
    flow BELOW the video area (it can never cover the video), shown only
    after a genuine playback failure. */
-const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0 };
+const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0 };
 const video = () => $('#playerVideo');
 function destroyHls() { if (P.hls) { try { P.hls.destroy(); } catch (e) {} P.hls = null; } }
 /* v23: hls.js (624KB) is no longer parsed on every visit — it loads on
@@ -1038,6 +1056,7 @@ function stopPlayer() {
   // fires an async <video> error event.
   v.removeAttribute('src');
   if (P.subTrack) { P.subTrack.remove(); P.subTrack = null; }
+  destroyYtPlayer();
   if (P.ytFrame) { P.ytFrame.remove(); P.ytFrame = null; }
   clearTimeout(P.ytTimer); P.ytTimer = null;
   $('#playerControls').style.display = ''; // playYoutube hides these; restore for MP4 playback
@@ -1073,6 +1092,7 @@ async function openPlayer(item, opts) {
   destroyHls(); // a previous HLS stream must not keep fetching under the new player
   // Channel switching (v21): a previous YouTube frame must not stay on top
   // of the new stream (YouTube -> HLS/MP4), and vice versa.
+  destroyYtPlayer();
   if (P.ytFrame) { P.ytFrame.remove(); P.ytFrame = null; }
   // Live channel switching state (v21): null for VOD movies / MP4 titles —
   // the switcher buttons only appear for live channels.
@@ -1085,8 +1105,14 @@ async function openPlayer(item, opts) {
     $('#ctrlChList').setAttribute('aria-label', t('channels'));
   }
   $('#playerMenu').hidden = true; P.menuKind = null;
-  P.item = item; P.epIndex = opts.episodeIndex || 0; P.retried = false; P.stallStart = null; P.candIdx = 0;
+  P.item = item; P.epIndex = opts.episodeIndex || 0; P.retried = false; P.stallStart = null; P.candIdx = 0; P.ytReloadedOnce = false; P.ytFellBack = false;
   const epItem = currentEpItem();
+  // Channel videos (v32): for live channels, a videos button in the top
+  // bar opens the channel's YouTube videos page — so the user can watch
+  // everything on the channel even when it is not live right now.
+  const vidsUrl = videosUrlFor(epItem);
+  const vb = $('#ctrlChVideos');
+  if (isLive && vidsUrl) { vb.hidden = false; vb.setAttribute('aria-label', t('watchVideos')); vb.onclick = () => window.open(vidsUrl, '_blank', 'noopener'); } else vb.hidden = true;
   $('#playerTitle').textContent = epItem.name;
   hideNotice();
   $('#playerLoading').style.display = '';
@@ -1120,6 +1146,7 @@ function playYoutube(epItem) {
   const wrap = $('#playerWrap');
   if (P.ytFrame) P.ytFrame.remove();
   P.ytFrame = null;
+  destroyYtPlayer();
   // The MP4 watchdog must never run under a YouTube frame.
   clearInterval(P.watchTimer); P.watchTimer = null;
   clearTimeout(P.ytTimer); P.ytTimer = null;
@@ -1136,13 +1163,19 @@ function playYoutube(epItem) {
   // youtube-nocookie + unsafe-url referrer: a plain embed fails with
   // Error 153 in sandboxed in-app frames unless the page URL is sent
   // as the Referer (proven on the private site, 2026-12-01).
-  // Channel-based live embed (v23): some channels (Sony SAB) have no
-  // stable live video ID — their live stream is only addressable via
-  // live_stream?channel=<channelId>. Same nocookie host, so the CSP
-  // and the Error 153 fix are untouched.
-  const ytSrc = epItem.liveChannel
-    ? 'https://www.youtube-nocookie.com/embed/live_stream?channel=' + encodeURIComponent(epItem.liveChannel) + '&autoplay=1&playsinline=1'
-    : 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(epItem.youtubeId) + '?autoplay=1&rel=0&playsinline=1';
+  // Channel-based live embed (v23/v32): every live channel now carries
+  // its channel ID — live_stream?channel=<channelId> serves the
+  // channel's CURRENT live stream, so a finished live never leaves a
+  // dead stored video ID. Same nocookie host, so the CSP and the
+  // Error 153 fix are untouched. enablejsapi + origin let the IFrame
+  // API watch for the live ENDING (v32 auto-reload); the stored video
+  // ID stays as the fallback if the channel embed fails to load.
+  const ytSrcChannel = epItem.liveChannel
+    ? 'https://www.youtube-nocookie.com/embed/live_stream?channel=' + encodeURIComponent(epItem.liveChannel) + '&autoplay=1&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin)
+    : null;
+  const ytSrcVideo = epItem.youtubeId
+    ? 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(epItem.youtubeId) + '?autoplay=1&rel=0&playsinline=1'
+    : null;
   // v31 — resilient YouTube loading. Root causes found 2026-12-03: the
   // old code set the iframe src at creation (before the load listener
   // was attached) and then left the site spinner up for 60s with no
@@ -1157,16 +1190,21 @@ function playYoutube(epItem) {
   // (Retry / Open on YouTube) instead of a black screen. No error
   // overlay over the video — the notice bar stays below it, as in v20.
   let tried = 0;
-  const loadYt = () => {
+  const loadYt = (useChannel) => {
+    destroyYtPlayer();
     if (P.ytFrame) { P.ytFrame.remove(); P.ytFrame = null; }
     const fr = h('iframe', { allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture', allowfullscreen: 'true', title: epItem.name });
+    fr.id = 'ytPlayerFrame';
     fr.setAttribute('referrerpolicy', 'unsafe-url');
     fr.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2';
     let settled = false;
-    const done = () => { if (settled) return; settled = true; clearTimeout(P.ytTimer); P.ytTimer = null; $('#playerLoading').style.display = 'none'; };
+    const done = () => { if (settled) return; settled = true; clearTimeout(P.ytTimer); P.ytTimer = null; $('#playerLoading').style.display = 'none'; if (useChannel && P.liveList) watchYtEnded(); };
     const onYtFail = () => {
       if (settled) return;
-      if (tried < 1) { tried++; loadYt(); return; }
+      if (tried < 1) { tried++; loadYt(useChannel); return; }
+      // Channel embed failed outright — fall back to the stored video ID
+      // once (v32); if that fails too, the notice bar appears.
+      if (useChannel && ytSrcVideo && !P.ytFellBack) { P.ytFellBack = true; tried = 0; loadYt(false); return; }
       clearTimeout(P.ytTimer); P.ytTimer = null;
       $('#playerLoading').style.display = 'none';
       showPlayerNotice(epItem);
@@ -1175,7 +1213,7 @@ function playYoutube(epItem) {
     fr.addEventListener('error', onYtFail);
     P.ytFrame = fr;
     wrap.append(fr);
-    fr.src = ytSrc; // set AFTER the listeners — no load-before-listen race
+    fr.src = useChannel ? ytSrcChannel : ytSrcVideo; // set AFTER the listeners — no load-before-listen race
     clearTimeout(P.ytTimer);
     P.ytTimer = setTimeout(() => {
       if (settled) return;
@@ -1186,7 +1224,63 @@ function playYoutube(epItem) {
       P.ytTimer = setTimeout(() => { if (!settled) onYtFail(); }, 15000);
     }, 12000);
   };
-  loadYt();
+  loadYt(!!ytSrcChannel);
+}
+/* v32 always-on: YouTube IFrame API — watch for a live stream ENDING so
+   the channel embed can reload once automatically. The API script loads
+   lazily (once per session, like the Cast SDK); if it fails to load, or
+   the API cannot attach to the nocookie frame, playback is unaffected —
+   there is simply no ended detection. CSP allows www.youtube.com in
+   script-src. Honest limit: without the API there is no cross-origin way
+   to know a live ended; YouTube renders its own ended/not-live screen
+   inside the frame, and the top-bar videos button is always there. */
+const YT_API_URL = 'https://www.youtube.com/iframe_api';
+let ytApiPromise = null;
+function ensureYtApi() {
+  if (ytApiPromise) return ytApiPromise;
+  ytApiPromise = new Promise((resolve) => {
+    if (window.YT && window.YT.Player) { resolve(true); return; }
+    let settled = false;
+    const done = (ok) => { if (settled) return; settled = true; resolve(ok); };
+    window.onYouTubeIframeAPIReady = () => done(true);
+    const s = document.createElement('script');
+    s.src = YT_API_URL; s.async = true;
+    s.onerror = () => done(false);
+    document.head.appendChild(s);
+    setTimeout(() => done(!!(window.YT && window.YT.Player)), 8000);
+  });
+  return ytApiPromise;
+}
+function destroyYtPlayer() {
+  if (P.ytPlayer) { try { P.ytPlayer.destroy(); } catch (e) {} P.ytPlayer = null; }
+}
+function videosUrlFor(epItem) {
+  const cid = epItem && (epItem.liveChannel || epItem.channelId);
+  return cid ? 'https://www.youtube.com/channel/' + encodeURIComponent(cid) + '/videos' : null;
+}
+async function watchYtEnded() {
+  if (!P.ytFrame || P.ytReloadedOnce) return;
+  const fr = P.ytFrame;
+  const ok = await ensureYtApi();
+  if (!ok || !window.YT || !window.YT.Player || P.ytFrame !== fr || $('#playerModal').hidden) return;
+  try {
+    destroyYtPlayer();
+    P.ytPlayer = new YT.Player(fr, {
+      events: {
+        onStateChange: (ev) => {
+          // ENDED (0): the live stream finished — reload the channel
+          // embed once so the channel's next live starts automatically.
+          const ended = (window.YT.PlayerState && window.YT.PlayerState.ENDED) || 0;
+          if (ev.data === ended && !P.ytReloadedOnce && !$('#playerModal').hidden) {
+            P.ytReloadedOnce = true;
+            toast(t('liveEndedReload'));
+            const it = currentEpItem();
+            if (it) playYoutube(it);
+          }
+        }
+      }
+    });
+  } catch (e) { /* API attach failed — playback continues without ended detection */ }
 }
 async function loadCandidate(idx, epItem) {
   epItem = epItem || currentEpItem();
@@ -1263,9 +1357,15 @@ function startWatchdog(epItem) {
 function showPlayerNotice(epItem) {
   const bar = $('#playerNotice');
   $('#playerLoading').style.display = 'none';
-  $('#playerNoticeText').textContent = t('loadError');
+  const it0 = epItem || currentEpItem();
+  // Both the channel embed and the stored video failed — the channel is
+  // almost certainly not live right now; say so and point at its videos.
+  $('#playerNoticeText').textContent = (it0 && it0.liveChannel && P.ytFellBack) ? t('notLive') : t('loadError');
+  const vb = $('#playerNoticeVideos');
+  const vu = videosUrlFor(it0);
+  if (vu) { vb.hidden = false; vb.onclick = () => window.open(vu, '_blank', 'noopener'); } else vb.hidden = true;
   $('#playerNoticeRetry').onclick = () => {
-    hideNotice(); P.retried = false;
+    hideNotice(); P.retried = false; P.ytFellBack = false; P.ytReloadedOnce = false;
     const it = epItem || currentEpItem();
     if (it && (it.youtubeId || it.liveChannel)) { playYoutube(it); return; }
     loadCandidate(0);
