@@ -128,7 +128,7 @@ const IDB = {
 };
 
 /* ---------------- URL allowlist & validation ---------------- */
-const VIDEO_HOSTS = ['archive.org', 'media.w3.org', 'vjs.zencdn.net', 'interactive-examples.mdn.mozilla.net', 'download.blender.org', 'streaming.madanichannel.tv', 'ekusheyserver.com'];
+const VIDEO_HOSTS = ['archive.org', 'media.w3.org', 'vjs.zencdn.net', 'interactive-examples.mdn.mozilla.net', 'download.blender.org', 'streaming.madanichannel.tv', 'ekusheyserver.com', 'live.alarabiya.net'];
 function isAllowedVideoUrl(u) {
   try {
     const url = new URL(u, location.href);
@@ -614,6 +614,10 @@ const LIVE_CHANNELS = [
   { name: 'Africanews', nameBn: 'আফ্রিকানিউজ', cat: 'intl', youtubeId: 'NQjabLGdP5g' },
   { name: 'CNN Headlines', nameBn: 'সিএনএন হেডলাইনস', cat: 'intl', youtubeId: 'GotlA1KKWoo' },
   { name: 'ABC News Live', nameBn: 'এবিসি নিউজ লাইভ', cat: 'intl', youtubeId: 'gN0PZCe-kwQ' },
+  { name: 'Al Arabiya', nameBn: 'আল আরাবিয়া', cat: 'intl', hlsUrl: 'https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8' },
+  { name: 'Al Hadath', nameBn: 'আল হাদাথ', cat: 'intl', hlsUrl: 'https://live.alarabiya.net/alarabiapublish/alhadath.smil/playlist.m3u8' },
+  { name: 'Al Arabiya Business', nameBn: 'আল আরাবিয়া বিজনেস', cat: 'intl', hlsUrl: 'https://live.alarabiya.net/alarabiapublish/aswaaq.smil/playlist.m3u8' },
+  { name: 'Al Arabiya Programs', nameBn: 'আল আরাবিয়া প্রোগ্রামস', cat: 'intl', hlsUrl: 'https://live.alarabiya.net/alarabiapublish/aaprograms.smil/playlist.m3u8' },
   { name: 'India Today', nameBn: 'ইন্ডিয়া টুডে', cat: 'in', youtubeId: 'sYZtOFzM78M' },
   { name: 'Dunya News', nameBn: 'দুনিয়া নিউজ', cat: 'pk', youtubeId: 'MNBVAYMxFhI' },
   { name: 'Express Entertainment', nameBn: 'এক্সপ্রেস এন্টারটেইনমেন্ট', cat: 'ent', youtubeId: 'wzp8iOgKgJw' },
