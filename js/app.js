@@ -585,23 +585,30 @@ const LIVE_CHANNELS = [
   // v30: Gazi TV (GTV) promoted from link-out — verified 2026-12-03:
   // @gtvnewsupdate/live serves a live simulcast (oEmbed author "GTV News",
   // isLive:true, no end, max 1080p). v32 converted it to a channel-embed.
+  // v33: its live ended 2026-12-03 22:58 +06 (audit); the embed follows
+  // the next live automatically — kept (daily live habit).
   { name: 'Gazi TV (GTV)', nameBn: 'গাজী টিভি', cat: 'bd', youtubeId: '1j-JNE4I1Do', liveChannel: 'UCjIi0uZg4h5Ar8gvLDTrGwA' },
   { name: 'EKHON TV', nameBn: 'এখন টিভি', cat: 'bd', youtubeId: 'VfTpNyBbvEQ', liveChannel: 'UCWVqdPTigfQ-cSNwG7O9MeA' },
   { name: 'NTV', nameBn: 'এনটিভি', cat: 'bd', youtubeId: 'bzkwxuW8Z4k', liveChannel: 'UC0V3IJCnr6ZNjB9t_GLhFFA' },
   { name: 'RTV', nameBn: 'আরটিভি', cat: 'bd', youtubeId: '5hN3Y1bje-c', liveChannel: 'UCR0hSGudjeZfnGL3uodU9Sw' },
-  // v32: back as channel-embeds — their stored IDs were recordings,
-  // not live streams, and neither channel has a live stream right now.
-  // The embed plays whenever they go live; the videos button covers
-  // the not-live state. IDs verified from @DeeptoTV / @ATNBangla.
-  { name: 'Deepto TV', nameBn: 'দীপ্ত টিভি', cat: 'bd', liveChannel: 'UC-xwwLWkh1Ypt90iJ7BvBew' },
-  { name: 'ATN Bangla', nameBn: 'এটিএন বাংলা', cat: 'bd', liveChannel: 'UCVg8WjB-6bgtcYmrl1hj_Fg' },
+  // v33: SA TV + T Sports promoted from link-outs — both live right
+  // now (oEmbed official author + isLive:true, 2026-12-03); Gaan Bangla
+  // TV also live now (6th anniversary celebration, author
+  // "Gaan Bangla TV", embedding allowed).
+  { name: 'SA TV', nameBn: 'এসএ টিভি', cat: 'bd', youtubeId: 'y_6UzaR5YVQ', liveChannel: 'UCl13d2BTcnn_wQmlpWV_Ctw' },
+  { name: 'T Sports', nameBn: 'টি স্পোর্টস', cat: 'bd', youtubeId: 'ts85oOr1dxg', liveChannel: 'UC2t9imwIR7xlDfma3CmRKJQ' },
+  { name: 'Gaan Bangla TV', nameBn: 'গান বাংলা টিভি', cat: 'music', youtubeId: '_YoxPipzNkc', liveChannel: 'UCQE1lrNtxcz0Na4F0afHrPw' },
+  // v33: Deepto TV + ATN Bangla DELETED — no live stream in weeks/months
+  // (Deepto last live 2026-11-07, ATN Bangla 2025-05-06); the
+  // channel-embed only ever showed "not live". Deleted per the
+  // user's rule: keep it only if the fix makes it play.
   // v32: promoted back from link-outs as a channel-embed — its v27 ID
   // was only a 29-minute bulletin, not 24/7; the embed plays the
   // channel's live whenever it is on. Verified from @banglavisionlive.
   { name: 'BanglaVision', nameBn: 'বাংলাভিশন', cat: 'bd', liveChannel: 'UCAIEufoszs1J38-pKECORRg' },
   { name: 'Ekushey TV', nameBn: 'একুশে টিভি', cat: 'bd', hlsUrl: 'https://ekusheyserver.com/etvlivesn.m3u8' },
   { name: 'ARY Digital', nameBn: 'এআরওয়াই ডিজিটাল', cat: 'pk', youtubeId: '1k5dM9-_DyA', liveChannel: 'UC4JCksJF76g_MdzPVBJoC3Q' },
-  { name: 'ARY News', nameBn: 'এআরওয়াই নিউজ', cat: 'pk', youtubeId: '5FW9ZVMR_7M', liveChannel: 'UCMmpLL2ucRHAXbNHiCPyIyg' },
+  { name: 'ARY News', nameBn: 'এআরওয়াই নিউজ', cat: 'pk', youtubeId: 'anwnMxx47II', liveChannel: 'UCMmpLL2ucRHAXbNHiCPyIyg' },
   // v30: Geo News ID refreshed — old O3DPVlynUM0 is dead ("This live stream
   // recording is not available"); new t3fvgmDDmdc verified 2026-12-03:
   // oEmbed author "Geo News", isLive:true, started 2026-06-23, one
@@ -617,36 +624,33 @@ const LIVE_CHANNELS = [
   // v30: PTV News — verified 2026-12-03: oEmbed author "PTV News",
   // isLive:true, started 2026-11-15, one unbroken run (~438h), max 720p.
   { name: 'PTV News', nameBn: 'পিটিভি নিউজ', cat: 'pk', youtubeId: '1VoA0qpXwTM', liveChannel: 'UC5RvV_LtR1dxPCVFGw6dxXA' },
-  { name: 'Aaj Tak', nameBn: 'আজ তক', cat: 'in', youtubeId: 'Nq2wYlWFucg', liveChannel: 'UCt4t-jeY85JegMlZ-E5UWtA' },
+  { name: 'Aaj Tak', nameBn: 'আজ তক', cat: 'in', youtubeId: 'X8i_ADeFn_k', liveChannel: 'UCt4t-jeY85JegMlZ-E5UWtA' },
   { name: 'Al Jazeera English', nameBn: 'আল জাজিরা ইংলিশ', cat: 'intl', youtubeId: 'gCNeDWCI0vo', liveChannel: 'UCNye-wNBqNL5ZzHSJj3l8Bg' },
   { name: 'DW News', nameBn: 'ডিডব্লিউ নিউজ', cat: 'intl', youtubeId: 'LuKwFajn37U', liveChannel: 'UCknLrEdhRCp1aegoMqRaCZg' },
   { name: 'TRT World', nameBn: 'টিআরটি ওয়ার্ল্ড', cat: 'intl', youtubeId: 'inJSphFFhaw', liveChannel: 'UC7fWeaHhqgM4Ry-RMpM2YYw' },
-  { name: 'Sky News', nameBn: 'স্কাই নিউজ', cat: 'intl', youtubeId: '53SxFKpbKDE', liveChannel: 'UCoMdktPbSTixAyNGwb-UYkQ' },
+  { name: 'Sky News', nameBn: 'স্কাই নিউজ', cat: 'intl', youtubeId: 'h3O68VWGVV8', liveChannel: 'UCoMdktPbSTixAyNGwb-UYkQ' },
   { name: 'ABC News Australia', nameBn: 'এবিসি নিউজ অস্ট্রেলিয়া', cat: 'intl', youtubeId: 'vOTiJkg1voo', liveChannel: 'UCVgO39Bk5sMo66-6o6Spn6Q' },
   // v32: back as a channel-embed — ABC News US rotates a new live ID
   // daily, so no stored video ID can stay valid; the channel-embed
   // always serves the current live. Verified from @ABCNews.
-  { name: 'ABC News Live', nameBn: 'এবিসি নিউজ লাইভ', cat: 'intl', liveChannel: 'UCBi2mrWuNuyYy4gbM6fU18Q' },
-  { name: 'Euronews English', nameBn: 'ইউরোনিউজ ইংলিশ', cat: 'intl', youtubeId: 'pykpO5kQJ98', liveChannel: 'UCSrZ3UV4jOidv8ppoVuvW9Q' },
+  { name: 'ABC News Live', nameBn: 'এবিসি নিউজ লাইভ', cat: 'intl', youtubeId: 'mTfzYmGyvR4', liveChannel: 'UCBi2mrWuNuyYy4gbM6fU18Q' },
+  { name: 'Euronews English', nameBn: 'ইউরোনিউজ ইংলিশ', cat: 'intl', youtubeId: 'Xj13F9cOkVI', liveChannel: 'UCSrZ3UV4jOidv8ppoVuvW9Q' },
   { name: 'NHK WORLD-JAPAN', nameBn: 'এনএইচকে ওয়ার্ল্ড-জাপান', cat: 'intl', youtubeId: 'IimtbuqYIE8', liveChannel: 'UCSPEjw8F2nQDtmUKPFNF7_A' },
   { name: 'CNA', nameBn: 'সিএনএ', cat: 'intl', youtubeId: '-PWMxjBgr0k', liveChannel: 'UC83jt4dlz1Gjl58fzQrrKZg' },
   { name: 'FRANCE 24 English', nameBn: 'ফ্রান্স ২৪ ইংলিশ', cat: 'intl', youtubeId: 'HvZt-nh9sGg', liveChannel: 'UCQfwfsi5VrQ8yKZ-UWmAEFg' },
   { name: 'Makkah Live', nameBn: 'মক্কা লাইভ', cat: 'rel', youtubeId: 'IsJTAdC3-Jw', liveChannel: 'UCos52azQNBgW63_9uDJoPDA' },
   { name: 'Madinah Live', nameBn: 'মদিনা লাইভ', cat: 'rel', youtubeId: '10aUPlTW8wQ', liveChannel: 'UCROKYPep-UuODNwyipe6JMw' },
   { name: 'Madani Channel Bangla', nameBn: 'মাদানী চ্যানেল বাংলা', cat: 'rel', hlsUrl: 'https://streaming.madanichannel.tv/static/streaming-playlists/hls/d3e49b76-ac06-4689-a641-9200445b647f/master.m3u8' },
-  { name: 'Al Jazeera Arabic', nameBn: 'আল জাজিরা আরবি', cat: 'intl', youtubeId: 'bNyUyrR0PHo', liveChannel: 'UCfiwzLy-8yKzIbsmZTzxDgw' },
-  // v32: back as a channel-embed — no live right now; the embed plays
-  // whenever the channel goes live, and the videos button covers the
-  // not-live state. Channel ID verified from @aljazeeramubasher.
-  { name: 'Al Jazeera Mubasher', nameBn: 'আল জাজিরা মুবাশের', cat: 'intl', liveChannel: 'UCCv1Pd24oPErw5S7zJWltnQ' },
-  // v30: Al Jazeera Mubasher was removed (stored ID Lwbp9WfLslc dead,
-  // ended 2026-01-31); v32 re-added it below as a channel-embed.
+  { name: 'Al Jazeera Arabic', nameBn: 'আল জাজিরা আরবি', cat: 'intl', youtubeId: 'FelGGahCbS8', liveChannel: 'UCfiwzLy-8yKzIbsmZTzxDgw' },
+  // v33: Al Jazeera Mubasher DELETED — no live stream since 2026-01-31
+  // (v30 + v33 audits agree); its streams tab top item is not even a
+  // live video. Deleted per the user's rule.
   { name: 'Bloomberg TV', nameBn: 'ব্লুমবার্গ টিভি', cat: 'intl', youtubeId: 'QB5BNdBFujE', liveChannel: 'UCIALMKvObZNtJ6AmdCLP7Lg' },
   { name: 'CGTN', nameBn: 'সিজিটিএন', cat: 'intl', youtubeId: '0i7n3r01L2U', liveChannel: 'UCgrNz-aDmcr2uuto8_DL2jg' },
-  { name: 'CGTN Europe', nameBn: 'সিজিটিএন ইউরোপ', cat: 'intl', youtubeId: '8aw1QnkbgRU', liveChannel: 'UCj0TppyxzQWm9JbMg3CP8Rg' },
+  { name: 'CGTN Europe', nameBn: 'সিজিটিএন ইউরোপ', cat: 'intl', youtubeId: 'YSQ9nx0BYNM', liveChannel: 'UCj0TppyxzQWm9JbMg3CP8Rg' },
   { name: 'Sky News Arabia', nameBn: 'স্কাই নিউজ আরবিয়া', cat: 'intl', youtubeId: 'ppgTP8xQQsM', liveChannel: 'UCIJXOvggjKtCagMfxvcCzAA' },
   { name: 'Africanews', nameBn: 'আফ্রিকানিউজ', cat: 'intl', youtubeId: 'NQjabLGdP5g', liveChannel: 'UC1_E8NeF5QHY2dtdLRBCCLA' },
-  { name: 'CNN Headlines', nameBn: 'সিএনএন হেডলাইনস', cat: 'intl', youtubeId: 'GotlA1KKWoo', liveChannel: 'UCupvZG-5ko_eiXAupbDfxWw' },
+  { name: 'CNN Headlines', nameBn: 'সিএনএন হেডলাইনস', cat: 'intl', youtubeId: 's8jwYhmjGI4', liveChannel: 'UCupvZG-5ko_eiXAupbDfxWw' },
   // v30: ABC News Live was removed (stored ID gN0PZCe-kwQ dead, ended
   // 2024-05-21); v32 re-added it below as a channel-embed.
   { name: 'Al Arabiya', nameBn: 'আল আরাবিয়া', cat: 'intl', hlsUrl: 'https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8' },
@@ -657,21 +661,24 @@ const LIVE_CHANNELS = [
   // "Al Arabiya English", isLive:true, no end, max 1080p. v32 converted
   // it to a channel-embed.
   { name: 'Al Arabiya English', nameBn: 'আল আরাবিয়া ইংলিশ', cat: 'intl', youtubeId: 'myaZvuxuNV4', liveChannel: 'UCIZJ9a6P_nxCFJTmL0gh_IQ' },
-  { name: 'India Today', nameBn: 'ইন্ডিয়া টুডে', cat: 'in', youtubeId: 'sYZtOFzM78M', liveChannel: 'UCYPvAwZP8pZhSMW8qs7cVCw' },
+  { name: 'India Today', nameBn: 'ইন্ডিয়া টুডে', cat: 'in', youtubeId: 'FQv0XKowp7E', liveChannel: 'UCYPvAwZP8pZhSMW8qs7cVCw' },
+  // v33: +5 Indian 24/7 news channels — all verified live 2026-12-03
+  // (oEmbed official author + isLive:true, started today). They fill
+  // the slots left by the deleted entertainment channels, so the list
+  // grows instead of shrinking.
+  { name: 'WION', nameBn: 'উইয়ন', cat: 'in', youtubeId: 'SB_RkEi82ak', liveChannel: 'UC_gUM8rL-Lrg6O3adPW9K1g' },
+  { name: 'NDTV 24x7', nameBn: 'এনডিটিভি ২৪x৭', cat: 'in', youtubeId: 'fAYkoS_r81M', liveChannel: 'UCZFMm1mMw0F81Z37aaEzTUA' },
+  { name: 'Republic TV', nameBn: 'রিপাবলিক টিভি', cat: 'in', youtubeId: 'N8Rw749J99Y', liveChannel: 'UCwqusr8YDwM-3mEYTDeJHzw' },
+  { name: 'ABP News', nameBn: 'এবিপি নিউজ', cat: 'in', youtubeId: 'zKDMRmtIdyg', liveChannel: 'UCRWFSbif-RFENbBrSiez1DA' },
+  { name: 'Times Now', nameBn: 'টাইমস নাউ', cat: 'in', youtubeId: 'XIH-emrqKc8', liveChannel: 'UC6RJ7-PaXg6TIH2BzZfTV7w' },
   { name: 'Dunya News', nameBn: 'দুনিয়া নিউজ', cat: 'pk', youtubeId: 'MNBVAYMxFhI', liveChannel: 'UCnMBV5Iw4WqKILKue1nP6Hg' },
-  // v30: Express Entertainment, Deepto TV, ATN Bangla and Zee TV were
-  // removed (stored IDs were recordings, not live: Express ended
-  // 2026-04-13, Deepto 2026-11-07, ATN Bangla 2025-05-06, Zee TV
-  // 2024-08-26); v32 re-added them as channel-embeds.
-  // v32: back as channel-embeds — their stored IDs were recordings,
-  // not live streams, and neither channel has a live stream right now.
-  // IDs verified from @ExpressEntertainment / @ZeeTV.
-  { name: 'Express Entertainment', nameBn: 'এক্সপ্রেস এন্টারটেইনমেন্ট', cat: 'ent', liveChannel: 'UCU1r97baEf3JJI5fY6NtMpA' },
-  { name: 'Zee TV', nameBn: 'জি টিভি', cat: 'ent', liveChannel: 'UCppHT7SZKKvar4Oc9J4oljQ' },
-  { name: 'Sony SAB', nameBn: 'সনি স্যাব', cat: 'ent', liveChannel: 'UC6-F5tO8uklgE9Zy8IvbdFw' },
+  // v33: Express Entertainment, Zee TV + Sony SAB DELETED — no live
+  // stream in months (Express last live 2026-04-13, Zee TV 2024-08-26,
+  // Sony SAB 2025-02-24 — a 2.5-minute test). The channel-embed only
+  // ever showed "not live". Deleted per the user's rule.
   { name: 'Lofi Girl', nameBn: 'লোফি গার্ল', cat: 'music', youtubeId: '4t4AQ15yj1M', liveChannel: 'UCSJ4gkVC6NrvII8umztf0Ow' },
   { name: 'Chillhop Music', nameBn: 'চিলহপ মিউজিক', cat: 'music', youtubeId: 'i6WzngxTnBA', liveChannel: 'UCOxqgCwgOqC2lMqC5PYz_Dg' },
-  { name: 'Masha and the Bear', nameBn: 'মাশা অ্যান্ড দ্য বিয়ার', cat: 'kids', youtubeId: 'hNFz5B0p8x0', liveChannel: 'UCu59yAFE8fM0sVNTipR4edw' }
+  { name: 'Masha and the Bear', nameBn: 'মাশা অ্যান্ড দ্য বিয়ার', cat: 'kids', youtubeId: 'zB8-73KNMA4', liveChannel: 'UCu59yAFE8fM0sVNTipR4edw' }
 ];
 /* v27: Bangladeshi channels with an official YouTube channel but NO 24/7
    live stream — link-outs only. Tapping opens the channel's YouTube page
@@ -686,20 +693,19 @@ const LIVE_CHANNELS = [
    re-verification before it can be linked.
    v30: Gazi TV (GTV) PROMOTED to LIVE_CHANNELS (live simulcast found
    2026-12-03). v32: BanglaVision promoted back to LIVE_CHANNELS as a
-   channel-embed (its v27 ID was only a 29-minute bulletin). */
+   channel-embed (its v27 ID was only a 29-minute bulletin). v33: SA TV,
+   T Sports + Gaan Bangla TV promoted to LIVE_CHANNELS (all live now);
+   6 dead channels deleted from LIVE_CHANNELS (see notes there). */
 const LIVE_LINKOUTS = [
   { name: 'Boishakhi TV', nameBn: 'বৈশাখী টিভি', cat: 'bd', url: 'https://www.youtube.com/@boishakhitvbd' },
   { name: 'Maasranga TV', nameBn: 'মাছরাঙা টিভি', cat: 'bd', url: 'https://www.youtube.com/@maasrangatvofficial' },
   { name: 'BTV', nameBn: 'বিটিভি', cat: 'bd', url: 'https://www.youtube.com/@bangladeshtelevision-btv' },
   { name: 'Mohona TV', nameBn: 'মোহনা টিভি', cat: 'bd', url: 'https://www.youtube.com/@mohonatvltd' },
-  { name: 'SA TV', nameBn: 'এসএ টিভি', cat: 'bd', url: 'https://www.youtube.com/satvbd' },
   { name: 'My TV', nameBn: 'মাই টিভি', cat: 'bd', url: 'https://www.youtube.com/@mytvbangla' },
   { name: 'Global TV', nameBn: 'গ্লোবাল টিভি', cat: 'bd', url: 'https://www.youtube.com/@GlobalTVOnlineBD' },
   { name: 'Asian TV', nameBn: 'এশিয়ান টিভি', cat: 'bd', url: 'https://www.youtube.com/@asiantelevisionbd' },
   { name: 'Nagorik TV', nameBn: 'নাগরিক টিভি', cat: 'bd', url: 'https://www.youtube.com/@NagorikTVOfficial' },
-  { name: 'T Sports', nameBn: 'টি স্পোর্টস', cat: 'bd', url: 'https://www.youtube.com/@tsportsbd' },
   { name: 'Sangsad TV', nameBn: 'সংসদ টিভি', cat: 'bd', url: 'https://www.youtube.com/@jatiyasangsad' },
-  { name: 'Gaan Bangla TV', nameBn: 'গান বাংলা টিভি', cat: 'bd', url: 'https://www.youtube.com/@gaanbanglatv' },
   { name: 'Bangla TV', nameBn: 'বাংলা টিভি', cat: 'bd', url: 'https://www.youtube.com/@BanglaTvLtd' }
 ];
 function catKey(c) { return c === 'all' ? 'catAll' : c === 'bd' ? 'catBd' : c === 'pk' ? 'catPk' : c === 'in' ? 'catIn' : c === 'intl' ? 'catIntl' : c === 'ent' ? 'catEnt' : c === 'music' ? 'catMusic' : c === 'kids' ? 'catKids' : 'catRel'; }
@@ -909,7 +915,12 @@ function renderLiveCats() {
   }
   row.hidden = false;
   row.textContent = '';
+  // v33: only show a category chip when at least one channel uses it —
+  // the 'ent' chip went empty when its last channels were deleted, and
+  // an empty chip is a dead end. Owner-added custom channels count too.
+  const allCh = [...LIVE_CHANNELS, ...customChannels()];
   for (const c of ['all', 'bd', 'pk', 'in', 'intl', 'rel', 'ent', 'music', 'kids']) {
+    if (c !== 'all' && !allCh.some(ch => ch.cat === c)) continue;
     const key = c === 'all' ? 'catAll' : c === 'bd' ? 'catBd' : c === 'pk' ? 'catPk' : c === 'in' ? 'catIn' : c === 'intl' ? 'catIntl' : c === 'ent' ? 'catEnt' : c === 'music' ? 'catMusic' : c === 'kids' ? 'catKids' : 'catRel';
     const b = h('button', { class: 'live-cat' + (S.liveCat === c ? ' active' : ''), type: 'button', text: t(key) });
     b.addEventListener('click', () => { S.liveCat = c; renderLiveTv(); });
