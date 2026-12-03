@@ -293,6 +293,21 @@
           <input id="cfSrc" required maxlength="2000" placeholder="">
           <button class="btn primary" type="submit" data-i18n="addChannel">চ্যানেল যোগ করুন</button>
         </form>
+        <!-- v28: test-link row (shown only for the HLS type) + m3u8 finder help -->
+        <div class="form-row" id="hlsTestRow" hidden>
+          <button id="hlsTestBtn" class="btn ghost" type="button" data-i18n="testLink">লিংক যাচাই করুন</button>
+          <span id="hlsTestStatus" class="hint" role="status"></span>
+        </div>
+        <details class="help-box" id="m3u8Help">
+          <summary data-i18n="m3u8HelpTitle">m3u8 লিংক কীভাবে খুঁজবেন</summary>
+          <ol>
+            <li data-i18n="m3u8Help1">m3u8 লিংক হলো লাইভ স্ট্রিমের ঠিকানা — এটি .m3u8 দিয়ে শেষ হয়।</li>
+            <li data-i18n="m3u8Help2">একটি IPTV/m3u প্লেলিস্ট ফাইল (.m3u বা .m3u8) খুলুন — প্রতিটি চ্যানেলের নামের নিচের লাইনেই তার লিংক থাকে। সেটি কপি করুন।</li>
+            <li data-i18n="m3u8Help3">অথবা Chrome-এ Chrome Web Store থেকে একটি স্ট্রিম-ডিটেক্টর এক্সটেনশন (যেমন HLS Downloader) ইনস্টল করে স্ট্রিমটি চালান — এক্সটেনশনটি .m3u8 ঠিকানাটি দেখাবে, সেটি কপি করুন।</li>
+            <li data-i18n="m3u8Help4">উপরে HLS / IPTV (.m3u8) ধরনটি বেছে কপি করা লিংকটি পেস্ট করুন, তারপর “লিংক যাচাই করুন” চাপুন।</li>
+            <li data-i18n="m3u8Help5">যাচাই সফল হলেই চ্যানেলটি যোগ করুন — ব্যর্থ লিংক চলবে না। শুধু অফিসিয়াল / অনুমোদিত স্ট্রিমের লিংক ব্যবহার করুন।</li>
+          </ol>
+        </details>
         <p class="hint" data-i18n="channelHelp">YouTube লাইভ ID পাবেন ভিডিও লিংকের v=… অংশ থেকে (যেমন youtube.com/watch?v=AbCdEfGhIjK — AbCdEfGhIjK অংশটুকু)। m3u8 হলো IPTV/লাইভ স্ট্রিমের ঠিকানা — .m3u8 দিয়ে শেষ হয়। এখানে যোগ করা চ্যানেল শুধু এই ডিভাইসেই সংরক্ষিত হয় — অন্য ভিজিটররা দেখতে পায় না।</p>
         <div id="customChannelList" class="admin-list"></div>
       </div>

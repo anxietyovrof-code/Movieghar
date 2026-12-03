@@ -120,6 +120,13 @@ a{color:var(--accent-2)}
 .live-linkouts{padding:1.4rem .9rem 0}
 .live-linkouts .hint{margin:.1rem 0 .8rem}
 .linkout-card{text-decoration:none;color:inherit;display:block}
+/* v28: admin m3u8 finder help + test-link row */
+.form-row{display:flex;gap:.6rem;align-items:center;margin:.6rem 0;flex-wrap:wrap}
+.form-row .hint{margin:0}
+.help-box{margin:.8rem 0;padding:.7rem .9rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+.help-box summary{cursor:pointer;font-weight:700}
+.help-box ol{margin:.5rem 0 0;padding-left:1.2rem}
+.help-box li{margin:.35rem 0;color:var(--muted);font-size:.88rem;line-height:1.55}
 @keyframes liveBlink{0%,100%{opacity:1}50%{opacity:.25}}
 .live-cats{display:flex;flex-wrap:wrap;gap:.5rem;margin:.1rem 0 .9rem}
 .live-cat{border:1px solid var(--border);background:var(--surface-2);color:var(--muted);border-radius:999px;padding:.35rem .95rem;font-size:.85rem;font-weight:700;cursor:pointer}
