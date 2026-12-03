@@ -226,6 +226,12 @@ a{color:var(--accent-2)}
 .admin-item{display:flex;align-items:center;gap:.6rem;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.55rem .7rem;font-size:.88rem}
 .admin-item span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .admin-item .btn{padding:.35rem .7rem;font-size:.8rem}
+/* v34: my-channels checker — result status inside .admin-item rows */
+.admin-item .my-status{flex:none;font-weight:700;font-size:.8rem;white-space:nowrap}
+.my-ok{color:var(--ok)}
+.my-bad{color:var(--danger)}
+.my-unk{color:#d9a441}
+.btn:disabled{opacity:.5}
 textarea#jsonImport{width:100%;min-height:110px;font-family:ui-monospace,monospace;font-size:.8rem}
 
 /* Player */

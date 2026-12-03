@@ -50,8 +50,8 @@ const LANGS = [
   ['tr', 'Türkçe'], ['ru', 'Русский']
 ];
 const I18N = {
-  bn: { home: 'হোম', movies: 'মুভি', series: 'সিরিজ', other: 'অন্যান্য', discover: 'ডিসকভার', archive: 'আর্কাইভ', watchlist: 'ওয়াচলিস্ট', history: 'হিস্টরি', settings: 'সেটিংস', admin: 'অ্যাডমিন', searchPh: 'মুভি খুঁজুন…', play: 'চালান', details: 'বিস্তারিত', favorite: 'প্রিয়', download: 'ডাউনলোড', retry: 'আবার চেষ্টা করুন', openSource: 'সোর্সে খুলুন', cancel: 'বাতিল', connect: 'যুক্ত করুন', trending: 'ট্রেন্ডিং', allTitles: 'সব টাইটেল', noResults: 'কিছু পাওয়া যায়নি।', emptyLibrary: 'এখনো কোনো টাইটেল নেই — রিপো যোগ করলে মুভি আসবে।', loadMore: 'আরও লোড করুন', continueWatching: 'চালিয়ে দেখুন', providers: 'প্রোভাইডার ও মেগা রেপো', source: 'সোর্স', sortRating: 'রেটিং অনুযায়ী', sortYear: 'সাল অনুযায়ী', sortName: 'নাম অনুযায়ী', sortNewest: 'নতুন আগে', language: 'ভাষা', accentTheme: 'অ্যাকসেন্ট থিম', density: 'কার্ড ঘনত্ব', densityComfort: 'আরামদায়ক', densityCompact: 'কমপ্যাক্ট', showHero: 'হিরো ব্যানার দেখান', autoNext: 'পরের পর্ব নিজে থেকে চালু করুন', settingsHint: 'সেটিংস এই ডিভাইসেই সংরক্ষিত হয়।', titles: 'টাইটেল', upload: 'আপলোড', repos: 'রিপোজিটরি', megaRepo: 'মেগা রেপো', security: 'সিকিউরিটি', pinSetupText: 'প্রথমবার অ্যাডমিন PIN সেট করুন (কমপক্ষে ৪ সংখ্যা, 1234/0000 নয়)।', pinUnlockText: 'অ্যাডমিন খুলতে PIN দিন।', pinPh: 'PIN', pinPh2: 'আবার PIN দিন', setPin: 'PIN সেট করুন', unlock: 'আনলক', changePin: 'PIN পরিবর্তন', lockNow: 'এখনই লক করুন', wipeData: 'সব লোকাল ডেটা মুছুন', securityNote: 'PIN শুধু PBKDF2 হ্যাশ হিসেবে সংরক্ষিত হয়। ভুল PIN ৫ বার দিলে অ্যাডমিন ১৫ মিনিট লক থাকে। ৩০ মিনিট নিষ্ক্রিয় থাকলে সেশন নিজে থেকে লক হয়।', addTitle: 'টাইটেল যোগ করুন', fName: 'নাম *', fGenre: 'জনরা', fYear: 'সাল', fLang: 'ভাষা', fVideo: 'ভিডিও লিংক (http/https)', fPoster: 'পোস্টার লিংক (ঐচ্ছিক)', fDesc: 'বর্ণনা', uploadText: 'নিজের ভিডিও/পোস্টার/সাবটাইটেল আপলোড করুন — এই ডিভাইসেই সংরক্ষিত হবে। শুধু নিজের বা লাইসেন্সপ্রাপ্ত কনটেন্ট আপলোড করুন।', videoFile: 'ভিডিও ফাইল (video/*, সর্বোচ্চ 200MB)', posterFile: 'পোস্টার ছবি (image/*)', subFile: 'সাবটাইটেল (.srt / .vtt)', saveUpload: 'আপলোড সংরক্ষণ করুন', repoUrl: 'রিপোজিটরি URL (repo.json)', addRepo: 'রিপো যোগ করুন', jsonImport: 'JSON পেস্ট-ইমপোর্ট (সর্বোচ্চ ৫০০)', importJson: 'ইমপোর্ট করুন', syncNow: 'এখনই সিঙ্ক করুন', footerNote: 'শুধু ফ্রি, পাবলিক ডোমেইন ও অনুমোদিত কনটেন্ট — কোনো পাইরেটেড সোর্স নয়।', footerFine: 'লাইব্রেরি ও সেটিংস এই ডিভাইসের ব্রাউজারে সংরক্ষিত থাকে।', tmdbKeyPh: 'TMDb API key (optional)', tmdbNotConfigured: 'TMDb এখনো যুক্ত হয়নি — উপরে আপনার ফ্রি API key দিন। key শুধু এই সেশনের মেমরিতে থাকে, কোথাও সংরক্ষিত হয় না।', loading: 'লোড হচ্ছে…', loadError: 'ভিডিওটা লোড হয়নি — নেটওয়ার্ক ধীর হলে বা সার্ভার ব্যস্ত থাকলে এমন হয়। আবার চেষ্টা করুন, অথবা সরাসরি সোর্স লিংকে খুলে দেখুন।', syncOk: 'মেগা রেপো সিঙ্ক হয়েছে', syncFail: 'লাইভ সিঙ্ক হয়নি — সংরক্ষিত ক্যাটালগ চলছে', bakedCatalog: 'সংরক্ষিত ক্যাটালগ', addedWatch: 'ওয়াচলিস্টে যোগ হয়েছে', removedWatch: 'ওয়াচলিস্ট থেকে সরানো হয়েছে', addedFav: 'প্রিয় তালিকায় যোগ হয়েছে', removedFav: 'প্রিয় তালিকা থেকে সরানো হয়েছে', pinSet: 'PIN সেট হয়েছে', pinWrong: 'ভুল PIN', pinWeak: 'দুর্বল PIN — অন্য PIN দিন', pinMismatch: 'দুটি PIN মেলেনি', pinChanged: 'PIN পরিবর্তন হয়েছে', lockedOut: 'অনেকবার ভুল PIN — ১৫ মিনিট লক', unlocked: 'অ্যাডমিন আনলক হয়েছে', importOk: 'ইমপোর্ট সম্পন্ন হয়েছে', importFail: 'ইমপোর্ট ব্যর্থ — JSON যাচাই করুন', repoAdded: 'রিপো যোগ হয়েছে', repoRemoved: 'রিপো সরানো হয়েছে', syncing: 'সিঙ্ক হচ্ছে…', downloaded: 'ডাউনলোড সম্পন্ন', dlFailed: 'ডাউনলোড ব্যর্থ হয়েছে', nextEp: 'পরের পর্ব', quality: 'কোয়ালিটি', speed: 'গতি', subs: 'সাবটাইটেল', audio: 'অডিও', noSubs: 'সাবটাইটেল নেই', subLoaded: 'সাবটাইটেল লোড হয়েছে', uploadSaved: 'আপলোড সংরক্ষিত হয়েছে', titleSaved: 'টাইটেল সংরক্ষিত হয়েছে', titleDeleted: 'টাইটেল মোছা হয়েছে', confirmDelete: 'মুছে ফেলবেন?', episodes: 'পর্ব', season: 'পর্ব', noKey: 'key ছাড়া Discover কাজ করবে না', searching: 'খুঁজছি…', archiveNote: 'Internet Archive-এর পাবলিক ডোমেইন ফিচার ফিল্ম — ২৯,৬৫৭টি আসল সিনেমা।', providersNote: 'প্রোভাইডারগুলো শুধু ডেটা — কোনো কোড চালানো হয় না।', localOnly: 'এই ডিভাইসে', resumeFrom: 'এখান থেকে চালিয়ে দেখুন', watchProviders: 'কোথায় দেখবেন (আইনি)', noAudioTracks: 'অন্য অডিও ট্র্যাক নেই', liveSync: 'লাইভ সিঙ্ক', savedCatalog: 'সংরক্ষিত ক্যাটালগ', livetv: '📺 লাইভ টিভি', live: 'লাইভ', liveTvNote: 'চ্যানেলগুলোর অফিসিয়াল YouTube লাইভ — সরাসরি সম্প্রচার।', catAll: 'সব', catBd: 'বাংলাদেশ', catPk: 'পাকিস্তান', catIn: 'ভারত', catIntl: 'আন্তর্জাতিক', catRel: 'ধর্মীয়', catEnt: 'বিনোদন', catMusic: 'গান', catKids: 'শিশু', channels: 'চ্যানেল', addChannel: 'চ্যানেল যোগ করুন', cfName: 'চ্যানেলের নাম *', cfTypeYt: 'YouTube লাইভ ID', cfTypeHls: 'HLS / IPTV (.m3u8)', cfSrcYt: 'YouTube লাইভ ID — ১১ অক্ষর (v=… এর পরের অংশ)', cfSrcHls: 'm3u8 লিংক — https://…/….m3u8', channelHelp: 'YouTube লাইভ ID পাবেন ভিডিও লিংকের v=… অংশ থেকে (যেমন youtube.com/watch?v=AbCdEfGhIjK — AbCdEfGhIjK অংশটুকু)। m3u8 হলো IPTV/লাইভ স্ট্রিমের ঠিকানা — .m3u8 দিয়ে শেষ হয়। এখানে যোগ করা চ্যানেল শুধু এই ডিভাইসেই সংরক্ষিত হয় — অন্য ভিজিটররা দেখতে পায় না।', chAdded: 'চ্যানেল যোগ হয়েছে', chRemoved: 'চ্যানেল মোছা হয়েছে', chInvalid: 'সঠিক YouTube ID (১১ অক্ষর) বা .m3u8 লিংক দিন', chExists: 'এই চ্যানেলটি আগেই যোগ করা হয়েছে', chMine: 'আমার', prevCh: 'আগের চ্যানেল', nextCh: 'পরের চ্যানেল', cast: 'কাস্ট', castYtNote: 'YouTube ভিডিও সরাসরি কাস্ট করা যায় না — ফোনের Chrome-এর ⋮ মেনু থেকে “Cast…” চাপুন, টিভি বেছে নিন, তারপর ভিডিওটি টিভিতে চলবে।', castStarted: 'টিভিতে চলছে — ফোন বন্ধ করলেও চলবে', castFailed: 'কাস্ট করা যায়নি — টিভি আর ফোন একই Wi-Fi-তে আছে কি না দেখুন', castStopped: 'কাস্ট বন্ধ হয়েছে', linkoutTitle: 'লাইভ নেই — YouTube-এ দেখুন', linkoutNote: 'এই চ্যানেলগুলোর ২৪/৭ লাইভ স্ট্রিম নেই — কার্ডে চাপ দিলে চ্যানেলের অফিসিয়াল YouTube পেজ নতুন ট্যাবে খুলবে।', watchOnYt: 'YouTube-এ দেখুন', testLink: 'লিংক যাচাই করুন', testingLink: 'যাচাই করা হচ্ছে…', testOk: 'লিংকটি কাজ করছে — স্ট্রিম লোড হয়েছে। চ্যানেলটি যোগ করতে পারেন।', testFail: 'লিংকটি চলছে না — ঠিকানাটি যাচাই করে আবার চেষ্টা করুন।', testNeedUrl: 'প্রথমে HLS ধরন বেছে .m3u8 লিংকটি পেস্ট করুন।', m3u8HelpTitle: 'm3u8 লিংক কীভাবে খুঁজবেন', m3u8Help1: 'm3u8 লিংক হলো লাইভ স্ট্রিমের ঠিকানা — এটি .m3u8 দিয়ে শেষ হয়।', m3u8Help2: 'একটি IPTV/m3u প্লেলিস্ট ফাইল (.m3u বা .m3u8) খুলুন — প্রতিটি চ্যানেলের নামের নিচের লাইনেই তার লিংক থাকে। সেটি কপি করুন।', m3u8Help3: 'অথবা Chrome-এ Chrome Web Store থেকে একটি স্ট্রিম-ডিটেক্টর এক্সটেনশন (যেমন HLS Downloader) ইনস্টল করে স্ট্রিমটি চালান — এক্সটেনশনটি .m3u8 ঠিকানাটি দেখাবে, সেটি কপি করুন।', m3u8Help4: 'উপরে HLS / IPTV (.m3u8) ধরনটি বেছে কপি করা লিংকটি পেস্ট করুন, তারপর “লিংক যাচাই করুন” চাপুন।', m3u8Help5: 'যাচাই সফল হলেই চ্যানেলটি যোগ করুন — ব্যর্থ লিংক চলবে না। শুধু অফিসিয়াল / অনুমোদিত স্ট্রিমের লিংক ব্যবহার করুন।', plTitle: 'প্লেলিস্ট থেকে আনুন', plNote: 'প্লেলিস্ট থেকে আনা চ্যানেল শুধু এই ডিভাইসেই থাকবে — অন্য ভিজিটররা দেখতে পাবে না।', plUrlPh: 'প্লেলিস্ট লিংক (.m3u / .m3u8)', plFetch: 'আনুন', plPaste: 'টেক্সট থেকে আনুন', plTextPh: 'অথবা এখানে M3U টেক্সট পেস্ট করুন…', plAllGroups: 'সব গ্রুপ', plFound: 'প্লেলিস্টে {n}টি চ্যানেল পাওয়া গেছে।', plTruncated: 'প্রথম ২০০টি দেখানো হচ্ছে — প্লেলিস্টে আরও আছে।', plSkipped: '{n}টি বাদ গেছে (খারাপ লিংক বা আগেই যোগ করা)।', plAdded: '{n}টি চ্যানেল যোগ হয়েছে।', plFetchFail: 'প্লেলিস্ট লোড করা যায়নি — লিংকটি যাচাই করুন (কিছু সার্ভার সরাসরি লোড করতে দেয় না)। বরং M3U টেক্সট পেস্ট করে চেষ্টা করুন।', plNoUrl: 'প্রথমে প্লেলিস্ট লিংক (.m3u / .m3u8) পেস্ট করুন।', plNoText: 'প্রথমে M3U টেক্সট পেস্ট করুন।', plEmpty: 'এই প্লেলিস্টে কোনো চ্যানেল পাওয়া যায়নি।', plImport: 'বাছাই করা চ্যানেল যোগ করুন', plSelected: '{n}টি বাছাই করা হয়েছে', plPresets: 'জনপ্রিয় প্লেলিস্ট:', notLive: 'এই মুহূর্তে লাইভ নেই — চ্যানেলের ভিডিও দেখতে নিচের বোতাম চাপুন।', watchVideos: 'চ্যানেলের ভিডিও দেখুন', videosShort: 'ভিডিও', liveEndedReload: 'লাইভ শেষ হয়েছে — নতুন লাইভ লোড করা হচ্ছে…' },
-  en: { home: 'Home', movies: 'Movies', series: 'Series', other: 'Other', discover: 'Discover', archive: 'Archive', watchlist: 'Watchlist', history: 'History', settings: 'Settings', admin: 'Admin', searchPh: 'Search movies…', play: 'Play', details: 'Details', favorite: 'Favorite', download: 'Download', retry: 'Try again', openSource: 'Open source', cancel: 'Cancel', connect: 'Connect', trending: 'Trending', allTitles: 'All titles', noResults: 'Nothing found.', emptyLibrary: 'No titles yet — add a repository to bring movies here.', loadMore: 'Load more', continueWatching: 'Continue watching', providers: 'Providers & Mega Repo', source: 'Source', sortRating: 'By rating', sortYear: 'By year', sortName: 'By name', sortNewest: 'Newest first', language: 'Language', accentTheme: 'Accent theme', density: 'Card density', densityComfort: 'Comfortable', densityCompact: 'Compact', showHero: 'Show hero banner', autoNext: 'Autoplay next episode', settingsHint: 'Settings are saved on this device only.', titles: 'Titles', upload: 'Upload', repos: 'Repositories', megaRepo: 'Mega Repo', security: 'Security', pinSetupText: 'Set your admin PIN for the first time (at least 4 digits, not 1234/0000).', pinUnlockText: 'Enter your PIN to open admin.', pinPh: 'PIN', pinPh2: 'PIN again', setPin: 'Set PIN', unlock: 'Unlock', changePin: 'Change PIN', lockNow: 'Lock now', wipeData: 'Erase all local data', securityNote: 'The PIN is stored only as a PBKDF2 hash. 5 wrong attempts lock admin for 15 minutes. The session auto-locks after 30 minutes idle.', addTitle: 'Add title', fName: 'Name *', fGenre: 'Genre', fYear: 'Year', fLang: 'Language', fVideo: 'Video link (http/https)', fPoster: 'Poster link (optional)', fDesc: 'Description', uploadText: 'Upload your own video / poster / subtitle — saved on this device only. Upload only content you own or are licensed to share.', videoFile: 'Video file (video/*, max 200MB)', posterFile: 'Poster image (image/*)', subFile: 'Subtitle (.srt / .vtt)', saveUpload: 'Save upload', repoUrl: 'Repository URL (repo.json)', addRepo: 'Add repository', jsonImport: 'JSON paste-import (max 500)', importJson: 'Import', syncNow: 'Sync now', footerNote: 'Only free, public-domain and authorized content — no pirated sources.', footerFine: 'Library and settings are stored in this device’s browser.', tmdbKeyPh: 'TMDb API key (optional)', tmdbNotConfigured: 'TMDb is not connected yet — enter your free API key above. The key lives only in this session’s memory, it is never saved.', loading: 'Loading…', loadError: 'The video failed to load — this happens on a slow network or a busy server. Try again, or open the source link directly.', syncOk: 'Mega Repo synced', syncFail: 'Live sync failed — saved catalog is running', bakedCatalog: 'Saved catalog', addedWatch: 'Added to watchlist', removedWatch: 'Removed from watchlist', addedFav: 'Added to favorites', removedFav: 'Removed from favorites', pinSet: 'PIN set', pinWrong: 'Wrong PIN', pinWeak: 'Weak PIN — choose another', pinMismatch: 'PINs do not match', pinChanged: 'PIN changed', lockedOut: 'Too many wrong PINs — locked for 15 minutes', unlocked: 'Admin unlocked', importOk: 'Import complete', importFail: 'Import failed — check the JSON', repoAdded: 'Repository added', repoRemoved: 'Repository removed', syncing: 'Syncing…', downloaded: 'Download complete', dlFailed: 'Download failed', nextEp: 'Next episode', quality: 'Quality', speed: 'Speed', subs: 'Subtitles', audio: 'Audio', noSubs: 'No subtitles', subLoaded: 'Subtitle loaded', uploadSaved: 'Upload saved', titleSaved: 'Title saved', titleDeleted: 'Title deleted', confirmDelete: 'Delete it?', episodes: 'Episodes', season: 'Episode', noKey: 'Discover needs a key', searching: 'Searching…', archiveNote: 'Internet Archive public-domain feature films — 29,657 real films.', providersNote: 'Providers are data only — no code is ever executed.', localOnly: 'On this device', resumeFrom: 'Resume from here', watchProviders: 'Where to watch (legal)', noAudioTracks: 'No alternate audio tracks', liveSync: 'Live sync', savedCatalog: 'Saved catalog', livetv: '📺 Live TV', live: 'LIVE', liveTvNote: 'Official YouTube live streams of the channels.', catAll: 'All', catBd: 'Bangladesh', catPk: 'Pakistan', catIn: 'India', catIntl: 'International', catRel: 'Religious', catEnt: 'Entertainment', catMusic: 'Music', catKids: 'Kids', channels: 'Channels', addChannel: 'Add channel', cfName: 'Channel name *', cfTypeYt: 'YouTube live ID', cfTypeHls: 'HLS / IPTV (.m3u8)', cfSrcYt: 'YouTube live ID — 11 characters (the part after v=…)', cfSrcHls: 'm3u8 link — https://…/….m3u8', channelHelp: 'Find a YouTube live ID in the v=… part of a video link (e.g. youtube.com/watch?v=AbCdEfGhIjK — the AbCdEfGhIjK part). An m3u8 is an IPTV/live-stream address — it ends in .m3u8. Channels added here are saved on this device only — other visitors do not see them.', chAdded: 'Channel added', chRemoved: 'Channel removed', chInvalid: 'Enter a valid YouTube ID (11 characters) or a .m3u8 link', chExists: 'This channel was already added', chMine: 'Mine', prevCh: 'Previous channel', nextCh: 'Next channel', cast: 'Cast', castYtNote: 'YouTube videos cannot be cast directly — use Chrome’s ⋮ menu → “Cast…”, pick your TV, and the video will play there.', castStarted: 'Playing on TV — keeps playing even if the phone is closed', castFailed: 'Could not cast — check the TV and phone are on the same Wi-Fi', castStopped: 'Casting stopped', linkoutTitle: 'No live stream — watch on YouTube', linkoutNote: 'These channels have no 24/7 live stream — tap a card to open the channel’s official YouTube page in a new tab.', watchOnYt: 'Watch on YouTube', testLink: 'Test link', testingLink: 'Testing link…', testOk: 'Link works — the stream loaded. You can add the channel.', testFail: 'Link did not load — check the address and try again.', testNeedUrl: 'Choose the HLS type and paste an .m3u8 link first.', m3u8HelpTitle: 'How to find an m3u8 link', m3u8Help1: 'An m3u8 link is a live stream’s address — it ends in .m3u8.', m3u8Help2: 'Open an IPTV/m3u playlist file (.m3u or .m3u8) — the link sits on the line under each channel’s name. Copy it.', m3u8Help3: 'Or, in Chrome, install a stream-detector extension (for example HLS Downloader) from the Chrome Web Store, play the stream, and the extension will show you its .m3u8 address — copy it.', m3u8Help4: 'Choose the HLS / IPTV (.m3u8) type above, paste the copied link, then tap “Test link”.', m3u8Help5: 'Only add the channel if the test succeeds — a failed link will not play. Use only official / authorized stream links.', plTitle: 'Import from playlist', plNote: 'Playlist channels stay on this device only — other visitors will not see them.', plUrlPh: 'Playlist link (.m3u / .m3u8)', plFetch: 'Import', plPaste: 'Import from text', plTextPh: 'Or paste M3U text here…', plAllGroups: 'All groups', plFound: '{n} channels found in the playlist.', plTruncated: 'Showing the first 200 — the playlist has more.', plSkipped: '{n} skipped (bad link or already added).', plAdded: '{n} channels added.', plFetchFail: 'Could not load the playlist — check the link (some servers block direct loading). Try pasting the M3U text instead.', plNoUrl: 'Paste a playlist link (.m3u / .m3u8) first.', plNoText: 'Paste M3U text first.', plEmpty: 'No channels found in this playlist.', plImport: 'Add selected channels', plSelected: '{n} selected', plPresets: 'Popular playlists:', notLive: 'Not live right now — tap the button below to watch the channel’s videos.', watchVideos: 'Watch the channel’s videos', videosShort: 'Videos', liveEndedReload: 'Live stream ended — loading the new live stream…' },
+  bn: { home: 'হোম', movies: 'মুভি', series: 'সিরিজ', other: 'অন্যান্য', discover: 'ডিসকভার', archive: 'আর্কাইভ', watchlist: 'ওয়াচলিস্ট', history: 'হিস্টরি', settings: 'সেটিংস', admin: 'অ্যাডমিন', searchPh: 'মুভি খুঁজুন…', play: 'চালান', details: 'বিস্তারিত', favorite: 'প্রিয়', download: 'ডাউনলোড', retry: 'আবার চেষ্টা করুন', openSource: 'সোর্সে খুলুন', cancel: 'বাতিল', connect: 'যুক্ত করুন', trending: 'ট্রেন্ডিং', allTitles: 'সব টাইটেল', noResults: 'কিছু পাওয়া যায়নি।', emptyLibrary: 'এখনো কোনো টাইটেল নেই — রিপো যোগ করলে মুভি আসবে।', loadMore: 'আরও লোড করুন', continueWatching: 'চালিয়ে দেখুন', providers: 'প্রোভাইডার ও মেগা রেপো', source: 'সোর্স', sortRating: 'রেটিং অনুযায়ী', sortYear: 'সাল অনুযায়ী', sortName: 'নাম অনুযায়ী', sortNewest: 'নতুন আগে', language: 'ভাষা', accentTheme: 'অ্যাকসেন্ট থিম', density: 'কার্ড ঘনত্ব', densityComfort: 'আরামদায়ক', densityCompact: 'কমপ্যাক্ট', showHero: 'হিরো ব্যানার দেখান', autoNext: 'পরের পর্ব নিজে থেকে চালু করুন', settingsHint: 'সেটিংস এই ডিভাইসেই সংরক্ষিত হয়।', titles: 'টাইটেল', upload: 'আপলোড', repos: 'রিপোজিটরি', megaRepo: 'মেগা রেপো', security: 'সিকিউরিটি', pinSetupText: 'প্রথমবার অ্যাডমিন PIN সেট করুন (কমপক্ষে ৪ সংখ্যা, 1234/0000 নয়)।', pinUnlockText: 'অ্যাডমিন খুলতে PIN দিন।', pinPh: 'PIN', pinPh2: 'আবার PIN দিন', setPin: 'PIN সেট করুন', unlock: 'আনলক', changePin: 'PIN পরিবর্তন', lockNow: 'এখনই লক করুন', wipeData: 'সব লোকাল ডেটা মুছুন', securityNote: 'PIN শুধু PBKDF2 হ্যাশ হিসেবে সংরক্ষিত হয়। ভুল PIN ৫ বার দিলে অ্যাডমিন ১৫ মিনিট লক থাকে। ৩০ মিনিট নিষ্ক্রিয় থাকলে সেশন নিজে থেকে লক হয়।', addTitle: 'টাইটেল যোগ করুন', fName: 'নাম *', fGenre: 'জনরা', fYear: 'সাল', fLang: 'ভাষা', fVideo: 'ভিডিও লিংক (http/https)', fPoster: 'পোস্টার লিংক (ঐচ্ছিক)', fDesc: 'বর্ণনা', uploadText: 'নিজের ভিডিও/পোস্টার/সাবটাইটেল আপলোড করুন — এই ডিভাইসেই সংরক্ষিত হবে। শুধু নিজের বা লাইসেন্সপ্রাপ্ত কনটেন্ট আপলোড করুন।', videoFile: 'ভিডিও ফাইল (video/*, সর্বোচ্চ 200MB)', posterFile: 'পোস্টার ছবি (image/*)', subFile: 'সাবটাইটেল (.srt / .vtt)', saveUpload: 'আপলোড সংরক্ষণ করুন', repoUrl: 'রিপোজিটরি URL (repo.json)', addRepo: 'রিপো যোগ করুন', jsonImport: 'JSON পেস্ট-ইমপোর্ট (সর্বোচ্চ ৫০০)', importJson: 'ইমপোর্ট করুন', syncNow: 'এখনই সিঙ্ক করুন', footerNote: 'শুধু ফ্রি, পাবলিক ডোমেইন ও অনুমোদিত কনটেন্ট — কোনো পাইরেটেড সোর্স নয়।', footerFine: 'লাইব্রেরি ও সেটিংস এই ডিভাইসের ব্রাউজারে সংরক্ষিত থাকে।', tmdbKeyPh: 'TMDb API key (optional)', tmdbNotConfigured: 'TMDb এখনো যুক্ত হয়নি — উপরে আপনার ফ্রি API key দিন। key শুধু এই সেশনের মেমরিতে থাকে, কোথাও সংরক্ষিত হয় না।', loading: 'লোড হচ্ছে…', loadError: 'ভিডিওটা লোড হয়নি — নেটওয়ার্ক ধীর হলে বা সার্ভার ব্যস্ত থাকলে এমন হয়। আবার চেষ্টা করুন, অথবা সরাসরি সোর্স লিংকে খুলে দেখুন।', syncOk: 'মেগা রেপো সিঙ্ক হয়েছে', syncFail: 'লাইভ সিঙ্ক হয়নি — সংরক্ষিত ক্যাটালগ চলছে', bakedCatalog: 'সংরক্ষিত ক্যাটালগ', addedWatch: 'ওয়াচলিস্টে যোগ হয়েছে', removedWatch: 'ওয়াচলিস্ট থেকে সরানো হয়েছে', addedFav: 'প্রিয় তালিকায় যোগ হয়েছে', removedFav: 'প্রিয় তালিকা থেকে সরানো হয়েছে', pinSet: 'PIN সেট হয়েছে', pinWrong: 'ভুল PIN', pinWeak: 'দুর্বল PIN — অন্য PIN দিন', pinMismatch: 'দুটি PIN মেলেনি', pinChanged: 'PIN পরিবর্তন হয়েছে', lockedOut: 'অনেকবার ভুল PIN — ১৫ মিনিট লক', unlocked: 'অ্যাডমিন আনলক হয়েছে', importOk: 'ইমপোর্ট সম্পন্ন হয়েছে', importFail: 'ইমপোর্ট ব্যর্থ — JSON যাচাই করুন', repoAdded: 'রিপো যোগ হয়েছে', repoRemoved: 'রিপো সরানো হয়েছে', syncing: 'সিঙ্ক হচ্ছে…', downloaded: 'ডাউনলোড সম্পন্ন', dlFailed: 'ডাউনলোড ব্যর্থ হয়েছে', nextEp: 'পরের পর্ব', quality: 'কোয়ালিটি', speed: 'গতি', subs: 'সাবটাইটেল', audio: 'অডিও', noSubs: 'সাবটাইটেল নেই', subLoaded: 'সাবটাইটেল লোড হয়েছে', uploadSaved: 'আপলোড সংরক্ষিত হয়েছে', titleSaved: 'টাইটেল সংরক্ষিত হয়েছে', titleDeleted: 'টাইটেল মোছা হয়েছে', confirmDelete: 'মুছে ফেলবেন?', episodes: 'পর্ব', season: 'পর্ব', noKey: 'key ছাড়া Discover কাজ করবে না', searching: 'খুঁজছি…', archiveNote: 'Internet Archive-এর পাবলিক ডোমেইন ফিচার ফিল্ম — ২৯,৬৫৭টি আসল সিনেমা।', providersNote: 'প্রোভাইডারগুলো শুধু ডেটা — কোনো কোড চালানো হয় না।', localOnly: 'এই ডিভাইসে', resumeFrom: 'এখান থেকে চালিয়ে দেখুন', watchProviders: 'কোথায় দেখবেন (আইনি)', noAudioTracks: 'অন্য অডিও ট্র্যাক নেই', liveSync: 'লাইভ সিঙ্ক', savedCatalog: 'সংরক্ষিত ক্যাটালগ', livetv: '📺 লাইভ টিভি', live: 'লাইভ', liveTvNote: 'চ্যানেলগুলোর অফিসিয়াল YouTube লাইভ — সরাসরি সম্প্রচার।', catAll: 'সব', catBd: 'বাংলাদেশ', catPk: 'পাকিস্তান', catIn: 'ভারত', catIntl: 'আন্তর্জাতিক', catRel: 'ধর্মীয়', catEnt: 'বিনোদন', catMusic: 'গান', catKids: 'শিশু', channels: 'চ্যানেল', addChannel: 'চ্যানেল যোগ করুন', cfName: 'চ্যানেলের নাম *', cfTypeYt: 'YouTube লাইভ ID', cfTypeHls: 'HLS / IPTV (.m3u8)', cfSrcYt: 'YouTube লাইভ ID — ১১ অক্ষর (v=… এর পরের অংশ)', cfSrcHls: 'm3u8 লিংক — https://…/….m3u8', channelHelp: 'YouTube লাইভ ID পাবেন ভিডিও লিংকের v=… অংশ থেকে (যেমন youtube.com/watch?v=AbCdEfGhIjK — AbCdEfGhIjK অংশটুকু)। m3u8 হলো IPTV/লাইভ স্ট্রিমের ঠিকানা — .m3u8 দিয়ে শেষ হয়। এখানে যোগ করা চ্যানেল শুধু এই ডিভাইসেই সংরক্ষিত হয় — অন্য ভিজিটররা দেখতে পায় না।', chAdded: 'চ্যানেল যোগ হয়েছে', chRemoved: 'চ্যানেল মোছা হয়েছে', chInvalid: 'সঠিক YouTube ID (১১ অক্ষর) বা .m3u8 লিংক দিন', chExists: 'এই চ্যানেলটি আগেই যোগ করা হয়েছে', chMine: 'আমার', prevCh: 'আগের চ্যানেল', nextCh: 'পরের চ্যানেল', cast: 'কাস্ট', castYtNote: 'YouTube ভিডিও সরাসরি কাস্ট করা যায় না — ফোনের Chrome-এর ⋮ মেনু থেকে “Cast…” চাপুন, টিভি বেছে নিন, তারপর ভিডিওটি টিভিতে চলবে।', castStarted: 'টিভিতে চলছে — ফোন বন্ধ করলেও চলবে', castFailed: 'কাস্ট করা যায়নি — টিভি আর ফোন একই Wi-Fi-তে আছে কি না দেখুন', castStopped: 'কাস্ট বন্ধ হয়েছে', linkoutTitle: 'লাইভ নেই — YouTube-এ দেখুন', linkoutNote: 'এই চ্যানেলগুলোর ২৪/৭ লাইভ স্ট্রিম নেই — কার্ডে চাপ দিলে চ্যানেলের অফিসিয়াল YouTube পেজ নতুন ট্যাবে খুলবে।', watchOnYt: 'YouTube-এ দেখুন', testLink: 'লিংক যাচাই করুন', testingLink: 'যাচাই করা হচ্ছে…', testOk: 'লিংকটি কাজ করছে — স্ট্রিম লোড হয়েছে। চ্যানেলটি যোগ করতে পারেন।', testFail: 'লিংকটি চলছে না — ঠিকানাটি যাচাই করে আবার চেষ্টা করুন।', testNeedUrl: 'প্রথমে HLS ধরন বেছে .m3u8 লিংকটি পেস্ট করুন।', m3u8HelpTitle: 'm3u8 লিংক কীভাবে খুঁজবেন', m3u8Help1: 'm3u8 লিংক হলো লাইভ স্ট্রিমের ঠিকানা — এটি .m3u8 দিয়ে শেষ হয়।', m3u8Help2: 'একটি IPTV/m3u প্লেলিস্ট ফাইল (.m3u বা .m3u8) খুলুন — প্রতিটি চ্যানেলের নামের নিচের লাইনেই তার লিংক থাকে। সেটি কপি করুন।', m3u8Help3: 'অথবা Chrome-এ Chrome Web Store থেকে একটি স্ট্রিম-ডিটেক্টর এক্সটেনশন (যেমন HLS Downloader) ইনস্টল করে স্ট্রিমটি চালান — এক্সটেনশনটি .m3u8 ঠিকানাটি দেখাবে, সেটি কপি করুন।', m3u8Help4: 'উপরে HLS / IPTV (.m3u8) ধরনটি বেছে কপি করা লিংকটি পেস্ট করুন, তারপর “লিংক যাচাই করুন” চাপুন।', m3u8Help5: 'যাচাই সফল হলেই চ্যানেলটি যোগ করুন — ব্যর্থ লিংক চলবে না। শুধু অফিসিয়াল / অনুমোদিত স্ট্রিমের লিংক ব্যবহার করুন।', plTitle: 'প্লেলিস্ট থেকে আনুন', plNote: 'প্লেলিস্ট থেকে আনা চ্যানেল শুধু এই ডিভাইসেই থাকবে — অন্য ভিজিটররা দেখতে পাবে না।', plUrlPh: 'প্লেলিস্ট লিংক (.m3u / .m3u8)', plFetch: 'আনুন', plPaste: 'টেক্সট থেকে আনুন', plTextPh: 'অথবা এখানে M3U টেক্সট পেস্ট করুন…', plAllGroups: 'সব গ্রুপ', plFound: 'প্লেলিস্টে {n}টি চ্যানেল পাওয়া গেছে।', plTruncated: 'প্রথম ২০০টি দেখানো হচ্ছে — প্লেলিস্টে আরও আছে।', plSkipped: '{n}টি বাদ গেছে (খারাপ লিংক বা আগেই যোগ করা)।', plAdded: '{n}টি চ্যানেল যোগ হয়েছে।', plFetchFail: 'প্লেলিস্ট লোড করা যায়নি — লিংকটি যাচাই করুন (কিছু সার্ভার সরাসরি লোড করতে দেয় না)। বরং M3U টেক্সট পেস্ট করে চেষ্টা করুন।', plNoUrl: 'প্রথমে প্লেলিস্ট লিংক (.m3u / .m3u8) পেস্ট করুন।', plNoText: 'প্রথমে M3U টেক্সট পেস্ট করুন।', plEmpty: 'এই প্লেলিস্টে কোনো চ্যানেল পাওয়া যায়নি।', plImport: 'বাছাই করা চ্যানেল যোগ করুন', plSelected: '{n}টি বাছাই করা হয়েছে', plPresets: 'জনপ্রিয় প্লেলিস্ট:', notLive: 'এই মুহূর্তে লাইভ নেই — চ্যানেলের ভিডিও দেখতে নিচের বোতাম চাপুন।', watchVideos: 'চ্যানেলের ভিডিও দেখুন', videosShort: 'ভিডিও', liveEndedReload: 'লাইভ শেষ হয়েছে — নতুন লাইভ লোড করা হচ্ছে…', myCheckTitle: 'আমার চ্যানেল যাচাই করুন', myCheckNote: 'আপনার যোগ করা চ্যানেলগুলো একে একে যাচাই করে দেখাবে কোনটা চলে, কোনটা চলে না। শুধু আপনার চ্যানেল যাচাই হবে — সাইটের চ্যানেলগুলোতে হাত দেওয়া হবে না।', myCheckBtn: 'সব যাচাই করুন', myCheckStop: 'থামান', myCheckEmpty: 'আপনার কোনো চ্যানেল যোগ করা নেই।', myCheckProgress: '{done}/{total} যাচাই হচ্ছে…', myCheckDone: '{ok}টা চলে, {bad}টা চলে না, {unk}টা যাচাই হয়নি।', myCheckStopped: 'যাচাই থামানো হয়েছে — {done}টি যাচাই হয়েছে।', myDelDead: 'চলে না এমন সব ডিলিট করুন', myDelDeadConfirm: '{n}টি চ্যানেল ডিলিট হবে (যেগুলো চলে না)। ঠিক আছে?', myDelDeadDone: '{n}টি চ্যানেল ডিলিট হয়েছে।', myDelAll: 'আমার সব চ্যানেল ডিলিট করুন', myDelAllConfirm: 'আপনার যোগ করা সব ({n}টি) চ্যানেল ডিলিট হবে। সাইটের চ্যানেল, মুভি, সেটিংস ও PIN থাকবে। ঠিক আছে?', myDelAllDone: 'আপনার সব চ্যানেল ডিলিট হয়েছে।', myCheckOk: '✅ চলে', myCheckBad: '❌ চলে না', myCheckUnknown: '⚠️ যাচাই হয়নি', myCheckLimit: 'YouTube যাচাই: ভিডিওটি আছে কি না আর চালু হয় কি না দেখা হয় — লাইভ কি না তা যাচাই করা যায় না (API key ছাড়া)। HLS যাচাই: স্ট্রিমের প্লেলিস্ট লোড হয় কি না দেখা হয়। যাচাই হয়নি এমন চ্যানেল ডিলিট হয় না — সেগুলো রেখে দেওয়া হয়।', myReasonNoVideo: 'ভিডিওটি নেই', myReasonYtError: 'YouTube চালাতে দেয়নি', myReasonTimeout: 'সাড়া পাওয়া যায়নি', myReasonApiFail: 'যাচাই করা যায়নি', myReasonHlsFail: 'স্ট্রিম লোড হয়নি', myReasonNotLive: 'এখন লাইভ নেই — পরে চলতে পারে', myExportTitle: 'আমার চ্যানেল এক্সপোর্ট করুন', myExportNote: 'এই ফাইলটি শুধু যাচাইয়ের জন্য — আপনার চ্যানেলগুলো এই ফোনেই থাকবে, ফাইলে শুধু তাদের নাম ও লিংক যাবে। ফাইলটি আমাকে (Muse) পাঠালে আমি প্রতিটি চ্যানেল যাচাই করে বলবো কোনগুলো চলে না — তারপর আপনি "চলে না এমন সব ডিলিট করুন" চাপলেই সেগুলো মুছে যাবে। প্লেলিস্ট থেকে আনা চ্যানেল পাবলিক সাইটে দেওয়া যায় না — সেগুলোর বেশিরভাগই অনুমোদনহীন কপি; পাবলিক সাইটে শুধু অফিসিয়াল / অনুমোদিত স্ট্রিম থাকে।', myExportBtn: 'এক্সপোর্ট করুন (JSON)', myExportEmpty: 'আপনার কোনো চ্যানেল যোগ করা নেই — এক্সপোর্ট করার কিছু নেই।', myExportDone: '{n}টি চ্যানেলের ফাইল ডাউনলোড হয়েছে — এটি আমাকে পাঠান।', myExportCopy: 'কপি হয়েছে — চ্যাটে পেস্ট করে পাঠান।' },
+  en: { home: 'Home', movies: 'Movies', series: 'Series', other: 'Other', discover: 'Discover', archive: 'Archive', watchlist: 'Watchlist', history: 'History', settings: 'Settings', admin: 'Admin', searchPh: 'Search movies…', play: 'Play', details: 'Details', favorite: 'Favorite', download: 'Download', retry: 'Try again', openSource: 'Open source', cancel: 'Cancel', connect: 'Connect', trending: 'Trending', allTitles: 'All titles', noResults: 'Nothing found.', emptyLibrary: 'No titles yet — add a repository to bring movies here.', loadMore: 'Load more', continueWatching: 'Continue watching', providers: 'Providers & Mega Repo', source: 'Source', sortRating: 'By rating', sortYear: 'By year', sortName: 'By name', sortNewest: 'Newest first', language: 'Language', accentTheme: 'Accent theme', density: 'Card density', densityComfort: 'Comfortable', densityCompact: 'Compact', showHero: 'Show hero banner', autoNext: 'Autoplay next episode', settingsHint: 'Settings are saved on this device only.', titles: 'Titles', upload: 'Upload', repos: 'Repositories', megaRepo: 'Mega Repo', security: 'Security', pinSetupText: 'Set your admin PIN for the first time (at least 4 digits, not 1234/0000).', pinUnlockText: 'Enter your PIN to open admin.', pinPh: 'PIN', pinPh2: 'PIN again', setPin: 'Set PIN', unlock: 'Unlock', changePin: 'Change PIN', lockNow: 'Lock now', wipeData: 'Erase all local data', securityNote: 'The PIN is stored only as a PBKDF2 hash. 5 wrong attempts lock admin for 15 minutes. The session auto-locks after 30 minutes idle.', addTitle: 'Add title', fName: 'Name *', fGenre: 'Genre', fYear: 'Year', fLang: 'Language', fVideo: 'Video link (http/https)', fPoster: 'Poster link (optional)', fDesc: 'Description', uploadText: 'Upload your own video / poster / subtitle — saved on this device only. Upload only content you own or are licensed to share.', videoFile: 'Video file (video/*, max 200MB)', posterFile: 'Poster image (image/*)', subFile: 'Subtitle (.srt / .vtt)', saveUpload: 'Save upload', repoUrl: 'Repository URL (repo.json)', addRepo: 'Add repository', jsonImport: 'JSON paste-import (max 500)', importJson: 'Import', syncNow: 'Sync now', footerNote: 'Only free, public-domain and authorized content — no pirated sources.', footerFine: 'Library and settings are stored in this device’s browser.', tmdbKeyPh: 'TMDb API key (optional)', tmdbNotConfigured: 'TMDb is not connected yet — enter your free API key above. The key lives only in this session’s memory, it is never saved.', loading: 'Loading…', loadError: 'The video failed to load — this happens on a slow network or a busy server. Try again, or open the source link directly.', syncOk: 'Mega Repo synced', syncFail: 'Live sync failed — saved catalog is running', bakedCatalog: 'Saved catalog', addedWatch: 'Added to watchlist', removedWatch: 'Removed from watchlist', addedFav: 'Added to favorites', removedFav: 'Removed from favorites', pinSet: 'PIN set', pinWrong: 'Wrong PIN', pinWeak: 'Weak PIN — choose another', pinMismatch: 'PINs do not match', pinChanged: 'PIN changed', lockedOut: 'Too many wrong PINs — locked for 15 minutes', unlocked: 'Admin unlocked', importOk: 'Import complete', importFail: 'Import failed — check the JSON', repoAdded: 'Repository added', repoRemoved: 'Repository removed', syncing: 'Syncing…', downloaded: 'Download complete', dlFailed: 'Download failed', nextEp: 'Next episode', quality: 'Quality', speed: 'Speed', subs: 'Subtitles', audio: 'Audio', noSubs: 'No subtitles', subLoaded: 'Subtitle loaded', uploadSaved: 'Upload saved', titleSaved: 'Title saved', titleDeleted: 'Title deleted', confirmDelete: 'Delete it?', episodes: 'Episodes', season: 'Episode', noKey: 'Discover needs a key', searching: 'Searching…', archiveNote: 'Internet Archive public-domain feature films — 29,657 real films.', providersNote: 'Providers are data only — no code is ever executed.', localOnly: 'On this device', resumeFrom: 'Resume from here', watchProviders: 'Where to watch (legal)', noAudioTracks: 'No alternate audio tracks', liveSync: 'Live sync', savedCatalog: 'Saved catalog', livetv: '📺 Live TV', live: 'LIVE', liveTvNote: 'Official YouTube live streams of the channels.', catAll: 'All', catBd: 'Bangladesh', catPk: 'Pakistan', catIn: 'India', catIntl: 'International', catRel: 'Religious', catEnt: 'Entertainment', catMusic: 'Music', catKids: 'Kids', channels: 'Channels', addChannel: 'Add channel', cfName: 'Channel name *', cfTypeYt: 'YouTube live ID', cfTypeHls: 'HLS / IPTV (.m3u8)', cfSrcYt: 'YouTube live ID — 11 characters (the part after v=…)', cfSrcHls: 'm3u8 link — https://…/….m3u8', channelHelp: 'Find a YouTube live ID in the v=… part of a video link (e.g. youtube.com/watch?v=AbCdEfGhIjK — the AbCdEfGhIjK part). An m3u8 is an IPTV/live-stream address — it ends in .m3u8. Channels added here are saved on this device only — other visitors do not see them.', chAdded: 'Channel added', chRemoved: 'Channel removed', chInvalid: 'Enter a valid YouTube ID (11 characters) or a .m3u8 link', chExists: 'This channel was already added', chMine: 'Mine', prevCh: 'Previous channel', nextCh: 'Next channel', cast: 'Cast', castYtNote: 'YouTube videos cannot be cast directly — use Chrome’s ⋮ menu → “Cast…”, pick your TV, and the video will play there.', castStarted: 'Playing on TV — keeps playing even if the phone is closed', castFailed: 'Could not cast — check the TV and phone are on the same Wi-Fi', castStopped: 'Casting stopped', linkoutTitle: 'No live stream — watch on YouTube', linkoutNote: 'These channels have no 24/7 live stream — tap a card to open the channel’s official YouTube page in a new tab.', watchOnYt: 'Watch on YouTube', testLink: 'Test link', testingLink: 'Testing link…', testOk: 'Link works — the stream loaded. You can add the channel.', testFail: 'Link did not load — check the address and try again.', testNeedUrl: 'Choose the HLS type and paste an .m3u8 link first.', m3u8HelpTitle: 'How to find an m3u8 link', m3u8Help1: 'An m3u8 link is a live stream’s address — it ends in .m3u8.', m3u8Help2: 'Open an IPTV/m3u playlist file (.m3u or .m3u8) — the link sits on the line under each channel’s name. Copy it.', m3u8Help3: 'Or, in Chrome, install a stream-detector extension (for example HLS Downloader) from the Chrome Web Store, play the stream, and the extension will show you its .m3u8 address — copy it.', m3u8Help4: 'Choose the HLS / IPTV (.m3u8) type above, paste the copied link, then tap “Test link”.', m3u8Help5: 'Only add the channel if the test succeeds — a failed link will not play. Use only official / authorized stream links.', plTitle: 'Import from playlist', plNote: 'Playlist channels stay on this device only — other visitors will not see them.', plUrlPh: 'Playlist link (.m3u / .m3u8)', plFetch: 'Import', plPaste: 'Import from text', plTextPh: 'Or paste M3U text here…', plAllGroups: 'All groups', plFound: '{n} channels found in the playlist.', plTruncated: 'Showing the first 200 — the playlist has more.', plSkipped: '{n} skipped (bad link or already added).', plAdded: '{n} channels added.', plFetchFail: 'Could not load the playlist — check the link (some servers block direct loading). Try pasting the M3U text instead.', plNoUrl: 'Paste a playlist link (.m3u / .m3u8) first.', plNoText: 'Paste M3U text first.', plEmpty: 'No channels found in this playlist.', plImport: 'Add selected channels', plSelected: '{n} selected', plPresets: 'Popular playlists:', notLive: 'Not live right now — tap the button below to watch the channel’s videos.', watchVideos: 'Watch the channel’s videos', videosShort: 'Videos', liveEndedReload: 'Live stream ended — loading the new live stream…', myCheckTitle: 'Check my channels', myCheckNote: 'Checks your added channels one by one and shows which ones play and which do not. Only your channels are checked — the site’s channels are untouched.', myCheckBtn: 'Check all', myCheckStop: 'Stop', myCheckEmpty: 'You have not added any channels.', myCheckProgress: 'Checking {done}/{total}…', myCheckDone: '{ok} play, {bad} do not play, {unk} could not be verified.', myCheckStopped: 'Check stopped — {done} checked.', myDelDead: 'Delete all that do not play', myDelDeadConfirm: 'Delete {n} channels that do not play. OK?', myDelDeadDone: '{n} channels deleted.', myDelAll: 'Delete ALL my channels', myDelAllConfirm: 'Delete ALL {n} of your added channels. The site channels, movies, settings and PIN stay. OK?', myDelAllDone: 'All your channels were deleted.', myCheckOk: '✅ Plays', myCheckBad: '❌ Does not play', myCheckUnknown: '⚠️ Not verified', myCheckLimit: 'YouTube check: it verifies the video exists and starts playing — whether it is live right now cannot be checked without an API key. HLS check: it verifies the stream playlist loads. Channels that could not be verified are never deleted — they are kept.', myReasonNoVideo: 'video not found', myReasonYtError: 'YouTube refused playback', myReasonTimeout: 'no response', myReasonApiFail: 'could not be verified', myReasonHlsFail: 'stream did not load', myReasonNotLive: 'not live right now — may play later', myExportTitle: 'Export my channels', myExportNote: 'This file is for checking only — your channels stay on this phone; the file carries only their names and links. Send the file to me (Muse) and I will check every channel and tell you which ones do not play — then tap "Delete all that do not play" and they are gone. Playlist channels cannot be made public — most are unauthorized copies; the public site carries only official / authorized streams.', myExportBtn: 'Export (JSON)', myExportEmpty: 'You have not added any channels — nothing to export.', myExportDone: 'Downloaded a file with {n} channels — send it to me.', myExportCopy: 'Copied — paste it in the chat to send it.' },
   hi: { home: 'होम', movies: 'फ़िल्में', series: 'सीरीज़', other: 'अन्य', discover: 'डिस्कवर', archive: 'आर्काइव', watchlist: 'वॉचलिस्ट', history: 'इतिहास', settings: 'सेटिंग्स', admin: 'एडमिन', searchPh: 'फ़िल्म खोजें…', play: 'चलाएँ', details: 'विवरण', favorite: 'पसंदीदा', download: 'डाउनलोड', retry: 'फिर से कोशिश करें', openSource: 'सोर्स खोलें', cancel: 'रद्द करें', connect: 'जोड़ें', trending: 'ट्रेंडिंग', allTitles: 'सभी शीर्षक', noResults: 'कुछ नहीं मिला।', loadMore: 'और लोड करें', continueWatching: 'देखना जारी रखें', providers: 'प्रोवाइडर और मेगा रेपो', source: 'सोर्स', sortRating: 'रेटिंग अनुसार', sortYear: 'साल अनुसार', sortName: 'नाम अनुसार', sortNewest: 'नया पहले', language: 'भाषा', accentTheme: 'एक्सेंट थीम', density: 'कार्ड घनत्व', densityComfort: 'आरामदायक', densityCompact: 'कॉम्पैक्ट', showHero: 'हीरो बैनर दिखाएँ', autoNext: 'अगला एपिसोड अपने आप चलाएँ', settingsHint: 'सेटिंग्स इसी डिवाइस पर सहेजी जाती हैं।', titles: 'शीर्षक', upload: 'अपलोड', repos: 'रिपॉज़िटरी', megaRepo: 'मेगा रेपो', security: 'सुरक्षा', pinSetupText: 'पहली बार एडमिन PIN सेट करें (कम से कम 4 अंक, 1234/0000 नहीं)।', pinUnlockText: 'एडमिन खोलने के लिए PIN डालें।', pinPh: 'PIN', pinPh2: 'PIN फिर से', setPin: 'PIN सेट करें', unlock: 'अनलॉक', changePin: 'PIN बदलें', lockNow: 'अभी लॉक करें', wipeData: 'सभी लोकल डेटा मिटाएँ', securityNote: 'PIN केवल PBKDF2 हैश के रूप में सहेजा जाता है। 5 गलत प्रयासों पर एडमिन 15 मिनट के लिए लॉक हो जाता है। 30 मिनट निष्क्रिय रहने पर सत्र अपने आप लॉक हो जाता है।', addTitle: 'शीर्षक जोड़ें', fName: 'नाम *', fGenre: 'शैली', fYear: 'साल', fLang: 'भाषा', fVideo: 'वीडियो लिंक (http/https)', fPoster: 'पोस्टर लिंक (वैकल्पिक)', fDesc: 'विवरण', uploadText: 'अपना वीडियो / पोस्टर / सबटाइटल अपलोड करें — इसी डिवाइस पर सहेजा जाएगा। केवल अपना या लाइसेंस प्राप्त कंटेंट अपलोड करें।', videoFile: 'वीडियो फ़ाइल (video/*, अधिकतम 200MB)', posterFile: 'पोस्टर छवि (image/*)', subFile: 'सबटाइटल (.srt / .vtt)', saveUpload: 'अपलोड सहेजें', repoUrl: 'रिपॉज़िटरी URL (repo.json)', addRepo: 'रिपो जोड़ें', jsonImport: 'JSON पेस्ट-इम्पोर्ट (अधिकतम 500)', importJson: 'इम्पोर्ट करें', syncNow: 'अभी सिंक करें', footerNote: 'केवल मुफ़्त, पब्लिक डोमेन और अधिकृत कंटेंट — कोई पायरेटेड सोर्स नहीं।', footerFine: 'लाइब्रेरी और सेटिंग्स इस डिवाइस के ब्राउज़र में सहेजी जाती हैं।', tmdbKeyPh: 'TMDb API key (optional)', tmdbNotConfigured: 'TMDb अभी जुड़ा नहीं है — ऊपर अपनी मुफ़्त API key डालें। key केवल इस सत्र की मेमोरी में रहती है, कहीं सहेजी नहीं जाती।', loading: 'लोड हो रहा है…', loadError: 'वीडियो लोड नहीं हुआ — धीमा नेटवर्क या व्यस्त सर्वर होने पर ऐसा होता है। फिर से कोशिश करें, या सोर्स लिंक सीधे खोलें।', syncOk: 'मेगा रेपो सिंक हुआ', syncFail: 'लाइव सिंक नहीं हुआ — सहेजा गया कैटलॉग चल रहा है', bakedCatalog: 'सहेजा गया कैटलॉग', addedWatch: 'वॉचलिस्ट में जोड़ा गया', removedWatch: 'वॉचलिस्ट से हटाया गया', addedFav: 'पसंदीदा में जोड़ा गया', removedFav: 'पसंदीदा से हटाया गया', pinSet: 'PIN सेट हुआ', pinWrong: 'गलत PIN', pinWeak: 'कमज़ोर PIN — दूसरा चुनें', pinMismatch: 'PIN मेल नहीं खाते', pinChanged: 'PIN बदल गया', lockedOut: 'कई गलत PIN — 15 मिनट के लिए लॉक', unlocked: 'एडमिन अनलॉक हुआ', importOk: 'इम्पोर्ट पूरा हुआ', importFail: 'इम्पोर्ट विफल — JSON जाँचें', repoAdded: 'रिपो जोड़ा गया', repoRemoved: 'रिपो हटाया गया', syncing: 'सिंक हो रहा है…', downloaded: 'डाउनलोड पूरा', dlFailed: 'डाउनलोड विफल', nextEp: 'अगला एपिसोड', quality: 'क्वालिटी', speed: 'गति', subs: 'सबटाइटल', audio: 'ऑडियो', noSubs: 'सबटाइटल नहीं', subLoaded: 'सबटाइटल लोड हुआ', uploadSaved: 'अपलोड सहेजा गया', titleSaved: 'शीर्षक सहेजा गया', titleDeleted: 'शीर्षक हटाया गया', confirmDelete: 'हटाएँ?', episodes: 'एपिसोड', season: 'एपिसोड', noKey: 'Discover के लिए key चाहिए', searching: 'खोज रहे हैं…', archiveNote: 'Internet Archive पब्लिक डोमेन फीचर फ़िल्में — 29,657 असली फ़िल्में।', providersNote: 'प्रोवाइडर केवल डेटा हैं — कोई कोड कभी नहीं चलाया जाता।', localOnly: 'इस डिवाइस पर', resumeFrom: 'यहाँ से फिर से देखें', watchProviders: 'कहाँ देखें (कानूनी)', noAudioTracks: 'अन्य ऑडियो ट्रैक नहीं', liveSync: 'लाइव सिंक', savedCatalog: 'सहेजा गया कैटलॉग' },
   es: { home: 'Inicio', movies: 'Películas', series: 'Series', other: 'Otros', discover: 'Descubrir', archive: 'Archivo', watchlist: 'Mi lista', history: 'Historial', settings: 'Ajustes', admin: 'Admin', searchPh: 'Buscar películas…', play: 'Reproducir', details: 'Detalles', favorite: 'Favorito', download: 'Descargar', retry: 'Reintentar', openSource: 'Abrir fuente', cancel: 'Cancelar', connect: 'Conectar', trending: 'Tendencias', allTitles: 'Todos los títulos', noResults: 'No se encontró nada.', loadMore: 'Cargar más', continueWatching: 'Seguir viendo', providers: 'Proveedores y Mega Repo', source: 'Fuente', sortRating: 'Por valoración', sortYear: 'Por año', sortName: 'Por nombre', sortNewest: 'Más recientes', language: 'Idioma', accentTheme: 'Tema de acento', density: 'Densidad de tarjetas', densityComfort: 'Cómoda', densityCompact: 'Compacta', showHero: 'Mostrar banner principal', autoNext: 'Reproducir el siguiente episodio', settingsHint: 'Los ajustes se guardan solo en este dispositivo.', titles: 'Títulos', upload: 'Subir', repos: 'Repositorios', megaRepo: 'Mega Repo', security: 'Seguridad', pinSetupText: 'Establece tu PIN de administrador por primera vez (al menos 4 dígitos, no 1234/0000).', pinUnlockText: 'Introduce el PIN para abrir el admin.', pinPh: 'PIN', pinPh2: 'Repite el PIN', setPin: 'Establecer PIN', unlock: 'Desbloquear', changePin: 'Cambiar PIN', lockNow: 'Bloquear ahora', wipeData: 'Borrar todos los datos locales', securityNote: 'El PIN se guarda solo como hash PBKDF2. 5 intentos fallidos bloquean el admin 15 minutos. La sesión se bloquea sola tras 30 minutos de inactividad.', addTitle: 'Añadir título', fName: 'Nombre *', fGenre: 'Género', fYear: 'Año', fLang: 'Idioma', fVideo: 'Enlace de vídeo (http/https)', fPoster: 'Enlace de póster (opcional)', fDesc: 'Descripción', uploadText: 'Sube tu propio vídeo / póster / subtítulo — se guarda solo en este dispositivo. Sube solo contenido propio o con licencia.', videoFile: 'Archivo de vídeo (video/*, máx. 200MB)', posterFile: 'Imagen de póster (image/*)', subFile: 'Subtítulo (.srt / .vtt)', saveUpload: 'Guardar subida', repoUrl: 'URL del repositorio (repo.json)', addRepo: 'Añadir repositorio', jsonImport: 'Importar JSON pegado (máx. 500)', importJson: 'Importar', syncNow: 'Sincronizar ahora', footerNote: 'Solo contenido gratuito, de dominio público y autorizado — sin fuentes piratas.', footerFine: 'La biblioteca y los ajustes se guardan en el navegador de este dispositivo.', tmdbKeyPh: 'Clave API de TMDb (opcional)', tmdbNotConfigured: 'TMDb aún no está conectado — introduce tu clave API gratuita arriba. La clave vive solo en la memoria de esta sesión, nunca se guarda.', loading: 'Cargando…', loadError: 'El vídeo no se cargó — pasa con red lenta o servidor ocupado. Inténtalo de nuevo o abre la fuente directamente.', syncOk: 'Mega Repo sincronizado', syncFail: 'La sincronización en vivo falló — se usa el catálogo guardado', bakedCatalog: 'Catálogo guardado', addedWatch: 'Añadido a Mi lista', removedWatch: 'Quitado de Mi lista', addedFav: 'Añadido a favoritos', removedFav: 'Quitado de favoritos', pinSet: 'PIN establecido', pinWrong: 'PIN incorrecto', pinWeak: 'PIN débil — elige otro', pinMismatch: 'Los PIN no coinciden', pinChanged: 'PIN cambiado', lockedOut: 'Demasiados PIN incorrectos — bloqueado 15 minutos', unlocked: 'Admin desbloqueado', importOk: 'Importación completa', importFail: 'Importación fallida — revisa el JSON', repoAdded: 'Repositorio añadido', repoRemoved: 'Repositorio eliminado', syncing: 'Sincronizando…', downloaded: 'Descarga completa', dlFailed: 'La descarga falló', nextEp: 'Siguiente episodio', quality: 'Calidad', speed: 'Velocidad', subs: 'Subtítulos', audio: 'Audio', noSubs: 'Sin subtítulos', subLoaded: 'Subtítulo cargado', uploadSaved: 'Subida guardada', titleSaved: 'Título guardado', titleDeleted: 'Título eliminado', confirmDelete: '¿Eliminar?', episodes: 'Episodios', season: 'Episodio', noKey: 'Descubrir necesita una clave', searching: 'Buscando…', archiveNote: 'Películas de dominio público de Internet Archive — 29.657 películas reales.', providersNote: 'Los proveedores son solo datos — nunca se ejecuta código.', localOnly: 'En este dispositivo', resumeFrom: 'Continuar desde aquí', watchProviders: 'Dónde ver (legal)', noAudioTracks: 'Sin pistas de audio alternativas', liveSync: 'Sincronización en vivo', savedCatalog: 'Catálogo guardado' },
   ar: { home: 'الرئيسية', movies: 'أفلام', series: 'مسلسلات', other: 'أخرى', discover: 'اكتشف', archive: 'الأرشيف', watchlist: 'قائمتي', history: 'السجل', settings: 'الإعدادات', admin: 'المسؤول', searchPh: 'ابحث عن فيلم…', play: 'تشغيل', details: 'التفاصيل', favorite: 'مفضل', download: 'تنزيل', retry: 'حاول مجددًا', openSource: 'افتح المصدر', cancel: 'إلغاء', connect: 'اتصال', trending: 'رائج', allTitles: 'كل العناوين', noResults: 'لم يتم العثور على شيء.', loadMore: 'تحميل المزيد', continueWatching: 'متابعة المشاهدة', providers: 'المزوّدون وميغا ريبو', source: 'المصدر', sortRating: 'حسب التقييم', sortYear: 'حسب السنة', sortName: 'حسب الاسم', sortNewest: 'الأحدث أولًا', language: 'اللغة', accentTheme: 'لون التمييز', density: 'كثافة البطاقات', densityComfort: 'مريحة', densityCompact: 'مدمجة', showHero: 'إظهار البانر الرئيسي', autoNext: 'تشغيل الحلقة التالية تلقائيًا', settingsHint: 'تُحفظ الإعدادات على هذا الجهاز فقط.', titles: 'العناوين', upload: 'رفع', repos: 'المستودعات', megaRepo: 'ميغا ريبو', security: 'الأمان', pinSetupText: 'عيّن رمز PIN للمسؤول لأول مرة (4 أرقام على الأقل، ليس 1234/0000).', pinUnlockText: 'أدخل PIN لفتح لوحة المسؤول.', pinPh: 'PIN', pinPh2: 'PIN مرة أخرى', setPin: 'تعيين PIN', unlock: 'فتح', changePin: 'تغيير PIN', lockNow: 'قفل الآن', wipeData: 'مسح كل البيانات المحلية', securityNote: 'يُحفظ PIN فقط كهاش PBKDF2. 5 محاولات خاطئة تقفل المسؤول 15 دقيقة. وتُقفل الجلسة تلقائيًا بعد 30 دقيقة من الخمول.', addTitle: 'أضف عنوانًا', fName: 'الاسم *', fGenre: 'النوع', fYear: 'السنة', fLang: 'اللغة', fVideo: 'رابط الفيديو (http/https)', fPoster: 'رابط الملصق (اختياري)', fDesc: 'الوصف', uploadText: 'ارفع الفيديو / الملصق / الترجمة الخاصة بك — تُحفظ على هذا الجهاز فقط. ارفع فقط محتوى تملكه أو مرخّصًا لك.', videoFile: 'ملف فيديو (video/*، حد أقصى 200MB)', posterFile: 'صورة الملصق (image/*)', subFile: 'ترجمة (.srt / .vtt)', saveUpload: 'حفظ الرفع', repoUrl: 'رابط المستودع (repo.json)', addRepo: 'أضف مستودعًا', jsonImport: 'استيراد JSON باللصق (حد أقصى 500)', importJson: 'استيراد', syncNow: 'زامن الآن', footerNote: 'محتوى مجاني وملك عام ومصرّح به فقط — بلا مصادر مقرصنة.', footerFine: 'تُحفظ المكتبة والإعدادات في متصفح هذا الجهاز.', tmdbKeyPh: 'مفتاح TMDb API (اختياري)', tmdbNotConfigured: 'لم يتم توصيل TMDb بعد — أدخل مفتاح API المجاني أعلاه. يبقى المفتاح في ذاكرة هذه الجلسة فقط ولا يُحفظ أبدًا.', loading: 'جارٍ التحميل…', loadError: 'تعذّر تحميل الفيديو — يحدث هذا مع شبكة بطيئة أو خادم مشغول. حاول مجددًا أو افتح رابط المصدر مباشرة.', syncOk: 'تمت مزامنة ميغا ريبو', syncFail: 'فشلت المزامنة المباشرة — يعمل الكتالوج المحفوظ', bakedCatalog: 'الكتالوج المحفوظ', addedWatch: 'أُضيف إلى قائمتي', removedWatch: 'أُزيل من قائمتي', addedFav: 'أُضيف إلى المفضلة', removedFav: 'أُزيل من المفضلة', pinSet: 'تم تعيين PIN', pinWrong: 'PIN خاطئ', pinWeak: 'PIN ضعيف — اختر آخر', pinMismatch: 'PIN غير متطابق', pinChanged: 'تم تغيير PIN', lockedOut: 'محاولات خاطئة كثيرة — مقفل 15 دقيقة', unlocked: 'تم فتح المسؤول', importOk: 'اكتمل الاستيراد', importFail: 'فشل الاستيراد — تحقق من JSON', repoAdded: 'تمت إضافة المستودع', repoRemoved: 'تمت إزالة المستودع', syncing: 'جارٍ المزامنة…', downloaded: 'اكتمل التنزيل', dlFailed: 'فشل التنزيل', nextEp: 'الحلقة التالية', quality: 'الجودة', speed: 'السرعة', subs: 'الترجمة', audio: 'الصوت', noSubs: 'لا توجد ترجمة', subLoaded: 'تم تحميل الترجمة', uploadSaved: 'تم حفظ الرفع', titleSaved: 'تم حفظ العنوان', titleDeleted: 'تم حذف العنوان', confirmDelete: 'حذف؟', episodes: 'الحلقات', season: 'حلقة', noKey: 'اكتشف يحتاج مفتاحًا', searching: 'جارٍ البحث…', archiveNote: 'أفلام الملك العام من Internet Archive — 29,657 فيلمًا حقيقيًا.', providersNote: 'المزوّدون بيانات فقط — لا يُنفَّذ أي كود أبدًا.', localOnly: 'على هذا الجهاز', resumeFrom: 'استئناف من هنا', watchProviders: 'أين تشاهد (قانوني)', noAudioTracks: 'لا توجد مسارات صوتية بديلة', liveSync: 'مزامنة مباشرة', savedCatalog: 'كتالوج محفوظ' },
@@ -1883,7 +1883,47 @@ function buildChannelForm() {
 /* v28: "Test link" — tries loading the pasted .m3u8 with the same hls.js
    load path the player uses (ensureHls + new Hls + loadSource +
    MANIFEST_PARSED), on a detached <video> so the player is never
-   disturbed. Reports in Bengali/English via #hlsTestStatus. */
+   disturbed. Reports in Bengali/English via #hlsTestStatus.
+   v34: the probe is factored out as probeHlsUrl() so the "check MY
+   channels" batch checker can reuse this exact path. */
+async function probeHlsUrl(url, timeoutMs) {
+  const wait = timeoutMs || 20000;
+  try {
+    const hasHls = await ensureHls();
+    if (hasHls && window.Hls && Hls.isSupported()) {
+      return await new Promise((resolve) => {
+        const hls = new Hls({ maxBufferLength: 10, startLevel: 0 });
+        const v = document.createElement('video');
+        v.muted = true; v.playsInline = true;
+        let settled = false;
+        const finish = (ok) => {
+          if (settled) return; settled = true;
+          clearTimeout(timer);
+          try { hls.destroy(); } catch (e) {}
+          resolve(ok);
+        };
+        const timer = setTimeout(() => finish(false), wait);
+        hls.on(Hls.Events.MANIFEST_PARSED, () => finish(true));
+        hls.on(Hls.Events.ERROR, (ev, data) => { if (data && data.fatal) finish(false); });
+        try { hls.loadSource(url); hls.attachMedia(v); } catch (e) { finish(false); }
+      });
+    }
+    if (document.createElement('video').canPlayType('application/vnd.apple.mpegurl')) {
+      // Safari native HLS fallback — same as the player's fallback path.
+      return await new Promise((resolve) => {
+        const v = document.createElement('video');
+        v.muted = true;
+        let settled = false;
+        const finish = (ok) => { if (settled) return; settled = true; clearTimeout(timer); v.removeAttribute('src'); resolve(ok); };
+        const timer = setTimeout(() => finish(false), wait);
+        v.addEventListener('loadedmetadata', () => finish(true));
+        v.addEventListener('error', () => finish(false));
+        v.src = url;
+      });
+    }
+  } catch (e) { /* fall through to false */ }
+  return false;
+}
 let hlsTestSeq = 0;
 async function testHlsLink() {
   const st = $('#hlsTestStatus'); if (!st) return;
@@ -1892,33 +1932,9 @@ async function testHlsLink() {
   if (!/^https?:\/\/.+\.m3u8(\?[^#]*)?(#.*)?$/i.test(src)) { st.textContent = t('testFail'); return; }
   const seq = ++hlsTestSeq;
   st.textContent = t('testingLink');
-  const done = (ok) => { if (seq !== hlsTestSeq) return; st.textContent = ok ? t('testOk') : t('testFail'); };
-  try {
-    const hasHls = await ensureHls();
-    if (seq !== hlsTestSeq) return;
-    if (hasHls && window.Hls && Hls.isSupported()) {
-      const hls = new Hls({ maxBufferLength: 10, startLevel: 0 });
-      const v = document.createElement('video');
-      v.muted = true; v.playsInline = true;
-      let settled = false;
-      const finish = (ok) => { if (settled) return; settled = true; try { hls.destroy(); } catch (e) {} done(ok); };
-      hls.on(Hls.Events.MANIFEST_PARSED, () => finish(true));
-      hls.on(Hls.Events.ERROR, (ev, data) => { if (data && data.fatal) finish(false); });
-      hls.loadSource(src);
-      hls.attachMedia(v);
-      setTimeout(() => finish(false), 20000);
-    } else if (document.createElement('video').canPlayType('application/vnd.apple.mpegurl')) {
-      // Safari native HLS fallback — same as the player's fallback path.
-      const v = document.createElement('video');
-      v.muted = true;
-      let settled = false;
-      const finish = (ok) => { if (settled) return; settled = true; done(ok); };
-      v.addEventListener('loadedmetadata', () => finish(true));
-      v.addEventListener('error', () => finish(false));
-      v.src = src;
-      setTimeout(() => finish(false), 20000);
-    } else done(false);
-  } catch (e) { done(false); }
+  const ok = await probeHlsUrl(src, 20000);
+  if (seq !== hlsTestSeq) return;
+  st.textContent = ok ? t('testOk') : t('testFail');
 }
 function syncHlsTestRow() {
   const row = $('#hlsTestRow'); if (!row) return;
@@ -2075,6 +2091,315 @@ function renderCustomChannels() {
     row.append(del); list.append(row);
   }
 }
+/* v34: "Check MY channels" — one prominent "সব যাচাই করুন" (Check all)
+   button in admin → চ্যানেল tab. The owner taps it once and it checks
+   EVERY custom ("আমার") channel saved in this device's localStorage —
+   the built-in channels are never touched — then lists ✅ চলে / ❌ চলে না /
+   ⚠️ যাচাই হয়নি per channel, with totals. A single "চলে না এমন সব
+   ডিলিট করুন" button (one confirmation) then deletes all the dead ones
+   at once; "আমার সব চ্যানেল ডিলিট করুন" clears every custom channel for
+   a clean slate (also confirmed). Only custom channels are ever deleted.
+   Honest limits (shown in the UI via myCheckLimit): the YouTube check
+   proves the video exists and starts playing, not that it is live right
+   now (no API key); the HLS check proves the playlist loads. Channels
+   that could not be verified are KEPT, never deleted. */
+let myCheckRunning = false, myCheckStop = false, myCheckResults = []; // {ch, ok: true|false|null, reason}
+let myCheckRowEls = []; // per-result status <span> elements, updated in place
+function probeImage(url, timeoutMs) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    let settled = false;
+    const finish = (ok) => { if (settled) return; settled = true; clearTimeout(timer); resolve(ok); };
+    const timer = setTimeout(() => finish(false), timeoutMs || 6000);
+    img.onload = () => finish(true);
+    img.onerror = () => finish(false);
+    img.src = url;
+  });
+}
+async function probeYtPlayer(id, timeoutMs) {
+  // Hidden nocookie embed via the IFrame API (same host the player uses,
+  // so the existing CSP frame-src already allows it). Muted autoplay:
+  // PLAYING/BUFFERING proves the video starts; onError proves it cannot
+  // play (gone / private / embedding disabled); silence until the timeout
+  // proves nothing, so it returns "unknown", never "dead".
+  const apiOk = await ensureYtApi();
+  if (!apiOk) return { ok: null, reason: 'apiFail' };
+  return await new Promise((resolve) => {
+    let settled = false, player = null;
+    const host = document.createElement('div');
+    host.style.cssText = 'position:fixed;left:-9999px;top:0;width:320px;height:180px;';
+    document.body.appendChild(host);
+    const finish = (res) => {
+      if (settled) return; settled = true;
+      clearTimeout(timer);
+      try { if (player) player.destroy(); } catch (e) {}
+      host.remove();
+      resolve(res);
+    };
+    const timer = setTimeout(() => finish({ ok: null, reason: 'timeout' }), timeoutMs || 12000);
+    try {
+      player = new YT.Player(host, {
+        host: 'https://www.youtube-nocookie.com',
+        videoId: id,
+        playerVars: { autoplay: 1, mute: 1, playsinline: 1 },
+        events: {
+          onReady: (ev) => { try { ev.target.mute(); ev.target.playVideo(); } catch (e) {} },
+          onStateChange: (ev) => {
+            const st = window.YT && window.YT.PlayerState;
+            if (st && (ev.data === st.PLAYING || ev.data === st.BUFFERING)) finish({ ok: true, reason: '' });
+          },
+          onError: () => finish({ ok: false, reason: 'ytError' })
+        }
+      });
+    } catch (e) { finish({ ok: null, reason: 'apiFail' }); }
+  });
+}
+async function probeYtLiveChannel(cid, timeoutMs) {
+  // Channel-only entry (no video ID): the live_stream embed. PLAYING
+  // means the channel is live right now; anything else means "not live
+  // now" — which is normal for a channel, so it is "unknown", never dead.
+  const apiOk = await ensureYtApi();
+  if (!apiOk) return { ok: null, reason: 'apiFail' };
+  return await new Promise((resolve) => {
+    let settled = false, player = null;
+    const fr = document.createElement('iframe');
+    fr.style.cssText = 'position:fixed;left:-9999px;top:0;width:320px;height:180px;';
+    fr.setAttribute('allow', 'autoplay');
+    fr.src = 'https://www.youtube-nocookie.com/embed/live_stream?channel=' + encodeURIComponent(cid) + '&autoplay=1&mute=1&playsinline=1';
+    document.body.appendChild(fr);
+    const finish = (res) => {
+      if (settled) return; settled = true;
+      clearTimeout(timer);
+      try { if (player) player.destroy(); } catch (e) {}
+      fr.remove();
+      resolve(res);
+    };
+    const timer = setTimeout(() => finish({ ok: null, reason: 'notLive' }), timeoutMs || 12000);
+    fr.addEventListener('load', () => {
+      try {
+        player = new YT.Player(fr, {
+          events: {
+            onStateChange: (ev) => {
+              const st = window.YT && window.YT.PlayerState;
+              if (st && (ev.data === st.PLAYING || ev.data === st.BUFFERING)) finish({ ok: true, reason: '' });
+            },
+            onError: () => finish({ ok: null, reason: 'notLive' })
+          }
+        });
+      } catch (e) { finish({ ok: null, reason: 'apiFail' }); }
+    });
+  });
+}
+async function probeUrlChannel(ch) {
+  const url = ch.hlsUrl || '';
+  if (/\.m3u8(\?[^#]*)?(#.*)?$/i.test(url)) {
+    const ok = await probeHlsUrl(url, 20000);
+    return ok ? { ok: true, reason: '' } : { ok: false, reason: 'hlsFail' };
+  }
+  if (/\.mp4(\?[^#]*)?(#.*)?$/i.test(url)) {
+    // Direct MP4: a detached <video> needs no CORS for playback.
+    const ok = await new Promise((resolve) => {
+      const v = document.createElement('video');
+      v.muted = true; v.preload = 'metadata';
+      let settled = false;
+      const finish = (r) => { if (settled) return; settled = true; clearTimeout(timer); v.removeAttribute('src'); resolve(r); };
+      const timer = setTimeout(() => finish(false), 15000);
+      v.addEventListener('loadedmetadata', () => finish(true));
+      v.addEventListener('error', () => finish(false));
+      v.src = url;
+    });
+    return ok ? { ok: true, reason: '' } : { ok: false, reason: 'hlsFail' };
+  }
+  // Other stream-like URLs (.ts/.mpd//live//manifest): try a plain fetch;
+  // many IPTV hosts block CORS, so a blocked fetch proves nothing — it is
+  // "unknown", never "dead". A 405 (HEAD not allowed) still proves the
+  // server answered, so it counts as alive.
+  try {
+    const c = new AbortController();
+    const timer = setTimeout(() => c.abort(), 10000);
+    const r = await fetch(url, { method: 'HEAD', signal: c.signal, redirect: 'follow' });
+    clearTimeout(timer);
+    return (r.ok || r.status === 405) ? { ok: true, reason: '' } : { ok: false, reason: 'hlsFail' };
+  } catch (e) {
+    return { ok: null, reason: 'apiFail' };
+  }
+}
+function myCheckTally(results) {
+  let ok = 0, bad = 0, unk = 0;
+  for (const r of results) { if (r.ok === true) ok++; else if (r.ok === false) bad++; else unk++; }
+  return { ok, bad, unk };
+}
+function myCheckStatusText(r) {
+  const reason = r.reason ? ' — ' + t('myReason' + r.reason[0].toUpperCase() + r.reason.slice(1)) : '';
+  if (r.ok === true) return t('myCheckOk');
+  if (r.ok === false) return t('myCheckBad') + reason;
+  return t('myCheckUnknown') + reason;
+}
+function renderMyCheckResults() {
+  const box = $('#myCheckResults'); if (!box) return;
+  box.textContent = '';
+  myCheckRowEls = [];
+  if (!myCheckResults.length) { box.hidden = true; return; }
+  box.hidden = false;
+  for (const r of myCheckResults) {
+    const row = h('div', { class: 'admin-item' });
+    row.append(h('span', { text: r.ch.name }));
+    const st = h('span', { class: 'my-status my-unk', text: '…' });
+    row.append(st);
+    myCheckRowEls.push(st);
+    box.append(row);
+  }
+}
+function updateMyCheckRow(i) {
+  const r = myCheckResults[i], el = myCheckRowEls[i];
+  if (!r || !el) return;
+  el.textContent = myCheckStatusText(r);
+  el.className = 'my-status ' + (r.ok === true ? 'my-ok' : r.ok === false ? 'my-bad' : 'my-unk');
+}
+function myCheckSetStatus(msg) { const st = $('#myCheckStatus'); if (st) st.textContent = msg || ''; }
+async function myCheckAll() {
+  if (myCheckRunning) return;
+  const list = customChannels();
+  if (!list.length) { myCheckSetStatus(t('myCheckEmpty')); return; }
+  myCheckRunning = true; myCheckStop = false;
+  myCheckResults = list.map(ch => ({ ch, ok: null, reason: '' }));
+  renderMyCheckResults();
+  const btn = $('#myCheckBtn'), stopBtn = $('#myCheckStopBtn'), delRow = $('#myDelDeadRow');
+  if (btn) btn.disabled = true;
+  if (stopBtn) stopBtn.hidden = false;
+  if (delRow) delRow.hidden = true;
+  let done = 0;
+  const total = list.length;
+  const tick = () => myCheckSetStatus(t('myCheckProgress').replace('{done}', String(done)).replace('{total}', String(total)));
+  tick();
+  const mark = (idx, res) => { myCheckResults[idx] = { ch: list[idx], ok: res.ok, reason: res.reason || '' }; done++; updateMyCheckRow(idx); tick(); };
+  // Phase 1: URL channels (HLS/MP4/other) — 5 at a time so the phone
+  // never freezes, but a ~1,200-item list still finishes in minutes
+  // (most manifests answer in 1–3s; only dead servers hit the 20s cap).
+  const urlIdx = list.map((ch, i) => ({ ch, i })).filter(x => !x.ch.youtubeId && !x.ch.liveChannel);
+  let next = 0;
+  const worker = async () => {
+    while (next < urlIdx.length) {
+      if (myCheckStop) return;
+      const item = urlIdx[next++];
+      try { mark(item.i, await probeUrlChannel(item.ch)); } catch (e) { mark(item.i, { ok: null, reason: 'apiFail' }); }
+    }
+  };
+  await Promise.all([worker(), worker(), worker(), worker(), worker()]);
+  // Phase 2a: YouTube thumbnails — 5 at a time. A missing thumbnail
+  // means the video is gone/private, so those are dead immediately
+  // without ever creating a player.
+  const ytIdx = list.map((ch, i) => ({ ch, i })).filter(x => x.ch.youtubeId || x.ch.liveChannel);
+  const ytSurvivors = [];
+  let n2 = 0;
+  const thumbWorker = async () => {
+    while (n2 < ytIdx.length) {
+      if (myCheckStop) return;
+      const item = ytIdx[n2++];
+      const ch = item.ch;
+      if (ch.liveChannel && !ch.youtubeId) { ytSurvivors.push(item); continue; } // channel-only: no thumbnail to check
+      try {
+        const thumbOk = await probeImage('https://i.ytimg.com/vi/' + ch.youtubeId + '/hqdefault.jpg', 6000);
+        if (!thumbOk) mark(item.i, { ok: false, reason: 'noVideo' });
+        else ytSurvivors.push(item);
+      } catch (e) { ytSurvivors.push(item); } // thumbnail error proves nothing — let the player check decide
+    }
+  };
+  await Promise.all([thumbWorker(), thumbWorker(), thumbWorker(), thumbWorker(), thumbWorker()]);
+  // Phase 2b: YouTube playback probe — one hidden player at a time,
+  // only for the survivors of the thumbnail sweep.
+  for (const item of ytSurvivors) {
+    if (myCheckStop) break;
+    const ch = item.ch;
+    try {
+      mark(item.i, (ch.liveChannel && !ch.youtubeId)
+        ? await probeYtLiveChannel(ch.liveChannel, 12000)
+        : await probeYtPlayer(ch.youtubeId, 12000));
+    } catch (e) { mark(item.i, { ok: null, reason: 'apiFail' }); }
+  }
+  myCheckRunning = false;
+  if (btn) btn.disabled = false;
+  if (stopBtn) stopBtn.hidden = true;
+  const tally = myCheckTally(myCheckResults);
+  myCheckSetStatus(
+    (myCheckStop ? t('myCheckStopped').replace('{done}', String(done)) + ' ' : '') +
+    t('myCheckDone').replace('{ok}', String(tally.ok)).replace('{bad}', String(tally.bad)).replace('{unk}', String(tally.unk))
+  );
+  if (delRow) delRow.hidden = tally.bad === 0;
+}
+function myDeleteDead() {
+  const deadIds = new Set(myCheckResults.filter(r => r.ok === false).map(r => r.ch.id));
+  if (!deadIds.size) return;
+  if (!confirm(t('myDelDeadConfirm').replace('{n}', String(deadIds.size)))) return;
+  S.customChannels = S.customChannels.filter(x => !deadIds.has(x.id));
+  LS.set('customChannels', S.customChannels);
+  myCheckResults = myCheckResults.filter(r => !deadIds.has(r.ch.id));
+  renderMyCheckResults();
+  myCheckResults.forEach((r, i) => updateMyCheckRow(i));
+  const tally = myCheckTally(myCheckResults);
+  myCheckSetStatus(t('myCheckDone').replace('{ok}', String(tally.ok)).replace('{bad}', String(tally.bad)).replace('{unk}', String(tally.unk)));
+  const delRow = $('#myDelDeadRow'); if (delRow) delRow.hidden = true;
+  renderCustomChannels(); if (S.tab === 'livetv') renderLiveTv();
+  toast(t('myDelDeadDone').replace('{n}', String(deadIds.size)));
+}
+function myDeleteAll() {
+  const n = customChannels().length;
+  if (!n) { myCheckSetStatus(t('myCheckEmpty')); return; }
+  if (!confirm(t('myDelAllConfirm').replace('{n}', String(n)))) return;
+  // ONLY the owner's custom channels — built-in channels, movies,
+  // settings and the PIN are never touched here.
+  S.customChannels = [];
+  LS.set('customChannels', S.customChannels);
+  myCheckResults = [];
+  renderMyCheckResults();
+  myCheckSetStatus('');
+  const delRow = $('#myDelDeadRow'); if (delRow) delRow.hidden = true;
+  renderCustomChannels(); if (S.tab === 'livetv') renderLiveTv();
+  toast(t('myDelAllDone'));
+}
+function myExportSetStatus(msg) { const st = $('#myExportStatus'); if (st) st.textContent = msg || ''; }
+/* v34 export: one tap downloads the owner's custom-channel list as a JSON
+   file (names + links only) that they can send to Muse, so Muse can check
+   every channel and say exactly which are dead — the owner then deletes
+   them with the one-tap delete button. The channels themselves NEVER
+   leave this phone: the file is only a list. If the download fails, the
+   JSON is copied to the clipboard instead. */
+function myExportChannels() {
+  const list = customChannels();
+  if (!list.length) { myExportSetStatus(t('myExportEmpty')); return; }
+  const data = {
+    exportedAt: new Date().toISOString(),
+    note: 'Local custom channels from this device only — for checking, not for publishing.',
+    count: list.length,
+    channels: list.map(ch => ({
+      name: ch.name,
+      category: ch.cat,
+      type: ch.youtubeId ? 'youtube' : 'hls',
+      youtubeId: ch.youtubeId || undefined,
+      liveChannel: ch.liveChannel || undefined,
+      url: ch.hlsUrl || undefined
+    }))
+  };
+  const json = JSON.stringify(data, null, 2);
+  try {
+    const blob = new Blob([json], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'amar-channel.json';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { try { URL.revokeObjectURL(a.href); } catch (e) {} a.remove(); }, 5000);
+    myExportSetStatus(t('myExportDone').replace('{n}', String(list.length)));
+    toast(t('myExportDone').replace('{n}', String(list.length)));
+    return;
+  } catch (e) { /* fall through to clipboard */ }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(json).then(
+      () => myExportSetStatus(t('myExportCopy')),
+      () => myExportSetStatus(t('myExportEmpty'))
+    );
+  }
+}
 function renderUploadList() {
   const list = $('#uploadList'); if (!list) return;
   list.textContent = '';
@@ -2217,6 +2542,12 @@ function bindEvents() {
   buildChannelForm();
   $('#cfType').addEventListener('change', () => { $('#cfSrc').placeholder = $('#cfType').value === 'hls' ? t('cfSrcHls') : t('cfSrcYt'); syncHlsTestRow(); });
   $('#hlsTestBtn').addEventListener('click', testHlsLink);
+  // v34: check my channels + delete dead ones / delete all my channels
+  $('#myCheckBtn').addEventListener('click', myCheckAll);
+  $('#myCheckStopBtn').addEventListener('click', () => { myCheckStop = true; });
+  $('#myDelDeadBtn').addEventListener('click', myDeleteDead);
+  $('#myDelAllBtn').addEventListener('click', myDeleteAll);
+  $('#myExportBtn').addEventListener('click', myExportChannels);
   // v29: playlist import
   $('#plFetchBtn').addEventListener('click', plLoadFromUrl);
   $('#plPasteBtn').addEventListener('click', plLoadFromText);

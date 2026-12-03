@@ -343,6 +343,35 @@
             <span id="plCount" class="hint"></span>
           </div>
         </div>
+        <!-- v34: check MY channels — one "সব যাচাই করুন" tap checks every
+             custom channel on this device, then one delete button removes
+             the dead ones. Built-in channels are never touched. -->
+        <div class="playlist-box" id="myCheckBox">
+          <h4 data-i18n="myCheckTitle">আমার চ্যানেল যাচাই করুন</h4>
+          <p class="hint" data-i18n="myCheckNote">আপনার যোগ করা চ্যানেলগুলো একে একে যাচাই করে দেখাবে কোনটা চলে, কোনটা চলে না। শুধু আপনার চ্যানেল যাচাই হবে — সাইটের চ্যানেলগুলোতে হাত দেওয়া হবে না।</p>
+          <div class="form-row">
+            <button id="myCheckBtn" class="btn primary" type="button" data-i18n="myCheckBtn">সব যাচাই করুন</button>
+            <button id="myCheckStopBtn" class="btn ghost" type="button" data-i18n="myCheckStop" hidden>থামান</button>
+            <span id="myCheckStatus" class="hint" role="status"></span>
+          </div>
+          <div id="myCheckResults" class="pl-preview" hidden></div>
+          <div class="form-row" id="myDelDeadRow" hidden>
+            <button id="myDelDeadBtn" class="btn danger" type="button" data-i18n="myDelDead">চলে না এমন সব ডিলিট করুন</button>
+          </div>
+          <div class="form-row">
+            <button id="myDelAllBtn" class="btn danger" type="button" data-i18n="myDelAll">আমার সব চ্যানেল ডিলিট করুন</button>
+          </div>
+          <p class="hint" data-i18n="myCheckLimit">YouTube যাচাই: ভিডিওটি আছে কি না আর চালু হয় কি না দেখা হয় — লাইভ কি না তা যাচাই করা যায় না (API key ছাড়া)। HLS যাচাই: স্ট্রিমের প্লেলিস্ট লোড হয় কি না দেখা হয়। যাচাই হয়নি এমন চ্যানেল ডিলিট হয় না — সেগুলো রেখে দেওয়া হয়।</p>
+          <!-- v34 export: the owner can send their channel list to Muse so
+               Muse can check each one — the channels themselves stay on
+               this phone; the file carries names + links only. -->
+          <h4 data-i18n="myExportTitle">আমার চ্যানেল এক্সপোর্ট করুন</h4>
+          <div class="form-row">
+            <button id="myExportBtn" class="btn ghost" type="button" data-i18n="myExportBtn">এক্সপোর্ট করুন (JSON)</button>
+            <span id="myExportStatus" class="hint" role="status"></span>
+          </div>
+          <p class="hint" data-i18n="myExportNote">এই ফাইলটি শুধু যাচাইয়ের জন্য — আপনার চ্যানেলগুলো এই ফোনেই থাকবে, ফাইলে শুধু তাদের নাম ও লিংক যাবে। ফাইলটি আমাকে (Muse) পাঠালে আমি প্রতিটি চ্যানেল যাচাই করে বলবো কোনগুলো চলে না — তারপর আপনি "চলে না এমন সব ডিলিট করুন" চাপলেই সেগুলো মুছে যাবে। প্লেলিস্ট থেকে আনা চ্যানেল পাবলিক সাইটে দেওয়া যায় না — সেগুলোর বেশিরভাগই অনুমোদনহীন কপি; পাবলিক সাইটে শুধু অফিসিয়াল / অনুমোদিত স্ট্রিম থাকে।</p>
+        </div>
         <div id="customChannelList" class="admin-list"></div>
       </div>
       <div id="adminSecurity" class="admin-pane" hidden>
