@@ -1143,18 +1143,50 @@ function playYoutube(epItem) {
   const ytSrc = epItem.liveChannel
     ? 'https://www.youtube-nocookie.com/embed/live_stream?channel=' + encodeURIComponent(epItem.liveChannel) + '&autoplay=1&playsinline=1'
     : 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(epItem.youtubeId) + '?autoplay=1&rel=0&playsinline=1';
-  P.ytFrame = h('iframe', { src: ytSrc, referrerpolicy: 'unsafe-url', allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture', allowfullscreen: 'true', title: epItem.name });
-  P.ytFrame.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2';
-  P.ytFrame.addEventListener('load', () => {
-    clearTimeout(P.ytTimer); P.ytTimer = null;
-    $('#playerLoading').style.display = 'none';
-  });
-  wrap.append(P.ytFrame);
-  // No error overlay, no timer, no rebuild for YouTube: cross-origin we
-  // cannot see playback state, and YouTube shows its own error inside
-  // the frame when a video genuinely fails. The loading spinner just
-  // drops after 60s if the embed is slow.
-  P.ytTimer = setTimeout(() => { $('#playerLoading').style.display = 'none'; }, 60000);
+  // v31 — resilient YouTube loading. Root causes found 2026-12-03: the
+  // old code set the iframe src at creation (before the load listener
+  // was attached) and then left the site spinner up for 60s with no
+  // error or retry path — so a slow/stalled embed looked like a dead
+  // black player (Aruvi), and a channel that is not live right now
+  // (Sony SAB: @SonySAB/live has no live stream) sat black with no
+  // explanation and no way out. Now: (a) listeners are attached
+  // BEFORE src is set; (b) the site spinner drops after 12s even if
+  // the embed is still loading — YouTube's own loading UI / play
+  // button stays visible and tappable inside the frame; (c) a stalled
+  // or failed embed is retried once, then the notice bar appears
+  // (Retry / Open on YouTube) instead of a black screen. No error
+  // overlay over the video — the notice bar stays below it, as in v20.
+  let tried = 0;
+  const loadYt = () => {
+    if (P.ytFrame) { P.ytFrame.remove(); P.ytFrame = null; }
+    const fr = h('iframe', { allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture', allowfullscreen: 'true', title: epItem.name });
+    fr.setAttribute('referrerpolicy', 'unsafe-url');
+    fr.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2';
+    let settled = false;
+    const done = () => { if (settled) return; settled = true; clearTimeout(P.ytTimer); P.ytTimer = null; $('#playerLoading').style.display = 'none'; };
+    const onYtFail = () => {
+      if (settled) return;
+      if (tried < 1) { tried++; loadYt(); return; }
+      clearTimeout(P.ytTimer); P.ytTimer = null;
+      $('#playerLoading').style.display = 'none';
+      showPlayerNotice(epItem);
+    };
+    fr.addEventListener('load', done);
+    fr.addEventListener('error', onYtFail);
+    P.ytFrame = fr;
+    wrap.append(fr);
+    fr.src = ytSrc; // set AFTER the listeners — no load-before-listen race
+    clearTimeout(P.ytTimer);
+    P.ytTimer = setTimeout(() => {
+      if (settled) return;
+      // Embed is slow: stop showing OUR spinner — the frame keeps
+      // loading underneath and YouTube's own UI stays usable.
+      $('#playerLoading').style.display = 'none';
+      // If it still has not loaded after another 15s, retry / fail.
+      P.ytTimer = setTimeout(() => { if (!settled) onYtFail(); }, 15000);
+    }, 12000);
+  };
+  loadYt();
 }
 async function loadCandidate(idx, epItem) {
   epItem = epItem || currentEpItem();
