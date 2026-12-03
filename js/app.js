@@ -50,8 +50,8 @@ const LANGS = [
   ['tr', 'Türkçe'], ['ru', 'Русский']
 ];
 const I18N = {
-  bn: { home: 'হোম', movies: 'মুভি', series: 'সিরিজ', other: 'অন্যান্য', discover: 'ডিসকভার', archive: 'আর্কাইভ', watchlist: 'ওয়াচলিস্ট', history: 'হিস্টরি', settings: 'সেটিংস', admin: 'অ্যাডমিন', searchPh: 'মুভি খুঁজুন…', play: 'চালান', details: 'বিস্তারিত', favorite: 'প্রিয়', download: 'ডাউনলোড', retry: 'আবার চেষ্টা করুন', openSource: 'সোর্সে খুলুন', cancel: 'বাতিল', connect: 'যুক্ত করুন', trending: 'ট্রেন্ডিং', allTitles: 'সব টাইটেল', noResults: 'কিছু পাওয়া যায়নি।', emptyLibrary: 'এখনো কোনো টাইটেল নেই — রিপো যোগ করলে মুভি আসবে।', loadMore: 'আরও লোড করুন', continueWatching: 'চালিয়ে দেখুন', providers: 'প্রোভাইডার ও মেগা রেপো', source: 'সোর্স', sortRating: 'রেটিং অনুযায়ী', sortYear: 'সাল অনুযায়ী', sortName: 'নাম অনুযায়ী', sortNewest: 'নতুন আগে', language: 'ভাষা', accentTheme: 'অ্যাকসেন্ট থিম', density: 'কার্ড ঘনত্ব', densityComfort: 'আরামদায়ক', densityCompact: 'কমপ্যাক্ট', showHero: 'হিরো ব্যানার দেখান', autoNext: 'পরের পর্ব নিজে থেকে চালু করুন', settingsHint: 'সেটিংস এই ডিভাইসেই সংরক্ষিত হয়।', titles: 'টাইটেল', upload: 'আপলোড', repos: 'রিপোজিটরি', megaRepo: 'মেগা রেপো', security: 'সিকিউরিটি', pinSetupText: 'প্রথমবার অ্যাডমিন PIN সেট করুন (কমপক্ষে ৪ সংখ্যা, 1234/0000 নয়)।', pinUnlockText: 'অ্যাডমিন খুলতে PIN দিন।', pinPh: 'PIN', pinPh2: 'আবার PIN দিন', setPin: 'PIN সেট করুন', unlock: 'আনলক', changePin: 'PIN পরিবর্তন', lockNow: 'এখনই লক করুন', wipeData: 'সব লোকাল ডেটা মুছুন', securityNote: 'PIN শুধু PBKDF2 হ্যাশ হিসেবে সংরক্ষিত হয়। ভুল PIN ৫ বার দিলে অ্যাডমিন ১৫ মিনিট লক থাকে। ৩০ মিনিট নিষ্ক্রিয় থাকলে সেশন নিজে থেকে লক হয়।', addTitle: 'টাইটেল যোগ করুন', fName: 'নাম *', fGenre: 'জনরা', fYear: 'সাল', fLang: 'ভাষা', fVideo: 'ভিডিও লিংক (http/https)', fPoster: 'পোস্টার লিংক (ঐচ্ছিক)', fDesc: 'বর্ণনা', uploadText: 'নিজের ভিডিও/পোস্টার/সাবটাইটেল আপলোড করুন — এই ডিভাইসেই সংরক্ষিত হবে। শুধু নিজের বা লাইসেন্সপ্রাপ্ত কনটেন্ট আপলোড করুন।', videoFile: 'ভিডিও ফাইল (video/*, সর্বোচ্চ 200MB)', posterFile: 'পোস্টার ছবি (image/*)', subFile: 'সাবটাইটেল (.srt / .vtt)', saveUpload: 'আপলোড সংরক্ষণ করুন', repoUrl: 'রিপোজিটরি URL (repo.json)', addRepo: 'রিপো যোগ করুন', jsonImport: 'JSON পেস্ট-ইমপোর্ট (সর্বোচ্চ ৫০০)', importJson: 'ইমপোর্ট করুন', syncNow: 'এখনই সিঙ্ক করুন', footerNote: 'শুধু ফ্রি, পাবলিক ডোমেইন ও অনুমোদিত কনটেন্ট — কোনো পাইরেটেড সোর্স নয়।', footerFine: 'লাইব্রেরি ও সেটিংস এই ডিভাইসের ব্রাউজারে সংরক্ষিত থাকে।', tmdbKeyPh: 'TMDb API key (optional)', tmdbNotConfigured: 'TMDb এখনো যুক্ত হয়নি — উপরে আপনার ফ্রি API key দিন। key শুধু এই সেশনের মেমরিতে থাকে, কোথাও সংরক্ষিত হয় না।', loading: 'লোড হচ্ছে…', loadError: 'ভিডিওটা লোড হয়নি — নেটওয়ার্ক ধীর হলে বা সার্ভার ব্যস্ত থাকলে এমন হয়। আবার চেষ্টা করুন, অথবা সরাসরি সোর্স লিংকে খুলে দেখুন।', syncOk: 'মেগা রেপো সিঙ্ক হয়েছে', syncFail: 'লাইভ সিঙ্ক হয়নি — সংরক্ষিত ক্যাটালগ চলছে', bakedCatalog: 'সংরক্ষিত ক্যাটালগ', addedWatch: 'ওয়াচলিস্টে যোগ হয়েছে', removedWatch: 'ওয়াচলিস্ট থেকে সরানো হয়েছে', addedFav: 'প্রিয় তালিকায় যোগ হয়েছে', removedFav: 'প্রিয় তালিকা থেকে সরানো হয়েছে', pinSet: 'PIN সেট হয়েছে', pinWrong: 'ভুল PIN', pinWeak: 'দুর্বল PIN — অন্য PIN দিন', pinMismatch: 'দুটি PIN মেলেনি', pinChanged: 'PIN পরিবর্তন হয়েছে', lockedOut: 'অনেকবার ভুল PIN — ১৫ মিনিট লক', unlocked: 'অ্যাডমিন আনলক হয়েছে', importOk: 'ইমপোর্ট সম্পন্ন হয়েছে', importFail: 'ইমপোর্ট ব্যর্থ — JSON যাচাই করুন', repoAdded: 'রিপো যোগ হয়েছে', repoRemoved: 'রিপো সরানো হয়েছে', syncing: 'সিঙ্ক হচ্ছে…', downloaded: 'ডাউনলোড সম্পন্ন', dlFailed: 'ডাউনলোড ব্যর্থ হয়েছে', nextEp: 'পরের পর্ব', quality: 'কোয়ালিটি', speed: 'গতি', subs: 'সাবটাইটেল', audio: 'অডিও', noSubs: 'সাবটাইটেল নেই', subLoaded: 'সাবটাইটেল লোড হয়েছে', uploadSaved: 'আপলোড সংরক্ষিত হয়েছে', titleSaved: 'টাইটেল সংরক্ষিত হয়েছে', titleDeleted: 'টাইটেল মোছা হয়েছে', confirmDelete: 'মুছে ফেলবেন?', episodes: 'পর্ব', season: 'পর্ব', noKey: 'key ছাড়া Discover কাজ করবে না', searching: 'খুঁজছি…', archiveNote: 'Internet Archive-এর পাবলিক ডোমেইন ফিচার ফিল্ম — ২৯,৬৫৭টি আসল সিনেমা।', providersNote: 'প্রোভাইডারগুলো শুধু ডেটা — কোনো কোড চালানো হয় না।', localOnly: 'এই ডিভাইসে', resumeFrom: 'এখান থেকে চালিয়ে দেখুন', watchProviders: 'কোথায় দেখবেন (আইনি)', noAudioTracks: 'অন্য অডিও ট্র্যাক নেই', liveSync: 'লাইভ সিঙ্ক', savedCatalog: 'সংরক্ষিত ক্যাটালগ', livetv: '📺 লাইভ টিভি', live: 'লাইভ', liveTvNote: 'চ্যানেলগুলোর অফিসিয়াল YouTube লাইভ — সরাসরি সম্প্রচার।' },
-  en: { home: 'Home', movies: 'Movies', series: 'Series', other: 'Other', discover: 'Discover', archive: 'Archive', watchlist: 'Watchlist', history: 'History', settings: 'Settings', admin: 'Admin', searchPh: 'Search movies…', play: 'Play', details: 'Details', favorite: 'Favorite', download: 'Download', retry: 'Try again', openSource: 'Open source', cancel: 'Cancel', connect: 'Connect', trending: 'Trending', allTitles: 'All titles', noResults: 'Nothing found.', emptyLibrary: 'No titles yet — add a repository to bring movies here.', loadMore: 'Load more', continueWatching: 'Continue watching', providers: 'Providers & Mega Repo', source: 'Source', sortRating: 'By rating', sortYear: 'By year', sortName: 'By name', sortNewest: 'Newest first', language: 'Language', accentTheme: 'Accent theme', density: 'Card density', densityComfort: 'Comfortable', densityCompact: 'Compact', showHero: 'Show hero banner', autoNext: 'Autoplay next episode', settingsHint: 'Settings are saved on this device only.', titles: 'Titles', upload: 'Upload', repos: 'Repositories', megaRepo: 'Mega Repo', security: 'Security', pinSetupText: 'Set your admin PIN for the first time (at least 4 digits, not 1234/0000).', pinUnlockText: 'Enter your PIN to open admin.', pinPh: 'PIN', pinPh2: 'PIN again', setPin: 'Set PIN', unlock: 'Unlock', changePin: 'Change PIN', lockNow: 'Lock now', wipeData: 'Erase all local data', securityNote: 'The PIN is stored only as a PBKDF2 hash. 5 wrong attempts lock admin for 15 minutes. The session auto-locks after 30 minutes idle.', addTitle: 'Add title', fName: 'Name *', fGenre: 'Genre', fYear: 'Year', fLang: 'Language', fVideo: 'Video link (http/https)', fPoster: 'Poster link (optional)', fDesc: 'Description', uploadText: 'Upload your own video / poster / subtitle — saved on this device only. Upload only content you own or are licensed to share.', videoFile: 'Video file (video/*, max 200MB)', posterFile: 'Poster image (image/*)', subFile: 'Subtitle (.srt / .vtt)', saveUpload: 'Save upload', repoUrl: 'Repository URL (repo.json)', addRepo: 'Add repository', jsonImport: 'JSON paste-import (max 500)', importJson: 'Import', syncNow: 'Sync now', footerNote: 'Only free, public-domain and authorized content — no pirated sources.', footerFine: 'Library and settings are stored in this device’s browser.', tmdbKeyPh: 'TMDb API key (optional)', tmdbNotConfigured: 'TMDb is not connected yet — enter your free API key above. The key lives only in this session’s memory, it is never saved.', loading: 'Loading…', loadError: 'The video failed to load — this happens on a slow network or a busy server. Try again, or open the source link directly.', syncOk: 'Mega Repo synced', syncFail: 'Live sync failed — saved catalog is running', bakedCatalog: 'Saved catalog', addedWatch: 'Added to watchlist', removedWatch: 'Removed from watchlist', addedFav: 'Added to favorites', removedFav: 'Removed from favorites', pinSet: 'PIN set', pinWrong: 'Wrong PIN', pinWeak: 'Weak PIN — choose another', pinMismatch: 'PINs do not match', pinChanged: 'PIN changed', lockedOut: 'Too many wrong PINs — locked for 15 minutes', unlocked: 'Admin unlocked', importOk: 'Import complete', importFail: 'Import failed — check the JSON', repoAdded: 'Repository added', repoRemoved: 'Repository removed', syncing: 'Syncing…', downloaded: 'Download complete', dlFailed: 'Download failed', nextEp: 'Next episode', quality: 'Quality', speed: 'Speed', subs: 'Subtitles', audio: 'Audio', noSubs: 'No subtitles', subLoaded: 'Subtitle loaded', uploadSaved: 'Upload saved', titleSaved: 'Title saved', titleDeleted: 'Title deleted', confirmDelete: 'Delete it?', episodes: 'Episodes', season: 'Episode', noKey: 'Discover needs a key', searching: 'Searching…', archiveNote: 'Internet Archive public-domain feature films — 29,657 real films.', providersNote: 'Providers are data only — no code is ever executed.', localOnly: 'On this device', resumeFrom: 'Resume from here', watchProviders: 'Where to watch (legal)', noAudioTracks: 'No alternate audio tracks', liveSync: 'Live sync', savedCatalog: 'Saved catalog', livetv: '📺 Live TV', live: 'LIVE', liveTvNote: 'Official YouTube live streams of the channels.' },
+  bn: { home: 'হোম', movies: 'মুভি', series: 'সিরিজ', other: 'অন্যান্য', discover: 'ডিসকভার', archive: 'আর্কাইভ', watchlist: 'ওয়াচলিস্ট', history: 'হিস্টরি', settings: 'সেটিংস', admin: 'অ্যাডমিন', searchPh: 'মুভি খুঁজুন…', play: 'চালান', details: 'বিস্তারিত', favorite: 'প্রিয়', download: 'ডাউনলোড', retry: 'আবার চেষ্টা করুন', openSource: 'সোর্সে খুলুন', cancel: 'বাতিল', connect: 'যুক্ত করুন', trending: 'ট্রেন্ডিং', allTitles: 'সব টাইটেল', noResults: 'কিছু পাওয়া যায়নি।', emptyLibrary: 'এখনো কোনো টাইটেল নেই — রিপো যোগ করলে মুভি আসবে।', loadMore: 'আরও লোড করুন', continueWatching: 'চালিয়ে দেখুন', providers: 'প্রোভাইডার ও মেগা রেপো', source: 'সোর্স', sortRating: 'রেটিং অনুযায়ী', sortYear: 'সাল অনুযায়ী', sortName: 'নাম অনুযায়ী', sortNewest: 'নতুন আগে', language: 'ভাষা', accentTheme: 'অ্যাকসেন্ট থিম', density: 'কার্ড ঘনত্ব', densityComfort: 'আরামদায়ক', densityCompact: 'কমপ্যাক্ট', showHero: 'হিরো ব্যানার দেখান', autoNext: 'পরের পর্ব নিজে থেকে চালু করুন', settingsHint: 'সেটিংস এই ডিভাইসেই সংরক্ষিত হয়।', titles: 'টাইটেল', upload: 'আপলোড', repos: 'রিপোজিটরি', megaRepo: 'মেগা রেপো', security: 'সিকিউরিটি', pinSetupText: 'প্রথমবার অ্যাডমিন PIN সেট করুন (কমপক্ষে ৪ সংখ্যা, 1234/0000 নয়)।', pinUnlockText: 'অ্যাডমিন খুলতে PIN দিন।', pinPh: 'PIN', pinPh2: 'আবার PIN দিন', setPin: 'PIN সেট করুন', unlock: 'আনলক', changePin: 'PIN পরিবর্তন', lockNow: 'এখনই লক করুন', wipeData: 'সব লোকাল ডেটা মুছুন', securityNote: 'PIN শুধু PBKDF2 হ্যাশ হিসেবে সংরক্ষিত হয়। ভুল PIN ৫ বার দিলে অ্যাডমিন ১৫ মিনিট লক থাকে। ৩০ মিনিট নিষ্ক্রিয় থাকলে সেশন নিজে থেকে লক হয়।', addTitle: 'টাইটেল যোগ করুন', fName: 'নাম *', fGenre: 'জনরা', fYear: 'সাল', fLang: 'ভাষা', fVideo: 'ভিডিও লিংক (http/https)', fPoster: 'পোস্টার লিংক (ঐচ্ছিক)', fDesc: 'বর্ণনা', uploadText: 'নিজের ভিডিও/পোস্টার/সাবটাইটেল আপলোড করুন — এই ডিভাইসেই সংরক্ষিত হবে। শুধু নিজের বা লাইসেন্সপ্রাপ্ত কনটেন্ট আপলোড করুন।', videoFile: 'ভিডিও ফাইল (video/*, সর্বোচ্চ 200MB)', posterFile: 'পোস্টার ছবি (image/*)', subFile: 'সাবটাইটেল (.srt / .vtt)', saveUpload: 'আপলোড সংরক্ষণ করুন', repoUrl: 'রিপোজিটরি URL (repo.json)', addRepo: 'রিপো যোগ করুন', jsonImport: 'JSON পেস্ট-ইমপোর্ট (সর্বোচ্চ ৫০০)', importJson: 'ইমপোর্ট করুন', syncNow: 'এখনই সিঙ্ক করুন', footerNote: 'শুধু ফ্রি, পাবলিক ডোমেইন ও অনুমোদিত কনটেন্ট — কোনো পাইরেটেড সোর্স নয়।', footerFine: 'লাইব্রেরি ও সেটিংস এই ডিভাইসের ব্রাউজারে সংরক্ষিত থাকে।', tmdbKeyPh: 'TMDb API key (optional)', tmdbNotConfigured: 'TMDb এখনো যুক্ত হয়নি — উপরে আপনার ফ্রি API key দিন। key শুধু এই সেশনের মেমরিতে থাকে, কোথাও সংরক্ষিত হয় না।', loading: 'লোড হচ্ছে…', loadError: 'ভিডিওটা লোড হয়নি — নেটওয়ার্ক ধীর হলে বা সার্ভার ব্যস্ত থাকলে এমন হয়। আবার চেষ্টা করুন, অথবা সরাসরি সোর্স লিংকে খুলে দেখুন।', syncOk: 'মেগা রেপো সিঙ্ক হয়েছে', syncFail: 'লাইভ সিঙ্ক হয়নি — সংরক্ষিত ক্যাটালগ চলছে', bakedCatalog: 'সংরক্ষিত ক্যাটালগ', addedWatch: 'ওয়াচলিস্টে যোগ হয়েছে', removedWatch: 'ওয়াচলিস্ট থেকে সরানো হয়েছে', addedFav: 'প্রিয় তালিকায় যোগ হয়েছে', removedFav: 'প্রিয় তালিকা থেকে সরানো হয়েছে', pinSet: 'PIN সেট হয়েছে', pinWrong: 'ভুল PIN', pinWeak: 'দুর্বল PIN — অন্য PIN দিন', pinMismatch: 'দুটি PIN মেলেনি', pinChanged: 'PIN পরিবর্তন হয়েছে', lockedOut: 'অনেকবার ভুল PIN — ১৫ মিনিট লক', unlocked: 'অ্যাডমিন আনলক হয়েছে', importOk: 'ইমপোর্ট সম্পন্ন হয়েছে', importFail: 'ইমপোর্ট ব্যর্থ — JSON যাচাই করুন', repoAdded: 'রিপো যোগ হয়েছে', repoRemoved: 'রিপো সরানো হয়েছে', syncing: 'সিঙ্ক হচ্ছে…', downloaded: 'ডাউনলোড সম্পন্ন', dlFailed: 'ডাউনলোড ব্যর্থ হয়েছে', nextEp: 'পরের পর্ব', quality: 'কোয়ালিটি', speed: 'গতি', subs: 'সাবটাইটেল', audio: 'অডিও', noSubs: 'সাবটাইটেল নেই', subLoaded: 'সাবটাইটেল লোড হয়েছে', uploadSaved: 'আপলোড সংরক্ষিত হয়েছে', titleSaved: 'টাইটেল সংরক্ষিত হয়েছে', titleDeleted: 'টাইটেল মোছা হয়েছে', confirmDelete: 'মুছে ফেলবেন?', episodes: 'পর্ব', season: 'পর্ব', noKey: 'key ছাড়া Discover কাজ করবে না', searching: 'খুঁজছি…', archiveNote: 'Internet Archive-এর পাবলিক ডোমেইন ফিচার ফিল্ম — ২৯,৬৫৭টি আসল সিনেমা।', providersNote: 'প্রোভাইডারগুলো শুধু ডেটা — কোনো কোড চালানো হয় না।', localOnly: 'এই ডিভাইসে', resumeFrom: 'এখান থেকে চালিয়ে দেখুন', watchProviders: 'কোথায় দেখবেন (আইনি)', noAudioTracks: 'অন্য অডিও ট্র্যাক নেই', liveSync: 'লাইভ সিঙ্ক', savedCatalog: 'সংরক্ষিত ক্যাটালগ', livetv: '📺 লাইভ টিভি', live: 'লাইভ', liveTvNote: 'চ্যানেলগুলোর অফিসিয়াল YouTube লাইভ — সরাসরি সম্প্রচার।', catAll: 'সব', catBd: 'বাংলাদেশ', catPk: 'পাকিস্তান', catIn: 'ভারত' },
+  en: { home: 'Home', movies: 'Movies', series: 'Series', other: 'Other', discover: 'Discover', archive: 'Archive', watchlist: 'Watchlist', history: 'History', settings: 'Settings', admin: 'Admin', searchPh: 'Search movies…', play: 'Play', details: 'Details', favorite: 'Favorite', download: 'Download', retry: 'Try again', openSource: 'Open source', cancel: 'Cancel', connect: 'Connect', trending: 'Trending', allTitles: 'All titles', noResults: 'Nothing found.', emptyLibrary: 'No titles yet — add a repository to bring movies here.', loadMore: 'Load more', continueWatching: 'Continue watching', providers: 'Providers & Mega Repo', source: 'Source', sortRating: 'By rating', sortYear: 'By year', sortName: 'By name', sortNewest: 'Newest first', language: 'Language', accentTheme: 'Accent theme', density: 'Card density', densityComfort: 'Comfortable', densityCompact: 'Compact', showHero: 'Show hero banner', autoNext: 'Autoplay next episode', settingsHint: 'Settings are saved on this device only.', titles: 'Titles', upload: 'Upload', repos: 'Repositories', megaRepo: 'Mega Repo', security: 'Security', pinSetupText: 'Set your admin PIN for the first time (at least 4 digits, not 1234/0000).', pinUnlockText: 'Enter your PIN to open admin.', pinPh: 'PIN', pinPh2: 'PIN again', setPin: 'Set PIN', unlock: 'Unlock', changePin: 'Change PIN', lockNow: 'Lock now', wipeData: 'Erase all local data', securityNote: 'The PIN is stored only as a PBKDF2 hash. 5 wrong attempts lock admin for 15 minutes. The session auto-locks after 30 minutes idle.', addTitle: 'Add title', fName: 'Name *', fGenre: 'Genre', fYear: 'Year', fLang: 'Language', fVideo: 'Video link (http/https)', fPoster: 'Poster link (optional)', fDesc: 'Description', uploadText: 'Upload your own video / poster / subtitle — saved on this device only. Upload only content you own or are licensed to share.', videoFile: 'Video file (video/*, max 200MB)', posterFile: 'Poster image (image/*)', subFile: 'Subtitle (.srt / .vtt)', saveUpload: 'Save upload', repoUrl: 'Repository URL (repo.json)', addRepo: 'Add repository', jsonImport: 'JSON paste-import (max 500)', importJson: 'Import', syncNow: 'Sync now', footerNote: 'Only free, public-domain and authorized content — no pirated sources.', footerFine: 'Library and settings are stored in this device’s browser.', tmdbKeyPh: 'TMDb API key (optional)', tmdbNotConfigured: 'TMDb is not connected yet — enter your free API key above. The key lives only in this session’s memory, it is never saved.', loading: 'Loading…', loadError: 'The video failed to load — this happens on a slow network or a busy server. Try again, or open the source link directly.', syncOk: 'Mega Repo synced', syncFail: 'Live sync failed — saved catalog is running', bakedCatalog: 'Saved catalog', addedWatch: 'Added to watchlist', removedWatch: 'Removed from watchlist', addedFav: 'Added to favorites', removedFav: 'Removed from favorites', pinSet: 'PIN set', pinWrong: 'Wrong PIN', pinWeak: 'Weak PIN — choose another', pinMismatch: 'PINs do not match', pinChanged: 'PIN changed', lockedOut: 'Too many wrong PINs — locked for 15 minutes', unlocked: 'Admin unlocked', importOk: 'Import complete', importFail: 'Import failed — check the JSON', repoAdded: 'Repository added', repoRemoved: 'Repository removed', syncing: 'Syncing…', downloaded: 'Download complete', dlFailed: 'Download failed', nextEp: 'Next episode', quality: 'Quality', speed: 'Speed', subs: 'Subtitles', audio: 'Audio', noSubs: 'No subtitles', subLoaded: 'Subtitle loaded', uploadSaved: 'Upload saved', titleSaved: 'Title saved', titleDeleted: 'Title deleted', confirmDelete: 'Delete it?', episodes: 'Episodes', season: 'Episode', noKey: 'Discover needs a key', searching: 'Searching…', archiveNote: 'Internet Archive public-domain feature films — 29,657 real films.', providersNote: 'Providers are data only — no code is ever executed.', localOnly: 'On this device', resumeFrom: 'Resume from here', watchProviders: 'Where to watch (legal)', noAudioTracks: 'No alternate audio tracks', liveSync: 'Live sync', savedCatalog: 'Saved catalog', livetv: '📺 Live TV', live: 'LIVE', liveTvNote: 'Official YouTube live streams of the channels.', catAll: 'All', catBd: 'Bangladesh', catPk: 'Pakistan', catIn: 'India' },
   hi: { home: 'होम', movies: 'फ़िल्में', series: 'सीरीज़', other: 'अन्य', discover: 'डिस्कवर', archive: 'आर्काइव', watchlist: 'वॉचलिस्ट', history: 'इतिहास', settings: 'सेटिंग्स', admin: 'एडमिन', searchPh: 'फ़िल्म खोजें…', play: 'चलाएँ', details: 'विवरण', favorite: 'पसंदीदा', download: 'डाउनलोड', retry: 'फिर से कोशिश करें', openSource: 'सोर्स खोलें', cancel: 'रद्द करें', connect: 'जोड़ें', trending: 'ट्रेंडिंग', allTitles: 'सभी शीर्षक', noResults: 'कुछ नहीं मिला।', loadMore: 'और लोड करें', continueWatching: 'देखना जारी रखें', providers: 'प्रोवाइडर और मेगा रेपो', source: 'सोर्स', sortRating: 'रेटिंग अनुसार', sortYear: 'साल अनुसार', sortName: 'नाम अनुसार', sortNewest: 'नया पहले', language: 'भाषा', accentTheme: 'एक्सेंट थीम', density: 'कार्ड घनत्व', densityComfort: 'आरामदायक', densityCompact: 'कॉम्पैक्ट', showHero: 'हीरो बैनर दिखाएँ', autoNext: 'अगला एपिसोड अपने आप चलाएँ', settingsHint: 'सेटिंग्स इसी डिवाइस पर सहेजी जाती हैं।', titles: 'शीर्षक', upload: 'अपलोड', repos: 'रिपॉज़िटरी', megaRepo: 'मेगा रेपो', security: 'सुरक्षा', pinSetupText: 'पहली बार एडमिन PIN सेट करें (कम से कम 4 अंक, 1234/0000 नहीं)।', pinUnlockText: 'एडमिन खोलने के लिए PIN डालें।', pinPh: 'PIN', pinPh2: 'PIN फिर से', setPin: 'PIN सेट करें', unlock: 'अनलॉक', changePin: 'PIN बदलें', lockNow: 'अभी लॉक करें', wipeData: 'सभी लोकल डेटा मिटाएँ', securityNote: 'PIN केवल PBKDF2 हैश के रूप में सहेजा जाता है। 5 गलत प्रयासों पर एडमिन 15 मिनट के लिए लॉक हो जाता है। 30 मिनट निष्क्रिय रहने पर सत्र अपने आप लॉक हो जाता है।', addTitle: 'शीर्षक जोड़ें', fName: 'नाम *', fGenre: 'शैली', fYear: 'साल', fLang: 'भाषा', fVideo: 'वीडियो लिंक (http/https)', fPoster: 'पोस्टर लिंक (वैकल्पिक)', fDesc: 'विवरण', uploadText: 'अपना वीडियो / पोस्टर / सबटाइटल अपलोड करें — इसी डिवाइस पर सहेजा जाएगा। केवल अपना या लाइसेंस प्राप्त कंटेंट अपलोड करें।', videoFile: 'वीडियो फ़ाइल (video/*, अधिकतम 200MB)', posterFile: 'पोस्टर छवि (image/*)', subFile: 'सबटाइटल (.srt / .vtt)', saveUpload: 'अपलोड सहेजें', repoUrl: 'रिपॉज़िटरी URL (repo.json)', addRepo: 'रिपो जोड़ें', jsonImport: 'JSON पेस्ट-इम्पोर्ट (अधिकतम 500)', importJson: 'इम्पोर्ट करें', syncNow: 'अभी सिंक करें', footerNote: 'केवल मुफ़्त, पब्लिक डोमेन और अधिकृत कंटेंट — कोई पायरेटेड सोर्स नहीं।', footerFine: 'लाइब्रेरी और सेटिंग्स इस डिवाइस के ब्राउज़र में सहेजी जाती हैं।', tmdbKeyPh: 'TMDb API key (optional)', tmdbNotConfigured: 'TMDb अभी जुड़ा नहीं है — ऊपर अपनी मुफ़्त API key डालें। key केवल इस सत्र की मेमोरी में रहती है, कहीं सहेजी नहीं जाती।', loading: 'लोड हो रहा है…', loadError: 'वीडियो लोड नहीं हुआ — धीमा नेटवर्क या व्यस्त सर्वर होने पर ऐसा होता है। फिर से कोशिश करें, या सोर्स लिंक सीधे खोलें।', syncOk: 'मेगा रेपो सिंक हुआ', syncFail: 'लाइव सिंक नहीं हुआ — सहेजा गया कैटलॉग चल रहा है', bakedCatalog: 'सहेजा गया कैटलॉग', addedWatch: 'वॉचलिस्ट में जोड़ा गया', removedWatch: 'वॉचलिस्ट से हटाया गया', addedFav: 'पसंदीदा में जोड़ा गया', removedFav: 'पसंदीदा से हटाया गया', pinSet: 'PIN सेट हुआ', pinWrong: 'गलत PIN', pinWeak: 'कमज़ोर PIN — दूसरा चुनें', pinMismatch: 'PIN मेल नहीं खाते', pinChanged: 'PIN बदल गया', lockedOut: 'कई गलत PIN — 15 मिनट के लिए लॉक', unlocked: 'एडमिन अनलॉक हुआ', importOk: 'इम्पोर्ट पूरा हुआ', importFail: 'इम्पोर्ट विफल — JSON जाँचें', repoAdded: 'रिपो जोड़ा गया', repoRemoved: 'रिपो हटाया गया', syncing: 'सिंक हो रहा है…', downloaded: 'डाउनलोड पूरा', dlFailed: 'डाउनलोड विफल', nextEp: 'अगला एपिसोड', quality: 'क्वालिटी', speed: 'गति', subs: 'सबटाइटल', audio: 'ऑडियो', noSubs: 'सबटाइटल नहीं', subLoaded: 'सबटाइटल लोड हुआ', uploadSaved: 'अपलोड सहेजा गया', titleSaved: 'शीर्षक सहेजा गया', titleDeleted: 'शीर्षक हटाया गया', confirmDelete: 'हटाएँ?', episodes: 'एपिसोड', season: 'एपिसोड', noKey: 'Discover के लिए key चाहिए', searching: 'खोज रहे हैं…', archiveNote: 'Internet Archive पब्लिक डोमेन फीचर फ़िल्में — 29,657 असली फ़िल्में।', providersNote: 'प्रोवाइडर केवल डेटा हैं — कोई कोड कभी नहीं चलाया जाता।', localOnly: 'इस डिवाइस पर', resumeFrom: 'यहाँ से फिर से देखें', watchProviders: 'कहाँ देखें (कानूनी)', noAudioTracks: 'अन्य ऑडियो ट्रैक नहीं', liveSync: 'लाइव सिंक', savedCatalog: 'सहेजा गया कैटलॉग' },
   es: { home: 'Inicio', movies: 'Películas', series: 'Series', other: 'Otros', discover: 'Descubrir', archive: 'Archivo', watchlist: 'Mi lista', history: 'Historial', settings: 'Ajustes', admin: 'Admin', searchPh: 'Buscar películas…', play: 'Reproducir', details: 'Detalles', favorite: 'Favorito', download: 'Descargar', retry: 'Reintentar', openSource: 'Abrir fuente', cancel: 'Cancelar', connect: 'Conectar', trending: 'Tendencias', allTitles: 'Todos los títulos', noResults: 'No se encontró nada.', loadMore: 'Cargar más', continueWatching: 'Seguir viendo', providers: 'Proveedores y Mega Repo', source: 'Fuente', sortRating: 'Por valoración', sortYear: 'Por año', sortName: 'Por nombre', sortNewest: 'Más recientes', language: 'Idioma', accentTheme: 'Tema de acento', density: 'Densidad de tarjetas', densityComfort: 'Cómoda', densityCompact: 'Compacta', showHero: 'Mostrar banner principal', autoNext: 'Reproducir el siguiente episodio', settingsHint: 'Los ajustes se guardan solo en este dispositivo.', titles: 'Títulos', upload: 'Subir', repos: 'Repositorios', megaRepo: 'Mega Repo', security: 'Seguridad', pinSetupText: 'Establece tu PIN de administrador por primera vez (al menos 4 dígitos, no 1234/0000).', pinUnlockText: 'Introduce el PIN para abrir el admin.', pinPh: 'PIN', pinPh2: 'Repite el PIN', setPin: 'Establecer PIN', unlock: 'Desbloquear', changePin: 'Cambiar PIN', lockNow: 'Bloquear ahora', wipeData: 'Borrar todos los datos locales', securityNote: 'El PIN se guarda solo como hash PBKDF2. 5 intentos fallidos bloquean el admin 15 minutos. La sesión se bloquea sola tras 30 minutos de inactividad.', addTitle: 'Añadir título', fName: 'Nombre *', fGenre: 'Género', fYear: 'Año', fLang: 'Idioma', fVideo: 'Enlace de vídeo (http/https)', fPoster: 'Enlace de póster (opcional)', fDesc: 'Descripción', uploadText: 'Sube tu propio vídeo / póster / subtítulo — se guarda solo en este dispositivo. Sube solo contenido propio o con licencia.', videoFile: 'Archivo de vídeo (video/*, máx. 200MB)', posterFile: 'Imagen de póster (image/*)', subFile: 'Subtítulo (.srt / .vtt)', saveUpload: 'Guardar subida', repoUrl: 'URL del repositorio (repo.json)', addRepo: 'Añadir repositorio', jsonImport: 'Importar JSON pegado (máx. 500)', importJson: 'Importar', syncNow: 'Sincronizar ahora', footerNote: 'Solo contenido gratuito, de dominio público y autorizado — sin fuentes piratas.', footerFine: 'La biblioteca y los ajustes se guardan en el navegador de este dispositivo.', tmdbKeyPh: 'Clave API de TMDb (opcional)', tmdbNotConfigured: 'TMDb aún no está conectado — introduce tu clave API gratuita arriba. La clave vive solo en la memoria de esta sesión, nunca se guarda.', loading: 'Cargando…', loadError: 'El vídeo no se cargó — pasa con red lenta o servidor ocupado. Inténtalo de nuevo o abre la fuente directamente.', syncOk: 'Mega Repo sincronizado', syncFail: 'La sincronización en vivo falló — se usa el catálogo guardado', bakedCatalog: 'Catálogo guardado', addedWatch: 'Añadido a Mi lista', removedWatch: 'Quitado de Mi lista', addedFav: 'Añadido a favoritos', removedFav: 'Quitado de favoritos', pinSet: 'PIN establecido', pinWrong: 'PIN incorrecto', pinWeak: 'PIN débil — elige otro', pinMismatch: 'Los PIN no coinciden', pinChanged: 'PIN cambiado', lockedOut: 'Demasiados PIN incorrectos — bloqueado 15 minutos', unlocked: 'Admin desbloqueado', importOk: 'Importación completa', importFail: 'Importación fallida — revisa el JSON', repoAdded: 'Repositorio añadido', repoRemoved: 'Repositorio eliminado', syncing: 'Sincronizando…', downloaded: 'Descarga completa', dlFailed: 'La descarga falló', nextEp: 'Siguiente episodio', quality: 'Calidad', speed: 'Velocidad', subs: 'Subtítulos', audio: 'Audio', noSubs: 'Sin subtítulos', subLoaded: 'Subtítulo cargado', uploadSaved: 'Subida guardada', titleSaved: 'Título guardado', titleDeleted: 'Título eliminado', confirmDelete: '¿Eliminar?', episodes: 'Episodios', season: 'Episodio', noKey: 'Descubrir necesita una clave', searching: 'Buscando…', archiveNote: 'Películas de dominio público de Internet Archive — 29.657 películas reales.', providersNote: 'Los proveedores son solo datos — nunca se ejecuta código.', localOnly: 'En este dispositivo', resumeFrom: 'Continuar desde aquí', watchProviders: 'Dónde ver (legal)', noAudioTracks: 'Sin pistas de audio alternativas', liveSync: 'Sincronización en vivo', savedCatalog: 'Catálogo guardado' },
   ar: { home: 'الرئيسية', movies: 'أفلام', series: 'مسلسلات', other: 'أخرى', discover: 'اكتشف', archive: 'الأرشيف', watchlist: 'قائمتي', history: 'السجل', settings: 'الإعدادات', admin: 'المسؤول', searchPh: 'ابحث عن فيلم…', play: 'تشغيل', details: 'التفاصيل', favorite: 'مفضل', download: 'تنزيل', retry: 'حاول مجددًا', openSource: 'افتح المصدر', cancel: 'إلغاء', connect: 'اتصال', trending: 'رائج', allTitles: 'كل العناوين', noResults: 'لم يتم العثور على شيء.', loadMore: 'تحميل المزيد', continueWatching: 'متابعة المشاهدة', providers: 'المزوّدون وميغا ريبو', source: 'المصدر', sortRating: 'حسب التقييم', sortYear: 'حسب السنة', sortName: 'حسب الاسم', sortNewest: 'الأحدث أولًا', language: 'اللغة', accentTheme: 'لون التمييز', density: 'كثافة البطاقات', densityComfort: 'مريحة', densityCompact: 'مدمجة', showHero: 'إظهار البانر الرئيسي', autoNext: 'تشغيل الحلقة التالية تلقائيًا', settingsHint: 'تُحفظ الإعدادات على هذا الجهاز فقط.', titles: 'العناوين', upload: 'رفع', repos: 'المستودعات', megaRepo: 'ميغا ريبو', security: 'الأمان', pinSetupText: 'عيّن رمز PIN للمسؤول لأول مرة (4 أرقام على الأقل، ليس 1234/0000).', pinUnlockText: 'أدخل PIN لفتح لوحة المسؤول.', pinPh: 'PIN', pinPh2: 'PIN مرة أخرى', setPin: 'تعيين PIN', unlock: 'فتح', changePin: 'تغيير PIN', lockNow: 'قفل الآن', wipeData: 'مسح كل البيانات المحلية', securityNote: 'يُحفظ PIN فقط كهاش PBKDF2. 5 محاولات خاطئة تقفل المسؤول 15 دقيقة. وتُقفل الجلسة تلقائيًا بعد 30 دقيقة من الخمول.', addTitle: 'أضف عنوانًا', fName: 'الاسم *', fGenre: 'النوع', fYear: 'السنة', fLang: 'اللغة', fVideo: 'رابط الفيديو (http/https)', fPoster: 'رابط الملصق (اختياري)', fDesc: 'الوصف', uploadText: 'ارفع الفيديو / الملصق / الترجمة الخاصة بك — تُحفظ على هذا الجهاز فقط. ارفع فقط محتوى تملكه أو مرخّصًا لك.', videoFile: 'ملف فيديو (video/*، حد أقصى 200MB)', posterFile: 'صورة الملصق (image/*)', subFile: 'ترجمة (.srt / .vtt)', saveUpload: 'حفظ الرفع', repoUrl: 'رابط المستودع (repo.json)', addRepo: 'أضف مستودعًا', jsonImport: 'استيراد JSON باللصق (حد أقصى 500)', importJson: 'استيراد', syncNow: 'زامن الآن', footerNote: 'محتوى مجاني وملك عام ومصرّح به فقط — بلا مصادر مقرصنة.', footerFine: 'تُحفظ المكتبة والإعدادات في متصفح هذا الجهاز.', tmdbKeyPh: 'مفتاح TMDb API (اختياري)', tmdbNotConfigured: 'لم يتم توصيل TMDb بعد — أدخل مفتاح API المجاني أعلاه. يبقى المفتاح في ذاكرة هذه الجلسة فقط ولا يُحفظ أبدًا.', loading: 'جارٍ التحميل…', loadError: 'تعذّر تحميل الفيديو — يحدث هذا مع شبكة بطيئة أو خادم مشغول. حاول مجددًا أو افتح رابط المصدر مباشرة.', syncOk: 'تمت مزامنة ميغا ريبو', syncFail: 'فشلت المزامنة المباشرة — يعمل الكتالوج المحفوظ', bakedCatalog: 'الكتالوج المحفوظ', addedWatch: 'أُضيف إلى قائمتي', removedWatch: 'أُزيل من قائمتي', addedFav: 'أُضيف إلى المفضلة', removedFav: 'أُزيل من المفضلة', pinSet: 'تم تعيين PIN', pinWrong: 'PIN خاطئ', pinWeak: 'PIN ضعيف — اختر آخر', pinMismatch: 'PIN غير متطابق', pinChanged: 'تم تغيير PIN', lockedOut: 'محاولات خاطئة كثيرة — مقفل 15 دقيقة', unlocked: 'تم فتح المسؤول', importOk: 'اكتمل الاستيراد', importFail: 'فشل الاستيراد — تحقق من JSON', repoAdded: 'تمت إضافة المستودع', repoRemoved: 'تمت إزالة المستودع', syncing: 'جارٍ المزامنة…', downloaded: 'اكتمل التنزيل', dlFailed: 'فشل التنزيل', nextEp: 'الحلقة التالية', quality: 'الجودة', speed: 'السرعة', subs: 'الترجمة', audio: 'الصوت', noSubs: 'لا توجد ترجمة', subLoaded: 'تم تحميل الترجمة', uploadSaved: 'تم حفظ الرفع', titleSaved: 'تم حفظ العنوان', titleDeleted: 'تم حذف العنوان', confirmDelete: 'حذف؟', episodes: 'الحلقات', season: 'حلقة', noKey: 'اكتشف يحتاج مفتاحًا', searching: 'جارٍ البحث…', archiveNote: 'أفلام الملك العام من Internet Archive — 29,657 فيلمًا حقيقيًا.', providersNote: 'المزوّدون بيانات فقط — لا يُنفَّذ أي كود أبدًا.', localOnly: 'على هذا الجهاز', resumeFrom: 'استئناف من هنا', watchProviders: 'أين تشاهد (قانوني)', noAudioTracks: 'لا توجد مسارات صوتية بديلة', liveSync: 'مزامنة مباشرة', savedCatalog: 'كتالوج محفوظ' },
@@ -90,7 +90,7 @@ function ensureUserRepos(saved) {
 }
 const S = {
   settings: Object.assign({ lang: 'en', theme: 'lux', density: 'comfortable', hero: true, autoNext: true }, LS.get('settings', {})),
-  tab: 'home', query: '', filters: { genre: '', lang: '', year: '', provider: '', sort: 'rating' },
+  tab: 'home', query: '', liveCat: 'all', filters: { genre: '', lang: '', year: '', provider: '', sort: 'rating' },
   catalog: [], iaItems: [], iaPage: 0, iaTotal: 0, iaLoading: false, iaDone: false, iaQuery: '',
   providers: [], syncLog: [], syncState: 'saved',
   watchlist: new Set(LS.get('watchlist', [])), favorites: new Set(LS.get('favorites', [])),
@@ -559,24 +559,36 @@ function renderArchiveGrid() {
 }
 
 /* ---------------- live TV ---------------- */
-/* Official YouTube live streams of Bangladeshi TV channels.
+/* Official YouTube live streams: Bangladesh (13) + Pakistan (6) + India (1).
    Verified 2026-12-03: each stream is live (isLiveContent) on the channel's
    official YouTube channel and embeddable (oEmbed 200). Only official
-   streams — no re-uploads, no aggregators, no piracy. */
+   streams — no re-uploads, no aggregators, no piracy.
+   NTV (bzkwxuW8Z4k) re-checked 2026-12-03 ~20:20 — still live; the
+   frozen-frame + error-overlay report was a player bug (spurious <video>
+   error / stale MP4 watchdog over a YouTube frame), fixed in the player
+   below: no src-less v.load(), 45s live-startup watchdog with one iframe
+   rebuild, Retry rebuilds the iframe, Open Source opens the YouTube page. */
 const LIVE_CHANNELS = [
-  { name: 'Jamuna TV', nameBn: 'যমুনা টিভি', youtubeId: '0-rwSA4wMp4' },
-  { name: 'Somoy TV', nameBn: 'সময় টিভি', youtubeId: 'bqRBvWSkWsA' },
-  { name: 'Ekattor TV', nameBn: 'একাত্তর টিভি', youtubeId: '61AzOPSbhJg' },
-  { name: 'Channel 24', nameBn: 'চ্যানেল ২৪', youtubeId: 'WMlDSbd6uB0' },
-  { name: 'Independent TV', nameBn: 'ইনডিপেনডেন্ট টিভি', youtubeId: '-GpTbaAbX5w' },
-  { name: 'DBC News', nameBn: 'ডিবিসি নিউজ', youtubeId: '5dAD8uAyqdE' },
-  { name: 'ATN News', nameBn: 'এটিএন নিউজ', youtubeId: '5r1dyMd9XFE' },
-  { name: 'News24', nameBn: 'নিউজ ২৪', youtubeId: 'Cd9UTKYlTjY' },
-  { name: 'Channel i', nameBn: 'চ্যানেল আই', youtubeId: 'XaFxLJiBpP8' },
-  { name: 'Desh TV', nameBn: 'দেশ টিভি', youtubeId: 'zNYRUVQSNCs' },
-  { name: 'EKHON TV', nameBn: 'এখন টিভি', youtubeId: 'VfTpNyBbvEQ' },
-  { name: 'NTV', nameBn: 'এনটিভি', youtubeId: 'bzkwxuW8Z4k' },
-  { name: 'RTV', nameBn: 'আরটিভি', youtubeId: '5hN3Y1bje-c' }
+  { name: 'Jamuna TV', nameBn: 'যমুনা টিভি', cat: 'bd', youtubeId: '0-rwSA4wMp4' },
+  { name: 'Somoy TV', nameBn: 'সময় টিভি', cat: 'bd', youtubeId: 'bqRBvWSkWsA' },
+  { name: 'Ekattor TV', nameBn: 'একাত্তর টিভি', cat: 'bd', youtubeId: '61AzOPSbhJg' },
+  { name: 'Channel 24', nameBn: 'চ্যানেল ২৪', cat: 'bd', youtubeId: 'WMlDSbd6uB0' },
+  { name: 'Independent TV', nameBn: 'ইনডিপেনডেন্ট টিভি', cat: 'bd', youtubeId: '-GpTbaAbX5w' },
+  { name: 'DBC News', nameBn: 'ডিবিসি নিউজ', cat: 'bd', youtubeId: '5dAD8uAyqdE' },
+  { name: 'ATN News', nameBn: 'এটিএন নিউজ', cat: 'bd', youtubeId: '5r1dyMd9XFE' },
+  { name: 'News24', nameBn: 'নিউজ ২৪', cat: 'bd', youtubeId: 'Cd9UTKYlTjY' },
+  { name: 'Channel i', nameBn: 'চ্যানেল আই', cat: 'bd', youtubeId: 'XaFxLJiBpP8' },
+  { name: 'Desh TV', nameBn: 'দেশ টিভি', cat: 'bd', youtubeId: 'zNYRUVQSNCs' },
+  { name: 'EKHON TV', nameBn: 'এখন টিভি', cat: 'bd', youtubeId: 'VfTpNyBbvEQ' },
+  { name: 'NTV', nameBn: 'এনটিভি', cat: 'bd', youtubeId: 'bzkwxuW8Z4k' },
+  { name: 'RTV', nameBn: 'আরটিভি', cat: 'bd', youtubeId: '5hN3Y1bje-c' },
+  { name: 'ARY Digital', nameBn: 'এআরওয়াই ডিজিটাল', cat: 'pk', youtubeId: '1k5dM9-_DyA' },
+  { name: 'ARY News', nameBn: 'এআরওয়াই নিউজ', cat: 'pk', youtubeId: '5FW9ZVMR_7M' },
+  { name: 'Geo News', nameBn: 'জিও নিউজ', cat: 'pk', youtubeId: '9mXKvBYgZ_E' },
+  { name: 'Hum News', nameBn: 'হাম নিউজ', cat: 'pk', youtubeId: 'AHEhtZUMML8' },
+  { name: '92 News', nameBn: '৯২ নিউজ', cat: 'pk', youtubeId: 'A6ZQOpoh5mc' },
+  { name: 'GNN', nameBn: 'জিএনএন', cat: 'pk', youtubeId: 'Pzv58lUgiVo' },
+  { name: 'Aaj Tak', nameBn: 'আজ তক', cat: 'in', youtubeId: 'Nq2wYlWFucg' }
 ];
 function liveCardEl(ch) {
   const play = () => openPlayer({ id: 'live-' + ch.youtubeId, name: ch.name + ' — ' + t('live'), youtubeId: ch.youtubeId });
@@ -590,7 +602,7 @@ function liveCardEl(ch) {
   card.append(poster);
   const body = h('div', { class: 'card-body' });
   body.append(h('p', { class: 'card-name', text: ch.name }));
-  body.append(h('p', { class: 'card-sub', text: ch.nameBn + ' · YouTube' }));
+  body.append(h('p', { class: 'card-sub', text: ch.nameBn + ' · ' + t(ch.cat === 'bd' ? 'catBd' : ch.cat === 'pk' ? 'catPk' : 'catIn') }));
   card.append(body);
   return card;
 }
@@ -598,12 +610,30 @@ function renderLiveTv() {
   if (S.tab !== 'livetv') return;
   const grid = $('#grid'); const empty = $('#gridEmpty');
   grid.textContent = '';
-  for (const ch of LIVE_CHANNELS) grid.append(liveCardEl(ch));
+  const list = LIVE_CHANNELS.filter(ch => S.liveCat === 'all' || ch.cat === S.liveCat);
+  for (const ch of list) grid.append(liveCardEl(ch));
   empty.hidden = true;
   $('#liveTvNote').hidden = false;
-  $('#gridTitle').textContent = t('livetv');
+  $('#gridTitle').textContent = t('livetv') + ' · ' + list.length;
   $('#loadMore').style.display = 'none';
+  renderLiveCats();
   renderSyncPill();
+}
+
+function renderLiveCats() {
+  let row = $('#liveCats');
+  if (!row) {
+    row = h('div', { id: 'liveCats', class: 'live-cats' });
+    $('#grid').parentNode.insertBefore(row, $('#grid'));
+  }
+  row.hidden = false;
+  row.textContent = '';
+  for (const c of ['all', 'bd', 'pk', 'in']) {
+    const key = c === 'all' ? 'catAll' : c === 'bd' ? 'catBd' : c === 'pk' ? 'catPk' : 'catIn';
+    const b = h('button', { class: 'live-cat' + (S.liveCat === c ? ' active' : ''), type: 'button', text: t(key) });
+    b.addEventListener('click', () => { S.liveCat = c; renderLiveTv(); });
+    row.append(b);
+  }
 }
 
 /* detail */
@@ -686,6 +716,7 @@ function renderAll() {
 }
 function setTab(tab) {
   S.tab = tab; S.gridShown = 48;
+  const lc = $('#liveCats'); if (lc) lc.hidden = tab !== 'livetv';
   $$('#tabs .tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
   const disc = $('#discoverSec');
   disc.hidden = tab !== 'discover';
@@ -703,16 +734,20 @@ function setTab(tab) {
 }
 
 /* ---------------- player ---------------- */
-const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, tapTimer: null, tapCount: 0, lastSave: 0 };
+const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytRetried: false, tapTimer: null, tapCount: 0, lastSave: 0 };
 const video = () => $('#playerVideo');
 function showModal(id) { $('#' + id).hidden = false; }
 function closeModal(id) { $('#' + id).hidden = true; if (id === 'playerModal') stopPlayer(); if (id === 'detailModal') document.body.style.overflow = ''; }
 function stopPlayer() {
   const v = video();
   try { v.pause(); } catch (e) {}
-  v.removeAttribute('src'); v.load();
+  // NOTE: do NOT call v.load() after removing src — a src-less load()
+  // fires an async <video> error event, which used to surface as a
+  // spurious error overlay over a freshly opened YouTube live frame.
+  v.removeAttribute('src');
   if (P.subTrack) { P.subTrack.remove(); P.subTrack = null; }
   if (P.ytFrame) { P.ytFrame.remove(); P.ytFrame = null; }
+  clearTimeout(P.ytTimer); P.ytTimer = null;
   $('#playerControls').style.display = ''; // playYoutube hides these; restore for MP4 playback
   v.style.display = '';
   clearInterval(P.watchTimer); P.watchTimer = null;
@@ -732,6 +767,11 @@ function currentEpItem() {
 }
 async function openPlayer(item, opts) {
   opts = opts || {};
+  // Clear any stale timers from a previous playback first — a leftover
+  // MP4 watchdog or YouTube startup timer must never fire over the
+  // new player (this caused a spurious error over live TV).
+  clearInterval(P.watchTimer); P.watchTimer = null;
+  clearTimeout(P.ytTimer); P.ytTimer = null; P.ytRetried = false;
   P.item = item; P.epIndex = opts.episodeIndex || 0; P.retried = false; P.stallStart = null; P.candIdx = 0;
   const epItem = currentEpItem();
   $('#playerTitle').textContent = epItem.name;
@@ -754,15 +794,46 @@ async function openPlayer(item, opts) {
 }
 function playYoutube(epItem) {
   const v = video(); v.style.display = 'none';
-  $('#playerLoading').style.display = 'none';
   const wrap = $('#playerWrap');
   if (P.ytFrame) P.ytFrame.remove();
-  // youtube-nocookie + unsafe-url referrer: a plain embed fails with
-  // Error 153 in sandboxed in-app frames unless the page URL is sent
-  // as the Referer (proven on the private site, 2026-12-01).
-  P.ytFrame = h('iframe', { src: 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(epItem.youtubeId) + '?autoplay=1&rel=0&playsinline=1', referrerpolicy: 'unsafe-url', allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture', allowfullscreen: 'true', title: epItem.name });
-  P.ytFrame.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2';
-  wrap.append(P.ytFrame);
+  P.ytFrame = null;
+  // The MP4 watchdog must never run under a YouTube frame.
+  clearInterval(P.watchTimer); P.watchTimer = null;
+  clearTimeout(P.ytTimer); P.ytTimer = null; P.ytRetried = false;
+  $('#playerError').hidden = true;
+  // Keep the loading overlay up until the embed document loads: live
+  // YouTube embeds start slowly on the user's network, and the error
+  // overlay must never appear over a frame that is still loading.
+  $('#playerLoading').style.display = '';
+  $('#playerLoadingText').textContent = t('loading');
+  const build = () => {
+    if (P.ytFrame) P.ytFrame.remove();
+    // youtube-nocookie + unsafe-url referrer: a plain embed fails with
+    // Error 153 in sandboxed in-app frames unless the page URL is sent
+    // as the Referer (proven on the private site, 2026-12-01).
+    const bust = P.ytRetried ? '&_t=' + Date.now() : '';
+    P.ytFrame = h('iframe', { src: 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(epItem.youtubeId) + '?autoplay=1&rel=0&playsinline=1' + bust, referrerpolicy: 'unsafe-url', allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture', allowfullscreen: 'true', title: epItem.name });
+    P.ytFrame.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2';
+    P.ytFrame.addEventListener('load', () => {
+      clearTimeout(P.ytTimer); P.ytTimer = null;
+      $('#playerLoading').style.display = 'none';
+    });
+    wrap.append(P.ytFrame);
+  };
+  build();
+  // Live-startup watchdog: 45s for the embed to load (slow networks);
+  // rebuild the iframe once, and only then show the error. Cross-origin
+  // we cannot see playback state inside the iframe, so a loaded frame
+  // is never declared an error.
+  const armTimer = () => {
+    clearTimeout(P.ytTimer);
+    P.ytTimer = setTimeout(() => {
+      if ($('#playerModal').hidden || !P.ytFrame) return;
+      if (!P.ytRetried) { P.ytRetried = true; build(); armTimer(); return; }
+      showPlayerError(epItem);
+    }, 45000);
+  };
+  armTimer();
   $('#playerControls').style.display = 'none';
 }
 function loadCandidate(idx, epItem) {
@@ -791,6 +862,7 @@ function loadCandidate(idx, epItem) {
   startWatchdog(epItem);
 }
 function startWatchdog(epItem) {
+  if (P.ytFrame) return; // MP4 watchdog must never run under a YouTube frame
   clearInterval(P.watchTimer);
   P.stallStart = Date.now(); P.lastBuffered = 0;
   const v = video();
@@ -808,8 +880,18 @@ function showPlayerError(epItem) {
   $('#playerLoading').style.display = 'none';
   $('#playerError').hidden = false;
   $('#playerErrorText').textContent = t('loadError');
-  $('#playerRetry').onclick = () => { $('#playerError').hidden = true; P.retried = false; loadCandidate(0); };
+  $('#playerRetry').onclick = () => {
+    $('#playerError').hidden = true; P.retried = false;
+    const it = epItem || currentEpItem();
+    // For YouTube items the retry must rebuild the iframe fresh —
+    // loadCandidate(0) has no MP4 candidates and would just re-show
+    // the error (this made "Try again" dead on live TV).
+    if (it && it.youtubeId) { playYoutube(it); return; }
+    loadCandidate(0);
+  };
   $('#playerOpenSrc').onclick = () => {
+    const it = epItem || currentEpItem();
+    if (it && it.youtubeId) { window.open('https://www.youtube.com/watch?v=' + encodeURIComponent(it.youtubeId), '_blank', 'noopener'); return; }
     const url = (P.candidates[P.candIdx] && P.candidates[P.candIdx].url) || (epItem && epItem.videoUrl) || '';
     if (url && isAllowedVideoUrl(url)) window.open(url, '_blank', 'noopener');
   };
@@ -937,6 +1019,8 @@ function bindPlayer() {
   v.addEventListener('pause', () => { $('#ctrlPlay').textContent = '▶'; });
   v.addEventListener('error', () => {
     if ($('#playerModal').hidden || !P.item) return;
+    if (P.ytFrame) return; // YouTube is the active player — a <video> error here is spurious
+    if (!v.currentSrc) return; // src-less video (player cleanup) is never a playback failure
     if (!P.retried) { P.retried = true; const next = P.candIdx + 1; if (next < P.candidates.length) { loadCandidate(next); return; } }
     showPlayerError(currentEpItem());
   });

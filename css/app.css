@@ -113,6 +113,9 @@ a{color:var(--accent-2)}
 .live-badge{position:absolute;top:.45rem;right:.45rem;background:#e62117;color:#fff;font-size:.72rem;font-weight:800;padding:.15rem .5rem;border-radius:999px;box-shadow:0 0 14px rgba(230,33,23,.55)}
 .live-badge::before{content:"";display:inline-block;width:.45rem;height:.45rem;border-radius:50%;background:#fff;margin-right:.3rem;animation:liveBlink 1.4s ease-in-out infinite}
 @keyframes liveBlink{0%,100%{opacity:1}50%{opacity:.25}}
+.live-cats{display:flex;flex-wrap:wrap;gap:.5rem;margin:.1rem 0 .9rem}
+.live-cat{border:1px solid var(--border);background:var(--surface-2);color:var(--muted);border-radius:999px;padding:.35rem .95rem;font-size:.85rem;font-weight:700;cursor:pointer}
+.live-cat.active{background:var(--gradient);color:var(--on-accent);border-color:transparent}
 .card-progress{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.18)}
 .card-progress i{display:block;height:100%;background:var(--gradient)}
 .card-body{padding:.55rem .65rem .65rem}
