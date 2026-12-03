@@ -734,7 +734,7 @@ function setTab(tab) {
 }
 
 /* ---------------- player ---------------- */
-const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytRetried: false, tapTimer: null, tapCount: 0, lastSave: 0 };
+const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytRetried: false, ytLoaded: false, tapTimer: null, tapCount: 0, lastSave: 0 };
 const video = () => $('#playerVideo');
 function showModal(id) { $('#' + id).hidden = false; }
 function closeModal(id) { $('#' + id).hidden = true; if (id === 'playerModal') stopPlayer(); if (id === 'detailModal') document.body.style.overflow = ''; }
@@ -808,6 +808,7 @@ function playYoutube(epItem) {
   $('#playerLoadingText').textContent = t('loading');
   const build = () => {
     if (P.ytFrame) P.ytFrame.remove();
+    P.ytFrame = null; P.ytLoaded = false;
     // youtube-nocookie + unsafe-url referrer: a plain embed fails with
     // Error 153 in sandboxed in-app frames unless the page URL is sent
     // as the Referer (proven on the private site, 2026-12-01).
@@ -816,7 +817,12 @@ function playYoutube(epItem) {
     P.ytFrame.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2';
     P.ytFrame.addEventListener('load', () => {
       clearTimeout(P.ytTimer); P.ytTimer = null;
+      P.ytLoaded = true;
       $('#playerLoading').style.display = 'none';
+      // The stream recovered/started: never leave a stale error
+      // overlay over a playing frame — this was the "Try again stays
+      // on top of the video on every live channel" bug.
+      $('#playerError').hidden = true;
     });
     wrap.append(P.ytFrame);
   };
@@ -829,6 +835,7 @@ function playYoutube(epItem) {
     clearTimeout(P.ytTimer);
     P.ytTimer = setTimeout(() => {
       if ($('#playerModal').hidden || !P.ytFrame) return;
+      if (P.ytLoaded) return; // a loaded frame is never an error
       if (!P.ytRetried) { P.ytRetried = true; build(); armTimer(); return; }
       showPlayerError(epItem);
     }, 45000);
