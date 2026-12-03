@@ -112,6 +112,7 @@ a{color:var(--accent-2)}
 .card-rating{position:absolute;top:.45rem;right:.45rem;background:var(--gradient);color:var(--on-accent);font-size:.72rem;font-weight:800;padding:.15rem .45rem;border-radius:999px}
 .live-badge{position:absolute;top:.45rem;right:.45rem;background:#e62117;color:#fff;font-size:.72rem;font-weight:800;padding:.15rem .5rem;border-radius:999px;box-shadow:0 0 14px rgba(230,33,23,.55)}
 .live-badge::before{content:"";display:inline-block;width:.45rem;height:.45rem;border-radius:50%;background:#fff;margin-right:.3rem;animation:liveBlink 1.4s ease-in-out infinite}
+.mine-badge{display:inline-block;margin-top:.3rem;padding:.1rem .5rem;border:1px solid var(--accent);border-radius:999px;font-size:.7rem;font-weight:700;color:var(--accent)}
 @keyframes liveBlink{0%,100%{opacity:1}50%{opacity:.25}}
 .live-cats{display:flex;flex-wrap:wrap;gap:.5rem;margin:.1rem 0 .9rem}
 .live-cat{border:1px solid var(--border);background:var(--surface-2);color:var(--muted);border-radius:999px;padding:.35rem .95rem;font-size:.85rem;font-weight:700;cursor:pointer}

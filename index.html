@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; frame-src https://www.youtube-nocookie.com; script-src 'self'; style-src 'self'; img-src 'self' data: https://archive.org https://*.archive.org https://image.tmdb.org https://i.ytimg.com; media-src 'self' blob: https://archive.org https://*.archive.org https://media.w3.org https://*.w3.org https://vjs.zencdn.net https://interactive-examples.mdn.mozilla.net https://download.blender.org https://*.blender.org https://streaming.madanichannel.tv; connect-src 'self' https://archive.org https://*.archive.org https://api.themoviedb.org https://image.tmdb.org https://raw.githubusercontent.com https://www.youtube.com https://www.youtube-nocookie.com https://streaming.madanichannel.tv;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; frame-src https://www.youtube-nocookie.com; script-src 'self'; style-src 'self'; img-src 'self' data: https://archive.org https://*.archive.org https://image.tmdb.org https://i.ytimg.com; media-src 'self' blob: https:; connect-src 'self' https:;">
 <link rel="stylesheet" href="css/app.css">
 <script defer src="js/hls.min.js"></script>
 <script defer src="js/app.js"></script>
@@ -235,6 +235,7 @@
         <button class="tab" data-atab="upload" type="button" data-i18n="upload">আপলোড</button>
         <button class="tab" data-atab="repos" type="button" data-i18n="repos">রিপোজিটরি</button>
         <button class="tab" data-atab="mega" type="button" data-i18n="megaRepo">মেগা রেপো</button>
+        <button class="tab" data-atab="channels" type="button" data-i18n="channels">চ্যানেল</button>
         <button class="tab" data-atab="security" type="button" data-i18n="security">সিকিউরিটি</button>
       </div>
       <div id="adminTitles" class="admin-pane">
@@ -273,6 +274,17 @@
         <button id="megaSyncBtn" class="btn primary" type="button" data-i18n="syncNow">এখনই সিঙ্ক করুন</button>
         <div class="providers" id="megaProviders"></div>
         <div class="sync-log" id="megaLog"></div>
+      </div>
+      <div id="adminChannels" class="admin-pane" hidden>
+        <form id="channelForm" class="form-grid">
+          <input id="cfName" required maxlength="200" data-i18n-ph="cfName" placeholder="চ্যানেলের নাম *">
+          <select id="cfCat"></select>
+          <select id="cfType"></select>
+          <input id="cfSrc" required maxlength="2000" placeholder="">
+          <button class="btn primary" type="submit" data-i18n="addChannel">চ্যানেল যোগ করুন</button>
+        </form>
+        <p class="hint" data-i18n="channelHelp">YouTube লাইভ ID পাবেন ভিডিও লিংকের v=… অংশ থেকে (যেমন youtube.com/watch?v=AbCdEfGhIjK — AbCdEfGhIjK অংশটুকু)। m3u8 হলো IPTV/লাইভ স্ট্রিমের ঠিকানা — .m3u8 দিয়ে শেষ হয়। এখানে যোগ করা চ্যানেল শুধু এই ডিভাইসেই সংরক্ষিত হয় — অন্য ভিজিটররা দেখতে পায় না।</p>
+        <div id="customChannelList" class="admin-list"></div>
       </div>
       <div id="adminSecurity" class="admin-pane" hidden>
         <button id="pinChangeBtn" class="btn ghost" type="button" data-i18n="changePin">PIN পরিবর্তন</button>
