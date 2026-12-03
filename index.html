@@ -12,8 +12,11 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; frame-src https://www.youtube-nocookie.com; script-src 'self'; style-src 'self'; img-src 'self' data: https://archive.org https://*.archive.org https://image.tmdb.org https://i.ytimg.com; media-src 'self' blob: https:; connect-src 'self' https:;">
+<link rel="preconnect" href="https://i.ytimg.com">
+<link rel="preconnect" href="https://www.youtube-nocookie.com">
 <link rel="stylesheet" href="css/app.css">
-<script defer src="js/hls.min.js"></script>
+<!-- v23: hls.js is no longer loaded on every visit (624KB parsed before first
+     paint). It loads on demand when an HLS channel is opened (see ensureHls). -->
 <script defer src="js/app.js"></script>
 </head>
 <body>
@@ -45,7 +48,7 @@
 
 <main id="main">
   <section id="hero" class="hero" aria-label="Featured">
-    <div class="hero-media"><img id="heroImg" alt="" referrerpolicy="no-referrer"></div>
+    <div class="hero-media"><img id="heroImg" alt="" referrerpolicy="no-referrer" decoding="async"></div>
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="hero-body">
       <p class="hero-kicker" id="heroKicker"></p>
@@ -120,7 +123,7 @@
   <div class="modal-backdrop" data-close="detailModal"></div>
   <div class="modal-card detail-card">
     <button class="icon-btn close-x" type="button" data-close="detailModal" aria-label="Close">✕</button>
-    <div class="detail-hero"><img id="detailPoster" alt="" referrerpolicy="no-referrer"></div>
+    <div class="detail-hero"><img id="detailPoster" alt="" referrerpolicy="no-referrer" loading="lazy" decoding="async"></div>
     <div class="detail-body">
       <h2 id="detailTitle"></h2>
       <p class="detail-meta" id="detailMeta"></p>
@@ -141,7 +144,7 @@
 <!-- Player modal -->
 <div class="modal player-modal" id="playerModal" hidden role="dialog" aria-modal="true" aria-label="Player">
   <div class="player-wrap" id="playerWrap">
-    <video id="playerVideo" playsinline preload="auto" crossorigin="anonymous"></video>
+    <video id="playerVideo" playsinline preload="none" crossorigin="anonymous"></video>
     <div class="player-loading" id="playerLoading" aria-live="polite">
       <div class="spinner" aria-hidden="true"></div>
       <p id="playerLoadingText"></p>

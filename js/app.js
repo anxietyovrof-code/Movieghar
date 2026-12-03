@@ -434,7 +434,7 @@ function cardEl(item, opts) {
   const poster = h('div', { class: 'card-poster' });
   const p = posterFor(item);
   if (p) {
-    const img = h('img', { src: p, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' });
+    const img = h('img', { src: p, alt: '', loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer' });
     img.addEventListener('error', () => { poster.textContent = ''; poster.append(h('span', { class: 'ph-title', text: item.name })); });
     poster.append(img);
   } else poster.append(h('span', { class: 'ph-title', text: item.name }));
@@ -587,7 +587,7 @@ const LIVE_CHANNELS = [
   { name: 'Ekushey TV', nameBn: 'একুশে টিভি', cat: 'bd', hlsUrl: 'https://ekusheyserver.com/etvlivesn.m3u8' },
   { name: 'ARY Digital', nameBn: 'এআরওয়াই ডিজিটাল', cat: 'pk', youtubeId: '1k5dM9-_DyA' },
   { name: 'ARY News', nameBn: 'এআরওয়াই নিউজ', cat: 'pk', youtubeId: '5FW9ZVMR_7M' },
-  { name: 'Geo News', nameBn: 'জিও নিউজ', cat: 'pk', youtubeId: '9mXKvBYgZ_E' },
+  { name: 'Geo News', nameBn: 'জিও নিউজ', cat: 'pk', youtubeId: 'O3DPVlynUM0' },
   { name: 'Hum News', nameBn: 'হাম নিউজ', cat: 'pk', youtubeId: 'AHEhtZUMML8' },
   { name: '92 News', nameBn: '৯২ নিউজ', cat: 'pk', youtubeId: 'A6ZQOpoh5mc' },
   { name: 'GNN', nameBn: 'জিএনএন', cat: 'pk', youtubeId: 'Pzv58lUgiVo' },
@@ -606,7 +606,7 @@ const LIVE_CHANNELS = [
   { name: 'Madinah Live', nameBn: 'মদিনা লাইভ', cat: 'rel', youtubeId: '10aUPlTW8wQ' },
   { name: 'Madani Channel Bangla', nameBn: 'মাদানী চ্যানেল বাংলা', cat: 'rel', hlsUrl: 'https://streaming.madanichannel.tv/static/streaming-playlists/hls/d3e49b76-ac06-4689-a641-9200445b647f/master.m3u8' },
   { name: 'Al Jazeera Arabic', nameBn: 'আল জাজিরা আরবি', cat: 'intl', youtubeId: 'bNyUyrR0PHo' },
-  { name: 'Al Jazeera Mubasher', nameBn: 'আল জাজিরা মুবাশির', cat: 'intl', youtubeId: 'FuzsN5HMCRE' },
+  { name: 'Al Jazeera Mubasher', nameBn: 'আল জাজিরা মুবাশির', cat: 'intl', youtubeId: 'Lwbp9WfLslc' },
   { name: 'Bloomberg TV', nameBn: 'ব্লুমবার্গ টিভি', cat: 'intl', youtubeId: 'QB5BNdBFujE' },
   { name: 'CGTN', nameBn: 'সিজিটিএন', cat: 'intl', youtubeId: '0i7n3r01L2U' },
   { name: 'CGTN Europe', nameBn: 'সিজিটিএন ইউরোপ', cat: 'intl', youtubeId: '8aw1QnkbgRU' },
@@ -619,7 +619,7 @@ const LIVE_CHANNELS = [
   { name: 'Express Entertainment', nameBn: 'এক্সপ্রেস এন্টারটেইনমেন্ট', cat: 'ent', youtubeId: 'wzp8iOgKgJw' },
   { name: 'Deepto TV', nameBn: 'দীপ্ত টিভি', cat: 'ent', youtubeId: 'LeJNTq72wao' },
   { name: 'ATN Bangla', nameBn: 'এটিএন বাংলা', cat: 'ent', youtubeId: '1Up0KmnCdks' },
-  { name: 'Sony SAB', nameBn: 'সনি স্যাব', cat: 'ent', youtubeId: 'GHB2WcYrWe4' },
+  { name: 'Sony SAB', nameBn: 'সনি স্যাব', cat: 'ent', liveChannel: 'UC6-F5tO8uklgE9Zy8IvbdFw' },
   { name: 'Zee TV', nameBn: 'জি টিভি', cat: 'ent', youtubeId: 'FzagbDutV5o' },
   { name: 'Lofi Girl', nameBn: 'লোফি গার্ল', cat: 'music', youtubeId: '4t4AQ15yj1M' },
   { name: 'Chillhop Music', nameBn: 'চিলহপ মিউজিক', cat: 'music', youtubeId: 'i6WzngxTnBA' },
@@ -632,6 +632,9 @@ function customChannels() { return S.customChannels || []; }
 function liveListNow() { return [...LIVE_CHANNELS, ...customChannels()].filter(ch => S.liveCat === 'all' || ch.cat === S.liveCat); }
 function liveItemFor(ch) {
   if (ch.hlsUrl) return { id: 'live-hls-' + ch.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), name: ch.name + ' — ' + t('live'), videoUrl: ch.hlsUrl };
+  // Channel-based live embed (v23): Sony SAB has no stable live video ID —
+  // its live stream is only addressable via live_stream?channel=<channelId>.
+  if (ch.liveChannel) return { id: 'live-ch-' + ch.liveChannel, name: ch.name + ' — ' + t('live'), liveChannel: ch.liveChannel };
   return { id: 'live-' + ch.youtubeId, name: ch.name + ' — ' + t('live'), youtubeId: ch.youtubeId };
 }
 function switchToLiveChannel(idx) {
@@ -651,7 +654,10 @@ function liveCardEl(ch) {
   card.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); play(); } });
   const poster = h('div', { class: 'card-poster' });
   if (ch.youtubeId) {
-    const img = h('img', { src: 'https://i.ytimg.com/vi/' + ch.youtubeId + '/hqdefault.jpg', alt: '', loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer' });
+    // v23: mqdefault (320x180) instead of hqdefault (480x360) — the card
+    // poster is ~188px wide, so the smaller thumb is plenty sharp and
+    // roughly halves the bytes fetched per channel card.
+    const img = h('img', { src: 'https://i.ytimg.com/vi/' + ch.youtubeId + '/mqdefault.jpg', alt: '', loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer' });
     img.addEventListener('error', () => { poster.textContent = ''; poster.append(h('span', { class: 'ph-title', text: ch.name })); });
     poster.append(img);
   } else {
@@ -666,12 +672,28 @@ function liveCardEl(ch) {
   card.append(body);
   return card;
 }
+/* v23: incremental Live TV rendering — building all 53 cards in one
+   synchronous burst blocked the main thread and made the Live TV tap
+   feel like a hang. The first 12 cards render immediately; the rest
+   arrive in small chunks. The generation token cancels a stale render
+   when the user switches tab/category mid-render. */
+let liveRenderGen = 0;
 function renderLiveTv() {
   if (S.tab !== 'livetv') return;
   const grid = $('#grid'); const empty = $('#gridEmpty');
   grid.textContent = '';
   const list = [...LIVE_CHANNELS, ...customChannels()].filter(ch => S.liveCat === 'all' || ch.cat === S.liveCat);
-  for (const ch of list) grid.append(liveCardEl(ch));
+  const gen = ++liveRenderGen;
+  const FIRST = 12, CHUNK = 12;
+  for (const ch of list.slice(0, FIRST)) grid.append(liveCardEl(ch));
+  let i = FIRST;
+  const step = () => {
+    if (gen !== liveRenderGen || S.tab !== 'livetv') return;
+    const end = Math.min(list.length, i + CHUNK);
+    for (; i < end; i++) grid.append(liveCardEl(list[i]));
+    if (i < list.length) (window.requestAnimationFrame || setTimeout)(step);
+  };
+  if (i < list.length) (window.requestAnimationFrame || setTimeout)(step);
   empty.hidden = true;
   $('#liveTvNote').hidden = false;
   $('#gridTitle').textContent = t('livetv') + ' · ' + list.length;
@@ -804,9 +826,25 @@ function setTab(tab) {
    all: the only failure UI is #playerNotice, a small bar in normal
    flow BELOW the video area (it can never cover the video), shown only
    after a genuine playback failure. */
-const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null };
+const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0 };
 const video = () => $('#playerVideo');
 function destroyHls() { if (P.hls) { try { P.hls.destroy(); } catch (e) {} P.hls = null; } }
+/* v23: hls.js (624KB) is no longer parsed on every visit — it loads on
+   demand the first time an HLS (.m3u8) channel is opened. The file stays
+   in the service-worker cache, so repeat loads come from cache instantly. */
+let hlsLoadPromise = null;
+function ensureHls() {
+  if (window.Hls) return Promise.resolve(true);
+  if (hlsLoadPromise) return hlsLoadPromise;
+  hlsLoadPromise = new Promise((resolve) => {
+    const s = document.createElement('script');
+    s.src = 'js/hls.min.js';
+    s.onload = () => resolve(!!window.Hls);
+    s.onerror = () => resolve(false);
+    document.head.appendChild(s);
+  });
+  return hlsLoadPromise;
+}
 function showModal(id) { $('#' + id).hidden = false; }
 function closeModal(id) { $('#' + id).hidden = true; if (id === 'playerModal') stopPlayer(); if (id === 'detailModal') document.body.style.overflow = ''; }
 function hideNotice() { $('#playerNotice').hidden = true; }
@@ -873,7 +911,7 @@ async function openPlayer(item, opts) {
   showModal('playerModal');
   document.body.style.overflow = 'hidden';
   recordHistory(item);
-  if (epItem.youtubeId) { playYoutube(epItem); return; }
+  if (epItem.youtubeId || epItem.liveChannel) { playYoutube(epItem); return; }
   const v = video();
   v.style.display = '';
   $('#playerGesture').style.display = '';
@@ -909,7 +947,14 @@ function playYoutube(epItem) {
   // youtube-nocookie + unsafe-url referrer: a plain embed fails with
   // Error 153 in sandboxed in-app frames unless the page URL is sent
   // as the Referer (proven on the private site, 2026-12-01).
-  P.ytFrame = h('iframe', { src: 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(epItem.youtubeId) + '?autoplay=1&rel=0&playsinline=1', referrerpolicy: 'unsafe-url', allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture', allowfullscreen: 'true', title: epItem.name });
+  // Channel-based live embed (v23): some channels (Sony SAB) have no
+  // stable live video ID — their live stream is only addressable via
+  // live_stream?channel=<channelId>. Same nocookie host, so the CSP
+  // and the Error 153 fix are untouched.
+  const ytSrc = epItem.liveChannel
+    ? 'https://www.youtube-nocookie.com/embed/live_stream?channel=' + encodeURIComponent(epItem.liveChannel) + '&autoplay=1&playsinline=1'
+    : 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(epItem.youtubeId) + '?autoplay=1&rel=0&playsinline=1';
+  P.ytFrame = h('iframe', { src: ytSrc, referrerpolicy: 'unsafe-url', allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture', allowfullscreen: 'true', title: epItem.name });
   P.ytFrame.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2';
   P.ytFrame.addEventListener('load', () => {
     clearTimeout(P.ytTimer); P.ytTimer = null;
@@ -922,7 +967,7 @@ function playYoutube(epItem) {
   // drops after 60s if the embed is slow.
   P.ytTimer = setTimeout(() => { $('#playerLoading').style.display = 'none'; }, 60000);
 }
-function loadCandidate(idx, epItem) {
+async function loadCandidate(idx, epItem) {
   epItem = epItem || currentEpItem();
   P.candIdx = idx;
   const c = P.candidates[idx];
@@ -932,9 +977,18 @@ function loadCandidate(idx, epItem) {
   destroyHls(); // retrying must not leave a previous Hls instance attached
   if (/\.m3u8(\?|$)/i.test(c.url)) {
     // HLS live stream: Android Chrome cannot play .m3u8 natively, so use
-    // the vendored hls.js; Safari falls back to native HLS playback.
-    if (window.Hls && Hls.isSupported()) {
-      const hls = new Hls({ maxBufferLength: 30 });
+    // the vendored hls.js (loaded on demand since v23); Safari falls back
+    // to native HLS playback. The load token guards the await: if the
+    // user switched channel while hls.js was loading, the stale
+    // continuation must not attach to the new player.
+    const tok = ++P.loadSeq;
+    const hasHls = await ensureHls();
+    if (tok !== P.loadSeq) return;
+    if (hasHls && window.Hls && Hls.isSupported()) {
+      // v23 no-buffering: start at the LOWEST rendition so playback
+      // starts fast with minimal initial buffering; hls.js ABR steps
+      // the quality up only after playback is running smoothly.
+      const hls = new Hls({ maxBufferLength: 30, startLevel: 0 });
       P.hls = hls;
       hls.loadSource(c.url);
       hls.attachMedia(v);
@@ -947,7 +1001,6 @@ function loadCandidate(idx, epItem) {
   } else {
     v.src = c.url;
   }
-  v.preload = 'auto';
   $('#playerLoading').style.display = '';
   $('#playerLoadingText').textContent = t('loading');
   hideNotice();
@@ -993,12 +1046,13 @@ function showPlayerNotice(epItem) {
   $('#playerNoticeRetry').onclick = () => {
     hideNotice(); P.retried = false;
     const it = epItem || currentEpItem();
-    if (it && it.youtubeId) { playYoutube(it); return; }
+    if (it && (it.youtubeId || it.liveChannel)) { playYoutube(it); return; }
     loadCandidate(0);
   };
   $('#playerNoticeOpenSrc').onclick = () => {
     const it = epItem || currentEpItem();
     if (it && it.youtubeId) { window.open('https://www.youtube.com/watch?v=' + encodeURIComponent(it.youtubeId), '_blank', 'noopener'); return; }
+    if (it && it.liveChannel) { window.open('https://www.youtube.com/channel/' + encodeURIComponent(it.liveChannel) + '/live', '_blank', 'noopener'); return; }
     const url = (P.candidates[P.candIdx] && P.candidates[P.candIdx].url) || (epItem && epItem.videoUrl) || '';
     if (url && isAllowedVideoUrl(url)) window.open(url, '_blank', 'noopener');
   };
@@ -1694,12 +1748,16 @@ async function init() {
   await loadBakedProviders();
   await loadBakedCatalog();
   await loadUploads();
-  await loadCustomRepos();
   LS.set('repos', S.customRepos); // persist the owner's pre-loaded repos
   renderAll();
   restartHeroTimer();
   syncMegaRepo(true); // live sync in background; failure keeps the baked catalog
   setTab('home');
+  // v23: custom repos used to be fetched (up to 6 sequential network
+  // round-trips) BEFORE the first paint. They only feed the providers
+  // section below the fold, so load them after the first render instead;
+  // loadProviderFeed re-renders the library when a feed arrives.
+  loadCustomRepos();
 }
 document.addEventListener('DOMContentLoaded', init);
 
