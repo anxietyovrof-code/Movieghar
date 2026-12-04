@@ -1037,7 +1037,7 @@ function setTab(tab) {
    all: the only failure UI is #playerNotice, a small bar in normal
    flow BELOW the video area (it can never cover the video), shown only
    after a genuine playback failure. */
-const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0 };
+const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0 };
 const video = () => $('#playerVideo');
 function destroyHls() { if (P.hls) { try { P.hls.destroy(); } catch (e) {} P.hls = null; } }
 /* v23: hls.js (624KB) is no longer parsed on every visit — it loads on
@@ -1116,7 +1116,7 @@ async function openPlayer(item, opts) {
     $('#ctrlChList').setAttribute('aria-label', t('channels'));
   }
   $('#playerMenu').hidden = true; P.menuKind = null;
-  P.item = item; P.epIndex = opts.episodeIndex || 0; P.retried = false; P.stallStart = null; P.candIdx = 0; P.ytReloadedOnce = false; P.ytFellBack = false;
+  P.item = item; P.epIndex = opts.episodeIndex || 0; P.retried = false; P.stallStart = null; P.candIdx = 0; P.ytReloadedOnce = false; P.ytFellBack = false; P.ytPlaylistTried = false;
   const epItem = currentEpItem();
   // Channel videos (v32): for live channels, a videos button in the top
   // bar opens the channel's YouTube videos page — so the user can watch
@@ -1190,6 +1190,14 @@ function playYoutube(epItem) {
   const ytSrcVideo = epItem.youtubeId
     ? 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(epItem.youtubeId) + '?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin)
     : null;
+  // v36 — channel uploads playlist (always plays). A channel's uploads
+  // playlist ID is 'UU' + the channel ID without its 'UC' prefix — no API
+  // key needed. When the live embed never starts, the playlist plays the
+  // channel's own videos back-to-back, so the channel keeps playing even
+  // when it is not live right now.
+  const ytSrcPlaylist = epItem.liveChannel
+    ? 'https://www.youtube-nocookie.com/embed/videoseries?list=UU' + epItem.liveChannel.slice(2) + '&autoplay=1&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin)
+    : null;
   // v31 — resilient YouTube loading. Root causes found 2026-12-03: the
   // old code set the iframe src at creation (before the load listener
   // was attached) and then left the site spinner up for 60s with no
@@ -1213,23 +1221,36 @@ function playYoutube(epItem) {
   // Open on YouTube otherwise) instead of an endless spinner. A slow
   // stream is BUFFERING (3), not unstarted, so it is never flagged.
   // The frame-identity guard makes old timers harmless after a retry.
-  const armStallWatch = (fr, useChannel) => {
+  // v36 — the channel must keep playing even when it is not live: the
+  // fallback chain is live -> stored video (last live as a recording) ->
+  // uploads playlist (the channel's own videos, back-to-back) -> notice.
+  // The watchdog attaches its own IFrame API player when watchYtEnded
+  // has not (channels opened outside the Live TV list), so the stall
+  // check works for every channel open, not just list opens.
+  const armStallWatch = (fr, mode) => {
     setTimeout(async () => {
       if (!P.ytFrame || P.ytFrame !== fr || $('#playerModal').hidden) return;
       const ok = await ensureYtApi();
       if (!ok || !window.YT || !window.YT.Player) return;
       if (!P.ytFrame || P.ytFrame !== fr || $('#playerModal').hidden) return;
       let player = P.ytPlayer;
-      if (!player && !useChannel) {
+      if (!player) {
         try { player = new YT.Player(fr, {}); P.ytPlayer = player; } catch (e) { return; }
       }
-      if (!player) return; // channel: watchYtEnded owns the player — not attached, can't tell
       let st;
       try { st = player.getPlayerState(); } catch (e) { return; }
       if (st !== -1 && st !== 5) return; // playing / paused / buffering — it's alive
-      if (useChannel && ytSrcVideo && !P.ytFellBack) {
+      if (mode === 'channel' && ytSrcVideo && !P.ytFellBack) {
         P.ytFellBack = true;
-        playYoutube(Object.assign({}, epItem, { liveChannel: null }));
+        // Keep liveChannel on the copy: the uploads playlist (next step)
+        // needs the channel ID. The explicit _forceVideo flag picks the
+        // video mode — nulling liveChannel would also kill ytSrcPlaylist.
+        playYoutube(Object.assign({}, epItem, { _forceVideo: true }));
+        return;
+      }
+      if (mode !== 'playlist' && ytSrcPlaylist && !P.ytPlaylistTried) {
+        P.ytPlaylistTried = true; P.ytFellBack = true;
+        playYoutube(Object.assign({}, epItem, { _forcePlaylist: true }));
         return;
       }
       $('#playerLoading').style.display = 'none';
@@ -1237,7 +1258,7 @@ function playYoutube(epItem) {
     }, 15000);
   };
   let tried = 0;
-  const loadYt = (useChannel) => {
+  const loadYt = (mode) => {
     destroyYtPlayer();
     if (P.ytFrame) { P.ytFrame.remove(); P.ytFrame = null; }
     const fr = h('iframe', { allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture', allowfullscreen: 'true', title: epItem.name });
@@ -1245,13 +1266,14 @@ function playYoutube(epItem) {
     fr.setAttribute('referrerpolicy', 'unsafe-url');
     fr.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2';
     let settled = false;
-    const done = () => { if (settled) return; settled = true; clearTimeout(P.ytTimer); P.ytTimer = null; $('#playerLoading').style.display = 'none'; if (useChannel && P.liveList) watchYtEnded(); armStallWatch(fr, useChannel); };
+    const done = () => { if (settled) return; settled = true; clearTimeout(P.ytTimer); P.ytTimer = null; $('#playerLoading').style.display = 'none'; if (mode === 'channel' && P.liveList) watchYtEnded(); armStallWatch(fr, mode); };
     const onYtFail = () => {
       if (settled) return;
-      if (tried < 1) { tried++; loadYt(useChannel); return; }
-      // Channel embed failed outright — fall back to the stored video ID
-      // once (v32); if that fails too, the notice bar appears.
-      if (useChannel && ytSrcVideo && !P.ytFellBack) { P.ytFellBack = true; tried = 0; loadYt(false); return; }
+      if (tried < 1) { tried++; loadYt(mode); return; }
+      // A failed embed falls down the same chain as a never-started one:
+      // live -> stored video -> uploads playlist -> notice bar.
+      if (mode === 'channel' && ytSrcVideo && !P.ytFellBack) { P.ytFellBack = true; tried = 0; loadYt('video'); return; }
+      if (mode !== 'playlist' && ytSrcPlaylist && !P.ytPlaylistTried) { P.ytPlaylistTried = true; P.ytFellBack = true; tried = 0; loadYt('playlist'); return; }
       clearTimeout(P.ytTimer); P.ytTimer = null;
       $('#playerLoading').style.display = 'none';
       showPlayerNotice(epItem);
@@ -1260,7 +1282,7 @@ function playYoutube(epItem) {
     fr.addEventListener('error', onYtFail);
     P.ytFrame = fr;
     wrap.append(fr);
-    fr.src = useChannel ? ytSrcChannel : ytSrcVideo; // set AFTER the listeners — no load-before-listen race
+    fr.src = mode === 'channel' ? ytSrcChannel : mode === 'playlist' ? ytSrcPlaylist : ytSrcVideo; // set AFTER the listeners — no load-before-listen race
     clearTimeout(P.ytTimer);
     P.ytTimer = setTimeout(() => {
       if (settled) return;
@@ -1271,7 +1293,7 @@ function playYoutube(epItem) {
       P.ytTimer = setTimeout(() => { if (!settled) onYtFail(); }, 15000);
     }, 12000);
   };
-  loadYt(!!ytSrcChannel);
+  loadYt(epItem._forcePlaylist ? 'playlist' : epItem._forceVideo ? 'video' : (ytSrcChannel ? 'channel' : 'video'));
 }
 /* v32 always-on: YouTube IFrame API — watch for a live stream ENDING so
    the channel embed can reload once automatically. The API script loads
@@ -1412,7 +1434,7 @@ function showPlayerNotice(epItem) {
   const vu = videosUrlFor(it0);
   if (vu) { vb.hidden = false; vb.onclick = () => window.open(vu, '_blank', 'noopener'); } else vb.hidden = true;
   $('#playerNoticeRetry').onclick = () => {
-    hideNotice(); P.retried = false; P.ytFellBack = false; P.ytReloadedOnce = false;
+    hideNotice(); P.retried = false; P.ytFellBack = false; P.ytPlaylistTried = false; P.ytReloadedOnce = false;
     const it = epItem || currentEpItem();
     if (it && (it.youtubeId || it.liveChannel)) { playYoutube(it); return; }
     loadCandidate(0);
