@@ -1184,8 +1184,11 @@ function playYoutube(epItem) {
   const ytSrcChannel = epItem.liveChannel
     ? 'https://www.youtube-nocookie.com/embed/live_stream?channel=' + encodeURIComponent(epItem.liveChannel) + '&autoplay=1&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin)
     : null;
+  // enablejsapi + origin (v35): the stall watchdog reads the player state
+  // through the IFrame API — without it a movie embed that never starts
+  // cannot be told apart from a slow one.
   const ytSrcVideo = epItem.youtubeId
-    ? 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(epItem.youtubeId) + '?autoplay=1&rel=0&playsinline=1'
+    ? 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(epItem.youtubeId) + '?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin)
     : null;
   // v31 — resilient YouTube loading. Root causes found 2026-12-03: the
   // old code set the iframe src at creation (before the load listener
@@ -1200,6 +1203,39 @@ function playYoutube(epItem) {
   // or failed embed is retried once, then the notice bar appears
   // (Retry / Open on YouTube) instead of a black screen. No error
   // overlay over the video — the notice bar stays below it, as in v20.
+  // v35 — never-started watchdog. A loaded frame whose video never starts
+  // (not-live channel, blocked embed) used to spin forever: the iframe
+  // `load` event fires, so `done()` clears the retry timer, but nothing
+  // ever plays. If the player is still UNSTARTED (-1) or CUED (5) ~15s
+  // after load, treat it like a failed embed: fall back to the stored
+  // video once (a channel's last live plays as a recording), else show
+  // the notice bar (not-live text + videos button for channels, Retry /
+  // Open on YouTube otherwise) instead of an endless spinner. A slow
+  // stream is BUFFERING (3), not unstarted, so it is never flagged.
+  // The frame-identity guard makes old timers harmless after a retry.
+  const armStallWatch = (fr, useChannel) => {
+    setTimeout(async () => {
+      if (!P.ytFrame || P.ytFrame !== fr || $('#playerModal').hidden) return;
+      const ok = await ensureYtApi();
+      if (!ok || !window.YT || !window.YT.Player) return;
+      if (!P.ytFrame || P.ytFrame !== fr || $('#playerModal').hidden) return;
+      let player = P.ytPlayer;
+      if (!player && !useChannel) {
+        try { player = new YT.Player(fr, {}); P.ytPlayer = player; } catch (e) { return; }
+      }
+      if (!player) return; // channel: watchYtEnded owns the player — not attached, can't tell
+      let st;
+      try { st = player.getPlayerState(); } catch (e) { return; }
+      if (st !== -1 && st !== 5) return; // playing / paused / buffering — it's alive
+      if (useChannel && ytSrcVideo && !P.ytFellBack) {
+        P.ytFellBack = true;
+        playYoutube(Object.assign({}, epItem, { liveChannel: null }));
+        return;
+      }
+      $('#playerLoading').style.display = 'none';
+      showPlayerNotice();
+    }, 15000);
+  };
   let tried = 0;
   const loadYt = (useChannel) => {
     destroyYtPlayer();
@@ -1209,7 +1245,7 @@ function playYoutube(epItem) {
     fr.setAttribute('referrerpolicy', 'unsafe-url');
     fr.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2';
     let settled = false;
-    const done = () => { if (settled) return; settled = true; clearTimeout(P.ytTimer); P.ytTimer = null; $('#playerLoading').style.display = 'none'; if (useChannel && P.liveList) watchYtEnded(); };
+    const done = () => { if (settled) return; settled = true; clearTimeout(P.ytTimer); P.ytTimer = null; $('#playerLoading').style.display = 'none'; if (useChannel && P.liveList) watchYtEnded(); armStallWatch(fr, useChannel); };
     const onYtFail = () => {
       if (settled) return;
       if (tried < 1) { tried++; loadYt(useChannel); return; }
