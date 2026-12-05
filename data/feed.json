@@ -913,6 +913,274 @@
    "videoUrl": "",
    "year": null,
    "youtubeId": "ovkB7JJmGg8"
+  },
+  {
+   "name": "Bachelor Point — Season 5",
+   "kind": "series",
+   "genre": "Comedy",
+   "year": 2026,
+   "language": "বাংলা",
+   "description": "Boom Films-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে। মোট ১৩৪ পর্ব, প্রথম ১২ পর্ব এখানে।",
+   "poster": "https://i.ytimg.com/vi/mvHheGp216g/hqdefault.jpg",
+   "providerName": "Boom Films (Official)",
+   "youtubeId": "mvHheGp216g",
+   "videoUrl": "",
+   "episodes": [
+    {
+     "title": "Episode 1",
+     "youtubeId": "mvHheGp216g",
+     "poster": "https://i.ytimg.com/vi/mvHheGp216g/hqdefault.jpg"
+    },
+    {
+     "title": "Episode 2",
+     "youtubeId": "fdERgRe9MUA",
+     "poster": "https://i.ytimg.com/vi/fdERgRe9MUA/hqdefault.jpg"
+    },
+    {
+     "title": "Episode 3",
+     "youtubeId": "MVrOumJz0HA",
+     "poster": "https://i.ytimg.com/vi/MVrOumJz0HA/hqdefault.jpg"
+    },
+    {
+     "title": "Episode 4",
+     "youtubeId": "SezDxKtCerc",
+     "poster": "https://i.ytimg.com/vi/SezDxKtCerc/hqdefault.jpg"
+    },
+    {
+     "title": "Episode 5",
+     "youtubeId": "XmAQ1QASC6o",
+     "poster": "https://i.ytimg.com/vi/XmAQ1QASC6o/hqdefault.jpg"
+    },
+    {
+     "title": "Episode 6",
+     "youtubeId": "Z6l4v-gzfAA",
+     "poster": "https://i.ytimg.com/vi/Z6l4v-gzfAA/hqdefault.jpg"
+    },
+    {
+     "title": "Episode 7",
+     "youtubeId": "Arcz7FvmTvg",
+     "poster": "https://i.ytimg.com/vi/Arcz7FvmTvg/hqdefault.jpg"
+    },
+    {
+     "title": "Episode 8",
+     "youtubeId": "nIZh8jXGMk8",
+     "poster": "https://i.ytimg.com/vi/nIZh8jXGMk8/hqdefault.jpg"
+    },
+    {
+     "title": "Episode 9",
+     "youtubeId": "tyhAOKbbvno",
+     "poster": "https://i.ytimg.com/vi/tyhAOKbbvno/hqdefault.jpg"
+    },
+    {
+     "title": "Episode 10",
+     "youtubeId": "yBYoWXOQfIM",
+     "poster": "https://i.ytimg.com/vi/yBYoWXOQfIM/hqdefault.jpg"
+    },
+    {
+     "title": "Episode 11",
+     "youtubeId": "TLMVwuUJT94",
+     "poster": "https://i.ytimg.com/vi/TLMVwuUJT94/hqdefault.jpg"
+    },
+    {
+     "title": "Episode 12",
+     "youtubeId": "ImTw5phvtjY",
+     "poster": "https://i.ytimg.com/vi/ImTw5phvtjY/hqdefault.jpg"
+    }
+   ]
+  },
+  {
+   "name": "BnG (বিএনজি)",
+   "kind": "series",
+   "genre": "Drama",
+   "year": 2026,
+   "language": "বাংলা",
+   "description": "Bongo India-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে।",
+   "poster": "https://i.ytimg.com/vi/74MvryzF2no/hqdefault.jpg",
+   "providerName": "Bongo India (Official)",
+   "youtubeId": "74MvryzF2no",
+   "videoUrl": "",
+   "episodes": [
+    {
+     "title": "পর্ব ১–৪",
+     "youtubeId": "74MvryzF2no",
+     "poster": "https://i.ytimg.com/vi/74MvryzF2no/hqdefault.jpg"
+    },
+    {
+     "title": "পর্ব ৫–৮",
+     "youtubeId": "OgZ1s2LUFuQ",
+     "poster": "https://i.ytimg.com/vi/OgZ1s2LUFuQ/hqdefault.jpg"
+    },
+    {
+     "title": "পর্ব ৯–১২",
+     "youtubeId": "J_qPZ-pcb5k",
+     "poster": "https://i.ytimg.com/vi/J_qPZ-pcb5k/hqdefault.jpg"
+    },
+    {
+     "title": "পর্ব ১৩–১৬",
+     "youtubeId": "EY1_b7kitXI",
+     "poster": "https://i.ytimg.com/vi/EY1_b7kitXI/hqdefault.jpg"
+    },
+    {
+     "title": "পর্ব ১৭–২০",
+     "youtubeId": "HINH7SxDLiU",
+     "poster": "https://i.ytimg.com/vi/HINH7SxDLiU/hqdefault.jpg"
+    }
+   ]
+  },
+  {
+   "name": "Fyakra (ফ্যাঁকড়া)",
+   "kind": "series",
+   "genre": "Comedy",
+   "year": 2025,
+   "language": "বাংলা",
+   "description": "Bongo-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে।",
+   "poster": "https://i.ytimg.com/vi/UKoc-mgfAk0/hqdefault.jpg",
+   "providerName": "Bongo (Official)",
+   "youtubeId": "UKoc-mgfAk0",
+   "videoUrl": "",
+   "episodes": [
+    {
+     "title": "Episode 01",
+     "youtubeId": "UKoc-mgfAk0",
+     "poster": "https://i.ytimg.com/vi/UKoc-mgfAk0/hqdefault.jpg"
+    },
+    {
+     "title": "Episode 05",
+     "youtubeId": "EUg5taMxRe0",
+     "poster": "https://i.ytimg.com/vi/EUg5taMxRe0/hqdefault.jpg"
+    },
+    {
+     "title": "Episode 06",
+     "youtubeId": "QxKEd_YqnyU",
+     "poster": "https://i.ytimg.com/vi/QxKEd_YqnyU/hqdefault.jpg"
+    },
+    {
+     "title": "Episode 07",
+     "youtubeId": "9pp8sl2UThs",
+     "poster": "https://i.ytimg.com/vi/9pp8sl2UThs/hqdefault.jpg"
+    }
+   ]
+  },
+  {
+   "name": "Police Station (ওয়েব সিরিজ)",
+   "kind": "series",
+   "genre": "Crime",
+   "year": 2025,
+   "language": "বাংলা",
+   "description": "Bongo-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে।",
+   "poster": "https://i.ytimg.com/vi/cPuvtWQvmgg/hqdefault.jpg",
+   "providerName": "Bongo (Official)",
+   "youtubeId": "cPuvtWQvmgg",
+   "videoUrl": "",
+   "episodes": [
+    {
+     "title": "Episode 01",
+     "youtubeId": "cPuvtWQvmgg",
+     "poster": "https://i.ytimg.com/vi/cPuvtWQvmgg/hqdefault.jpg"
+    },
+    {
+     "title": "Episode 03",
+     "youtubeId": "qstmgMNp2xI",
+     "poster": "https://i.ytimg.com/vi/qstmgMNp2xI/hqdefault.jpg"
+    },
+    {
+     "title": "Episode 07",
+     "youtubeId": "_OGyOAjK4SI",
+     "poster": "https://i.ytimg.com/vi/_OGyOAjK4SI/hqdefault.jpg"
+    },
+    {
+     "title": "Episode 08",
+     "youtubeId": "w5PVdsdV9v4",
+     "poster": "https://i.ytimg.com/vi/w5PVdsdV9v4/hqdefault.jpg"
+    }
+   ]
+  },
+  {
+   "name": "Messmate (মেসমেট)",
+   "kind": "series",
+   "genre": "Thriller",
+   "year": 2026,
+   "language": "বাংলা",
+   "description": "Bongo Dramas-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে।",
+   "poster": "https://i.ytimg.com/vi/KptTCLC-yZU/hqdefault.jpg",
+   "providerName": "Bongo Dramas (Official)",
+   "youtubeId": "KptTCLC-yZU",
+   "videoUrl": "",
+   "episodes": [
+    {
+     "title": "Episode 1",
+     "youtubeId": "KptTCLC-yZU",
+     "poster": "https://i.ytimg.com/vi/KptTCLC-yZU/hqdefault.jpg"
+    },
+    {
+     "title": "Episode 2",
+     "youtubeId": "tM3qacLFmQo",
+     "poster": "https://i.ytimg.com/vi/tM3qacLFmQo/hqdefault.jpg"
+    },
+    {
+     "title": "Episode 6",
+     "youtubeId": "NwpHmWxaoWE",
+     "poster": "https://i.ytimg.com/vi/NwpHmWxaoWE/hqdefault.jpg"
+    }
+   ]
+  },
+  {
+   "name": "Bodyguard (বডিগার্ড)",
+   "kind": "series",
+   "genre": "Action",
+   "year": 2026,
+   "language": "বাংলা",
+   "description": "Eagle Web Series-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে।",
+   "poster": "https://i.ytimg.com/vi/Fbmv65D3WUg/hqdefault.jpg",
+   "providerName": "Eagle Web Series (Official)",
+   "youtubeId": "Fbmv65D3WUg",
+   "videoUrl": "",
+   "episodes": [
+    {
+     "title": "EP 01",
+     "youtubeId": "Fbmv65D3WUg",
+     "poster": "https://i.ytimg.com/vi/Fbmv65D3WUg/hqdefault.jpg"
+    },
+    {
+     "title": "EP 02",
+     "youtubeId": "euyDdGnvw6I",
+     "poster": "https://i.ytimg.com/vi/euyDdGnvw6I/hqdefault.jpg"
+    },
+    {
+     "title": "EP 03",
+     "youtubeId": "Eb9UHvQnwaI",
+     "poster": "https://i.ytimg.com/vi/Eb9UHvQnwaI/hqdefault.jpg"
+    },
+    {
+     "title": "শেষ পর্ব",
+     "youtubeId": "Pk4209r1bHo",
+     "poster": "https://i.ytimg.com/vi/Pk4209r1bHo/hqdefault.jpg"
+    }
+   ]
+  },
+  {
+   "name": "80'r Dosoker Bou (৮০'র দশকের বউ)",
+   "kind": "series",
+   "genre": "Comedy",
+   "year": 2026,
+   "language": "বাংলা",
+   "description": "Eagle Web Series-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে।",
+   "poster": "https://i.ytimg.com/vi/_wSP5JaYM4g/hqdefault.jpg",
+   "providerName": "Eagle Web Series (Official)",
+   "youtubeId": "_wSP5JaYM4g",
+   "videoUrl": "",
+   "episodes": [
+    {
+     "title": "EP 01",
+     "youtubeId": "_wSP5JaYM4g",
+     "poster": "https://i.ytimg.com/vi/_wSP5JaYM4g/hqdefault.jpg"
+    },
+    {
+     "title": "শেষ পর্ব",
+     "youtubeId": "8z9dDG4TWgs",
+     "poster": "https://i.ytimg.com/vi/8z9dDG4TWgs/hqdefault.jpg"
+    }
+   ]
   }
  ],
  "name": "সিনেমা ঝুলি — অফিসিয়াল ফুল মুভি",

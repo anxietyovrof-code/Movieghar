@@ -175,6 +175,7 @@ function feedItemToTitle(m, i, providerId) {
     description: m.description || '', rating: typeof m.rating === 'number' ? m.rating : null,
     videoUrl: m.videoUrl || '', poster: m.poster || null,
     youtubeId: m.youtubeId || '',
+    episodes: (m.episodes || []).map(ep => ({ title: ep.title || '', youtubeId: ep.youtubeId || '', video: ep.video || '', videoUrl: ep.videoUrl || '', poster: ep.poster || '', note: ep.note || '' })),
     provider: providerId, providerName: m.providerName || providerName(providerId),
     iaId: iaIdFromUrl(m.videoUrl)
   };
@@ -1179,7 +1180,7 @@ function currentEpItem() {
   const it = P.item; if (!it) return null;
   if (it.episodes && it.episodes.length) {
     const ep = it.episodes[P.epIndex] || it.episodes[0];
-    return Object.assign({}, it, { videoUrl: ep.video || ep.videoUrl || it.videoUrl, poster: ep.poster || it.poster, name: it.name + ' — ' + ep.title, episodeTitle: ep.title });
+    return Object.assign({}, it, { youtubeId: ep.youtubeId || it.youtubeId, videoUrl: ep.video || ep.videoUrl || it.videoUrl, poster: ep.poster || it.poster, name: it.name + ' — ' + ep.title, episodeTitle: ep.title });
   }
   return it;
 }
