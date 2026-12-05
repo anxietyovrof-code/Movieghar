@@ -598,6 +598,15 @@ const LIVE_CHANNELS = [
   { name: 'SA TV', nameBn: 'এসএ টিভি', cat: 'bd', youtubeId: 'y_6UzaR5YVQ', liveChannel: 'UCl13d2BTcnn_wQmlpWV_Ctw' },
   { name: 'T Sports', nameBn: 'টি স্পোর্টস', cat: 'bd', youtubeId: 'ts85oOr1dxg', liveChannel: 'UC2t9imwIR7xlDfma3CmRKJQ' },
   { name: 'Gaan Bangla TV', nameBn: 'গান বাংলা টিভি', cat: 'music', youtubeId: '_YoxPipzNkc', liveChannel: 'UCQE1lrNtxcz0Na4F0afHrPw' },
+  // v39: +3 Bengali news channels Bangladeshi audiences watch (verified
+  // 2026-12-05 00:19 sweep: oEmbed official author + isLive:true +
+  // play OK + embedding allowed). Kolkata Bengali channels filed under
+  // 'bd' — Bengali-language news for a Bangladeshi audience. News18
+  // Bangla 1080p (started 2026-12-04T16:12Z); Zee 24 Ghanta 720p
+  // (2026-12-04T17:50Z); Republic Bangla 1080p (2026-12-04T14:28Z).
+  { name: 'News18 Bangla', nameBn: 'নিউজ১৮ বাংলা', cat: 'bd', youtubeId: 'VUADZQO9RnA', liveChannel: 'UCbf0XHULBkTfv2hBjaaDw9Q' },
+  { name: 'Zee 24 Ghanta', nameBn: 'জি ২৪ ঘণ্টা', cat: 'bd', youtubeId: 'glvnjvBMiaU', liveChannel: 'UCdF5Q5QVbYstYrTfpgUl0ZA' },
+  { name: 'Republic Bangla', nameBn: 'রিপাবলিক বাংলা', cat: 'bd', youtubeId: 'e4x-aCcpIqM', liveChannel: 'UCajVjEHDoVn_AHsunUZz_EQ' },
   // v33: Deepto TV + ATN Bangla DELETED — no live stream in weeks/months
   // (Deepto last live 2026-11-07, ATN Bangla 2025-05-06); the
   // channel-embed only ever showed "not live". Deleted per the
@@ -638,6 +647,11 @@ const LIVE_CHANNELS = [
   { name: 'NHK WORLD-JAPAN', nameBn: 'এনএইচকে ওয়ার্ল্ড-জাপান', cat: 'intl', youtubeId: 'IimtbuqYIE8', liveChannel: 'UCSPEjw8F2nQDtmUKPFNF7_A' },
   { name: 'CNA', nameBn: 'সিএনএ', cat: 'intl', youtubeId: '-PWMxjBgr0k', liveChannel: 'UC83jt4dlz1Gjl58fzQrrKZg' },
   { name: 'FRANCE 24 English', nameBn: 'ফ্রান্স ২৪ ইংলিশ', cat: 'intl', youtubeId: 'HvZt-nh9sGg', liveChannel: 'UCQfwfsi5VrQ8yKZ-UWmAEFg' },
+  // v39: BBC News (verified 2026-12-05 00:19 sweep: oEmbed author
+  // "BBC News" + isLive:true + play OK + embedding allowed, one
+  // unbroken run since 2026-10-12). Max quality 480p — that is the
+  // official stream's quality, not a downgrade choice.
+  { name: 'BBC News', nameBn: 'বিবিসি নিউজ', cat: 'intl', youtubeId: '-NabWfv-VdA', liveChannel: 'UC16niRr50-MSBwiO3YDb3RA' },
   { name: 'Makkah Live', nameBn: 'মক্কা লাইভ', cat: 'rel', youtubeId: 'IsJTAdC3-Jw', liveChannel: 'UCos52azQNBgW63_9uDJoPDA' },
   { name: 'Madinah Live', nameBn: 'মদিনা লাইভ', cat: 'rel', youtubeId: '10aUPlTW8wQ', liveChannel: 'UCROKYPep-UuODNwyipe6JMw' },
   { name: 'Madani Channel Bangla', nameBn: 'মাদানী চ্যানেল বাংলা', cat: 'rel', hlsUrl: 'https://streaming.madanichannel.tv/static/streaming-playlists/hls/d3e49b76-ac06-4689-a641-9200445b647f/master.m3u8' },
@@ -671,6 +685,16 @@ const LIVE_CHANNELS = [
   { name: 'Republic TV', nameBn: 'রিপাবলিক টিভি', cat: 'in', youtubeId: 'N8Rw749J99Y', liveChannel: 'UCwqusr8YDwM-3mEYTDeJHzw' },
   { name: 'ABP News', nameBn: 'এবিপি নিউজ', cat: 'in', youtubeId: 'zKDMRmtIdyg', liveChannel: 'UCRWFSbif-RFENbBrSiez1DA' },
   { name: 'Times Now', nameBn: 'টাইমস নাউ', cat: 'in', youtubeId: 'XIH-emrqKc8', liveChannel: 'UC6RJ7-PaXg6TIH2BzZfTV7w' },
+  // v39: +4 Indian 24/7 news channels (verified 2026-12-05 00:19 sweep:
+  // oEmbed official author + isLive:true + play OK + embedding allowed).
+  // DD News: one unbroken run since 2026-04-17, "24x7 News Channel",
+  // 1080p. Zee News / India TV / NDTV India: channel's current live,
+  // 1080p (started 2026-12-04, topic-titled rolling live — same pattern
+  // as the v33 Aaj Tak/Republic additions, still live on re-check).
+  { name: 'DD News', nameBn: 'ডিডি নিউজ', cat: 'in', youtubeId: 'qD6GkaU2lD0', liveChannel: 'UCKwucPzHZ7zCUIf7If-Wo1g' },
+  { name: 'Zee News', nameBn: 'জি নিউজ', cat: 'in', youtubeId: 'NseEwo4N3fQ', liveChannel: 'UCIvaYmXn910QMdemBG3v1pQ' },
+  { name: 'India TV', nameBn: 'ইন্ডিয়া টিভি', cat: 'in', youtubeId: 'MOLoMRGLY9M', liveChannel: 'UCttspZesZIDEwwpVIgoZtWQ' },
+  { name: 'NDTV India', nameBn: 'এনডিটিভি ইন্ডিয়া', cat: 'in', youtubeId: 'ZUW8RXs5Lio', liveChannel: 'UC9CYT9gSNLevX5ey2_6CK0Q' },
   { name: 'Dunya News', nameBn: 'দুনিয়া নিউজ', cat: 'pk', youtubeId: 'MNBVAYMxFhI', liveChannel: 'UCnMBV5Iw4WqKILKue1nP6Hg' },
   // v33: Express Entertainment, Zee TV + Sony SAB DELETED — no live
   // stream in months (Express last live 2026-04-13, Zee TV 2024-08-26,
