@@ -90,7 +90,7 @@ function ensureUserRepos(saved) {
 }
 const S = {
   settings: Object.assign({ lang: 'en', theme: 'lux', density: 'comfortable', hero: true, autoNext: true }, LS.get('settings', {})),
-  tab: 'home', query: '', liveCat: 'all', filters: { genre: '', lang: '', year: '', provider: '', sort: 'rating' },
+  tab: 'home', query: '', liveCat: 'all', filters: { genre: '', lang: '', year: '', provider: '', industry: '', sort: 'rating' },
   catalog: [], iaItems: [], iaPage: 0, iaTotal: 0, iaLoading: false, iaDone: false, iaQuery: '',
   providers: [], syncLog: [], syncState: 'saved',
   watchlist: new Set(LS.get('watchlist', [])), favorites: new Set(LS.get('favorites', [])),
@@ -172,6 +172,7 @@ function feedItemToTitle(m, i, providerId) {
     id: 'feed-' + providerId + '-' + i,
     name: m.name, kind: m.kind === 'series' ? 'series' : (m.kind === 'other' ? 'other' : 'movie'),
     genre: m.genre || '', year: m.year || null, language: m.language || '',
+    country: m.country || '', industry: m.industry || '',
     description: m.description || '', rating: typeof m.rating === 'number' ? m.rating : null,
     videoUrl: m.videoUrl || '', poster: m.poster || null,
     youtubeId: m.youtubeId || '',
@@ -414,6 +415,7 @@ function filteredItems() {
   const f = S.filters;
   if (f.genre) items = items.filter(it => it.genre === f.genre);
   if (f.lang) items = items.filter(it => it.language === f.lang);
+  if (f.industry) items = items.filter(it => it.industry === f.industry);
   if (f.year) items = items.filter(it => String(it.year) === f.year);
   if (f.provider) items = items.filter(it => it.provider === f.provider);
   if (S.tab === 'movies') items = items.filter(it => it.kind === 'movie');
@@ -499,6 +501,7 @@ function buildFilterOptions() {
   const lib = visibleLibrary();
   const genres = [...new Set(lib.map(x => x.genre).filter(Boolean))].sort();
   const langs = [...new Set(lib.map(x => x.language).filter(Boolean))].sort();
+  const industries = [...new Set(lib.map(x => x.industry).filter(Boolean))].sort();
   const years = [...new Set(lib.map(x => x.year).filter(Boolean))].sort((a, b) => b - a);
   const fill = (sel, list, allLabel) => {
     const el = $(sel); const cur = el.value;
@@ -509,6 +512,7 @@ function buildFilterOptions() {
   };
   fill('#filterGenre', genres, '— ' + t('movies') + ' · Genre —');
   fill('#filterLang', langs, '— Language —');
+  fill('#filterIndustry', industries, '— Industry —');
   fill('#filterYear', years, '— Year —');
   const provSel = $('#filterProvider'); const provCur = provSel.value;
   provSel.textContent = ''; provSel.append(h('option', { value: '', text: '— Provider —' }));
@@ -2715,7 +2719,7 @@ function bindEvents() {
     if (S.tab === 'archive') { if (!S.iaDone) loadIaPage(S.iaPage + 1, S.iaQuery); }
     else { S.gridShown += 48; renderGrid(); }
   });
-  [['#filterGenre', 'genre'], ['#filterLang', 'lang'], ['#filterYear', 'year'], ['#filterProvider', 'provider'], ['#filterSort', 'sort']].forEach(([sel, key]) => {
+  [['#filterGenre', 'genre'], ['#filterLang', 'lang'], ['#filterIndustry', 'industry'], ['#filterYear', 'year'], ['#filterProvider', 'provider'], ['#filterSort', 'sort']].forEach(([sel, key]) => {
     $(sel).addEventListener('change', ev => { S.filters[key] = ev.target.value; S.gridShown = 48; renderGrid(); });
   });
   $('#settingsBtn').addEventListener('click', () => { buildSettingsModal(); showModal('settingsModal'); });
