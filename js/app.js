@@ -802,6 +802,15 @@ const LIVE_CHANNELS = [
   // (~17h unbroken), max 1080p, embedding allowed. NBC rotates the
   // live ID ~daily, so the channel-embed always serves the current live.
   { name: 'NBC News NOW', nameBn: 'এনবিসি নিউজ নাউ', cat: 'intl', youtubeId: 'E48uso20cKU', liveChannel: 'UCeY0bbntWzzVIaj2z3QigXg' },
+  // v53: CBC News + Fox Weather + CBS News 24/7 — verified 2026-12-05
+  // 22:00 sweep (re-verified from 21:45 queue): CBC oEmbed "CBC News",
+  // isLiveNow:true, 1080p, unbroken since 2025-04-10; Fox Weather
+  // oEmbed "FOX Weather", 1080p, unbroken since 2024-07-03; CBS
+  // oEmbed "CBS News", isLiveNow:true, 480p max (official stream
+  // quality), unbroken since 2026-12-04. All embedding allowed.
+  { name: 'CBC News', nameBn: 'সিবিসি নিউজ', cat: 'intl', youtubeId: '5vfaDsMhCF4', liveChannel: 'UCuFFtHWoLl5fauMMD5Ww2jA' },
+  { name: 'Fox Weather', nameBn: 'ফক্স ওয়েদার', cat: 'intl', youtubeId: 'wt6SIE7BXS8', liveChannel: 'UC1FbPiXx59_ltnFVx7IxWow' },
+  { name: 'CBS News 24/7', nameBn: 'সিবিএস নিউজ ২৪/৭', cat: 'intl', youtubeId: 'i-CxHWy-Plc', liveChannel: 'UC8p1vwvWtl6T73JiExfWs1g' },
   { name: 'Euronews English', nameBn: 'ইউরোনিউজ ইংলিশ', cat: 'intl', youtubeId: 'Xj13F9cOkVI', liveChannel: 'UCSrZ3UV4jOidv8ppoVuvW9Q' },
   { name: 'NHK WORLD-JAPAN', nameBn: 'এনএইচকে ওয়ার্ল্ড-জাপান', cat: 'intl', youtubeId: 'IimtbuqYIE8', liveChannel: 'UCSPEjw8F2nQDtmUKPFNF7_A' },
   { name: 'CNA', nameBn: 'সিএনএ', cat: 'intl', youtubeId: '-PWMxjBgr0k', liveChannel: 'UC83jt4dlz1Gjl58fzQrrKZg' },
@@ -878,12 +887,27 @@ const LIVE_CHANNELS = [
   { name: 'News18 India', nameBn: 'নিউজ১৮ ইন্ডিয়া', cat: 'in', youtubeId: 'DTI9avotWKw', liveChannel: 'UCPP3etACgdUWvizcES1dJ8Q' },
   { name: 'Mirror Now', nameBn: 'মিরর নাউ', cat: 'in', youtubeId: 'faLC7mjoLf0', liveChannel: 'UCWCEYVwSqr7Epo6sSCfUgiw' },
   { name: 'Zee Business', nameBn: 'জি বিজনেস', cat: 'in', youtubeId: 'wTnq9Bkyvxc', liveChannel: 'UCkXopQ3ubd-rnXnStZqCl2w' },
+  // v53: TV9 Bangla + ABP Ananda — verified 2026-12-05 22:00 sweep
+  // (re-verified from 21:45 queue): TV9 oEmbed "TV9 Bangla", 1080p,
+  // unbroken since 2025-08-14; ABP oEmbed "ABP ANANDA", 1080p,
+  // unbroken since 2022-02-03. FIXED youtubeId only, NO liveChannel:
+  // both channels' /live pages rotate to breaking-news streams, so
+  // the fixed 24/7 feed IDs are stored instead.
+  { name: 'TV9 Bangla', nameBn: 'টিভি৯ বাংলা', cat: 'in', youtubeId: '4P_P5KAn7AU' },
+  { name: 'ABP Ananda', nameBn: 'এবিপি আনন্দ', cat: 'in', youtubeId: 'PKwLsAu-z10' },
   { name: 'Dunya News', nameBn: 'দুনিয়া নিউজ', cat: 'pk', youtubeId: 'MNBVAYMxFhI', liveChannel: 'UCnMBV5Iw4WqKILKue1nP6Hg' },
   // v47: Samaa TV — verified 2026-12-05 19:19 sweep: oEmbed author
   // "SAMAA TV" + isLive:true + play OK + embedding allowed, 720p, one
   // unbroken run since 2026-11-26 (~9 days), title "SAMAA TV News Live
   // 24/7". Pakistani news, watched in Bangladesh.
   { name: 'Samaa TV', nameBn: 'সামা টিভি', cat: 'pk', youtubeId: 'aiod9yHW7kU', liveChannel: 'UCJekW1Vj5fCVEGdye_mBN6Q' },
+  // v53: 24 News HD + Neo News — verified 2026-12-05 22:00 sweep
+  // (re-verified from 21:45 queue): 24 News oEmbed "24 News HD",
+  // 720p, unbroken since 2026-12-05T02:01Z; Neo oEmbed "Neo News
+  // Live", 720p, unbroken since 2026-12-05T12:15Z. Pakistani news,
+  // both embedding allowed.
+  { name: '24 News HD', nameBn: '২৪ নিউজ এইচডি', cat: 'pk', youtubeId: 'tfPBV4OsYU0', liveChannel: 'UCcmpeVbSSQlZRvHfdC-CRwg' },
+  { name: 'Neo News', nameBn: 'নিও নিউজ', cat: 'pk', youtubeId: 'LZBG8yBgdts', liveChannel: 'UCVFRuO5SJ45-pu8PMLKzS2Q' },
   // v33: Express Entertainment, Zee TV + Sony SAB DELETED — no live
   // stream in months (Express last live 2026-04-13, Zee TV 2024-08-26,
   // Sony SAB 2025-02-24 — a 2.5-minute test). The channel-embed only
