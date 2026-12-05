@@ -44,6 +44,7 @@
   <button class="tab" data-tab="livetv" type="button" data-i18n="livetv">📺 লাইভ টিভি</button>
   <button class="tab" data-tab="watchlist" type="button" data-i18n="watchlist">ওয়াচলিস্ট</button>
   <button class="tab" data-tab="history" type="button" data-i18n="history">হিস্টরি</button>
+  <button class="tab adult-tab" data-tab="adult" type="button">18+</button>
 </nav>
 
 <main id="main">
@@ -222,6 +223,21 @@
     <label class="check"><input type="checkbox" id="setHero"> <span data-i18n="showHero">হিরো ব্যানার দেখান</span></label>
     <label class="check"><input type="checkbox" id="setAutoNext"> <span data-i18n="autoNext">পরের পর্ব নিজে থেকে চালু করুন</span></label>
     <p class="hint" data-i18n="settingsHint">সেটিংস এই ডিভাইসেই সংরক্ষিত হয়।</p>
+  </div>
+</div>
+
+<!-- 18+ age gate -->
+<div class="modal" id="adultGateModal" hidden role="dialog" aria-modal="true" aria-labelledby="adultGateTitle">
+  <div class="modal-backdrop" data-close="adultGateModal"></div>
+  <div class="modal-card">
+    <button class="icon-btn close-x" type="button" data-close="adultGateModal" aria-label="Close">✕</button>
+    <h2 id="adultGateTitle">18+</h2>
+    <p data-i18n="adultGateText">এই ফোল্ডারে প্রাপ্তবয়স্কদের সিনেমা আছে। আপনার বয়স কি ১৮ বা তার বেশি?</p>
+    <p class="hint" data-i18n="adultGateNote">এগুলো শুধু এই ফোল্ডারেই থাকে — হোম, সার্চ বা অন্য কোনো ট্যাবে কখনো দেখা যায় না।</p>
+    <div class="detail-actions">
+      <button id="adultGateYes" class="btn primary" type="button" data-i18n="adultGateYes">হ্যাঁ, আমার বয়স ১৮+</button>
+      <button id="adultGateNo" class="btn ghost" type="button" data-i18n="adultGateNo">না, ফিরে যান</button>
+    </div>
   </div>
 </div>
 
