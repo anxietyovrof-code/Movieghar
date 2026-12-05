@@ -1237,12 +1237,17 @@ function playYoutube(epItem) {
   const ytSrcVideo = epItem.youtubeId
     ? 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(epItem.youtubeId) + '?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin)
     : null;
-  // v38 — no recordings anymore (user: "রেকর্ড নয়, সরাসরি চলবে").
-  // The v36 uploads-playlist fallback is removed: when a channel is
-  // not live, the TV surfs to the NEXT channel and tries its live
-  // instead of playing an old recording. The playlist itself is still
-  // one tap away via the "videos" button (opens the channel's YouTube
-  // videos page), but the TV never auto-plays recordings.
+  // v40 — continuous TV (user: "টিভির মতো অনবরত চলে এমন আপডেট হবে
+  // না" + "অল"): a channel that is not live plays ITS OWN videos for
+  // ALL channels — the uploads playlist (videoseries, 'UU' + channel ID
+  // without 'UC', no API key; loop=1 so it repeats forever), with the
+  // honest "— ভিডিও" title, never "LIVE". Only if the videos fail too
+  // does the TV surf to the next channel (v38 surf, kept as a last
+  // resort), so playback never stops. No stored-video recording step:
+  // the user said no recordings ("রেকর্ড নয়").
+  const ytSrcPlaylist = epItem.liveChannel
+    ? 'https://www.youtube-nocookie.com/embed/videoseries?list=UU' + epItem.liveChannel.slice(2) + '&autoplay=1&loop=1&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin)
+    : null;
   // v31 — resilient YouTube loading. Root causes found 2026-12-03: the
   // old code set the iframe src at creation (before the load listener
   // was attached) and then left the site spinner up for 60s with no
@@ -1260,15 +1265,30 @@ function playYoutube(epItem) {
   // (not-live channel, blocked embed) used to spin forever: the iframe
   // `load` event fires, so `done()` clears the retry timer, but nothing
   // ever plays. If the player is still UNSTARTED (-1) or CUED (5) ~15s
-  // after load, treat it like a failed embed and move on (v38: surf to
-  // the next live channel) instead of an endless spinner. A slow stream
-  // is BUFFERING (3), not unstarted, so it is never flagged.
-  // The frame-identity guard makes old timers harmless after a retry.
-  // v38 — live only, no recordings: when a channel's live never starts,
-  // the TV surfs to the NEXT channel and tries ITS live. Hops are capped
-  // at one pass through the list; when every channel has been tried, the
-  // notice bar appears (not-live text + videos button). Movies (no
-  // liveList) go straight to the notice bar.
+  // after load, treat it like a failed embed and move on instead of an
+  // endless spinner. A slow stream is BUFFERING (3), not unstarted, so
+  // it is never flagged. The frame-identity guard makes old timers
+  // harmless after a retry.
+  // v40 — continuous TV: a channel that is not live plays its own
+  // videos (uploads playlist, looped forever); only if the videos fail
+  // too does the TV surf to the next channel. Movies (no liveList) go
+  // straight to the notice bar.
+  const fallThrough = (mode) => {
+    if (mode === 'channel' && ytSrcPlaylist && !P.ytPlaylistTried) {
+      P.ytPlaylistTried = true; P.ytFellBack = true;
+      playYoutube(Object.assign({}, epItem, { _forcePlaylist: true }));
+      return;
+    }
+    if (mode === 'playlist') { surfNextLive(); return; }
+    $('#playerLoading').style.display = 'none';
+    showPlayerNotice();
+  };
+  // v38 — surf (kept in v40 as the last resort only): when even a
+  // channel's videos fail, move to the NEXT channel and try ITS live.
+  // Hops are capped at one pass through the list; when every channel
+  // has been tried, the notice bar appears (not-live text + videos
+  // button). The hop counter survives hop opens via the ytSurfing flag
+  // — openPlayer resets it only on direct taps/switches.
   const surfNextLive = () => {
     P.ytFellBack = true; // the live did not play — the notice shows notLive text
     if (P.liveList && P.liveList.length > 1 && P.ytSurfHops < P.liveList.length - 1) {
@@ -1294,7 +1314,7 @@ function playYoutube(epItem) {
       let st;
       try { st = player.getPlayerState(); } catch (e) { return; }
       if (st !== -1 && st !== 5) return; // playing / paused / buffering — it's alive
-      surfNextLive();
+      fallThrough(mode);
     }, 15000);
   };
   let tried = 0;
@@ -1310,15 +1330,15 @@ function playYoutube(epItem) {
     const onYtFail = () => {
       if (settled) return;
       if (tried < 1) { tried++; loadYt(mode); return; }
-      // A failed embed surfs like a never-started one (v38): the next
-      // channel's live, or the notice bar when every channel is tried.
-      surfNextLive();
+      // A failed embed falls through like a never-started one (v40):
+      // channel -> its videos -> surf to the next channel -> notice.
+      fallThrough(mode);
     };
     fr.addEventListener('load', done);
     fr.addEventListener('error', onYtFail);
     P.ytFrame = fr;
     wrap.append(fr);
-    fr.src = mode === 'channel' ? ytSrcChannel : ytSrcVideo; // set AFTER the listeners — no load-before-listen race
+    fr.src = mode === 'channel' ? ytSrcChannel : mode === 'playlist' ? ytSrcPlaylist : ytSrcVideo; // set AFTER the listeners — no load-before-listen race
     clearTimeout(P.ytTimer);
     P.ytTimer = setTimeout(() => {
       if (settled) return;
@@ -1329,7 +1349,14 @@ function playYoutube(epItem) {
       P.ytTimer = setTimeout(() => { if (!settled) onYtFail(); }, 15000);
     }, 12000);
   };
-  loadYt(ytSrcChannel ? 'channel' : 'video');
+  // v37 — honest title: the videos playlist is not "LIVE".
+  // (Movies have no liveChannel, so their titles are never touched.)
+  const startMode = epItem._forcePlaylist ? 'playlist' : (ytSrcChannel ? 'channel' : 'video');
+  if (epItem.liveChannel && startMode !== 'channel') {
+    const base = epItem.name.replace(/ — [^—]+$/, '');
+    $('#playerTitle').textContent = base + ' — ' + t('videosShort');
+  }
+  loadYt(startMode);
 }
 /* v32 always-on: YouTube IFrame API — watch for a live stream ENDING so
    the channel embed can reload once automatically. The API script loads
@@ -1375,6 +1402,11 @@ function videosUrlFor(epItem) {
 // v38 — live only, no recordings: the playlist step is gone. A live
 // that ends reloads once; if it ends again, the TV surfs to the next
 // channel's live.
+// v40 — continuous TV (user: "টিভির মতো অনবরত চলে"): the playlist step
+// is BACK for ALL channels. A live that ends reloads once; if it ends
+// again, the channel's videos playlist takes over (loops forever,
+// honest "— ভিডিও" title); a playlist that ends (loop off) surfs to
+// the next channel. The TV never stops.
 async function watchYtEnded(mode) {
   if (!P.ytFrame) return;
   const fr = P.ytFrame;
@@ -1396,7 +1428,14 @@ async function watchYtEnded(mode) {
             playYoutube(it);
             return;
           }
-          // A live that ended again — surf to the next channel's live (v38).
+          // A live that ended again — fall to the channel's videos
+          // playlist (loops forever, honest "— ভিডিও" title) (v40).
+          if (mode !== 'playlist' && it.liveChannel && !P.ytPlaylistTried) {
+            P.ytPlaylistTried = true; P.ytFellBack = true;
+            playYoutube(Object.assign({}, it, { _forcePlaylist: true }));
+            return;
+          }
+          // Playlist ended (loop off) — surf to the next channel.
           if (P.liveList) { P.ytSurfing = true; switchToLiveChannel((P.liveIdx || 0) + 1); }
         }
       }
