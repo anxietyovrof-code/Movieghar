@@ -631,6 +631,17 @@ const LIVE_CHANNELS = [
   { name: 'My TV', nameBn: 'মাই টিভি', cat: 'bd', youtubeId: 'cHj_sx4o69g', liveChannel: 'UC9zgYOQB6zkleAQjW53DLeQ' },
   { name: 'Asian TV', nameBn: 'এশিয়ান টিভি', cat: 'bd', youtubeId: 'lk7hc_WSKNI', liveChannel: 'UClVZ6GRSWj2oEUQQCW_xdaw' },
   { name: 'Nagorik TV', nameBn: 'নাগরিক টিভি', cat: 'bd', youtubeId: 'hxEFuUX6oHw', liveChannel: 'UCig6MgICx3g8p3IHZM45oEA' },
+  // v43: +5 Bangladeshi channels promoted from link-outs (verified
+  // 2026-12-05 17:19 sweep: oEmbed official author + isLive:true +
+  // play OK + embedding allowed, all 720p). Maasranga TV (started
+  // 2026-11-13); Mohona TV (2026-12-01); Global TV (2024-10-25, ~1yr
+  // unbroken run); Sangsad TV (2026-11-18); Bangla TV (2026-12-03).
+  // Boishakhi TV stays a link-out — its /live video is not a live stream.
+  { name: 'Maasranga TV', nameBn: 'মাছরাঙা টিভি', cat: 'bd', youtubeId: 'os1F-lba5LE', liveChannel: 'UCtsMSFafzAFwKwiINyZwUCA' },
+  { name: 'Mohona TV', nameBn: 'মোহনা টিভি', cat: 'bd', youtubeId: '4GSvuIY9O-I', liveChannel: 'UClaB4nJvlzjoDgRjGsHITYQ' },
+  { name: 'Global TV', nameBn: 'গ্লোবাল টিভি', cat: 'bd', youtubeId: 'yqbdz4mK0A8', liveChannel: 'UCvmFHb_tbHx59TvXMldoRQQ' },
+  { name: 'Sangsad TV', nameBn: 'সংসদ টিভি', cat: 'bd', youtubeId: 'uLZ7JpykJGo', liveChannel: 'UCyJPTg0QP6FqUkvOocf2Gtg' },
+  { name: 'Bangla TV', nameBn: 'বাংলা টিভি', cat: 'bd', youtubeId: 'c6jHwHsWhXE', liveChannel: 'UCjar4HMbjkbSu1vN1jtKiyQ' },
   // v33: Deepto TV + ATN Bangla DELETED — no live stream in weeks/months
   // (Deepto last live 2026-11-07, ATN Bangla 2025-05-06); the
   // channel-embed only ever showed "not live". Deleted per the
@@ -689,6 +700,13 @@ const LIVE_CHANNELS = [
   { name: 'Sky News Arabia', nameBn: 'স্কাই নিউজ আরবিয়া', cat: 'intl', youtubeId: 'ppgTP8xQQsM', liveChannel: 'UCIJXOvggjKtCagMfxvcCzAA' },
   { name: 'Africanews', nameBn: 'আফ্রিকানিউজ', cat: 'intl', youtubeId: 'NQjabLGdP5g', liveChannel: 'UC1_E8NeF5QHY2dtdLRBCCLA' },
   { name: 'CNN Headlines', nameBn: 'সিএনএন হেডলাইনস', cat: 'intl', youtubeId: 's8jwYhmjGI4', liveChannel: 'UCupvZG-5ko_eiXAupbDfxWw' },
+  // v43: CNN Originals 24/7 — verified 2026-12-05 17:19 sweep: oEmbed
+  // author "CNN", isLive:true, play OK, title "Stream the best of CNN
+  // Originals 24/7", started 2026-10-14 (no end, ~52 days unbroken),
+  // max 1080p, embedding allowed. Stored youtubeId ONLY, no liveChannel:
+  // @CNN shares its channel ID with CNN Headlines above, so a second
+  // channel-embed would play the same /live as Headlines.
+  { name: 'CNN', nameBn: 'সিএনএন', cat: 'intl', youtubeId: 'yD2DZt0lq24' },
   // v30: ABC News Live was removed (stored ID gN0PZCe-kwQ dead, ended
   // 2024-05-21); v32 re-added it below as a channel-embed.
   { name: 'Al Arabiya', nameBn: 'আল আরাবিয়া', cat: 'intl', hlsUrl: 'https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8' },
@@ -699,7 +717,11 @@ const LIVE_CHANNELS = [
   // "Al Arabiya English", isLive:true, no end, max 1080p. v32 converted
   // it to a channel-embed.
   { name: 'Al Arabiya English', nameBn: 'আল আরাবিয়া ইংলিশ', cat: 'intl', youtubeId: 'myaZvuxuNV4', liveChannel: 'UCIZJ9a6P_nxCFJTmL0gh_IQ' },
-  { name: 'India Today', nameBn: 'ইন্ডিয়া টুডে', cat: 'in', youtubeId: 'FQv0XKowp7E', liveChannel: 'UCYPvAwZP8pZhSMW8qs7cVCw' },
+  // v43: ID refreshed 2026-12-05 17:19 sweep — old FQv0XKowp7E dead
+  // ("This live stream recording is not available"); new zfKtf_dFhIE
+  // verified: oEmbed author "India Today", isLive:true, play OK,
+  // started 2026-12-05T11:25Z, max 720p, embedding allowed.
+  { name: 'India Today', nameBn: 'ইন্ডিয়া টুডে', cat: 'in', youtubeId: 'zfKtf_dFhIE', liveChannel: 'UCYPvAwZP8pZhSMW8qs7cVCw' },
   // v33: +5 Indian 24/7 news channels — all verified live 2026-12-03
   // (oEmbed official author + isLive:true, started today). They fill
   // the slots left by the deleted entertainment channels, so the list
@@ -752,14 +774,12 @@ const LIVE_CHANNELS = [
    6 dead channels deleted from LIVE_CHANNELS (see notes there).
    v42: BTV, My TV, Asian TV + Nagorik TV PROMOTED to LIVE_CHANNELS
    (live simulcasts found 2026-12-05); T Sports DELETED from
-   LIVE_CHANNELS (live ID dead, no 24/7 replacement). */
+   LIVE_CHANNELS (live ID dead, no 24/7 replacement).
+   v43: Maasranga, Mohona, Global, Sangsad + Bangla TV PROMOTED to
+   LIVE_CHANNELS (live simulcasts found 2026-12-05 17:19 sweep);
+   only Boishakhi TV remains a link-out (its /live video is not live). */
 const LIVE_LINKOUTS = [
-  { name: 'Boishakhi TV', nameBn: 'বৈশাখী টিভি', cat: 'bd', url: 'https://www.youtube.com/@boishakhitvbd' },
-  { name: 'Maasranga TV', nameBn: 'মাছরাঙা টিভি', cat: 'bd', url: 'https://www.youtube.com/@maasrangatvofficial' },
-  { name: 'Mohona TV', nameBn: 'মোহনা টিভি', cat: 'bd', url: 'https://www.youtube.com/@mohonatvltd' },
-  { name: 'Global TV', nameBn: 'গ্লোবাল টিভি', cat: 'bd', url: 'https://www.youtube.com/@GlobalTVOnlineBD' },
-  { name: 'Sangsad TV', nameBn: 'সংসদ টিভি', cat: 'bd', url: 'https://www.youtube.com/@jatiyasangsad' },
-  { name: 'Bangla TV', nameBn: 'বাংলা টিভি', cat: 'bd', url: 'https://www.youtube.com/@BanglaTvLtd' }
+  { name: 'Boishakhi TV', nameBn: 'বৈশাখী টিভি', cat: 'bd', url: 'https://www.youtube.com/@boishakhitvbd' }
 ];
 function catKey(c) { return c === 'all' ? 'catAll' : c === 'bd' ? 'catBd' : c === 'pk' ? 'catPk' : c === 'in' ? 'catIn' : c === 'intl' ? 'catIntl' : c === 'ent' ? 'catEnt' : c === 'music' ? 'catMusic' : c === 'kids' ? 'catKids' : 'catRel'; }
 function customChannels() { return S.customChannels || []; }
