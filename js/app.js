@@ -684,6 +684,12 @@ const LIVE_CHANNELS = [
   // daily, so no stored video ID can stay valid; the channel-embed
   // always serves the current live. Verified from @ABCNews.
   { name: 'ABC News Live', nameBn: 'এবিসি নিউজ লাইভ', cat: 'intl', youtubeId: 'mTfzYmGyvR4', liveChannel: 'UCBi2mrWuNuyYy4gbM6fU18Q' },
+  // v49: NBC News NOW — verified 2026-12-05 20:15 sweep (corrected
+  // isLiveNow check): oEmbed author "NBC News", isLiveNow:true, play
+  // OK, title "LIVE: NBC News NOW", started 2026-12-04T22:59Z
+  // (~17h unbroken), max 1080p, embedding allowed. NBC rotates the
+  // live ID ~daily, so the channel-embed always serves the current live.
+  { name: 'NBC News NOW', nameBn: 'এনবিসি নিউজ নাউ', cat: 'intl', youtubeId: 'E48uso20cKU', liveChannel: 'UCeY0bbntWzzVIaj2z3QigXg' },
   { name: 'Euronews English', nameBn: 'ইউরোনিউজ ইংলিশ', cat: 'intl', youtubeId: 'Xj13F9cOkVI', liveChannel: 'UCSrZ3UV4jOidv8ppoVuvW9Q' },
   { name: 'NHK WORLD-JAPAN', nameBn: 'এনএইচকে ওয়ার্ল্ড-জাপান', cat: 'intl', youtubeId: 'IimtbuqYIE8', liveChannel: 'UCSPEjw8F2nQDtmUKPFNF7_A' },
   { name: 'CNA', nameBn: 'সিএনএ', cat: 'intl', youtubeId: '-PWMxjBgr0k', liveChannel: 'UC83jt4dlz1Gjl58fzQrrKZg' },
