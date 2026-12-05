@@ -702,7 +702,13 @@ const LIVE_CHANNELS = [
   // ever showed "not live". Deleted per the user's rule.
   { name: 'Lofi Girl', nameBn: 'লোফি গার্ল', cat: 'music', youtubeId: '4t4AQ15yj1M', liveChannel: 'UCSJ4gkVC6NrvII8umztf0Ow' },
   { name: 'Chillhop Music', nameBn: 'চিলহপ মিউজিক', cat: 'music', youtubeId: 'i6WzngxTnBA', liveChannel: 'UCOxqgCwgOqC2lMqC5PYz_Dg' },
-  { name: 'Masha and the Bear', nameBn: 'মাশা অ্যান্ড দ্য বিয়ার', cat: 'kids', youtubeId: 'zB8-73KNMA4', liveChannel: 'UCu59yAFE8fM0sVNTipR4edw' }
+  { name: 'Masha and the Bear', nameBn: 'মাশা অ্যান্ড দ্য বিয়ার', cat: 'kids', youtubeId: 'zB8-73KNMA4', liveChannel: 'UCu59yAFE8fM0sVNTipR4edw' },
+  // v41: JOJO TV — the only verified 24/7 movie-led live channel found
+  // (2026-12-05 hunt): official FAST channel of JOJO Limited, live
+  // unbroken since 2026-11-26, 1080p, oEmbed author "JOJO", /live serves
+  // the same video. Gujarati-language, movies-led but mixed (movies +
+  // shows + web series + natak) — niche for a Bangladesh audience.
+  { name: 'JOJO TV', nameBn: 'জোজো টিভি', cat: 'in', youtubeId: 'bnO1FvSxRQs', liveChannel: 'UC8k4-igSOZ5Q2NPvgwKIfCw' }
 ];
 /* v27: Bangladeshi channels with an official YouTube channel but NO 24/7
    live stream — link-outs only. Tapping opens the channel's YouTube page
