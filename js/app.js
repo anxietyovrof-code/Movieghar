@@ -577,11 +577,19 @@ const LIVE_CHANNELS = [
   { name: 'Ekattor TV', nameBn: 'একাত্তর টিভি', cat: 'bd', youtubeId: '61AzOPSbhJg', liveChannel: 'UCtqvtAVmad5zywaziN6CbfA' },
   { name: 'Channel 24', nameBn: 'চ্যানেল ২৪', cat: 'bd', youtubeId: 'WMlDSbd6uB0', liveChannel: 'UCHLqIOMPk20w-6cFgkA90jw' },
   { name: 'Independent TV', nameBn: 'ইনডিপেনডেন্ট টিভি', cat: 'bd', youtubeId: '-GpTbaAbX5w', liveChannel: 'UCATUkaOHwO9EP_W87zCiPbA' },
-  { name: 'DBC News', nameBn: 'ডিবিসি নিউজ', cat: 'bd', youtubeId: '5dAD8uAyqdE', liveChannel: 'UCUvXoiDEKI8VZJrr58g4VAw' },
+  // v42: ID refreshed 2026-12-05 16:19 sweep — old 5dAD8uAyqdE dead since
+  // 2026-11-27 ("This live stream recording is not available"); new
+  // tPWPljvolnM verified: oEmbed author "DBC NEWS", isLive:true,
+  // play OK, started 2026-12-04T02:17Z, max 1080p, embedding allowed.
+  { name: 'DBC News', nameBn: 'ডিবিসি নিউজ', cat: 'bd', youtubeId: 'tPWPljvolnM', liveChannel: 'UCUvXoiDEKI8VZJrr58g4VAw' },
   { name: 'ATN News', nameBn: 'এটিএন নিউজ', cat: 'bd', youtubeId: '5r1dyMd9XFE', liveChannel: 'UC9Rgo0CrNyd7OWliLekqqGA' },
   { name: 'News24', nameBn: 'নিউজ ২৪', cat: 'bd', youtubeId: 'Cd9UTKYlTjY', liveChannel: 'UCb2O5Uo4a26CdTE7_2QA-jA' },
   { name: 'Channel i', nameBn: 'চ্যানেল আই', cat: 'bd', youtubeId: 'XaFxLJiBpP8', liveChannel: 'UCA9CI-VL_LzlIROr2_n4iqA' },
-  { name: 'Desh TV', nameBn: 'দেশ টিভি', cat: 'bd', youtubeId: 'zNYRUVQSNCs', liveChannel: 'UCqyt55f3byoK8rjgO0LBe4Q' },
+  // v42: ID refreshed 2026-12-05 16:19 sweep — old zNYRUVQSNCs dead since
+  // 2026-11-27 ("This live stream recording is not available"); new
+  // tA5zFy1KJJU verified: oEmbed author "Desh TV LIVE", isLive:true,
+  // play OK, started 2026-12-05T07:29Z, max 1080p, embedding allowed.
+  { name: 'Desh TV', nameBn: 'দেশ টিভি', cat: 'bd', youtubeId: 'tA5zFy1KJJU', liveChannel: 'UCqyt55f3byoK8rjgO0LBe4Q' },
   // v30: Gazi TV (GTV) promoted from link-out — verified 2026-12-03:
   // @gtvnewsupdate/live serves a live simulcast (oEmbed author "GTV News",
   // isLive:true, no end, max 1080p). v32 converted it to a channel-embed.
@@ -596,7 +604,11 @@ const LIVE_CHANNELS = [
   // TV also live now (6th anniversary celebration, author
   // "Gaan Bangla TV", embedding allowed).
   { name: 'SA TV', nameBn: 'এসএ টিভি', cat: 'bd', youtubeId: 'y_6UzaR5YVQ', liveChannel: 'UCl13d2BTcnn_wQmlpWV_Ctw' },
-  { name: 'T Sports', nameBn: 'টি স্পোর্টস', cat: 'bd', youtubeId: 'ts85oOr1dxg', liveChannel: 'UC2t9imwIR7xlDfma3CmRKJQ' },
+  // v42: T Sports DELETED 2026-12-05 16:19 sweep — old ts85oOr1dxg dead
+  // ("Video unavailable"), no live on @tsportsbd (event-only lives),
+  // and no verified 24/7 sports replacement found (PTV Sports, A Sports,
+  // Geo Super, Red Bull TV all have no YouTube live right now). Re-add
+  // automatically when a 24/7 live appears.
   { name: 'Gaan Bangla TV', nameBn: 'গান বাংলা টিভি', cat: 'music', youtubeId: '_YoxPipzNkc', liveChannel: 'UCQE1lrNtxcz0Na4F0afHrPw' },
   // v39: +3 Bengali news channels Bangladeshi audiences watch (verified
   // 2026-12-05 00:19 sweep: oEmbed official author + isLive:true +
@@ -607,6 +619,18 @@ const LIVE_CHANNELS = [
   { name: 'News18 Bangla', nameBn: 'নিউজ১৮ বাংলা', cat: 'bd', youtubeId: 'VUADZQO9RnA', liveChannel: 'UCbf0XHULBkTfv2hBjaaDw9Q' },
   { name: 'Zee 24 Ghanta', nameBn: 'জি ২৪ ঘণ্টা', cat: 'bd', youtubeId: 'glvnjvBMiaU', liveChannel: 'UCdF5Q5QVbYstYrTfpgUl0ZA' },
   { name: 'Republic Bangla', nameBn: 'রিপাবলিক বাংলা', cat: 'bd', youtubeId: 'e4x-aCcpIqM', liveChannel: 'UCajVjEHDoVn_AHsunUZz_EQ' },
+  // v42: +4 Bangladeshi channels promoted from link-outs (verified
+  // 2026-12-05 16:19 sweep: oEmbed official author + isLive:true +
+  // play OK + embedding allowed). BTV 1080p (started 2026-12-05T09:41Z);
+  // My TV 480p (10:18Z); Asian TV 480p (10:12Z); Nagorik TV 1080p
+  // (08:49Z). Gaan Bangla TV NOTE: live offline since ~11:19 today
+  // ("will begin in a few moments", /live still points at the same ID)
+  // — kept, no verified music replacement found (9XM, Coke Studio,
+  // T-Series all have no live right now); re-check every hour.
+  { name: 'BTV', nameBn: 'বিটিভি', cat: 'bd', youtubeId: 'PNyOCLX3MCc', liveChannel: 'UClzwimpLoZu9us9MwalLbtA' },
+  { name: 'My TV', nameBn: 'মাই টিভি', cat: 'bd', youtubeId: 'cHj_sx4o69g', liveChannel: 'UC9zgYOQB6zkleAQjW53DLeQ' },
+  { name: 'Asian TV', nameBn: 'এশিয়ান টিভি', cat: 'bd', youtubeId: 'lk7hc_WSKNI', liveChannel: 'UClVZ6GRSWj2oEUQQCW_xdaw' },
+  { name: 'Nagorik TV', nameBn: 'নাগরিক টিভি', cat: 'bd', youtubeId: 'hxEFuUX6oHw', liveChannel: 'UCig6MgICx3g8p3IHZM45oEA' },
   // v33: Deepto TV + ATN Bangla DELETED — no live stream in weeks/months
   // (Deepto last live 2026-11-07, ATN Bangla 2025-05-06); the
   // channel-embed only ever showed "not live". Deleted per the
@@ -725,16 +749,15 @@ const LIVE_CHANNELS = [
    2026-12-03). v32: BanglaVision promoted back to LIVE_CHANNELS as a
    channel-embed (its v27 ID was only a 29-minute bulletin). v33: SA TV,
    T Sports + Gaan Bangla TV promoted to LIVE_CHANNELS (all live now);
-   6 dead channels deleted from LIVE_CHANNELS (see notes there). */
+   6 dead channels deleted from LIVE_CHANNELS (see notes there).
+   v42: BTV, My TV, Asian TV + Nagorik TV PROMOTED to LIVE_CHANNELS
+   (live simulcasts found 2026-12-05); T Sports DELETED from
+   LIVE_CHANNELS (live ID dead, no 24/7 replacement). */
 const LIVE_LINKOUTS = [
   { name: 'Boishakhi TV', nameBn: 'বৈশাখী টিভি', cat: 'bd', url: 'https://www.youtube.com/@boishakhitvbd' },
   { name: 'Maasranga TV', nameBn: 'মাছরাঙা টিভি', cat: 'bd', url: 'https://www.youtube.com/@maasrangatvofficial' },
-  { name: 'BTV', nameBn: 'বিটিভি', cat: 'bd', url: 'https://www.youtube.com/@bangladeshtelevision-btv' },
   { name: 'Mohona TV', nameBn: 'মোহনা টিভি', cat: 'bd', url: 'https://www.youtube.com/@mohonatvltd' },
-  { name: 'My TV', nameBn: 'মাই টিভি', cat: 'bd', url: 'https://www.youtube.com/@mytvbangla' },
   { name: 'Global TV', nameBn: 'গ্লোবাল টিভি', cat: 'bd', url: 'https://www.youtube.com/@GlobalTVOnlineBD' },
-  { name: 'Asian TV', nameBn: 'এশিয়ান টিভি', cat: 'bd', url: 'https://www.youtube.com/@asiantelevisionbd' },
-  { name: 'Nagorik TV', nameBn: 'নাগরিক টিভি', cat: 'bd', url: 'https://www.youtube.com/@NagorikTVOfficial' },
   { name: 'Sangsad TV', nameBn: 'সংসদ টিভি', cat: 'bd', url: 'https://www.youtube.com/@jatiyasangsad' },
   { name: 'Bangla TV', nameBn: 'বাংলা টিভি', cat: 'bd', url: 'https://www.youtube.com/@BanglaTvLtd' }
 ];
