@@ -643,6 +643,11 @@ const LIVE_CHANNELS = [
   { name: 'Global TV', nameBn: 'গ্লোবাল টিভি', cat: 'bd', youtubeId: 'yqbdz4mK0A8', liveChannel: 'UCvmFHb_tbHx59TvXMldoRQQ' },
   { name: 'Sangsad TV', nameBn: 'সংসদ টিভি', cat: 'bd', youtubeId: 'uLZ7JpykJGo', liveChannel: 'UCyJPTg0QP6FqUkvOocf2Gtg' },
   { name: 'Bangla TV', nameBn: 'বাংলা টিভি', cat: 'bd', youtubeId: 'c6jHwHsWhXE', liveChannel: 'UCjar4HMbjkbSu1vN1jtKiyQ' },
+  // v47: Kolkata TV — verified 2026-12-05 19:19 sweep: oEmbed author
+  // "Kolkata Tv" + isLive:true + play OK + embedding allowed, 720p,
+  // Bengali news channel (Kolkata), rolling live started 2026-12-05
+  // 12:33Z; liveChannel embed follows its current live.
+  { name: 'Kolkata TV', nameBn: 'কলকাতা টিভি', cat: 'bd', youtubeId: 'MrFmYBUVUbM', liveChannel: 'UCNvCQpcafnbW4KQ8X7oQ9kg' },
   // v33: Deepto TV + ATN Bangla DELETED — no live stream in weeks/months
   // (Deepto last live 2026-11-07, ATN Bangla 2025-05-06); the
   // channel-embed only ever showed "not live". Deleted per the
@@ -742,7 +747,25 @@ const LIVE_CHANNELS = [
   { name: 'Zee News', nameBn: 'জি নিউজ', cat: 'in', youtubeId: 'NseEwo4N3fQ', liveChannel: 'UCIvaYmXn910QMdemBG3v1pQ' },
   { name: 'India TV', nameBn: 'ইন্ডিয়া টিভি', cat: 'in', youtubeId: 'MOLoMRGLY9M', liveChannel: 'UCttspZesZIDEwwpVIgoZtWQ' },
   { name: 'NDTV India', nameBn: 'এনডিটিভি ইন্ডিয়া', cat: 'in', youtubeId: 'ZUW8RXs5Lio', liveChannel: 'UC9CYT9gSNLevX5ey2_6CK0Q' },
+  // v47: +5 Indian 24/7 news channels (verified 2026-12-05 19:19 sweep:
+  // oEmbed official author + isLive:true + play OK + embedding allowed;
+  // same topic-titled rolling-live pattern as the v33/v39 Indian
+  // additions, all still live on re-check days later — each stored with
+  // liveChannel so the embed follows the channel's current live).
+  // Republic Bharat 1080p (started 2026-12-05T13:24Z); CNN-News18 1080p
+  // (13:06Z); News18 India 1080p (13:15Z); Mirror Now 1080p (12:18Z);
+  // Zee Business 720p (13:24Z).
+  { name: 'Republic Bharat', nameBn: 'রিপাবলিক ভারত', cat: 'in', youtubeId: 'av_r4lKk48A', liveChannel: 'UC7wXt18f2iA3EDXeqAVuKng' },
+  { name: 'CNN-News18', nameBn: 'সিএনএন-নিউজ১৮', cat: 'in', youtubeId: 'yFsc97VEzRc', liveChannel: 'UCef1-8eOpJgud7szVPlZQAQ' },
+  { name: 'News18 India', nameBn: 'নিউজ১৮ ইন্ডিয়া', cat: 'in', youtubeId: 'DTI9avotWKw', liveChannel: 'UCPP3etACgdUWvizcES1dJ8Q' },
+  { name: 'Mirror Now', nameBn: 'মিরর নাউ', cat: 'in', youtubeId: 'faLC7mjoLf0', liveChannel: 'UCWCEYVwSqr7Epo6sSCfUgiw' },
+  { name: 'Zee Business', nameBn: 'জি বিজনেস', cat: 'in', youtubeId: 'wTnq9Bkyvxc', liveChannel: 'UCkXopQ3ubd-rnXnStZqCl2w' },
   { name: 'Dunya News', nameBn: 'দুনিয়া নিউজ', cat: 'pk', youtubeId: 'MNBVAYMxFhI', liveChannel: 'UCnMBV5Iw4WqKILKue1nP6Hg' },
+  // v47: Samaa TV — verified 2026-12-05 19:19 sweep: oEmbed author
+  // "SAMAA TV" + isLive:true + play OK + embedding allowed, 720p, one
+  // unbroken run since 2026-11-26 (~9 days), title "SAMAA TV News Live
+  // 24/7". Pakistani news, watched in Bangladesh.
+  { name: 'Samaa TV', nameBn: 'সামা টিভি', cat: 'pk', youtubeId: 'aiod9yHW7kU', liveChannel: 'UCJekW1Vj5fCVEGdye_mBN6Q' },
   // v33: Express Entertainment, Zee TV + Sony SAB DELETED — no live
   // stream in months (Express last live 2026-04-13, Zee TV 2024-08-26,
   // Sony SAB 2025-02-24 — a 2.5-minute test). The channel-embed only
