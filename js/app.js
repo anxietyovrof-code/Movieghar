@@ -392,18 +392,27 @@ async function loadIaPage(page, query) {
   } finally { S.iaLoading = false; }
 }
 /* ---------------- 18+ folder (separate IA shelf, age-gated) ---------------- */
-/* v52: curated starter picks inside the 18+ folder — real IA adult feature
-   films/documentaries, ffprobe-verified durations, 2000–2026. Shown first
-   in the folder (browse mode only); the Archive browser below still lists
-   all 1,114. Playboy titles are IA user uploads of commercial videos —
-   license unclear, do not claim public-domain. */
+/* v53: curated starter picks inside the 18+ folder — real IA adult feature
+   films, ALL ffprobe-verified ≥720p + faststart (moov at front) + HTTP 206
+   on the exact player URL. The v52 seeds are GONE (user order 22:02): two
+   had zero playable candidates (format 'MPEG4' dropped by the old filter),
+   the other four were 352–486p — all below the user's 720p-minimum rule.
+   - Soft Breasts Tayuu (2016) 1920x1080, 71 min
+   - RKI-400 (2015) 1280x720, 115 min
+   - Pornography / Jan Jakub Kolski (2003) 1710x720, 113 min
+   - High Society (2018) 1280x720, 122 min
+   - Playboy Playmate Review 2010, 1280x720, 53 min
+   - Rocco Goes LIVE With Angela White (2020) 1280x720, 69 min
+   - Youth H2: Papii Old Man (2012) 1280x720, 71 min
+   IA items are user uploads — license unclear, do not claim public-domain. */
 const ADULT_SEED = [
-  { iaId: 'girl.-camp.-2003.-chained.-vengeance.-2003.-dvdrip.-xvi-d-spri-nter', name: 'Girl Camp: Chained Vengeance', year: 2003 },
-  { iaId: 'sav-schnickschnackschnuck-x264', name: 'Schnick Schnack Schnuck', year: 2015 },
-  { iaId: 'more-sexy-girls-next-door-2003', name: 'Playboy More Sexy Girls Next Door', year: 2003 },
-  { iaId: 'playboy-2000-party-continues', name: 'Playboy 2000: The Party Continues', year: 2000 },
-  { iaId: 'PA5778255', name: "The Dark Goddess: Hedy Lamarr's Ecstasy", year: 2016 },
-  { iaId: 'wildgermanydokupornomitwarumliegthierstrohstory_201908', name: 'Wild Germany Doku: PORNO', year: 2011 }
+  { iaId: 'soft-breasts-tayuu-moonlit-night-love-trouble', name: 'Soft Breasts Tayuu: Moonlit Night Love Trouble', year: 2016 },
+  { iaId: 'rki-400-rookie-x-hobikorekorabo-work-scourge-of-the-evil-sato-airi', name: 'RKI-400: Scourge of the Evil', year: 2015 },
+  { iaId: 'pornography-jan-jakub-kolski-2003', name: 'Pornography', year: 2003 },
+  { iaId: 'high-society-2018', name: 'High Society', year: 2018 },
+  { iaId: 'playmate-review-10', name: 'Playboy Playmate Review 2010', year: 2010 },
+  { iaId: 'rocco-goes-live-with-angela-white', name: 'Rocco Goes LIVE With Angela White', year: 2020 },
+  { iaId: 'youth-h2-papii-old-man-2012', name: 'Youth H2: Papii Old Man', year: 2012 }
 ];
 function adultSeedItems() {
   return ADULT_SEED.map(d => ({
@@ -445,13 +454,20 @@ async function loadAdultPage(page, query) {
       provider: 'archive-org', providerName: 'Internet Archive — 18+',
       iaId: d.identifier, adult: true
     }));
-    // v52: seeds first on browse page 1; keep them out of later browse pages
+    // v53: seeds first on browse page 1; keep them out of later browse pages
     // (the same IA item must not appear twice) — search results are unfiltered.
     const seedIds = new Set(ADULT_SEED.map(s => s.iaId));
     const browseItems = query ? items : items.filter(it => !seedIds.has(it.iaId));
-    S.adultItems = page === 1 ? (!query ? [...adultSeedItems(), ...browseItems] : items) : dedupe([...S.adultItems, ...browseItems]);
+    // v53 unlimited: append by IA id (the old name+year dedupe could drop
+    // distinct same-name items); done only on a truly empty page, so the
+    // folder keeps loading until the whole 1,114-title collection is shown.
+    if (page === 1) S.adultItems = !query ? [...adultSeedItems(), ...browseItems] : items;
+    else {
+      const seen = new Set(S.adultItems.map(it => it.iaId));
+      S.adultItems = [...S.adultItems, ...browseItems.filter(it => !seen.has(it.iaId))];
+    }
     S.adultPage = page;
-    if (docs.length < 48 || S.adultItems.length >= S.adultTotal) S.adultDone = true;
+    if (!docs.length) S.adultDone = true;
     if (S.tab === 'adult') renderAdultGrid();
   } catch (e) {
     logSync('Adult shelf load failed: ' + e.message, 'warn');
@@ -475,14 +491,25 @@ async function resolveIaCandidates(iaId) {
   const files = (meta.files || []).filter(f => {
     if (!f.name || !/\.mp4$/i.test(f.name)) return false;
     if (/_djvu|_text|_jp2|_scandata|_files\.xml/i.test(f.name)) return false;
-    if (f.format && !/h\.264|MPEG-4/i.test(f.format)) return false;
+    // v53: IA also uses 'MPEG4' (no hyphen) and '512Kb MPEG4' — the old
+    // /MPEG-4/ test dropped those files entirely, leaving zero candidates
+    // (that is why Hedy Lamarr / Wild Germany never played).
+    if (f.format && !/h\.?264|mpeg-?4|avc/i.test(f.format)) return false;
     return true;
   });
   if (!files.length) return [];
+  // v53: highest quality FIRST (was: 512kb/smallest first, so the player
+  // defaulted to the worst rendition). Same-item renditions scale with size,
+  // and the h.264 (.ia.mp4) copy is IA's streaming-friendly one — prefer it
+  // over the original MPEG4. The player's stall fallback then steps DOWN.
   files.sort((a, b) => {
-    const a512 = /512kb/i.test(a.name) ? 0 : 1, b512 = /512kb/i.test(b.name) ? 0 : 1;
+    const a512 = /512kb/i.test(a.name) ? 1 : 0, b512 = /512kb/i.test(b.name) ? 1 : 0;
     if (a512 !== b512) return a512 - b512;
-    return (a.size || 0) - (b.size || 0);
+    const aH = /h\.?264/i.test(a.format || '') ? 0 : 1, bH = /h\.?264/i.test(b.format || '') ? 0 : 1;
+    if (aH !== bH) return aH - bH;
+    const aRes = +(a.name.match(/(\d{3,4})p/i) || [])[1] || 0, bRes = +(b.name.match(/(\d{3,4})p/i) || [])[1] || 0;
+    if (aRes !== bRes) return bRes - aRes;
+    return (b.size || 0) - (a.size || 0);
   });
   return files.map(f => {
     const m = f.name.match(/(\d{3,4})p/i);
@@ -832,13 +859,12 @@ const LIVE_CHANNELS = [
   { name: 'CGTN Europe', nameBn: 'সিজিটিএন ইউরোপ', cat: 'intl', youtubeId: 'YSQ9nx0BYNM', liveChannel: 'UCj0TppyxzQWm9JbMg3CP8Rg' },
   { name: 'Sky News Arabia', nameBn: 'স্কাই নিউজ আরবিয়া', cat: 'intl', youtubeId: 'ppgTP8xQQsM', liveChannel: 'UCIJXOvggjKtCagMfxvcCzAA' },
   { name: 'Africanews', nameBn: 'আফ্রিকানিউজ', cat: 'intl', youtubeId: 'NQjabLGdP5g', liveChannel: 'UC1_E8NeF5QHY2dtdLRBCCLA' },
-  { name: 'CNN Headlines', nameBn: 'সিএনএন হেডলাইনস', cat: 'intl', youtubeId: 's8jwYhmjGI4', liveChannel: 'UCupvZG-5ko_eiXAupbDfxWw' },
+  // v53: CNN Headlines REMOVED (user-approved 2026-12-05 22:10 — the 22:00
+  // sweep found it playing the same stream as CNN). CNN kept below.
   // v43: CNN Originals 24/7 — verified 2026-12-05 17:19 sweep: oEmbed
   // author "CNN", isLive:true, play OK, title "Stream the best of CNN
   // Originals 24/7", started 2026-10-14 (no end, ~52 days unbroken),
-  // max 1080p, embedding allowed. Stored youtubeId ONLY, no liveChannel:
-  // @CNN shares its channel ID with CNN Headlines above, so a second
-  // channel-embed would play the same /live as Headlines.
+  // max 1080p, embedding allowed. Stored youtubeId ONLY, no liveChannel.
   { name: 'CNN', nameBn: 'সিএনএন', cat: 'intl', youtubeId: 'yD2DZt0lq24' },
   // v30: ABC News Live was removed (stored ID gN0PZCe-kwQ dead, ended
   // 2024-05-21); v32 re-added it below as a channel-embed.
@@ -1274,7 +1300,11 @@ function saveProgress(item, time, dur) {
 
 function renderAll() {
   renderHero(); renderContinue(); renderTrending();
-  if (S.tab === 'archive') renderArchiveGrid(); else renderGrid();
+  // v53: the adult tab has its own grid — renderGrid() would wipe it with
+  // the library (this clobbered the 18+ folder whenever anything refreshed).
+  if (S.tab === 'archive') renderArchiveGrid();
+  else if (S.tab === 'adult') renderAdultGrid();
+  else renderGrid();
   renderSyncPill();
 }
 function setTab(tab) {
