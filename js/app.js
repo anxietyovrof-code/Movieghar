@@ -1445,7 +1445,7 @@ function setTab(tab) {
    all: the only failure UI is #playerNotice, a small bar in normal
    flow BELOW the video area (it can never cover the video), shown only
    after a genuine playback failure. */
-const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0 };
+const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, candFor: null, resetting: false, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0 };
 const video = () => $('#playerVideo');
 function destroyHls() { if (P.hls) { try { P.hls.destroy(); } catch (e) {} P.hls = null; } }
 /* v23: hls.js (624KB) is no longer parsed on every visit — it loads on
@@ -1467,14 +1467,50 @@ function ensureHls() {
 function showModal(id) { $('#' + id).hidden = false; }
 function closeModal(id) { $('#' + id).hidden = true; if (id === 'playerModal') stopPlayer(); if (id === 'detailModal') document.body.style.overflow = ''; }
 function hideNotice() { $('#playerNotice').hidden = true; }
+/* v61: HARD RESET of the <video> element — called on every openPlayer and
+   on player close. The old code never touched the element in openPlayer, so
+   the previous title's src + currentTime + frame stayed in place while the
+   async metadata fetch ran — and if that fetch was dropped (openSeq guard)
+   or slow, the stale title kept playing under the NEW title's name
+   (Tayuu resuming under RKI-400 / Pornography / CNN in the v60 tap-test).
+   Removing src WITHOUT load() leaves the old frame/time displayed, so
+   load() is called too; the src-less load queues an async <video> error
+   event, which the error handler ignores while P.resetting is set (the
+   flag clears on the next task, after that event has had its chance to
+   fire — the handler also checks !v.currentSrc as a second guard). Also
+   clears the stale loadedmetadata listener, subtitle track and candidate
+   list, so no previous title's state can leak into the new one. */
+function resetVideoElement() {
+  const v = video();
+  P.resetting = true;
+  try { v.pause(); } catch (e) {}
+  v.removeAttribute('src');
+  v.removeAttribute('poster');
+  if (P.metaHandler) { try { v.removeEventListener('loadedmetadata', P.metaHandler); } catch (e) {} P.metaHandler = null; }
+  if (P.subTrack) { try { P.subTrack.remove(); } catch (e) {} P.subTrack = null; }
+  try { v.load(); } catch (e) {}
+  setTimeout(() => { P.resetting = false; }, 0);
+  P.candidates = [];
+  P.candIdx = 0;
+  P.candFor = null;
+  P.loadStart = null;
+  P.lastProgress = 0;
+  P.autoplayBlocked = false;
+  $('#ctrlQuality').textContent = 'Auto';
+  $('#timeCur').textContent = '0:00';
+  $('#timeDur').textContent = '0:00';
+  const bar = $('#seekBar'); if (bar) bar.value = '0';
+  hideNotice();
+}
 function stopPlayer() {
   const v = video();
-  try { v.pause(); } catch (e) {}
+  // v61: full reset (pause, src/poster out, load() to a truly empty
+  // element) — the old removeAttribute('src') without load() left the
+  // previous title's frame/time displayed (0:37/1:11:02 after closing
+  // Tayuu). The src-less load()'s async error event is ignored while
+  // P.resetting is set (see resetVideoElement).
+  resetVideoElement();
   destroyHls();
-  // NOTE: do NOT call v.load() after removing src — a src-less load()
-  // fires an async <video> error event.
-  v.removeAttribute('src');
-  if (P.subTrack) { P.subTrack.remove(); P.subTrack = null; }
   destroyYtPlayer();
   if (P.ytFrame) { P.ytFrame.remove(); P.ytFrame = null; }
   clearTimeout(P.ytTimer); P.ytTimer = null;
@@ -1535,6 +1571,13 @@ async function openPlayer(item, opts) {
   }
   $('#playerMenu').hidden = true; P.menuKind = null;
   P.item = item; P.epIndex = opts.episodeIndex || 0; P.retried = false; P.stallStart = null; P.candIdx = 0; P.ytReloadedOnce = false; P.ytFellBack = false; P.ytPlaylistTried = false;
+  // v61: HARD RESET before any await and before the YouTube/MP4 branch —
+  // the player element must be empty (0:00, no src, no poster, no stale
+  // candidates) the moment a new title opens, so a slow or dropped
+  // metadata fetch can never leave the previous title playing under the
+  // new title's name. Every play path (MP4, HLS, YouTube, Live TV) gets
+  // this reset; loadCandidate then loads the new title's own file.
+  resetVideoElement();
   // Surf hops survive across hop opens (the guard must see the whole
   // run); a direct tap / picker switch starts a fresh run. The surf
   // sets ytSurfing before switching, openPlayer consumes it here.
@@ -1569,7 +1612,7 @@ async function openPlayer(item, opts) {
   try {
     const cands = await resolveCandidates(epItem);
     if (myOpen !== P.openSeq) return; // a newer title superseded this open
-    P.candidates = cands;
+    P.candidates = cands; P.candFor = P.item; // stamp: these files belong to the current item only
   } catch (e) { if (myOpen !== P.openSeq) return; P.candidates = []; }
   if (!P.candidates.length) { $('#playerLoading').style.display = 'none'; showPlayerNotice(epItem); return; }
   loadCandidate(0, epItem);
@@ -1981,7 +2024,11 @@ function openPlayerMenu(kind) {
   const add = (label, active, fn) => { const b = h('button', { type: 'button', class: active ? 'active' : '', text: label }); b.addEventListener('click', () => { menu.hidden = true; P.menuKind = null; fn(); }); menu.append(b); };
   if (kind === 'quality') {
     menu.append(h('div', { text: t('quality'), style: 'padding:.4rem .7rem;font-weight:700;color:var(--muted);font-size:.8rem' }));
-    P.candidates.forEach((c, i) => add(c.label, i === P.candIdx, () => loadCandidate(i)));
+    // v61: never show another title's files — candidates are cleared on
+    // every open and only stamped for the current item when the resolve
+    // lands (P.candFor). While resolving, show Loading… instead.
+    if (!P.candidates.length || P.candFor !== P.item) add(t('loading'), false, () => {});
+    else P.candidates.forEach((c, i) => add(c.label, i === P.candIdx, () => loadCandidate(i)));
   } else if (kind === 'speed') {
     menu.append(h('div', { text: t('speed'), style: 'padding:.4rem .7rem;font-weight:700;color:var(--muted);font-size:.8rem' }));
     [0.5, 0.75, 1, 1.25, 1.5, 2].forEach(s => add(s + '×', v.playbackRate === s, () => { v.playbackRate = s; $('#ctrlSpeed').textContent = s + '×'; }));
@@ -2006,7 +2053,9 @@ function openPlayerMenu(kind) {
     (P.liveList || []).forEach((ch, i) => add(ch.name + (ch.custom ? ' · ' + t('chMine') : ''), i === P.liveIdx, () => switchToLiveChannel(i)));
   } else if (kind === 'download') {
     menu.append(h('div', { text: t('download'), style: 'padding:.4rem .7rem;font-weight:700;color:var(--muted);font-size:.8rem' }));
-    P.candidates.forEach((c, i) => add('↓ ' + c.label, false, () => startDownload(P.item, c.url, c.label)));
+    // v61: same staleness guard as the quality menu (see above).
+    if (!P.candidates.length || P.candFor !== P.item) add(t('loading'), false, () => {});
+    else P.candidates.forEach((c, i) => add('↓ ' + c.label, false, () => startDownload(P.item, c.url, c.label)));
   }
   menu.hidden = false;
 }
@@ -2090,6 +2139,7 @@ function bindPlayer() {
   v.addEventListener('playing', () => { $('#playerLoading').style.display = 'none'; $('#ctrlPlay').textContent = '❚❚'; P.stallStart = null; });
   v.addEventListener('pause', () => { $('#ctrlPlay').textContent = '▶'; });
   v.addEventListener('error', () => {
+    if (P.resetting) return; // v61: the src-less load() in resetVideoElement fires an async error event — not a failure
     if ($('#playerModal').hidden || !P.item) return;
     if (P.ytFrame) return; // YouTube is the active player — a <video> error here is spurious
     const _yt = currentEpItem(); if (_yt && _yt.youtubeId) return; // YouTube item — the <video> element is not the player
