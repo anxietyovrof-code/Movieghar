@@ -1643,20 +1643,13 @@ function liveCardEl(ch) {
    arrive in small chunks. The generation token cancels a stale render
    when the user switches tab/category mid-render. */
 let liveRenderGen = 0;
-/* v37 — TV mode: opening the Live TV tab turns the TV on. The last
-   channel watched on this device starts playing by itself (first
-   channel if none yet) — like switching on a Dish line, no tap needed.
-   It never fires while the player is already open (e.g. watching a
-   movie), and changing the category chip only re-renders the list. */
-function tvAutoPlay() {
-  if (!$('#playerModal').hidden) return;
-  const list = liveListNow();
-  if (!list.length) return;
-  const saved = LS.get('lastChannel', null);
-  let idx = saved ? list.findIndex(ch => (ch.liveChannel || ch.youtubeId || ch.name) === saved) : -1;
-  if (idx < 0) idx = 0;
-  openPlayer(liveItemFor(list[idx]), { liveList: list, liveIndex: idx });
-}
+/* v84 — NO auto-play on Live TV entry (user 2026-12-06: "প্রথমে আমি
+   চ্যানেল সাজেস্ট করবো"). The old v37 TV mode auto-played the last
+   channel the moment the tab opened, which often just spun forever on
+   an ended live. Now the tab only shows the channel list — playback
+   starts when the user taps a card (liveCardEl → openPlayer with the
+   full live list, so continuous TV still works after a tap). */
+function tvAutoPlay() { /* removed in v84 — entry no longer auto-plays */ }
 
 function renderLiveTv() {
   if (S.tab !== 'livetv') return;
@@ -1854,7 +1847,8 @@ function setTab(tab) {
     renderDiscoverState();
   } else if (tab === 'livetv') {
     renderLiveTv();
-    tvAutoPlay();
+    // v84: no tvAutoPlay() — the tab shows the channel list only;
+    // playback starts when the user taps a channel card.
   } else renderGrid();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
