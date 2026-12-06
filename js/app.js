@@ -1541,7 +1541,10 @@ const LIVE_CHANNELS = [
   // ever showed "not live". Deleted per the user's rule.
   { name: 'Lofi Girl', nameBn: 'লোফি গার্ল', cat: 'music', youtubeId: '4t4AQ15yj1M', liveChannel: 'UCSJ4gkVC6NrvII8umztf0Ow' },
   { name: 'Chillhop Music', nameBn: 'চিলহপ মিউজিক', cat: 'music', youtubeId: 'i6WzngxTnBA', liveChannel: 'UCOxqgCwgOqC2lMqC5PYz_Dg' },
-  { name: 'Masha and the Bear', nameBn: 'মাশা অ্যান্ড দ্য বিয়ার', cat: 'kids', youtubeId: 'zB8-73KNMA4', liveChannel: 'UCu59yAFE8fM0sVNTipR4edw' },
+  // v90: stored ID refreshed — old zB8-73KNMA4 ended; current 24/7 live
+  // PUS9EDAJbvc verified 2026-12-06 20:45 (/live canonical + oEmbed
+  // author "Masha and The Bear", isLiveContent:true, playability OK).
+  { name: 'Masha and the Bear', nameBn: 'মাশা অ্যান্ড দ্য বিয়ার', cat: 'kids', youtubeId: 'PUS9EDAJbvc', liveChannel: 'UCu59yAFE8fM0sVNTipR4edw' },
   // v77: Super Simple Songs + Pinkfong — first verified 24/7 kids live
   // streams (2026-12-06 15:45 sweep): both official channels, isLiveNow
   // true with unbroken runs (Super Simple since 2026-12-04T15:15Z,
@@ -2125,7 +2128,7 @@ async function openPlayer(item, opts) {
     $('#ctrlChList').setAttribute('aria-label', t('channels'));
   }
   $('#playerMenu').hidden = true; P.menuKind = null;
-  P.item = item; P.epIndex = opts.episodeIndex || 0; P.retried = false; P.stallStart = null; P.candIdx = 0; P.ytReloadedOnce = false; P.ytFellBack = false; P.ytPlaylistTried = false;
+  P.item = item; P.epIndex = opts.episodeIndex || 0; P.retried = false; P.stallStart = null; P.candIdx = 0; P.ytReloadedOnce = false; P.ytFellBack = false; P.ytPlaylistTried = false; P.ytVideoTried = false;
   // v61: HARD RESET before any await and before the YouTube/MP4 branch —
   // the player element must be empty (0:00, no src, no poster, no stale
   // candidates) the moment a new title opens, so a slow or dropped
@@ -2228,8 +2231,13 @@ function playYoutube(epItem) {
   // does the TV surf to the next channel (v38 surf, kept as a last
   // resort), so playback never stops. No stored-video recording step:
   // the user said no recordings ("রেকর্ড নয়").
-  const ytSrcPlaylist = epItem.liveChannel
-    ? 'https://www.youtube-nocookie.com/embed/videoseries?list=UU' + epItem.liveChannel.slice(2) + '&autoplay=1&loop=1&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin)
+  // v90: loop fix — a videoseries embed ignores loop=1 unless the
+  // playlist= param carries the same list ID, so a recorded video used
+  // to end and surf the TV away (Jamuna, v87 tap test). Now the
+  // uploads playlist genuinely loops forever.
+  const ytPlaylistId = epItem.liveChannel ? 'UU' + epItem.liveChannel.slice(2) : null;
+  const ytSrcPlaylist = ytPlaylistId
+    ? 'https://www.youtube-nocookie.com/embed/videoseries?list=' + ytPlaylistId + '&playlist=' + ytPlaylistId + '&autoplay=1&loop=1&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin)
     : null;
   // v31 — resilient YouTube loading. Root causes found 2026-12-03: the
   // old code set the iframe src at creation (before the load listener
@@ -2247,17 +2255,31 @@ function playYoutube(epItem) {
   // v35 — never-started watchdog. A loaded frame whose video never starts
   // (not-live channel, blocked embed) used to spin forever: the iframe
   // `load` event fires, so `done()` clears the retry timer, but nothing
-  // ever plays. If the player is still UNSTARTED (-1) or CUED (5) ~15s
-  // after load, treat it like a failed embed and move on instead of an
+  // ever plays. If the player is still UNSTARTED (-1) or CUED (5) after
+  // load, treat it like a failed embed and move on instead of an
   // endless spinner. A slow stream is BUFFERING (3), not unstarted, so
   // it is never flagged. The frame-identity guard makes old timers
-  // harmless after a retry.
+  // harmless after a retry. v90: the check is two-stage (15s + 30s) —
+  // a pre-roll ad can hold the player at -1 past 15s on a slow network.
   // v40 — continuous TV: a channel that is not live plays its own
   // videos (uploads playlist, looped forever); only if the videos fail
   // too does the TV surf to the next channel. Movies (no liveList) go
   // straight to the notice bar.
+  // v90 — the fall-through chain is now channel -> stored video ->
+  // videos playlist -> surf. A channel embed that never starts is NOT
+  // proof the channel is not live (Jamuna's stored ID was its current
+  // live, yet the channel embed failed twice in the v87 tap test), so
+  // the stored video ID gets its own attempt before the playlist —
+  // the direct embed skips the live_stream?channel= resolver entirely.
+  // A pre-roll ad can also keep the player UNSTARTED for a while, so
+  // that alone never jumps the chain (see armStallWatch's two checks).
   const fallThrough = (mode) => {
-    if (mode === 'channel' && ytSrcPlaylist && !P.ytPlaylistTried) {
+    if (mode === 'channel' && ytSrcVideo && !P.ytVideoTried) {
+      P.ytVideoTried = true;
+      playYoutube(Object.assign({}, epItem, { _forceVideo: true }));
+      return;
+    }
+    if ((mode === 'channel' || mode === 'video') && ytSrcPlaylist && !P.ytPlaylistTried) {
       P.ytPlaylistTried = true; P.ytFellBack = true;
       playYoutube(Object.assign({}, epItem, { _forcePlaylist: true }));
       return;
@@ -2285,20 +2307,30 @@ function playYoutube(epItem) {
     }
   };
   const armStallWatch = (fr, mode) => {
-    setTimeout(async () => {
+    // v90 — two-stage stall check. A pre-roll ad can keep the player
+    // UNSTARTED (-1) well past 15s on a slow connection, and the IFrame
+    // API script itself loads lazily — so the old single 15s check
+    // falsely declared live channels "not live" and surfed away
+    // (BTV/Jamuna/Masha, v87 tap test). Check at 15s; if still
+    // unstarted, check again at 30s; only then fall through. If the
+    // API never attaches, fall through on the second check anyway —
+    // a frame that can never be read must not spin forever.
+    const check = async (final) => {
       if (!P.ytFrame || P.ytFrame !== fr || $('#playerModal').hidden) return;
       const ok = await ensureYtApi();
-      if (!ok || !window.YT || !window.YT.Player) return;
+      if (!ok || !window.YT || !window.YT.Player) { if (final) fallThrough(mode); return; }
       if (!P.ytFrame || P.ytFrame !== fr || $('#playerModal').hidden) return;
       let player = P.ytPlayer;
       if (!player) {
-        try { player = new YT.Player(fr, {}); P.ytPlayer = player; } catch (e) { return; }
+        try { player = new YT.Player(fr, {}); P.ytPlayer = player; } catch (e) { if (final) fallThrough(mode); return; }
       }
       let st;
-      try { st = player.getPlayerState(); } catch (e) { return; }
+      try { st = player.getPlayerState(); } catch (e) { if (final) fallThrough(mode); return; }
       if (st !== -1 && st !== 5) return; // playing / paused / buffering — it's alive
+      if (!final) { setTimeout(() => check(true), 15000); return; }
       fallThrough(mode);
-    }, 15000);
+    };
+    setTimeout(() => check(false), 15000);
   };
   let tried = 0;
   const loadYt = (mode) => {
@@ -2334,8 +2366,10 @@ function playYoutube(epItem) {
   };
   // v37 — honest title: the videos playlist is not "LIVE".
   // (Movies have no liveChannel, so their titles are never touched.)
-  const startMode = epItem._forcePlaylist ? 'playlist' : (ytSrcChannel ? 'channel' : 'video');
-  if (epItem.liveChannel && startMode !== 'channel') {
+  const startMode = epItem._forcePlaylist ? 'playlist' : epItem._forceVideo ? 'video' : (ytSrcChannel ? 'channel' : 'video');
+  // v90: only the videos playlist gets the honest "— ভিডিও" title — the
+  // direct-video step plays the channel's live itself, so it keeps LIVE.
+  if (epItem.liveChannel && startMode === 'playlist') {
     const base = epItem.name.replace(/ — [^—]+$/, '');
     $('#playerTitle').textContent = base + ' — ' + t('videosShort');
   }
@@ -2557,7 +2591,7 @@ function showPlayerNotice(epItem) {
   const vu = videosUrlFor(it0);
   if (vu) { vb.hidden = false; vb.onclick = () => window.open(vu, '_blank', 'noopener'); } else vb.hidden = true;
   $('#playerNoticeRetry').onclick = () => {
-    hideNotice(); P.retried = false; P.ytFellBack = false; P.ytPlaylistTried = false; P.ytSurfHops = 0; P.ytReloadedOnce = false;
+    hideNotice(); P.retried = false; P.ytFellBack = false; P.ytPlaylistTried = false; P.ytVideoTried = false; P.ytSurfHops = 0; P.ytReloadedOnce = false;
     const it = epItem || currentEpItem();
     if (it && (it.youtubeId || it.liveChannel)) { playYoutube(it); return; }
     // v63: re-run the whole open (fresh resolve) — the old loadCandidate(0)
