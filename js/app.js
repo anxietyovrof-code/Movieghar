@@ -1445,7 +1445,7 @@ function setTab(tab) {
    all: the only failure UI is #playerNotice, a small bar in normal
    flow BELOW the video area (it can never cover the video), shown only
    after a genuine playback failure. */
-const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null };
+const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0 };
 const video = () => $('#playerVideo');
 function destroyHls() { if (P.hls) { try { P.hls.destroy(); } catch (e) {} P.hls = null; } }
 /* v23: hls.js (624KB) is no longer parsed on every visit — it loads on
@@ -1504,6 +1504,13 @@ function currentEpItem() {
 }
 async function openPlayer(item, opts) {
   opts = opts || {};
+  // v60: open token — two opens can overlap (a tap while the previous
+  // title's metadata fetch is still pending). The async continuation
+  // below must only apply to the LATEST open; a stale one resolving
+  // late used to overwrite P.candidates with the PREVIOUS title's files
+  // (that is how Pornography's Quality menu showed Tayuu's two 1795 MB
+  // files instead of its own single 1165 MB file).
+  const myOpen = ++P.openSeq;
   // Clear any stale timers from a previous playback first — a leftover
   // watchdog must never fire over the new player.
   clearInterval(P.watchTimer); P.watchTimer = null;
@@ -1560,8 +1567,10 @@ async function openPlayer(item, opts) {
   // v57: never show a previous title's quality/size — reset before resolving.
   $('#ctrlQuality').textContent = 'Auto';
   try {
-    P.candidates = await resolveCandidates(epItem);
-  } catch (e) { P.candidates = []; }
+    const cands = await resolveCandidates(epItem);
+    if (myOpen !== P.openSeq) return; // a newer title superseded this open
+    P.candidates = cands;
+  } catch (e) { if (myOpen !== P.openSeq) return; P.candidates = []; }
   if (!P.candidates.length) { $('#playerLoading').style.display = 'none'; showPlayerNotice(epItem); return; }
   loadCandidate(0, epItem);
 }
@@ -1815,6 +1824,10 @@ async function watchYtEnded(mode) {
 async function loadCandidate(idx, epItem) {
   epItem = epItem || currentEpItem();
   P.candIdx = idx;
+  // v60: load clock + progress clock for the watchdog's paused-stall
+  // check below; mySeq guards async continuations against a newer load.
+  P.loadStart = Date.now(); P.lastProgress = 0; P.autoplayBlocked = false;
+  const mySeq = ++P.loadSeq;
   const c = P.candidates[idx];
   if (!c) { $('#playerLoading').style.display = 'none'; showPlayerNotice(epItem); return; }
   const v = video();
@@ -1826,7 +1839,7 @@ async function loadCandidate(idx, epItem) {
     // to native HLS playback. The load token guards the await: if the
     // user switched channel while hls.js was loading, the stale
     // continuation must not attach to the new player.
-    const tok = ++P.loadSeq;
+    const tok = mySeq;
     const hasHls = await ensureHls();
     if (tok !== P.loadSeq) return;
     if (hasHls && window.Hls && Hls.isSupported()) {
@@ -1845,6 +1858,14 @@ async function loadCandidate(idx, epItem) {
     }
   } else {
     v.src = c.url;
+    // v60: force the fetch to start NOW. The <video> has preload="none"
+    // and the play() below is rejected on mobile (no user gesture is
+    // left after the async metadata fetch) — a rejected play() leaves
+    // the element with no data at all, so the player sat on "Loading…"
+    // for ever at 0:00 while the watchdog (which skips paused videos)
+    // never fired. load() starts the moov download immediately; the
+    // user taps ▶ once it is ready.
+    v.load();
   }
   $('#playerLoading').style.display = '';
   $('#playerLoadingText').textContent = t('loading');
@@ -1864,7 +1885,15 @@ async function loadCandidate(idx, epItem) {
   };
   P.metaHandler = onMeta;
   v.addEventListener('loadedmetadata', onMeta);
-  v.play().catch(() => {});
+  // v60: this play() runs outside any user gesture (the metadata fetch
+  // above is async), so mobile Chrome rejects it as autoplay — that is
+  // normal, not a failure. Hide the misleading spinner so the poster
+  // and the big ▶ button are what the user sees; tapping ▶ starts
+  // playback from the data load() is already fetching. If the tap finds
+  // no data yet, the `waiting` handler shows the spinner again. The
+  // mySeq guard stops a stale rejection from hiding a newer load's
+  // spinner.
+  v.play().then(() => { if (mySeq === P.loadSeq) P.autoplayBlocked = false; }).catch(() => { if (mySeq !== P.loadSeq) return; P.autoplayBlocked = true; $('#playerLoading').style.display = 'none'; });
   startWatchdog(epItem);
 }
 function startWatchdog(epItem) {
@@ -1874,6 +1903,19 @@ function startWatchdog(epItem) {
   const v = video();
   P.watchTimer = setInterval(() => {
     if ($('#playerModal').hidden) { clearInterval(P.watchTimer); return; }
+    // v60: a video stuck PAUSED with no metadata must not sit on
+    // "Loading…" for ever. That is the autoplay-blocked stall: play()
+    // was rejected and either the fetch never started or the datanode
+    // never answers — and the old `if (v.paused) return` skipped the
+    // whole check. Only fire when nothing is arriving at all (no
+    // progress recently); a slow-but-moving download is left alone.
+    if (v.paused && !v.duration && P.loadStart && Date.now() - P.loadStart > 80000 && (!P.lastProgress || Date.now() - P.lastProgress > 20000)) {
+      clearInterval(P.watchTimer);
+      if (!P.retried) { P.retried = true; const next = P.candIdx + 1; if (next < P.candidates.length) { loadCandidate(next); return; } }
+      $('#playerLoading').style.display = 'none';
+      showPlayerNotice(epItem);
+      return;
+    }
     if (v.paused || v.ended) return;
     if (P.stallStart && Date.now() - P.stallStart > 80000) {
       clearInterval(P.watchTimer);
@@ -2031,14 +2073,18 @@ async function startDownload(item, url, label) {
 function bindPlayer() {
   const v = video();
   // persistent video listeners (attached once — never inside loadCandidate)
-  v.addEventListener('progress', () => { P.stallStart = null; try { const b = v.buffered; if (b.length) P.lastBuffered = b.end(b.length - 1); } catch (e) {} });
+  v.addEventListener('progress', () => { P.stallStart = null; P.lastProgress = Date.now(); try { const b = v.buffered; if (b.length) P.lastBuffered = b.end(b.length - 1); } catch (e) {} });
   v.addEventListener('timeupdate', () => {
     const now = Date.now();
     if (P.item && now - (P.lastSave || 0) > 5000) { P.lastSave = now; saveProgress(P.item, v.currentTime, v.duration); }
     P.stallStart = null;
     updateSeekUI();
   });
-  v.addEventListener('waiting', () => { if (!P.stallStart) P.stallStart = Date.now(); });
+  // v60: `waiting` means playback was attempted but data is missing —
+  // show the spinner again (the autoplay-block handler above hides it
+  // while the video waits for a tap; a tap that finds no data yet must
+  // show Loading… again instead of a frozen frame).
+  v.addEventListener('waiting', () => { if (!P.stallStart) P.stallStart = Date.now(); if (!$('#playerModal').hidden && !P.ytFrame) $('#playerLoading').style.display = ''; });
   v.addEventListener('stalled', () => { if (!P.stallStart) P.stallStart = Date.now(); });
   v.addEventListener('canplay', () => { $('#playerLoading').style.display = 'none'; });
   v.addEventListener('playing', () => { $('#playerLoading').style.display = 'none'; $('#ctrlPlay').textContent = '❚❚'; P.stallStart = null; });

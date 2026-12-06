@@ -1,6 +1,15 @@
 /* Cinema Ghor — standalone build. Pure black (#000) premium UI.
    v48 "Gilt Frame": gold is punctuation, not paint — hairlines and ink,
-   one gilt-framed hero screen, everything else quiet. */
+   one gilt-framed hero screen, everything else quiet.
+   v60: the `hidden` attribute must actually hide things. Author rules
+   like `.icon-btn{display:inline-flex}`, `.btn{display:inline-flex}`
+   and `.episodes{display:grid}` beat the UA's `[hidden]` display:none,
+   so the player switcher (‹ Channels › + Videos), the Cast button and
+   the Next-episode button stayed visible on movies and 18+ titles even
+   though openPlayer hid them — that is the switcher in the user's
+   screenshot. !important is required. Inline `style.display` toggling
+   (the loading overlay) does not use `hidden`, so it is unaffected. */
+[hidden]{display:none!important}
 :root{
   --bg:#000000;
   --surface:#0b0b0d;
