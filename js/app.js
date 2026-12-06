@@ -1135,7 +1135,11 @@ const LIVE_CHANNELS = [
   // "News18 Bangla", isLiveNow:true, play OK, started
   // 2026-12-06T14:01:26Z, max 1080p, embedding allowed.
   // v91: ID refreshed 2026-12-06 21:00 sweep — old -GtHWzyG01o ended 2026-12-06T14:55:31Z; new verified live, started 14:30:50Z, 1080p; new 1fu-ItFb4OI verified: oEmbed official author + isLive:true + play OK + embedding allowed.
-  { name: 'News18 Bangla', nameBn: 'নিউজ১৮ বাংলা', cat: 'bd', youtubeId: '1fu-ItFb4OI', liveChannel: 'UCbf0XHULBkTfv2hBjaaDw9Q' },
+  // v93: ID refreshed 2026-12-06 21:30 sweep — old 1fu-ItFb4OI ended
+  // 2026-12-06T15:33:47Z; new fEJjC1F3Dgg verified: oEmbed author
+  // "News18 Bangla", isLive:true, play OK, started 2026-12-06T15:29:12Z,
+  // max 1080p, embedding allowed.
+  { name: 'News18 Bangla', nameBn: 'নিউজ১৮ বাংলা', cat: 'bd', youtubeId: 'fEJjC1F3Dgg', liveChannel: 'UCbf0XHULBkTfv2hBjaaDw9Q' },
   // v73: ID refreshed 2026-12-06 13:51 sweep — old cipmZ94qwT0 ended
   // 2026-12-06T07:17Z; new hjZCcYbmxYk verified: oEmbed author
   // "Zee 24 Ghanta", isLive:true, play OK, started 2026-12-06T06:37:51Z,
@@ -1163,7 +1167,13 @@ const LIVE_CHANNELS = [
   // 2026-12-06T12:13:06Z; new hP6nfey-laY verified: oEmbed author
   // "Bangladesh Television", isLiveNow:true, play OK, started
   // 2026-12-06T13:59:32Z, max 1080p, embedding allowed.
-  { name: 'BTV', nameBn: 'বিটিভি', cat: 'bd', youtubeId: 'hP6nfey-laY', liveChannel: 'UClzwimpLoZu9us9MwalLbtA' },
+  // v93: BTV's live is DEAD right now (verified 2026-12-06: its /live
+  // page has no live stream and the stored ID's live ended) — noLive
+  // keeps the card honest ("● ভিডিও", not "● LIVE") for every visitor,
+  // including fresh ones with no 3h memory. Clear this flag when a
+  // sweep verifies BTV live again; playing live again also clears it
+  // on that device (see markLiveAgain).
+  { name: 'BTV', nameBn: 'বিটিভি', cat: 'bd', youtubeId: 'hP6nfey-laY', liveChannel: 'UClzwimpLoZu9us9MwalLbtA', noLive: true },
   // v73: ID refreshed 2026-12-06 13:51 sweep — old cHj_sx4o69g ended
   // 2026-12-05T10:29Z; new LxlWX7UCfIc verified: oEmbed author
   // "mytv Bangladesh", isLive:true, play OK, started 2026-12-06T06:52:19Z,
@@ -1717,8 +1727,17 @@ function isMarkedNotLive(ch) {
   if (Date.now() - ts > NOT_LIVE_TTL) { delete m[id]; try { LS.set(NOT_LIVE_KEY, m); } catch (e) {} return false; }
   return true;
 }
-function markNotLive(id) { if (!id) return; try { const m = notLiveMap(); m[id] = Date.now(); LS.set(NOT_LIVE_KEY, m); } catch (e) {} }
+function markNotLive(id) { if (!id) return; try { const m = notLiveMap(); m[id] = Date.now(); LS.set(NOT_LIVE_KEY, m); const a = liveAgainMap(); if (a[id]) { delete a[id]; LS.set(LIVE_AGAIN_KEY, a); } } catch (e) {} }
 function clearNotLive(id) { if (!id) return; try { const m = notLiveMap(); if (m[id]) { delete m[id]; LS.set(NOT_LIVE_KEY, m); } } catch (e) {} }
+/* v93 — a channel that plays live again proves its shipped noLive flag
+   (or an old 3h mark) wrong on THIS device, so the card flips back to
+   ● LIVE here; fresh visitors still see the shipped last-known state
+   until a sweep clears the flag in the data. */
+const LIVE_AGAIN_KEY = 'liveAgainChannels';
+function liveAgainMap() { try { return LS.get(LIVE_AGAIN_KEY, {}) || {}; } catch (e) { return {}; } }
+function isMarkedLiveAgain(ch) { const id = ch && (ch.liveChannel || ch.youtubeId); if (!id) return false; return !!liveAgainMap()[id]; }
+function markLiveAgain(id) { if (!id) return; try { const m = notLiveMap(); if (m[id]) { delete m[id]; LS.set(NOT_LIVE_KEY, m); } const a = liveAgainMap(); a[id] = Date.now(); LS.set(LIVE_AGAIN_KEY, a); } catch (e) {} }
+function isShownNotLive(ch) { return (ch.noLive || isMarkedNotLive(ch)) && !isMarkedLiveAgain(ch); }
 function liveCardEl(ch) {
   const play = () => {
     const list = liveListNow();
@@ -1738,7 +1757,7 @@ function liveCardEl(ch) {
   } else {
     poster.append(h('span', { class: 'ph-title', text: ch.name }));
   }
-  poster.append(h('span', { class: 'live-badge', text: '● ' + (isMarkedNotLive(ch) ? t('notLiveBadge') : t('live')) }));
+  poster.append(h('span', { class: 'live-badge', text: '● ' + (isShownNotLive(ch) ? t('notLiveBadge') : t('live')) }));
   card.append(poster);
   const body = h('div', { class: 'card-body' });
   body.append(h('p', { class: 'card-name', text: ch.name }));
@@ -1979,7 +1998,7 @@ function setTab(tab) {
    all: the only failure UI is #playerNotice, a small bar in normal
    flow BELOW the video area (it can never cover the video), shown only
    after a genuine playback failure. */
-const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, candFor: null, resetting: false, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0, openFallbackTimer: null, openAt: null, stuckNotified: false, stuckWatch: null, loadError: false, ytWatchdog: null, ytDeadline: 0, ytPlaylistGraceUntil: 0, ytConfirmed: false, ytOnError: null, ytShiftMsg: false, ytRetried: false, ytFrameReady: false };
+const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, candFor: null, resetting: false, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0, openFallbackTimer: null, openAt: null, stuckNotified: false, stuckWatch: null, loadError: false, ytWatchdog: null, ytDeadline: 0, ytPlaylistGraceUntil: 0, ytConfirmed: false, ytOnError: null, ytShiftMsg: false, ytRetried: false, ytFrameReady: false, noticeAutoTimer: null, noticeAutoForOpen: 0 };
 const video = () => $('#playerVideo');
 function destroyHls() { if (P.hls) { try { P.hls.destroy(); } catch (e) {} P.hls = null; } }
 /* v23: hls.js (624KB) is no longer parsed on every visit — it loads on
@@ -2000,7 +2019,7 @@ function ensureHls() {
 }
 function showModal(id) { $('#' + id).hidden = false; }
 function closeModal(id) { $('#' + id).hidden = true; if (id === 'playerModal') stopPlayer(); if (id === 'detailModal') document.body.style.overflow = ''; }
-function hideNotice() { $('#playerNotice').hidden = true; }
+function hideNotice() { $('#playerNotice').hidden = true; clearTimeout(P.noticeAutoTimer); P.noticeAutoTimer = null; }
 /* v61: HARD RESET of the <video> element — called on every openPlayer and
    on player close. The old code never touched the element in openPlayer, so
    the previous title's src + currentTime + frame stayed in place while the
@@ -2391,7 +2410,7 @@ function playYoutube(epItem) {
           const st = player.getPlayerState();
           if (st === 1) { // PLAYING — visible motion (ad or content)
             P.ytConfirmed = true;
-            if (P.liveList && (mode === 'channel' || mode === 'video')) clearNotLive(epItem.liveChannel);
+            if (P.liveList && (mode === 'channel' || mode === 'video')) { clearNotLive(epItem.liveChannel); markLiveAgain(epItem.liveChannel); }
             clearInterval(P.ytWatchdog); P.ytWatchdog = null; return;
           }
         } catch (e) { /* state unreadable — keep waiting for the deadline */ }
@@ -2703,6 +2722,30 @@ function showPlayerNotice(epItem) {
     else if (it && it.iaId) window.open('https://archive.org/details/' + encodeURIComponent(it.iaId), '_blank', 'noopener');
   };
   } catch (e) {} // v68: notice is already visible; extras must never hide it
+  // v93 — the notice must never be a dead end. A live channel that
+  // reached the notice (chain + auto-retry + surf all exhausted, or the
+  // list was too small to surf) gets ONE automatic retry 15s later —
+  // exactly what the manual "Try again" button does — and if that still
+  // fails the chain surfs on. Movies keep manual Retry only (no live
+  // list). One auto-retry per player open (openSeq guard) so a fully
+  // dead channel can never loop the notice for ever.
+  try {
+    const it0 = epItem || currentEpItem();
+    if (P.liveList && it0 && (it0.youtubeId || it0.liveChannel) && P.noticeAutoForOpen !== P.openSeq) {
+      P.noticeAutoForOpen = P.openSeq;
+      clearTimeout(P.noticeAutoTimer);
+      P.noticeAutoTimer = setTimeout(() => {
+        P.noticeAutoTimer = null;
+        try {
+          if ($('#playerModal').hidden || $('#playerNotice').hidden) return;
+          if (P.openSeq !== P.noticeAutoForOpen) return;
+          hideNotice(); P.retried = false; P.ytFellBack = false; P.ytPlaylistTried = false; P.ytVideoTried = false; P.ytSurfHops = 0; P.ytReloadedOnce = false;
+          const it = currentEpItem();
+          if (it && (it.youtubeId || it.liveChannel)) { toast(t('retrying')); playYoutube(it); }
+        } catch (e) {}
+      }, 15000);
+    }
+  } catch (e) {}
 }
 function updateSeekUI() {
   const v = video();
