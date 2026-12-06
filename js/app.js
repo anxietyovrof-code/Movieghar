@@ -1036,7 +1036,7 @@ const LIVE_CHANNELS = [
   // "Republic World", isLive:true, play OK, started 2026-12-06T05:22:45Z,
   // max 480p, embedding allowed.
   { name: 'Republic TV', nameBn: 'রিপাবলিক টিভি', cat: 'in', youtubeId: 'giTvfpbaWm8', liveChannel: 'UCwqusr8YDwM-3mEYTDeJHzw' },
-  { name: 'ABP News', nameBn: 'এবিপি নিউজ', cat: 'in', youtubeId: 'JZjgdpZji3E', liveChannel: 'UCRWFSbif-RFENbBrSiez1DA' },
+  { name: 'ABP News', nameBn: 'এবিপি নিউজ', cat: 'in', youtubeId: 'JZjGdpZji3E', liveChannel: 'UCRWFSbif-RFENbBrSiez1DA' },
   { name: 'Times Now', nameBn: 'টাইমস নাউ', cat: 'in', youtubeId: 'ig2GU9JybfY', liveChannel: 'UC6RJ7-PaXg6TIH2BzZfTV7w' },
   // v39: +4 Indian 24/7 news channels (verified 2026-12-05 00:19 sweep:
   // oEmbed official author + isLive:true + play OK + embedding allowed).
