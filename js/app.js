@@ -405,7 +405,17 @@ async function loadIaPage(page, query) {
    - Playboy Playmate Review 2010, 1280x720, 53 min
    - Rocco Goes LIVE With Angela White (2020) 1280x720, 69 min
    - Youth H2: Papii Old Man (2012) 1280x720, 71 min
-   IA items are user uploads — license unclear, do not claim public-domain. */
+   IA items are user uploads — license unclear, do not claim public-domain.
+   v70 (user order 13:45): 2 more Full HD seeds added, player-pick ffprobe-
+   verified 1920x1080 + faststart + HTTP 206 (user approved 5, but the other
+   3 — JK Elf trilogy — FAILED re-verification: the player's h264-first sort
+   picks IA's 480p derivatives (854x480) over the MPEG4-labelled 1080p
+   originals, and two picks are fragments (10m50s clip / 4m29s chapter 1).
+   Their 1080p originals ARE in the candidate list (Quality menu) but are
+   not the default pick — a future player fix (prefer resolution/size over
+   the format label) could add them. Do NOT add them until that is fixed.
+   - Soccer Step-Mom crushes and eats the team (2021) 1920x1080, 17 min
+   - The Oedipal Shrinking Man (2016) 1920x1080, 22 min */
 const ADULT_SEED = [
   { iaId: 'soft-breasts-tayuu-moonlit-night-love-trouble', name: 'Soft Breasts Tayuu: Moonlit Night Love Trouble', year: 2016 },
   { iaId: 'rki-400-rookie-x-hobikorekorabo-work-scourge-of-the-evil-sato-airi', name: 'RKI-400: Scourge of the Evil', year: 2015 },
@@ -413,7 +423,9 @@ const ADULT_SEED = [
   { iaId: 'high-society-2018', name: 'High Society', year: 2018 },
   { iaId: 'playmate-review-10', name: 'Playboy Playmate Review 2010', year: 2010 },
   { iaId: 'rocco-goes-live-with-angela-white', name: 'Rocco Goes LIVE With Angela White', year: 2020 },
-  { iaId: 'youth-h2-papii-old-man-2012', name: 'Youth H2: Papii Old Man', year: 2012 }
+  { iaId: 'youth-h2-papii-old-man-2012', name: 'Youth H2: Papii Old Man', year: 2012 },
+  { iaId: 'soccer-step-mom-crushes-and-eats-the-team', name: 'Soccer Step-Mom crushes and eats the team', year: 2021 },
+  { iaId: 'the-oedipal-shrinking-man', name: 'The Oedipal Shrinking Man', year: 2016 }
 ];
 function adultSeedItems() {
   return ADULT_SEED.map(d => ({
