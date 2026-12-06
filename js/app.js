@@ -915,7 +915,7 @@ function cardEl(item, opts) {
   card.append(poster);
   const body = h('div', { class: 'card-body' });
   body.append(h('p', { class: 'card-name', text: item.name }));
-  body.append(h('p', { class: 'card-sub', text: [item.year || '', item.genre || '', item.language || ''].filter(Boolean).join(' · ') || ' ' }));
+  body.append(h('p', { class: 'card-sub', text: [item.year || '', item.genre || '', labelEn(item.language || '')].filter(Boolean).join(' · ') || ' ' }));
   card.append(body);
   if (!item.adult) {
     const acts = h('div', { class: 'card-actions' });
@@ -963,22 +963,45 @@ function renderTrending() {
   const items = visibleLibrary().slice().sort((a, b) => (b.rating || 0) - (a.rating || 0)).slice(0, 14);
   for (const it of items) row.append(cardEl(it));
 }
+/* v75 (2026-12-06): the Industry + Language filter options are DATA values
+   from feed.json (Bengali: ঢালিউড, বলিউড, বাংলা ডাবড ...), NOT i18n keys —
+   v72's i18n pass covered UI strings only and missed them (user screenshots
+   2026-12-06 14:03). Display them in English in EVERY locale; the underlying
+   filter VALUE stays the raw feed value so filtering still keys on it.
+   Covers every distinct industry + language value in the live feed (281
+   entries, enumerated 2026-12-06). Unknown future values fall back to raw
+   (never a blank). Same map is used for the language shown on cards, in the
+   hero line and in the detail view, so no Bengali language label remains in
+   the language/industry areas. */
+const DATA_LABEL_EN = {
+  /* industry */
+  'ঢালিউড': 'Dhallywood', 'বলিউড': 'Bollywood', 'টলিউড': 'Tollywood',
+  'কলিউড': 'Kollywood', 'মলিউড': 'Mollywood', 'ললিউড': 'Lollywood',
+  'কন্নড়': 'Kannada', 'মারাঠি': 'Marathi', 'টালিগঞ্জ': 'Tollygunge',
+  'চীনা': 'Chinese',
+  /* language */
+  'বাংলা': 'Bengali', 'বাংলা ডাবড': 'Bengali Dubbed',
+  'হিন্দি': 'Hindi', 'হিন্দি ডাবড': 'Hindi Dubbed',
+  'ইংরেজি': 'English', 'উর্দু': 'Urdu', 'জাপানি': 'Japanese',
+  'পোলিশ': 'Polish', 'ফিনিশ': 'Finnish'
+};
+const labelEn = v => DATA_LABEL_EN[v] || v;
 function buildFilterOptions() {
   const lib = visibleLibrary();
   const genres = [...new Set(lib.map(x => x.genre).filter(Boolean))].sort();
   const langs = [...new Set(lib.map(x => x.language).filter(Boolean))].sort();
   const industries = [...new Set(lib.map(x => x.industry).filter(Boolean))].sort();
   const years = [...new Set(lib.map(x => x.year).filter(Boolean))].sort((a, b) => b - a);
-  const fill = (sel, list, allLabel) => {
+  const fill = (sel, list, allLabel, labelFn) => {
     const el = $(sel); const cur = el.value;
     el.textContent = '';
     el.append(h('option', { value: '', text: allLabel }));
-    for (const v of list) el.append(h('option', { value: String(v), text: String(v) }));
+    for (const v of list) el.append(h('option', { value: String(v), text: labelFn ? labelFn(String(v)) : String(v) }));
     el.value = list.includes(cur) || cur === '' ? cur : '';
   };
   fill('#filterGenre', genres, '— ' + t('movies') + ' · Genre —');
-  fill('#filterLang', langs, '— Language —');
-  fill('#filterIndustry', industries, '— Industry —');
+  fill('#filterLang', langs, '— Language —', labelEn);
+  fill('#filterIndustry', industries, '— Industry —', labelEn);
   fill('#filterYear', years, '— Year —');
   const provSel = $('#filterProvider'); const provCur = provSel.value;
   provSel.textContent = ''; provSel.append(h('option', { value: '', text: '— Provider —' }));
@@ -1002,7 +1025,7 @@ function renderHero() {
   img.alt = it.name;
   $('#heroKicker').textContent = (it.providerName || '') + (it.rating ? ' · ★ ' + it.rating.toFixed(1) : '');
   $('#heroTitle').textContent = it.name;
-  $('#heroMeta').textContent = [it.year || '', it.genre || '', it.language || '', it.kind === 'series' ? t('series') : t('movies')].filter(Boolean).join(' · ');
+  $('#heroMeta').textContent = [it.year || '', it.genre || '', labelEn(it.language || ''), it.kind === 'series' ? t('series') : t('movies')].filter(Boolean).join(' · ');
   $('#heroDesc').textContent = it.description || '';
   $('#heroPlay').onclick = () => openPlayer(it);
   $('#heroInfo').onclick = () => openDetail(it);
@@ -1100,7 +1123,14 @@ const LIVE_CHANNELS = [
   // 2026-12-05T02:35Z; new XB_SUNOaG6o verified: oEmbed author
   // "News18 Bangla", isLive:true, play OK, started 2026-12-06T06:18:06Z,
   // max 1080p, embedding allowed.
-  { name: 'News18 Bangla', nameBn: 'নিউজ১৮ বাংলা', cat: 'bd', youtubeId: 'XB_SUNOaG6o', liveChannel: 'UCbf0XHULBkTfv2hBjaaDw9Q' },
+  // v78: 9 live IDs refreshed 2026-12-06 16:00 sweep (stored IDs ended;
+  // /live tops verified strict: oEmbed official author + isLiveNow:true +
+  // play OK + embedding allowed). News18 Bangla eQJnSvCCV2Q 1080p; Aaj Tak
+  // zImz0LnYZk0 480p; Sky News 53SxFKpbKDE 480p (unbroken since 2026-10-28);
+  // India Today yJKbDLwdoHg 1080p; Republic TV bHVn5b4G7Qs 480p; Zee News
+  // FwxMBtzqeWI 1080p; NDTV India ahN52wqEqIY 1080p; Mirror Now HwaF2IOfAZY
+  // 1080p; News Nation P3luJpehiY4 1080p.
+  { name: 'News18 Bangla', nameBn: 'নিউজ১৮ বাংলা', cat: 'bd', youtubeId: 'eQJnSvCCV2Q', liveChannel: 'UCbf0XHULBkTfv2hBjaaDw9Q' },
   // v73: ID refreshed 2026-12-06 13:51 sweep — old cipmZ94qwT0 ended
   // 2026-12-06T07:17Z; new hjZCcYbmxYk verified: oEmbed author
   // "Zee 24 Ghanta", isLive:true, play OK, started 2026-12-06T06:37:51Z,
@@ -1115,7 +1145,11 @@ const LIVE_CHANNELS = [
   // ("will begin in a few moments", /live still points at the same ID)
   // — kept, no verified music replacement found (9XM, Coke Studio,
   // T-Series all have no live right now); re-check every hour.
-  { name: 'BTV', nameBn: 'বিটিভি', cat: 'bd', youtubeId: '-KukqmK0JS0', liveChannel: 'UClzwimpLoZu9us9MwalLbtA' },
+  // v79: ID refreshed 2026-12-06 16:15 sweep — old -KukqmK0JS0 ended
+  // 2026-12-06T08:00Z; new O37aMHFStr4 verified: oEmbed author
+  // "Bangladesh Television", isLiveNow:true, play OK, started
+  // 2026-12-06T10:07:14Z, max 1080p, embedding allowed.
+  { name: 'BTV', nameBn: 'বিটিভি', cat: 'bd', youtubeId: 'O37aMHFStr4', liveChannel: 'UClzwimpLoZu9us9MwalLbtA' },
   // v73: ID refreshed 2026-12-06 13:51 sweep — old cHj_sx4o69g ended
   // 2026-12-05T10:29Z; new LxlWX7UCfIc verified: oEmbed author
   // "mytv Bangladesh", isLive:true, play OK, started 2026-12-06T06:52:19Z,
@@ -1173,11 +1207,11 @@ const LIVE_CHANNELS = [
   // v30: PTV News — verified 2026-12-03: oEmbed author "PTV News",
   // isLive:true, started 2026-11-15, one unbroken run (~438h), max 720p.
   { name: 'PTV News', nameBn: 'পিটিভি নিউজ', cat: 'pk', youtubeId: '1VoA0qpXwTM', liveChannel: 'UC5RvV_LtR1dxPCVFGw6dxXA' },
-  { name: 'Aaj Tak', nameBn: 'আজ তক', cat: 'in', youtubeId: '4cymy5yrwEs', liveChannel: 'UCt4t-jeY85JegMlZ-E5UWtA' },
+  { name: 'Aaj Tak', nameBn: 'আজ তক', cat: 'in', youtubeId: 'zImz0LnYZk0', liveChannel: 'UCt4t-jeY85JegMlZ-E5UWtA' },
   { name: 'Al Jazeera English', nameBn: 'আল জাজিরা ইংলিশ', cat: 'intl', youtubeId: 'gCNeDWCI0vo', liveChannel: 'UCNye-wNBqNL5ZzHSJj3l8Bg' },
   { name: 'DW News', nameBn: 'ডিডব্লিউ নিউজ', cat: 'intl', youtubeId: 'LuKwFajn37U', liveChannel: 'UCknLrEdhRCp1aegoMqRaCZg' },
   { name: 'TRT World', nameBn: 'টিআরটি ওয়ার্ল্ড', cat: 'intl', youtubeId: 'inJSphFFhaw', liveChannel: 'UC7fWeaHhqgM4Ry-RMpM2YYw' },
-  { name: 'Sky News', nameBn: 'স্কাই নিউজ', cat: 'intl', youtubeId: 'zfclEl6Ri_0', liveChannel: 'UCoMdktPbSTixAyNGwb-UYkQ' },
+  { name: 'Sky News', nameBn: 'স্কাই নিউজ', cat: 'intl', youtubeId: '53SxFKpbKDE', liveChannel: 'UCoMdktPbSTixAyNGwb-UYkQ' },
   { name: 'ABC News Australia', nameBn: 'এবিসি নিউজ অস্ট্রেলিয়া', cat: 'intl', youtubeId: 'vOTiJkg1voo', liveChannel: 'UCVgO39Bk5sMo66-6o6Spn6Q' },
   // v32: back as a channel-embed — ABC News US rotates a new live ID
   // daily, so no stored video ID can stay valid; the channel-embed
@@ -1273,7 +1307,7 @@ const LIVE_CHANNELS = [
   // 2026-12-05T15:48Z; new qzhs6NIrEOE verified: oEmbed author
   // "India Today", isLive:true, play OK, started 2026-12-06T06:01:08Z,
   // max 1080p, embedding allowed.
-  { name: 'India Today', nameBn: 'ইন্ডিয়া টুডে', cat: 'in', youtubeId: 'qzhs6NIrEOE', liveChannel: 'UCYPvAwZP8pZhSMW8qs7cVCw' },
+  { name: 'India Today', nameBn: 'ইন্ডিয়া টুডে', cat: 'in', youtubeId: 'yJKbDLwdoHg', liveChannel: 'UCYPvAwZP8pZhSMW8qs7cVCw' },
   // v33: +5 Indian 24/7 news channels — all verified live 2026-12-03
   // (oEmbed official author + isLive:true, started today). They fill
   // the slots left by the deleted entertainment channels, so the list
@@ -1287,17 +1321,25 @@ const LIVE_CHANNELS = [
   // 2026-12-04T02:29Z; new k-I8VKB9DWc verified: oEmbed author "NDTV",
   // isLive:true, play OK, started 2026-12-06T06:18:56Z, max 1080p,
   // embedding allowed.
-  { name: 'NDTV 24x7', nameBn: 'এনডিটিভি ২৪x৭', cat: 'in', youtubeId: 'k-I8VKB9DWc', liveChannel: 'UCZFMm1mMw0F81Z37aaEzTUA' },
+  // v80: ID refreshed 2026-12-06 16:30 sweep — old k-I8VKB9DWc ended
+  // 2026-12-06T10:23:11Z; new Txkbc7sNkLE verified: oEmbed author "NDTV",
+  // isLiveNow:true, play OK, started 2026-12-06T08:59:03Z, max 1080p,
+  // embedding allowed. Topic-titled rolling live (same pattern as v33/v39).
+  { name: 'NDTV 24x7', nameBn: 'এনডিটিভি ২৪x৭', cat: 'in', youtubeId: 'Txkbc7sNkLE', liveChannel: 'UCZFMm1mMw0F81Z37aaEzTUA' },
   // v62: ID refreshed 2026-12-06 12:15 sweep — old N8Rw749J99Y ended
   // 2026-12-04T03:40Z; new giTvfpbaWm8 verified: oEmbed author
   // "Republic World", isLive:true, play OK, started 2026-12-06T05:22:45Z,
   // max 480p, embedding allowed.
-  { name: 'Republic TV', nameBn: 'রিপাবলিক টিভি', cat: 'in', youtubeId: 'giTvfpbaWm8', liveChannel: 'UCwqusr8YDwM-3mEYTDeJHzw' },
+  { name: 'Republic TV', nameBn: 'রিপাবলিক টিভি', cat: 'in', youtubeId: 'bHVn5b4G7Qs', liveChannel: 'UCwqusr8YDwM-3mEYTDeJHzw' },
   // v73: ID refreshed 2026-12-06 13:51 sweep — old JZjGdpZji3E ended
   // 2026-12-06T07:10Z; new DQIvs2YaFTA verified: oEmbed author
   // "ABP NEWS", isLive:true, play OK, started 2026-12-06T07:50:01Z,
   // max 720p, embedding allowed.
-  { name: 'ABP News', nameBn: 'এবিপি নিউজ', cat: 'in', youtubeId: 'DQIvs2YaFTA', liveChannel: 'UCRWFSbif-RFENbBrSiez1DA' },
+  // v81: ID refreshed 2026-12-06 17:00 sweep — old DQIvs2YaFTA ended
+  // 2026-12-06T11:04:12Z; new _7cZLnSFrTA verified: oEmbed author
+  // "ABP NEWS", isLive:true, play OK, started 2026-12-06T11:08:24Z,
+  // max 720p, embedding allowed.
+  { name: 'ABP News', nameBn: 'এবিপি নিউজ', cat: 'in', youtubeId: '_7cZLnSFrTA', liveChannel: 'UCRWFSbif-RFENbBrSiez1DA' },
   { name: 'Times Now', nameBn: 'টাইমস নাউ', cat: 'in', youtubeId: 'ig2GU9JybfY', liveChannel: 'UC6RJ7-PaXg6TIH2BzZfTV7w' },
   // v39: +4 Indian 24/7 news channels (verified 2026-12-05 00:19 sweep:
   // oEmbed official author + isLive:true + play OK + embedding allowed).
@@ -1310,13 +1352,17 @@ const LIVE_CHANNELS = [
   // 2026-12-06T07:18Z; new x2HBJvoFWf8 verified: oEmbed author
   // "Zee News", isLive:true, play OK, started 2026-12-06T07:35:34Z,
   // max 1080p, embedding allowed.
-  { name: 'Zee News', nameBn: 'জি নিউজ', cat: 'in', youtubeId: 'x2HBJvoFWf8', liveChannel: 'UCIvaYmXn910QMdemBG3v1pQ' },
+  { name: 'Zee News', nameBn: 'জি নিউজ', cat: 'in', youtubeId: 'FwxMBtzqeWI', liveChannel: 'UCIvaYmXn910QMdemBG3v1pQ' },
   // v73: ID refreshed 2026-12-06 13:51 sweep — old k7HbmrLPARU ended
   // 2026-12-06T07:22Z; new bH05N7J14z8 verified: oEmbed author
   // "IndiaTV", isLive:true, play OK, started 2026-12-06T07:27:52Z,
   // max 1080p, embedding allowed.
   { name: 'India TV', nameBn: 'ইন্ডিয়া টিভি', cat: 'in', youtubeId: 'bH05N7J14z8', liveChannel: 'UCttspZesZIDEwwpVIgoZtWQ' },
-  { name: 'NDTV India', nameBn: 'এনডিটিভি ইন্ডিয়া', cat: 'in', youtubeId: 'sCmEXRCmVRA', liveChannel: 'UC9CYT9gSNLevX5ey2_6CK0Q' },
+  // v80: ID refreshed 2026-12-06 16:30 sweep — old ahN52wqEqIY ended
+  // 2026-12-06T10:22:00Z; new 6X6u9JGmAXY verified: oEmbed author
+  // "NDTV India", isLiveNow:true, play OK, started 2026-12-06T10:34:23Z,
+  // max 1080p, embedding allowed. Topic-titled rolling live (v33/v39 pattern).
+  { name: 'NDTV India', nameBn: 'এনডিটিভি ইন্ডিয়া', cat: 'in', youtubeId: '6X6u9JGmAXY', liveChannel: 'UC9CYT9gSNLevX5ey2_6CK0Q' },
   // v47: +5 Indian 24/7 news channels (verified 2026-12-05 19:19 sweep:
   // oEmbed official author + isLive:true + play OK + embedding allowed;
   // same topic-titled rolling-live pattern as the v33/v39 Indian
@@ -1333,7 +1379,7 @@ const LIVE_CHANNELS = [
   // max 1080p, embedding allowed.
   { name: 'CNN-News18', nameBn: 'সিএনএন-নিউজ১৮', cat: 'in', youtubeId: 'l3joQNRTASc', liveChannel: 'UCef1-8eOpJgud7szVPlZQAQ' },
   { name: 'News18 India', nameBn: 'নিউজ১৮ ইন্ডিয়া', cat: 'in', youtubeId: 'Jp2wzxQh8gQ', liveChannel: 'UCPP3etACgdUWvizcES1dJ8Q' },
-  { name: 'Mirror Now', nameBn: 'মিরর নাউ', cat: 'in', youtubeId: 'dJBO84Z59AE', liveChannel: 'UCWCEYVwSqr7Epo6sSCfUgiw' },
+  { name: 'Mirror Now', nameBn: 'মিরর নাউ', cat: 'in', youtubeId: 'HwaF2IOfAZY', liveChannel: 'UCWCEYVwSqr7Epo6sSCfUgiw' },
   { name: 'Zee Business', nameBn: 'জি বিজনেস', cat: 'in', youtubeId: 'BcInLZtIFCg', liveChannel: 'UCkXopQ3ubd-rnXnStZqCl2w' },
   // v59: News Nation — verified 2026-12-06 07:45 sweep: oEmbed author
   // "News Nation", isLiveNow:true, play OK, title "RJD Cross Voting
@@ -1342,7 +1388,27 @@ const LIVE_CHANNELS = [
   // embedding allowed. Rolling Hindi news live, same pattern as the
   // v33/v39 Indian additions — liveChannel so the embed follows the
   // channel's current live when the ID rotates.
-  { name: 'News Nation', nameBn: 'নিউজ নেশন', cat: 'in', youtubeId: 'xdIBHVD43cg', liveChannel: 'UCsNdeLwEZf86swPD3qJJ7Dw' },
+  // v80: ID refreshed 2026-12-06 16:30 sweep — old P3luJpehiY4 ended
+  // 2026-12-06T10:31:06Z; new C8epxC7Fygc verified: oEmbed author
+  // "News Nation", isLiveNow:true, play OK, started 2026-12-06T10:41:03Z,
+  // max 720p, embedding allowed. Topic-titled rolling live (v33/v39 pattern).
+  { name: 'News Nation', nameBn: 'নিউজ নেশন', cat: 'in', youtubeId: 'C8epxC7Fygc', liveChannel: 'UCsNdeLwEZf86swPD3qJJ7Dw' },
+  // v78: Firstpost — verified 2026-12-06 16:00 sweep: oEmbed author
+  // "Firstpost", isLiveNow:true, play OK, title "LIVE | Houthis Announce
+  // Possible Targets…", started 2026-12-06T07:30:24Z, max 1080p, embedding
+  // allowed. Major Indian English news (Network18), rolling live, same
+  // pattern as the v33/v39 Indian additions — liveChannel so the embed
+  // follows the channel's current live when the ID rotates.
+  { name: 'Firstpost', nameBn: 'ফার্স্টপোস্ট', cat: 'in', youtubeId: 'N17HPglhA9g', liveChannel: 'UCz8QaiQxApLq8sLNcszYyJw' },
+  // v76: TV9 Bharatvarsh — verified 2026-12-06 14:45 sweep: oEmbed
+  // author "TV9 Bharatvarsh", isLiveNow:true, play OK, title "TV9
+  // Bharatvarsh LIVE: Delimitation Bill | PM Modi | RJD | BJP | Rahul
+  // Gandhi | Iran US War | Trump", started 2026-12-06T08:17:58Z, max
+  // 1080p, embedding allowed. Rolling Hindi news live, same pattern as
+  // the v33/v39 Indian additions — the previous live OrOYOYYf1IM (live
+  // 2026-12-05) is now PRIVATE (oEmbed 403). liveChannel so the embed
+  // follows the channel's current live when the ID rotates.
+  { name: 'TV9 Bharatvarsh', nameBn: 'টিভি৯ ভারতবর্ষ', cat: 'in', youtubeId: 'ltpVRq2vOCo', liveChannel: 'UCOutOIcn_oho8pyVN3Ng-Pg' },
   // v53: TV9 Bangla + ABP Ananda — verified 2026-12-05 22:00 sweep
   // (re-verified from 21:45 queue): TV9 oEmbed "TV9 Bangla", 1080p,
   // unbroken since 2025-08-14; ABP oEmbed "ABP ANANDA", 1080p,
@@ -1376,6 +1442,12 @@ const LIVE_CHANNELS = [
   { name: 'Lofi Girl', nameBn: 'লোফি গার্ল', cat: 'music', youtubeId: '4t4AQ15yj1M', liveChannel: 'UCSJ4gkVC6NrvII8umztf0Ow' },
   { name: 'Chillhop Music', nameBn: 'চিলহপ মিউজিক', cat: 'music', youtubeId: 'i6WzngxTnBA', liveChannel: 'UCOxqgCwgOqC2lMqC5PYz_Dg' },
   { name: 'Masha and the Bear', nameBn: 'মাশা অ্যান্ড দ্য বিয়ার', cat: 'kids', youtubeId: 'zB8-73KNMA4', liveChannel: 'UCu59yAFE8fM0sVNTipR4edw' },
+  // v77: Super Simple Songs + Pinkfong — first verified 24/7 kids live
+  // streams (2026-12-06 15:45 sweep): both official channels, isLiveNow
+  // true with unbroken runs (Super Simple since 2026-12-04T15:15Z,
+  // Pinkfong since 2026-12-02T04:36Z), max 1080p, embedding allowed.
+  { name: 'Super Simple Songs', nameBn: 'সুপার সিম্পল সংস', cat: 'kids', youtubeId: 'RhTWYupj-iY', liveChannel: 'UCLsooMJoIpl_7ux2jvdPB-Q' },
+  { name: 'Pinkfong', nameBn: 'পিংকফং (বেবি শার্ক)', cat: 'kids', youtubeId: 'TCFjDgPG7lg', liveChannel: 'UCcdwLMPsaU2ezNSJU1nFoBQ' },
   // v41: JOJO TV — the only verified 24/7 movie-led live channel found
   // (2026-12-05 hunt): official FAST channel of JOJO Limited, live
   // unbroken since 2026-11-26, 1080p, oEmbed author "JOJO", /live serves
@@ -1662,7 +1734,7 @@ function openDetail(item) {
   const poster = posterFor(item);
   const img = $('#detailPoster');
   if (poster) { img.src = poster; img.style.display = ''; } else { img.style.display = 'none'; }
-  $('#detailMeta').textContent = [item.year || '', item.genre || '', item.language || '', item.kind === 'series' ? t('series') : item.kind === 'other' ? t('other') : t('movies'), item.rating ? '★ ' + item.rating.toFixed(1) : '', item.providerName || ''].filter(Boolean).join(' · ');
+  $('#detailMeta').textContent = [item.year || '', item.genre || '', labelEn(item.language || ''), item.kind === 'series' ? t('series') : item.kind === 'other' ? t('other') : t('movies'), item.rating ? '★ ' + item.rating.toFixed(1) : '', item.providerName || ''].filter(Boolean).join(' · ');
   $('#detailDesc').textContent = item.description || '';
   $('#detailPlay').onclick = () => { closeModal('detailModal'); openPlayer(item); };
   // 18+ titles never join the watchlist or favorites — those tabs must stay clean.
