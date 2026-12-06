@@ -461,8 +461,19 @@ async function loadAdultPage(page, query) {
     // v53 unlimited: append by IA id (the old name+year dedupe could drop
     // distinct same-name items); done only on a truly empty page, so the
     // folder keeps loading until the whole 1,114-title collection is shown.
-    if (page === 1) S.adultItems = !query ? [...adultSeedItems(), ...browseItems] : items;
-    else {
+    // v66: the IA title search misses the seeds — title:(RKI-400) does not
+    // match, and title:(Pornography) buries the exact title under 62
+    // others — so a search must always put the matching seeds first
+    // (same norm() matching as the main search), deduped by iaId.
+    if (page === 1) {
+      if (!query) S.adultItems = [...adultSeedItems(), ...browseItems];
+      else {
+        const nq = norm(query);
+        const seedHits = adultSeedItems().filter(s => norm(s.name).includes(nq) || norm(s.iaId).includes(nq));
+        const seen = new Set(seedHits.map(s => s.iaId));
+        S.adultItems = [...seedHits, ...items.filter(it => !seen.has(it.iaId))];
+      }
+    } else {
       const seen = new Set(S.adultItems.map(it => it.iaId));
       S.adultItems = [...S.adultItems, ...browseItems.filter(it => !seen.has(it.iaId))];
     }
@@ -473,7 +484,10 @@ async function loadAdultPage(page, query) {
     logSync('Adult shelf load failed: ' + e.message, 'warn');
     // v55: if the IA search itself is unreachable, the folder must still
     // show the verified starter picks instead of coming up empty.
+    // v66: on a failed search, still show the matching seeds — a seed must
+    // be findable by name even when the IA search itself is unreachable.
     if (page === 1 && !query) { S.adultItems = adultSeedItems(); S.adultPage = 1; if (S.tab === 'adult') renderAdultGrid(); }
+    else if (page === 1 && query) { const nq = norm(query); S.adultItems = adultSeedItems().filter(s => norm(s.name).includes(nq) || norm(s.iaId).includes(nq)); S.adultPage = 1; if (S.tab === 'adult') renderAdultGrid(); }
   } finally { S.adultLoading = false; }
 }
 /* v55: free adult tube sites as LINK cards inside the age-gated 18+ folder
@@ -551,6 +565,14 @@ function renderAdultGrid() {
    fetch at all, nothing to stall. Fire-and-forget: failures are
    swallowed, the normal resolve still runs on tap. */
 const iaCandWarming = new Set();
+/* v66: the v63 tap-test proved the 20s race + notice NEVER appear for the
+   2nd title in a session — but Promise.race guarantees the resolve settles
+   by 20s, so the stall is NOT in the resolve. The open must die BEFORE the
+   await settles visibly: a synchronous throw in the pre-await section, or
+   a superseding openPlayer (myOpen !== P.openSeq) whose own continuation
+   also never surfaces. v66 therefore adds a promise-independent 22s
+   fallback timer in openPlayer (armed first, before anything that can
+   throw) that forces the notice + working Retry in every stall mode. */
 function prewarmIaCandidates(iaIds) {
   if (!iaIds || !iaIds.length) return;
   for (const id of iaIds) {
@@ -569,9 +591,18 @@ function withTimeout(promise, ms, label) {
 // JSON is re-fetched on every tap otherwise, and a slow fetch could time
 // out and leave the player with no candidates at all.
 const iaCandCache = new Map();
+// v66: in-flight dedupe — the pre-warm and the resolve for the same title
+// must share ONE metadata fetch, not race two. (Two parallel fetches for
+// the same id cannot corrupt the cache, but they double the work and, on a
+// flaky network, one of them can settle late while the other is the one
+// the player is waiting on.)
+const iaCandInflight = new Map();
 async function resolveIaCandidates(iaId) {
   const hit = iaCandCache.get(iaId);
   if (hit) return hit.slice();
+  const inflight = iaCandInflight.get(iaId);
+  if (inflight) return inflight.then(a => a.slice());
+  const p = (async () => {
   const meta = await fetchJSON(IA_META + encodeURIComponent(iaId), 30000);
   const files = (meta.files || []).filter(f => {
     if (!f.name || !/\.mp4$/i.test(f.name)) return false;
@@ -611,6 +642,9 @@ async function resolveIaCandidates(iaId) {
   });
   iaCandCache.set(iaId, out);
   return out.slice();
+  })();
+  iaCandInflight.set(iaId, p);
+  try { return await p; } finally { iaCandInflight.delete(iaId); }
 }
 async function resolveCandidates(item) {
   if (item.localBlobUrl) return [{ label: 'Local · ' + fmtMB(item.localSize || 0), url: item.localBlobUrl, size: item.localSize || 0 }];
@@ -1507,7 +1541,7 @@ function setTab(tab) {
    all: the only failure UI is #playerNotice, a small bar in normal
    flow BELOW the video area (it can never cover the video), shown only
    after a genuine playback failure. */
-const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, candFor: null, resetting: false, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0 };
+const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, candFor: null, resetting: false, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0, openFallbackTimer: null };
 const video = () => $('#playerVideo');
 function destroyHls() { if (P.hls) { try { P.hls.destroy(); } catch (e) {} P.hls = null; } }
 /* v23: hls.js (624KB) is no longer parsed on every visit — it loads on
@@ -1576,6 +1610,7 @@ function stopPlayer() {
   destroyYtPlayer();
   if (P.ytFrame) { P.ytFrame.remove(); P.ytFrame = null; }
   clearTimeout(P.ytTimer); P.ytTimer = null;
+  clearTimeout(P.openFallbackTimer); P.openFallbackTimer = null; // v66
   $('#playerControls').style.display = ''; // playYoutube hides these; restore for MP4 playback
   $('#playerGesture').style.display = ''; // playYoutube hides the gesture layer so taps reach YouTube
   v.style.display = '';
@@ -1609,6 +1644,24 @@ async function openPlayer(item, opts) {
   // (that is how Pornography's Quality menu showed Tayuu's two 1795 MB
   // files instead of its own single 1165 MB file).
   const myOpen = ++P.openSeq;
+  // v66 HARD FALLBACK — the v63 tap-test proved the 20s race + notice can
+  // never appear even though Promise.race must settle by 20s, so a 2nd
+  // title's open can die BEFORE the await settles visibly (a synchronous
+  // throw in the pre-await section, or a superseding open whose own
+  // continuation also never surfaces). This timer is independent of the
+  // promise chain: if THIS open is still the latest and the player still
+  // has no candidates and no video source 22s later, force the notice
+  // (with the working Retry) — never a silent endless "Loading…".
+  // Cleared on loadCandidate, on showPlayerNotice, on the YouTube branch
+  // and on stopPlayer.
+  clearTimeout(P.openFallbackTimer); P.openFallbackTimer = null;
+  P.openFallbackTimer = setTimeout(() => {
+    if (myOpen !== P.openSeq) return; // superseded by a newer open
+    if ($('#playerModal').hidden || P.ytFrame) return; // closed, or YouTube owns the player
+    if (P.candidates.length || video().currentSrc) return; // a load did start
+    $('#playerLoading').style.display = 'none';
+    showPlayerNotice(P.item);
+  }, 22000);
   // Clear any stale timers from a previous playback first — a leftover
   // watchdog must never fire over the new player.
   clearInterval(P.watchTimer); P.watchTimer = null;
@@ -1667,7 +1720,7 @@ async function openPlayer(item, opts) {
   ensureCast().then(() => refreshCastButton());
   document.body.style.overflow = 'hidden';
   recordHistory(item);
-  if (epItem.youtubeId || epItem.liveChannel) { playYoutube(epItem); return; }
+  if (epItem.youtubeId || epItem.liveChannel) { clearTimeout(P.openFallbackTimer); P.openFallbackTimer = null; playYoutube(epItem); return; }
   const v = video();
   v.style.display = '';
   $('#playerGesture').style.display = '';
@@ -1933,6 +1986,9 @@ async function watchYtEnded(mode) {
   } catch (e) { /* API attach failed — playback continues without ended detection */ }
 }
 async function loadCandidate(idx, epItem) {
+  // v66: a load really started — the hard-fallback timer has served its
+  // purpose and must not fire over a loading video.
+  clearTimeout(P.openFallbackTimer); P.openFallbackTimer = null;
   epItem = epItem || currentEpItem();
   P.candIdx = idx;
   // v60: load clock + progress clock for the watchdog's paused-stall
@@ -2043,6 +2099,8 @@ function startWatchdog(epItem) {
    candidate). YouTube items never reach it automatically — YouTube
    renders its own error inside the frame when a video genuinely fails. */
 function showPlayerNotice(epItem) {
+  // v66: the notice is up — the hard-fallback timer has served its purpose.
+  clearTimeout(P.openFallbackTimer); P.openFallbackTimer = null;
   const bar = $('#playerNotice');
   $('#playerLoading').style.display = 'none';
   const it0 = epItem || currentEpItem();
