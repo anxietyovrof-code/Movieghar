@@ -531,8 +531,14 @@ function renderAdultGrid() {
   renderSyncPill();
 }
 /* Resolve the smallest playable MP4 for an IA item (512kb derivative first). */
+// v57: cache resolved IA candidates per item for the session — the metadata
+// JSON is re-fetched on every tap otherwise, and a slow fetch could time
+// out and leave the player with no candidates at all.
+const iaCandCache = new Map();
 async function resolveIaCandidates(iaId) {
-  const meta = await fetchJSON(IA_META + encodeURIComponent(iaId), 12000);
+  const hit = iaCandCache.get(iaId);
+  if (hit) return hit.slice();
+  const meta = await fetchJSON(IA_META + encodeURIComponent(iaId), 30000);
   const files = (meta.files || []).filter(f => {
     if (!f.name || !/\.mp4$/i.test(f.name)) return false;
     if (/_djvu|_text|_jp2|_scandata|_files\.xml/i.test(f.name)) return false;
@@ -564,11 +570,13 @@ async function resolveIaCandidates(iaId) {
     if (aRes !== bRes) return bRes - aRes;
     return (b.size || 0) - (a.size || 0);
   });
-  return files.map(f => {
+  const out = files.map(f => {
     const m = f.name.match(/(\d{3,4})p/i);
     const label = /512kb/i.test(f.name) ? '512kb · ' + fmtMB(f.size) : (m ? m[1] + 'p · ' + fmtMB(f.size) : fmtMB(f.size));
     return { label, url: 'https://archive.org/download/' + encodeURIComponent(iaId) + '/' + encodeURIComponent(f.name).replace(/%2F/g, '/'), size: f.size || 0 };
   });
+  iaCandCache.set(iaId, out);
+  return out.slice();
 }
 async function resolveCandidates(item) {
   if (item.localBlobUrl) return [{ label: 'Local · ' + fmtMB(item.localSize || 0), url: item.localBlobUrl, size: item.localSize || 0 }];
@@ -888,9 +896,27 @@ const LIVE_CHANNELS = [
   // oEmbed "FOX Weather", 1080p, unbroken since 2024-07-03; CBS
   // oEmbed "CBS News", isLiveNow:true, 480p max (official stream
   // quality), unbroken since 2026-12-04. All embedding allowed.
+  // 2026-12-06 03:45 sweep: fixed ID i-CxHWy-Plc ended 2026-12-05
+  // 21:26Z (now UNPLAYABLE); /live next stream starts 2026-12-07
+  // 12:55Z — liveChannel embed auto-follows when it starts, so CBS
+  // is KEPT (tile loops the uploads playlist meanwhile). Re-check
+  // after 2026-12-07 12:55Z.
   { name: 'CBC News', nameBn: 'সিবিসি নিউজ', cat: 'intl', youtubeId: '5vfaDsMhCF4', liveChannel: 'UCuFFtHWoLl5fauMMD5Ww2jA' },
   { name: 'Fox Weather', nameBn: 'ফক্স ওয়েদার', cat: 'intl', youtubeId: 'wt6SIE7BXS8', liveChannel: 'UC1FbPiXx59_ltnFVx7IxWow' },
   { name: 'CBS News 24/7', nameBn: 'সিবিএস নিউজ ২৪/৭', cat: 'intl', youtubeId: 'i-CxHWy-Plc', liveChannel: 'UC8p1vwvWtl6T73JiExfWs1g' },
+  // v56: GB News — verified 2026-12-05 22:15 queue, re-verified 22:30
+  // sweep: oEmbed author "GBNews", isLiveNow:true, embedding allowed,
+  // title "GB News: Watch GB News LIVE and FREE 24/7", one unbroken
+  // run since 2026-10-12 (~54 days). Max quality 480p — that is the
+  // official stream's quality (same precedent as CBS News 24/7).
+  // Fixed ID only: /live rotates through time-boxed programmes.
+  { name: 'GB News', nameBn: 'জিবি নিউজ', cat: 'intl', youtubeId: 'EDbWwVR7i9Q' },
+  // v58: TalkTV — verified 2026-12-06 03:45 sweep: @TalkTV /live top
+  // DFYaNjzI1aI, oEmbed author "TalkTV", isLiveNow:true, embedding
+  // allowed, title "LIVE: Talk 24/7", one unbroken run since
+  // 2024-04-27T09:53Z (~2.5 years). Max quality 1080p. UK talk/news,
+  // liveChannel so the embed follows the current live.
+  { name: 'TalkTV', nameBn: 'টকটিভি', cat: 'intl', youtubeId: 'DFYaNjzI1aI', liveChannel: 'UCm0yTweyAa0PwEIp0l3N_gA' },
   { name: 'Euronews English', nameBn: 'ইউরোনিউজ ইংলিশ', cat: 'intl', youtubeId: 'Xj13F9cOkVI', liveChannel: 'UCSrZ3UV4jOidv8ppoVuvW9Q' },
   { name: 'NHK WORLD-JAPAN', nameBn: 'এনএইচকে ওয়ার্ল্ড-জাপান', cat: 'intl', youtubeId: 'IimtbuqYIE8', liveChannel: 'UCSPEjw8F2nQDtmUKPFNF7_A' },
   { name: 'CNA', nameBn: 'সিএনএ', cat: 'intl', youtubeId: '-PWMxjBgr0k', liveChannel: 'UC83jt4dlz1Gjl58fzQrrKZg' },
@@ -985,7 +1011,12 @@ const LIVE_CHANNELS = [
   // 720p, unbroken since 2026-12-05T02:01Z; Neo oEmbed "Neo News
   // Live", 720p, unbroken since 2026-12-05T12:15Z. Pakistani news,
   // both embedding allowed.
-  { name: '24 News HD', nameBn: '২৪ নিউজ এইচডি', cat: 'pk', youtubeId: 'tfPBV4OsYU0', liveChannel: 'UCcmpeVbSSQlZRvHfdC-CRwg' },
+  // v58: 24 News HD fixed ID refreshed 2026-12-06 03:45 sweep —
+  // tfPBV4OsYU0 went PRIVATE (oEmbed 403); replaced with the latest
+  // playable live recording g_nGvrIEGJ4 (oEmbed "24 News HD", 1080p,
+  // embedding allowed, ended 2026-12-05T13:41Z). liveChannel embed is
+  // primary; the fixed ID is only the fallback.
+  { name: '24 News HD', nameBn: '২৪ নিউজ এইচডি', cat: 'pk', youtubeId: 'g_nGvrIEGJ4', liveChannel: 'UCcmpeVbSSQlZRvHfdC-CRwg' },
   { name: 'Neo News', nameBn: 'নিও নিউজ', cat: 'pk', youtubeId: 'LZBG8yBgdts', liveChannel: 'UCVFRuO5SJ45-pu8PMLKzS2Q' },
   // v33: Express Entertainment, Zee TV + Sony SAB DELETED — no live
   // stream in months (Express last live 2026-04-13, Zee TV 2024-08-26,
@@ -1399,7 +1430,7 @@ function setTab(tab) {
    all: the only failure UI is #playerNotice, a small bar in normal
    flow BELOW the video area (it can never cover the video), shown only
    after a genuine playback failure. */
-const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0 };
+const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null };
 const video = () => $('#playerVideo');
 function destroyHls() { if (P.hls) { try { P.hls.destroy(); } catch (e) {} P.hls = null; } }
 /* v23: hls.js (624KB) is no longer parsed on every visit — it loads on
@@ -1511,6 +1542,8 @@ async function openPlayer(item, opts) {
   v.style.display = '';
   $('#playerGesture').style.display = '';
   $('#playerLoading').style.display = '';
+  // v57: never show a previous title's quality/size — reset before resolving.
+  $('#ctrlQuality').textContent = 'Auto';
   try {
     P.candidates = await resolveCandidates(epItem);
   } catch (e) { P.candidates = []; }
@@ -1805,11 +1838,16 @@ async function loadCandidate(idx, epItem) {
   // resume
   const prog = S.progress[P.item.id + (P.item.episodes ? ':' + P.epIndex : '')] || S.progress[P.item.id];
   const resumeAt = prog && prog.frac > 0.02 && prog.frac < 0.95 ? prog.t : 0;
+  // v57: drop a stale metadata listener from a failed candidate, so a
+  // retry does not fire two seek/play handlers at once.
+  if (P.metaHandler) v.removeEventListener('loadedmetadata', P.metaHandler);
   const onMeta = () => {
     v.removeEventListener('loadedmetadata', onMeta);
+    P.metaHandler = null;
     if (resumeAt > 0 && v.duration > resumeAt + 5) v.currentTime = resumeAt;
     v.play().catch(() => { /* autoplay blocked — user taps play */ });
   };
+  P.metaHandler = onMeta;
   v.addEventListener('loadedmetadata', onMeta);
   v.play().catch(() => {});
   startWatchdog(epItem);

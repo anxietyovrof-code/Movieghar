@@ -147,7 +147,14 @@
 <!-- Player modal -->
 <div class="modal player-modal" id="playerModal" hidden role="dialog" aria-modal="true" aria-label="Player">
   <div class="player-wrap" id="playerWrap">
-    <video id="playerVideo" playsinline preload="none" crossorigin="anonymous"></video>
+    <!-- v57: NO crossorigin on the video element. IA's download datanodes
+         (dn*.archive.org) serve the MP4 bytes WITHOUT an
+         Access-Control-Allow-Origin header, so a CORS-tagged <video>
+         fails every IA MP4 with a CORS error ("Unable to play media.")
+         even though the file is fine. Nothing in this player reads
+         pixels (no canvas/captureStream), so plain no-cors playback is
+         correct here. -->
+    <video id="playerVideo" playsinline preload="none"></video>
     <div class="player-loading" id="playerLoading" aria-live="polite">
       <div class="spinner" aria-hidden="true"></div>
       <p id="playerLoadingText"></p>
