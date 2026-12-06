@@ -1130,7 +1130,11 @@ const LIVE_CHANNELS = [
   // India Today yJKbDLwdoHg 1080p; Republic TV bHVn5b4G7Qs 480p; Zee News
   // FwxMBtzqeWI 1080p; NDTV India ahN52wqEqIY 1080p; Mirror Now HwaF2IOfAZY
   // 1080p; News Nation P3luJpehiY4 1080p.
-  { name: 'News18 Bangla', nameBn: 'নিউজ১৮ বাংলা', cat: 'bd', youtubeId: 'eQJnSvCCV2Q', liveChannel: 'UCbf0XHULBkTfv2hBjaaDw9Q' },
+  // v86: ID refreshed 2026-12-06 20:15 sweep — old eQJnSvCCV2Q ended
+  // 2026-12-06T13:29:56Z; new -GtHWzyG01o verified: oEmbed author
+  // "News18 Bangla", isLiveNow:true, play OK, started
+  // 2026-12-06T14:01:26Z, max 1080p, embedding allowed.
+  { name: 'News18 Bangla', nameBn: 'নিউজ১৮ বাংলা', cat: 'bd', youtubeId: '-GtHWzyG01o', liveChannel: 'UCbf0XHULBkTfv2hBjaaDw9Q' },
   // v73: ID refreshed 2026-12-06 13:51 sweep — old cipmZ94qwT0 ended
   // 2026-12-06T07:17Z; new hjZCcYbmxYk verified: oEmbed author
   // "Zee 24 Ghanta", isLive:true, play OK, started 2026-12-06T06:37:51Z,
@@ -1153,12 +1157,20 @@ const LIVE_CHANNELS = [
   // 2026-12-06T11:02:16Z; new -pq-qx8PWUs verified: oEmbed author
   // "Bangladesh Television", isLiveNow:true, play OK, started
   // 2026-12-06T11:59:44Z, max 1080p, embedding allowed.
-  { name: 'BTV', nameBn: 'বিটিভি', cat: 'bd', youtubeId: '-pq-qx8PWUs', liveChannel: 'UClzwimpLoZu9us9MwalLbtA' },
+  // v86: ID refreshed 2026-12-06 20:15 sweep — old -pq-qx8PWUs ended
+  // 2026-12-06T12:13:06Z; new hP6nfey-laY verified: oEmbed author
+  // "Bangladesh Television", isLiveNow:true, play OK, started
+  // 2026-12-06T13:59:32Z, max 1080p, embedding allowed.
+  { name: 'BTV', nameBn: 'বিটিভি', cat: 'bd', youtubeId: 'hP6nfey-laY', liveChannel: 'UClzwimpLoZu9us9MwalLbtA' },
   // v73: ID refreshed 2026-12-06 13:51 sweep — old cHj_sx4o69g ended
   // 2026-12-05T10:29Z; new LxlWX7UCfIc verified: oEmbed author
   // "mytv Bangladesh", isLive:true, play OK, started 2026-12-06T06:52:19Z,
   // max 480p (official stream quality), embedding allowed.
-  { name: 'My TV', nameBn: 'মাই টিভি', cat: 'bd', youtubeId: 'LxlWX7UCfIc', liveChannel: 'UC9zgYOQB6zkleAQjW53DLeQ' },
+  // v86: ID refreshed 2026-12-06 20:15 sweep — old LxlWX7UCfIc ended
+  // 2026-12-06T08:12:21Z; new SqKCQGYp1K8 verified: oEmbed author
+  // "mytv Bangladesh", isLiveNow:true, play OK, started
+  // 2026-12-06T14:19:05Z, max 720p (up from 480p), embedding allowed.
+  { name: 'My TV', nameBn: 'মাই টিভি', cat: 'bd', youtubeId: 'SqKCQGYp1K8', liveChannel: 'UC9zgYOQB6zkleAQjW53DLeQ' },
   // v85: ID refreshed 2026-12-06 20:00 sweep — old lk7hc_WSKNI rotated
   // out; new 6yC3Kqxy6qc verified: oEmbed author "Asian Television",
   // isLiveNow:true, play OK, started 2026-12-06T13:59:55Z, max 480p,
@@ -1323,7 +1335,11 @@ const LIVE_CHANNELS = [
   // 2026-12-06T12:12:13Z (UNPLAYABLE: 'This live stream recording is not
   // available'); new XVAUtXcIK9I verified: oEmbed author "India Today",
   // isLive:true, play OK, started 2026-12-06T12:06:33Z, embedding allowed.
-  { name: 'India Today', nameBn: 'ইন্ডিয়া টুডে', cat: 'in', youtubeId: 'XVAUtXcIK9I', liveChannel: 'UCYPvAwZP8pZhSMW8qs7cVCw' },
+  // v86: ID refreshed 2026-12-06 20:15 sweep — old XVAUtXcIK9I ended
+  // 2026-12-06T13:18:08Z; new 2yOnjnoBEmA verified: oEmbed author
+  // "India Today", isLive:true, play OK, started 2026-12-06T12:55:21Z,
+  // max 720p, embedding allowed.
+  { name: 'India Today', nameBn: 'ইন্ডিয়া টুডে', cat: 'in', youtubeId: '2yOnjnoBEmA', liveChannel: 'UCYPvAwZP8pZhSMW8qs7cVCw' },
   // v33: +5 Indian 24/7 news channels — all verified live 2026-12-03
   // (oEmbed official author + isLive:true, started today). They fill
   // the slots left by the deleted entertainment channels, so the list
@@ -1341,7 +1357,11 @@ const LIVE_CHANNELS = [
   // 2026-12-06T10:23:11Z; new Txkbc7sNkLE verified: oEmbed author "NDTV",
   // isLiveNow:true, play OK, started 2026-12-06T08:59:03Z, max 1080p,
   // embedding allowed. Topic-titled rolling live (same pattern as v33/v39).
-  { name: 'NDTV 24x7', nameBn: 'এনডিটিভি ২৪x৭', cat: 'in', youtubeId: 'Txkbc7sNkLE', liveChannel: 'UCZFMm1mMw0F81Z37aaEzTUA' },
+  // v86: ID refreshed 2026-12-06 20:15 sweep — old Txkbc7sNkLE ended
+  // 2026-12-06T13:39:36Z; new LXfURwLa4EU verified: oEmbed author
+  // "NDTV", isLiveNow:true, play OK, started 2026-12-06T14:00:27Z,
+  // max 1080p, embedding allowed. Topic-titled rolling live (v33/v39 pattern).
+  { name: 'NDTV 24x7', nameBn: 'এনডিটিভি ২৪x৭', cat: 'in', youtubeId: 'LXfURwLa4EU', liveChannel: 'UCZFMm1mMw0F81Z37aaEzTUA' },
   // v62: ID refreshed 2026-12-06 12:15 sweep — old N8Rw749J99Y ended
   // 2026-12-04T03:40Z; new giTvfpbaWm8 verified: oEmbed author
   // "Republic World", isLive:true, play OK, started 2026-12-06T05:22:45Z,
@@ -1359,7 +1379,11 @@ const LIVE_CHANNELS = [
   // 2026-12-06T11:04:12Z; new _7cZLnSFrTA verified: oEmbed author
   // "ABP NEWS", isLive:true, play OK, started 2026-12-06T11:08:24Z,
   // max 720p, embedding allowed.
-  { name: 'ABP News', nameBn: 'এবিপি নিউজ', cat: 'in', youtubeId: '_7cZLnSFrTA', liveChannel: 'UCRWFSbif-RFENbBrSiez1DA' },
+  // v86: ID refreshed 2026-12-06 20:15 sweep — old _7cZLnSFrTA ended
+  // 2026-12-06T12:26:24Z; new ZCkAfNaGe64 verified: oEmbed author
+  // "ABP NEWS", isLive:true, play OK, started 2026-12-06T14:21:29Z,
+  // max 720p, embedding allowed.
+  { name: 'ABP News', nameBn: 'এবিপি নিউজ', cat: 'in', youtubeId: 'ZCkAfNaGe64', liveChannel: 'UCRWFSbif-RFENbBrSiez1DA' },
   { name: 'Times Now', nameBn: 'টাইমস নাউ', cat: 'in', youtubeId: 'ig2GU9JybfY', liveChannel: 'UC6RJ7-PaXg6TIH2BzZfTV7w' },
   // v39: +4 Indian 24/7 news channels (verified 2026-12-05 00:19 sweep:
   // oEmbed official author + isLive:true + play OK + embedding allowed).
@@ -1387,7 +1411,11 @@ const LIVE_CHANNELS = [
   // 2026-12-06T10:22:00Z; new 6X6u9JGmAXY verified: oEmbed author
   // "NDTV India", isLiveNow:true, play OK, started 2026-12-06T10:34:23Z,
   // max 1080p, embedding allowed. Topic-titled rolling live (v33/v39 pattern).
-  { name: 'NDTV India', nameBn: 'এনডিটিভি ইন্ডিয়া', cat: 'in', youtubeId: '6X6u9JGmAXY', liveChannel: 'UC9CYT9gSNLevX5ey2_6CK0Q' },
+  // v86: ID refreshed 2026-12-06 20:15 sweep — old 6X6u9JGmAXY ended
+  // 2026-12-06T11:45:19Z; new 09FJKGraTkg verified: oEmbed author
+  // "NDTV India", isLiveNow:true, play OK, started 2026-12-06T14:11:38Z,
+  // max 1080p, embedding allowed. Topic-titled rolling live (v33/v39 pattern).
+  { name: 'NDTV India', nameBn: 'এনডিটিভি ইন্ডিয়া', cat: 'in', youtubeId: '09FJKGraTkg', liveChannel: 'UC9CYT9gSNLevX5ey2_6CK0Q' },
   // v47: +5 Indian 24/7 news channels (verified 2026-12-05 19:19 sweep:
   // oEmbed official author + isLive:true + play OK + embedding allowed;
   // same topic-titled rolling-live pattern as the v33/v39 Indian
@@ -1421,7 +1449,11 @@ const LIVE_CHANNELS = [
   // 2026-12-06T10:31:06Z; new C8epxC7Fygc verified: oEmbed author
   // "News Nation", isLiveNow:true, play OK, started 2026-12-06T10:41:03Z,
   // max 720p, embedding allowed. Topic-titled rolling live (v33/v39 pattern).
-  { name: 'News Nation', nameBn: 'নিউজ নেশন', cat: 'in', youtubeId: 'C8epxC7Fygc', liveChannel: 'UCsNdeLwEZf86swPD3qJJ7Dw' },
+  // v86: ID refreshed 2026-12-06 20:15 sweep — old C8epxC7Fygc ended
+  // 2026-12-06T11:45:22Z; new mBKyR0ENpSc verified: oEmbed author
+  // "News Nation", isLiveNow:true, play OK, started 2026-12-06T13:28:21Z,
+  // max 1080p, embedding allowed. Topic-titled rolling live (v33/v39 pattern).
+  { name: 'News Nation', nameBn: 'নিউজ নেশন', cat: 'in', youtubeId: 'mBKyR0ENpSc', liveChannel: 'UCsNdeLwEZf86swPD3qJJ7Dw' },
   // v78: Firstpost — verified 2026-12-06 16:00 sweep: oEmbed author
   // "Firstpost", isLiveNow:true, play OK, title "LIVE | Houthis Announce
   // Possible Targets…", started 2026-12-06T07:30:24Z, max 1080p, embedding
