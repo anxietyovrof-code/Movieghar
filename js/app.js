@@ -1459,7 +1459,8 @@ const LIVE_CHANNELS = [
   // "NDTV India", isLiveNow:true, play OK, started 2026-12-06T14:11:38Z,
   // max 1080p, embedding allowed. Topic-titled rolling live (v33/v39 pattern).
   // v91: ID refreshed 2026-12-06 21:00 sweep — old 09FJKGraTkg ended 2026-12-06T14:49:58Z; new verified live, started 14:51:10Z, 1080p; new _TPbm8t1jok verified: oEmbed official author + isLive:true + play OK + embedding allowed.
-  { name: 'NDTV India', nameBn: 'এনডিটিভি ইন্ডিয়া', cat: 'in', youtubeId: '_TPbm8t1jok', liveChannel: 'UC9CYT9gSNLevX5ey2_6CK0Q' },
+  // v94: ID refreshed 2026-12-06 21:45 sweep — old _TPbm8t1jok ended 2026-12-06T15:39:45Z; new gV6nErm5IzQ verified: oEmbed author "NDTV India" + isLive:true, started 15:16:07Z, 1080p, playableInEmbed:true.
+  { name: 'NDTV India', nameBn: 'এনডিটিভি ইন্ডিয়া', cat: 'in', youtubeId: 'gV6nErm5IzQ', liveChannel: 'UC9CYT9gSNLevX5ey2_6CK0Q' },
   // v47: +5 Indian 24/7 news channels (verified 2026-12-05 19:19 sweep:
   // oEmbed official author + isLive:true + play OK + embedding allowed;
   // same topic-titled rolling-live pattern as the v33/v39 Indian
@@ -1504,7 +1505,11 @@ const LIVE_CHANNELS = [
   // 2026-12-06T14:35:48Z; new yU7IezPAn0Y verified: oEmbed author
   // "News Nation", isLiveNow:true, play OK, started 2026-12-06T14:25:42Z,
   // max 1080p, embedding allowed. Topic-titled rolling live (v33/v39 pattern).
-  { name: 'News Nation', nameBn: 'নিউজ নেশন', cat: 'in', youtubeId: 'yU7IezPAn0Y', liveChannel: 'UCsNdeLwEZf86swPD3qJJ7Dw' },
+  // v94: ID refreshed 2026-12-06 21:45 sweep — old yU7IezPAn0Y ended
+  // 2026-12-06T15:44:48Z; new tIUN2R0aXbg verified: oEmbed author
+  // "News Nation" + isLive:true, started 15:09:38Z, 1080p,
+  // playableInEmbed:true. Topic-titled rolling live (v33/v39 pattern).
+  { name: 'News Nation', nameBn: 'নিউজ নেশন', cat: 'in', youtubeId: 'tIUN2R0aXbg', liveChannel: 'UCsNdeLwEZf86swPD3qJJ7Dw' },
   // v78: Firstpost — verified 2026-12-06 16:00 sweep: oEmbed author
   // "Firstpost", isLiveNow:true, play OK, title "LIVE | Houthis Announce
   // Possible Targets…", started 2026-12-06T07:30:24Z, max 1080p, embedding
@@ -1998,7 +2003,7 @@ function setTab(tab) {
    all: the only failure UI is #playerNotice, a small bar in normal
    flow BELOW the video area (it can never cover the video), shown only
    after a genuine playback failure. */
-const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, candFor: null, resetting: false, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0, openFallbackTimer: null, openAt: null, stuckNotified: false, stuckWatch: null, loadError: false, ytWatchdog: null, ytDeadline: 0, ytPlaylistGraceUntil: 0, ytConfirmed: false, ytOnError: null, ytShiftMsg: false, ytRetried: false, ytFrameReady: false, noticeAutoTimer: null, noticeAutoForOpen: 0 };
+const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, candFor: null, resetting: false, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0, openFallbackTimer: null, openAt: null, stuckNotified: false, stuckWatch: null, loadError: false, ytWatchdog: null, ytDeadline: 0, ytPlaylistGraceUntil: 0, ytConfirmed: false, ytOnError: null, ytShiftMsg: false, ytRetried: false, ytFrameReady: false, noticeAutoTimer: null, noticeAutoForOpen: 0, noticeAutoCount: 0 };
 const video = () => $('#playerVideo');
 function destroyHls() { if (P.hls) { try { P.hls.destroy(); } catch (e) {} P.hls = null; } }
 /* v23: hls.js (624KB) is no longer parsed on every visit — it loads on
@@ -2190,7 +2195,7 @@ async function openPlayer(item, opts) {
   // sets ytSurfing before switching, openPlayer consumes it here.
   // v92: the auto-retry budget (ytRetried) also resets only on direct
   // taps — surf hops never retry, they ARE the moving-on step.
-  if (!P.ytSurfing) { P.ytSurfHops = 0; P.ytRetried = false; }
+  if (!P.ytSurfing) { P.ytSurfHops = 0; P.ytRetried = false; P.noticeAutoCount = 0; }
   P.ytSurfing = false;
   const epItem = currentEpItem();
   // v63: warm the other 18+ seeds in the background, so the NEXT tap is a
@@ -2410,7 +2415,18 @@ function playYoutube(epItem) {
           const st = player.getPlayerState();
           if (st === 1) { // PLAYING — visible motion (ad or content)
             P.ytConfirmed = true;
-            if (P.liveList && (mode === 'channel' || mode === 'video')) { clearNotLive(epItem.liveChannel); markLiveAgain(epItem.liveChannel); }
+            if (P.liveList && (mode === 'channel' || mode === 'video')) {
+              // v94 — only a PROVEN live stream clears the not-live
+              // mark. The old code marked live-again on ANY playing
+              // state, so a pre-roll ad (finite duration) on a dead-live
+              // channel flipped its card back to ● LIVE even though the
+              // live itself never played. A live stream reports
+              // duration 0 (or Infinity); recordings and ads report a
+              // finite duration. The player is PLAYING here, so its
+              // metadata is loaded and the duration is meaningful. If
+              // the duration cannot be read, do not guess.
+              try { const d = player.getDuration ? player.getDuration() : -1; if (d === 0 || d === Infinity) { clearNotLive(epItem.liveChannel); markLiveAgain(epItem.liveChannel); } } catch (e) {}
+            }
             clearInterval(P.ytWatchdog); P.ytWatchdog = null; return;
           }
         } catch (e) { /* state unreadable — keep waiting for the deadline */ }
@@ -2731,15 +2747,26 @@ function showPlayerNotice(epItem) {
   // dead channel can never loop the notice for ever.
   try {
     const it0 = epItem || currentEpItem();
-    if (P.liveList && it0 && (it0.youtubeId || it0.liveChannel) && P.noticeAutoForOpen !== P.openSeq) {
+    // v94 — the notice timer is RE-ARMABLE (up to 3 auto-retries per
+    // player open). v93 armed it once per open, so when the timer's own
+    // retry chain landed on the notice again — a 3-channel category
+    // (Kids) exhausts its surf hops in 2 hops, and any post-notice
+    // playYoutube (e.g. a late ENDED event) eats the timer via
+    // hideNotice() — the notice became a permanent dead end with no
+    // timer left. Each re-arm is a fresh attempt: the retry chain gets
+    // its full auto-retry budget back (ytRetried reset in the callback)
+    // and the surf hops reset, so a dead channel keeps moving instead
+    // of stranding. After the cap the notice stays with manual Retry.
+    if (P.liveList && it0 && (it0.youtubeId || it0.liveChannel) && (P.noticeAutoCount || 0) < 3) {
       P.noticeAutoForOpen = P.openSeq;
+      P.noticeAutoCount = (P.noticeAutoCount || 0) + 1;
       clearTimeout(P.noticeAutoTimer);
       P.noticeAutoTimer = setTimeout(() => {
         P.noticeAutoTimer = null;
         try {
           if ($('#playerModal').hidden || $('#playerNotice').hidden) return;
           if (P.openSeq !== P.noticeAutoForOpen) return;
-          hideNotice(); P.retried = false; P.ytFellBack = false; P.ytPlaylistTried = false; P.ytVideoTried = false; P.ytSurfHops = 0; P.ytReloadedOnce = false;
+          hideNotice(); P.retried = false; P.ytFellBack = false; P.ytPlaylistTried = false; P.ytVideoTried = false; P.ytSurfHops = 0; P.ytReloadedOnce = false; P.ytRetried = false; // v94: the timer's retry gets a full chain + auto-retry budget again — without this the retry went straight to surf/notice
           const it = currentEpItem();
           if (it && (it.youtubeId || it.liveChannel)) { toast(t('retrying')); playYoutube(it); }
         } catch (e) {}
