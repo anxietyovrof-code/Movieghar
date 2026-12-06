@@ -37,10 +37,17 @@ function toast(msg) {
   clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
 }
 function debounce(fn, ms) { let id; return (...a) => { clearTimeout(id); id = setTimeout(() => fn(...a), ms); }; }
-async function fetchJSON(url, timeoutMs) {
-  const c = new AbortController(); const id = setTimeout(() => c.abort(), timeoutMs || 9000);
+async function fetchJSON(url, timeoutMs, extSignal) {
+  // v74: an optional outer AbortSignal — lets the caller abort a fetch
+  // that is no longer wanted (a superseded search, an abandoned stale
+  // resolve) instead of leaving a zombie holding a connection until
+  // its own timeout. The timeout still bounds every fetch.
+  const c = new AbortController();
+  const onExt = () => c.abort();
+  if (extSignal) { if (extSignal.aborted) c.abort(); else extSignal.addEventListener('abort', onExt, { once: true }); }
+  const id = setTimeout(() => c.abort(), timeoutMs || 9000);
   try { const r = await fetch(url, { signal: c.signal }); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); }
-  finally { clearTimeout(id); }
+  finally { clearTimeout(id); if (extSignal) extSignal.removeEventListener('abort', onExt); }
 }
 
 /* ---------------- i18n ---------------- */
@@ -190,15 +197,39 @@ function providerName(id) {
   return p ? p.name : id;
 }
 async function loadBakedCatalog() {
-  try {
-    const feed = await fetchJSON('data/feed.json', 5000);
-    const items = (feed.movies || []).filter(isRealFilm).map((m, i) => feedItemToTitle(m, i, 'cinemaghar-feed'));
-    S.catalog = dedupe(items);
-    logSync('baked catalog loaded — ' + S.catalog.length + ' films', 'info'); // v52: diagnostic for the 209→32 glitch
-  } catch (e) {
-    S.catalog = [];
-    logSync('feed.json load failed: ' + e.message, 'warn');
+  // v74: the baked feed changed shape — feed 274 was {movies:[...]},
+  // feed 281+ is a bare [...] array, and (feed.movies || []) on an array
+  // is [] — so the catalog loaded "successfully" as 0 films and Home went
+  // empty on the phone (screenshot 2026-12-06 14:17: "Saved catalog · 0
+  // all titles"). Accept both shapes, like the repo loaders already do
+  // (lines 2726/2804). A parsed 0-film feed counts as a failure, so the
+  // retry below runs instead of silently showing an empty site.
+  const parseFeed = (feed) => {
+    const list = Array.isArray(feed) ? feed : (feed.movies || feed.items || []);
+    return dedupe(list.filter(isRealFilm).map((m, i) => feedItemToTitle(m, i, 'cinemaghar-feed')));
+  };
+  // v74: retry — the old single 5s attempt could not survive a slow phone
+  // connection on a 201KB file (one abort = empty Home for the whole
+  // session; nothing ever retried). Attempt 1: plain URL (SW precache or
+  // network), 8s. Attempt 2: cache-busted URL — bypasses a possibly
+  // stale/poisoned SW cache entry and forces the network, 12s.
+  const urls = ['data/feed.json', 'data/feed.json?v=' + Date.now()];
+  const timeouts = [8000, 12000];
+  for (let a = 0; a < urls.length; a++) {
+    try {
+      const feed = await fetchJSON(urls[a], timeouts[a]);
+      const items = parseFeed(feed);
+      if (!items.length) throw new Error('feed parsed to 0 films');
+      S.catalog = items;
+      logSync('baked catalog loaded — ' + S.catalog.length + ' films', 'info'); // v52: diagnostic for the 209→32 glitch
+      refreshLibrary();
+      return;
+    } catch (e) {
+      logSync('feed.json load failed (attempt ' + (a + 1) + '): ' + e.message, 'warn');
+    }
   }
+  S.catalog = [];
+  logSync('feed.json load failed — catalog empty', 'warn');
   // user-added titles + uploads are merged in refreshLibrary()
   refreshLibrary();
 }
@@ -318,7 +349,8 @@ async function syncMegaRepo(live) {
   if (LIVE_REPO_URL) {
     try {
       const feed = await fetchJSON('https://raw.githubusercontent.com/anxietyovrof-code/cinemaghar/main/sample-repo.json', 8000);
-      const items = (feed.movies || []).filter(isRealFilm).map((m, i) => feedItemToTitle(m, i, 'cinemaghar-feed'));
+      const list = Array.isArray(feed) ? feed : (feed.movies || feed.items || []); // v74: same shape tolerance as loadBakedCatalog
+      const items = list.filter(isRealFilm).map((m, i) => feedItemToTitle(m, i, 'cinemaghar-feed'));
       S.catalog = dedupe(items);
       refreshLibrary();
       if (usedLive) logSync('feed refreshed — ' + S.catalog.length + ' real films', 'ok');
@@ -458,11 +490,22 @@ function adultQuery(q, page) {
   if (!q) params.set('sort[]', 'downloads desc');
   return IA_SEARCH + '?' + params.toString();
 }
+// v74: generation token + abort controller for the adult shelf — a new
+// search/page must SUPERSEDE an in-flight load, not be silently dropped
+// by it. The old `if (S.adultLoading || S.adultDone) return` guard meant
+// a search typed while a page was loading never ran, and the grid kept
+// showing the PREVIOUS title's cards (the v69 tap-test's stale Tayuu
+// card right after closing Tayuu). Aborting also frees the connection.
+let adultGen = 0; let adultCtl = null;
 async function loadAdultPage(page, query) {
-  if (S.adultLoading || S.adultDone) return;
+  if (S.adultDone && page !== 1) return; // nothing more to load
+  if (S.adultLoading && adultCtl) adultCtl.abort(); // supersede the stale load
+  const gen = ++adultGen;
   S.adultLoading = true;
   try {
-    const data = await fetchJSON(adultQuery(query || '', page), 12000);
+    const ctl = new AbortController(); adultCtl = ctl;
+    const data = await fetchJSON(adultQuery(query || '', page), 12000, ctl.signal);
+    if (gen !== adultGen) return; // superseded — a newer search owns the grid now
     const docs = (data.response && data.response.docs) || [];
     S.adultTotal = (data.response && data.response.numFound) || 0;
     const items = docs.map(d => ({
@@ -500,6 +543,7 @@ async function loadAdultPage(page, query) {
     if (!docs.length) S.adultDone = true;
     if (S.tab === 'adult') renderAdultGrid();
   } catch (e) {
+    if (gen !== adultGen) return; // superseded abort — not a real failure
     logSync('Adult shelf load failed: ' + e.message, 'warn');
     // v55: if the IA search itself is unreachable, the folder must still
     // show the verified starter picks instead of coming up empty.
@@ -507,7 +551,7 @@ async function loadAdultPage(page, query) {
     // be findable by name even when the IA search itself is unreachable.
     if (page === 1 && !query) { S.adultItems = adultSeedItems(); S.adultPage = 1; if (S.tab === 'adult') renderAdultGrid(); }
     else if (page === 1 && query) { const nq = norm(query); S.adultItems = adultSeedItems().filter(s => norm(s.name).includes(nq) || norm(s.iaId).includes(nq)); S.adultPage = 1; if (S.tab === 'adult') renderAdultGrid(); }
-  } finally { S.adultLoading = false; }
+  } finally { if (gen === adultGen) S.adultLoading = false; } // a superseding load owns the flag now
 }
 /* v55: free adult tube sites as LINK cards inside the age-gated 18+ folder
    only (user order 22:12). Plain links opening in a new tab — these sites'
@@ -592,12 +636,27 @@ const iaCandWarming = new Set();
    also never surfaces. v66 therefore adds a promise-independent 22s
    fallback timer in openPlayer (armed first, before anything that can
    throw) that forces the notice + working Retry in every stall mode. */
+// v74: cap prewarm concurrency at 3 — the old code fired all 12 metadata
+// fetches at once (folder open AND every player open), stampeding the
+// browser's 6-connections-per-host pool at the exact moment the tapped
+// title's own resolve needed a connection. Queued fetches then starved
+// past their 12s abort while the playing video held connections too.
+// A small queue drains in order; cached ids never re-queue.
+let iaPrewarmQueue = []; let iaPrewarmActive = 0; const IA_PREWARM_MAX = 3;
 function prewarmIaCandidates(iaIds) {
   if (!iaIds || !iaIds.length) return;
   for (const id of iaIds) {
-    if (!id || iaCandCache.has(id) || iaCandWarming.has(id)) continue;
-    iaCandWarming.add(id);
-    resolveIaCandidates(id).catch(() => {}).finally(() => iaCandWarming.delete(id));
+    if (!id || iaCandCache.has(id) || iaCandWarming.has(id) || iaPrewarmQueue.includes(id)) continue;
+    iaPrewarmQueue.push(id);
+  }
+  pumpPrewarm();
+}
+function pumpPrewarm() {
+  while (iaPrewarmActive < IA_PREWARM_MAX && iaPrewarmQueue.length) {
+    const id = iaPrewarmQueue.shift();
+    if (iaCandCache.has(id) || iaCandWarming.has(id)) continue;
+    iaCandWarming.add(id); iaPrewarmActive++;
+    resolveIaCandidates(id).catch(() => {}).finally(() => { iaCandWarming.delete(id); iaPrewarmActive--; pumpPrewarm(); });
   }
 }
 function withTimeout(promise, ms, label) {
@@ -609,6 +668,86 @@ function withTimeout(promise, ms, label) {
 // v57: cache resolved IA candidates per item for the session — the metadata
 // JSON is re-fetched on every tap otherwise, and a slow fetch could time
 // out and leave the player with no candidates at all.
+/* v74: CURATED FALLBACK for the 12 18+ seeds — the exact file(s) the live
+   resolve returns for each seed (same order, labels and URLs: verified by
+   ffprobe h264 >=720p + HTTP 206 + faststart, 2026-12-06). This table is
+   NOT part of ADULT_SEED (v71/v72 own that) and changes no seed — it only
+   carries file names + sizes, so the Quality menu lists the file even
+   when the archive.org metadata endpoint is unreachable or starved in
+   the browser. Non-seed IA items have no entry and resolve as before. */
+const IA_SEED_FILES = {
+  "soft-breasts-tayuu-moonlit-night-love-trouble": [
+    { label: "1795 MB", url: "https://archive.org/download/soft-breasts-tayuu-moonlit-night-love-trouble/%E3%82%84%E3%82%8F%E3%81%A1%E3%81%A1%E5%A4%AA%E5%A4%AB%EF%BC%9A%E6%9C%88%E5%A4%9C%E3%81%AE%E6%81%8B%E3%82%8F%E3%81%9A%E3%82%89%E3%81%84%20Yawachichidayu%2C%20Moonlit%20Night%20Love%20Trouble.ia.mp4", size: 1882094422 },
+    { label: "1795 MB", url: "https://archive.org/download/soft-breasts-tayuu-moonlit-night-love-trouble/%E3%82%84%E3%82%8F%E3%81%A1%E3%81%A1%E5%A4%AA%E5%A4%AB%EF%BC%9A%E6%9C%88%E5%A4%9C%E3%81%AE%E6%81%8B%E3%82%8F%E3%81%9A%E3%82%89%E3%81%84%20Yawachichidayu%2C%20Moonlit%20Night%20Love%20Trouble.mp4", size: 1882094422 },
+  ],
+  "rki-400-rookie-x-hobikorekorabo-work-scourge-of-the-evil-sato-airi": [
+    { label: "1526 MB", url: "https://archive.org/download/rki-400-rookie-x-hobikorekorabo-work-scourge-of-the-evil-sato-airi/RKI-400%C2%A0ROOKIE%20%C3%97%20Hobikorekorabo%20Work%20SCOURGE%20OF%20THE%20EVIL%20Sato%20Airi.mp4", size: 1599611876 },
+  ],
+  "pornography-jan-jakub-kolski-2003": [
+    { label: "1165 MB", url: "https://archive.org/download/pornography-jan-jakub-kolski-2003/Pornography%20-%20Jan%20Jakub%20Kolski%20-2003.mp4", size: 1221863370 },
+  ],
+  "high-society-2018": [
+    { label: "720p · 1023 MB", url: "https://archive.org/download/high-society-2018/High%20Society%20(2018)%20720p.ia.mp4", size: 1072253508 },
+    { label: "720p · 1023 MB", url: "https://archive.org/download/high-society-2018/High%20Society%20(2018)%20720p.mp4", size: 1072253508 },
+  ],
+  "playmate-review-10": [
+    { label: "1096 MB", url: "https://archive.org/download/playmate-review-10/PlaymateReview10.ia.mp4", size: 1149622309 },
+    { label: "1096 MB", url: "https://archive.org/download/playmate-review-10/PlaymateReview10.mp4", size: 1149622309 },
+  ],
+  "rocco-goes-live-with-angela-white": [
+    { label: "487 MB", url: "https://archive.org/download/rocco-goes-live-with-angela-white/Rocco%2BGoes%2BLIVE%2BWith%2BAngela%2BWhite.mp4", size: 510773006 },
+  ],
+  "youth-h2-papii-old-man-2012": [
+    { label: "691 MB", url: "https://archive.org/download/youth-h2-papii-old-man-2012/Papii%20OldMan.ia.mp4", size: 724861018 },
+    { label: "393 MB", url: "https://archive.org/download/youth-h2-papii-old-man-2012/Youth%20H2%20Papii%20Oldman%20(2012).mp4", size: 411876971 },
+  ],
+  "soccer-step-mom-crushes-and-eats-the-team": [
+    { label: "313 MB", url: "https://archive.org/download/soccer-step-mom-crushes-and-eats-the-team/Soccer%20Step%20Mom%20crushes%20and%20eats%20the%20team.mp4", size: 327941541 },
+  ],
+  "the-oedipal-shrinking-man": [
+    { label: "1080p · 489 MB", url: "https://archive.org/download/the-oedipal-shrinking-man/9675701-1080p.mp4", size: 512623256 },
+  ],
+  "aoharu-fetishism-jk-elfs-parallel-world-conception-plan-2-businesslike-sexual-relief-with-elf-maid-pu": [
+    { label: "413 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-2-businesslike-sexual-relief-with-elf-maid-pu/track03%20I%20won't%20allow%20you%20to%20look%20at%20other%20girls.MP4", size: 432881931 },
+    { label: "413 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-2-businesslike-sexual-relief-with-elf-maid-pu/track04%20Flirting%20only%20because%20it's%20more%20efficient.MP4", size: 432655419 },
+    { label: "370 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-2-businesslike-sexual-relief-with-elf-maid-pu/track06_Don't%20misunderstand%2C%20Master.mp4", size: 387713560 },
+    { label: "366 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-2-businesslike-sexual-relief-with-elf-maid-pu/track01%20I'm%20Aina%2C%20your%20sexual%20relief%20elf%20maid.MP4", size: 383716492 },
+    { label: "362 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-2-businesslike-sexual-relief-with-elf-maid-pu/track02%20There's%20no%20love%20involved%2C%20but%20it's%20my%20job.MP4", size: 379979653 },
+    { label: "211 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-2-businesslike-sexual-relief-with-elf-maid-pu/track05%20This%20concludes%20my%20duties.%20By%20the%20way....MP4", size: 220892064 },
+    { label: "176 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-2-businesslike-sexual-relief-with-elf-maid-pu/track03%20I%20won't%20allow%20you%20to%20look%20at%20other%20girls.mp4", size: 184143955 },
+    { label: "176 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-2-businesslike-sexual-relief-with-elf-maid-pu/TRACK0~3.mp4", size: 184143845 },
+    { label: "176 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-2-businesslike-sexual-relief-with-elf-maid-pu/TRACK0~4.mp4", size: 184122028 },
+    { label: "176 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-2-businesslike-sexual-relief-with-elf-maid-pu/track04%20Flirting%20only%20because%20it's%20more%20efficient.mp4", size: 184118818 },
+    { label: "167 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-2-businesslike-sexual-relief-with-elf-maid-pu/track07_Some%20days%20later.mp4", size: 175072973 },
+    { label: "150 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-2-businesslike-sexual-relief-with-elf-maid-pu/track02%20There's%20no%20love%20involved%2C%20but%20it's%20my%20job.mp4", size: 157070875 },
+    { label: "150 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-2-businesslike-sexual-relief-with-elf-maid-pu/TRACK0~2.mp4", size: 157070241 },
+    { label: "31 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-2-businesslike-sexual-relief-with-elf-maid-pu/track01%20I'm%20Aina%2C%20your%20sexual%20relief%20elf%20maid.mp4", size: 32950139 },
+    { label: "31 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-2-businesslike-sexual-relief-with-elf-maid-pu/TRACK0~1.mp4", size: 32949114 },
+    { label: "31 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-2-businesslike-sexual-relief-with-elf-maid-pu/TR7097~1.mp4", size: 32700211 },
+    { label: "31 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-2-businesslike-sexual-relief-with-elf-maid-pu/track05%20This%20concludes%20my%20duties.%20By%20the%20way....mp4", size: 32698841 },
+  ],
+  "jk-elfs-parallel-world-conception-plan-tall-thick-dark-elf-sweetly-but-forcefully-wrings-out-your-smn": [
+    { label: "549 MB", url: "https://archive.org/download/jk-elfs-parallel-world-conception-plan-tall-thick-dark-elf-sweetly-but-forcefully-wrings-out-your-smn/track03%20Outdoor%20semen%20wringing%20as%20seen%20in%20manga.mp4", size: 575570746 },
+    { label: "525 MB", url: "https://archive.org/download/jk-elfs-parallel-world-conception-plan-tall-thick-dark-elf-sweetly-but-forcefully-wrings-out-your-smn/track01%20I've%20found%20my%20fated%20dick.mp4", size: 551021064 },
+    { label: "441 MB", url: "https://archive.org/download/jk-elfs-parallel-world-conception-plan-tall-thick-dark-elf-sweetly-but-forcefully-wrings-out-your-smn/track02%20Let%20Lala%20be%20your%20big%20mommy.mp4", size: 461989224 },
+    { label: "422 MB", url: "https://archive.org/download/jk-elfs-parallel-world-conception-plan-tall-thick-dark-elf-sweetly-but-forcefully-wrings-out-your-smn/track05%20Wedding%20pregnancy%20sex...%20This%20is%20happy%20sex.mp4", size: 442022264 },
+    { label: "190 MB", url: "https://archive.org/download/jk-elfs-parallel-world-conception-plan-tall-thick-dark-elf-sweetly-but-forcefully-wrings-out-your-smn/track04%20So%2C%20this%20is%20love....mp4", size: 199452319 },
+    { label: "145 MB", url: "https://archive.org/download/jk-elfs-parallel-world-conception-plan-tall-thick-dark-elf-sweetly-but-forcefully-wrings-out-your-smn/track06%20Looks%20like%20we%20might%20be%20able%20to%20see%20each%20other%20again.MP4", size: 151582422 },
+    { label: "102 MB", url: "https://archive.org/download/jk-elfs-parallel-world-conception-plan-tall-thick-dark-elf-sweetly-but-forcefully-wrings-out-your-smn/track00%20Title%20call.mp4", size: 107302940 },
+    { label: "63 MB", url: "https://archive.org/download/jk-elfs-parallel-world-conception-plan-tall-thick-dark-elf-sweetly-but-forcefully-wrings-out-your-smn/TRF942~1.mp4", size: 66564007 },
+    { label: "63 MB", url: "https://archive.org/download/jk-elfs-parallel-world-conception-plan-tall-thick-dark-elf-sweetly-but-forcefully-wrings-out-your-smn/track06%20Looks%20like%20we%20might%20be%20able%20to%20see%20each%20other%20again.mp4", size: 66558420 },
+  ],
+  "aoharu-fetishism-jk-elfs-parallel-world-conception-plan-1-studying-abroad-to-receive-your-seed": [
+    { label: "412 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-1-studying-abroad-to-receive-your-seed/%5BRJ362163%5D%5Baoharu%20fetishism%5D%20JK%20Elf's%20Parallel%20World%20Conception%20Plan%201%20~Studying%20abroad%20to%20receive%20your%20seed~/03%20-%20Subtitled%20Video/chapter02_English.mp4", size: 432400739 },
+    { label: "406 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-1-studying-abroad-to-receive-your-seed/%5BRJ362163%5D%5Baoharu%20fetishism%5D%20JK%20Elf's%20Parallel%20World%20Conception%20Plan%201%20~Studying%20abroad%20to%20receive%20your%20seed~/03%20-%20Subtitled%20Video/chapter06_English.mp4", size: 425366919 },
+    { label: "394 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-1-studying-abroad-to-receive-your-seed/%5BRJ362163%5D%5Baoharu%20fetishism%5D%20JK%20Elf's%20Parallel%20World%20Conception%20Plan%201%20~Studying%20abroad%20to%20receive%20your%20seed~/03%20-%20Subtitled%20Video/chapter04_English.mp4", size: 413033097 },
+    { label: "373 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-1-studying-abroad-to-receive-your-seed/%5BRJ362163%5D%5Baoharu%20fetishism%5D%20JK%20Elf's%20Parallel%20World%20Conception%20Plan%201%20~Studying%20abroad%20to%20receive%20your%20seed~/03%20-%20Subtitled%20Video/chapter03_English.mp4", size: 390831699 },
+    { label: "351 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-1-studying-abroad-to-receive-your-seed/%5BRJ362163%5D%5Baoharu%20fetishism%5D%20JK%20Elf's%20Parallel%20World%20Conception%20Plan%201%20~Studying%20abroad%20to%20receive%20your%20seed~/03%20-%20Subtitled%20Video/chapter05_English.mp4", size: 368415543 },
+    { label: "344 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-1-studying-abroad-to-receive-your-seed/%5BRJ362163%5D%5Baoharu%20fetishism%5D%20JK%20Elf's%20Parallel%20World%20Conception%20Plan%201%20~Studying%20abroad%20to%20receive%20your%20seed~/03%20-%20Subtitled%20Video/chapter01_English.mp4", size: 360558538 },
+    { label: "328 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-1-studying-abroad-to-receive-your-seed/%5BRJ362163%5D%5Baoharu%20fetishism%5D%20JK%20Elf's%20Parallel%20World%20Conception%20Plan%201%20~Studying%20abroad%20to%20receive%20your%20seed~/03%20-%20Subtitled%20Video/chapter07_English.mp4", size: 343683674 },
+    { label: "27 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-1-studying-abroad-to-receive-your-seed/%5BRJ362163%5D%5Baoharu%20fetishism%5D%20JK%20Elf's%20Parallel%20World%20Conception%20Plan%201%20~Studying%20abroad%20to%20receive%20your%20seed~/03%20-%20Subtitled%20Video/chapter01_English.ia.mp4", size: 27914330 },
+  ],
+};
 const iaCandCache = new Map();
 // v66: in-flight dedupe — the pre-warm and the resolve for the same title
 // must share ONE metadata fetch, not race two. (Two parallel fetches for
@@ -621,16 +760,49 @@ const iaCandInflight = new Map();
 // v63 stall: the tap shared the hung promise and spun for ever). A fetch
 // older than 8s is treated as dead: the tap starts a fresh one.
 const iaCandInflightAt = new Map();
+// v74: one AbortController per in-flight resolve — the v68 8s rule
+// ABANDONED a hung fetch but never aborted it, so the zombie kept
+// holding an archive.org connection until its own 12s timer (and the
+// tap's 20s race never aborted it either). Abandoning now aborts.
+const iaCandCtl = new Map();
+// v74: curated fallback for one seed — the file(s) the live resolve
+// returns for it (same order, labels and URLs), cached like a real
+// resolve, so the caller gets a playable file even when the metadata
+// endpoint is unreachable or starved. Null for non-seed items.
+function seedFallback(iaId) {
+  const fb = IA_SEED_FILES[iaId];
+  if (!fb || !fb.length) return null;
+  const out = fb.map(f => ({ label: f.label, url: f.url, size: f.size || 0 }));
+  iaCandCache.set(iaId, out);
+  return out.slice();
+}
 async function resolveIaCandidates(iaId) {
   const hit = iaCandCache.get(iaId);
   if (hit) return hit.slice();
   const inflight = iaCandInflight.get(iaId);
   if (inflight && Date.now() - (iaCandInflightAt.get(iaId) || 0) < 8000) return inflight.then(a => a.slice());
-  if (inflight) { iaCandInflight.delete(iaId); iaCandInflightAt.delete(iaId); } // stale — abandon it
+  if (inflight) { const ctl = iaCandCtl.get(iaId); if (ctl) { try { ctl.abort(); } catch (e) {} iaCandCtl.delete(iaId); } iaCandInflight.delete(iaId); iaCandInflightAt.delete(iaId); } // stale — abort + abandon it
   const p = (async () => {
-  // v68: metadata fetch bounded at 12s (was 30s) — a hung fetch must reject
-  // instead of holding the tap until the outer 20s race.
-  const meta = await fetchJSON(IA_META + encodeURIComponent(iaId), 12000);
+  // v74: retry the metadata fetch — 3 attempts, a fresh controller each,
+  // 5s per attempt + small backoff (~16s worst case, inside the player's
+  // 20s race). One aborted fetch used to mean zero candidates and a dead
+  // player — and every open/retry re-fired the 11-seed prewarm stampede,
+  // so the retry starved exactly like the first try. When the metadata
+  // still cannot be fetched, the curated table below guarantees a file.
+  let meta = null; let ctl = null;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    ctl = new AbortController(); iaCandCtl.set(iaId, ctl);
+    try { meta = await fetchJSON(IA_META + encodeURIComponent(iaId), 5000, ctl.signal); }
+    catch (e) { /* aborted / timed out — retry, or fall back below */ }
+    if (meta) break;
+    // A newer resolve for this id has taken over (8s rule): stop
+    // retrying — it owns the cache now. Return the fallback so this
+    // (stale) tap still gets a playable file, not an empty menu.
+    if (iaCandInflight.get(iaId) !== p) { const fb = seedFallback(iaId); return fb || []; }
+    if (attempt < 2) await new Promise(r => setTimeout(r, 400 * (attempt + 1)));
+  }
+  if (iaCandCtl.get(iaId) === ctl) iaCandCtl.delete(iaId);
+  if (!meta) { const fb = seedFallback(iaId); return fb || []; }
   const files = (meta.files || []).filter(f => {
     if (!f.name || !/\.mp4$/i.test(f.name)) return false;
     if (/_djvu|_text|_jp2|_scandata|_files\.xml/i.test(f.name)) return false;
@@ -648,7 +820,7 @@ async function resolveIaCandidates(iaId) {
     if (res && +res < 720) return false;
     return true;
   });
-  if (!files.length) return [];
+  if (!files.length) { const fb = seedFallback(iaId); return fb || []; } // v74: metadata arrived but lists no playable file — same fallback
   // v53: highest quality FIRST (was: 512kb/smallest first, so the player
   // defaulted to the worst rendition). Same-item renditions scale with size.
   // v72: resolution/size BEFORE the format label. IA's format labels lie
@@ -2235,6 +2407,10 @@ function showPlayerNotice(epItem) {
     if (it && it.liveChannel) { window.open('https://www.youtube.com/channel/' + encodeURIComponent(it.liveChannel) + '/live', '_blank', 'noopener'); return; }
     const url = (P.candidates[P.candIdx] && P.candidates[P.candIdx].url) || (epItem && epItem.videoUrl) || '';
     if (url && isAllowedVideoUrl(url)) window.open(url, '_blank', 'noopener');
+    // v74: seeds carry no videoUrl, so with no candidates this link was
+    // dead (it opened nothing). Fall back to the item's Archive page,
+    // where the file itself is always reachable.
+    else if (it && it.iaId) window.open('https://archive.org/details/' + encodeURIComponent(it.iaId), '_blank', 'noopener');
   };
   } catch (e) {} // v68: notice is already visible; extras must never hide it
 }
@@ -3355,10 +3531,10 @@ function bindEvents() {
   $('#searchInput').addEventListener('input', debounce(ev => {
     S.query = ev.target.value.trim(); S.gridShown = 24;
     if (S.tab === 'archive') { S.iaItems = []; S.iaPage = 0; S.iaDone = false; S.iaQuery = S.query; loadIaPage(1, S.query); }
-    else if (S.tab === 'adult') { S.adultItems = []; S.adultPage = 0; S.adultDone = false; S.adultQuery = S.query; loadAdultPage(1, S.query); }
+    else if (S.tab === 'adult') { S.adultItems = []; S.adultPage = 0; S.adultDone = false; S.adultQuery = S.query; const g = $('#grid'); if (g) g.textContent = ''; const ge = $('#gridEmpty'); if (ge) ge.hidden = true; loadAdultPage(1, S.query); }
     else { renderGrid(); if (S.query.length >= 2) renderSearchIa(); }
   }, 350));
-  $('#searchClear').addEventListener('click', () => { $('#searchInput').value = ''; S.query = ''; if (S.tab === 'adult') { S.adultItems = []; S.adultPage = 0; S.adultDone = false; S.adultQuery = ''; loadAdultPage(1, ''); } else renderGrid(); });
+  $('#searchClear').addEventListener('click', () => { $('#searchInput').value = ''; S.query = ''; if (S.tab === 'adult') { S.adultItems = []; S.adultPage = 0; S.adultDone = false; S.adultQuery = ''; const g = $('#grid'); if (g) g.textContent = ''; loadAdultPage(1, ''); } else renderGrid(); });
   $('#loadMore').addEventListener('click', () => {
     if (S.tab === 'archive') { if (!S.iaDone) loadIaPage(S.iaPage + 1, S.iaQuery); }
     else if (S.tab === 'adult') { if (!S.adultDone) loadAdultPage(S.adultPage + 1, S.adultQuery); }
