@@ -837,7 +837,7 @@ const LIVE_CHANNELS = [
   { name: 'Gazi TV (GTV)', nameBn: 'গাজী টিভি', cat: 'bd', youtubeId: '1j-JNE4I1Do', liveChannel: 'UCjIi0uZg4h5Ar8gvLDTrGwA' },
   { name: 'EKHON TV', nameBn: 'এখন টিভি', cat: 'bd', youtubeId: 'VfTpNyBbvEQ', liveChannel: 'UCWVqdPTigfQ-cSNwG7O9MeA' },
   { name: 'NTV', nameBn: 'এনটিভি', cat: 'bd', youtubeId: 'bzkwxuW8Z4k', liveChannel: 'UC0V3IJCnr6ZNjB9t_GLhFFA' },
-  { name: 'RTV', nameBn: 'আরটিভি', cat: 'bd', youtubeId: '5hN3Y1bje-c', liveChannel: 'UCR0hSGudjeZfnGL3uodU9Sw' },
+  { name: 'RTV', nameBn: 'আরটিভি', cat: 'bd', youtubeId: 'QPznOv9g7fM', liveChannel: 'UCR0hSGudjeZfnGL3uodU9Sw' },
   // v33: SA TV + T Sports promoted from link-outs — both live right
   // now (oEmbed official author + isLive:true, 2026-12-03); Gaan Bangla
   // TV also live now (6th anniversary celebration, author
@@ -860,8 +860,8 @@ const LIVE_CHANNELS = [
   // "News18 Bangla", isLive:true, play OK, started 2026-12-06T06:18:06Z,
   // max 1080p, embedding allowed.
   { name: 'News18 Bangla', nameBn: 'নিউজ১৮ বাংলা', cat: 'bd', youtubeId: 'XB_SUNOaG6o', liveChannel: 'UCbf0XHULBkTfv2hBjaaDw9Q' },
-  { name: 'Zee 24 Ghanta', nameBn: 'জি ২৪ ঘণ্টা', cat: 'bd', youtubeId: 'glvnjvBMiaU', liveChannel: 'UCdF5Q5QVbYstYrTfpgUl0ZA' },
-  { name: 'Republic Bangla', nameBn: 'রিপাবলিক বাংলা', cat: 'bd', youtubeId: 'e4x-aCcpIqM', liveChannel: 'UCajVjEHDoVn_AHsunUZz_EQ' },
+  { name: 'Zee 24 Ghanta', nameBn: 'জি ২৪ ঘণ্টা', cat: 'bd', youtubeId: 'cipmZ94qwT0', liveChannel: 'UCdF5Q5QVbYstYrTfpgUl0ZA' },
+  { name: 'Republic Bangla', nameBn: 'রিপাবলিক বাংলা', cat: 'bd', youtubeId: 'q13kaOjgdeE', liveChannel: 'UCajVjEHDoVn_AHsunUZz_EQ' },
   // v42: +4 Bangladeshi channels promoted from link-outs (verified
   // 2026-12-05 16:19 sweep: oEmbed official author + isLive:true +
   // play OK + embedding allowed). BTV 1080p (started 2026-12-05T09:41Z);
@@ -870,7 +870,7 @@ const LIVE_CHANNELS = [
   // ("will begin in a few moments", /live still points at the same ID)
   // — kept, no verified music replacement found (9XM, Coke Studio,
   // T-Series all have no live right now); re-check every hour.
-  { name: 'BTV', nameBn: 'বিটিভি', cat: 'bd', youtubeId: 'PNyOCLX3MCc', liveChannel: 'UClzwimpLoZu9us9MwalLbtA' },
+  { name: 'BTV', nameBn: 'বিটিভি', cat: 'bd', youtubeId: '-KukqmK0JS0', liveChannel: 'UClzwimpLoZu9us9MwalLbtA' },
   { name: 'My TV', nameBn: 'মাই টিভি', cat: 'bd', youtubeId: 'cHj_sx4o69g', liveChannel: 'UC9zgYOQB6zkleAQjW53DLeQ' },
   { name: 'Asian TV', nameBn: 'এশিয়ান টিভি', cat: 'bd', youtubeId: 'lk7hc_WSKNI', liveChannel: 'UClVZ6GRSWj2oEUQQCW_xdaw' },
   { name: 'Nagorik TV', nameBn: 'নাগরিক টিভি', cat: 'bd', youtubeId: 'hxEFuUX6oHw', liveChannel: 'UCig6MgICx3g8p3IHZM45oEA' },
@@ -900,7 +900,7 @@ const LIVE_CHANNELS = [
   { name: 'BanglaVision', nameBn: 'বাংলাভিশন', cat: 'bd', liveChannel: 'UCAIEufoszs1J38-pKECORRg' },
   { name: 'Ekushey TV', nameBn: 'একুশে টিভি', cat: 'bd', hlsUrl: 'https://ekusheyserver.com/etvlivesn.m3u8' },
   { name: 'ARY Digital', nameBn: 'এআরওয়াই ডিজিটাল', cat: 'pk', youtubeId: '1k5dM9-_DyA', liveChannel: 'UC4JCksJF76g_MdzPVBJoC3Q' },
-  { name: 'ARY News', nameBn: 'এআরওয়াই নিউজ', cat: 'pk', youtubeId: 'anwnMxx47II', liveChannel: 'UCMmpLL2ucRHAXbNHiCPyIyg' },
+  { name: 'ARY News', nameBn: 'এআরওয়াই নিউজ', cat: 'pk', youtubeId: 'fNWJbGR-jF4', liveChannel: 'UCMmpLL2ucRHAXbNHiCPyIyg' },
   // v30: Geo News ID refreshed — old O3DPVlynUM0 is dead ("This live stream
   // recording is not available"); new t3fvgmDDmdc verified 2026-12-03:
   // oEmbed author "Geo News", isLive:true, started 2026-06-23, one
@@ -916,11 +916,11 @@ const LIVE_CHANNELS = [
   // v30: PTV News — verified 2026-12-03: oEmbed author "PTV News",
   // isLive:true, started 2026-11-15, one unbroken run (~438h), max 720p.
   { name: 'PTV News', nameBn: 'পিটিভি নিউজ', cat: 'pk', youtubeId: '1VoA0qpXwTM', liveChannel: 'UC5RvV_LtR1dxPCVFGw6dxXA' },
-  { name: 'Aaj Tak', nameBn: 'আজ তক', cat: 'in', youtubeId: 'X8i_ADeFn_k', liveChannel: 'UCt4t-jeY85JegMlZ-E5UWtA' },
+  { name: 'Aaj Tak', nameBn: 'আজ তক', cat: 'in', youtubeId: '4cymy5yrwEs', liveChannel: 'UCt4t-jeY85JegMlZ-E5UWtA' },
   { name: 'Al Jazeera English', nameBn: 'আল জাজিরা ইংলিশ', cat: 'intl', youtubeId: 'gCNeDWCI0vo', liveChannel: 'UCNye-wNBqNL5ZzHSJj3l8Bg' },
   { name: 'DW News', nameBn: 'ডিডব্লিউ নিউজ', cat: 'intl', youtubeId: 'LuKwFajn37U', liveChannel: 'UCknLrEdhRCp1aegoMqRaCZg' },
   { name: 'TRT World', nameBn: 'টিআরটি ওয়ার্ল্ড', cat: 'intl', youtubeId: 'inJSphFFhaw', liveChannel: 'UC7fWeaHhqgM4Ry-RMpM2YYw' },
-  { name: 'Sky News', nameBn: 'স্কাই নিউজ', cat: 'intl', youtubeId: 'h3O68VWGVV8', liveChannel: 'UCoMdktPbSTixAyNGwb-UYkQ' },
+  { name: 'Sky News', nameBn: 'স্কাই নিউজ', cat: 'intl', youtubeId: 'zfclEl6Ri_0', liveChannel: 'UCoMdktPbSTixAyNGwb-UYkQ' },
   { name: 'ABC News Australia', nameBn: 'এবিসি নিউজ অস্ট্রেলিয়া', cat: 'intl', youtubeId: 'vOTiJkg1voo', liveChannel: 'UCVgO39Bk5sMo66-6o6Spn6Q' },
   // v32: back as a channel-embed — ABC News US rotates a new live ID
   // daily, so no stored video ID can stay valid; the channel-embed
@@ -963,7 +963,7 @@ const LIVE_CHANNELS = [
   // 2024-04-27T09:53Z (~2.5 years). Max quality 1080p. UK talk/news,
   // liveChannel so the embed follows the current live.
   { name: 'TalkTV', nameBn: 'টকটিভি', cat: 'intl', youtubeId: 'DFYaNjzI1aI', liveChannel: 'UCm0yTweyAa0PwEIp0l3N_gA' },
-  { name: 'Euronews English', nameBn: 'ইউরোনিউজ ইংলিশ', cat: 'intl', youtubeId: 'Xj13F9cOkVI', liveChannel: 'UCSrZ3UV4jOidv8ppoVuvW9Q' },
+  { name: 'Euronews English', nameBn: 'ইউরোনিউজ ইংলিশ', cat: 'intl', youtubeId: 'pykpO5kQJ98', liveChannel: 'UCSrZ3UV4jOidv8ppoVuvW9Q' },
   { name: 'NHK WORLD-JAPAN', nameBn: 'এনএইচকে ওয়ার্ল্ড-জাপান', cat: 'intl', youtubeId: 'IimtbuqYIE8', liveChannel: 'UCSPEjw8F2nQDtmUKPFNF7_A' },
   { name: 'CNA', nameBn: 'সিএনএ', cat: 'intl', youtubeId: '-PWMxjBgr0k', liveChannel: 'UC83jt4dlz1Gjl58fzQrrKZg' },
   { name: 'FRANCE 24 English', nameBn: 'ফ্রান্স ২৪ ইংলিশ', cat: 'intl', youtubeId: 'HvZt-nh9sGg', liveChannel: 'UCQfwfsi5VrQ8yKZ-UWmAEFg' },
@@ -981,7 +981,7 @@ const LIVE_CHANNELS = [
   // live video. Deleted per the user's rule.
   { name: 'Bloomberg TV', nameBn: 'ব্লুমবার্গ টিভি', cat: 'intl', youtubeId: 'QB5BNdBFujE', liveChannel: 'UCIALMKvObZNtJ6AmdCLP7Lg' },
   { name: 'CGTN', nameBn: 'সিজিটিএন', cat: 'intl', youtubeId: '0i7n3r01L2U', liveChannel: 'UCgrNz-aDmcr2uuto8_DL2jg' },
-  { name: 'CGTN Europe', nameBn: 'সিজিটিএন ইউরোপ', cat: 'intl', youtubeId: 'YSQ9nx0BYNM', liveChannel: 'UCj0TppyxzQWm9JbMg3CP8Rg' },
+  { name: 'CGTN Europe', nameBn: 'সিজিটিএন ইউরোপ', cat: 'intl', youtubeId: '8aw1QnkbgRU', liveChannel: 'UCj0TppyxzQWm9JbMg3CP8Rg' },
   { name: 'Sky News Arabia', nameBn: 'স্কাই নিউজ আরবিয়া', cat: 'intl', youtubeId: 'ppgTP8xQQsM', liveChannel: 'UCIJXOvggjKtCagMfxvcCzAA' },
   { name: 'Africanews', nameBn: 'আফ্রিকানিউজ', cat: 'intl', youtubeId: 'NQjabLGdP5g', liveChannel: 'UC1_E8NeF5QHY2dtdLRBCCLA' },
   // v53: CNN Headlines REMOVED (user-approved 2026-12-05 22:10 — the 22:00
@@ -1036,8 +1036,8 @@ const LIVE_CHANNELS = [
   // "Republic World", isLive:true, play OK, started 2026-12-06T05:22:45Z,
   // max 480p, embedding allowed.
   { name: 'Republic TV', nameBn: 'রিপাবলিক টিভি', cat: 'in', youtubeId: 'giTvfpbaWm8', liveChannel: 'UCwqusr8YDwM-3mEYTDeJHzw' },
-  { name: 'ABP News', nameBn: 'এবিপি নিউজ', cat: 'in', youtubeId: 'zKDMRmtIdyg', liveChannel: 'UCRWFSbif-RFENbBrSiez1DA' },
-  { name: 'Times Now', nameBn: 'টাইমস নাউ', cat: 'in', youtubeId: 'XIH-emrqKc8', liveChannel: 'UC6RJ7-PaXg6TIH2BzZfTV7w' },
+  { name: 'ABP News', nameBn: 'এবিপি নিউজ', cat: 'in', youtubeId: 'JZjgdpZji3E', liveChannel: 'UCRWFSbif-RFENbBrSiez1DA' },
+  { name: 'Times Now', nameBn: 'টাইমস নাউ', cat: 'in', youtubeId: 'ig2GU9JybfY', liveChannel: 'UC6RJ7-PaXg6TIH2BzZfTV7w' },
   // v39: +4 Indian 24/7 news channels (verified 2026-12-05 00:19 sweep:
   // oEmbed official author + isLive:true + play OK + embedding allowed).
   // DD News: one unbroken run since 2026-04-17, "24x7 News Channel",
@@ -1045,9 +1045,9 @@ const LIVE_CHANNELS = [
   // 1080p (started 2026-12-04, topic-titled rolling live — same pattern
   // as the v33 Aaj Tak/Republic additions, still live on re-check).
   { name: 'DD News', nameBn: 'ডিডি নিউজ', cat: 'in', youtubeId: 'qD6GkaU2lD0', liveChannel: 'UCKwucPzHZ7zCUIf7If-Wo1g' },
-  { name: 'Zee News', nameBn: 'জি নিউজ', cat: 'in', youtubeId: 'NseEwo4N3fQ', liveChannel: 'UCIvaYmXn910QMdemBG3v1pQ' },
-  { name: 'India TV', nameBn: 'ইন্ডিয়া টিভি', cat: 'in', youtubeId: 'MOLoMRGLY9M', liveChannel: 'UCttspZesZIDEwwpVIgoZtWQ' },
-  { name: 'NDTV India', nameBn: 'এনডিটিভি ইন্ডিয়া', cat: 'in', youtubeId: 'ZUW8RXs5Lio', liveChannel: 'UC9CYT9gSNLevX5ey2_6CK0Q' },
+  { name: 'Zee News', nameBn: 'জি নিউজ', cat: 'in', youtubeId: 'flH9KDmEDRo', liveChannel: 'UCIvaYmXn910QMdemBG3v1pQ' },
+  { name: 'India TV', nameBn: 'ইন্ডিয়া টিভি', cat: 'in', youtubeId: 'k7HbmrLPARU', liveChannel: 'UCttspZesZIDEwwpVIgoZtWQ' },
+  { name: 'NDTV India', nameBn: 'এনডিটিভি ইন্ডিয়া', cat: 'in', youtubeId: 'sCmEXRCmVRA', liveChannel: 'UC9CYT9gSNLevX5ey2_6CK0Q' },
   // v47: +5 Indian 24/7 news channels (verified 2026-12-05 19:19 sweep:
   // oEmbed official author + isLive:true + play OK + embedding allowed;
   // same topic-titled rolling-live pattern as the v33/v39 Indian
@@ -1056,11 +1056,11 @@ const LIVE_CHANNELS = [
   // Republic Bharat 1080p (started 2026-12-05T13:24Z); CNN-News18 1080p
   // (13:06Z); News18 India 1080p (13:15Z); Mirror Now 1080p (12:18Z);
   // Zee Business 720p (13:24Z).
-  { name: 'Republic Bharat', nameBn: 'রিপাবলিক ভারত', cat: 'in', youtubeId: 'av_r4lKk48A', liveChannel: 'UC7wXt18f2iA3EDXeqAVuKng' },
+  { name: 'Republic Bharat', nameBn: 'রিপাবলিক ভারত', cat: 'in', youtubeId: 'OnpyDmYRvH0', liveChannel: 'UC7wXt18f2iA3EDXeqAVuKng' },
   { name: 'CNN-News18', nameBn: 'সিএনএন-নিউজ১৮', cat: 'in', youtubeId: 'yFsc97VEzRc', liveChannel: 'UCef1-8eOpJgud7szVPlZQAQ' },
-  { name: 'News18 India', nameBn: 'নিউজ১৮ ইন্ডিয়া', cat: 'in', youtubeId: 'DTI9avotWKw', liveChannel: 'UCPP3etACgdUWvizcES1dJ8Q' },
-  { name: 'Mirror Now', nameBn: 'মিরর নাউ', cat: 'in', youtubeId: 'faLC7mjoLf0', liveChannel: 'UCWCEYVwSqr7Epo6sSCfUgiw' },
-  { name: 'Zee Business', nameBn: 'জি বিজনেস', cat: 'in', youtubeId: 'wTnq9Bkyvxc', liveChannel: 'UCkXopQ3ubd-rnXnStZqCl2w' },
+  { name: 'News18 India', nameBn: 'নিউজ১৮ ইন্ডিয়া', cat: 'in', youtubeId: 'Jp2wzxQh8gQ', liveChannel: 'UCPP3etACgdUWvizcES1dJ8Q' },
+  { name: 'Mirror Now', nameBn: 'মিরর নাউ', cat: 'in', youtubeId: 'dJBO84Z59AE', liveChannel: 'UCWCEYVwSqr7Epo6sSCfUgiw' },
+  { name: 'Zee Business', nameBn: 'জি বিজনেস', cat: 'in', youtubeId: 'BcInLZtIFCg', liveChannel: 'UCkXopQ3ubd-rnXnStZqCl2w' },
   // v59: News Nation — verified 2026-12-06 07:45 sweep: oEmbed author
   // "News Nation", isLiveNow:true, play OK, title "RJD Cross Voting
   // Row Updates: Lalu Yadav Family…", one unbroken run since
@@ -1068,7 +1068,7 @@ const LIVE_CHANNELS = [
   // embedding allowed. Rolling Hindi news live, same pattern as the
   // v33/v39 Indian additions — liveChannel so the embed follows the
   // channel's current live when the ID rotates.
-  { name: 'News Nation', nameBn: 'নিউজ নেশন', cat: 'in', youtubeId: 'bbmt2bsHvrQ', liveChannel: 'UCsNdeLwEZf86swPD3qJJ7Dw' },
+  { name: 'News Nation', nameBn: 'নিউজ নেশন', cat: 'in', youtubeId: 'xdIBHVD43cg', liveChannel: 'UCsNdeLwEZf86swPD3qJJ7Dw' },
   // v53: TV9 Bangla + ABP Ananda — verified 2026-12-05 22:00 sweep
   // (re-verified from 21:45 queue): TV9 oEmbed "TV9 Bangla", 1080p,
   // unbroken since 2025-08-14; ABP oEmbed "ABP ANANDA", 1080p,
@@ -1093,8 +1093,8 @@ const LIVE_CHANNELS = [
   // playable live recording g_nGvrIEGJ4 (oEmbed "24 News HD", 1080p,
   // embedding allowed, ended 2026-12-05T13:41Z). liveChannel embed is
   // primary; the fixed ID is only the fallback.
-  { name: '24 News HD', nameBn: '২৪ নিউজ এইচডি', cat: 'pk', youtubeId: 'g_nGvrIEGJ4', liveChannel: 'UCcmpeVbSSQlZRvHfdC-CRwg' },
-  { name: 'Neo News', nameBn: 'নিও নিউজ', cat: 'pk', youtubeId: 'LZBG8yBgdts', liveChannel: 'UCVFRuO5SJ45-pu8PMLKzS2Q' },
+  { name: '24 News HD', nameBn: '২৪ নিউজ এইচডি', cat: 'pk', youtubeId: '_dKZtT4PD2I', liveChannel: 'UCcmpeVbSSQlZRvHfdC-CRwg' },
+  { name: 'Neo News', nameBn: 'নিও নিউজ', cat: 'pk', youtubeId: 'r17QuTy4mtk', liveChannel: 'UCVFRuO5SJ45-pu8PMLKzS2Q' },
   // v33: Express Entertainment, Zee TV + Sony SAB DELETED — no live
   // stream in months (Express last live 2026-04-13, Zee TV 2024-08-26,
   // Sony SAB 2025-02-24 — a 2.5-minute test). The channel-embed only
