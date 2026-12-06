@@ -782,7 +782,11 @@ const LIVE_CHANNELS = [
   // 2026-11-27 ("This live stream recording is not available"); new
   // tPWPljvolnM verified: oEmbed author "DBC NEWS", isLive:true,
   // play OK, started 2026-12-04T02:17Z, max 1080p, embedding allowed.
-  { name: 'DBC News', nameBn: 'ডিবিসি নিউজ', cat: 'bd', youtubeId: 'tPWPljvolnM', liveChannel: 'UCUvXoiDEKI8VZJrr58g4VAw' },
+  // v62: ID refreshed 2026-12-06 12:15 sweep — old tPWPljvolnM ended
+  // 2026-12-06T02:08Z (UNPLAYABLE); new BzclvFDuLww verified: oEmbed
+  // author "DBC NEWS", isLive:true, play OK, started 2026-12-06T03:11:55Z,
+  // max 1080p, embedding allowed.
+  { name: 'DBC News', nameBn: 'ডিবিসি নিউজ', cat: 'bd', youtubeId: 'BzclvFDuLww', liveChannel: 'UCUvXoiDEKI8VZJrr58g4VAw' },
   { name: 'ATN News', nameBn: 'এটিএন নিউজ', cat: 'bd', youtubeId: '5r1dyMd9XFE', liveChannel: 'UC9Rgo0CrNyd7OWliLekqqGA' },
   { name: 'News24', nameBn: 'নিউজ ২৪', cat: 'bd', youtubeId: 'Cd9UTKYlTjY', liveChannel: 'UCb2O5Uo4a26CdTE7_2QA-jA' },
   { name: 'Channel i', nameBn: 'চ্যানেল আই', cat: 'bd', youtubeId: 'XaFxLJiBpP8', liveChannel: 'UCA9CI-VL_LzlIROr2_n4iqA' },
@@ -817,7 +821,11 @@ const LIVE_CHANNELS = [
   // 'bd' — Bengali-language news for a Bangladeshi audience. News18
   // Bangla 1080p (started 2026-12-04T16:12Z); Zee 24 Ghanta 720p
   // (2026-12-04T17:50Z); Republic Bangla 1080p (2026-12-04T14:28Z).
-  { name: 'News18 Bangla', nameBn: 'নিউজ১৮ বাংলা', cat: 'bd', youtubeId: 'VUADZQO9RnA', liveChannel: 'UCbf0XHULBkTfv2hBjaaDw9Q' },
+  // v62: ID refreshed 2026-12-06 12:15 sweep — old VUADZQO9RnA ended
+  // 2026-12-05T02:35Z; new XB_SUNOaG6o verified: oEmbed author
+  // "News18 Bangla", isLive:true, play OK, started 2026-12-06T06:18:06Z,
+  // max 1080p, embedding allowed.
+  { name: 'News18 Bangla', nameBn: 'নিউজ১৮ বাংলা', cat: 'bd', youtubeId: 'XB_SUNOaG6o', liveChannel: 'UCbf0XHULBkTfv2hBjaaDw9Q' },
   { name: 'Zee 24 Ghanta', nameBn: 'জি ২৪ ঘণ্টা', cat: 'bd', youtubeId: 'glvnjvBMiaU', liveChannel: 'UCdF5Q5QVbYstYrTfpgUl0ZA' },
   { name: 'Republic Bangla', nameBn: 'রিপাবলিক বাংলা', cat: 'bd', youtubeId: 'e4x-aCcpIqM', liveChannel: 'UCajVjEHDoVn_AHsunUZz_EQ' },
   // v42: +4 Bangladeshi channels promoted from link-outs (verified
@@ -883,7 +891,11 @@ const LIVE_CHANNELS = [
   // v32: back as a channel-embed — ABC News US rotates a new live ID
   // daily, so no stored video ID can stay valid; the channel-embed
   // always serves the current live. Verified from @ABCNews.
-  { name: 'ABC News Live', nameBn: 'এবিসি নিউজ লাইভ', cat: 'intl', youtubeId: 'mTfzYmGyvR4', liveChannel: 'UCBi2mrWuNuyYy4gbM6fU18Q' },
+  // v62: ID refreshed 2026-12-06 12:15 sweep — old mTfzYmGyvR4 ended
+  // 2026-12-03T18:52Z; new KQhNZQ_Uag8 verified: oEmbed author "ABC
+  // News", isLive:true, play OK, unbroken 24/7 run since 2026-10-24,
+  // max 720p, embedding allowed.
+  { name: 'ABC News Live', nameBn: 'এবিসি নিউজ লাইভ', cat: 'intl', youtubeId: 'KQhNZQ_Uag8', liveChannel: 'UCBi2mrWuNuyYy4gbM6fU18Q' },
   // v49: NBC News NOW — verified 2026-12-05 20:15 sweep (corrected
   // isLiveNow check): oEmbed author "NBC News", isLiveNow:true, play
   // OK, title "LIVE: NBC News NOW", started 2026-12-04T22:59Z
@@ -966,14 +978,30 @@ const LIVE_CHANNELS = [
   // ("This live stream recording is not available"); new zfKtf_dFhIE
   // verified: oEmbed author "India Today", isLive:true, play OK,
   // started 2026-12-05T11:25Z, max 720p, embedding allowed.
-  { name: 'India Today', nameBn: 'ইন্ডিয়া টুডে', cat: 'in', youtubeId: 'zfKtf_dFhIE', liveChannel: 'UCYPvAwZP8pZhSMW8qs7cVCw' },
+  // v62: ID refreshed 2026-12-06 12:15 sweep — old zfKtf_dFhIE ended
+  // 2026-12-05T15:48Z; new qzhs6NIrEOE verified: oEmbed author
+  // "India Today", isLive:true, play OK, started 2026-12-06T06:01:08Z,
+  // max 1080p, embedding allowed.
+  { name: 'India Today', nameBn: 'ইন্ডিয়া টুডে', cat: 'in', youtubeId: 'qzhs6NIrEOE', liveChannel: 'UCYPvAwZP8pZhSMW8qs7cVCw' },
   // v33: +5 Indian 24/7 news channels — all verified live 2026-12-03
   // (oEmbed official author + isLive:true, started today). They fill
   // the slots left by the deleted entertainment channels, so the list
   // grows instead of shrinking.
-  { name: 'WION', nameBn: 'উইয়ন', cat: 'in', youtubeId: 'SB_RkEi82ak', liveChannel: 'UC_gUM8rL-Lrg6O3adPW9K1g' },
-  { name: 'NDTV 24x7', nameBn: 'এনডিটিভি ২৪x৭', cat: 'in', youtubeId: 'fAYkoS_r81M', liveChannel: 'UCZFMm1mMw0F81Z37aaEzTUA' },
-  { name: 'Republic TV', nameBn: 'রিপাবলিক টিভি', cat: 'in', youtubeId: 'N8Rw749J99Y', liveChannel: 'UCwqusr8YDwM-3mEYTDeJHzw' },
+  // v62: ID refreshed 2026-12-06 12:15 sweep — old SB_RkEi82ak ended
+  // 2026-12-03T17:56Z; new z05TMSGLP_M verified: oEmbed author "WION",
+  // isLive:true, play OK, started 2026-12-06T02:55:28Z, max 720p,
+  // embedding allowed.
+  { name: 'WION', nameBn: 'উইয়ন', cat: 'in', youtubeId: 'z05TMSGLP_M', liveChannel: 'UC_gUM8rL-Lrg6O3adPW9K1g' },
+  // v62: ID refreshed 2026-12-06 12:15 sweep — old fAYkoS_r81M ended
+  // 2026-12-04T02:29Z; new k-I8VKB9DWc verified: oEmbed author "NDTV",
+  // isLive:true, play OK, started 2026-12-06T06:18:56Z, max 1080p,
+  // embedding allowed.
+  { name: 'NDTV 24x7', nameBn: 'এনডিটিভি ২৪x৭', cat: 'in', youtubeId: 'k-I8VKB9DWc', liveChannel: 'UCZFMm1mMw0F81Z37aaEzTUA' },
+  // v62: ID refreshed 2026-12-06 12:15 sweep — old N8Rw749J99Y ended
+  // 2026-12-04T03:40Z; new giTvfpbaWm8 verified: oEmbed author
+  // "Republic World", isLive:true, play OK, started 2026-12-06T05:22:45Z,
+  // max 480p, embedding allowed.
+  { name: 'Republic TV', nameBn: 'রিপাবলিক টিভি', cat: 'in', youtubeId: 'giTvfpbaWm8', liveChannel: 'UCwqusr8YDwM-3mEYTDeJHzw' },
   { name: 'ABP News', nameBn: 'এবিপি নিউজ', cat: 'in', youtubeId: 'zKDMRmtIdyg', liveChannel: 'UCRWFSbif-RFENbBrSiez1DA' },
   { name: 'Times Now', nameBn: 'টাইমস নাউ', cat: 'in', youtubeId: 'XIH-emrqKc8', liveChannel: 'UC6RJ7-PaXg6TIH2BzZfTV7w' },
   // v39: +4 Indian 24/7 news channels (verified 2026-12-05 00:19 sweep:
