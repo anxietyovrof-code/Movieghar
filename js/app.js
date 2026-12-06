@@ -1149,7 +1149,11 @@ const LIVE_CHANNELS = [
   // 2026-12-06T08:00Z; new O37aMHFStr4 verified: oEmbed author
   // "Bangladesh Television", isLiveNow:true, play OK, started
   // 2026-12-06T10:07:14Z, max 1080p, embedding allowed.
-  { name: 'BTV', nameBn: 'বিটিভি', cat: 'bd', youtubeId: 'O37aMHFStr4', liveChannel: 'UClzwimpLoZu9us9MwalLbtA' },
+  // v82: ID refreshed 2026-12-06 18:00 sweep — old O37aMHFStr4 ended
+  // 2026-12-06T11:02:16Z; new -pq-qx8PWUs verified: oEmbed author
+  // "Bangladesh Television", isLiveNow:true, play OK, started
+  // 2026-12-06T11:59:44Z, max 1080p, embedding allowed.
+  { name: 'BTV', nameBn: 'বিটিভি', cat: 'bd', youtubeId: '-pq-qx8PWUs', liveChannel: 'UClzwimpLoZu9us9MwalLbtA' },
   // v73: ID refreshed 2026-12-06 13:51 sweep — old cHj_sx4o69g ended
   // 2026-12-05T10:29Z; new LxlWX7UCfIc verified: oEmbed author
   // "mytv Bangladesh", isLive:true, play OK, started 2026-12-06T06:52:19Z,
@@ -1330,7 +1334,11 @@ const LIVE_CHANNELS = [
   // 2026-12-04T03:40Z; new giTvfpbaWm8 verified: oEmbed author
   // "Republic World", isLive:true, play OK, started 2026-12-06T05:22:45Z,
   // max 480p, embedding allowed.
-  { name: 'Republic TV', nameBn: 'রিপাবলিক টিভি', cat: 'in', youtubeId: 'bHVn5b4G7Qs', liveChannel: 'UCwqusr8YDwM-3mEYTDeJHzw' },
+  // v82: ID refreshed 2026-12-06 18:00 sweep — old bHVn5b4G7Qs ended
+  // 2026-12-06T11:17:32Z; new cP1m6iXtTjI verified: oEmbed author
+  // "Republic World", isLiveNow:true, play OK, started
+  // 2026-12-06T11:14:03Z, max 1080p, embedding allowed.
+  { name: 'Republic TV', nameBn: 'রিপাবলিক টিভি', cat: 'in', youtubeId: 'cP1m6iXtTjI', liveChannel: 'UCwqusr8YDwM-3mEYTDeJHzw' },
   // v73: ID refreshed 2026-12-06 13:51 sweep — old JZjGdpZji3E ended
   // 2026-12-06T07:10Z; new DQIvs2YaFTA verified: oEmbed author
   // "ABP NEWS", isLive:true, play OK, started 2026-12-06T07:50:01Z,
@@ -1371,7 +1379,11 @@ const LIVE_CHANNELS = [
   // Republic Bharat 1080p (started 2026-12-05T13:24Z); CNN-News18 1080p
   // (13:06Z); News18 India 1080p (13:15Z); Mirror Now 1080p (12:18Z);
   // Zee Business 720p (13:24Z).
-  { name: 'Republic Bharat', nameBn: 'রিপাবলিক ভারত', cat: 'in', youtubeId: 'OnpyDmYRvH0', liveChannel: 'UC7wXt18f2iA3EDXeqAVuKng' },
+  // v82: ID refreshed 2026-12-06 18:00 sweep — old OnpyDmYRvH0 ended
+  // 2026-12-06T11:17:18Z; new qYVKtjhAjyk verified: oEmbed author
+  // "Republic Bharat", isLiveNow:true, play OK, started
+  // 2026-12-06T11:44:29Z, max 720p, embedding allowed.
+  { name: 'Republic Bharat', nameBn: 'রিপাবলিক ভারত', cat: 'in', youtubeId: 'qYVKtjhAjyk', liveChannel: 'UC7wXt18f2iA3EDXeqAVuKng' },
   // v73: ID refreshed 2026-12-06 13:51 sweep — old yFsc97VEzRc ended
   // 2026-12-06T07:43Z and is now UNPLAYABLE ("This live stream recording
   // is not available"); new l3joQNRTASc verified: oEmbed author
