@@ -1098,7 +1098,10 @@ const LIVE_CHANNELS = [
   // isLive:true, no end, max 1080p). v32 converted it to a channel-embed.
   // v33: its live ended 2026-12-03 22:58 +06 (audit); the embed follows
   // the next live automatically — kept (daily live habit).
-  { name: 'Gazi TV (GTV)', nameBn: 'গাজী টিভি', cat: 'bd', youtubeId: '1j-JNE4I1Do', liveChannel: 'UCjIi0uZg4h5Ar8gvLDTrGwA' },
+  // v95: ID refreshed 2026-12-06 22:00 sweep — old 1j-JNE4I1Do ended;
+  // new zZGJJfHM6Go verified: /live top + oEmbed author "GTV News" +
+  // watch page isLive:true (x2 checks), "Timeline Bangladesh | Gtv Live".
+  { name: 'Gazi TV (GTV)', nameBn: 'গাজী টিভি', cat: 'bd', youtubeId: 'zZGJJfHM6Go', liveChannel: 'UCjIi0uZg4h5Ar8gvLDTrGwA' },
   { name: 'EKHON TV', nameBn: 'এখন টিভি', cat: 'bd', youtubeId: 'VfTpNyBbvEQ', liveChannel: 'UCWVqdPTigfQ-cSNwG7O9MeA' },
   { name: 'NTV', nameBn: 'এনটিভি', cat: 'bd', youtubeId: 'bzkwxuW8Z4k', liveChannel: 'UC0V3IJCnr6ZNjB9t_GLhFFA' },
   { name: 'RTV', nameBn: 'আরটিভি', cat: 'bd', youtubeId: 'QPznOv9g7fM', liveChannel: 'UCR0hSGudjeZfnGL3uodU9Sw' },
@@ -1167,13 +1170,12 @@ const LIVE_CHANNELS = [
   // 2026-12-06T12:13:06Z; new hP6nfey-laY verified: oEmbed author
   // "Bangladesh Television", isLiveNow:true, play OK, started
   // 2026-12-06T13:59:32Z, max 1080p, embedding allowed.
-  // v93: BTV's live is DEAD right now (verified 2026-12-06: its /live
-  // page has no live stream and the stored ID's live ended) — noLive
-  // keeps the card honest ("● ভিডিও", not "● LIVE") for every visitor,
-  // including fresh ones with no 3h memory. Clear this flag when a
-  // sweep verifies BTV live again; playing live again also clears it
-  // on that device (see markLiveAgain).
-  { name: 'BTV', nameBn: 'বিটিভি', cat: 'bd', youtubeId: 'hP6nfey-laY', liveChannel: 'UClzwimpLoZu9us9MwalLbtA', noLive: true },
+  // v95: BTV live AGAIN — ID refreshed 2026-12-06 22:00 sweep: old
+  // hP6nfey-laY ended; new pQRInnSvMIQ verified: oEmbed author
+  // "Bangladesh Television", isLive:true, started 2026-12-06T15:59:29Z,
+  // max 1080p, title "রাত১০টার সংবাদ". noLive flag cleared per v93
+  // note ("clear this flag when a sweep verifies BTV live again").
+  { name: 'BTV', nameBn: 'বিটিভি', cat: 'bd', youtubeId: 'pQRInnSvMIQ', liveChannel: 'UClzwimpLoZu9us9MwalLbtA' },
   // v73: ID refreshed 2026-12-06 13:51 sweep — old cHj_sx4o69g ended
   // 2026-12-05T10:29Z; new LxlWX7UCfIc verified: oEmbed author
   // "mytv Bangladesh", isLive:true, play OK, started 2026-12-06T06:52:19Z,
@@ -2003,7 +2005,7 @@ function setTab(tab) {
    all: the only failure UI is #playerNotice, a small bar in normal
    flow BELOW the video area (it can never cover the video), shown only
    after a genuine playback failure. */
-const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, candFor: null, resetting: false, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0, openFallbackTimer: null, openAt: null, stuckNotified: false, stuckWatch: null, loadError: false, ytWatchdog: null, ytDeadline: 0, ytPlaylistGraceUntil: 0, ytConfirmed: false, ytOnError: null, ytShiftMsg: false, ytRetried: false, ytFrameReady: false, noticeAutoTimer: null, noticeAutoForOpen: 0 };
+const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, candFor: null, resetting: false, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0, openFallbackTimer: null, openAt: null, stuckNotified: false, stuckWatch: null, loadError: false, ytWatchdog: null, ytDeadline: 0, ytPlaylistGraceUntil: 0, ytConfirmed: false, ytOnError: null, ytShiftMsg: false, ytRetried: false, ytFrameReady: false, noticeAutoTimer: null, noticeAutoForOpen: 0, noticeAutoCount: 0 };
 const video = () => $('#playerVideo');
 function destroyHls() { if (P.hls) { try { P.hls.destroy(); } catch (e) {} P.hls = null; } }
 /* v23: hls.js (624KB) is no longer parsed on every visit — it loads on
@@ -2195,7 +2197,7 @@ async function openPlayer(item, opts) {
   // sets ytSurfing before switching, openPlayer consumes it here.
   // v92: the auto-retry budget (ytRetried) also resets only on direct
   // taps — surf hops never retry, they ARE the moving-on step.
-  if (!P.ytSurfing) { P.ytSurfHops = 0; P.ytRetried = false; }
+  if (!P.ytSurfing) { P.ytSurfHops = 0; P.ytRetried = false; P.noticeAutoCount = 0; }
   P.ytSurfing = false;
   const epItem = currentEpItem();
   // v63: warm the other 18+ seeds in the background, so the NEXT tap is a
@@ -2415,7 +2417,18 @@ function playYoutube(epItem) {
           const st = player.getPlayerState();
           if (st === 1) { // PLAYING — visible motion (ad or content)
             P.ytConfirmed = true;
-            if (P.liveList && (mode === 'channel' || mode === 'video')) { clearNotLive(epItem.liveChannel); markLiveAgain(epItem.liveChannel); }
+            if (P.liveList && (mode === 'channel' || mode === 'video')) {
+              // v94 — only a PROVEN live stream clears the not-live
+              // mark. The old code marked live-again on ANY playing
+              // state, so a pre-roll ad (finite duration) on a dead-live
+              // channel flipped its card back to ● LIVE even though the
+              // live itself never played. A live stream reports
+              // duration 0 (or Infinity); recordings and ads report a
+              // finite duration. The player is PLAYING here, so its
+              // metadata is loaded and the duration is meaningful. If
+              // the duration cannot be read, do not guess.
+              try { const d = player.getDuration ? player.getDuration() : -1; if (d === 0 || d === Infinity) { clearNotLive(epItem.liveChannel); markLiveAgain(epItem.liveChannel); } } catch (e) {}
+            }
             clearInterval(P.ytWatchdog); P.ytWatchdog = null; return;
           }
         } catch (e) { /* state unreadable — keep waiting for the deadline */ }
@@ -2736,15 +2749,26 @@ function showPlayerNotice(epItem) {
   // dead channel can never loop the notice for ever.
   try {
     const it0 = epItem || currentEpItem();
-    if (P.liveList && it0 && (it0.youtubeId || it0.liveChannel) && P.noticeAutoForOpen !== P.openSeq) {
+    // v94 — the notice timer is RE-ARMABLE (up to 3 auto-retries per
+    // player open). v93 armed it once per open, so when the timer's own
+    // retry chain landed on the notice again — a 3-channel category
+    // (Kids) exhausts its surf hops in 2 hops, and any post-notice
+    // playYoutube (e.g. a late ENDED event) eats the timer via
+    // hideNotice() — the notice became a permanent dead end with no
+    // timer left. Each re-arm is a fresh attempt: the retry chain gets
+    // its full auto-retry budget back (ytRetried reset in the callback)
+    // and the surf hops reset, so a dead channel keeps moving instead
+    // of stranding. After the cap the notice stays with manual Retry.
+    if (P.liveList && it0 && (it0.youtubeId || it0.liveChannel) && (P.noticeAutoCount || 0) < 3) {
       P.noticeAutoForOpen = P.openSeq;
+      P.noticeAutoCount = (P.noticeAutoCount || 0) + 1;
       clearTimeout(P.noticeAutoTimer);
       P.noticeAutoTimer = setTimeout(() => {
         P.noticeAutoTimer = null;
         try {
           if ($('#playerModal').hidden || $('#playerNotice').hidden) return;
           if (P.openSeq !== P.noticeAutoForOpen) return;
-          hideNotice(); P.retried = false; P.ytFellBack = false; P.ytPlaylistTried = false; P.ytVideoTried = false; P.ytSurfHops = 0; P.ytReloadedOnce = false;
+          hideNotice(); P.retried = false; P.ytFellBack = false; P.ytPlaylistTried = false; P.ytVideoTried = false; P.ytSurfHops = 0; P.ytReloadedOnce = false; P.ytRetried = false; // v94: the timer's retry gets a full chain + auto-retry budget again — without this the retry went straight to surf/notice
           const it = currentEpItem();
           if (it && (it.youtubeId || it.liveChannel)) { toast(t('retrying')); playYoutube(it); }
         } catch (e) {}
