@@ -529,6 +529,40 @@ function renderAdultGrid() {
   $('#loadMore').textContent = t('loadMore');
   $('#loadMore').style.display = S.adultDone ? 'none' : '';
   renderSyncPill();
+  // v63: warm the seeds' candidates now, while the folder is open — the
+  // 2nd/3rd tap is then a cache hit instead of a fresh metadata fetch
+  // (see prewarmIaCandidates).
+  prewarmIaCandidates(ADULT_SEED.map(s => s.iaId));
+}
+/* v63: bound any await that must not spin for ever — a Promise.race
+   against a wall-clock timeout. Used for the candidate resolve: the v61
+   tap-test proved the resolve can hang past 90s once a video has played
+   in the session, and nothing in the player can recover from that state
+   (no watchdog runs before loadCandidate, no notice ever appears).
+   A late resolve still lands in iaCandCache, so a Retry right after is
+   then a cache hit and instant. */
+/* v63: PRE-WARM the IA candidates for the 18+ seeds while the folder is
+   open — a title plays fine when it is the FIRST in a session, but the
+   2nd/3rd title's metadata fetch never settles once a video has played
+   (the player then spins for ever). The metadata endpoint itself is
+   fast (~0.5s from a normal network, verified by curl), so the stall is
+   session state after playback, not the server. Warming the cache
+   BEFORE any video plays means the 2nd/3rd open is a cache hit — no
+   fetch at all, nothing to stall. Fire-and-forget: failures are
+   swallowed, the normal resolve still runs on tap. */
+const iaCandWarming = new Set();
+function prewarmIaCandidates(iaIds) {
+  if (!iaIds || !iaIds.length) return;
+  for (const id of iaIds) {
+    if (!id || iaCandCache.has(id) || iaCandWarming.has(id)) continue;
+    iaCandWarming.add(id);
+    resolveIaCandidates(id).catch(() => {}).finally(() => iaCandWarming.delete(id));
+  }
+}
+function withTimeout(promise, ms, label) {
+  let id;
+  const t = new Promise((_, rej) => { id = setTimeout(() => rej(new Error(label || 'timeout')), ms); });
+  return Promise.race([promise, t]).finally(() => clearTimeout(id));
 }
 /* Resolve the smallest playable MP4 for an IA item (512kb derivative first). */
 // v57: cache resolved IA candidates per item for the session — the metadata
@@ -1611,6 +1645,9 @@ async function openPlayer(item, opts) {
   // sets ytSurfing before switching, openPlayer consumes it here.
   if (!P.ytSurfing) P.ytSurfHops = 0; P.ytSurfing = false;
   const epItem = currentEpItem();
+  // v63: warm the other 18+ seeds in the background, so the NEXT tap is a
+  // cache hit even if this title was opened without visiting the grid.
+  if (epItem.iaId) prewarmIaCandidates(ADULT_SEED.map(s => s.iaId).filter(id => id && id !== epItem.iaId));
   // Channel videos (v32): for live channels, a videos button in the top
   // bar opens the channel's YouTube videos page — so the user can watch
   // everything on the channel even when it is not live right now.
@@ -1638,7 +1675,10 @@ async function openPlayer(item, opts) {
   // v57: never show a previous title's quality/size — reset before resolving.
   $('#ctrlQuality').textContent = 'Auto';
   try {
-    const cands = await resolveCandidates(epItem);
+    // v63: the resolve must never spin for ever — 20s, then the notice
+    // (with a real Retry) instead of an endless "Loading…". A late
+    // resolve still lands in iaCandCache, so Retry is then instant.
+    const cands = await withTimeout(resolveCandidates(epItem), 20000, 'resolve-timeout');
     if (myOpen !== P.openSeq) return; // a newer title superseded this open
     P.candidates = cands; P.candFor = P.item; // stamp: these files belong to the current item only
   } catch (e) { if (myOpen !== P.openSeq) return; P.candidates = []; }
@@ -2016,6 +2056,11 @@ function showPlayerNotice(epItem) {
     hideNotice(); P.retried = false; P.ytFellBack = false; P.ytPlaylistTried = false; P.ytSurfHops = 0; P.ytReloadedOnce = false;
     const it = epItem || currentEpItem();
     if (it && (it.youtubeId || it.liveChannel)) { playYoutube(it); return; }
+    // v63: re-run the whole open (fresh resolve) — the old loadCandidate(0)
+    // was useless when the resolve itself had stalled and P.candidates was
+    // empty (it just re-showed the notice). A late resolve still lands in
+    // iaCandCache, so this Retry is then a cache hit and instant.
+    if (P.item && (!P.candidates.length || P.candFor !== P.item)) { openPlayer(P.item, { episodeIndex: P.epIndex }); return; }
     loadCandidate(0);
   };
   $('#playerNoticeOpenSrc').onclick = () => {
@@ -2056,7 +2101,12 @@ function openPlayerMenu(kind) {
     // every open and only stamped for the current item when the resolve
     // lands (P.candFor). While resolving, show Loading… instead.
     if (!P.candidates.length || P.candFor !== P.item) add(t('loading'), false, () => {});
-    else P.candidates.forEach((c, i) => add(c.label, i === P.candIdx, () => loadCandidate(i)));
+    // v63: Tayuu has two files of the same size (h.264 .ia.mp4 + original
+    // MPEG4, both 1795 MB) — the menu showed "1795 MB" twice. Collapse
+    // identical labels in the MENU only (P.candidates keeps both files, so
+    // the stall fallback still has the second file). A row is active if its
+    // own file is playing, or if a hidden same-label file is playing.
+    else { const seen = new Set(); P.candidates.forEach((c, i) => { if (seen.has(c.label)) return; seen.add(c.label); add(c.label, i === P.candIdx || (P.candidates[P.candIdx] && P.candidates[P.candIdx].label === c.label), () => loadCandidate(i)); }); }
   } else if (kind === 'speed') {
     menu.append(h('div', { text: t('speed'), style: 'padding:.4rem .7rem;font-weight:700;color:var(--muted);font-size:.8rem' }));
     [0.5, 0.75, 1, 1.25, 1.5, 2].forEach(s => add(s + '×', v.playbackRate === s, () => { v.playbackRate = s; $('#ctrlSpeed').textContent = s + '×'; }));
@@ -2083,7 +2133,9 @@ function openPlayerMenu(kind) {
     menu.append(h('div', { text: t('download'), style: 'padding:.4rem .7rem;font-weight:700;color:var(--muted);font-size:.8rem' }));
     // v61: same staleness guard as the quality menu (see above).
     if (!P.candidates.length || P.candFor !== P.item) add(t('loading'), false, () => {});
-    else P.candidates.forEach((c, i) => add('↓ ' + c.label, false, () => startDownload(P.item, c.url, c.label)));
+    // v63: same label-dedupe as the quality menu (see above) — Tayuu's two
+    // 1795 MB files would otherwise list twice here too.
+    else { const seen = new Set(); P.candidates.forEach((c, i) => { if (seen.has(c.label)) return; seen.add(c.label); add('↓ ' + c.label, false, () => startDownload(P.item, c.url, c.label)); }); }
   }
   menu.hidden = false;
 }
