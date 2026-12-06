@@ -109,7 +109,7 @@ function saveSettings() { LS.set('settings', S.settings); }
 function applySettings() {
   document.documentElement.dataset.theme = S.settings.theme;
   document.documentElement.dataset.density = S.settings.density;
-  $('#hero').style.display = S.settings.hero ? '' : 'none';
+  renderHero(); // v67: hero visibility is decided by renderHero (Movies tab + setting on), not by a direct display flip
   applyI18n();
 }
 
@@ -787,7 +787,8 @@ function heroItems() {
 function renderHero() {
   const items = heroItems();
   const hero = $('#hero');
-  if (!items.length || !S.settings.hero) { hero.style.display = 'none'; return; }
+  // v67 (hero rule, user 2026-12-06 13:07): the featured hero carousel shows ONLY on the Movies tab — never on Home or any other tab.
+  if (!items.length || !S.settings.hero || S.tab !== 'movies') { hero.style.display = 'none'; return; }
   hero.style.display = '';
   const it = items[S.heroIdx % items.length];
   const img = $('#heroImg');
@@ -809,7 +810,7 @@ function renderHero() {
 }
 function restartHeroTimer() {
   clearInterval(S.heroTimer);
-  if (!S.settings.hero || document.hidden) return;
+  if (!S.settings.hero || S.tab !== 'movies' || document.hidden) return; // v67: carousel runs only on the Movies tab
   // v52: 12s (was 6s) and paused while the tab is hidden — the old timer
   // re-rendered the hero forever, even in a background tab.
   S.heroTimer = setInterval(() => { S.heroIdx++; renderHero(); }, 12000);
@@ -934,7 +935,11 @@ const LIVE_CHANNELS = [
   { name: 'BanglaVision', nameBn: 'বাংলাভিশন', cat: 'bd', liveChannel: 'UCAIEufoszs1J38-pKECORRg' },
   { name: 'Ekushey TV', nameBn: 'একুশে টিভি', cat: 'bd', hlsUrl: 'https://ekusheyserver.com/etvlivesn.m3u8' },
   { name: 'ARY Digital', nameBn: 'এআরওয়াই ডিজিটাল', cat: 'pk', youtubeId: '1k5dM9-_DyA', liveChannel: 'UC4JCksJF76g_MdzPVBJoC3Q' },
-  { name: 'ARY News', nameBn: 'এআরওয়াই নিউজ', cat: 'pk', youtubeId: 'fNWJbGR-jF4', liveChannel: 'UCMmpLL2ucRHAXbNHiCPyIyg' },
+  // v67: ID refreshed 2026-12-06 13:10 sweep — old fNWJbGR-jF4 ended
+  // 2026-12-06T06:50:51Z; new 5FW9ZVMR_7M verified: oEmbed author
+  // "ARY News", isLiveNow:true, play OK, one unbroken 24/7 run
+  // since 2026-07-25, max 1080p, embedding allowed.
+  { name: 'ARY News', nameBn: 'এআরওয়াই নিউজ', cat: 'pk', youtubeId: '5FW9ZVMR_7M', liveChannel: 'UCMmpLL2ucRHAXbNHiCPyIyg' },
   // v30: Geo News ID refreshed — old O3DPVlynUM0 is dead ("This live stream
   // recording is not available"); new t3fvgmDDmdc verified 2026-12-03:
   // oEmbed author "Geo News", isLive:true, started 2026-06-23, one
@@ -1515,6 +1520,7 @@ function setTab(tab) {
   disc.hidden = tab !== 'discover';
   $('#trendingSec').style.display = (tab === 'home' || tab === 'movies' || tab === 'series' || tab === 'other') ? '' : 'none';
   $('#continueSec').style.display = tab === 'home' ? '' : 'none';
+  renderHero(); restartHeroTimer(); // v67: hero only on the Movies tab
   if (tab === 'archive') {
     if (!S.iaItems.length) loadIaPage(1, '');
     renderArchiveGrid();
