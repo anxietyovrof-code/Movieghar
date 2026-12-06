@@ -1206,6 +1206,14 @@ const LIVE_CHANNELS = [
   // channel's live whenever it is on. Verified from @banglavisionlive.
   { name: 'BanglaVision', nameBn: 'বাংলাভিশন', cat: 'bd', liveChannel: 'UCAIEufoszs1J38-pKECORRg' },
   { name: 'Ekushey TV', nameBn: 'একুশে টিভি', cat: 'bd', hlsUrl: 'https://ekusheyserver.com/etvlivesn.m3u8' },
+  // v87: T Sports — added at the user's request ("টি-স্পোর্টস থেকে শুরু
+  // করে সব"). Verified 2026-12-06 20:45: oEmbed author "T Sports",
+  // isLiveContent:true, live now (ILT20 match sQCHL0FNb68). The match
+  // stream is geo-restricted to Bangladesh (playability UNPLAYABLE "not
+  // available in your country" from this VM) — it plays in BD.
+  // Channel-based embed (live_stream?channel=) + videos fallback, so it
+  // stays live between matches. Quality unverified (no yt-dlp here).
+  { name: 'T Sports', nameBn: 'টি স্পোর্টস', cat: 'bd', youtubeId: 'sQCHL0FNb68', liveChannel: 'UC2t9imwIR7xlDfma3CmRKJQ' },
   { name: 'ARY Digital', nameBn: 'এআরওয়াই ডিজিটাল', cat: 'pk', youtubeId: '1k5dM9-_DyA', liveChannel: 'UC4JCksJF76g_MdzPVBJoC3Q' },
   // v67: ID refreshed 2026-12-06 13:10 sweep — old fNWJbGR-jF4 ended
   // 2026-12-06T06:50:51Z; new 5FW9ZVMR_7M verified: oEmbed author
@@ -1300,12 +1308,11 @@ const LIVE_CHANNELS = [
   { name: 'Sky News Arabia', nameBn: 'স্কাই নিউজ আরবিয়া', cat: 'intl', youtubeId: 'ppgTP8xQQsM', liveChannel: 'UCIJXOvggjKtCagMfxvcCzAA' },
   { name: 'Africanews', nameBn: 'আফ্রিকানিউজ', cat: 'intl', youtubeId: 'NQjabLGdP5g', liveChannel: 'UC1_E8NeF5QHY2dtdLRBCCLA' },
   // v53: CNN Headlines REMOVED (user-approved 2026-12-05 22:10 — the 22:00
-  // sweep found it playing the same stream as CNN). CNN kept below.
-  // v43: CNN Originals 24/7 — verified 2026-12-05 17:19 sweep: oEmbed
-  // author "CNN", isLive:true, play OK, title "Stream the best of CNN
-  // Originals 24/7", started 2026-10-14 (no end, ~52 days unbroken),
-  // max 1080p, embedding allowed. Stored youtubeId ONLY, no liveChannel.
-  { name: 'CNN', nameBn: 'সিএনএন', cat: 'intl', youtubeId: 'yD2DZt0lq24' },
+  // sweep found it playing the same stream as CNN).
+  // v87: CNN itself REMOVED 2026-12-06 — the 20:21 tap test showed the
+  // YouTube iframe error "Video unavailable / The uploader has not made
+  // this video available in your country" (geo-blocked), and the user
+  // said no outside-world channels for now. No replacement (BD only).
   // v59: CNBC Marathon — verified 2026-12-06 07:45 sweep: oEmbed author
   // "CNBC", isLiveNow:true, play OK, title "LIVE: CNBC Marathon -
   // Documentaries and deep dives 24/7", one unbroken run since
