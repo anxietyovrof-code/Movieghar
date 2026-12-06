@@ -597,13 +597,21 @@ const iaCandCache = new Map();
 // flaky network, one of them can settle late while the other is the one
 // the player is waiting on.)
 const iaCandInflight = new Map();
+// v68: when each in-flight metadata fetch STARTED — a tap must never wait
+// on a prewarm fetch that has been hung since the folder opened (the v61/
+// v63 stall: the tap shared the hung promise and spun for ever). A fetch
+// older than 8s is treated as dead: the tap starts a fresh one.
+const iaCandInflightAt = new Map();
 async function resolveIaCandidates(iaId) {
   const hit = iaCandCache.get(iaId);
   if (hit) return hit.slice();
   const inflight = iaCandInflight.get(iaId);
-  if (inflight) return inflight.then(a => a.slice());
+  if (inflight && Date.now() - (iaCandInflightAt.get(iaId) || 0) < 8000) return inflight.then(a => a.slice());
+  if (inflight) { iaCandInflight.delete(iaId); iaCandInflightAt.delete(iaId); } // stale — abandon it
   const p = (async () => {
-  const meta = await fetchJSON(IA_META + encodeURIComponent(iaId), 30000);
+  // v68: metadata fetch bounded at 12s (was 30s) — a hung fetch must reject
+  // instead of holding the tap until the outer 20s race.
+  const meta = await fetchJSON(IA_META + encodeURIComponent(iaId), 12000);
   const files = (meta.files || []).filter(f => {
     if (!f.name || !/\.mp4$/i.test(f.name)) return false;
     if (/_djvu|_text|_jp2|_scandata|_files\.xml/i.test(f.name)) return false;
@@ -644,7 +652,8 @@ async function resolveIaCandidates(iaId) {
   return out.slice();
   })();
   iaCandInflight.set(iaId, p);
-  try { return await p; } finally { iaCandInflight.delete(iaId); }
+  iaCandInflightAt.set(iaId, Date.now());
+  try { return await p; } finally { if (iaCandInflight.get(iaId) === p) { iaCandInflight.delete(iaId); iaCandInflightAt.delete(iaId); } }
 }
 async function resolveCandidates(item) {
   if (item.localBlobUrl) return [{ label: 'Local · ' + fmtMB(item.localSize || 0), url: item.localBlobUrl, size: item.localSize || 0 }];
@@ -1547,7 +1556,7 @@ function setTab(tab) {
    all: the only failure UI is #playerNotice, a small bar in normal
    flow BELOW the video area (it can never cover the video), shown only
    after a genuine playback failure. */
-const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, candFor: null, resetting: false, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0, openFallbackTimer: null };
+const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, candFor: null, resetting: false, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0, openFallbackTimer: null, openAt: null, stuckNotified: false, stuckWatch: null };
 const video = () => $('#playerVideo');
 function destroyHls() { if (P.hls) { try { P.hls.destroy(); } catch (e) {} P.hls = null; } }
 /* v23: hls.js (624KB) is no longer parsed on every visit — it loads on
@@ -1617,6 +1626,7 @@ function stopPlayer() {
   if (P.ytFrame) { P.ytFrame.remove(); P.ytFrame = null; }
   clearTimeout(P.ytTimer); P.ytTimer = null;
   clearTimeout(P.openFallbackTimer); P.openFallbackTimer = null; // v66
+  P.openAt = null; P.stuckNotified = false; // v68: no stuck open anymore
   $('#playerControls').style.display = ''; // playYoutube hides these; restore for MP4 playback
   $('#playerGesture').style.display = ''; // playYoutube hides the gesture layer so taps reach YouTube
   v.style.display = '';
@@ -1641,6 +1651,27 @@ function currentEpItem() {
   }
   return it;
 }
+/* v68: the ONE stuck check every recovery path uses — it looks only at
+   the CURRENT player state, never at a captured open token or at
+   video().currentSrc (both proved unreliable: currentSrc can stay truthy
+   on a stale URL after playback, and a superseding open silences the
+   myOpen guard AND the 20s race's catch). Fires once per open, only when
+   the player has been open >22s with no video data and no load started
+   for this open (a started load is the 80s watchdog's job, not this
+   one's). try/catch so it can never die silently. */
+function maybeShowStuckNotice() {
+  try {
+    if ($('#playerModal').hidden || P.ytFrame) return false;
+    if (P.stuckNotified) return false;
+    if (!P.openAt || Date.now() - P.openAt < 22000) return false;
+    if (video().duration) return false; // something loaded — not stuck
+    if (P.loadStart) return false; // a load started for this open
+    P.stuckNotified = true;
+    $('#playerLoading').style.display = 'none';
+    showPlayerNotice(P.item);
+    return true;
+  } catch (e) { return false; }
+}
 async function openPlayer(item, opts) {
   opts = opts || {};
   // v60: open token — two opens can overlap (a tap while the previous
@@ -1650,24 +1681,23 @@ async function openPlayer(item, opts) {
   // (that is how Pornography's Quality menu showed Tayuu's two 1795 MB
   // files instead of its own single 1165 MB file).
   const myOpen = ++P.openSeq;
-  // v66 HARD FALLBACK — the v63 tap-test proved the 20s race + notice can
-  // never appear even though Promise.race must settle by 20s, so a 2nd
-  // title's open can die BEFORE the await settles visibly (a synchronous
-  // throw in the pre-await section, or a superseding open whose own
-  // continuation also never surfaces). This timer is independent of the
-  // promise chain: if THIS open is still the latest and the player still
-  // has no candidates and no video source 22s later, force the notice
-  // (with the working Retry) — never a silent endless "Loading…".
-  // Cleared on loadCandidate, on showPlayerNotice, on the YouTube branch
-  // and on stopPlayer.
+  // v68: track this open's start for the stuck watchdog (see
+  // maybeShowStuckNotice). Reset per open so every open gets its own 22s.
+  P.openAt = Date.now(); P.stuckNotified = false;
+  // v68 HARD FALLBACK (replaces the v66 timer's fragile guards) — the v66
+  // tap-test proved the 22s timer NEVER fired for a stuck 2nd/3rd title
+  // even though the timer code IS in the served file (verified live, both
+  // hosts). Its guards were the failure: `video().currentSrc` can stay
+  // truthy (stale URL) after a video played, and `myOpen !== P.openSeq`
+  // also silences the 20s race's catch path — one superseding open kills
+  // BOTH recoveries. The new fallback checks only the CURRENT stuck state
+  // (see maybeShowStuckNotice): modal open, not YouTube, no video data,
+  // no load started for this open, open >22s old. A repeating 2s
+  // watchdog (bindPlayer) runs the same check, so a single lost timer
+  // can never silence it again. Cleared on loadCandidate, on
+  // showPlayerNotice, on the YouTube branch and on stopPlayer.
   clearTimeout(P.openFallbackTimer); P.openFallbackTimer = null;
-  P.openFallbackTimer = setTimeout(() => {
-    if (myOpen !== P.openSeq) return; // superseded by a newer open
-    if ($('#playerModal').hidden || P.ytFrame) return; // closed, or YouTube owns the player
-    if (P.candidates.length || video().currentSrc) return; // a load did start
-    $('#playerLoading').style.display = 'none';
-    showPlayerNotice(P.item);
-  }, 22000);
+  P.openFallbackTimer = setTimeout(() => { try { maybeShowStuckNotice(); } catch (e) {} }, 22000);
   // Clear any stale timers from a previous playback first — a leftover
   // watchdog must never fire over the new player.
   clearInterval(P.watchTimer); P.watchTimer = null;
@@ -2107,7 +2137,13 @@ function startWatchdog(epItem) {
 function showPlayerNotice(epItem) {
   // v66: the notice is up — the hard-fallback timer has served its purpose.
   clearTimeout(P.openFallbackTimer); P.openFallbackTimer = null;
+  P.stuckNotified = true; // v68: the watchdog must not re-fire over this notice
   const bar = $('#playerNotice');
+  // v68: unhide FIRST, then compute the extras — if anything below throws
+  // (videosUrlFor, t(), a missing button), the notice must still be
+  // visible; a half-built notice beats a silent spinner.
+  bar.hidden = false;
+  try {
   $('#playerLoading').style.display = 'none';
   const it0 = epItem || currentEpItem();
   // Both the channel embed and the stored video failed — the channel is
@@ -2134,7 +2170,7 @@ function showPlayerNotice(epItem) {
     const url = (P.candidates[P.candIdx] && P.candidates[P.candIdx].url) || (epItem && epItem.videoUrl) || '';
     if (url && isAllowedVideoUrl(url)) window.open(url, '_blank', 'noopener');
   };
-  bar.hidden = false;
+  } catch (e) {} // v68: notice is already visible; extras must never hide it
 }
 function updateSeekUI() {
   const v = video();
@@ -2265,6 +2301,12 @@ async function startDownload(item, url, label) {
 }
 function bindPlayer() {
   const v = video();
+  // v68: repeating stuck watchdog (2s) — the one-shot 22s timer alone
+  // proved losable (v66 tap-test: never fired). This checks the CURRENT
+  // stuck state every 2s, so no single lost timer, supersede, or stale
+  // currentSrc can silence the notice again. Cheap no-op when the modal
+  // is closed; started once.
+  if (!P.stuckWatch) P.stuckWatch = setInterval(() => { try { maybeShowStuckNotice(); } catch (e) {} }, 2000);
   // persistent video listeners (attached once — never inside loadCandidate)
   v.addEventListener('progress', () => { P.stallStart = null; P.lastProgress = Date.now(); try { const b = v.buffered; if (b.length) P.lastBuffered = b.end(b.length - 1); } catch (e) {} });
   v.addEventListener('timeupdate', () => {
