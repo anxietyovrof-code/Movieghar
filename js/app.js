@@ -1311,7 +1311,11 @@ const LIVE_CHANNELS = [
   // 2026-12-05T15:48Z; new qzhs6NIrEOE verified: oEmbed author
   // "India Today", isLive:true, play OK, started 2026-12-06T06:01:08Z,
   // max 1080p, embedding allowed.
-  { name: 'India Today', nameBn: 'ইন্ডিয়া টুডে', cat: 'in', youtubeId: 'yJKbDLwdoHg', liveChannel: 'UCYPvAwZP8pZhSMW8qs7cVCw' },
+  // v83: ID refreshed 2026-12-06 18:30 sweep — old yJKbDLwdoHg ended
+  // 2026-12-06T12:12:13Z (UNPLAYABLE: 'This live stream recording is not
+  // available'); new XVAUtXcIK9I verified: oEmbed author "India Today",
+  // isLive:true, play OK, started 2026-12-06T12:06:33Z, embedding allowed.
+  { name: 'India Today', nameBn: 'ইন্ডিয়া টুডে', cat: 'in', youtubeId: 'XVAUtXcIK9I', liveChannel: 'UCYPvAwZP8pZhSMW8qs7cVCw' },
   // v33: +5 Indian 24/7 news channels — all verified live 2026-12-03
   // (oEmbed official author + isLive:true, started today). They fill
   // the slots left by the deleted entertainment channels, so the list
