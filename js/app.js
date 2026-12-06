@@ -945,6 +945,13 @@ const LIVE_CHANNELS = [
   // Originals 24/7", started 2026-10-14 (no end, ~52 days unbroken),
   // max 1080p, embedding allowed. Stored youtubeId ONLY, no liveChannel.
   { name: 'CNN', nameBn: 'সিএনএন', cat: 'intl', youtubeId: 'yD2DZt0lq24' },
+  // v59: CNBC Marathon — verified 2026-12-06 07:45 sweep: oEmbed author
+  // "CNBC", isLiveNow:true, play OK, title "LIVE: CNBC Marathon -
+  // Documentaries and deep dives 24/7", one unbroken run since
+  // 2022-11-07, max 1080p, embedding allowed. @CNBC /live serves the
+  // same ID. Same marathon-stream precedent as CNN Originals 24/7
+  // (v43): stored youtubeId ONLY, no liveChannel.
+  { name: 'CNBC', nameBn: 'সিএনবিসি', cat: 'intl', youtubeId: '9NyxcX3rhQs' },
   // v30: ABC News Live was removed (stored ID gN0PZCe-kwQ dead, ended
   // 2024-05-21); v32 re-added it below as a channel-embed.
   { name: 'Al Arabiya', nameBn: 'আল আরাবিয়া', cat: 'intl', hlsUrl: 'https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8' },
@@ -992,6 +999,14 @@ const LIVE_CHANNELS = [
   { name: 'News18 India', nameBn: 'নিউজ১৮ ইন্ডিয়া', cat: 'in', youtubeId: 'DTI9avotWKw', liveChannel: 'UCPP3etACgdUWvizcES1dJ8Q' },
   { name: 'Mirror Now', nameBn: 'মিরর নাউ', cat: 'in', youtubeId: 'faLC7mjoLf0', liveChannel: 'UCWCEYVwSqr7Epo6sSCfUgiw' },
   { name: 'Zee Business', nameBn: 'জি বিজনেস', cat: 'in', youtubeId: 'wTnq9Bkyvxc', liveChannel: 'UCkXopQ3ubd-rnXnStZqCl2w' },
+  // v59: News Nation — verified 2026-12-06 07:45 sweep: oEmbed author
+  // "News Nation", isLiveNow:true, play OK, title "RJD Cross Voting
+  // Row Updates: Lalu Yadav Family…", one unbroken run since
+  // 2026-12-05T15:24Z (~19h, still live on re-check), max 1080p,
+  // embedding allowed. Rolling Hindi news live, same pattern as the
+  // v33/v39 Indian additions — liveChannel so the embed follows the
+  // channel's current live when the ID rotates.
+  { name: 'News Nation', nameBn: 'নিউজ নেশন', cat: 'in', youtubeId: 'bbmt2bsHvrQ', liveChannel: 'UCsNdeLwEZf86swPD3qJJ7Dw' },
   // v53: TV9 Bangla + ABP Ananda — verified 2026-12-05 22:00 sweep
   // (re-verified from 21:45 queue): TV9 oEmbed "TV9 Bangla", 1080p,
   // unbroken since 2025-08-14; ABP oEmbed "ABP ANANDA", 1080p,
