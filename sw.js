@@ -1,15 +1,19 @@
 /* Cinema Ghor service worker — makes the app installable (PWA) and fast on repeat visits.
    Caches only same-origin app files (the app shell + local data). Videos, Archive.org
    and TMDb traffic always go to the network. Safe to delete: the site works without it. */
-const CACHE = 'cinemaghar-v68';
+const CACHE = 'cinemaghar-v69';
 const CORE = [
   './',
   'index.html',
   'css/app.css',
   'js/app.js',
   'manifest.webmanifest',
-  'icons/icon-192.png',
-  'icons/icon-512.png',
+  // v69: the manifest icons live at the ROOT (icon-192.png etc.) — the
+  // old icons/icon-*.png paths 404 on GitHub Pages (icons/ holds only
+  // icon.svg there), so those two precache entries never cached.
+  'icon-192.png',
+  'icon-512.png',
+  'icon-512-maskable.png',
   'data/feed.json',
   'data/mega-repo/repo.json',
   'data/mega-repo/plugins.json'
