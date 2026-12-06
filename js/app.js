@@ -1159,7 +1159,11 @@ const LIVE_CHANNELS = [
   // "mytv Bangladesh", isLive:true, play OK, started 2026-12-06T06:52:19Z,
   // max 480p (official stream quality), embedding allowed.
   { name: 'My TV', nameBn: 'মাই টিভি', cat: 'bd', youtubeId: 'LxlWX7UCfIc', liveChannel: 'UC9zgYOQB6zkleAQjW53DLeQ' },
-  { name: 'Asian TV', nameBn: 'এশিয়ান টিভি', cat: 'bd', youtubeId: 'lk7hc_WSKNI', liveChannel: 'UClVZ6GRSWj2oEUQQCW_xdaw' },
+  // v85: ID refreshed 2026-12-06 20:00 sweep — old lk7hc_WSKNI rotated
+  // out; new 6yC3Kqxy6qc verified: oEmbed author "Asian Television",
+  // isLiveNow:true, play OK, started 2026-12-06T13:59:55Z, max 480p,
+  // embedding allowed.
+  { name: 'Asian TV', nameBn: 'এশিয়ান টিভি', cat: 'bd', youtubeId: '6yC3Kqxy6qc', liveChannel: 'UClVZ6GRSWj2oEUQQCW_xdaw' },
   { name: 'Nagorik TV', nameBn: 'নাগরিক টিভি', cat: 'bd', youtubeId: 'hxEFuUX6oHw', liveChannel: 'UCig6MgICx3g8p3IHZM45oEA' },
   // v43: +5 Bangladeshi channels promoted from link-outs (verified
   // 2026-12-05 17:19 sweep: oEmbed official author + isLive:true +
@@ -1211,7 +1215,11 @@ const LIVE_CHANNELS = [
   // v30: PTV News — verified 2026-12-03: oEmbed author "PTV News",
   // isLive:true, started 2026-11-15, one unbroken run (~438h), max 720p.
   { name: 'PTV News', nameBn: 'পিটিভি নিউজ', cat: 'pk', youtubeId: '1VoA0qpXwTM', liveChannel: 'UC5RvV_LtR1dxPCVFGw6dxXA' },
-  { name: 'Aaj Tak', nameBn: 'আজ তক', cat: 'in', youtubeId: 'zImz0LnYZk0', liveChannel: 'UCt4t-jeY85JegMlZ-E5UWtA' },
+  // v85: ID refreshed 2026-12-06 20:00 sweep — old zImz0LnYZk0 ended
+  // 2026-12-06T11:22:48Z; new sPt0Eehxh5s verified: oEmbed author
+  // "Aaj Tak", isLiveNow:true, play OK, started 2026-12-06T12:46:38Z,
+  // max 720p, embedding allowed.
+  { name: 'Aaj Tak', nameBn: 'আজ তক', cat: 'in', youtubeId: 'sPt0Eehxh5s', liveChannel: 'UCt4t-jeY85JegMlZ-E5UWtA' },
   { name: 'Al Jazeera English', nameBn: 'আল জাজিরা ইংলিশ', cat: 'intl', youtubeId: 'gCNeDWCI0vo', liveChannel: 'UCNye-wNBqNL5ZzHSJj3l8Bg' },
   { name: 'DW News', nameBn: 'ডিডব্লিউ নিউজ', cat: 'intl', youtubeId: 'LuKwFajn37U', liveChannel: 'UCknLrEdhRCp1aegoMqRaCZg' },
   { name: 'TRT World', nameBn: 'টিআরটি ওয়ার্ল্ড', cat: 'intl', youtubeId: 'inJSphFFhaw', liveChannel: 'UC7fWeaHhqgM4Ry-RMpM2YYw' },
@@ -1364,7 +1372,12 @@ const LIVE_CHANNELS = [
   // 2026-12-06T07:18Z; new x2HBJvoFWf8 verified: oEmbed author
   // "Zee News", isLive:true, play OK, started 2026-12-06T07:35:34Z,
   // max 1080p, embedding allowed.
-  { name: 'Zee News', nameBn: 'জি নিউজ', cat: 'in', youtubeId: 'FwxMBtzqeWI', liveChannel: 'UCIvaYmXn910QMdemBG3v1pQ' },
+  // v85: ID refreshed 2026-12-06 20:00 sweep — old FwxMBtzqeWI rotated
+  // out; new cAMxVAdlWl0 verified: oEmbed author "Zee News",
+  // isLiveNow:true, play OK, started 2026-12-06T14:08:40Z, embedding
+  // allowed (360p formats in the page snapshot; previous Zee News
+  // streams were 1080p).
+  { name: 'Zee News', nameBn: 'জি নিউজ', cat: 'in', youtubeId: 'cAMxVAdlWl0', liveChannel: 'UCIvaYmXn910QMdemBG3v1pQ' },
   // v73: ID refreshed 2026-12-06 13:51 sweep — old k7HbmrLPARU ended
   // 2026-12-06T07:22Z; new bH05N7J14z8 verified: oEmbed author
   // "IndiaTV", isLive:true, play OK, started 2026-12-06T07:27:52Z,
@@ -1424,7 +1437,11 @@ const LIVE_CHANNELS = [
   // the v33/v39 Indian additions — the previous live OrOYOYYf1IM (live
   // 2026-12-05) is now PRIVATE (oEmbed 403). liveChannel so the embed
   // follows the channel's current live when the ID rotates.
-  { name: 'TV9 Bharatvarsh', nameBn: 'টিভি৯ ভারতবর্ষ', cat: 'in', youtubeId: 'ltpVRq2vOCo', liveChannel: 'UCOutOIcn_oho8pyVN3Ng-Pg' },
+  // v85: ID refreshed 2026-12-06 20:00 sweep — old ltpVRq2vOCo went
+  // PRIVATE (oEmbed 403, same as OrOYOYYf1IM before it); new QDtBcNMdHu8
+  // verified: oEmbed author "TV9 Bharatvarsh", isLiveNow:true, play OK,
+  // started 2026-12-06T14:02:49Z, max 720p, embedding allowed.
+  { name: 'TV9 Bharatvarsh', nameBn: 'টিভি৯ ভারতবর্ষ', cat: 'in', youtubeId: 'QDtBcNMdHu8', liveChannel: 'UCOutOIcn_oho8pyVN3Ng-Pg' },
   // v53: TV9 Bangla + ABP Ananda — verified 2026-12-05 22:00 sweep
   // (re-verified from 21:45 queue): TV9 oEmbed "TV9 Bangla", 1080p,
   // unbroken since 2025-08-14; ABP oEmbed "ABP ANANDA", 1080p,
