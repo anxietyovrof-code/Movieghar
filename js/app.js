@@ -1214,6 +1214,21 @@ const LIVE_CHANNELS = [
   // Channel-based embed (live_stream?channel=) + videos fallback, so it
   // stays live between matches. Quality unverified (no yt-dlp here).
   { name: 'T Sports', nameBn: 'টি স্পোর্টস', cat: 'bd', youtubeId: 'sQCHL0FNb68', liveChannel: 'UC2t9imwIR7xlDfma3CmRKJQ' },
+  // v89: Bangladesh Cricket (BCB) — added at the user's request (cricket +
+  // football channels, 2026-12-06). Official channel "Bangladesh Cricket :
+  // The Tigers" (@bcbtigercricket, 1.28M subs) — streams home matches free
+  // on YouTube in Bangladesh when a series is on (last: West Indies Test,
+  // Nov 2026); /live resolves to nothing right now (no series on), so this
+  // is a channel-embed: the next live plays automatically and the
+  // channel's videos play between matches. Quality unverified (no yt-dlp).
+  { name: 'Bangladesh Cricket', nameBn: 'বাংলাদেশ ক্রিকেট', cat: 'bd', liveChannel: 'UC0gsMYK1dqQ5KqOQfavVNkg' },
+  // v89: BFF TV — official Bangladesh Football Federation channel
+  // (@bff.football). Streams Football League Bangladesh + youth
+  // championships full and live free on YouTube (Bengali commentary);
+  // no match scheduled right now (Women's League 2026-27 tender issued
+  // 2026-12-03, 66 matches). Channel-embed: the next live plays
+  // automatically, videos between matches.
+  { name: 'BFF TV', nameBn: 'বিএফএফ টিভি', cat: 'bd', liveChannel: 'UC1qkaS0OMSN7gb1RJLVL5Bg' },
   { name: 'ARY Digital', nameBn: 'এআরওয়াই ডিজিটাল', cat: 'pk', youtubeId: '1k5dM9-_DyA', liveChannel: 'UC4JCksJF76g_MdzPVBJoC3Q' },
   // v67: ID refreshed 2026-12-06 13:10 sweep — old fNWJbGR-jF4 ended
   // 2026-12-06T06:50:51Z; new 5FW9ZVMR_7M verified: oEmbed author
@@ -1235,6 +1250,15 @@ const LIVE_CHANNELS = [
   // v30: PTV News — verified 2026-12-03: oEmbed author "PTV News",
   // isLive:true, started 2026-11-15, one unbroken run (~438h), max 720p.
   { name: 'PTV News', nameBn: 'পিটিভি নিউজ', cat: 'pk', youtubeId: '1VoA0qpXwTM', liveChannel: 'UC5RvV_LtR1dxPCVFGw6dxXA' },
+  // v89: Pakistan Cricket (PCB) — official Pakistan Cricket Board channel
+  // (@pakistancricket). Streams domestic cricket (Quaid-e-Azam Trophy)
+  // full and live free on YouTube outside Pakistan (blocked in India
+  // only). Verified 2026-12-06: FATA vs Karachi Blues Day 1 live today
+  // (PxK714svdK8, 06:08–11:42Z, oEmbed author "Pakistan Cricket");
+  // /live is empty right now because today's play ended — channel-embed
+  // follows /live, so the next match plays automatically. Quality
+  // unverified (no yt-dlp).
+  { name: 'Pakistan Cricket', nameBn: 'পাকিস্তান ক্রিকেট', cat: 'pk', liveChannel: 'UCpNzXJ5jpcJojC5mHQvGA8w' },
   // v85: ID refreshed 2026-12-06 20:00 sweep — old zImz0LnYZk0 ended
   // 2026-12-06T11:22:48Z; new sPt0Eehxh5s verified: oEmbed author
   // "Aaj Tak", isLiveNow:true, play OK, started 2026-12-06T12:46:38Z,
