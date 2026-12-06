@@ -1460,7 +1460,11 @@ const LIVE_CHANNELS = [
   // 2026-12-06T11:45:22Z; new mBKyR0ENpSc verified: oEmbed author
   // "News Nation", isLiveNow:true, play OK, started 2026-12-06T13:28:21Z,
   // max 1080p, embedding allowed. Topic-titled rolling live (v33/v39 pattern).
-  { name: 'News Nation', nameBn: 'নিউজ নেশন', cat: 'in', youtubeId: 'mBKyR0ENpSc', liveChannel: 'UCsNdeLwEZf86swPD3qJJ7Dw' },
+  // v88: ID refreshed 2026-12-06 20:30 sweep — old mBKyR0ENpSc ended
+  // 2026-12-06T14:35:48Z; new yU7IezPAn0Y verified: oEmbed author
+  // "News Nation", isLiveNow:true, play OK, started 2026-12-06T14:25:42Z,
+  // max 1080p, embedding allowed. Topic-titled rolling live (v33/v39 pattern).
+  { name: 'News Nation', nameBn: 'নিউজ নেশন', cat: 'in', youtubeId: 'yU7IezPAn0Y', liveChannel: 'UCsNdeLwEZf86swPD3qJJ7Dw' },
   // v78: Firstpost — verified 2026-12-06 16:00 sweep: oEmbed author
   // "Firstpost", isLiveNow:true, play OK, title "LIVE | Houthis Announce
   // Possible Targets…", started 2026-12-06T07:30:24Z, max 1080p, embedding
