@@ -59,28 +59,36 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 a{color:var(--accent-2)}
 ::selection{background:var(--accent);color:var(--on-accent)}
 
-/* Top bar */
-.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:.75rem;padding:.65rem .9rem;background:#000;border-bottom:1px solid var(--border)}
-.brand{display:flex;align-items:baseline;gap:.45rem;flex:0 0 auto;padding:.1rem .2rem}
-.brand-mark{color:var(--accent);font-size:1.25rem;line-height:1}
-.brand-name{font-family:var(--font-display);font-size:1.35rem;font-weight:700;letter-spacing:.01em;background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent}
-.brand-sub{font-size:.6rem;letter-spacing:.38em;color:var(--muted);font-weight:700}
+/* Top bar — v128 header refresh: the bar + tabs read as one premium gilt
+   unit. A whisper of warm light at the top fading to pure black, a fine
+   gold hairline (not a grey rule), larger touch targets, a magnifier in
+   the search pill, and a quiet divider under the tabs. Gold-black Gilt
+   Frame look kept; no new colours, no behaviour change. */
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:.9rem;padding:.7rem .9rem;background:linear-gradient(180deg,#0e0b05 0%,#000 78%);border-bottom:1px solid var(--gold-line);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.brand{display:flex;align-items:center;gap:.5rem;flex:0 0 auto;padding:.35rem .45rem;border-radius:12px}
+.brand-mark{color:var(--accent);font-size:1.3rem;line-height:1;text-shadow:0 0 14px rgba(212,175,55,.55)}
+.brand-name{font-family:var(--font-display);font-size:1.45rem;font-weight:800;letter-spacing:.01em;background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-sub{font-size:.6rem;letter-spacing:.32em;color:var(--accent-2);font-weight:700;opacity:.75}
 .search-wrap{flex:1;display:flex;align-items:center;position:relative;max-width:560px;margin:0 auto}
-.search-wrap input{padding-right:2.4rem;border-radius:999px;background:var(--surface-2)}
+.search-ico{position:absolute;left:.85rem;width:1.05rem;height:1.05rem;color:var(--muted);pointer-events:none}
+.search-wrap input{padding:.62rem 2.4rem .62rem 2.35rem;border-radius:999px;background:var(--surface-2);border-color:rgba(255,255,255,.1)}
+.search-wrap input::placeholder{color:var(--muted)}
+.search-wrap input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(212,175,55,.18),0 0 18px rgba(212,175,55,.12)}
 .icon-btn{display:inline-flex;align-items:center;justify-content:center;min-width:2.3rem;height:2.3rem;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid transparent;transition:.15s}
 .icon-btn:hover{background:rgba(255,255,255,.14)}
 #searchClear{position:absolute;right:.3rem;background:transparent}
-.top-actions{display:flex;gap:.5rem;flex:0 0 auto}
-.pill-btn{display:inline-flex;align-items:center;gap:.35rem;padding:.5rem .85rem;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);font-weight:600;white-space:nowrap}
-.pill-btn:hover{border-color:var(--accent)}
-.pill-btn.accent{background:var(--gradient);color:var(--on-accent);border-color:transparent;box-shadow:0 6px 16px rgba(212,175,55,.3)}
+.top-actions{display:flex;gap:.55rem;flex:0 0 auto}
+.pill-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.55rem .95rem;min-height:2.6rem;border-radius:999px;background:var(--surface-2);border:1px solid rgba(255,255,255,.1);font-weight:650;white-space:nowrap}
+.pill-btn:hover{border-color:var(--gold-line-strong)}
+.pill-btn.accent{background:var(--gradient);color:var(--on-accent);border-color:transparent;box-shadow:0 6px 16px rgba(212,175,55,.32)}
 
-/* Tabs */
-.tabs{display:flex;gap:.35rem;overflow-x:auto;padding:.6rem .9rem .2rem;scrollbar-width:none}
+/* Tabs — v128: same pills, roomier and quieter; a hairline divider sets
+   the header apart from the content below. */
+.tabs{display:flex;gap:.45rem;overflow-x:auto;padding:.65rem .9rem .7rem;scrollbar-width:none;border-bottom:1px solid var(--border)}
 .tabs::-webkit-scrollbar{display:none}
-.tab{flex:0 0 auto;padding:.5rem .95rem;border-radius:999px;font-weight:650;color:var(--muted);border:1px solid transparent;white-space:nowrap}
+.tab{flex:0 0 auto;padding:.55rem 1.05rem;border-radius:999px;font-size:.95rem;font-weight:650;color:var(--muted);border:1px solid transparent;white-space:nowrap}
 .tab:hover{color:var(--text)}
-.tab.active{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent-2);border-color:var(--gold-line-strong);box-shadow:none}
+.tab.active{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent-2);border-color:var(--gold-line-strong);box-shadow:none}
 .tab.adult-tab{color:var(--accent-2)}
 
 /* Hero — v48 "gilt frame": a full-bleed cinema screen, edge to edge, with a
