@@ -1242,7 +1242,11 @@ const LIVE_CHANNELS = [
   // v95: ID refreshed 2026-12-06 22:00 sweep — old 1j-JNE4I1Do ended;
   // new zZGJJfHM6Go verified: /live top + oEmbed author "GTV News" +
   // watch page isLive:true (x2 checks), "Timeline Bangladesh | Gtv Live".
-  { name: 'Gazi TV (GTV)', nameBn: 'গাজী টিভি', cat: 'bd', youtubeId: '_wYWEDvQoAA', liveChannel: 'UCjIi0uZg4h5Ar8gvLDTrGwA' },
+  // v119: ID refreshed 2026-12-07 18:00 sweep — old _wYWEDvQoAA ended
+  // 2026-12-07T06:30:44Z (30-min bulletin); new 8iw80TDFMY0 verified:
+  // oEmbed author "GTV News", isLive:true, play OK, started
+  // 2026-12-07T12:00:42Z, embedding allowed, "Songbad Songlap | Gtv Live".
+  { name: 'Gazi TV (GTV)', nameBn: 'গাজী টিভি', cat: 'bd', youtubeId: '8iw80TDFMY0', liveChannel: 'UCjIi0uZg4h5Ar8gvLDTrGwA' },
   { name: 'EKHON TV', nameBn: 'এখন টিভি', cat: 'bd', youtubeId: 'VfTpNyBbvEQ', liveChannel: 'UCWVqdPTigfQ-cSNwG7O9MeA' },
   { name: 'NTV', nameBn: 'এনটিভি', cat: 'bd', youtubeId: 'bzkwxuW8Z4k', liveChannel: 'UC0V3IJCnr6ZNjB9t_GLhFFA' },
   { name: 'RTV', nameBn: 'আরটিভি', cat: 'bd', youtubeId: 'QPznOv9g7fM', liveChannel: 'UCR0hSGudjeZfnGL3uodU9Sw' },
@@ -1315,7 +1319,11 @@ const LIVE_CHANNELS = [
   // stored IDs still live (kept); Ekattor/My TV/Asian TV/SA/Maasranga/Mohona/
   // Bangla TV/BanglaVision no verified live now; CBS top still the scheduled
   // Golden Globes premiere (12:55Z), NOT the 24/7 feed; Al Arabiya top ended.
-  { name: 'News18 Bangla', nameBn: 'নিউজ১৮ বাংলা', cat: 'bd', youtubeId: 'qy2wLvQ2Qrw', liveChannel: 'UCbf0XHULBkTfv2hBjaaDw9Q' },
+  // v119: ID refreshed 2026-12-07 18:00 sweep — old qy2wLvQ2Qrw ended
+  // 2026-12-07T11:16:54Z (Assembly session); new Ym2A1-8DiPs verified:
+  // oEmbed author "News18 Bangla", isLive:true, play OK, started
+  // 2026-12-07T11:50:20Z, embedding allowed.
+  { name: 'News18 Bangla', nameBn: 'নিউজ১৮ বাংলা', cat: 'bd', youtubeId: 'Ym2A1-8DiPs', liveChannel: 'UCbf0XHULBkTfv2hBjaaDw9Q' },
   // v73: ID refreshed 2026-12-06 13:51 sweep — old cipmZ94qwT0 ended
   // 2026-12-06T07:17Z; new hjZCcYbmxYk verified: oEmbed author
   // "Zee 24 Ghanta", isLive:true, play OK, started 2026-12-06T06:37:51Z,
@@ -1363,7 +1371,11 @@ const LIVE_CHANNELS = [
   // "Bangladesh Television", isLive:true, started 2026-12-06T15:59:29Z,
   // max 1080p, title "রাত১০টার সংবাদ". noLive flag cleared per v93
   // note ("clear this flag when a sweep verifies BTV live again").
-  { name: 'BTV', nameBn: 'বিটিভি', cat: 'bd', youtubeId: 'kG8z0PgN9JY', liveChannel: 'UClzwimpLoZu9us9MwalLbtA' },
+  // v119: ID refreshed 2026-12-07 18:00 sweep — old kG8z0PgN9JY ended
+  // 2026-12-07T07:47:07Z (President's parade programme); new UPk0TTHR8ME
+  // verified: oEmbed author "Bangladesh Television", isLive:true, play OK,
+  // started 2026-12-07T11:59:49Z, embedding allowed.
+  { name: 'BTV', nameBn: 'বিটিভি', cat: 'bd', youtubeId: 'UPk0TTHR8ME', liveChannel: 'UClzwimpLoZu9us9MwalLbtA' },
   // v73: ID refreshed 2026-12-06 13:51 sweep — old cHj_sx4o69g ended
   // 2026-12-05T10:29Z; new LxlWX7UCfIc verified: oEmbed author
   // "mytv Bangladesh", isLive:true, play OK, started 2026-12-06T06:52:19Z,
@@ -1519,7 +1531,11 @@ const LIVE_CHANNELS = [
   // after 2026-12-07 12:55Z.
   { name: 'CBC News', nameBn: 'সিবিসি নিউজ', cat: 'intl', youtubeId: '5vfaDsMhCF4', liveChannel: 'UCuFFtHWoLl5fauMMD5Ww2jA' },
   { name: 'Fox Weather', nameBn: 'ফক্স ওয়েদার', cat: 'intl', youtubeId: 'wt6SIE7BXS8', liveChannel: 'UC1FbPiXx59_ltnFVx7IxWow' },
-  { name: 'CBS News 24/7', nameBn: 'সিবিএস নিউজ ২৪/৭', cat: 'intl', youtubeId: 'i-CxHWy-Plc', liveChannel: 'UC8p1vwvWtl6T73JiExfWs1g' },
+  // v119: ID refreshed 2026-12-07 18:00 sweep — old i-CxHWy-Plc ended
+  // 2026-12-05T21:26:01Z (status UNPLAYABLE); new V-oL7XfE8Zw verified:
+  // oEmbed author "CBS News", isLive:true, play OK, started
+  // 2026-12-07T12:00:46Z, embedding allowed, 24/7 title.
+  { name: 'CBS News 24/7', nameBn: 'সিবিএস নিউজ ২৪/৭', cat: 'intl', youtubeId: 'V-oL7XfE8Zw', liveChannel: 'UC8p1vwvWtl6T73JiExfWs1g' },
   // v56: GB News — verified 2026-12-05 22:15 queue, re-verified 22:30
   // sweep: oEmbed author "GBNews", isLiveNow:true, embedding allowed,
   // title "GB News: Watch GB News LIVE and FREE 24/7", one unbroken
@@ -2200,6 +2216,131 @@ function saveProgress(item, time, dur) {
   S.progress[item.id] = { t: Math.floor(time), d: Math.floor(dur), frac: time / dur };
   LS.set('progress', S.progress);
 }
+// v119: YouTube resume — the <video> (MP4/HLS) path already resumes via
+// loadCandidate, but a YouTube embed reloaded from 0:00 on every retry
+// (Last Battle / Avengement, 2026-12-07 — bad net -> "Try again" ->
+// restart from the beginning). Same storage (S.progress, localStorage)
+// and same window as MP4 (frac 0.02–0.95), minus ~4s so the viewer
+// re-hears the last line instead of landing mid-sentence.
+function savedResumeAt(item) {
+  if (!item) return 0;
+  const prog = S.progress[item.id + (item.episodes ? ':' + P.epIndex : '')] || S.progress[item.id];
+  if (!prog || !(prog.frac > 0.02) || !(prog.frac < 0.95) || !(prog.t > 5)) return 0;
+  return Math.max(0, prog.t - 4);
+}
+function saveYtPosition(force) {
+  try {
+    if (!P.item || P.liveList || !P.ytPlayer || !P.ytFrame) return;
+    const st = P.ytPlayer.getPlayerState ? P.ytPlayer.getPlayerState() : -1;
+    const now = Date.now();
+    if (st === 0) { // ENDED — mark finished so it never resumes mid-way
+      const d = P.ytPlayer.getDuration ? P.ytPlayer.getDuration() : 0;
+      if (d > 0) { saveProgress(P.item, d, d); P.lastSave = now; }
+      return;
+    }
+    if (st !== 1 && st !== 2) return; // save only while playing / paused
+    if (!force && now - (P.lastSave || 0) < 5000) return;
+    const t = P.ytPlayer.getCurrentTime ? P.ytPlayer.getCurrentTime() : 0;
+    const d = P.ytPlayer.getDuration ? P.ytPlayer.getDuration() : 0;
+    if (!t || !d || !isFinite(d) || d <= 0) return;
+    P.lastSave = now;
+    saveProgress(P.item, t, d);
+  } catch (e) {}
+}
+function tryYtResumeSeek() {
+  try {
+    if (!P.item || P.liveList || P.ytResumeDone || !P.ytPlayer) return;
+    const at = savedResumeAt(P.item);
+    if (at <= 0) { P.ytResumeDone = true; return; }
+    const cur = P.ytPlayer.getCurrentTime ? P.ytPlayer.getCurrentTime() : 0;
+    if (cur >= at - 10 || cur > 20) { P.ytResumeDone = true; return; }
+    if (cur < at - 10) P.ytPlayer.seekTo(at, true);
+  } catch (e) { P.ytResumeDone = true; }
+}
+function startYtProgressTimer() {
+  clearInterval(P.ytProgressTimer);
+  P.ytProgressTimer = setInterval(() => {
+    if ($('#playerModal').hidden || !P.ytFrame || P.liveList || !P.ytPlayer) { clearInterval(P.ytProgressTimer); P.ytProgressTimer = null; return; }
+    try {
+      const st = P.ytPlayer.getPlayerState ? P.ytPlayer.getPlayerState() : -1;
+      if (st === 0) { saveYtPosition(true); clearInterval(P.ytProgressTimer); P.ytProgressTimer = null; return; }
+      // v119: resume-seek retry — the first PLAYING poll can be a
+      // pre-roll ad (seekTo is ignored during ads), so keep trying
+      // while the playhead is still near the start.
+      if (!P.ytResumeDone) tryYtResumeSeek();
+      saveYtPosition(false);
+    } catch (e) {}
+  }, 5000);
+}
+// v119: Sound booster — VOCAL CLARITY first, not just loudness.
+// MP4/HLS only: the site's own <video> element can be routed through
+// the Web Audio API. Chain: source -> presence peaking filter (vocal
+// range ~2.8 kHz, +6 dB, so dialogue cuts through) -> DynamicsCompressor
+// (evens out quiet/loud dialogue and caps peaks, so boosted audio stays
+// clear instead of harsh-clipping) -> GainNode (up to 2x) -> destination.
+// YouTube embeds CANNOT be boosted: the IFrame API's setVolume caps at
+// 100 and a cross-origin iframe's audio can never enter the Web Audio
+// graph — the site also never touches YouTube volume, so YouTube already
+// plays at its full 100%. Levels: 0 Off, 1 Clear voice (EQ + compressor,
+// gain 1x), 2 Loud (gain 1.5x), 3 Max (gain 2x). The graph is built
+// lazily on the first enable (a user tap = a gesture, so the
+// AudioContext starts running); once built it stays connected — level 0
+// just flattens the EQ, opens the compressor and sets gain 1, so normal
+// playback is untouched. The <video> element is never replaced
+// (resetVideoElement only clears src), so createMediaElementSource is
+// called exactly once; if it ever throws, boost stays off and playback
+// continues normally.
+const BOOST_LEVELS = [
+  { label: '🔊', eq: 0, thr: 0, ratio: 1, gain: 1 },
+  { label: '🔊 Clear', eq: 6, thr: -18, ratio: 3, gain: 1 },
+  { label: '🔊 1.5×', eq: 6, thr: -18, ratio: 3, gain: 1.5 },
+  { label: '🔊 2×', eq: 6, thr: -20, ratio: 4, gain: 2 },
+];
+function ensureBoostGraph() {
+  if (P.boostNodes) return P.boostNodes;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    const v = video();
+    const ctx = new AC();
+    const src = ctx.createMediaElementSource(v);
+    const eq = ctx.createBiquadFilter();
+    eq.type = 'peaking'; eq.frequency.value = 2800; eq.Q.value = 1.0; eq.gain.value = 0;
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = 0; comp.knee.value = 20; comp.ratio.value = 1;
+    comp.attack.value = 0.003; comp.release.value = 0.25;
+    const gain = ctx.createGain(); gain.gain.value = 1;
+    src.connect(eq); eq.connect(comp); comp.connect(gain); gain.connect(ctx.destination);
+    P.boostCtx = ctx; P.boostNodes = { eq, comp, gain };
+    return P.boostNodes;
+  } catch (e) { return null; }
+}
+function applyBoost(level) {
+  P.boostLevel = level;
+  LS.set('boost', level);
+  const btn = $('#ctrlBoost');
+  if (btn) { btn.textContent = BOOST_LEVELS[level].label; btn.classList.toggle('active', level > 0); }
+  if (level === 0) {
+    // Graph (if built) goes neutral — audio passes through untouched.
+    if (P.boostNodes) { try { P.boostNodes.eq.gain.value = 0; P.boostNodes.comp.threshold.value = 0; P.boostNodes.comp.ratio.value = 1; P.boostNodes.gain.gain.value = 1; } catch (e) {} }
+    return;
+  }
+  const nodes = ensureBoostGraph();
+  if (!nodes) { P.boostLevel = 0; LS.set('boost', 0); if (btn) { btn.textContent = BOOST_LEVELS[0].label; btn.classList.remove('active'); } toast('Sound boost is not supported on this device'); return; }
+  try { if (P.boostCtx && P.boostCtx.state === 'suspended') P.boostCtx.resume(); } catch (e) {}
+  const L = BOOST_LEVELS[level];
+  try {
+    const t = P.boostCtx.currentTime;
+    nodes.eq.gain.setTargetAtTime(L.eq, t, 0.05);
+    nodes.comp.threshold.setTargetAtTime(L.thr, t, 0.05);
+    nodes.comp.ratio.setTargetAtTime(L.ratio, t, 0.05);
+    nodes.gain.gain.setTargetAtTime(L.gain, t, 0.05);
+  } catch (e) {}
+}
+function cycleBoost() {
+  if (P.ytFrame) return; // YouTube is the active player — no boost possible there
+  applyBoost(((P.boostLevel || 0) + 1) % BOOST_LEVELS.length);
+}
 
 function renderAll() {
   renderHero(); renderContinue(); renderTrending(); renderCollections();
@@ -2254,7 +2395,7 @@ function setTab(tab) {
    all: the only failure UI is #playerNotice, a small bar in normal
    flow BELOW the video area (it can never cover the video), shown only
    after a genuine playback failure. */
-const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, candFor: null, resetting: false, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0, openFallbackTimer: null, openAt: null, stuckNotified: false, stuckWatch: null, loadError: false, ytWatchdog: null, ytDeadline: 0, ytPlaylistGraceUntil: 0, ytConfirmed: false, ytOnError: null, ytShiftMsg: false, ytRetried: false, ytFrameReady: false, noticeAutoTimer: null, noticeAutoForOpen: 0, noticeAutoCount: 0 };
+const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, candFor: null, resetting: false, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0, openFallbackTimer: null, openAt: null, stuckNotified: false, stuckWatch: null, loadError: false, ytWatchdog: null, ytDeadline: 0, ytPlaylistGraceUntil: 0, ytConfirmed: false, ytOnError: null, ytShiftMsg: false, ytRetried: false, ytFrameReady: false, noticeAutoTimer: null, noticeAutoForOpen: 0, noticeAutoCount: 0, ytResumeDone: false, ytProgressTimer: null, boostCtx: null, boostNodes: null, boostLevel: 0 };
 const video = () => $('#playerVideo');
 function destroyHls() { if (P.hls) { try { P.hls.destroy(); } catch (e) {} P.hls = null; } }
 /* v23: hls.js (624KB) is no longer parsed on every visit — it loads on
@@ -2320,6 +2461,13 @@ function resetVideoElement() {
   hideNotice();
 }
 function stopPlayer() {
+  // v119: resume — save the YouTube position before tearing the player
+  // down, so reopening the title resumes where it stopped.
+  try { saveYtPosition(true); } catch (e) {}
+  clearInterval(P.ytProgressTimer); P.ytProgressTimer = null;
+  // v119: suspend the boost AudioContext when the player closes — it
+  // resumes on the next play gesture / boost tap; no silent battery use.
+  try { if (P.boostCtx && P.boostCtx.state === 'running') P.boostCtx.suspend(); } catch (e) {}
   const v = video();
   // v61: full reset (pause, src/poster out, load() to a truly empty
   // element) — the old removeAttribute('src') without load() left the
@@ -2421,6 +2569,7 @@ async function openPlayer(item, opts) {
   clearInterval(P.watchTimer); P.watchTimer = null;
   clearTimeout(P.ytTimer); P.ytTimer = null;
   clearInterval(P.ytWatchdog); P.ytWatchdog = null; P.ytOnError = null;
+  clearInterval(P.ytProgressTimer); P.ytProgressTimer = null; P.ytResumeDone = false; // v119: resume state is per-open
   destroyHls(); // a previous HLS stream must not keep fetching under the new player
   // Channel switching (v21): a previous YouTube frame must not stay on top
   // of the new stream (YouTube -> HLS/MP4), and vice versa.
@@ -2483,6 +2632,9 @@ async function openPlayer(item, opts) {
   $('#playerLoading').style.display = '';
   // v57: never show a previous title's quality/size — reset before resolving.
   $('#ctrlQuality').textContent = 'Auto';
+  // v119: sound boost — restore the saved level for MP4/HLS (the graph
+  // is built lazily on first enable; level 0 just syncs the button).
+  try { applyBoost(LS.get('boost', 0) || 0); } catch (e) {}
   try {
     // v63: the resolve must never spin for ever — 20s, then the notice
     // (with a real Retry) instead of an endless "Loading…". A late
@@ -2508,6 +2660,7 @@ function playYoutube(epItem) {
   clearInterval(P.watchTimer); P.watchTimer = null;
   clearTimeout(P.ytTimer); P.ytTimer = null;
   clearInterval(P.ytWatchdog); P.ytWatchdog = null; P.ytConfirmed = false; P.ytFrameReady = false; P.ytOnError = null; P.ytShiftMsg = false;
+  clearInterval(P.ytProgressTimer); P.ytProgressTimer = null; P.ytResumeDone = false; // v119: fresh frame — resume is re-attempted for the new load
   hideNotice();
   // Let taps reach YouTube's own player: the old gesture layer sat
   // above the iframe (z-index 3 > 2) and swallowed every tap, so the
@@ -2534,8 +2687,14 @@ function playYoutube(epItem) {
   // enablejsapi + origin (v35): the stall watchdog reads the player state
   // through the IFrame API — without it a movie embed that never starts
   // cannot be told apart from a slow one.
+  // v119: resume — a VOD embed starts AT the saved position (minus ~4s),
+  // so even the first frame after a retry / reopen lands where the viewer
+  // left off instead of 0:00. Live (liveList / playlist / channel) never
+  // gets a start offset. seekTo in the watchdog / progress timer is the
+  // fallback (e.g. when a pre-roll ad runs first).
+  const ytResumeStart = (!P.liveList && !epItem._forcePlaylist && epItem.youtubeId) ? savedResumeAt(P.item) : 0;
   const ytSrcVideo = epItem.youtubeId
-    ? 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(epItem.youtubeId) + '?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin)
+    ? 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(epItem.youtubeId) + '?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin) + (ytResumeStart > 0 ? '&start=' + Math.floor(ytResumeStart) : '')
     : null;
   // v40 — continuous TV (user: "টিভির মতো অনবরত চলে এমন আপডেট হবে
   // না" + "অল"): a channel that is not live plays ITS OWN videos for
@@ -2623,6 +2782,9 @@ function playYoutube(epItem) {
     return true;
   };
   const fallThrough = (mode) => {
+    // v119: resume — save the position BEFORE the chain reloads the
+    // frame, so the auto-retry resumes instead of restarting from 0:00.
+    try { saveYtPosition(true); } catch (e) {}
     if (mode === 'channel' && ytSrcVideo && !P.ytVideoTried) {
       P.ytVideoTried = true;
       playYoutube(Object.assign({}, epItem, { _forceVideo: true }));
@@ -2701,6 +2863,11 @@ function playYoutube(epItem) {
               // the duration cannot be read, do not guess.
               try { const d = player.getDuration ? player.getDuration() : -1; if (d === 0 || d === Infinity) { clearNotLive(epItem.liveChannel); markLiveAgain(epItem.liveChannel); } } catch (e) {}
             }
+            // v119: resume — VOD only. Seek to the saved position
+            // (seekTo is the fallback for the &start= URL param, e.g.
+            // when a pre-roll ad runs first) and start the position
+            // poller so a stall, error or close resumes, not restarts.
+            if (!P.liveList && mode === 'video') { tryYtResumeSeek(); startYtProgressTimer(); }
             clearInterval(P.ytWatchdog); P.ytWatchdog = null; return;
           }
         } catch (e) { /* state unreadable — keep waiting for the deadline */ }
@@ -2795,6 +2962,13 @@ function ensureYtApi() {
 function destroyYtPlayer() {
   if (P.ytPlayer) { try { P.ytPlayer.destroy(); } catch (e) {} P.ytPlayer = null; }
 }
+// v119: resume — a reload / tab close mid-movie must not lose the
+// position. The 5s poller saves regularly; pagehide is the last-chance
+// save for the seconds since its last tick. (MP4 too — same storage.)
+window.addEventListener('pagehide', () => {
+  try { saveYtPosition(true); } catch (e) {}
+  try { if (P.item && !P.ytFrame) { const v = video(); if (v && v.currentTime > 0 && v.duration) saveProgress(P.item, v.currentTime, v.duration); } } catch (e) {}
+});
 function videosUrlFor(epItem) {
   const cid = epItem && (epItem.liveChannel || epItem.channelId);
   return cid ? 'https://www.youtube.com/channel/' + encodeURIComponent(cid) + '/videos' : null;
@@ -3258,7 +3432,7 @@ function bindPlayer() {
   v.addEventListener('waiting', () => { if (!P.stallStart) P.stallStart = Date.now(); if (!$('#playerModal').hidden && !P.ytFrame) $('#playerLoading').style.display = ''; });
   v.addEventListener('stalled', () => { if (!P.stallStart) P.stallStart = Date.now(); });
   v.addEventListener('canplay', () => { $('#playerLoading').style.display = 'none'; hideNotice(); }); // v69: a late-loading video clears a stale stuck notice
-  v.addEventListener('playing', () => { $('#playerLoading').style.display = 'none'; hideNotice(); $('#ctrlPlay').textContent = '❚❚'; P.stallStart = null; });
+  v.addEventListener('playing', () => { $('#playerLoading').style.display = 'none'; hideNotice(); $('#ctrlPlay').textContent = '❚❚'; P.stallStart = null; try { if (P.boostCtx && P.boostCtx.state === 'suspended') P.boostCtx.resume(); } catch (e) {} }); // v119: boost context resumes on the play gesture if it started suspended
   v.addEventListener('pause', () => { $('#ctrlPlay').textContent = '▶'; });
   v.addEventListener('error', () => {
     if (P.resetting) return; // v61: the src-less load() in resetVideoElement fires an async error event — not a failure
@@ -3285,6 +3459,9 @@ function bindPlayer() {
   $('#ctrlQuality').addEventListener('click', () => openPlayerMenu('quality'));
   $('#ctrlSubs').addEventListener('click', () => openPlayerMenu('subs'));
   $('#ctrlAudio').addEventListener('click', () => openPlayerMenu('audio'));
+  // v119: sound booster (MP4/HLS only — cycles Off -> Clear voice ->
+  // Loud 1.5x -> Max 2x). Hidden with the bottom row for YouTube.
+  $('#ctrlBoost').addEventListener('click', cycleBoost);
   $('#ctrlNext').addEventListener('click', () => { if (P.item && P.item.episodes && P.epIndex + 1 < P.item.episodes.length) { P.epIndex++; openPlayer(P.item, { episodeIndex: P.epIndex }); } });
   // Live channel switching (v21): prev/next + channel picker, live only.
   $('#ctrlPrevCh').addEventListener('click', () => switchLiveChannel(-1));
