@@ -100,7 +100,7 @@ function ensureUserRepos(saved) {
 }
 const S = {
   settings: Object.assign({ lang: 'en', theme: 'lux', density: 'comfortable', hero: true, autoNext: true }, LS.get('settings', {})),
-  tab: 'home', query: '', liveCat: 'all', filters: { genre: '', lang: '', year: '', provider: '', industry: '', sort: 'rating' },
+  tab: 'home', query: '', liveCat: 'all', filters: { genre: '', lang: '', year: '', provider: '', industry: '', sort: 'newest' }, /* v130: default sort is 'newest' — new movies must open at the top, not sink under rated titles */
   catalog: [], iaItems: [], iaPage: 0, iaTotal: 0, iaLoading: false, iaDone: false, iaQuery: '',
   adultItems: [], adultPage: 0, adultTotal: 0, adultLoading: false, adultDone: false, adultQuery: '',
   providers: [], syncLog: [], syncState: 'saved',
@@ -224,6 +224,7 @@ function feedItemToTitle(m, i, providerId) {
     genre: m.genre || '', year: m.year || null, language: m.language || '',
     country: m.country || '', industry: m.industry || '',
     description: m.description || '', rating: typeof m.rating === 'number' ? m.rating : null,
+    addedDate: m.addedDate || '', /* v130: hunt stamps this ("2026-12-07"); it was dropped here, so 'newest' sort + Trending saw undefined */
     videoUrl: m.videoUrl || '', poster: m.poster || null,
     youtubeId: m.youtubeId || '',
     episodes: (m.episodes || []).map(ep => ({ title: ep.title || '', youtubeId: ep.youtubeId || '', video: ep.video || '', videoUrl: ep.videoUrl || '', poster: ep.poster || '', note: ep.note || '' })),
@@ -951,7 +952,12 @@ function filteredItems() {
   if (s === 'rating') items.sort((a, b) => (b.rating || 0) - (a.rating || 0));
   else if (s === 'year') items.sort((a, b) => (b.year || 0) - (a.year || 0));
   else if (s === 'name') items.sort((a, b) => a.name.localeCompare(b.name));
-  else if (s === 'newest') items.sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0));
+  /* v130: 'newest' must order by addition date. Feed items carry addedDate
+     ("2026-12-07"), NOT addedAt (numeric, user uploads only) — the old
+     comparator read addedAt only, so every feed item scored 0 and the sort
+     did nothing. addedDate desc, then addedAt desc, then feed position desc
+     (same-day additions, latest first) — same tiebreak as Trending. */
+  else if (s === 'newest') { const idx = new Map(S.library.map((it, i) => [it, i])); items.sort((a, b) => (b.addedDate || '').localeCompare(a.addedDate || '') || (b.addedAt || 0) - (a.addedAt || 0) || (idx.get(b) - idx.get(a))); }
   return items;
 }
 function cardEl(item, opts) {
@@ -4636,6 +4642,7 @@ function bindEvents() {
   [['#filterGenre', 'genre'], ['#filterLang', 'lang'], ['#filterIndustry', 'industry'], ['#filterYear', 'year'], ['#filterProvider', 'provider'], ['#filterSort', 'sort']].forEach(([sel, key]) => {
     $(sel).addEventListener('change', ev => { S.filters[key] = ev.target.value; S.gridShown = 24; renderGrid(); });
   });
+  $('#filterSort').value = S.filters.sort; // v130: default sort is 'newest' — show it in the dropdown, not the HTML first option ('rating')
   // v110: "Show All ›" pills on the section headers — Trending opens the
   // Movies tab newest-first, Continue opens History, the grid reveals all
   // filtered titles at once.
