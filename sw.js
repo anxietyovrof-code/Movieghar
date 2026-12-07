@@ -1,7 +1,7 @@
 /* Cinema Ghor service worker — makes the app installable (PWA) and fast on repeat visits.
    Caches only same-origin app files (the app shell + local data). Videos, Archive.org
    and TMDb traffic always go to the network. Safe to delete: the site works without it. */
-const CACHE = 'cinemaghar-v140';
+const CACHE = 'cinemaghar-v141';
 const CORE = [
   './',
   'index.html',
@@ -40,6 +40,24 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return; // external hosts: network only
+  // v141: data/feed.json is network-first. The catalog updates several times
+  // a day via feed-only pushes (no version bump), so a cached copy would hide
+  // new movies/series forever — refresh alone never helped. Fall back to the
+  // cached copy only when the network fails (offline).
+  if (url.pathname.endsWith('data/feed.json')) {
+    e.respondWith(
+      fetch(e.request)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(e.request, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(e.request))
+    );
+    return;
+  }
   e.respondWith(
     caches.match(e.request).then((hit) => {
       if (hit) return hit;
