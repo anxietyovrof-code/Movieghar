@@ -1286,7 +1286,11 @@ const LIVE_CHANNELS = [
   // verified: oEmbed author "GTV News", isLive:true, play OK, started
   // 2026-12-07T13:00:36Z, embedding allowed; re-verified still live
   // at 19:15 ("জিটিভির সন্ধ্যার সংবাদ, ০৭ ডিসেম্বর ২০২৬").
-  { name: 'Gazi TV (GTV)', nameBn: 'গাজী টিভি', cat: 'bd', youtubeId: 'eJRuFJhyTw4', liveChannel: 'UCjIi0uZg4h5Ar8gvLDTrGwA' },
+  // v138 (22:00 sweep): old eJRuFJhyTw4 ended 2026-12-07T13:47:17Z;
+  // new J7ejgn-DXI8 verified: oEmbed author "GTV News", isLive:true,
+  // play OK, started 2026-12-07T16:01:48Z, embedding allowed,
+  // "টাইমলাইন বাংলাদেশ | Gtv Live".
+  { name: 'Gazi TV (GTV)', nameBn: 'গাজী টিভি', cat: 'bd', youtubeId: 'J7ejgn-DXI8', liveChannel: 'UCjIi0uZg4h5Ar8gvLDTrGwA' },
   { name: 'EKHON TV', nameBn: 'এখন টিভি', cat: 'bd', youtubeId: 'VfTpNyBbvEQ', liveChannel: 'UCWVqdPTigfQ-cSNwG7O9MeA' },
   { name: 'NTV', nameBn: 'এনটিভি', cat: 'bd', youtubeId: 'bzkwxuW8Z4k', liveChannel: 'UC0V3IJCnr6ZNjB9t_GLhFFA' },
   { name: 'RTV', nameBn: 'আরটিভি', cat: 'bd', youtubeId: 'QPznOv9g7fM', liveChannel: 'UCR0hSGudjeZfnGL3uodU9Sw' },
@@ -1419,7 +1423,11 @@ const LIVE_CHANNELS = [
   // 2026-12-07T12:17:36Z ("দেশ ও জনপদের সংবাদ"); new YupgqZmqR8s verified:
   // oEmbed author "Bangladesh Television", isLive:true, play OK, started
   // 2026-12-07T13:59:29Z, embedding allowed, "রাত ০৮টার সংবাদ".
-  { name: 'BTV', nameBn: 'বিটিভি', cat: 'bd', youtubeId: 'YupgqZmqR8s', liveChannel: 'UClzwimpLoZu9us9MwalLbtA' },
+  // v138: ID refreshed 2026-12-07 22:00 sweep — old YupgqZmqR8s ended
+  // 2026-12-07T14:29:30Z ("রাত ০৮টার সংবাদ"); new qPJkmgX0JcE verified:
+  // oEmbed author "Bangladesh Television", isLive:true, play OK, started
+  // 2026-12-07T15:59:30Z, embedding allowed, "রাত ১০টার সংবাদ".
+  { name: 'BTV', nameBn: 'বিটিভি', cat: 'bd', youtubeId: 'qPJkmgX0JcE', liveChannel: 'UClzwimpLoZu9us9MwalLbtA' },
   // v73: ID refreshed 2026-12-06 13:51 sweep — old cHj_sx4o69g ended
   // 2026-12-05T10:29Z; new LxlWX7UCfIc verified: oEmbed author
   // "mytv Bangladesh", isLive:true, play OK, started 2026-12-06T06:52:19Z,
