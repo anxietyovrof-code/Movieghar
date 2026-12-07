@@ -1069,7 +1069,11 @@ const COLLECTIONS = [
   { emoji: '🇧🇩', key: 'industry', value: 'ঢালিউড' },
   { emoji: '🇮🇳', key: 'industry', value: 'বলিউড' },
   { emoji: '⭐', key: 'industry', value: 'হলিউড' },
-  { emoji: '🎬', key: 'lang', value: 'বাংলা' },
+  /* v133 (user): "Bengali" is Kolkata movies ONLY — industry 'টালিগঞ্জ'.
+     It used to filter language 'বাংলা', which mixed Bangladeshi (Dhallywood)
+     and Kolkata films. 'টলিউড' is Telugu, NOT Kolkata (all 149 titles are
+     Telugu films dubbed into Hindi/Bengali), so it is NOT included. */
+  { emoji: '🎬', key: 'industry', value: 'টালিগঞ্জ', name: 'Bengali', nameBn: 'বাংলা' },
   { emoji: '🎥', key: 'lang', value: 'হিন্দি ডাবড' },
   { emoji: '🎭', key: 'lang', value: 'বাংলা ডাবড' },
   /* v132 (user): Turkish Series — Turkish Bengali-dubbed series, industry
