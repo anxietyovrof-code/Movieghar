@@ -1438,7 +1438,7 @@ const LIVE_CHANNELS = [
   // 2026-12-07T14:29:30Z ("রাত ০৮টার সংবাদ"); new qPJkmgX0JcE verified:
   // oEmbed author "Bangladesh Television", isLive:true, play OK, started
   // 2026-12-07T15:59:30Z, embedding allowed, "রাত ১০টার সংবাদ".
-  { name: 'BTV', nameBn: 'বিটিভি', cat: 'bd', youtubeId: 'qPJkmgX0JcE', liveChannel: 'UClzwimpLoZu9us9MwalLbtA' },
+  { name: 'BTV', nameBn: 'বিটিভি', cat: 'bd', youtubeId: 'I2heUJ5raQs', liveChannel: 'UClzwimpLoZu9us9MwalLbtA' },
   // v73: ID refreshed 2026-12-06 13:51 sweep — old cHj_sx4o69g ended
   // 2026-12-05T10:29Z; new LxlWX7UCfIc verified: oEmbed author
   // "mytv Bangladesh", isLive:true, play OK, started 2026-12-06T06:52:19Z,
