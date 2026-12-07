@@ -275,6 +275,11 @@ textarea#jsonImport{width:100%;min-height:110px;font-family:ui-monospace,monospa
 .player-modal{align-items:stretch;flex-direction:column;background:#000}
 .player-modal .modal-backdrop{display:none}
 .player-wrap{position:relative;flex:1 1 auto;min-height:0;width:100%;background:#000;overflow:hidden}
+/* Fullscreen landscape (v115): the wrap fills the screen when
+   fullscreened; the video/iframe already fill the wrap. Gold active
+   state marks the fullscreen buttons while fullscreen is on. */
+#playerWrap:fullscreen, #playerWrap:-webkit-full-screen, #playerWrap:-moz-full-screen{width:100%;height:100%;background:#000}
+#ctrlFull.active, #ctrlFullTop.active{color:var(--accent-2);border-color:var(--accent)}
 #playerVideo{width:100%;height:100%;object-fit:contain;background:#000}
 .player-loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;background:rgba(0,0,0,.45);pointer-events:none;z-index:5}
 .player-loading p{margin:0;color:#eee;font-size:.9rem;text-shadow:0 1px 6px #000}

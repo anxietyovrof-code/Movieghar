@@ -2271,7 +2271,14 @@ function ensureHls() {
   return hlsLoadPromise;
 }
 function showModal(id) { $('#' + id).hidden = false; }
-function closeModal(id) { $('#' + id).hidden = true; if (id === 'playerModal') stopPlayer(); if (id === 'detailModal') document.body.style.overflow = ''; }
+function closeModal(id) {
+  // Fullscreen landscape (v115): leave fullscreen BEFORE hiding the
+  // modal, so closing the player can never strand a black fullscreen.
+  if (id === 'playerModal' && (document.fullscreenElement || document.webkitFullscreenElement)) {
+    try { const ex = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen(); if (ex && ex.catch) ex.catch(() => {}); } catch (e) {}
+  }
+  $('#' + id).hidden = true; if (id === 'playerModal') stopPlayer(); if (id === 'detailModal') document.body.style.overflow = '';
+}
 function hideNotice() { $('#playerNotice').hidden = true; clearTimeout(P.noticeAutoTimer); P.noticeAutoTimer = null; }
 /* v61: HARD RESET of the <video> element — called on every openPlayer and
    on player close. The old code never touched the element in openPlayer, so
@@ -3147,6 +3154,57 @@ async function startDownload(item, url, label) {
     if (e.name !== 'AbortError') toast(t('dlFailed'));
   } finally { dl.hidden = true; P.dlAbort = null; }
 }
+// Fullscreen landscape (v115): the ⛶ button must actually play the video
+// fullscreen in LANDSCAPE on phones. Android Chrome only allows
+// screen.orientation.lock() while fullscreen, so: enter fullscreen
+// first, then lock. Every step is guarded — a device that cannot lock
+// (or cannot fullscreen the wrapper) still gets plain fullscreen, and
+// iOS falls back to the native video fullscreen.
+function lockLandscape() {
+  try {
+    if (screen.orientation && screen.orientation.lock) {
+      const p = screen.orientation.lock('landscape');
+      if (p && p.catch) p.catch(() => {});
+    }
+  } catch (e) {}
+}
+function unlockOrientation() {
+  try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {}
+}
+function requestWrapFullscreen() {
+  const wrap = $('#playerWrap');
+  const req = wrap.requestFullscreen || wrap.webkitRequestFullscreen || wrap.mozRequestFullScreen || wrap.msRequestFullscreen;
+  if (req) {
+    let p = null;
+    try { p = req.call(wrap); } catch (e) {}
+    if (p && p.then) p.then(() => lockLandscape()).catch(() => {});
+    else setTimeout(lockLandscape, 60);
+    return true;
+  }
+  // iOS fallback: native fullscreen on the <video> element (MP4/HLS only;
+  // for YouTube on iOS, YouTube's own fullscreen button is the fallback).
+  const v = video();
+  if (v && v.webkitEnterFullscreen) { try { v.webkitEnterFullscreen(); return true; } catch (e) {} }
+  return false;
+}
+function toggleFullscreenLandscape() {
+  const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+  if (fsEl) {
+    try { const ex = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen(); if (ex && ex.catch) ex.catch(() => {}); } catch (e) {}
+  } else requestWrapFullscreen();
+}
+// Exiting fullscreen by ANY path (button, Android back gesture, Esc)
+// must release the orientation lock so the phone rotates normally again,
+// and must clear the gold active state on both fullscreen buttons.
+function onFullscreenChange() {
+  const on = !!(document.fullscreenElement || document.webkitFullscreenElement);
+  const b1 = $('#ctrlFull'), b2 = $('#ctrlFullTop');
+  if (b1) b1.classList.toggle('active', on);
+  if (b2) b2.classList.toggle('active', on);
+  if (!on) unlockOrientation();
+}
+document.addEventListener('fullscreenchange', onFullscreenChange);
+document.addEventListener('webkitfullscreenchange', onFullscreenChange);
 function bindPlayer() {
   const v = video();
   // v68: repeating stuck watchdog (2s) — the one-shot 22s timer alone
@@ -3205,11 +3263,11 @@ function bindPlayer() {
   // Cast to TV (v25): MP4/HLS cast directly; YouTube shows the Chrome-menu note.
   $('#ctrlCast').addEventListener('click', onCastButton);
   $('#ctrlPip').addEventListener('click', async () => { try { if (document.pictureInPictureElement) await document.exitPictureInPicture(); else await v.requestPictureInPicture(); } catch (e) { toast(t('pipFailed')); } });
-  $('#ctrlFull').addEventListener('click', () => {
-    const wrap = $('#playerWrap');
-    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-    else wrap.requestFullscreen().catch(() => {});
-  });
+  $('#ctrlFull').addEventListener('click', toggleFullscreenLandscape);
+  // Top-bar fullscreen (v115): always visible — the bottom controls are
+  // hidden for YouTube, so this is the landscape/fullscreen control for
+  // every playback type (movies, series, Live TV, 18+).
+  $('#ctrlFullTop').addEventListener('click', toggleFullscreenLandscape);
   $('#seekBar').addEventListener('input', ev => { if (v.duration) v.currentTime = (parseFloat(ev.target.value) / 100) * v.duration; });
   v.addEventListener('click', () => togglePlay());
   // center-tap / double-tap gestures on the gesture layer (MP4/HLS only —
@@ -3232,7 +3290,7 @@ function bindPlayer() {
   });
   document.addEventListener('keydown', ev => {
     if ($('#playerModal').hidden) return;
-    if (ev.key === 'Escape') closeModal('playerModal');
+    if (ev.key === 'Escape') { if (document.fullscreenElement || document.webkitFullscreenElement) return; closeModal('playerModal'); }
     else if (ev.key === ' ') { ev.preventDefault(); togglePlay(); }
     else if (ev.key === 'ArrowRight') skipBy(10);
     else if (ev.key === 'ArrowLeft') skipBy(-10);
