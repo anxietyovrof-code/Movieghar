@@ -2762,6 +2762,10 @@ async function openPlayer(item, opts) {
   $('#playerLoading').style.display = '';
   $('#playerLoadingText').textContent = t('loading');
   $('#ctrlNext').hidden = !(item.episodes && item.episodes.length > 1);
+  // v145: top-bar Next Episode — visible whenever a next episode exists.
+  // The bottom controls are hidden for YouTube, so this is the only
+  // Next option for YouTube series; hidden for Live TV / single titles.
+  $('#ctrlNextTop').hidden = !(item.episodes && item.episodes.length > 1 && (P.epIndex || 0) + 1 < item.episodes.length);
   // v122: Android Back must close the player, not leave the site — the
   // player is a modal overlay, so without a history entry Back
   // navigated away from the site. Push one entry per FRESH open only;
@@ -3091,7 +3095,7 @@ function playYoutube(epItem) {
     // offset only eats black letterbox space, never video.
     fr.style.cssText = 'position:absolute;left:0;right:0;top:var(--player-top-h,4.2rem);width:100%;height:calc(100% - var(--player-top-h,4.2rem));border:0;z-index:2';
     let settled = false;
-    const done = () => { if (settled) return; settled = true; clearTimeout(P.ytTimer); P.ytTimer = null; $('#playerLoading').style.display = 'none'; P.ytFrameReady = true; if (mode !== 'playlist') P.ytOnError = () => { if ($('#playerModal').hidden || P.ytFrame !== fr) return; fallThrough(mode); }; else P.ytOnError = null; if (P.liveList) watchYtEnded(mode); /* v126: start the resume poller when the frame loads — not only when the watchdog later sees PLAYING (the API can arrive late on a slow network, and until it does nothing is saved). */ if (!P.liveList && mode === 'video') { try { tryYtResumeSeek(); startYtProgressTimer(); } catch (e) {} } };
+    const done = () => { if (settled) return; settled = true; clearTimeout(P.ytTimer); P.ytTimer = null; $('#playerLoading').style.display = 'none'; P.ytFrameReady = true; if (mode !== 'playlist') P.ytOnError = () => { if ($('#playerModal').hidden || P.ytFrame !== fr) return; fallThrough(mode); }; else P.ytOnError = null; watchYtEnded(mode); /* v145: movies/series need the watcher too — series auto-next on ENDED + fast failure on YouTube errors (a blocked movie used to spin ~60s with no error handler). */ /* v126: start the resume poller when the frame loads — not only when the watchdog later sees PLAYING (the API can arrive late on a slow network, and until it does nothing is saved). */ if (!P.liveList && mode === 'video') { try { tryYtResumeSeek(); startYtProgressTimer(); } catch (e) {} } };
     const onYtFail = () => {
       if (settled) return;
       if (tried < 1) { tried++; loadYt(mode); return; }
@@ -3207,6 +3211,10 @@ async function watchYtEnded(mode) {
           // player instance.
           if ($('#playerModal').hidden) return;
           if (ev && ev.target && P.ytPlayer && ev.target !== P.ytPlayer) return;
+          // v145: error 101/150 (embedding not allowed / geo-blocked) is
+          // permanent for this video — the auto-retry would fail the
+          // same way, so skip it and go straight to the notice.
+          if (!P.liveList && ev && (ev.data === 101 || ev.data === 150)) P.ytRetried = true;
           const h = P.ytOnError; P.ytOnError = null;
           if (h) { try { h(); } catch (e) {} }
         },
@@ -3215,6 +3223,14 @@ async function watchYtEnded(mode) {
           if (ev.data !== ended || $('#playerModal').hidden) return;
           const it = currentEpItem();
           if (!it) return;
+          // v145: series auto-next (YouTube) — the MP4 'ended' handler
+          // already did this, but YouTube episodes never had it: the
+          // watcher was only attached for Live TV. Same Settings
+          // toggle (autoNext, on by default); Live TV is untouched.
+          if (!P.liveList && P.item && P.item.episodes && P.epIndex + 1 < P.item.episodes.length) {
+            if (S.settings.autoNext) { P.epIndex++; toast(t('nextEp')); openPlayer(P.item, { episodeIndex: P.epIndex }); }
+            return;
+          }
           // Live ended — reload the channel embed once (v32).
           if (mode === 'channel' && !P.ytReloadedOnce) {
             P.ytReloadedOnce = true;
@@ -3757,6 +3773,8 @@ function bindPlayer() {
   // Loud 1.5x -> Max 2x). Hidden with the bottom row for YouTube.
   $('#ctrlBoost').addEventListener('click', cycleBoost);
   $('#ctrlNext').addEventListener('click', () => { if (P.item && P.item.episodes && P.epIndex + 1 < P.item.episodes.length) { P.epIndex++; openPlayer(P.item, { episodeIndex: P.epIndex }); } });
+  // v145: top-bar Next Episode — same action as the bottom ⏭ button.
+  $('#ctrlNextTop').addEventListener('click', () => { if (P.item && P.item.episodes && P.epIndex + 1 < P.item.episodes.length) { P.epIndex++; openPlayer(P.item, { episodeIndex: P.epIndex }); } });
   // Live channel switching (v21): prev/next + channel picker, live only.
   $('#ctrlPrevCh').addEventListener('click', () => switchLiveChannel(-1));
   $('#ctrlNextCh').addEventListener('click', () => switchLiveChannel(1));
