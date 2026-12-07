@@ -1470,12 +1470,13 @@ const LIVE_CHANNELS = [
   // Boishakhi TV stays a link-out — its /live video is not a live stream.
   { name: 'Maasranga TV', nameBn: 'মাছরাঙা টিভি', cat: 'bd', youtubeId: 'os1F-lba5LE', liveChannel: 'UCtsMSFafzAFwKwiINyZwUCA' },
   { name: 'Mohona TV', nameBn: 'মোহনা টিভি', cat: 'bd', youtubeId: '4GSvuIY9O-I', liveChannel: 'UClaB4nJvlzjoDgRjGsHITYQ' },
-  // v96: ID refreshed 2026-12-06 22:30 sweep — old yqbdz4mK0A8 ended;
-  // new ky_sDxe61DU verified: oEmbed author "Global Folk"
-  // (@globaltvfolk), isLiveContent:true, isLive:true, play OK, started
-  // 2026-12-06T16:30:09Z, max 1080p, "গ্লোবাল মিউজিক এর পুন:প্রচার"
-  // (Global Folk music rebroadcast on Global TV's /live).
-  { name: 'Global TV', nameBn: 'গ্লোবাল টিভি', cat: 'bd', youtubeId: 'ky_sDxe61DU', liveChannel: 'UCvmFHb_tbHx59TvXMldoRQQ' },
+  // v140: ID refreshed 2026-12-07 22:30 sweep — old ky_sDxe61DU ended
+  // 2026-12-06T18:57:30Z; new drtTLBGzU3U verified: oEmbed author
+  // "Global Folk" (@globaltvfolk), isLiveContent:true, play OK, started
+  // 2026-12-07T16:30:11Z, max 1080p, "গ্লোবাল মিউজিক এর পুন:প্রচার"
+  // (Global Folk music rebroadcast on Global TV's /live; daily 16:30
+  // program — ID rotates, sweep follows /live each run).
+  { name: 'Global TV', nameBn: 'গ্লোবাল টিভি', cat: 'bd', youtubeId: 'drtTLBGzU3U', liveChannel: 'UCvmFHb_tbHx59TvXMldoRQQ' },
   { name: 'Sangsad TV', nameBn: 'সংসদ টিভি', cat: 'bd', youtubeId: 'uLZ7JpykJGo', liveChannel: 'UCyJPTg0QP6FqUkvOocf2Gtg' },
   { name: 'Bangla TV', nameBn: 'বাংলা টিভি', cat: 'bd', youtubeId: 'c6jHwHsWhXE', liveChannel: 'UCjar4HMbjkbSu1vN1jtKiyQ' },
   // v47: Kolkata TV — verified 2026-12-05 19:19 sweep: oEmbed author
