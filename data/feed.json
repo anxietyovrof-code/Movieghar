@@ -9513,7 +9513,7 @@
  },
  {
   "country": "বাংলাদেশ",
-  "description": "SATV Natok-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে। মোট ৭১ পর্বের ধারাবাহিক, ১২ পর্ব এখানে।",
+  "description": "SATV Natok-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে। মোট ৭১ পর্বের ধারাবাহিক — YouTube-এ উপলভ্য ৩৭ পর্ব এখানে।",
   "episodes": [
    {
     "poster": "https://i.ytimg.com/vi/u2NkS7ymTK4/sddefault.jpg",
@@ -9524,6 +9524,16 @@
     "poster": "https://i.ytimg.com/vi/M3R0R_cjR0U/sddefault.jpg",
     "title": "Episode 2",
     "youtubeId": "M3R0R_cjR0U"
+   },
+   {
+    "youtubeId": "4SkcBY2DjdI",
+    "title": "Episode 11",
+    "poster": "https://i.ytimg.com/vi/4SkcBY2DjdI/maxresdefault.jpg"
+   },
+   {
+    "youtubeId": "Jk-Mm5EEKNo",
+    "title": "Episode 14",
+    "poster": "https://i.ytimg.com/vi/Jk-Mm5EEKNo/maxresdefault.jpg"
    },
    {
     "poster": "https://i.ytimg.com/vi/eaOD4HCdex8/maxresdefault.jpg",
@@ -9551,9 +9561,19 @@
     "youtubeId": "yB277vBUa3I"
    },
    {
+    "youtubeId": "nNqXFjLADNQ",
+    "title": "Episode 23",
+    "poster": "https://i.ytimg.com/vi/nNqXFjLADNQ/maxresdefault.jpg"
+   },
+   {
     "poster": "https://i.ytimg.com/vi/2sU3pklAEwo/maxresdefault.jpg",
     "title": "Episode 24",
     "youtubeId": "2sU3pklAEwo"
+   },
+   {
+    "youtubeId": "Qt46-Gzd3fQ",
+    "title": "Episode 27",
+    "poster": "https://i.ytimg.com/vi/Qt46-Gzd3fQ/maxresdefault.jpg"
    },
    {
     "poster": "https://i.ytimg.com/vi/7EcQRYh1c5w/maxresdefault.jpg",
@@ -9574,6 +9594,111 @@
     "poster": "https://i.ytimg.com/vi/qHYEQacF0qc/sddefault.jpg",
     "title": "Episode 34",
     "youtubeId": "qHYEQacF0qc"
+   },
+   {
+    "youtubeId": "YwR8sc4G22M",
+    "title": "Episode 35",
+    "poster": "https://i.ytimg.com/vi/YwR8sc4G22M/sddefault.jpg"
+   },
+   {
+    "youtubeId": "geFSsIsZbw0",
+    "title": "Episode 36",
+    "poster": "https://i.ytimg.com/vi/geFSsIsZbw0/maxresdefault.jpg"
+   },
+   {
+    "youtubeId": "QnWBMJ3dpZk",
+    "title": "Episode 41",
+    "poster": "https://i.ytimg.com/vi/QnWBMJ3dpZk/sddefault.jpg"
+   },
+   {
+    "youtubeId": "S9K_D0FeNAE",
+    "title": "Episode 42",
+    "poster": "https://i.ytimg.com/vi/S9K_D0FeNAE/maxresdefault.jpg"
+   },
+   {
+    "youtubeId": "61TDXFIOxOY",
+    "title": "Episode 43",
+    "poster": "https://i.ytimg.com/vi/61TDXFIOxOY/maxresdefault.jpg"
+   },
+   {
+    "youtubeId": "iMUB42Ob3DQ",
+    "title": "Episode 45",
+    "poster": "https://i.ytimg.com/vi/iMUB42Ob3DQ/maxresdefault.jpg"
+   },
+   {
+    "youtubeId": "3fNr9L4vz_s",
+    "title": "Episode 46",
+    "poster": "https://i.ytimg.com/vi/3fNr9L4vz_s/sddefault.jpg"
+   },
+   {
+    "youtubeId": "ogpz5xvT32E",
+    "title": "Episode 47",
+    "poster": "https://i.ytimg.com/vi/ogpz5xvT32E/maxresdefault.jpg"
+   },
+   {
+    "youtubeId": "CLMVx8V0R94",
+    "title": "Episode 48",
+    "poster": "https://i.ytimg.com/vi/CLMVx8V0R94/sddefault.jpg"
+   },
+   {
+    "youtubeId": "PWajkF_3vkE",
+    "title": "Episode 50",
+    "poster": "https://i.ytimg.com/vi/PWajkF_3vkE/maxresdefault.jpg"
+   },
+   {
+    "youtubeId": "tf7gr8LKbDw",
+    "title": "Episode 51",
+    "poster": "https://i.ytimg.com/vi/tf7gr8LKbDw/maxresdefault.jpg"
+   },
+   {
+    "youtubeId": "wnO5NU2xacY",
+    "title": "Episode 54",
+    "poster": "https://i.ytimg.com/vi/wnO5NU2xacY/maxresdefault.jpg"
+   },
+   {
+    "youtubeId": "0Yt5VhloLFc",
+    "title": "Episode 55",
+    "poster": "https://i.ytimg.com/vi/0Yt5VhloLFc/sddefault.jpg"
+   },
+   {
+    "youtubeId": "nnPCV30tgVA",
+    "title": "Episode 57",
+    "poster": "https://i.ytimg.com/vi/nnPCV30tgVA/maxresdefault.jpg"
+   },
+   {
+    "youtubeId": "kRiiGR0J3_I",
+    "title": "Episode 58",
+    "poster": "https://i.ytimg.com/vi/kRiiGR0J3_I/maxresdefault.jpg"
+   },
+   {
+    "youtubeId": "FaWqEe_kpGk",
+    "title": "Episode 61",
+    "poster": "https://i.ytimg.com/vi/FaWqEe_kpGk/sddefault.jpg"
+   },
+   {
+    "youtubeId": "Vg0Vcnysn9c",
+    "title": "Episode 63",
+    "poster": "https://i.ytimg.com/vi/Vg0Vcnysn9c/maxresdefault.jpg"
+   },
+   {
+    "youtubeId": "zngNa9P78nU",
+    "title": "Episode 64",
+    "poster": "https://i.ytimg.com/vi/zngNa9P78nU/maxresdefault.jpg"
+   },
+   {
+    "youtubeId": "uNWkGJW-Mzs",
+    "title": "Episode 66",
+    "poster": "https://i.ytimg.com/vi/uNWkGJW-Mzs/sddefault.jpg"
+   },
+   {
+    "youtubeId": "Efl8vt6Pi54",
+    "title": "Episode 70",
+    "poster": "https://i.ytimg.com/vi/Efl8vt6Pi54/sddefault.jpg"
+   },
+   {
+    "youtubeId": "pp84hSt3zjE",
+    "title": "Episode 71",
+    "poster": "https://i.ytimg.com/vi/pp84hSt3zjE/sddefault.jpg"
    }
   ],
   "genre": "Drama",
@@ -9591,7 +9716,7 @@
  },
  {
   "country": "বাংলাদেশ",
-  "description": "SATV Natok-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে। মোট ৪৮ পর্বের ধারাবাহিক, ১২ পর্ব এখানে।",
+  "description": "SATV Natok-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে। মোট ৪৮ পর্বের ধারাবাহিক — YouTube-এ উপলভ্য ২৩ পর্ব এখানে।",
   "episodes": [
    {
     "poster": "https://i.ytimg.com/vi/ZzhRiZYs28I/maxresdefault.jpg",
@@ -9652,6 +9777,61 @@
     "poster": "https://i.ytimg.com/vi/Wi5M91d78X4/maxresdefault.jpg",
     "title": "Episode 26",
     "youtubeId": "Wi5M91d78X4"
+   },
+   {
+    "youtubeId": "7fdFuOTK0lk",
+    "title": "Episode 28",
+    "poster": "https://i.ytimg.com/vi/7fdFuOTK0lk/maxresdefault.jpg"
+   },
+   {
+    "youtubeId": "Ybk3BKnHhnk",
+    "title": "Episode 31",
+    "poster": "https://i.ytimg.com/vi/Ybk3BKnHhnk/maxresdefault.jpg"
+   },
+   {
+    "youtubeId": "pnQZiKPLSNQ",
+    "title": "Episode 33",
+    "poster": "https://i.ytimg.com/vi/pnQZiKPLSNQ/maxresdefault.jpg"
+   },
+   {
+    "youtubeId": "hA8V-fcSjMM",
+    "title": "Episode 39",
+    "poster": "https://i.ytimg.com/vi/hA8V-fcSjMM/maxresdefault.jpg"
+   },
+   {
+    "youtubeId": "7bvZiZW_Wjo",
+    "title": "Episode 40",
+    "poster": "https://i.ytimg.com/vi/7bvZiZW_Wjo/maxresdefault.jpg"
+   },
+   {
+    "youtubeId": "z4UqJRDv9DM",
+    "title": "Episode 41",
+    "poster": "https://i.ytimg.com/vi/z4UqJRDv9DM/maxresdefault.jpg"
+   },
+   {
+    "youtubeId": "my9i4OJPVGs",
+    "title": "Episode 42",
+    "poster": "https://i.ytimg.com/vi/my9i4OJPVGs/maxresdefault.jpg"
+   },
+   {
+    "youtubeId": "mh16nNPjHcs",
+    "title": "Episode 43",
+    "poster": "https://i.ytimg.com/vi/mh16nNPjHcs/maxresdefault.jpg"
+   },
+   {
+    "youtubeId": "avOEi6T8H2o",
+    "title": "Episode 44",
+    "poster": "https://i.ytimg.com/vi/avOEi6T8H2o/maxresdefault.jpg"
+   },
+   {
+    "youtubeId": "Zie0t2oZWXs",
+    "title": "Episode 47",
+    "poster": "https://i.ytimg.com/vi/Zie0t2oZWXs/maxresdefault.jpg"
+   },
+   {
+    "youtubeId": "j6VcT2LCyPw",
+    "title": "Episode 48",
+    "poster": "https://i.ytimg.com/vi/j6VcT2LCyPw/maxresdefault.jpg"
    }
   ],
   "genre": "Comedy",
@@ -9669,7 +9849,7 @@
  },
  {
   "country": "বাংলাদেশ",
-  "description": "SATV Natok-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে। মোট ৫৭ পর্বের ধারাবাহিক, ১২ পর্ব এখানে।",
+  "description": "SATV Natok-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে। মোট ৫৭ পর্বের ধারাবাহিক — YouTube-এ উপলভ্য ২৩ পর্ব এখানে।",
   "episodes": [
    {
     "poster": "https://i.ytimg.com/vi/gdVQ0V1KSF0/maxresdefault.jpg",
@@ -9730,6 +9910,61 @@
     "poster": "https://i.ytimg.com/vi/yiRgacK1qiY/maxresdefault.jpg",
     "title": "Episode 17",
     "youtubeId": "yiRgacK1qiY"
+   },
+   {
+    "youtubeId": "ADuPhBawgRQ",
+    "title": "Episode 19",
+    "poster": "https://i.ytimg.com/vi/ADuPhBawgRQ/maxresdefault.jpg"
+   },
+   {
+    "youtubeId": "tr8rbDnIvLI",
+    "title": "Episode 20",
+    "poster": "https://i.ytimg.com/vi/tr8rbDnIvLI/maxresdefault.jpg"
+   },
+   {
+    "youtubeId": "KokQjkJ1_7E",
+    "title": "Episode 21",
+    "poster": "https://i.ytimg.com/vi/KokQjkJ1_7E/maxresdefault.jpg"
+   },
+   {
+    "youtubeId": "pzjn0aXYkA8",
+    "title": "Episode 22",
+    "poster": "https://i.ytimg.com/vi/pzjn0aXYkA8/maxresdefault.jpg"
+   },
+   {
+    "youtubeId": "LQfvUOPeK5U",
+    "title": "Episode 26",
+    "poster": "https://i.ytimg.com/vi/LQfvUOPeK5U/maxresdefault.jpg"
+   },
+   {
+    "youtubeId": "mlsnqv3TvNY",
+    "title": "Episode 27",
+    "poster": "https://i.ytimg.com/vi/mlsnqv3TvNY/maxresdefault.jpg"
+   },
+   {
+    "youtubeId": "dKDx90D03QM",
+    "title": "Episode 36",
+    "poster": "https://i.ytimg.com/vi/dKDx90D03QM/maxresdefault.jpg"
+   },
+   {
+    "youtubeId": "XuJ4QMRSXdY",
+    "title": "Episode 42",
+    "poster": "https://i.ytimg.com/vi/XuJ4QMRSXdY/maxresdefault.jpg"
+   },
+   {
+    "youtubeId": "5bK0CgyQoDY",
+    "title": "Episode 49",
+    "poster": "https://i.ytimg.com/vi/5bK0CgyQoDY/maxresdefault.jpg"
+   },
+   {
+    "youtubeId": "MPWP_5iFwZ8",
+    "title": "Episode 50",
+    "poster": "https://i.ytimg.com/vi/MPWP_5iFwZ8/maxresdefault.jpg"
+   },
+   {
+    "youtubeId": "QLIwrSZOZ70",
+    "title": "Episode 57",
+    "poster": "https://i.ytimg.com/vi/QLIwrSZOZ70/maxresdefault.jpg"
    }
   ],
   "genre": "Drama",
@@ -17750,5 +17985,20 @@
   "videoUrl": "",
   "year": 2013,
   "youtubeId": "KFlLpSrFAzg"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "বাংলাদেশ",
+  "description": "Banglavision DRAMA-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল নাটক — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Drama",
+  "industry": "ঢালিউড",
+  "kind": "natok",
+  "language": "বাংলা",
+  "name": "Babar Biye",
+  "poster": "https://i.ytimg.com/vi/7cqszuAbyPE/maxresdefault.jpg",
+  "providerName": "Banglavision DRAMA (Official)",
+  "videoUrl": "",
+  "year": 2026,
+  "youtubeId": "7cqszuAbyPE"
  }
 ]
