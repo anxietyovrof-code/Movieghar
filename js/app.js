@@ -2511,7 +2511,7 @@ function ensureHls() {
   });
   return hlsLoadPromise;
 }
-function showModal(id) { $('#' + id).hidden = false; }
+function showModal(id) { $('#' + id).hidden = false; const card = $('#' + id).querySelector('.modal-card'); if (card) card.scrollTop = 0; } /* v137 GLITCH FIX: the modal card is reused — its scroll position survived between opens, so a series detail could open scrolled halfway down showing a random middle of the content. Always open at the top. */
 function closeModal(id) {
   // Fullscreen landscape (v115): leave fullscreen BEFORE hiding the
   // modal, so closing the player can never strand a black fullscreen.
