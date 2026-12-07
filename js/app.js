@@ -2395,7 +2395,7 @@ function setTab(tab) {
    all: the only failure UI is #playerNotice, a small bar in normal
    flow BELOW the video area (it can never cover the video), shown only
    after a genuine playback failure. */
-const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, candFor: null, resetting: false, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0, openFallbackTimer: null, openAt: null, stuckNotified: false, stuckWatch: null, loadError: false, ytWatchdog: null, ytDeadline: 0, ytPlaylistGraceUntil: 0, ytConfirmed: false, ytOnError: null, ytShiftMsg: false, ytRetried: false, ytFrameReady: false, noticeAutoTimer: null, noticeAutoForOpen: 0, noticeAutoCount: 0, ytResumeDone: false, ytProgressTimer: null, boostCtx: null, boostNodes: null, boostLevel: 0 };
+const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, candFor: null, resetting: false, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0, openFallbackTimer: null, openAt: null, stuckNotified: false, stuckWatch: null, loadError: false, ytWatchdog: null, ytDeadline: 0, ytPlaylistGraceUntil: 0, ytConfirmed: false, ytOnError: null, ytShiftMsg: false, ytRetried: false, ytFrameReady: false, noticeAutoTimer: null, noticeAutoForOpen: 0, noticeAutoCount: 0, ytResumeDone: false, ytProgressTimer: null, boostCtx: null, boostNodes: null, boostLevel: 0, playerHistory: false };
 const video = () => $('#playerVideo');
 function destroyHls() { if (P.hls) { try { P.hls.destroy(); } catch (e) {} P.hls = null; } }
 /* v23: hls.js (624KB) is no longer parsed on every visit — it loads on
@@ -2420,6 +2420,17 @@ function closeModal(id) {
   // modal, so closing the player can never strand a black fullscreen.
   if (id === 'playerModal' && (document.fullscreenElement || document.webkitFullscreenElement)) {
     try { const ex = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen(); if (ex && ex.catch) ex.catch(() => {}); } catch (e) {}
+  }
+  // v122: Back-button history — the player opens with a pushed history
+  // entry (see openPlayer), so a programmatic close (✕, Esc) must go
+  // back through history instead of hiding directly; the popstate
+  // handler below performs the actual close. Otherwise the pushed entry
+  // would linger and the next Back on the browse list would do nothing
+  // (a stale extra press). If history.back() cannot run, fall through
+  // to the direct close below.
+  if (id === 'playerModal' && P.playerHistory) {
+    P.playerHistory = false;
+    try { history.back(); return; } catch (e) {}
   }
   $('#' + id).hidden = true; if (id === 'playerModal') stopPlayer(); if (id === 'detailModal') document.body.style.overflow = '';
 }
@@ -2617,7 +2628,17 @@ async function openPlayer(item, opts) {
   $('#playerLoading').style.display = '';
   $('#playerLoadingText').textContent = t('loading');
   $('#ctrlNext').hidden = !(item.episodes && item.episodes.length > 1);
+  // v122: Android Back must close the player, not leave the site — the
+  // player is a modal overlay, so without a history entry Back
+  // navigated away from the site. Push one entry per FRESH open only;
+  // re-opens while already open (episode auto-next, channel switch,
+  // surf hops, retry) must not push again, or Back would need several
+  // presses to close. The popstate handler below consumes the entry.
+  const playerWasHidden = $('#playerModal').hidden;
   showModal('playerModal');
+  if (playerWasHidden && !P.playerHistory) {
+    try { history.pushState({ player: true }, ''); P.playerHistory = true; } catch (e) {}
+  }
   // Cast (v25): show the button only when a Cast device is on the same
   // Wi-Fi. The SDK loads lazily here (once per session) and refreshes the
   // button when it is ready / when devices appear or disappear.
@@ -3489,6 +3510,24 @@ function onFullscreenChange() {
 }
 document.addEventListener('fullscreenchange', onFullscreenChange);
 document.addEventListener('webkitfullscreenchange', onFullscreenChange);
+// v122: Android Back closes the player instead of leaving the site.
+// The pushed entry (see openPlayer) is consumed by the Back press and
+// this handler performs the actual close, returning to the browse list
+// (the detail modal is already closed when Play is tapped). If the
+// player is not open, the Back press is a normal navigation — do
+// nothing, so Back on the browse list still leaves the site as before.
+// Back while fullscreen exits fullscreen first (the browser handles
+// that with no popstate), so the NEXT Back lands here and closes the
+// player. The app pushes no other history entries, so any popstate
+// while the modal is open is the player entry being popped.
+window.addEventListener('popstate', () => {
+  try {
+    if (!$('#playerModal').hidden) {
+      P.playerHistory = false;
+      closeModal('playerModal');
+    }
+  } catch (e) {}
+});
 function bindPlayer() {
   const v = video();
   // v68: repeating stuck watchdog (2s) — the one-shot 22s timer alone
