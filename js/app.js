@@ -1072,6 +1072,10 @@ const COLLECTIONS = [
   { emoji: '🎬', key: 'lang', value: 'বাংলা' },
   { emoji: '🎥', key: 'lang', value: 'হিন্দি ডাবড' },
   { emoji: '🎭', key: 'lang', value: 'বাংলা ডাবড' },
+  /* v132 (user): Turkish Series — Turkish Bengali-dubbed series, industry
+     'তুর্কি'. Opens the Series tab (kind 'series'), not Movies. The option
+     hides itself until Turkish series exist in the feed (zero-count rule). */
+  { emoji: '🇹🇷', key: 'industry', value: 'তুর্কি', kind: 'series', name: 'Turkish Series', nameBn: 'তুর্কি সিরিজ' },
 ];
 function renderCollections() {
   const sec = $('#collectionsSec'); if (!sec) return;
@@ -1079,12 +1083,17 @@ function renderCollections() {
   const list = $('#collectionsList'); list.textContent = '';
   let shown = 0;
   for (const c of COLLECTIONS) {
-    const n = lib.filter(it => it.kind === 'movie' && (c.key === 'lang' ? it.language === c.value : it.industry === c.value)).length;
+    const kind = c.kind || 'movie';
+    const n = lib.filter(it => it.kind === kind && (c.key === 'lang' ? it.language === c.value : it.industry === c.value)).length;
     if (!n) continue;
     shown++;
     const b = h('button', { type: 'button', class: 'collection' });
     b.append(h('span', { class: 'c-emoji', text: c.emoji }));
-    b.append(h('span', { class: 'c-name', text: labelEn(c.value) }));
+    /* v132: a named collection (Turkish Series) shows its own name —
+       English name, or the Bengali name when the site language is Bengali.
+       Unnamed collections keep the existing labelEn(value) behaviour. */
+    const nm = c.name ? (S.settings.lang === 'bn' && c.nameBn ? c.nameBn : c.name) : labelEn(c.value);
+    b.append(h('span', { class: 'c-name', text: nm }));
     b.append(h('span', { class: 'c-count', text: n + ' ' + t('titles') }));
     b.append(h('span', { class: 'c-go', text: '›' }));
     b.addEventListener('click', () => {
@@ -1095,7 +1104,7 @@ function renderCollections() {
       for (const [sel, k] of [['#filterGenre', 'genre'], ['#filterLang', 'lang'], ['#filterIndustry', 'industry'], ['#filterYear', 'year'], ['#filterProvider', 'provider'], ['#filterSort', 'sort']]) {
         const el = $(sel); if (el) el.value = S.filters[k] || '';
       }
-      setTab('movies');
+      setTab(c.kind === 'series' ? 'series' : 'movies'); /* v132: series collections open the Series tab */
     });
     list.append(b);
   }
@@ -1116,7 +1125,7 @@ const DATA_LABEL_EN = {
   'ঢালিউড': 'Dhallywood', 'বলিউড': 'Bollywood', 'টলিউড': 'Tollywood',
   'কলিউড': 'Kollywood', 'মলিউড': 'Mollywood', 'ললিউড': 'Lollywood',
   'কন্নড়': 'Kannada', 'মারাঠি': 'Marathi', 'টালিগঞ্জ': 'Tollygunge',
-  'চীনা': 'Chinese',
+  'চীনা': 'Chinese', 'তুর্কি': 'Turkish', /* v132: Turkish Series collection */
   /* language */
   'বাংলা': 'Bengali', 'বাংলা ডাবড': 'Bengali Dubbed',
   'হিন্দি': 'Hindi', 'হিন্দি ডাবড': 'Hindi Dubbed',
