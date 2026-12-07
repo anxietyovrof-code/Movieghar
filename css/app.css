@@ -320,7 +320,16 @@ textarea#jsonImport{width:100%;min-height:110px;font-family:ui-monospace,monospa
 .player-menu button{display:block;width:100%;text-align:left;padding:.55rem .7rem;border-radius:6px;font-size:.88rem}
 .player-menu button:hover,.player-menu button.active{background:rgba(255,255,255,.1)}
 .player-menu button.active{color:var(--accent-2)}
-.player-dl{position:absolute;left:1rem;right:1rem;bottom:5.4rem;z-index:9;background:var(--surface-3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.7rem .9rem}
+/* v121: download bar is global (moved out of the player) so a download
+   started from the detail modal shows its progress too — fixed above
+   everything, bottom of the screen. */
+.player-dl{position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:125;max-width:560px;margin:0 auto;background:var(--surface-3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.7rem .9rem;box-shadow:var(--shadow)}
+/* v121: download size picker (detail modal) — bottom sheet */
+.dl-picker{position:fixed;inset:0;z-index:130;background:rgba(0,0,0,.65);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:.5rem;padding:1rem 1rem 1.4rem}
+.dl-picker-title{color:var(--muted);font-weight:700;font-size:.9rem;padding:.2rem 0}
+.dl-picker button{width:min(420px,92vw);text-align:left;padding:.7rem .9rem;border-radius:10px;background:var(--surface-3);border:1px solid var(--border);font-size:.95rem}
+.dl-picker button:hover{border-color:var(--accent)}
+.dl-picker-cancel{text-align:center !important;color:var(--muted)}
 .dl-info{display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:.4rem}
 .player-dl progress{width:100%;accent-color:var(--accent)}
 .player-dl .btn{margin-top:.5rem}

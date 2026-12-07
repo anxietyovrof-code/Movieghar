@@ -210,11 +210,6 @@
       </div>
     </div>
     <div class="player-menu" id="playerMenu" hidden></div>
-    <div class="player-dl" id="playerDl" hidden>
-      <div class="dl-info"><span id="dlLabel"></span><span id="dlPct">0%</span></div>
-      <progress id="dlBar" max="100" value="0"></progress>
-      <button id="dlCancel" class="btn ghost" type="button" data-i18n="cancel">বাতিল</button>
-    </div>
   </div>
   <!-- New player (v20): failure notice is a small bar BELOW the video in normal flow — never an overlay over it. -->
   <div class="player-notice" id="playerNotice" hidden>
@@ -426,6 +421,12 @@
   </div>
 </div>
 
+<!-- Download progress (v121): global — visible even when a download is started from the detail modal -->
+<div class="player-dl" id="playerDl" hidden>
+  <div class="dl-info"><span id="dlLabel"></span><span id="dlPct">0%</span></div>
+  <progress id="dlBar" max="100" value="0"></progress>
+  <button id="dlCancel" class="btn ghost" type="button" data-i18n="cancel">বাতিল</button>
+</div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <noscript><p style="padding:2rem;text-align:center">সিনেমা ঝুলি needs JavaScript enabled.</p></noscript>
 </body>
