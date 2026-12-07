@@ -1166,7 +1166,17 @@ function buildFilterOptions() {
 
 /* hero */
 function heroItems() {
-  return visibleLibrary().filter(it => posterFor(it)).slice(0, 5);
+  /* v136 (user 2026-12-07 07:14 + 21:41): new movies must enter the hero as
+     they arrive. The old code took the first 5 with posters in RAW FEED
+     ORDER, and hunts append at the END — so the hero showed the OLDEST 5
+     and new movies never reached it. Same 'newest' logic as the grid's
+     sort (addedDate desc, then addedAt desc, then feed position desc),
+     movies only, posters only, max 5. Hero stays Movies-tab-only. */
+  const lib = visibleLibrary();
+  const idx = new Map(lib.map((it, i) => [it, i]));
+  return lib.filter(it => it.kind === 'movie' && posterFor(it))
+    .sort((a, b) => (b.addedDate || '').localeCompare(a.addedDate || '') || (b.addedAt || 0) - (a.addedAt || 0) || (idx.get(b) - idx.get(a)))
+    .slice(0, 5);
 }
 function renderHero() {
   const items = heroItems();
