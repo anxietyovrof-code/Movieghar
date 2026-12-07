@@ -935,17 +935,27 @@ function visibleLibrary() {
 function filteredItems() {
   let items = visibleLibrary();
   const q = norm(S.query);
-  if (q) items = items.filter(it => norm(it.name).includes(q) || norm(it.description).includes(q) || norm(it.genre).includes(q));
+  // v146: search matches more fields — name, description, genre,
+  // language, industry, provider, year and cast (actor names, when the
+  // entry carries them). A query also searches ACROSS kinds: on the
+  // Movies tab a series/natok title used to find nothing, because the
+  // tab's kind filter ran even during a search. With a query present
+  // the kind filter is skipped, so a search finds movies, natoks and
+  // series from any tab. Watchlist/History still search inside their
+  // own lists.
+  if (q) items = items.filter(it => norm(it.name).includes(q) || norm(it.description).includes(q) || norm(it.genre).includes(q) || norm(it.language).includes(q) || norm(it.industry).includes(q) || norm(it.providerName).includes(q) || norm(String(it.year || '')).includes(q) || norm((it.cast || []).join(' ')).includes(q));
   const f = S.filters;
   if (f.genre) items = items.filter(it => it.genre === f.genre);
   if (f.lang) items = items.filter(it => it.language === f.lang);
   if (f.industry) items = items.filter(it => it.industry === f.industry);
   if (f.year) items = items.filter(it => String(it.year) === f.year);
   if (f.provider) items = items.filter(it => it.provider === f.provider);
-  if (S.tab === 'movies') items = items.filter(it => it.kind === 'movie');
-  if (S.tab === 'series') items = items.filter(it => it.kind === 'series');
-  if (S.tab === 'natok') items = items.filter(it => it.kind === 'natok');
-  if (S.tab === 'other') items = items.filter(it => it.kind === 'other');
+  if (!q) {
+    if (S.tab === 'movies') items = items.filter(it => it.kind === 'movie');
+    if (S.tab === 'series') items = items.filter(it => it.kind === 'series');
+    if (S.tab === 'natok') items = items.filter(it => it.kind === 'natok');
+    if (S.tab === 'other') items = items.filter(it => it.kind === 'other');
+  }
   if (S.tab === 'watchlist') items = items.filter(it => S.watchlist.has(it.id));
   if (S.tab === 'history') { const ids = S.history.slice().reverse(); items = ids.map(id => items.find(x => x.id === id)).filter(Boolean); }
   const s = f.sort;
@@ -1015,7 +1025,11 @@ function cardEl(item, opts) {
   return card;
 }
 function renderGrid() {
-  if (S.tab === 'livetv') { renderLiveTv(); return; }
+  // v146: search works on the Live TV tab too — with a query, show the
+  // library search results instead of the channel list (clearing the
+  // query brings the channels back). Before this, typing on Live TV
+  // did nothing at all.
+  if (S.tab === 'livetv' && !S.query) { renderLiveTv(); return; }
   $('#liveTvNote').hidden = true;
   const ll = $('#liveLinkouts'); if (ll) ll.hidden = true;
   const grid = $('#grid'); const empty = $('#gridEmpty');
