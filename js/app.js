@@ -1763,7 +1763,12 @@ const LIVE_CHANNELS = [
   // isLiveNow:true, play OK, started 2026-12-06T14:08:40Z, embedding
   // allowed (360p formats in the page snapshot; previous Zee News
   // streams were 1080p).
-  { name: 'Zee News', nameBn: 'জি নিউজ', cat: 'in', youtubeId: 'BGHnSED0LbM', liveChannel: 'UCIvaYmXn910QMdemBG3v1pQ' },
+  // v146: ID refreshed 2026-12-08 00:45 sweep — old BGHnSED0LbM ended
+  // 2026-12-07T14:25:29Z (watch page endTimestamp, started 2026-12-07T05:52:28Z);
+  // new 5XOx_lqBtHA verified: /live top + oEmbed author "Zee News" +
+  // watch page isLiveNow:true, play OK, started 2026-12-07T18:34:42Z,
+  // max 1080p, embedding allowed, channelId matches stored liveChannel.
+  { name: 'Zee News', nameBn: 'জি নিউজ', cat: 'in', youtubeId: '5XOx_lqBtHA', liveChannel: 'UCIvaYmXn910QMdemBG3v1pQ' },
   // v73: ID refreshed 2026-12-06 13:51 sweep — old k7HbmrLPARU ended
   // 2026-12-06T07:22Z; new bH05N7J14z8 verified: oEmbed author
   // "IndiaTV", isLive:true, play OK, started 2026-12-06T07:27:52Z,
