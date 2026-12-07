@@ -1155,7 +1155,14 @@ const LIVE_CHANNELS = [
   // out; new WkRHesaQvBg verified: oEmbed author "Zee 24 Ghanta",
   // isLive:true, play OK, started 2026-12-06T17:37:27Z, max 720p,
   // embedding allowed.
-  { name: 'Zee 24 Ghanta', nameBn: 'জি ২৪ ঘণ্টা', cat: 'bd', youtubeId: 'WkRHesaQvBg', liveChannel: 'UCdF5Q5QVbYstYrTfpgUl0ZA' },
+  // v98: ID refreshed 2026-12-07 09:00 sweep — old WkRHesaQvBg ended
+  // 2026-12-07T01:53:48Z; new fz2gfCQFDOE verified: oEmbed author
+  // "Zee 24 Ghanta", isLive:true, play OK, started 2026-12-07T02:43:36Z,
+  // max 1080p, embedding allowed. fz2gfCQFDOE itself ended 03:34:17Z
+  // before the push landed (approval timeouts) — re-refreshed 11:40
+  // sweep: new -6NTO5OZx4s verified live, started 2026-12-07T04:56:22Z,
+  // max 1080p, embedding allowed.
+  { name: 'Zee 24 Ghanta', nameBn: 'জি ২৪ ঘণ্টা', cat: 'bd', youtubeId: '-6NTO5OZx4s', liveChannel: 'UCdF5Q5QVbYstYrTfpgUl0ZA' },
   // v91: ID refreshed 2026-12-06 21:00 sweep — old q13kaOjgdeE ended 2026-12-06T12:22:09Z; new verified live, started 14:35:59Z, 1080p; new 4hylee5C_50 verified: oEmbed official author + isLive:true + play OK + embedding allowed.
   // v97: ID refreshed 2026-12-07 06:00 sweep — old 4hylee5C_50 rotated
   // out; new WpvTGZ5Gv-w verified: oEmbed author "Republic Bangla",
@@ -1244,7 +1251,15 @@ const LIVE_CHANNELS = [
   // available in your country" from this VM) — it plays in BD.
   // Channel-based embed (live_stream?channel=) + videos fallback, so it
   // stays live between matches. Quality unverified (no yt-dlp here).
-  { name: 'T Sports', nameBn: 'টি স্পোর্টস', cat: 'bd', youtubeId: 'sQCHL0FNb68', liveChannel: 'UC2t9imwIR7xlDfma3CmRKJQ' },
+  // v98: ID refreshed 2026-12-07 09:00 sweep — old sQCHL0FNb68 (ILT20
+  // match) ended 2026-12-06T18:26:54Z; new SHqP2bJX2Yc verified: oEmbed
+  // author "T Sports", isLive:true, play OK, started 2026-12-07T02:31:52Z
+  // (ABG Media Cup Football), max 1080p, embedding allowed.
+  // SHqP2bJX2Yc itself ended 03:46:03Z before the push landed (approval
+  // timeouts) — re-refreshed 11:40 sweep: new dAg_53WapmU verified live,
+  // started 2026-12-07T05:05:02Z (Wave24 vs Kalbela football), 1080p,
+  // embedding allowed.
+  { name: 'T Sports', nameBn: 'টি স্পোর্টস', cat: 'bd', youtubeId: 'dAg_53WapmU', liveChannel: 'UC2t9imwIR7xlDfma3CmRKJQ' },
   // v89: Bangladesh Cricket (BCB) — added at the user's request (cricket +
   // football channels, 2026-12-06). Official channel "Bangladesh Cricket :
   // The Tigers" (@bcbtigercricket, 1.28M subs) — streams home matches free
@@ -1548,7 +1563,12 @@ const LIVE_CHANNELS = [
   // PRIVATE (oEmbed 403, same as OrOYOYYf1IM before it); new QDtBcNMdHu8
   // verified: oEmbed author "TV9 Bharatvarsh", isLiveNow:true, play OK,
   // started 2026-12-06T14:02:49Z, max 720p, embedding allowed.
-  { name: 'TV9 Bharatvarsh', nameBn: 'টিভি৯ ভারতবর্ষ', cat: 'in', youtubeId: 'QDtBcNMdHu8', liveChannel: 'UCOutOIcn_oho8pyVN3Ng-Pg' },
+  // v98: ID refreshed 2026-12-07 09:00 sweep — old QDtBcNMdHu8 went
+  // oEmbed 403 again (TV9 privates old lives; watch page login-walled);
+  // new Y4_jLKAwNi8 verified: oEmbed author "TV9 Bharatvarsh",
+  // isLive:true, play OK, started 2026-12-07T03:02:06Z, max 1080p,
+  // embedding allowed.
+  { name: 'TV9 Bharatvarsh', nameBn: 'টিভি৯ ভারতবর্ষ', cat: 'in', youtubeId: 'Y4_jLKAwNi8', liveChannel: 'UCOutOIcn_oho8pyVN3Ng-Pg' },
   // v53: TV9 Bangla + ABP Ananda — verified 2026-12-05 22:00 sweep
   // (re-verified from 21:45 queue): TV9 oEmbed "TV9 Bangla", 1080p,
   // unbroken since 2025-08-14; ABP oEmbed "ABP ANANDA", 1080p,
