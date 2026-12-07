@@ -1812,6 +1812,17 @@ function liveCardEl(ch) {
   body.append(h('p', { class: 'card-name', text: ch.name }));
   body.append(h('p', { class: 'card-sub', text: ch.nameBn + ' · ' + t(ch.cat === 'bd' ? 'catBd' : ch.cat === 'pk' ? 'catPk' : ch.cat === 'in' ? 'catIn' : ch.cat === 'intl' ? 'catIntl' : ch.cat === 'ent' ? 'catEnt' : ch.cat === 'music' ? 'catMusic' : ch.cat === 'kids' ? 'catKids' : 'catRel') }));
   if (ch.custom) body.append(h('span', { class: 'mine-badge', text: t('chMine') }));
+  // v100: Videos moved here from the player top bar (user asked — the
+  // player stays clean). Small per-card button, only when the channel
+  // has a YouTube channel page. stopPropagation so the tap doesn't also
+  // open the player (the whole card is a play button).
+  const vUrl = videosUrlFor(ch);
+  if (vUrl) {
+    const vb = h('button', { class: 'card-videos', type: 'button', text: '📺 ' + t('videosShort') });
+    vb.addEventListener('click', ev => { ev.stopPropagation(); window.open(vUrl, '_blank', 'noopener'); });
+    vb.addEventListener('keydown', ev => ev.stopPropagation());
+    body.append(vb);
+  }
   card.append(body);
   return card;
 }
@@ -2245,12 +2256,10 @@ async function openPlayer(item, opts) {
   // v63: warm the other 18+ seeds in the background, so the NEXT tap is a
   // cache hit even if this title was opened without visiting the grid.
   if (epItem.iaId) prewarmIaCandidates(ADULT_SEED.map(s => s.iaId).filter(id => id && id !== epItem.iaId));
-  // Channel videos (v32): for live channels, a videos button in the top
-  // bar opens the channel's YouTube videos page — so the user can watch
-  // everything on the channel even when it is not live right now.
-  const vidsUrl = videosUrlFor(epItem);
-  const vb = $('#ctrlChVideos');
-  if (isLive && vidsUrl) { vb.hidden = false; vb.setAttribute('aria-label', t('watchVideos')); vb.onclick = () => window.open(vidsUrl, '_blank', 'noopener'); } else vb.hidden = true;
+  // v100: the player top-bar Videos button was removed at the user's
+  // request — channel videos now live on each Live TV list card instead
+  // (liveCardEl). videosUrlFor stays: the player NOTICE button and the
+  // list cards still use it.
   $('#playerTitle').textContent = epItem.name;
   hideNotice();
   $('#playerLoading').style.display = '';
@@ -3008,7 +3017,6 @@ function bindPlayer() {
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     else wrap.requestFullscreen().catch(() => {});
   });
-  $('#playerLock').addEventListener('click', () => { $('#playerWrap').classList.toggle('locked'); });
   $('#seekBar').addEventListener('input', ev => { if (v.duration) v.currentTime = (parseFloat(ev.target.value) / 100) * v.duration; });
   v.addEventListener('click', () => togglePlay());
   // center-tap / double-tap gestures on the gesture layer (MP4/HLS only —

@@ -132,6 +132,8 @@ a{color:var(--accent-2)}
 .live-badge{position:absolute;top:.45rem;right:.45rem;background:#e62117;color:#fff;font-size:.72rem;font-weight:800;padding:.15rem .5rem;border-radius:999px;box-shadow:0 0 10px rgba(230,33,23,.45)}
 .live-badge::before{content:"";display:inline-block;width:.45rem;height:.45rem;border-radius:50%;background:#fff;margin-right:.3rem;animation:liveBlink 1.4s ease-in-out infinite}
 .mine-badge{display:inline-block;margin-top:.3rem;padding:.1rem .5rem;border:1px solid var(--accent);border-radius:999px;font-size:.7rem;font-weight:700;color:var(--accent)}
+.card-videos{display:inline-block;margin:.45rem 0 0 .4rem;padding:.2rem .6rem;border:1px solid var(--border);border-radius:999px;background:transparent;color:var(--muted);font-size:.72rem;font-weight:700;cursor:pointer}
+.card-videos:hover{color:var(--text);border-color:var(--accent)}
 /* v27: YouTube link-out section (below the playable Live TV channels).
    Gold badge (not the red LIVE badge) so link-outs are never mistaken
    for playable channels; the anchor keeps card styling, no underline. */
@@ -292,8 +294,6 @@ textarea#jsonImport{width:100%;min-height:110px;font-family:ui-monospace,monospa
 .dl-info{display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:.4rem}
 .player-dl progress{width:100%;accent-color:var(--accent)}
 .player-dl .btn{margin-top:.5rem}
-.player-wrap.locked .player-controls,.player-wrap.locked .player-menu{display:none}
-.player-wrap.locked .player-top .icon-btn:not(#playerLock){visibility:hidden}
 .toast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%) translateY(20px);background:var(--surface-3);border:1px solid rgba(212,175,55,.5);color:var(--text);padding:.65rem 1.1rem;border-radius:999px;font-size:.88rem;z-index:120;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.65),0 0 22px rgba(212,175,55,.22)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
