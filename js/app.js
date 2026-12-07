@@ -1382,7 +1382,11 @@ const LIVE_CHANNELS = [
   // 2026-12-07T07:47:07Z (President's parade programme); new UPk0TTHR8ME
   // verified: oEmbed author "Bangladesh Television", isLive:true, play OK,
   // started 2026-12-07T11:59:49Z, embedding allowed.
-  { name: 'BTV', nameBn: 'বিটিভি', cat: 'bd', youtubeId: 'UPk0TTHR8ME', liveChannel: 'UClzwimpLoZu9us9MwalLbtA' },
+  // v125: ID refreshed 2026-12-07 20:00 sweep — old UPk0TTHR8ME ended
+  // 2026-12-07T12:17:36Z ("দেশ ও জনপদের সংবাদ"); new YupgqZmqR8s verified:
+  // oEmbed author "Bangladesh Television", isLive:true, play OK, started
+  // 2026-12-07T13:59:29Z, embedding allowed, "রাত ০৮টার সংবাদ".
+  { name: 'BTV', nameBn: 'বিটিভি', cat: 'bd', youtubeId: 'YupgqZmqR8s', liveChannel: 'UClzwimpLoZu9us9MwalLbtA' },
   // v73: ID refreshed 2026-12-06 13:51 sweep — old cHj_sx4o69g ended
   // 2026-12-05T10:29Z; new LxlWX7UCfIc verified: oEmbed author
   // "mytv Bangladesh", isLive:true, play OK, started 2026-12-06T06:52:19Z,
@@ -1396,7 +1400,11 @@ const LIVE_CHANNELS = [
   // out; new 6yC3Kqxy6qc verified: oEmbed author "Asian Television",
   // isLiveNow:true, play OK, started 2026-12-06T13:59:55Z, max 480p,
   // embedding allowed.
-  { name: 'Asian TV', nameBn: 'এশিয়ান টিভি', cat: 'bd', youtubeId: '6yC3Kqxy6qc', liveChannel: 'UClVZ6GRSWj2oEUQQCW_xdaw' },
+  // v125: ID refreshed 2026-12-07 20:00 sweep — old 6yC3Kqxy6qc ended
+  // 2026-12-06T14:59:02Z; new 0H26AzyseVI verified: oEmbed author
+  // "Asian Television", isLive:true, play OK, started 2026-12-07T14:02:17Z,
+  // embedding allowed, "Table Talk | 07 December 2026".
+  { name: 'Asian TV', nameBn: 'এশিয়ান টিভি', cat: 'bd', youtubeId: '0H26AzyseVI', liveChannel: 'UClVZ6GRSWj2oEUQQCW_xdaw' },
   { name: 'Nagorik TV', nameBn: 'নাগরিক টিভি', cat: 'bd', youtubeId: 'hxEFuUX6oHw', liveChannel: 'UCig6MgICx3g8p3IHZM45oEA' },
   // v43: +5 Bangladeshi channels promoted from link-outs (verified
   // 2026-12-05 17:19 sweep: oEmbed official author + isLive:true +
@@ -1447,7 +1455,13 @@ const LIVE_CHANNELS = [
   // timeouts) — re-refreshed 11:40 sweep: new dAg_53WapmU verified live,
   // started 2026-12-07T05:05:02Z (Wave24 vs Kalbela football), 1080p,
   // embedding allowed.
-  { name: 'T Sports', nameBn: 'টি স্পোর্টস', cat: 'bd', youtubeId: 'i7_xo8MBcaQ', liveChannel: 'UC2t9imwIR7xlDfma3CmRKJQ' },
+  // v125: ID refreshed 2026-12-07 20:00 sweep — old i7_xo8MBcaQ ended
+  // 2026-12-07T07:11:04Z (ABG Media Cup Football); new CCO5mvCguKQ verified:
+  // oEmbed author "T Sports", isLive:true, started 2026-12-07T13:58:37Z,
+  // "ILT20 | Gulf Giants vs MI Emirates". NOTE: watch page status UNPLAYABLE
+  // from this VM (likely geo-block outside BD — sports rights); user to
+  // confirm playback on his phone in BD.
+  { name: 'T Sports', nameBn: 'টি স্পোর্টস', cat: 'bd', youtubeId: 'CCO5mvCguKQ', liveChannel: 'UC2t9imwIR7xlDfma3CmRKJQ' },
   // v89: Bangladesh Cricket (BCB) — added at the user's request (cricket +
   // football channels, 2026-12-06). Official channel "Bangladesh Cricket :
   // The Tigers" (@bcbtigercricket, 1.28M subs) — streams home matches free
