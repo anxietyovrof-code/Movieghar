@@ -2236,9 +2236,27 @@ function recordHistory(item) {
   S.history = [item.id, ...S.history.filter(x => x !== item.id)].slice(0, 100);
   LS.set('history', S.history);
 }
+// v126: resume keys — the feed id ('feed-cinemaghar-feed-<index>') moves
+// whenever a title is removed from the middle of the feed, so a saved
+// position could point at the wrong title. Key by the STABLE YouTube ID
+// instead. The old item.id key is still written (and read as fallback),
+// so saves made before v126 keep working and the Continue Watching row
+// — which reads by item.id — is unchanged.
+function progressKey(item) {
+  if (!item) return '';
+  let yid = item.youtubeId || '';
+  if (item.episodes && item.episodes.length) {
+    const ep = item.episodes[P.epIndex] || item.episodes[0];
+    yid = (ep && ep.youtubeId) || yid;
+  }
+  return yid ? 'yt:' + yid : item.id;
+}
 function saveProgress(item, time, dur) {
   if (!dur || dur <= 0) return;
-  S.progress[item.id] = { t: Math.floor(time), d: Math.floor(dur), frac: time / dur };
+  const rec = { t: Math.floor(time), d: Math.floor(dur), frac: time / dur };
+  const k = progressKey(item);
+  if (k) S.progress[k] = rec;
+  if (item && item.id && item.id !== k) S.progress[item.id] = rec;
   LS.set('progress', S.progress);
 }
 // v119: YouTube resume — the <video> (MP4/HLS) path already resumes via
@@ -2249,8 +2267,11 @@ function saveProgress(item, time, dur) {
 // re-hears the last line instead of landing mid-sentence.
 function savedResumeAt(item) {
   if (!item) return 0;
-  const prog = S.progress[item.id + (item.episodes ? ':' + P.epIndex : '')] || S.progress[item.id];
-  if (!prog || !(prog.frac > 0.02) || !(prog.frac < 0.95) || !(prog.t > 5)) return 0;
+  const prog = S.progress[progressKey(item)] || S.progress[item.id + (item.episodes ? ':' + P.epIndex : '')] || S.progress[item.id];
+  // v126: the old 2% floor refused to resume short watches of long films
+  // (2 min into a 3-hour film is frac 0.011). Resume whenever the viewer
+  // got past 10s and did not finish (frac < 0.95).
+  if (!prog || !(prog.frac < 0.95) || !(prog.t > 10)) return 0;
   return Math.max(0, prog.t - 4);
 }
 function saveYtPosition(force) {
@@ -2277,15 +2298,30 @@ function tryYtResumeSeek() {
     if (!P.item || P.liveList || P.ytResumeDone || !P.ytPlayer) return;
     const at = savedResumeAt(P.item);
     if (at <= 0) { P.ytResumeDone = true; return; }
+    // v126: the old `cur > 20` abandon killed resume whenever the API
+    // loaded late (first PLAYING tick already 20s+ in) or a pre-roll ad
+    // delayed the seek. Keep seeking while the playhead is still far
+    // behind the saved spot; stop only once it is there (or past it),
+    // or 90s after the open (by then the viewer has taken control).
+    if (P.openAt && Date.now() - P.openAt > 90000) { P.ytResumeDone = true; return; }
     const cur = P.ytPlayer.getCurrentTime ? P.ytPlayer.getCurrentTime() : 0;
-    if (cur >= at - 10 || cur > 20) { P.ytResumeDone = true; return; }
-    if (cur < at - 10) P.ytPlayer.seekTo(at, true);
+    if (cur >= at - 10) { P.ytResumeDone = true; return; }
+    P.ytPlayer.seekTo(at, true);
   } catch (e) { P.ytResumeDone = true; }
 }
 function startYtProgressTimer() {
   clearInterval(P.ytProgressTimer);
   P.ytProgressTimer = setInterval(() => {
-    if ($('#playerModal').hidden || !P.ytFrame || P.liveList || !P.ytPlayer) { clearInterval(P.ytProgressTimer); P.ytProgressTimer = null; return; }
+    if ($('#playerModal').hidden || !P.ytFrame || P.liveList) { clearInterval(P.ytProgressTimer); P.ytProgressTimer = null; return; }
+    // v126: attach the IFrame API player as soon as the script is ready
+    // — the timer no longer depends on the watchdog having seen PLAYING
+    // first. On a slow network the API can arrive long after the video
+    // starts, and without the player nothing is ever saved (that was
+    // the whole resume failure: the VOD path never loaded the API).
+    if (!P.ytPlayer && window.YT && window.YT.Player && P.ytFrame) {
+      try { P.ytPlayer = new YT.Player(P.ytFrame, {}); } catch (e) {}
+    }
+    if (!P.ytPlayer) return; // API not ready yet — keep waiting, do not stop
     try {
       const st = P.ytPlayer.getPlayerState ? P.ytPlayer.getPlayerState() : -1;
       if (st === 0) { saveYtPosition(true); clearInterval(P.ytProgressTimer); P.ytProgressTimer = null; return; }
@@ -2420,7 +2456,7 @@ function setTab(tab) {
    all: the only failure UI is #playerNotice, a small bar in normal
    flow BELOW the video area (it can never cover the video), shown only
    after a genuine playback failure. */
-const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, candFor: null, resetting: false, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0, openFallbackTimer: null, openAt: null, stuckNotified: false, stuckWatch: null, loadError: false, ytWatchdog: null, ytDeadline: 0, ytPlaylistGraceUntil: 0, ytConfirmed: false, ytOnError: null, ytShiftMsg: false, ytRetried: false, ytFrameReady: false, noticeAutoTimer: null, noticeAutoForOpen: 0, noticeAutoCount: 0, ytResumeDone: false, ytProgressTimer: null, boostCtx: null, boostNodes: null, boostLevel: 0, playerHistory: false };
+const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, candFor: null, resetting: false, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0, openFallbackTimer: null, openAt: null, stuckNotified: false, stuckWatch: null, loadError: false, ytWatchdog: null, ytDeadline: 0, ytPlaylistGraceUntil: 0, ytConfirmed: false, ytOnError: null, ytShiftMsg: false, ytRetried: false, ytFrameReady: false, noticeAutoTimer: null, noticeAutoForOpen: 0, noticeAutoCount: 0, ytResumeDone: false, ytProgressTimer: null, ytStallTimer: null, boostCtx: null, boostNodes: null, boostLevel: 0, playerHistory: false };
 const video = () => $('#playerVideo');
 function destroyHls() { if (P.hls) { try { P.hls.destroy(); } catch (e) {} P.hls = null; } }
 /* v23: hls.js (624KB) is no longer parsed on every visit — it loads on
@@ -2501,6 +2537,7 @@ function stopPlayer() {
   // down, so reopening the title resumes where it stopped.
   try { saveYtPosition(true); } catch (e) {}
   clearInterval(P.ytProgressTimer); P.ytProgressTimer = null;
+  clearInterval(P.ytStallTimer); P.ytStallTimer = null;
   // v119: suspend the boost AudioContext when the player closes — it
   // resumes on the next play gesture / boost tap; no silent battery use.
   try { if (P.boostCtx && P.boostCtx.state === 'running') P.boostCtx.suspend(); } catch (e) {}
@@ -2605,7 +2642,7 @@ async function openPlayer(item, opts) {
   clearInterval(P.watchTimer); P.watchTimer = null;
   clearTimeout(P.ytTimer); P.ytTimer = null;
   clearInterval(P.ytWatchdog); P.ytWatchdog = null; P.ytOnError = null;
-  clearInterval(P.ytProgressTimer); P.ytProgressTimer = null; P.ytResumeDone = false; // v119: resume state is per-open
+  clearInterval(P.ytProgressTimer); P.ytProgressTimer = null; clearInterval(P.ytStallTimer); P.ytStallTimer = null; P.ytResumeDone = false; // v119: resume state is per-open
   destroyHls(); // a previous HLS stream must not keep fetching under the new player
   // Channel switching (v21): a previous YouTube frame must not stay on top
   // of the new stream (YouTube -> HLS/MP4), and vice versa.
@@ -2706,7 +2743,12 @@ function playYoutube(epItem) {
   clearInterval(P.watchTimer); P.watchTimer = null;
   clearTimeout(P.ytTimer); P.ytTimer = null;
   clearInterval(P.ytWatchdog); P.ytWatchdog = null; P.ytConfirmed = false; P.ytFrameReady = false; P.ytOnError = null; P.ytShiftMsg = false;
-  clearInterval(P.ytProgressTimer); P.ytProgressTimer = null; P.ytResumeDone = false; // v119: fresh frame — resume is re-attempted for the new load
+  clearInterval(P.ytProgressTimer); P.ytProgressTimer = null; clearInterval(P.ytStallTimer); P.ytStallTimer = null; P.ytResumeDone = false; // v119: fresh frame — resume is re-attempted for the new load
+  // v126: warm the IFrame API with the frame — the VOD path never loaded
+  // it (only Live TV's list render did), so in a session that opened a
+  // movie first the watchdog could never confirm PLAYING, no position
+  // was ever saved, and resume could never work.
+  try { ensureYtApi(); } catch (e) {}
   hideNotice();
   // Let taps reach YouTube's own player: the old gesture layer sat
   // above the iframe (z-index 3 > 2) and swallowed every tap, so the
@@ -2885,6 +2927,42 @@ function playYoutube(epItem) {
   // can be confirmed playing, so the deadline still shifts. The
   // playlist step gets a 5s grace past the deadline (it starts fast
   // when it works); the total per channel is ~15s, ~20s worst case.
+  // v126: post-confirmation stall watcher — the v92 watchdog stands down
+  // the moment the API reports PLAYING, and a pre-roll ad counts as
+  // PLAYING. If the ad ends and the real video then buffers for ever
+  // (or errors without an attached onError — the API can load after the
+  // error), nothing ever shifted and the frame spun for ever. Keep
+  // watching after confirmation: 30s with no advancing playhead means
+  // dead — fall through (live: next step / surf to the next channel;
+  // VOD: one auto-retry, then the notice). Paused (2) and ended (0)
+  // are not stalls; brief buffering on a slow network is absorbed by
+  // the 30s budget.
+  const startYtStallWatcher = (fr, mode) => {
+    clearInterval(P.ytStallTimer);
+    let lastT = -1, stallSince = 0;
+    P.ytStallTimer = setInterval(() => {
+      if ($('#playerModal').hidden || !P.ytFrame || P.ytFrame !== fr) { clearInterval(P.ytStallTimer); P.ytStallTimer = null; return; }
+      if (!P.ytPlayer) return; // player being (re)attached — keep waiting
+      const fire = () => {
+        clearInterval(P.ytStallTimer); P.ytStallTimer = null;
+        const h = P.ytOnError; P.ytOnError = null;
+        if (h) { try { h(); } catch (e) {} }
+        else { try { fallThrough(mode); } catch (e) {} }
+      };
+      try {
+        const st = P.ytPlayer.getPlayerState ? P.ytPlayer.getPlayerState() : -1;
+        if (st === 0 || st === 2) { stallSince = 0; lastT = -1; return; }
+        const cur = P.ytPlayer.getCurrentTime ? P.ytPlayer.getCurrentTime() : 0;
+        if (st === 1 && cur > lastT) { stallSince = 0; lastT = cur; return; }
+        if (!stallSince) stallSince = Date.now();
+        lastT = cur;
+        if (Date.now() - stallSince >= 30000) fire();
+      } catch (e) {
+        if (!stallSince) stallSince = Date.now();
+        if (Date.now() - stallSince >= 30000) fire();
+      }
+    }, 5000);
+  };
   const armYtWatchdog = (fr, mode) => {
     clearInterval(P.ytWatchdog); P.ytWatchdog = null;
     const dl = Math.max(P.ytDeadline || 0, (mode === 'playlist' ? (P.ytPlaylistGraceUntil || 0) : 0));
@@ -2914,6 +2992,7 @@ function playYoutube(epItem) {
             // when a pre-roll ad runs first) and start the position
             // poller so a stall, error or close resumes, not restarts.
             if (!P.liveList && mode === 'video') { tryYtResumeSeek(); startYtProgressTimer(); }
+            startYtStallWatcher(fr, mode); // v126: keep watching after confirmation — a stall after a pre-roll ad used to spin for ever
             clearInterval(P.ytWatchdog); P.ytWatchdog = null; return;
           }
         } catch (e) { /* state unreadable — keep waiting for the deadline */ }
@@ -2940,7 +3019,7 @@ function playYoutube(epItem) {
     // offset only eats black letterbox space, never video.
     fr.style.cssText = 'position:absolute;left:0;right:0;top:var(--player-top-h,4.2rem);width:100%;height:calc(100% - var(--player-top-h,4.2rem));border:0;z-index:2';
     let settled = false;
-    const done = () => { if (settled) return; settled = true; clearTimeout(P.ytTimer); P.ytTimer = null; $('#playerLoading').style.display = 'none'; P.ytFrameReady = true; if (mode !== 'playlist') P.ytOnError = () => { if ($('#playerModal').hidden || P.ytFrame !== fr) return; fallThrough(mode); }; else P.ytOnError = null; if (P.liveList) watchYtEnded(mode); };
+    const done = () => { if (settled) return; settled = true; clearTimeout(P.ytTimer); P.ytTimer = null; $('#playerLoading').style.display = 'none'; P.ytFrameReady = true; if (mode !== 'playlist') P.ytOnError = () => { if ($('#playerModal').hidden || P.ytFrame !== fr) return; fallThrough(mode); }; else P.ytOnError = null; if (P.liveList) watchYtEnded(mode); /* v126: start the resume poller when the frame loads — not only when the watchdog later sees PLAYING (the API can arrive late on a slow network, and until it does nothing is saved). */ if (!P.liveList && mode === 'video') { try { tryYtResumeSeek(); startYtProgressTimer(); } catch (e) {} } };
     const onYtFail = () => {
       if (settled) return;
       if (tried < 1) { tried++; loadYt(mode); return; }
@@ -3138,9 +3217,8 @@ async function loadCandidate(idx, epItem) {
   $('#playerLoadingText').textContent = t('loading');
   hideNotice();
   $('#ctrlQuality').textContent = c.label.split('·')[0].trim() || 'Auto';
-  // resume
-  const prog = S.progress[P.item.id + (P.item.episodes ? ':' + P.epIndex : '')] || S.progress[P.item.id];
-  const resumeAt = prog && prog.frac > 0.02 && prog.frac < 0.95 ? prog.t : 0;
+  // resume (v126: same stable-key lookup + relaxed rule as YouTube)
+  const resumeAt = savedResumeAt(P.item);
   // v57: drop a stale metadata listener from a failed candidate, so a
   // retry does not fire two seek/play handlers at once.
   if (P.metaHandler) v.removeEventListener('loadedmetadata', P.metaHandler);
