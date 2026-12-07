@@ -50683,5 +50683,47 @@
   "videoUrl": "",
   "year": 2020,
   "youtubeId": "x6CyXiZqVEw"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "তুরস্ক",
+  "description": "Arafta - Bengali চ্যানেলের অফিসিয়াল YouTube ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে। তুর্কি ধারাবাহিক 'ARAFTA - Bound by Fate'-এর বাংলা ডাবড সংস্করণ (GoQuest Media & Rains Pictures)। চলমান সিরিজ — EP 1–5 এখানে; EP 6 থেকে পরের পর্বগুলো চ্যানেলে এমবেড বন্ধ থাকায় সাইটের প্লেয়ারে চলবে না।",
+  "episodes": [
+   {
+    "poster": "https://i.ytimg.com/vi/DKBoUIKoKWs/maxresdefault.jpg",
+    "title": "Episode 1",
+    "youtubeId": "DKBoUIKoKWs"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/NOHptcqfomg/maxresdefault.jpg",
+    "title": "Episode 2",
+    "youtubeId": "NOHptcqfomg"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/gwmMZV2Jq-U/maxresdefault.jpg",
+    "title": "Episode 3",
+    "youtubeId": "gwmMZV2Jq-U"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/LxT-ljm8HZE/maxresdefault.jpg",
+    "title": "Episode 4",
+    "youtubeId": "LxT-ljm8HZE"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/GcDnZK0ieFM/maxresdefault.jpg",
+    "title": "Episode 5",
+    "youtubeId": "GcDnZK0ieFM"
+   }
+  ],
+  "genre": "Drama",
+  "industry": "তুর্কি",
+  "kind": "series",
+  "language": "বাংলা ডাবড",
+  "name": "Arafta — Season 1 (আরাফতা)",
+  "poster": "https://i.ytimg.com/vi/DKBoUIKoKWs/maxresdefault.jpg",
+  "providerName": "Arafta - Bengali (Official)",
+  "videoUrl": "",
+  "year": 2026,
+  "youtubeId": "DKBoUIKoKWs"
  }
 ]
