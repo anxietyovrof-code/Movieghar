@@ -1050,6 +1050,14 @@ function renderGrid() {
   $('#loadMore').textContent = t('loadMore');
   $('#loadMore').style.display = items.length > S.gridShown ? '' : 'none';
   $('#gridTitle').textContent = S.tab === 'watchlist' ? t('watchlist') : S.tab === 'history' ? t('history') : S.tab === 'movies' ? t('movies') : S.tab === 'series' ? t('series') : S.tab === 'natok' ? t('natok') : S.tab === 'other' ? t('other') : t('allTitles');
+  // v148: while searching, hide the Home-only sections (Trending, Continue,
+  // Collections) — they render unfiltered content, so during a search the
+  // page looked like search did nothing. The filtered grid below is the
+  // search result; clearing the query brings the sections back.
+  const searching = !!S.query;
+  $('#trendingSec').style.display = (!searching && (S.tab === 'home' || S.tab === 'movies' || S.tab === 'series' || S.tab === 'other')) ? '' : 'none';
+  $('#continueSec').style.display = (!searching && S.tab === 'home') ? '' : 'none';
+  $('#collectionsSec').style.display = (!searching && S.tab === 'home') ? '' : 'none';
   const gs = $('#gridShowAll'); if (gs) gs.style.display = ''; // v110: grid has a Show All pill
   const ch = $('#clearHistoryBtn'); if (ch) ch.style.display = (S.tab === 'history' && S.history.length) ? '' : 'none'; // v139: Clear History only on the History tab, only when history is non-empty
 }
