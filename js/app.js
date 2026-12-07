@@ -170,11 +170,50 @@ function dedupe(items) {
   return out;
 }
 function iaIdFromUrl(u) { const m = String(u || '').match(/archive\.org\/download\/([^\/]+)\//); return m ? decodeURIComponent(m[1]) : null; }
+/* v112 poster quality: baked feed posters were 320x180 mqdefault thumbs —
+   blurry on high-DPI phones and badly upscaled in the hero/detail views.
+   Feed now stores the best resolution verified to exist per title
+   (maxres 1280x720 for 496/512, sd 640x480 for 14, hq 480x360 for 2).
+   posterFor() also upgrades any mqdefault thumb it is handed (future
+   hunts, user repos) to maxres; if that 404s, setPosterSrc() steps the
+   <img> down sd -> hq -> mq before giving up. IA posters are left alone. */
+const YT_THUMB_SIZES = ['maxresdefault', 'sddefault', 'hqdefault', 'mqdefault'];
+function ytThumbVariants(url) {
+  const m = /^(https:\/\/i\.ytimg\.com\/vi\/[A-Za-z0-9_-]+\/)(?:maxresdefault|sddefault|hqdefault|mqdefault)(\.jpg(?:\?.*)?)$/.exec(url || '');
+  if (!m) return null;
+  return YT_THUMB_SIZES.map(s => m[1] + s + m[2]);
+}
 function posterFor(item) {
-  if (item.poster && isAllowedImageUrl(item.poster)) return item.poster;
+  if (item.poster && isAllowedImageUrl(item.poster)) {
+    /* only the unverified default (mq) is upgraded — sd/hq/maxres URLs are
+       already the verified best for that title, never re-upgraded. */
+    if (item.poster.indexOf('/mqdefault.jpg') !== -1) {
+      const v = ytThumbVariants(item.poster);
+      if (v) return v[0];
+    }
+    return item.poster;
+  }
   const id = item.iaId || iaIdFromUrl(item.videoUrl);
   if (id) return 'https://archive.org/services/img/' + encodeURIComponent(id);
   return null;
+}
+/* Step-down fallback for a poster <img>: on error, try the next smaller
+   YouTube thumb size; only when the chain is exhausted call onGiveUp. */
+function setPosterSrc(img, url, onGiveUp) {
+  const v = ytThumbVariants(url);
+  let rest = [];
+  if (v) {
+    const cur = YT_THUMB_SIZES.findIndex(s => url.indexOf('/' + s + '.jpg') !== -1);
+    rest = v.slice(cur >= 0 ? cur + 1 : 1);
+  }
+  img._posterFallbacks = rest;
+  img.onerror = () => {
+    const next = img._posterFallbacks;
+    if (next && next.length) { img.src = next.shift(); return; }
+    img.onerror = null;
+    if (onGiveUp) onGiveUp();
+  };
+  img.src = url || '';
 }
 
 /* ---------------- catalog ---------------- */
@@ -920,8 +959,8 @@ function cardEl(item, opts) {
   const poster = h('div', { class: 'card-poster' });
   const p = posterFor(item);
   if (p) {
-    const img = h('img', { src: p, alt: '', loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer' });
-    img.addEventListener('error', () => { poster.textContent = ''; poster.append(h('span', { class: 'ph-title', text: item.name })); });
+    const img = h('img', { alt: '', loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer' });
+    setPosterSrc(img, p, () => { poster.textContent = ''; poster.append(h('span', { class: 'ph-title', text: item.name })); });
     poster.append(img);
   } else poster.append(h('span', { class: 'ph-title', text: item.name }));
   /* v110 badge grammar: year top-left, language/kind strip at the poster's
@@ -1111,7 +1150,8 @@ function renderHero() {
   hero.style.display = '';
   const it = items[S.heroIdx % items.length];
   const img = $('#heroImg');
-  img.src = posterFor(it) || '';
+  img.style.visibility = '';
+  setPosterSrc(img, posterFor(it) || '', () => { img.style.visibility = 'hidden'; });
   img.alt = it.name;
   $('#heroKicker').textContent = (it.providerName || '') + (it.rating ? ' · ★ ' + it.rating.toFixed(1) : '');
   $('#heroTitle').textContent = it.name;
@@ -1953,11 +1993,12 @@ function liveCardEl(ch) {
   card.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); play(); } });
   const poster = h('div', { class: 'card-poster' });
   if (ch.youtubeId) {
-    // v23: mqdefault (320x180) instead of hqdefault (480x360) — the card
-    // poster is ~188px wide, so the smaller thumb is plenty sharp and
-    // roughly halves the bytes fetched per channel card.
-    const img = h('img', { src: 'https://i.ytimg.com/vi/' + ch.youtubeId + '/mqdefault.jpg', alt: '', loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer' });
-    img.addEventListener('error', () => { poster.textContent = ''; poster.append(h('span', { class: 'ph-title', text: ch.name })); });
+    // v112: maxres thumb (was mqdefault 320x180 since v23 for bandwidth) —
+    // on high-DPI phones the small thumb upscaled visibly; lazy loading
+    // keeps the cost to visible cards only, and the chain steps down if
+    // maxres does not exist for a channel.
+    const img = h('img', { alt: '', loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer' });
+    setPosterSrc(img, 'https://i.ytimg.com/vi/' + ch.youtubeId + '/maxresdefault.jpg', () => { poster.textContent = ''; poster.append(h('span', { class: 'ph-title', text: ch.name })); });
     poster.append(img);
   } else {
     poster.append(h('span', { class: 'ph-title', text: ch.name }));
@@ -2082,7 +2123,7 @@ function openDetail(item) {
   $('#detailTitle').textContent = item.name;
   const poster = posterFor(item);
   const img = $('#detailPoster');
-  if (poster) { img.src = poster; img.style.display = ''; } else { img.style.display = 'none'; }
+  if (poster) { img.style.display = ''; setPosterSrc(img, poster, () => { img.style.display = 'none'; }); } else { img.style.display = 'none'; }
   $('#detailMeta').textContent = [item.year || '', item.genre || '', labelEn(item.language || ''), item.kind === 'series' ? t('series') : item.kind === 'other' ? t('other') : t('movies'), item.rating ? '★ ' + item.rating.toFixed(1) : '', item.providerName || ''].filter(Boolean).join(' · ');
   $('#detailDesc').textContent = item.description || '';
   $('#detailPlay').onclick = () => { closeModal('detailModal'); openPlayer(item); };
