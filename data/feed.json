@@ -473,7 +473,15 @@
   "providerName": "Jaaz Multimedia Movie (Official)",
   "videoUrl": "",
   "year": null,
-  "youtubeId": "vDHRmFClF4A"
+  "youtubeId": "vDHRmFClF4A",
+  "cast": [
+   "Mahiya Mahi",
+   "সাইমন সাদিক",
+   "Symon Sadik",
+   "Anisur Rahman Milon",
+   "Misha Sawdagor",
+   "Shiba Shanu"
+  ]
  },
  {
   "country": "বাংলাদেশ",
@@ -529,7 +537,15 @@
   "providerName": "Tiger Media (Official)",
   "videoUrl": "",
   "year": null,
-  "youtubeId": "MgjM9ZixmrM"
+  "youtubeId": "MgjM9ZixmrM",
+  "cast": [
+   "শাকিব খান",
+   "Shakib Khan",
+   "Mahiya Mahi",
+   "Orchita Sporshia",
+   "শহীদুজ্জামান সেলিম",
+   "Shahiduzzaman Selim"
+  ]
  },
  {
   "country": "বাংলাদেশ",
@@ -613,7 +629,15 @@
   "providerName": "Goldmines (Official)",
   "videoUrl": "",
   "year": 2017,
-  "youtubeId": "0DLIN6uYdLA"
+  "youtubeId": "0DLIN6uYdLA",
+  "cast": [
+   "Vijay",
+   "এসজে সূর্য",
+   "S. J. Suryah",
+   "Kajal Aggarwal",
+   "Samantha Ruth Prabhu",
+   "Nithya Menen"
+  ]
  },
  {
   "country": "ভারত",
@@ -697,7 +721,14 @@
   "providerName": "Bongo (Official)",
   "videoUrl": "",
   "year": null,
-  "youtubeId": "lJGjTXcCWwE"
+  "youtubeId": "lJGjTXcCWwE",
+  "cast": [
+   "শাকিব খান",
+   "Shakib Khan",
+   "Shabnom Bubly",
+   "Rajatava Dutta",
+   "Amit Hasan"
+  ]
  },
  {
   "country": "বাংলাদেশ",
@@ -921,7 +952,15 @@
   "providerName": "Gaanchill Drama & Cinema (Official)",
   "videoUrl": "",
   "year": null,
-  "youtubeId": "apavte0lV7E"
+  "youtubeId": "apavte0lV7E",
+  "cast": [
+   "Arifin Shuvoo",
+   "Mahiya Mahi",
+   "তাসকিন রহমান",
+   "Taskeen Rahman",
+   "Afzal Hossain",
+   "ABM Sumon"
+  ]
  },
  {
   "country": "বাংলাদেশ",
@@ -935,7 +974,16 @@
   "providerName": "Gaanchill Drama & Cinema (Official)",
   "videoUrl": "",
   "year": null,
-  "youtubeId": "fB11fA55x7E"
+  "youtubeId": "fB11fA55x7E",
+  "cast": [
+   "শাকিব খান",
+   "Shakib Khan",
+   "Idhika Paul",
+   "শহীদুজ্জামান সেলিম",
+   "Shahiduzzaman Selim",
+   "Lutfur Rahman George",
+   "Kazi Hayat"
+  ]
  },
  {
   "country": "বাংলাদেশ",
@@ -2033,7 +2081,13 @@
   "providerName": "Goldmines (Official)",
   "videoUrl": "",
   "year": null,
-  "youtubeId": "8iW9qeJaE4I"
+  "youtubeId": "8iW9qeJaE4I",
+  "cast": [
+   "কার্তি",
+   "Karthi",
+   "Narain",
+   "Arjun Das"
+  ]
  },
  {
   "country": "ভারত",
@@ -2117,7 +2171,13 @@
   "providerName": "Goldmines Movies (Official)",
   "videoUrl": "",
   "year": null,
-  "youtubeId": "KqPQdjs9m3I"
+  "youtubeId": "KqPQdjs9m3I",
+  "cast": [
+   "অজিত কুমার",
+   "Ajith Kumar",
+   "Shruti Haasan",
+   "Lakshmi Menon"
+  ]
  },
  {
   "country": "ভারত",
@@ -2173,7 +2233,15 @@
   "providerName": "Goldmines (Official)",
   "videoUrl": "",
   "year": null,
-  "youtubeId": "B6h-kQLQqec"
+  "youtubeId": "B6h-kQLQqec",
+  "cast": [
+   "অল্লু অর্জুন",
+   "Allu Arjun",
+   "Aadhi Pinisetty",
+   "Rakul Preet Singh",
+   "Catherine Tresa",
+   "Meka Srikanth"
+  ]
  },
  {
   "country": "ভারত",
@@ -2901,7 +2969,15 @@
   "providerName": "Pen Movies (Official)",
   "videoUrl": "",
   "year": null,
-  "youtubeId": "eqT972wZ3ME"
+  "youtubeId": "eqT972wZ3ME",
+  "cast": [
+   "রবি তেজা",
+   "Ravi Teja",
+   "Shruti Haasan",
+   "Samuthirakani",
+   "বড়লক্ষ্মী শরৎকুমার",
+   "Varalaxmi Sarathkumar"
+  ]
  },
  {
   "country": "ভারত",
@@ -2971,7 +3047,15 @@
   "providerName": "Pen Movies (Official)",
   "videoUrl": "",
   "year": null,
-  "youtubeId": "MZGKv-UqD4c"
+  "youtubeId": "MZGKv-UqD4c",
+  "cast": [
+   "চিরঞ্জীবী",
+   "Chiranjeevi",
+   "Ram Charan",
+   "Pooja Hegde",
+   "Sonu Sood",
+   "Jisshu Sengupta"
+  ]
  },
  {
   "country": "ভারত",
@@ -3209,7 +3293,13 @@
   "providerName": "Goldmines (Official)",
   "videoUrl": "",
   "year": null,
-  "youtubeId": "Xojf144alBo"
+  "youtubeId": "Xojf144alBo",
+  "cast": [
+   "Panja Vaisshnav Tej",
+   "Krithi Shetty",
+   "বিজয় সেতুপতি",
+   "Vijay Sethupathi"
+  ]
  },
  {
   "country": "ভারত",
@@ -4259,7 +4349,10 @@
   "providerName": "Shemaroo South Hindi Dubbed (Official)",
   "videoUrl": "",
   "year": 2015,
-  "youtubeId": "GSi1FX08yRg"
+  "youtubeId": "GSi1FX08yRg",
+  "cast": [
+   "Charmme Kaur"
+  ]
  },
  {
   "country": "ভারত",
@@ -4539,7 +4632,14 @@
   "providerName": "Tiger Media (Official)",
   "videoUrl": "",
   "year": 2024,
-  "youtubeId": "lbFkV8F-5Yk"
+  "youtubeId": "lbFkV8F-5Yk",
+  "cast": [
+   "শাকিব খান",
+   "Shakib Khan",
+   "তারিক আনাম খান",
+   "Tariq Anam Khan",
+   "Mahiya Mahi"
+  ]
  },
  {
   "country": "বাংলাদেশ",
@@ -4553,7 +4653,16 @@
   "providerName": "SVF Movies (Official)",
   "videoUrl": "",
   "year": 2024,
-  "youtubeId": "JItSQECXCIg"
+  "youtubeId": "JItSQECXCIg",
+  "cast": [
+   "শাকিব খান",
+   "Shakib Khan",
+   "Mimi Chakraborty",
+   "Masuma Rahman Nabila",
+   "চঞ্চল চৌধুরী",
+   "Chanchal Chowdhury",
+   "Misha Sawdagor"
+  ]
  },
  {
   "country": "বাংলাদেশ",
@@ -4735,7 +4844,15 @@
   "providerName": "Goldmines Bengali (Official)",
   "videoUrl": "",
   "year": 2018,
-  "youtubeId": "C9QAh3OlJII"
+  "youtubeId": "C9QAh3OlJII",
+  "cast": [
+   "Yash",
+   "শ্রীনিধি শেট্টি",
+   "Srinidhi Shetty",
+   "Vasishta N. Simha",
+   "Ramachandra Raju",
+   "Archana Jois"
+  ]
  },
  {
   "country": "ভারত",
@@ -4763,7 +4880,12 @@
   "providerName": "Goldmines Bengali (Official)",
   "videoUrl": "",
   "year": 2019,
-  "youtubeId": "_vIvDYdg3X0"
+  "youtubeId": "_vIvDYdg3X0",
+  "cast": [
+   "নয়নতারা (অভিনেত্রী)",
+   "Nayanthara",
+   "Kalaiyarasan"
+  ]
  },
  {
   "country": "ভারত",
@@ -4777,7 +4899,14 @@
   "providerName": "Goldmines Bengali (Official)",
   "videoUrl": "",
   "year": 2015,
-  "youtubeId": "O1Z0m0nXjE8"
+  "youtubeId": "O1Z0m0nXjE8",
+  "cast": [
+   "রাঘব লরেন্স",
+   "Raghava Lawrence",
+   "Taapsee Pannu",
+   "Nithya Menen",
+   "Kovai Sarala"
+  ]
  },
  {
   "country": "ভারত",
@@ -4791,7 +4920,15 @@
   "providerName": "Goldmines Bengali (Official)",
   "videoUrl": "",
   "year": 2011,
-  "youtubeId": "q8ahgDo_kOw"
+  "youtubeId": "q8ahgDo_kOw",
+  "cast": [
+   "আর. শরৎকুমার",
+   "R. Sarathkumar",
+   "Devan",
+   "Babu Antony",
+   "Lakshmi Rai",
+   "Kovai Sarala"
+  ]
  },
  {
   "country": "ভারত",
@@ -4819,7 +4956,11 @@
   "providerName": "Goldmines Bengali (Official)",
   "videoUrl": "",
   "year": 2015,
-  "youtubeId": "DHB8yUjlDTo"
+  "youtubeId": "DHB8yUjlDTo",
+  "cast": [
+   "Akhil Akkineni",
+   "Sayyeshaa"
+  ]
  },
  {
   "country": "ভারত",
@@ -4833,7 +4974,12 @@
   "providerName": "Goldmines Bengali (Official)",
   "videoUrl": "",
   "year": 2018,
-  "youtubeId": "W0vFNX7uQ_Q"
+  "youtubeId": "W0vFNX7uQ_Q",
+  "cast": [
+   "Satyadev",
+   "Nandita Swetha",
+   "Brahmaji"
+  ]
  },
  {
   "country": "ভারত",
@@ -4847,7 +4993,11 @@
   "providerName": "Goldmines Bengali (Official)",
   "videoUrl": "",
   "year": 2018,
-  "youtubeId": "sMn2uDAc8qo"
+  "youtubeId": "sMn2uDAc8qo",
+  "cast": [
+   "Vikram",
+   "Tamannaah Bhatia"
+  ]
  },
  {
   "country": "ভারত",
@@ -4861,7 +5011,13 @@
   "providerName": "Goldmines Bengali (Official)",
   "videoUrl": "",
   "year": 2019,
-  "youtubeId": "b67oVZcZER8"
+  "youtubeId": "b67oVZcZER8",
+  "cast": [
+   "বিজয় দেবরকোন্ডা",
+   "Vijay Deverakonda",
+   "Rashmika Mandanna",
+   "Shruti Ramachandran"
+  ]
  },
  {
   "country": "ভারত",
@@ -4875,7 +5031,15 @@
   "providerName": "Goldmines Bengali (Official)",
   "videoUrl": "",
   "year": 2020,
-  "youtubeId": "q_zuEox9QtY"
+  "youtubeId": "q_zuEox9QtY",
+  "cast": [
+   "বিজয় দেবরকোন্ডা",
+   "Vijay Deverakonda",
+   "Raashii Khanna",
+   "Aishwarya Rajesh",
+   "Catherine Tresa",
+   "Izabelle Leite"
+  ]
  },
  {
   "country": "ভারত",
@@ -4889,7 +5053,13 @@
   "providerName": "Goldmines Bengali (Official)",
   "videoUrl": "",
   "year": 2015,
-  "youtubeId": "4tvtWzXMl4Y"
+  "youtubeId": "4tvtWzXMl4Y",
+  "cast": [
+   "ধনুষ",
+   "Dhanush",
+   "Karthik",
+   "Amyra Dastur"
+  ]
  },
  {
   "country": "ভারত",
@@ -4903,7 +5073,15 @@
   "providerName": "Goldmines Bengali (Official)",
   "videoUrl": "",
   "year": 2018,
-  "youtubeId": "Cb5rMlaTmmE"
+  "youtubeId": "Cb5rMlaTmmE",
+  "cast": [
+   "আল্লাড়ি নরেশ",
+   "Allari Naresh",
+   "Sunil",
+   "Chitra Shukla",
+   "Nandini Rai",
+   "Jaya Prakash Reddy"
+  ]
  },
  {
   "country": "ভারত",
@@ -4931,7 +5109,13 @@
   "providerName": "Goldmines Bengali (Official)",
   "videoUrl": "",
   "year": 2015,
-  "youtubeId": "ElmFZpZICJw"
+  "youtubeId": "ElmFZpZICJw",
+  "cast": [
+   "বিষ্ণু মাঞ্চু",
+   "Vishnu Manchu",
+   "Pranitha Subhash",
+   "J. D. Chakravarthy"
+  ]
  },
  {
   "country": "ভারত",
@@ -4945,7 +5129,13 @@
   "providerName": "Goldmines Bengali (Official)",
   "videoUrl": "",
   "year": 2017,
-  "youtubeId": "vbcRKR-Ic74"
+  "youtubeId": "vbcRKR-Ic74",
+  "cast": [
+   "পবন কল্যাণ",
+   "Pawan Kalyan",
+   "শ্রুতি হাসান",
+   "Shruti Haasan"
+  ]
  },
  {
   "country": "ভারত",
@@ -4987,7 +5177,13 @@
   "providerName": "Goldmines Bengali (Official)",
   "videoUrl": "",
   "year": 2016,
-  "youtubeId": "rfCO_uKNsKY"
+  "youtubeId": "rfCO_uKNsKY",
+  "cast": [
+   "Akkineni Nagarjuna",
+   "কার্তি",
+   "Karthi",
+   "Tamannaah Bhatia"
+  ]
  },
  {
   "country": "ভারত",
@@ -5001,7 +5197,11 @@
   "providerName": "Goldmines Bengali (Official)",
   "videoUrl": "",
   "year": 2017,
-  "youtubeId": "z6F2xeAc44c"
+  "youtubeId": "z6F2xeAc44c",
+  "cast": [
+   "নয়নতারা (অভিনেত্রী)",
+   "Nayanthara"
+  ]
  },
  {
   "country": "ভারত",
@@ -5015,7 +5215,15 @@
   "providerName": "Goldmines Bengali (Official)",
   "videoUrl": "",
   "year": 2015,
-  "youtubeId": "ghd04igM9a0"
+  "youtubeId": "ghd04igM9a0",
+  "cast": [
+   "জয়ম রবি",
+   "Ravi Mohan",
+   "অরবিন্দ স্বামী",
+   "Arvind Swamy",
+   "নয়নতারা (অভিনেত্রী)",
+   "Nayanthara"
+  ]
  },
  {
   "country": "ভারত",
@@ -5029,7 +5237,12 @@
   "providerName": "Goldmines Bengali (Official)",
   "videoUrl": "",
   "year": 2019,
-  "youtubeId": "UsamkCVx5sA"
+  "youtubeId": "UsamkCVx5sA",
+  "cast": [
+   "জয়ম রবি",
+   "Ravi Mohan",
+   "Kajal Aggarwal"
+  ]
  },
  {
   "country": "ভারত",
@@ -5043,7 +5256,12 @@
   "providerName": "Goldmines Bengali (Official)",
   "videoUrl": "",
   "year": 2012,
-  "youtubeId": "uX-MFl4Dxxc"
+  "youtubeId": "uX-MFl4Dxxc",
+  "cast": [
+   "পবন কল্যাণ",
+   "Pawan Kalyan",
+   "Shruti Haasan"
+  ]
  },
  {
   "country": "ভারত",
@@ -5057,7 +5275,14 @@
   "providerName": "Goldmines Bengali (Official)",
   "videoUrl": "",
   "year": 2016,
-  "youtubeId": "Lf95Kwl6AHQ"
+  "youtubeId": "Lf95Kwl6AHQ",
+  "cast": [
+   "Ram Charan",
+   "অরবিন্দ স্বামী",
+   "Arvind Swamy",
+   "Rakul Preet Singh",
+   "Navdeep"
+  ]
  },
  {
   "country": "ভারত",
@@ -5071,7 +5296,16 @@
   "providerName": "Goldmines Bengali (Official)",
   "videoUrl": "",
   "year": 2014,
-  "youtubeId": "3swIQhwDSps"
+  "youtubeId": "3swIQhwDSps",
+  "cast": [
+   "সূর্য (অভিনেতা)",
+   "Suriya",
+   "Samantha Ruth Prabhu",
+   "বিদ্যুৎ জামওয়াল",
+   "Vidyut Jammwal",
+   "মনোজ বাজপেয়ী",
+   "Manoj Bajpayee"
+  ]
  },
  {
   "country": "ভারত",
@@ -5099,7 +5333,10 @@
   "providerName": "Goldmines Bengali (Official)",
   "videoUrl": "",
   "year": 2019,
-  "youtubeId": "uS-8Xsa1d_0"
+  "youtubeId": "uS-8Xsa1d_0",
+  "cast": [
+   "Neha Chauhan"
+  ]
  },
  {
   "country": "ভারত",
@@ -5113,7 +5350,15 @@
   "providerName": "Goldmines Bengali (Official)",
   "videoUrl": "",
   "year": 2018,
-  "youtubeId": "pX3DRV7zj9M"
+  "youtubeId": "pX3DRV7zj9M",
+  "cast": [
+   "রবি তেজা",
+   "Ravi Teja",
+   "ইলিয়ানা ডি'ক্রুজ",
+   "Ileana D'Cruz",
+   "Vikramjeet Virk",
+   "Abhimanyu Singh"
+  ]
  },
  {
   "country": "ভারত",
@@ -5127,7 +5372,14 @@
   "providerName": "Goldmines Bengali (Official)",
   "videoUrl": "",
   "year": 2017,
-  "youtubeId": "PVtJoAPR4do"
+  "youtubeId": "PVtJoAPR4do",
+  "cast": [
+   "রাম পথিনেনি",
+   "Ram Pothineni",
+   "Sree Vishnu",
+   "Lavanya Tripathi",
+   "Anupama Parameswaran"
+  ]
  },
  {
   "country": "ভারত",
@@ -5141,7 +5393,15 @@
   "providerName": "Goldmines Bengali (Official)",
   "videoUrl": "",
   "year": 2017,
-  "youtubeId": "Hw5q2XRmZAE"
+  "youtubeId": "Hw5q2XRmZAE",
+  "cast": [
+   "নন্দমুরি বলকৃষ্ণ",
+   "Nandamuri Balakrishna",
+   "শ্রিয়া সরন",
+   "Shriya Saran",
+   "Musskan Sethi",
+   "Vikramjeet Virk"
+  ]
  },
  {
   "country": "ভারত",
@@ -5155,7 +5415,14 @@
   "providerName": "Goldmines Bengali (Official)",
   "videoUrl": "",
   "year": 2013,
-  "youtubeId": "yQe0OnlZ_ns"
+  "youtubeId": "yQe0OnlZ_ns",
+  "cast": [
+   "অল্লু অর্জুন",
+   "Allu Arjun",
+   "Amala Paul",
+   "Catherine Tresa",
+   "Shawar Ali"
+  ]
  },
  {
   "country": "ভারত",
@@ -5169,7 +5436,12 @@
   "providerName": "Goldmines Bengali (Official)",
   "videoUrl": "",
   "year": 2016,
-  "youtubeId": "1R44ERv5VG0"
+  "youtubeId": "1R44ERv5VG0",
+  "cast": [
+   "Yash",
+   "রাধিকা পণ্ডিত",
+   "Radhika Pandit"
+  ]
  },
  {
   "country": "ভারত",
@@ -5183,7 +5455,12 @@
   "providerName": "Goldmines Bengali (Official)",
   "videoUrl": "",
   "year": 2013,
-  "youtubeId": "lkifff5uNno"
+  "youtubeId": "lkifff5uNno",
+  "cast": [
+   "Ram Charan",
+   "Kajal Aggarwal",
+   "Amala Paul"
+  ]
  },
  {
   "country": "ভারত",
@@ -5365,7 +5642,16 @@
   "providerName": "Channel i Movies (Official)",
   "videoUrl": "",
   "year": 2019,
-  "youtubeId": "SVUmix9iLBA"
+  "youtubeId": "SVUmix9iLBA",
+  "cast": [
+   "সিয়াম আহমেদ",
+   "Siam Ahmed",
+   "Tisha",
+   "Abul Hayat",
+   "Yashpal Sharma",
+   "ফজলুর রহমান বাবু",
+   "Fazlur Rahman Babu"
+  ]
  },
  {
   "country": "বাংলাদেশ",
@@ -7054,7 +7340,15 @@
   "providerName": "Pen Movies (Official)",
   "videoUrl": "",
   "year": 2021,
-  "youtubeId": "YS1ONWLsd5k"
+  "youtubeId": "YS1ONWLsd5k",
+  "cast": [
+   "নন্দমুরি বলকৃষ্ণ",
+   "Nandamuri Balakrishna",
+   "Pragya Jaiswal",
+   "জগপতি বাবু",
+   "Jagapathi Babu",
+   "Srikanth"
+  ]
  },
  {
   "addedDate": "2026-12-07",
@@ -7159,7 +7453,18 @@
   "providerName": "Shemaroo Movies (Official)",
   "videoUrl": "",
   "year": 2023,
-  "youtubeId": "oWsbhJ9rYzI"
+  "youtubeId": "oWsbhJ9rYzI",
+  "cast": [
+   "নানা পাটেকর",
+   "Nana Patekar",
+   "অনুপম খের",
+   "Anupam Kher",
+   "পল্লবী জোশী",
+   "Pallavi Joshi",
+   "রাইমা সেন",
+   "Raima Sen",
+   "Sapthami Gowda"
+  ]
  },
  {
   "addedDate": "2026-12-07",
@@ -7204,7 +7509,15 @@
   "providerName": "Shemaroo Movies (Official)",
   "videoUrl": "",
   "year": 2014,
-  "youtubeId": "waerCCAJeUc"
+  "youtubeId": "waerCCAJeUc",
+  "cast": [
+   "অজয় দেবগন",
+   "Ajay Devgn",
+   "Kareena Kapoor Khan",
+   "Amole Gupte",
+   "অনুপম খের",
+   "Anupam Kher"
+  ]
  },
  {
   "addedDate": "2026-12-07",
@@ -9079,7 +9392,11 @@
   "providerName": "Goldmines Bengali (Official)",
   "videoUrl": "",
   "year": 2019,
-  "youtubeId": "5TVz1vWmLxo"
+  "youtubeId": "5TVz1vWmLxo",
+  "cast": [
+   "Nani",
+   "Shraddha Srinath"
+  ]
  },
  {
   "addedDate": "2026-12-07",
@@ -12340,7 +12657,14 @@
   "year": 2011,
   "youtubeId": "rnCQo6bN1ow",
   "addedDate": "2026-12-07",
-  "totalEpisodes": 309
+  "totalEpisodes": 309,
+  "cast": [
+   "Halit Ergenç",
+   "Meryem Uzerli",
+   "Vahide Perçin",
+   "Okan Yalabık",
+   "Nebahat Çehre"
+  ]
  },
  {
   "country": "তুরস্ক",
@@ -13193,7 +13517,15 @@
   "year": 2015,
   "youtubeId": "iyM5C__e_R4",
   "addedDate": "2026-12-07",
-  "totalEpisodes": 167
+  "totalEpisodes": 167,
+  "cast": [
+   "Nurgül Yeşilçay",
+   "বেরেন সাত",
+   "Beren Saat",
+   "Anastasia Tsilimpiou",
+   "Ekin Koç",
+   "Tülin Özen"
+  ]
  },
  {
   "addedDate": "2026-12-07",
@@ -17895,7 +18227,11 @@
   "providerName": "Dishoom Films (Official)",
   "videoUrl": "",
   "year": 2024,
-  "youtubeId": "vUhaB1M6YMo"
+  "youtubeId": "vUhaB1M6YMo",
+  "cast": [
+   "Tamannaah Bhatia",
+   "Raashii Khanna"
+  ]
  },
  {
   "addedDate": "2026-12-07",
@@ -18105,7 +18441,12 @@
   "providerName": "Goldmines Telefilms (Official)",
   "videoUrl": "",
   "year": 2017,
-  "youtubeId": "dZCMIyvnoFM"
+  "youtubeId": "dZCMIyvnoFM",
+  "cast": [
+   "Naga Chaitanya",
+   "Lavanya Tripathi",
+   "Srikanth"
+  ]
  },
  {
   "addedDate": "2026-12-07",
@@ -18924,7 +19265,14 @@
   "totalEpisodes": 59,
   "videoUrl": "",
   "year": 2013,
-  "youtubeId": "AXbGX1nT47M"
+  "youtubeId": "AXbGX1nT47M",
+  "cast": [
+   "Zhao Liying",
+   "Chen Xiao",
+   "Qiao Renliang",
+   "Yang Rong",
+   "Tang Yixin"
+  ]
  },
  {
   "addedDate": "2026-12-07",
@@ -52106,7 +52454,12 @@
   "providerName": "Rtv Drama (Official)",
   "videoUrl": "",
   "year": 2015,
-  "youtubeId": "OnxNnCp_ygc"
+  "youtubeId": "OnxNnCp_ygc",
+  "cast": [
+   "İlker Kaleli",
+   "Burçin Terzioğlu",
+   "Musa Uzunlar"
+  ]
  },
  {
   "addedDate": "2026-12-07",
@@ -52243,7 +52596,16 @@
   "providerName": "Deepto TV (Official)",
   "videoUrl": "",
   "year": 2015,
-  "youtubeId": "zbblGIlWdDI"
+  "youtubeId": "zbblGIlWdDI",
+  "cast": [
+   "বুরাক ওজচিভিত",
+   "Burak Özçivit",
+   "নেসলিহান আতাগুল",
+   "Neslihan Atagül",
+   "Kaan Urgancıoğlu",
+   "Melisa Aslı Pamuk",
+   "Zerrin Tekindor"
+  ]
  },
  {
   "addedDate": "2026-12-08",
@@ -53240,7 +53602,11 @@
   "providerName": "Deepto TV (Official)",
   "videoUrl": "",
   "year": 2015,
-  "youtubeId": "EK3bh-s2GeM"
+  "youtubeId": "EK3bh-s2GeM",
+  "cast": [
+   "Özge Özpirinçci",
+   "Buğra Gülsoy"
+  ]
  },
  {
   "addedDate": "2026-12-07",
@@ -53262,6 +53628,2888 @@
   "providerName": "Nagorik Drama Series (Official)",
   "videoUrl": "",
   "year": 2023,
-  "youtubeId": "60G9sTTEvfw"
+  "youtubeId": "60G9sTTEvfw",
+  "cast": [
+   "Uğur Güneş",
+   "Mehmet Ali Nuroğlu",
+   "Ozan Dolunay",
+   "Barış Baktaş",
+   "Gökçe Türkan"
+  ]
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "ভারত",
+  "description": "Goldmines Bengali (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "",
+  "industry": "টলিউড",
+  "kind": "movie",
+  "language": "বাংলা ডাবড",
+  "name": "এক্সপ্রেস রাজা (Express Raja)",
+  "poster": "https://i.ytimg.com/vi/6LgtCeh7tQw/maxresdefault.jpg",
+  "providerName": "Goldmines Bengali (Official)",
+  "videoUrl": "",
+  "year": 2016,
+  "youtubeId": "6LgtCeh7tQw"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "ভারত",
+  "description": "Goldmines Bengali (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "",
+  "industry": "টলিউড",
+  "kind": "movie",
+  "language": "বাংলা ডাবড",
+  "name": "ছায়া (Shadow)",
+  "poster": "https://i.ytimg.com/vi/L_7Ovs1wtwg/maxresdefault.jpg",
+  "providerName": "Goldmines Bengali (Official)",
+  "videoUrl": "",
+  "year": 2013,
+  "youtubeId": "L_7Ovs1wtwg"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "ভারত",
+  "description": "Goldmines Bengali (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "",
+  "industry": "কলিউড",
+  "kind": "movie",
+  "language": "বাংলা ডাবড",
+  "name": "সরকার (Sarkar)",
+  "poster": "https://i.ytimg.com/vi/YiLh0uXd8GM/maxresdefault.jpg",
+  "providerName": "Goldmines Bengali (Official)",
+  "videoUrl": "",
+  "year": 2013,
+  "youtubeId": "YiLh0uXd8GM"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "ভারত",
+  "description": "Goldmines Bengali (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "",
+  "industry": "টলিউড",
+  "kind": "movie",
+  "language": "বাংলা ডাবড",
+  "name": "এক বাজিগর",
+  "poster": "https://i.ytimg.com/vi/ZBXWQiBbaSo/maxresdefault.jpg",
+  "providerName": "Goldmines Bengali (Official)",
+  "videoUrl": "",
+  "year": 2018,
+  "youtubeId": "ZBXWQiBbaSo"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "ভারত",
+  "description": "Goldmines Bengali (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Horror",
+  "industry": "টলিউড",
+  "kind": "movie",
+  "language": "বাংলা ডাবড",
+  "name": "Anando Brahma",
+  "poster": "https://i.ytimg.com/vi/ByALmehayFY/maxresdefault.jpg",
+  "providerName": "Goldmines Bengali (Official)",
+  "videoUrl": "",
+  "year": 2017,
+  "youtubeId": "ByALmehayFY",
+  "cast": [
+   "তাপসী পান্নু",
+   "Taapsee Pannu",
+   "Srinivasa Reddy",
+   "বেন্নেলা কিশোর",
+   "Vennela Kishore",
+   "Shakalaka Shankar"
+  ]
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "ভারত",
+  "description": "Goldmines Bengali (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "",
+  "industry": "কলিউড",
+  "kind": "movie",
+  "language": "বাংলা ডাবড",
+  "name": "Mon Majhi Re (Anegan)",
+  "poster": "https://i.ytimg.com/vi/VZtV7xATSzU/maxresdefault.jpg",
+  "providerName": "Goldmines Bengali (Official)",
+  "videoUrl": "",
+  "year": 2015,
+  "youtubeId": "VZtV7xATSzU"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "ভারত",
+  "description": "Goldmines Bengali (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "",
+  "industry": "টলিউড",
+  "kind": "movie",
+  "language": "বাংলা ডাবড",
+  "name": "অমর আকবর অ্যান্থনি",
+  "poster": "https://i.ytimg.com/vi/Ki1vmoygRDo/maxresdefault.jpg",
+  "providerName": "Goldmines Bengali (Official)",
+  "videoUrl": "",
+  "year": 2018,
+  "youtubeId": "Ki1vmoygRDo",
+  "cast": [
+   "রবি তেজা",
+   "Ravi Teja",
+   "ইলিয়ানা ডি'ক্রুজ",
+   "Ileana D'Cruz",
+   "বিক্রমজিত ভিরক",
+   "আভিমানু সিংহ"
+  ]
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "ভারত",
+  "description": "Ultra Bengali (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Comedy",
+  "industry": "টালিগঞ্জ",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "Cross Connection 2",
+  "poster": "https://i.ytimg.com/vi/ZsUTQfIkqSo/maxresdefault.jpg",
+  "providerName": "Ultra Bengali (Official)",
+  "videoUrl": "",
+  "year": 2015,
+  "youtubeId": "ZsUTQfIkqSo"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "ভারত",
+  "description": "Ultra Bengali (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Drama",
+  "industry": "টালিগঞ্জ",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "এক ফালি রোদ",
+  "poster": "https://i.ytimg.com/vi/QU-1WxMHLVk/maxresdefault.jpg",
+  "providerName": "Ultra Bengali (Official)",
+  "videoUrl": "",
+  "year": 2013,
+  "youtubeId": "QU-1WxMHLVk"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "ভারত",
+  "description": "Ultra Bengali (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Comedy",
+  "industry": "কলিউড",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "কলিযুগের অধর্ম",
+  "poster": "https://i.ytimg.com/vi/4elfxIlWu_s/maxresdefault.jpg",
+  "providerName": "Ultra Bengali (Official)",
+  "videoUrl": "",
+  "year": 2024,
+  "youtubeId": "4elfxIlWu_s"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "ভারত",
+  "description": "Ultra Bengali (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Comedy",
+  "industry": "টলিউড",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "রামাচারী (Ramachari 2.0)",
+  "poster": "https://i.ytimg.com/vi/otvVU7ZZQhQ/maxresdefault.jpg",
+  "providerName": "Ultra Bengali (Official)",
+  "videoUrl": "",
+  "year": 2023,
+  "youtubeId": "otvVU7ZZQhQ"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "ভারত",
+  "description": "Ultra Bengali (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Comedy",
+  "industry": "টলিউড",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "রামকৃষ্ণ - ভানুমতী পাগল প্রেম",
+  "poster": "https://i.ytimg.com/vi/7Xco-teQvM8/maxresdefault.jpg",
+  "providerName": "Ultra Bengali (Official)",
+  "videoUrl": "",
+  "year": 2020,
+  "youtubeId": "7Xco-teQvM8"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "ভারত",
+  "description": "Ultra Bengali (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Comedy",
+  "industry": "",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "জিজীবিষা",
+  "poster": "https://i.ytimg.com/vi/0NGb8_-G6Hg/maxresdefault.jpg",
+  "providerName": "Ultra Bengali (Official)",
+  "videoUrl": "",
+  "year": 2023,
+  "youtubeId": "0NGb8_-G6Hg"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "ভারত",
+  "description": "Ultra Bengali (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "",
+  "industry": "",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "Chippa (চিপ্পা)",
+  "poster": "https://i.ytimg.com/vi/5OGdZ4YHf1g/maxresdefault.jpg",
+  "providerName": "Ultra Bengali (Official)",
+  "videoUrl": "",
+  "year": 2019,
+  "youtubeId": "5OGdZ4YHf1g"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "ভারত",
+  "description": "Ultra Bengali (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Drama",
+  "industry": "",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "Mallick Bari",
+  "poster": "https://i.ytimg.com/vi/5pkg0KFfnnw/maxresdefault.jpg",
+  "providerName": "Ultra Bengali (Official)",
+  "videoUrl": "",
+  "year": 2020,
+  "youtubeId": "5pkg0KFfnnw"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "ভারত",
+  "description": "Ultra Bengali (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Comedy",
+  "industry": "",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "সম্পর্ক - Somporko",
+  "poster": "https://i.ytimg.com/vi/8ILAOm6C4s4/maxresdefault.jpg",
+  "providerName": "Ultra Bengali (Official)",
+  "videoUrl": "",
+  "year": 2016,
+  "youtubeId": "8ILAOm6C4s4"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "বাংলাদেশ",
+  "description": "Tiger Media (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Romance",
+  "industry": "ঢালিউড",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "লিপস্টিক",
+  "poster": "https://i.ytimg.com/vi/FyxFbhUNZB8/maxresdefault.jpg",
+  "providerName": "Tiger Media (Official)",
+  "videoUrl": "",
+  "year": 2024,
+  "youtubeId": "FyxFbhUNZB8",
+  "cast": [
+   "পূজা চেরি",
+   "Puja Cherry"
+  ]
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "বাংলাদেশ",
+  "description": "Tiger Media (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Drama",
+  "industry": "ঢালিউড",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "পাগলা প্রেমিক",
+  "poster": "https://i.ytimg.com/vi/nZUZmKkQDHs/maxresdefault.jpg",
+  "providerName": "Tiger Media (Official)",
+  "videoUrl": "",
+  "year": null,
+  "youtubeId": "nZUZmKkQDHs"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "বাংলাদেশ",
+  "description": "Tiger Media (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Romance",
+  "industry": "ঢালিউড",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "Lal Shari (লাল শাড়ী)",
+  "poster": "https://i.ytimg.com/vi/2hRTHMY3azU/maxresdefault.jpg",
+  "providerName": "Tiger Media (Official)",
+  "videoUrl": "",
+  "year": 2023,
+  "youtubeId": "2hRTHMY3azU"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "বাংলাদেশ",
+  "description": "Tiger Media (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Action",
+  "industry": "ঢালিউড",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "লোকাল",
+  "poster": "https://i.ytimg.com/vi/8Jbc6ByF0nM/maxresdefault.jpg",
+  "providerName": "Tiger Media (Official)",
+  "videoUrl": "",
+  "year": 2023,
+  "youtubeId": "8Jbc6ByF0nM",
+  "cast": [
+   "আদর আজাদ",
+   "শবনম বুবলী",
+   "মিশা সওদাগর",
+   "Misha Sawdagor",
+   "আহমেদ শরীফ",
+   "Ahmed Sharif",
+   "শিবা শানু",
+   "Shiba Shanu"
+  ]
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "বাংলাদেশ",
+  "description": "Tiger Media (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Drama",
+  "industry": "ঢালিউড",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "ট্র‍্যাপ",
+  "poster": "https://i.ytimg.com/vi/V7V3m_IDc6M/maxresdefault.jpg",
+  "providerName": "Tiger Media (Official)",
+  "videoUrl": "",
+  "year": null,
+  "youtubeId": "V7V3m_IDc6M"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "বাংলাদেশ",
+  "description": "Tiger Media (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Romance",
+  "industry": "ঢালিউড",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "প্রিয়তমা",
+  "poster": "https://i.ytimg.com/vi/VFz-j5iJKS8/maxresdefault.jpg",
+  "providerName": "Tiger Media (Official)",
+  "videoUrl": "",
+  "year": 2023,
+  "youtubeId": "VFz-j5iJKS8",
+  "cast": [
+   "শাকিব খান",
+   "Shakib Khan",
+   "Idhika Paul",
+   "শহীদুজ্জামান সেলিম",
+   "Shahiduzzaman Selim",
+   "Lutfur Rahman George",
+   "Kazi Hayat"
+  ]
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "বাংলাদেশ",
+  "description": "Tiger Media (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Action",
+  "industry": "কলিউড",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "ONE MAN ARMY -Mahesh Babu Movie",
+  "poster": "https://i.ytimg.com/vi/8J0B9S7kojg/maxresdefault.jpg",
+  "providerName": "Tiger Media (Official)",
+  "videoUrl": "",
+  "year": null,
+  "youtubeId": "8J0B9S7kojg"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "বাংলাদেশ",
+  "description": "Tiger Media (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "",
+  "industry": "ঢালিউড",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "Raat Jaga Phool - রাত জাগা ফুল",
+  "poster": "https://i.ytimg.com/vi/ZK61G76Hu5M/maxresdefault.jpg",
+  "providerName": "Tiger Media (Official)",
+  "videoUrl": "",
+  "year": 2021,
+  "youtubeId": "ZK61G76Hu5M",
+  "cast": [
+   "Mir Sabbir",
+   "Jannatul Ferdous Oishee",
+   "Abu Hurayra Tanvir",
+   "ফজলুর রহমান বাবু",
+   "Fazlur Rahman Babu",
+   "Dilara Zaman"
+  ]
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "বাংলাদেশ",
+  "description": "Tiger Media (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Romance",
+  "industry": "কলিউড",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "PREM ( প্রেম )",
+  "poster": "https://i.ytimg.com/vi/f9jDAhzd_RA/maxresdefault.jpg",
+  "providerName": "Tiger Media (Official)",
+  "videoUrl": "",
+  "year": null,
+  "youtubeId": "f9jDAhzd_RA"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "বাংলাদেশ",
+  "description": "Tiger Media (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Action",
+  "industry": "কলিউড",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "Jokhom",
+  "poster": "https://i.ytimg.com/vi/S5s7GJFHdWw/maxresdefault.jpg",
+  "providerName": "Tiger Media (Official)",
+  "videoUrl": "",
+  "year": null,
+  "youtubeId": "S5s7GJFHdWw"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "বাংলাদেশ",
+  "description": "Tiger Media (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Thriller",
+  "industry": "ঢালিউড",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "মুখোশ",
+  "poster": "https://i.ytimg.com/vi/1sr5w6xqTwk/maxresdefault.jpg",
+  "providerName": "Tiger Media (Official)",
+  "videoUrl": "",
+  "year": 2022,
+  "youtubeId": "1sr5w6xqTwk",
+  "cast": [
+   "জিয়াউল রোশান",
+   "Ziaul Roshan",
+   "মোশাররফ করিম",
+   "Mosharraf Karim",
+   "Pori Moni",
+   "Iresh Zaker",
+   "ফারুক আহমেদ",
+   "Faruque Ahmed"
+  ]
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "বাংলাদেশ",
+  "description": "Tiger Media (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "",
+  "industry": "ঢালিউড",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "Mohua Sundori",
+  "poster": "https://i.ytimg.com/vi/tuyigiEEAHg/maxresdefault.jpg",
+  "providerName": "Tiger Media (Official)",
+  "videoUrl": "",
+  "year": null,
+  "youtubeId": "tuyigiEEAHg"
+ },
+ {
+  "name": "Din The Day",
+  "year": 2022,
+  "youtubeId": "-krv26N8VWU",
+  "providerName": "Bongo (Official)",
+  "language": "বাংলা",
+  "industry": "ঢালিউড",
+  "country": "বাংলাদেশ",
+  "genre": "Action",
+  "description": "Bongo-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "kind": "movie",
+  "videoUrl": "",
+  "poster": "https://i.ytimg.com/vi/-krv26N8VWU/maxresdefault.jpg",
+  "addedDate": "2026-12-08"
+ },
+ {
+  "name": "Live",
+  "year": 2022,
+  "youtubeId": "XjgaRzZWT0A",
+  "providerName": "Bongo Cinema (Official)",
+  "language": "বাংলা",
+  "industry": "ঢালিউড",
+  "country": "বাংলাদেশ",
+  "genre": "Crime",
+  "description": "Bongo Cinema-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "kind": "movie",
+  "videoUrl": "",
+  "poster": "https://i.ytimg.com/vi/XjgaRzZWT0A/maxresdefault.jpg",
+  "addedDate": "2026-12-08"
+ },
+ {
+  "name": "Dulabhai Zindabad",
+  "year": 2017,
+  "youtubeId": "zFXqLajnPKE",
+  "providerName": "Bongo Cinema (Official)",
+  "language": "বাংলা",
+  "industry": "ঢালিউড",
+  "country": "বাংলাদেশ",
+  "genre": "Action",
+  "description": "Bongo Cinema-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "kind": "movie",
+  "videoUrl": "",
+  "poster": "https://i.ytimg.com/vi/zFXqLajnPKE/maxresdefault.jpg",
+  "addedDate": "2026-12-08"
+ },
+ {
+  "name": "Kudumbasthan",
+  "year": 2025,
+  "youtubeId": "TKNuwjK5ME0",
+  "providerName": "RKD Studios (Official)",
+  "language": "হিন্দি ডাবড",
+  "industry": "কলিউড",
+  "country": "ভারত",
+  "genre": "Comedy",
+  "description": "RKD Studios-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "kind": "movie",
+  "videoUrl": "",
+  "poster": "https://i.ytimg.com/vi/TKNuwjK5ME0/maxresdefault.jpg",
+  "addedDate": "2026-12-08"
+ },
+ {
+  "name": "Dharmaveer 2",
+  "year": 2024,
+  "youtubeId": "UqKu3MhOFfc",
+  "providerName": "RKD Studios (Official)",
+  "language": "হিন্দি ডাবড",
+  "industry": "মারাঠি",
+  "country": "ভারত",
+  "genre": "Drama",
+  "description": "RKD Studios-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "kind": "movie",
+  "videoUrl": "",
+  "poster": "https://i.ytimg.com/vi/UqKu3MhOFfc/maxresdefault.jpg",
+  "addedDate": "2026-12-08"
+ },
+ {
+  "name": "Parari",
+  "year": 2024,
+  "youtubeId": "0d_CiDkVrYQ",
+  "providerName": "RKD Studios (Official)",
+  "language": "হিন্দি ডাবড",
+  "industry": "কলিউড",
+  "country": "ভারত",
+  "genre": "Action",
+  "description": "RKD Studios-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "kind": "movie",
+  "videoUrl": "",
+  "poster": "https://i.ytimg.com/vi/0d_CiDkVrYQ/maxresdefault.jpg",
+  "addedDate": "2026-12-08"
+ },
+ {
+  "name": "Bhairavam",
+  "year": 2025,
+  "youtubeId": "iT8fbG_k3x0",
+  "providerName": "RKD Studios (Official)",
+  "language": "হিন্দি ডাবড",
+  "industry": "টলিউড",
+  "country": "ভারত",
+  "genre": "Action",
+  "description": "RKD Studios-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "kind": "movie",
+  "videoUrl": "",
+  "poster": "https://i.ytimg.com/vi/iT8fbG_k3x0/maxresdefault.jpg",
+  "addedDate": "2026-12-08"
+ },
+ {
+  "name": "Maaman",
+  "year": 2025,
+  "youtubeId": "TiKuJzi8qpI",
+  "providerName": "RKD Studios (Official)",
+  "language": "হিন্দি ডাবড",
+  "industry": "কলিউড",
+  "country": "ভারত",
+  "genre": "Action",
+  "description": "RKD Studios-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "kind": "movie",
+  "videoUrl": "",
+  "poster": "https://i.ytimg.com/vi/TiKuJzi8qpI/maxresdefault.jpg",
+  "addedDate": "2026-12-08"
+ },
+ {
+  "name": "Tootu Madike",
+  "year": 2022,
+  "youtubeId": "JWp5K75tdEE",
+  "providerName": "RKD Studios (Official)",
+  "language": "হিন্দি ডাবড",
+  "industry": "কন্নড়",
+  "country": "ভারত",
+  "genre": "Comedy",
+  "description": "RKD Studios-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "kind": "movie",
+  "videoUrl": "",
+  "poster": "https://i.ytimg.com/vi/JWp5K75tdEE/maxresdefault.jpg",
+  "addedDate": "2026-12-08"
+ },
+ {
+  "name": "Tuk Tuk",
+  "year": 2025,
+  "youtubeId": "l_4g4v3Ydm4",
+  "providerName": "RKD Studios (Official)",
+  "language": "হিন্দি ডাবড",
+  "industry": "টলিউড",
+  "country": "ভারত",
+  "genre": "Comedy",
+  "description": "RKD Studios-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "kind": "movie",
+  "videoUrl": "",
+  "poster": "https://i.ytimg.com/vi/l_4g4v3Ydm4/maxresdefault.jpg",
+  "addedDate": "2026-12-08"
+ },
+ {
+  "name": "The Bhootnii",
+  "year": 2025,
+  "youtubeId": "sa8uXteDBKk",
+  "providerName": "RKD Studios (Official)",
+  "language": "হিন্দি",
+  "industry": "বলিউড",
+  "country": "ভারত",
+  "genre": "Horror",
+  "description": "RKD Studios-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "kind": "movie",
+  "videoUrl": "",
+  "poster": "https://i.ytimg.com/vi/sa8uXteDBKk/maxresdefault.jpg",
+  "addedDate": "2026-12-08"
+ },
+ {
+  "name": "45",
+  "year": 2025,
+  "youtubeId": "gaH5uX9eC4s",
+  "providerName": "RKD Studios (Official)",
+  "language": "হিন্দি ডাবড",
+  "industry": "কন্নড়",
+  "country": "ভারত",
+  "genre": "Action",
+  "description": "RKD Studios-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "kind": "movie",
+  "videoUrl": "",
+  "poster": "https://i.ytimg.com/vi/gaH5uX9eC4s/maxresdefault.jpg",
+  "addedDate": "2026-12-08"
+ },
+ {
+  "name": "Bua Ji Ke Gehne",
+  "year": 2013,
+  "youtubeId": "kL4nbPODwfA",
+  "providerName": "SVF Movies (Official)",
+  "language": "হিন্দি",
+  "industry": "টালিগঞ্জ",
+  "country": "ভারত",
+  "genre": "Comedy",
+  "description": "অপর্ণা সেনের 'গয়নার বাক্স' (২০১৩)-এর হিন্দি ডাবড ভার্সন — SVF Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি, সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "kind": "movie",
+  "videoUrl": "",
+  "poster": "https://i.ytimg.com/vi/kL4nbPODwfA/maxresdefault.jpg",
+  "addedDate": "2026-12-08"
+ },
+ {
+  "name": "Janla Diye Bou Palalo",
+  "year": 2014,
+  "youtubeId": "_Edrm3lEH_M",
+  "providerName": "SVF Movies (Official)",
+  "language": "বাংলা",
+  "industry": "টালিগঞ্জ",
+  "country": "ভারত",
+  "genre": "Comedy",
+  "description": "অনিকেত চট্টোপাধ্যায়ের মজার কমেডি ফুল মুভি — SVF Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি, সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "kind": "movie",
+  "videoUrl": "",
+  "poster": "https://i.ytimg.com/vi/_Edrm3lEH_M/maxresdefault.jpg",
+  "addedDate": "2026-12-08"
+ },
+ {
+  "name": "Abhiman",
+  "year": 2012,
+  "youtubeId": "XrWxJdLOiXM",
+  "providerName": "SVF Movies (Official)",
+  "language": "বাংলা",
+  "industry": "টালিগঞ্জ",
+  "country": "ভারত",
+  "genre": "Drama",
+  "description": "পরমব্রত চট্টোপাধ্যায় ও অর্পিতা চট্টোপাধ্যায় অভিনীত 'অভিমান — অস্তিত্বের লড়াই' — SVF Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি, সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "kind": "movie",
+  "videoUrl": "",
+  "poster": "https://i.ytimg.com/vi/XrWxJdLOiXM/maxresdefault.jpg",
+  "addedDate": "2026-12-08"
+ },
+ {
+  "name": "Khancha",
+  "year": 2013,
+  "youtubeId": "mwzNlKBq_Ek",
+  "providerName": "Angel Digital (Official)",
+  "language": "বাংলা",
+  "industry": "টালিগঞ্জ",
+  "country": "ভারত",
+  "genre": "Drama",
+  "description": "রাজা সেনের 'খাঁচা' — ফেরদৌস, ঋতুপর্ণা সেনগুপ্ত ও পার্নো মিত্র অভিনীত ড্রামা — Angel Digital-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি, সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "kind": "movie",
+  "videoUrl": "",
+  "poster": "https://i.ytimg.com/vi/mwzNlKBq_Ek/maxresdefault.jpg",
+  "addedDate": "2026-12-08"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "বাংলাদেশ",
+  "description": "Channel i Movies (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Drama",
+  "industry": "ঢালিউড",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "Gohine Shobdo (গহীনে শব্দ)",
+  "poster": "https://i.ytimg.com/vi/a_TEYOwFtwM/maxresdefault.jpg",
+  "providerName": "Channel i Movies (Official)",
+  "videoUrl": "",
+  "year": 2010,
+  "youtubeId": "a_TEYOwFtwM"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "বাংলাদেশ",
+  "description": "Channel i Movies (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Drama",
+  "industry": "ঢালিউড",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "Alta Banu (আলতা বানু)",
+  "poster": "https://i.ytimg.com/vi/0s15cAb7KoQ/maxresdefault.jpg",
+  "providerName": "Channel i Movies (Official)",
+  "videoUrl": "",
+  "year": 2018,
+  "youtubeId": "0s15cAb7KoQ"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "বাংলাদেশ",
+  "description": "Channel i Movies (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Drama",
+  "industry": "ঢালিউড",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "অমি ও আইসক্রিম অলা",
+  "poster": "https://i.ytimg.com/vi/ubkfYGbtuc0/maxresdefault.jpg",
+  "providerName": "Channel i Movies (Official)",
+  "videoUrl": "",
+  "year": null,
+  "youtubeId": "ubkfYGbtuc0"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "বাংলাদেশ",
+  "description": "Channel i Movies (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Drama",
+  "industry": "ঢালিউড",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "Mrittika Maya",
+  "poster": "https://i.ytimg.com/vi/fwnYj-Jjy2o/maxresdefault.jpg",
+  "providerName": "Channel i Movies (Official)",
+  "videoUrl": "",
+  "year": 2013,
+  "youtubeId": "fwnYj-Jjy2o"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "বাংলাদেশ",
+  "description": "Channel i Movies (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Drama",
+  "industry": "ঢালিউড",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "Kalo Megher Bhela",
+  "poster": "https://i.ytimg.com/vi/6aYnD60hj4o/maxresdefault.jpg",
+  "providerName": "Channel i Movies (Official)",
+  "videoUrl": "",
+  "year": null,
+  "youtubeId": "6aYnD60hj4o"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "বাংলাদেশ",
+  "description": "Channel i Movies (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Romance",
+  "industry": "ঢালিউড",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "Kusum Kusum Prem",
+  "poster": "https://i.ytimg.com/vi/I3qabShqTLo/maxresdefault.jpg",
+  "providerName": "Channel i Movies (Official)",
+  "videoUrl": "",
+  "year": 2011,
+  "youtubeId": "I3qabShqTLo"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "বাংলাদেশ",
+  "description": "Channel i Movies (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Drama",
+  "industry": "ঢালিউড",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "Istition (ইস্টিশন)",
+  "poster": "https://i.ytimg.com/vi/9pc4Hthj734/maxresdefault.jpg",
+  "providerName": "Channel i Movies (Official)",
+  "videoUrl": "",
+  "year": null,
+  "youtubeId": "9pc4Hthj734"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "বাংলাদেশ",
+  "description": "Channel i Movies (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Drama",
+  "industry": "ঢালিউড",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "Post Master 71 (পোস্টমাষ্টার ৭১)",
+  "poster": "https://i.ytimg.com/vi/2pMjYSr2YNA/maxresdefault.jpg",
+  "providerName": "Channel i Movies (Official)",
+  "videoUrl": "",
+  "year": 2018,
+  "youtubeId": "2pMjYSr2YNA"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "বাংলাদেশ",
+  "description": "Channel i Movies (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Romance",
+  "industry": "ঢালিউড",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "ভালোবাসা এমনই হয়",
+  "poster": "https://i.ytimg.com/vi/mkkWmAhr_cI/maxresdefault.jpg",
+  "providerName": "Channel i Movies (Official)",
+  "videoUrl": "",
+  "year": null,
+  "youtubeId": "mkkWmAhr_cI"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "বাংলাদেশ",
+  "description": "Channel i Movies (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Romance",
+  "industry": "ঢালিউড",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "Debdash (দেবদাস)",
+  "poster": "https://i.ytimg.com/vi/bHIM0Oca5FM/maxresdefault.jpg",
+  "providerName": "Channel i Movies (Official)",
+  "videoUrl": "",
+  "year": 2013,
+  "youtubeId": "bHIM0Oca5FM"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "ভারত",
+  "description": "SVF Movies (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Comedy",
+  "industry": "টালিগঞ্জ",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "Ladla (লাডলা)",
+  "poster": "https://i.ytimg.com/vi/9Vwx1pV8wjw/maxresdefault.jpg",
+  "providerName": "SVF Movies (Official)",
+  "videoUrl": "",
+  "year": 2013,
+  "youtubeId": "9Vwx1pV8wjw"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "ভারত",
+  "description": "SVF Movies (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Comedy",
+  "industry": "টালিগঞ্জ",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "Manas Priya (মানস প্রিয়া)",
+  "poster": "https://i.ytimg.com/vi/yoB5ijFGT0k/maxresdefault.jpg",
+  "providerName": "SVF Movies (Official)",
+  "videoUrl": "",
+  "year": 2013,
+  "youtubeId": "yoB5ijFGT0k"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "ভারত",
+  "description": "SVF Movies (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Comedy",
+  "industry": "টালিগঞ্জ",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "Jamai No 1",
+  "poster": "https://i.ytimg.com/vi/9i8_sfnGnYw/maxresdefault.jpg",
+  "providerName": "SVF Movies (Official)",
+  "videoUrl": "",
+  "year": 2011,
+  "youtubeId": "9i8_sfnGnYw"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "ভারত",
+  "description": "SVF Movies (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Comedy",
+  "industry": "টালিগঞ্জ",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "Abak Prithibi (অবাক পৃথিবী)",
+  "poster": "https://i.ytimg.com/vi/cDIl1_Bq_aY/maxresdefault.jpg",
+  "providerName": "SVF Movies (Official)",
+  "videoUrl": "",
+  "year": 2013,
+  "youtubeId": "cDIl1_Bq_aY"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "ভারত",
+  "description": "SVF Movies (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Comedy",
+  "industry": "টালিগঞ্জ",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "Jamai Boron (জামাই বরণ)",
+  "poster": "https://i.ytimg.com/vi/YhnnW5wL10o/maxresdefault.jpg",
+  "providerName": "SVF Movies (Official)",
+  "videoUrl": "",
+  "year": 2015,
+  "youtubeId": "YhnnW5wL10o"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "ভারত",
+  "description": "SVF Movies (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Comedy",
+  "industry": "টালিগঞ্জ",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "Hero No 1 (হিরো নং ১)",
+  "poster": "https://i.ytimg.com/vi/wcEvxu30KMI/maxresdefault.jpg",
+  "providerName": "SVF Movies (Official)",
+  "videoUrl": "",
+  "year": 2012,
+  "youtubeId": "wcEvxu30KMI"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "ভারত",
+  "description": "SVF Movies (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Comedy",
+  "industry": "টালিগঞ্জ",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "Megh Roddur",
+  "poster": "https://i.ytimg.com/vi/Nsnuuqz3Edg/maxresdefault.jpg",
+  "providerName": "SVF Movies (Official)",
+  "videoUrl": "",
+  "year": 2013,
+  "youtubeId": "Nsnuuqz3Edg"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "ভারত",
+  "description": "SVF Movies (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Comedy",
+  "industry": "টালিগঞ্জ",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "It's Basanto (ইটস বসন্ত)",
+  "poster": "https://i.ytimg.com/vi/StvMEwdgmZc/maxresdefault.jpg",
+  "providerName": "SVF Movies (Official)",
+  "videoUrl": "",
+  "year": 2016,
+  "youtubeId": "StvMEwdgmZc"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "ভারত",
+  "description": "SVF Movies (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "",
+  "industry": "টালিগঞ্জ",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "Auto 9696 (অটো ৯৬৯৬)",
+  "poster": "https://i.ytimg.com/vi/FElWFHN86d8/maxresdefault.jpg",
+  "providerName": "SVF Movies (Official)",
+  "videoUrl": "",
+  "year": 2015,
+  "youtubeId": "FElWFHN86d8"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "ভারত",
+  "description": "SVF Movies (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "",
+  "industry": "টালিগঞ্জ",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "Antardaho (অন্তর্দাহ)",
+  "poster": "https://i.ytimg.com/vi/b9CekC4_Skg/maxresdefault.jpg",
+  "providerName": "SVF Movies (Official)",
+  "videoUrl": "",
+  "year": 2011,
+  "youtubeId": "b9CekC4_Skg"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "ভারত",
+  "description": "SVF Movies (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "",
+  "industry": "টালিগঞ্জ",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "Get Together",
+  "poster": "https://i.ytimg.com/vi/JttMLahSUH8/maxresdefault.jpg",
+  "providerName": "SVF Movies (Official)",
+  "videoUrl": "",
+  "year": 2011,
+  "youtubeId": "JttMLahSUH8"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "ভারত",
+  "description": "SVF Movies (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "",
+  "industry": "টালিগঞ্জ",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "Flop-e (ফ্লপ-ই)",
+  "poster": "https://i.ytimg.com/vi/0Pg-OLFJ1P8/maxresdefault.jpg",
+  "providerName": "SVF Movies (Official)",
+  "videoUrl": "",
+  "year": 2012,
+  "youtubeId": "0Pg-OLFJ1P8"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "ভারত",
+  "description": "SVF Movies (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "",
+  "industry": "টালিগঞ্জ",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "Bhalobasar Off Route E (ভালোবাসা অফরুট এ)",
+  "poster": "https://i.ytimg.com/vi/wih0YEGlreY/maxresdefault.jpg",
+  "providerName": "SVF Movies (Official)",
+  "videoUrl": "",
+  "year": 2012,
+  "youtubeId": "wih0YEGlreY"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "ভারত",
+  "description": "SVF Movies (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "",
+  "industry": "টালিগঞ্জ",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "Antore Bahire (অন্তরে বাহির)",
+  "poster": "https://i.ytimg.com/vi/lWSQhdUwAyo/maxresdefault.jpg",
+  "providerName": "SVF Movies (Official)",
+  "videoUrl": "",
+  "year": 2012,
+  "youtubeId": "lWSQhdUwAyo"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "ভারত",
+  "description": "SVF Movies (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "",
+  "industry": "টালিগঞ্জ",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "Amar Ami (আমার আমি)",
+  "poster": "https://i.ytimg.com/vi/UprYGIzmmjg/maxresdefault.jpg",
+  "providerName": "SVF Movies (Official)",
+  "videoUrl": "",
+  "year": 2015,
+  "youtubeId": "UprYGIzmmjg"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "ভারত",
+  "description": "SVF Movies (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "",
+  "industry": "টালিগঞ্জ",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "Chalo Prem Kori (চলো প্রেম করি)",
+  "poster": "https://i.ytimg.com/vi/_PZUFskUW8Q/maxresdefault.jpg",
+  "providerName": "SVF Movies (Official)",
+  "videoUrl": "",
+  "year": 2011,
+  "youtubeId": "_PZUFskUW8Q"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "ভারত",
+  "description": "SVF Movies (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "",
+  "industry": "টালিগঞ্জ",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "Prem Lila (প্রেম লীলা)",
+  "poster": "https://i.ytimg.com/vi/bjF30z66GWc/maxresdefault.jpg",
+  "providerName": "SVF Movies (Official)",
+  "videoUrl": "",
+  "year": 2012,
+  "youtubeId": "bjF30z66GWc"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "বাংলাদেশ",
+  "description": "Deepto Natok-এর অফিসিয়াল YouTube চ্যানেলের নতুন বাংলা নাটক — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Drama",
+  "industry": "ঢালিউড",
+  "kind": "natok",
+  "language": "বাংলা",
+  "name": "একটা ভুল ও ফুলের গল্প",
+  "poster": "https://i.ytimg.com/vi/l7z6vLqSH9g/maxresdefault.jpg",
+  "providerName": "Deepto Natok (Official)",
+  "videoUrl": "",
+  "year": 2026,
+  "youtubeId": "l7z6vLqSH9g"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "বাংলাদেশ",
+  "description": "Bongo Dramas-এর অফিসিয়াল YouTube চ্যানেলের নতুন বাংলা নাটক — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Drama",
+  "industry": "ঢালিউড",
+  "kind": "natok",
+  "language": "বাংলা",
+  "name": "আবার আমরা একসাথে",
+  "poster": "https://i.ytimg.com/vi/qdAg8jpeV-o/maxresdefault.jpg",
+  "providerName": "Bongo Dramas (Official)",
+  "videoUrl": "",
+  "year": 2026,
+  "youtubeId": "qdAg8jpeV-o"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "বাংলাদেশ",
+  "description": "Eagle Premier Station-এর অফিসিয়াল YouTube চ্যানেলের নতুন বাংলা নাটক — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Drama",
+  "industry": "ঢালিউড",
+  "kind": "natok",
+  "language": "বাংলা",
+  "name": "ভালোবাসার পাগল",
+  "poster": "https://i.ytimg.com/vi/pWo-Mf2ri2U/maxresdefault.jpg",
+  "providerName": "Eagle Premier Station (Official)",
+  "videoUrl": "",
+  "year": 2026,
+  "youtubeId": "pWo-Mf2ri2U"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "বাংলাদেশ",
+  "description": "Deepto TV-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে। বাংলা ধারাবাহিক নাটক 'জলপুত্র' — সম্পূর্ণ ৭৫ পর্ব।",
+  "episodes": [
+   {
+    "poster": "https://i.ytimg.com/vi/UdruyPfQszs/sddefault.jpg",
+    "title": "Episode 1",
+    "youtubeId": "UdruyPfQszs"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/ApPgSW0boGc/sddefault.jpg",
+    "title": "Episode 2",
+    "youtubeId": "ApPgSW0boGc"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/cX8UlXOhnJ4/sddefault.jpg",
+    "title": "Episode 3",
+    "youtubeId": "cX8UlXOhnJ4"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/-Dc9VkKwQks/sddefault.jpg",
+    "title": "Episode 4",
+    "youtubeId": "-Dc9VkKwQks"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/dHIBpN8dy_0/sddefault.jpg",
+    "title": "Episode 5",
+    "youtubeId": "dHIBpN8dy_0"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/jwT_MivoIS4/sddefault.jpg",
+    "title": "Episode 6",
+    "youtubeId": "jwT_MivoIS4"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/UlWDVG0jsYU/sddefault.jpg",
+    "title": "Episode 7",
+    "youtubeId": "UlWDVG0jsYU"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/pxPds___4dg/sddefault.jpg",
+    "title": "Episode 8",
+    "youtubeId": "pxPds___4dg"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/yp9aVpSJk-A/sddefault.jpg",
+    "title": "Episode 9",
+    "youtubeId": "yp9aVpSJk-A"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/N2-shg4mfak/sddefault.jpg",
+    "title": "Episode 10",
+    "youtubeId": "N2-shg4mfak"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/WBaTWeoicvY/sddefault.jpg",
+    "title": "Episode 11",
+    "youtubeId": "WBaTWeoicvY"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/f6EXrYvlYqM/sddefault.jpg",
+    "title": "Episode 12",
+    "youtubeId": "f6EXrYvlYqM"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/za-921dX_EM/sddefault.jpg",
+    "title": "Episode 13",
+    "youtubeId": "za-921dX_EM"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/BzPHPUoG04E/sddefault.jpg",
+    "title": "Episode 14",
+    "youtubeId": "BzPHPUoG04E"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/b17lSd4vvck/sddefault.jpg",
+    "title": "Episode 15",
+    "youtubeId": "b17lSd4vvck"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/mhm8eszOX5s/sddefault.jpg",
+    "title": "Episode 16",
+    "youtubeId": "mhm8eszOX5s"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/QeqPcVIvHes/sddefault.jpg",
+    "title": "Episode 17",
+    "youtubeId": "QeqPcVIvHes"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/-U_XGhFgw7Y/sddefault.jpg",
+    "title": "Episode 18",
+    "youtubeId": "-U_XGhFgw7Y"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/BobGnX5ZIDI/sddefault.jpg",
+    "title": "Episode 19",
+    "youtubeId": "BobGnX5ZIDI"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/-G7lYY93a0A/sddefault.jpg",
+    "title": "Episode 20",
+    "youtubeId": "-G7lYY93a0A"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/l41o1UKPwXo/sddefault.jpg",
+    "title": "Episode 21",
+    "youtubeId": "l41o1UKPwXo"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/EPlsDuAeDb0/sddefault.jpg",
+    "title": "Episode 22",
+    "youtubeId": "EPlsDuAeDb0"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/uvlTBMyiL50/sddefault.jpg",
+    "title": "Episode 23",
+    "youtubeId": "uvlTBMyiL50"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/zdQV5ras9-o/sddefault.jpg",
+    "title": "Episode 24",
+    "youtubeId": "zdQV5ras9-o"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/p2z50EIBx7o/sddefault.jpg",
+    "title": "Episode 25",
+    "youtubeId": "p2z50EIBx7o"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/CoKp7t5rGtY/sddefault.jpg",
+    "title": "Episode 26",
+    "youtubeId": "CoKp7t5rGtY"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/wUc6uzwfriM/sddefault.jpg",
+    "title": "Episode 27",
+    "youtubeId": "wUc6uzwfriM"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/S_kYfT6b9UM/sddefault.jpg",
+    "title": "Episode 28",
+    "youtubeId": "S_kYfT6b9UM"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/wWwIv3nK-ng/sddefault.jpg",
+    "title": "Episode 29",
+    "youtubeId": "wWwIv3nK-ng"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/XQ6WTv7GWU0/sddefault.jpg",
+    "title": "Episode 30",
+    "youtubeId": "XQ6WTv7GWU0"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/DFAdQIEnG1U/sddefault.jpg",
+    "title": "Episode 31",
+    "youtubeId": "DFAdQIEnG1U"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/khlVfuLfZ6s/sddefault.jpg",
+    "title": "Episode 32",
+    "youtubeId": "khlVfuLfZ6s"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/ipjlMkMeX0I/sddefault.jpg",
+    "title": "Episode 33",
+    "youtubeId": "ipjlMkMeX0I"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/7_Kw8S8zqPs/sddefault.jpg",
+    "title": "Episode 34",
+    "youtubeId": "7_Kw8S8zqPs"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/P4jhgp2yR4g/sddefault.jpg",
+    "title": "Episode 35",
+    "youtubeId": "P4jhgp2yR4g"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/bIshEMu1D5o/sddefault.jpg",
+    "title": "Episode 36",
+    "youtubeId": "bIshEMu1D5o"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/wE6-TijZufo/sddefault.jpg",
+    "title": "Episode 37",
+    "youtubeId": "wE6-TijZufo"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/MSzZeQ48ezM/sddefault.jpg",
+    "title": "Episode 38",
+    "youtubeId": "MSzZeQ48ezM"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/aU4ADmTC6hs/sddefault.jpg",
+    "title": "Episode 39",
+    "youtubeId": "aU4ADmTC6hs"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/P77axI2gGV8/sddefault.jpg",
+    "title": "Episode 40",
+    "youtubeId": "P77axI2gGV8"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/8RERJs4Cpmw/sddefault.jpg",
+    "title": "Episode 41",
+    "youtubeId": "8RERJs4Cpmw"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/vMEqmbUGdOo/sddefault.jpg",
+    "title": "Episode 42",
+    "youtubeId": "vMEqmbUGdOo"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/AfHihlip6lI/sddefault.jpg",
+    "title": "Episode 43",
+    "youtubeId": "AfHihlip6lI"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/YJRrmUAUHLI/sddefault.jpg",
+    "title": "Episode 44",
+    "youtubeId": "YJRrmUAUHLI"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/MzMPZvFhzQA/sddefault.jpg",
+    "title": "Episode 45",
+    "youtubeId": "MzMPZvFhzQA"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/sA7Oy2G4Y8E/sddefault.jpg",
+    "title": "Episode 46",
+    "youtubeId": "sA7Oy2G4Y8E"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/tYk3ngbh2KU/sddefault.jpg",
+    "title": "Episode 47",
+    "youtubeId": "tYk3ngbh2KU"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/-acXvzP7BYA/sddefault.jpg",
+    "title": "Episode 48",
+    "youtubeId": "-acXvzP7BYA"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/98LGKI02RK8/sddefault.jpg",
+    "title": "Episode 49",
+    "youtubeId": "98LGKI02RK8"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/VnP5_jnZJ3w/sddefault.jpg",
+    "title": "Episode 50",
+    "youtubeId": "VnP5_jnZJ3w"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/l7xFZaIive4/sddefault.jpg",
+    "title": "Episode 51",
+    "youtubeId": "l7xFZaIive4"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/adcPU2awNvk/sddefault.jpg",
+    "title": "Episode 52",
+    "youtubeId": "adcPU2awNvk"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/g5uIhSgcsq4/sddefault.jpg",
+    "title": "Episode 53",
+    "youtubeId": "g5uIhSgcsq4"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/Bpni_k1NsFI/sddefault.jpg",
+    "title": "Episode 54",
+    "youtubeId": "Bpni_k1NsFI"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/ZmagE8BwpiQ/sddefault.jpg",
+    "title": "Episode 55",
+    "youtubeId": "ZmagE8BwpiQ"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/Lz7U7a2eC00/sddefault.jpg",
+    "title": "Episode 56",
+    "youtubeId": "Lz7U7a2eC00"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/DElJHvRRcaY/sddefault.jpg",
+    "title": "Episode 57",
+    "youtubeId": "DElJHvRRcaY"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/rCuCy7cyaXw/sddefault.jpg",
+    "title": "Episode 58",
+    "youtubeId": "rCuCy7cyaXw"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/9_FRneTrcpQ/sddefault.jpg",
+    "title": "Episode 59",
+    "youtubeId": "9_FRneTrcpQ"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/NWVeodbvvps/sddefault.jpg",
+    "title": "Episode 60",
+    "youtubeId": "NWVeodbvvps"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/qBjXzSQiK_U/sddefault.jpg",
+    "title": "Episode 61",
+    "youtubeId": "qBjXzSQiK_U"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/BzthySd-d6A/sddefault.jpg",
+    "title": "Episode 62",
+    "youtubeId": "BzthySd-d6A"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/OAqCPtflr6o/sddefault.jpg",
+    "title": "Episode 63",
+    "youtubeId": "OAqCPtflr6o"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/Sotp7O4lEe8/sddefault.jpg",
+    "title": "Episode 64",
+    "youtubeId": "Sotp7O4lEe8"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/lhs3EIOiF2M/sddefault.jpg",
+    "title": "Episode 65",
+    "youtubeId": "lhs3EIOiF2M"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/51gSGql6KFQ/sddefault.jpg",
+    "title": "Episode 66",
+    "youtubeId": "51gSGql6KFQ"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/oG083kZjPw8/sddefault.jpg",
+    "title": "Episode 67",
+    "youtubeId": "oG083kZjPw8"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/s2hJ1_0FE88/sddefault.jpg",
+    "title": "Episode 68",
+    "youtubeId": "s2hJ1_0FE88"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/cbDKd-SkXr8/sddefault.jpg",
+    "title": "Episode 69",
+    "youtubeId": "cbDKd-SkXr8"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/LWczfXa91ZQ/sddefault.jpg",
+    "title": "Episode 70",
+    "youtubeId": "LWczfXa91ZQ"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/Wq7ZMtrrdQo/sddefault.jpg",
+    "title": "Episode 71",
+    "youtubeId": "Wq7ZMtrrdQo"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/MZkPVVqNNb4/sddefault.jpg",
+    "title": "Episode 72",
+    "youtubeId": "MZkPVVqNNb4"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/cgLs245qXfo/sddefault.jpg",
+    "title": "Episode 73",
+    "youtubeId": "cgLs245qXfo"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/LFQyZS2tDLQ/sddefault.jpg",
+    "title": "Episode 74",
+    "youtubeId": "LFQyZS2tDLQ"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/pNckKQ1fQXA/sddefault.jpg",
+    "title": "Episode 75",
+    "youtubeId": "pNckKQ1fQXA"
+   }
+  ],
+  "genre": "Drama",
+  "industry": "ঢালিউড",
+  "kind": "series",
+  "language": "বাংলা",
+  "name": "জলপুত্র (Jolputro)",
+  "poster": "https://i.ytimg.com/vi/UdruyPfQszs/sddefault.jpg",
+  "providerName": "Deepto TV (Official)",
+  "videoUrl": "",
+  "year": 2019,
+  "youtubeId": "UdruyPfQszs"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "বাংলাদেশ",
+  "description": "Deepto TV-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে। বাংলা ধারাবাহিক নাটক 'খেলাঘর' — সম্পূর্ণ ৬১ পর্ব।",
+  "episodes": [
+   {
+    "poster": "https://i.ytimg.com/vi/y53cQNkD1EY/maxresdefault.jpg",
+    "title": "Episode 1",
+    "youtubeId": "y53cQNkD1EY"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/-mrEJ0PUDHc/maxresdefault.jpg",
+    "title": "Episode 2",
+    "youtubeId": "-mrEJ0PUDHc"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/IHRSGN55ess/maxresdefault.jpg",
+    "title": "Episode 3",
+    "youtubeId": "IHRSGN55ess"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/1c0fs_WbPv8/maxresdefault.jpg",
+    "title": "Episode 4",
+    "youtubeId": "1c0fs_WbPv8"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/Z88xmxClctY/maxresdefault.jpg",
+    "title": "Episode 5",
+    "youtubeId": "Z88xmxClctY"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/SGyU6x0rYos/maxresdefault.jpg",
+    "title": "Episode 6",
+    "youtubeId": "SGyU6x0rYos"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/gehzcu0Ko54/maxresdefault.jpg",
+    "title": "Episode 7",
+    "youtubeId": "gehzcu0Ko54"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/Hn-xuDAivLg/maxresdefault.jpg",
+    "title": "Episode 8",
+    "youtubeId": "Hn-xuDAivLg"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/wjVeUDqHfz8/maxresdefault.jpg",
+    "title": "Episode 9",
+    "youtubeId": "wjVeUDqHfz8"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/7-oKj6cAYPI/maxresdefault.jpg",
+    "title": "Episode 10",
+    "youtubeId": "7-oKj6cAYPI"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/7ZQVEN61nN4/maxresdefault.jpg",
+    "title": "Episode 11",
+    "youtubeId": "7ZQVEN61nN4"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/caBhNk8uMpA/maxresdefault.jpg",
+    "title": "Episode 12",
+    "youtubeId": "caBhNk8uMpA"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/KY9TtKPljl0/maxresdefault.jpg",
+    "title": "Episode 13",
+    "youtubeId": "KY9TtKPljl0"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/fpiKTgdCfzg/maxresdefault.jpg",
+    "title": "Episode 14",
+    "youtubeId": "fpiKTgdCfzg"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/zj-FVhlBGNE/maxresdefault.jpg",
+    "title": "Episode 15",
+    "youtubeId": "zj-FVhlBGNE"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/Hm7Wt75q9yU/maxresdefault.jpg",
+    "title": "Episode 16",
+    "youtubeId": "Hm7Wt75q9yU"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/W7Rtw_XQKv8/maxresdefault.jpg",
+    "title": "Episode 17",
+    "youtubeId": "W7Rtw_XQKv8"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/MjSkV4Kc8fo/maxresdefault.jpg",
+    "title": "Episode 18",
+    "youtubeId": "MjSkV4Kc8fo"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/Inli7Uqfzcs/maxresdefault.jpg",
+    "title": "Episode 19",
+    "youtubeId": "Inli7Uqfzcs"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/D9CkF98IPAU/maxresdefault.jpg",
+    "title": "Episode 20",
+    "youtubeId": "D9CkF98IPAU"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/_w8Ije9_27M/maxresdefault.jpg",
+    "title": "Episode 21",
+    "youtubeId": "_w8Ije9_27M"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/tHV8pPSDl4E/maxresdefault.jpg",
+    "title": "Episode 22",
+    "youtubeId": "tHV8pPSDl4E"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/m-8GaoHVYUc/maxresdefault.jpg",
+    "title": "Episode 23",
+    "youtubeId": "m-8GaoHVYUc"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/BGXNwUYJ0QU/maxresdefault.jpg",
+    "title": "Episode 24",
+    "youtubeId": "BGXNwUYJ0QU"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/pQJVjK-vL3s/maxresdefault.jpg",
+    "title": "Episode 25",
+    "youtubeId": "pQJVjK-vL3s"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/G6L4qStSne8/maxresdefault.jpg",
+    "title": "Episode 26",
+    "youtubeId": "G6L4qStSne8"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/YaooWd8NwZ8/maxresdefault.jpg",
+    "title": "Episode 27",
+    "youtubeId": "YaooWd8NwZ8"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/VTRnzrStsLY/maxresdefault.jpg",
+    "title": "Episode 28",
+    "youtubeId": "VTRnzrStsLY"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/YJrIA6aBgHg/maxresdefault.jpg",
+    "title": "Episode 29",
+    "youtubeId": "YJrIA6aBgHg"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/1Z5czA-vBn8/maxresdefault.jpg",
+    "title": "Episode 30",
+    "youtubeId": "1Z5czA-vBn8"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/ClKA3n9cyyg/maxresdefault.jpg",
+    "title": "Episode 31",
+    "youtubeId": "ClKA3n9cyyg"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/ZTCSOgaEvpM/maxresdefault.jpg",
+    "title": "Episode 32",
+    "youtubeId": "ZTCSOgaEvpM"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/HiYqoiU1h5k/maxresdefault.jpg",
+    "title": "Episode 33",
+    "youtubeId": "HiYqoiU1h5k"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/eBrZp6wygU0/maxresdefault.jpg",
+    "title": "Episode 34",
+    "youtubeId": "eBrZp6wygU0"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/GMAUsBqlHBw/maxresdefault.jpg",
+    "title": "Episode 35",
+    "youtubeId": "GMAUsBqlHBw"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/rmpDOngJ2fM/maxresdefault.jpg",
+    "title": "Episode 36",
+    "youtubeId": "rmpDOngJ2fM"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/GvfmjPuC6Jo/maxresdefault.jpg",
+    "title": "Episode 37",
+    "youtubeId": "GvfmjPuC6Jo"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/OBDMtJe6Ff8/maxresdefault.jpg",
+    "title": "Episode 38",
+    "youtubeId": "OBDMtJe6Ff8"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/itgC8gXXk7Y/maxresdefault.jpg",
+    "title": "Episode 39",
+    "youtubeId": "itgC8gXXk7Y"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/CmoHze34f10/maxresdefault.jpg",
+    "title": "Episode 40",
+    "youtubeId": "CmoHze34f10"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/ordn5FdqfpI/maxresdefault.jpg",
+    "title": "Episode 41",
+    "youtubeId": "ordn5FdqfpI"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/oMBB0RvIvaI/maxresdefault.jpg",
+    "title": "Episode 42",
+    "youtubeId": "oMBB0RvIvaI"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/FUOmMthfutI/maxresdefault.jpg",
+    "title": "Episode 43",
+    "youtubeId": "FUOmMthfutI"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/_hY4Je84Mgw/maxresdefault.jpg",
+    "title": "Episode 44",
+    "youtubeId": "_hY4Je84Mgw"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/qprWQ-s1CLw/maxresdefault.jpg",
+    "title": "Episode 45",
+    "youtubeId": "qprWQ-s1CLw"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/CYpg0LrH8jo/maxresdefault.jpg",
+    "title": "Episode 46",
+    "youtubeId": "CYpg0LrH8jo"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/Q7UQhXCHzCo/maxresdefault.jpg",
+    "title": "Episode 47",
+    "youtubeId": "Q7UQhXCHzCo"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/DlGvu60-TCw/maxresdefault.jpg",
+    "title": "Episode 48",
+    "youtubeId": "DlGvu60-TCw"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/KuwABHTFE40/maxresdefault.jpg",
+    "title": "Episode 49",
+    "youtubeId": "KuwABHTFE40"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/XRR8e5VDrK4/maxresdefault.jpg",
+    "title": "Episode 50",
+    "youtubeId": "XRR8e5VDrK4"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/P07AcnkTSek/maxresdefault.jpg",
+    "title": "Episode 51",
+    "youtubeId": "P07AcnkTSek"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/zCSekkyguq8/maxresdefault.jpg",
+    "title": "Episode 52",
+    "youtubeId": "zCSekkyguq8"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/2lk0TWYnUac/maxresdefault.jpg",
+    "title": "Episode 53",
+    "youtubeId": "2lk0TWYnUac"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/QI_NtuicZaQ/maxresdefault.jpg",
+    "title": "Episode 54",
+    "youtubeId": "QI_NtuicZaQ"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/Dd0q5QFOG-8/maxresdefault.jpg",
+    "title": "Episode 55",
+    "youtubeId": "Dd0q5QFOG-8"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/U6oGrp1pvfc/maxresdefault.jpg",
+    "title": "Episode 56",
+    "youtubeId": "U6oGrp1pvfc"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/vMlBkR-kCzU/maxresdefault.jpg",
+    "title": "Episode 57",
+    "youtubeId": "vMlBkR-kCzU"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/ypsjAWlMaSs/maxresdefault.jpg",
+    "title": "Episode 58",
+    "youtubeId": "ypsjAWlMaSs"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/3fgIc1a6d0Q/maxresdefault.jpg",
+    "title": "Episode 59",
+    "youtubeId": "3fgIc1a6d0Q"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/ShHtRaDfB3g/maxresdefault.jpg",
+    "title": "Episode 60",
+    "youtubeId": "ShHtRaDfB3g"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/LdU2pKYwioc/maxresdefault.jpg",
+    "title": "Episode 61",
+    "youtubeId": "LdU2pKYwioc"
+   }
+  ],
+  "genre": "Drama",
+  "industry": "ঢালিউড",
+  "kind": "series",
+  "language": "বাংলা",
+  "name": "খেলাঘর (Khelaghor)",
+  "poster": "https://i.ytimg.com/vi/y53cQNkD1EY/maxresdefault.jpg",
+  "providerName": "Deepto TV (Official)",
+  "videoUrl": "",
+  "year": 2018,
+  "youtubeId": "y53cQNkD1EY"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "বাংলাদেশ",
+  "description": "Deepto TV-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে। বাংলা ধারাবাহিক নাটক 'কাজল রেখা' — সম্পূর্ণ ৬০ পর্ব।",
+  "episodes": [
+   {
+    "poster": "https://i.ytimg.com/vi/O7yjwZFSedI/maxresdefault.jpg",
+    "title": "Episode 1",
+    "youtubeId": "O7yjwZFSedI"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/ltjwR-mmIc8/maxresdefault.jpg",
+    "title": "Episode 2",
+    "youtubeId": "ltjwR-mmIc8"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/t_rDR76cbEU/maxresdefault.jpg",
+    "title": "Episode 3",
+    "youtubeId": "t_rDR76cbEU"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/BfTB39jerNc/maxresdefault.jpg",
+    "title": "Episode 4",
+    "youtubeId": "BfTB39jerNc"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/qYexU8AAyUs/maxresdefault.jpg",
+    "title": "Episode 5",
+    "youtubeId": "qYexU8AAyUs"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/nRFQZDO9zyY/maxresdefault.jpg",
+    "title": "Episode 6",
+    "youtubeId": "nRFQZDO9zyY"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/B5mU-xEMASo/maxresdefault.jpg",
+    "title": "Episode 7",
+    "youtubeId": "B5mU-xEMASo"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/sfcqOLwVG1o/maxresdefault.jpg",
+    "title": "Episode 8",
+    "youtubeId": "sfcqOLwVG1o"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/JJsLeC2tvas/maxresdefault.jpg",
+    "title": "Episode 9",
+    "youtubeId": "JJsLeC2tvas"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/JQI6FV-e8Zg/maxresdefault.jpg",
+    "title": "Episode 10",
+    "youtubeId": "JQI6FV-e8Zg"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/aN-RGDLIAAs/maxresdefault.jpg",
+    "title": "Episode 11",
+    "youtubeId": "aN-RGDLIAAs"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/Fwmti2XU0zw/maxresdefault.jpg",
+    "title": "Episode 12",
+    "youtubeId": "Fwmti2XU0zw"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/L3bNh-vhCrI/maxresdefault.jpg",
+    "title": "Episode 13",
+    "youtubeId": "L3bNh-vhCrI"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/XMdhq-9twLQ/maxresdefault.jpg",
+    "title": "Episode 14",
+    "youtubeId": "XMdhq-9twLQ"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/B1QPSMi5Z5U/maxresdefault.jpg",
+    "title": "Episode 15",
+    "youtubeId": "B1QPSMi5Z5U"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/IHZRSmaEZbo/maxresdefault.jpg",
+    "title": "Episode 16",
+    "youtubeId": "IHZRSmaEZbo"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/N-ItcJlkTc0/maxresdefault.jpg",
+    "title": "Episode 17",
+    "youtubeId": "N-ItcJlkTc0"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/5YsRG7NJnWg/maxresdefault.jpg",
+    "title": "Episode 18",
+    "youtubeId": "5YsRG7NJnWg"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/0Jx3PMy2dkc/maxresdefault.jpg",
+    "title": "Episode 19",
+    "youtubeId": "0Jx3PMy2dkc"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/KtLOI3mG58A/maxresdefault.jpg",
+    "title": "Episode 20",
+    "youtubeId": "KtLOI3mG58A"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/8oNAV4Yrjok/maxresdefault.jpg",
+    "title": "Episode 21",
+    "youtubeId": "8oNAV4Yrjok"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/rTVNpQ8X9vM/maxresdefault.jpg",
+    "title": "Episode 22",
+    "youtubeId": "rTVNpQ8X9vM"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/eofX5jV1zxE/maxresdefault.jpg",
+    "title": "Episode 23",
+    "youtubeId": "eofX5jV1zxE"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/DuB_gEkZNL4/maxresdefault.jpg",
+    "title": "Episode 24",
+    "youtubeId": "DuB_gEkZNL4"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/3MQKRxwUBt0/maxresdefault.jpg",
+    "title": "Episode 25",
+    "youtubeId": "3MQKRxwUBt0"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/2goOAJe-7oY/maxresdefault.jpg",
+    "title": "Episode 26",
+    "youtubeId": "2goOAJe-7oY"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/5wEotFkWRig/maxresdefault.jpg",
+    "title": "Episode 27",
+    "youtubeId": "5wEotFkWRig"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/tAn7rH_FVT0/maxresdefault.jpg",
+    "title": "Episode 28",
+    "youtubeId": "tAn7rH_FVT0"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/Z-A5Gzp5yuU/maxresdefault.jpg",
+    "title": "Episode 29",
+    "youtubeId": "Z-A5Gzp5yuU"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/kJLmbvAWduc/maxresdefault.jpg",
+    "title": "Episode 30",
+    "youtubeId": "kJLmbvAWduc"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/djN3XIuopFQ/maxresdefault.jpg",
+    "title": "Episode 31",
+    "youtubeId": "djN3XIuopFQ"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/cKNGbWxF9aU/maxresdefault.jpg",
+    "title": "Episode 32",
+    "youtubeId": "cKNGbWxF9aU"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/NaE_EdO2QGc/maxresdefault.jpg",
+    "title": "Episode 33",
+    "youtubeId": "NaE_EdO2QGc"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/z2t02ZWrjAU/maxresdefault.jpg",
+    "title": "Episode 34",
+    "youtubeId": "z2t02ZWrjAU"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/RDtjLiuPRFs/maxresdefault.jpg",
+    "title": "Episode 35",
+    "youtubeId": "RDtjLiuPRFs"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/XWRnm5NXFn4/maxresdefault.jpg",
+    "title": "Episode 36",
+    "youtubeId": "XWRnm5NXFn4"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/GnZ57t0-zdE/maxresdefault.jpg",
+    "title": "Episode 37",
+    "youtubeId": "GnZ57t0-zdE"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/49B-QX4j6pg/maxresdefault.jpg",
+    "title": "Episode 38",
+    "youtubeId": "49B-QX4j6pg"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/kYBLkNeQAg4/maxresdefault.jpg",
+    "title": "Episode 39",
+    "youtubeId": "kYBLkNeQAg4"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/K32sK_f0Ows/maxresdefault.jpg",
+    "title": "Episode 40",
+    "youtubeId": "K32sK_f0Ows"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/x_z_bPDR8Mk/maxresdefault.jpg",
+    "title": "Episode 41",
+    "youtubeId": "x_z_bPDR8Mk"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/_rX2OVHJFrM/maxresdefault.jpg",
+    "title": "Episode 42",
+    "youtubeId": "_rX2OVHJFrM"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/NY2wWnoiCMk/maxresdefault.jpg",
+    "title": "Episode 43",
+    "youtubeId": "NY2wWnoiCMk"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/w4QADFmHFe8/maxresdefault.jpg",
+    "title": "Episode 44",
+    "youtubeId": "w4QADFmHFe8"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/i8FMDgNnKX8/maxresdefault.jpg",
+    "title": "Episode 45",
+    "youtubeId": "i8FMDgNnKX8"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/k9syEyynjOM/maxresdefault.jpg",
+    "title": "Episode 46",
+    "youtubeId": "k9syEyynjOM"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/uOsMI0KrVoI/maxresdefault.jpg",
+    "title": "Episode 47",
+    "youtubeId": "uOsMI0KrVoI"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/t9irYTR0Udk/maxresdefault.jpg",
+    "title": "Episode 48",
+    "youtubeId": "t9irYTR0Udk"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/rZ_TsUif__o/maxresdefault.jpg",
+    "title": "Episode 49",
+    "youtubeId": "rZ_TsUif__o"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/TI8DH3wulI0/maxresdefault.jpg",
+    "title": "Episode 50",
+    "youtubeId": "TI8DH3wulI0"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/89ECfngqPsE/maxresdefault.jpg",
+    "title": "Episode 51",
+    "youtubeId": "89ECfngqPsE"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/KCnFmllSyqE/maxresdefault.jpg",
+    "title": "Episode 52",
+    "youtubeId": "KCnFmllSyqE"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/t_eZlvfyHfo/maxresdefault.jpg",
+    "title": "Episode 53",
+    "youtubeId": "t_eZlvfyHfo"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/7UtA4fgLY94/maxresdefault.jpg",
+    "title": "Episode 54",
+    "youtubeId": "7UtA4fgLY94"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/5GO279X7iYg/maxresdefault.jpg",
+    "title": "Episode 55",
+    "youtubeId": "5GO279X7iYg"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/y1pp2k0zRF4/maxresdefault.jpg",
+    "title": "Episode 56",
+    "youtubeId": "y1pp2k0zRF4"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/yQoaMp6IQ80/maxresdefault.jpg",
+    "title": "Episode 57",
+    "youtubeId": "yQoaMp6IQ80"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/FW57YiE59zM/maxresdefault.jpg",
+    "title": "Episode 58",
+    "youtubeId": "FW57YiE59zM"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/vOqFp6iQofk/maxresdefault.jpg",
+    "title": "Episode 59",
+    "youtubeId": "vOqFp6iQofk"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/qLLU3VCI3Dg/maxresdefault.jpg",
+    "title": "Episode 60",
+    "youtubeId": "qLLU3VCI3Dg"
+   }
+  ],
+  "genre": "Drama",
+  "industry": "ঢালিউড",
+  "kind": "series",
+  "language": "বাংলা",
+  "name": "কাজল রেখা (Kajol Rekha)",
+  "poster": "https://i.ytimg.com/vi/O7yjwZFSedI/maxresdefault.jpg",
+  "providerName": "Deepto TV (Official)",
+  "videoUrl": "",
+  "year": 2023,
+  "youtubeId": "O7yjwZFSedI"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "বাংলাদেশ",
+  "description": "Deepto TV-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে। বাংলা মেগা ধারাবাহিক 'শিউলি মালা'।",
+  "episodes": [
+   {
+    "poster": "https://i.ytimg.com/vi/JKDNuZTbjug/maxresdefault.jpg",
+    "title": "Episode 1",
+    "youtubeId": "JKDNuZTbjug"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/8dahQW0qMWs/maxresdefault.jpg",
+    "title": "Episode 2",
+    "youtubeId": "8dahQW0qMWs"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/qkkqAkbWXF0/maxresdefault.jpg",
+    "title": "Episode 3",
+    "youtubeId": "qkkqAkbWXF0"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/TJU6yQ_mUxo/maxresdefault.jpg",
+    "title": "Episode 4",
+    "youtubeId": "TJU6yQ_mUxo"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/QuBlo2-P8UY/maxresdefault.jpg",
+    "title": "Episode 5",
+    "youtubeId": "QuBlo2-P8UY"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/cw_JD_7Xuss/maxresdefault.jpg",
+    "title": "Episode 6",
+    "youtubeId": "cw_JD_7Xuss"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/9gxURfBJJks/maxresdefault.jpg",
+    "title": "Episode 7",
+    "youtubeId": "9gxURfBJJks"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/Gou5gPtj5fw/maxresdefault.jpg",
+    "title": "Episode 8",
+    "youtubeId": "Gou5gPtj5fw"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/Fk-UP-BtBxw/maxresdefault.jpg",
+    "title": "Episode 9",
+    "youtubeId": "Fk-UP-BtBxw"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/BHCnDVs2dMg/maxresdefault.jpg",
+    "title": "Episode 10",
+    "youtubeId": "BHCnDVs2dMg"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/tgQ7rzX5Av8/maxresdefault.jpg",
+    "title": "Episode 11",
+    "youtubeId": "tgQ7rzX5Av8"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/C9Yu_vWqw2U/maxresdefault.jpg",
+    "title": "Episode 12",
+    "youtubeId": "C9Yu_vWqw2U"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/YvNz6O3WvTA/maxresdefault.jpg",
+    "title": "Episode 13",
+    "youtubeId": "YvNz6O3WvTA"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/jzuZDYtjXI8/maxresdefault.jpg",
+    "title": "Episode 14",
+    "youtubeId": "jzuZDYtjXI8"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/tVP0K4BqB_s/maxresdefault.jpg",
+    "title": "Episode 15",
+    "youtubeId": "tVP0K4BqB_s"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/N-v9DvdjjtA/maxresdefault.jpg",
+    "title": "Episode 16",
+    "youtubeId": "N-v9DvdjjtA"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/CwbUKrerXdY/maxresdefault.jpg",
+    "title": "Episode 17",
+    "youtubeId": "CwbUKrerXdY"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/qa5eRkaizZQ/maxresdefault.jpg",
+    "title": "Episode 18",
+    "youtubeId": "qa5eRkaizZQ"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/kDzZOrTVk3I/maxresdefault.jpg",
+    "title": "Episode 19",
+    "youtubeId": "kDzZOrTVk3I"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/d0FFl2Hdo_Q/maxresdefault.jpg",
+    "title": "Episode 20",
+    "youtubeId": "d0FFl2Hdo_Q"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/cgGQbT2uzhk/maxresdefault.jpg",
+    "title": "Episode 21",
+    "youtubeId": "cgGQbT2uzhk"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/EJjXd6TsPvA/maxresdefault.jpg",
+    "title": "Episode 22",
+    "youtubeId": "EJjXd6TsPvA"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/u3KODqy_54c/maxresdefault.jpg",
+    "title": "Episode 23",
+    "youtubeId": "u3KODqy_54c"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/Gt3PphnRWgA/maxresdefault.jpg",
+    "title": "Episode 24",
+    "youtubeId": "Gt3PphnRWgA"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/Y0gq8G5-ZHo/maxresdefault.jpg",
+    "title": "Episode 25",
+    "youtubeId": "Y0gq8G5-ZHo"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/fLxOcDgGaWg/maxresdefault.jpg",
+    "title": "Episode 26",
+    "youtubeId": "fLxOcDgGaWg"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/Wd46O9asQ5Y/maxresdefault.jpg",
+    "title": "Episode 27",
+    "youtubeId": "Wd46O9asQ5Y"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/e1twd2KQTx4/maxresdefault.jpg",
+    "title": "Episode 28",
+    "youtubeId": "e1twd2KQTx4"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/95dCRKe3x9g/maxresdefault.jpg",
+    "title": "Episode 29",
+    "youtubeId": "95dCRKe3x9g"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/ywEw2DAWhik/maxresdefault.jpg",
+    "title": "Episode 30",
+    "youtubeId": "ywEw2DAWhik"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/3f5doGmCVnc/maxresdefault.jpg",
+    "title": "Episode 31",
+    "youtubeId": "3f5doGmCVnc"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/8cDN6sBMFT4/maxresdefault.jpg",
+    "title": "Episode 32",
+    "youtubeId": "8cDN6sBMFT4"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/HS7E_YDLl9M/maxresdefault.jpg",
+    "title": "Episode 33",
+    "youtubeId": "HS7E_YDLl9M"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/tMbPvXdpInM/maxresdefault.jpg",
+    "title": "Episode 34",
+    "youtubeId": "tMbPvXdpInM"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/z8EDDv-9wcE/maxresdefault.jpg",
+    "title": "Episode 35",
+    "youtubeId": "z8EDDv-9wcE"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/wsR04Fax6oQ/maxresdefault.jpg",
+    "title": "Episode 36",
+    "youtubeId": "wsR04Fax6oQ"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/qigZ3ip7cPE/maxresdefault.jpg",
+    "title": "Episode 37",
+    "youtubeId": "qigZ3ip7cPE"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/dkS_ZAnjWhQ/maxresdefault.jpg",
+    "title": "Episode 38",
+    "youtubeId": "dkS_ZAnjWhQ"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/eaZ70ba41Zw/maxresdefault.jpg",
+    "title": "Episode 39",
+    "youtubeId": "eaZ70ba41Zw"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/A5kdT0SRGVg/maxresdefault.jpg",
+    "title": "Episode 40",
+    "youtubeId": "A5kdT0SRGVg"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/SBlwyNWzsvc/maxresdefault.jpg",
+    "title": "Episode 41",
+    "youtubeId": "SBlwyNWzsvc"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/O8aXudjCjiM/maxresdefault.jpg",
+    "title": "Episode 42",
+    "youtubeId": "O8aXudjCjiM"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/nuA5oxjuQ9U/maxresdefault.jpg",
+    "title": "Episode 43",
+    "youtubeId": "nuA5oxjuQ9U"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/RqXrgIC9IgI/maxresdefault.jpg",
+    "title": "Episode 44",
+    "youtubeId": "RqXrgIC9IgI"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/5wxMHgfiB4w/maxresdefault.jpg",
+    "title": "Episode 45",
+    "youtubeId": "5wxMHgfiB4w"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/c6TxTv3X1-A/maxresdefault.jpg",
+    "title": "Episode 46",
+    "youtubeId": "c6TxTv3X1-A"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/mKenu-_YBQ0/maxresdefault.jpg",
+    "title": "Episode 47",
+    "youtubeId": "mKenu-_YBQ0"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/ylPeHsLR9G8/maxresdefault.jpg",
+    "title": "Episode 48",
+    "youtubeId": "ylPeHsLR9G8"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/VSB6yE1JdXM/maxresdefault.jpg",
+    "title": "Episode 49",
+    "youtubeId": "VSB6yE1JdXM"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/TYq_E-8bf48/maxresdefault.jpg",
+    "title": "Episode 50",
+    "youtubeId": "TYq_E-8bf48"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/n6vJFTXI9LY/maxresdefault.jpg",
+    "title": "Episode 51",
+    "youtubeId": "n6vJFTXI9LY"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/hJUuasuEtCg/maxresdefault.jpg",
+    "title": "Episode 52",
+    "youtubeId": "hJUuasuEtCg"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/b0UdiKnaxVA/maxresdefault.jpg",
+    "title": "Episode 53",
+    "youtubeId": "b0UdiKnaxVA"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/hkXNzWxozUE/maxresdefault.jpg",
+    "title": "Episode 54",
+    "youtubeId": "hkXNzWxozUE"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/kKLLkT644r8/maxresdefault.jpg",
+    "title": "Episode 55",
+    "youtubeId": "kKLLkT644r8"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/Xz_hcfFzVVw/maxresdefault.jpg",
+    "title": "Episode 56",
+    "youtubeId": "Xz_hcfFzVVw"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/KsVc5Fuo_nE/maxresdefault.jpg",
+    "title": "Episode 57",
+    "youtubeId": "KsVc5Fuo_nE"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/BDcoYykJapM/maxresdefault.jpg",
+    "title": "Episode 58",
+    "youtubeId": "BDcoYykJapM"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/KOh20MUaEA0/maxresdefault.jpg",
+    "title": "Episode 59",
+    "youtubeId": "KOh20MUaEA0"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/GwCzjuDc6zg/maxresdefault.jpg",
+    "title": "Episode 60",
+    "youtubeId": "GwCzjuDc6zg"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/N1z123h2i8s/maxresdefault.jpg",
+    "title": "Episode 61",
+    "youtubeId": "N1z123h2i8s"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/nnLSHBqd6fU/maxresdefault.jpg",
+    "title": "Episode 62",
+    "youtubeId": "nnLSHBqd6fU"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/iHBXUISzdSQ/maxresdefault.jpg",
+    "title": "Episode 63",
+    "youtubeId": "iHBXUISzdSQ"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/9ICDV34N-SE/maxresdefault.jpg",
+    "title": "Episode 64",
+    "youtubeId": "9ICDV34N-SE"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/CbeAPNlzmKs/maxresdefault.jpg",
+    "title": "Episode 65",
+    "youtubeId": "CbeAPNlzmKs"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/kq8B-jLfUk0/maxresdefault.jpg",
+    "title": "Episode 66",
+    "youtubeId": "kq8B-jLfUk0"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/wSs62INu7cs/maxresdefault.jpg",
+    "title": "Episode 67",
+    "youtubeId": "wSs62INu7cs"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/NdNgJk_w0Y8/maxresdefault.jpg",
+    "title": "Episode 68",
+    "youtubeId": "NdNgJk_w0Y8"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/H32b_L11Clo/maxresdefault.jpg",
+    "title": "Episode 69",
+    "youtubeId": "H32b_L11Clo"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/p_bMO82vaII/maxresdefault.jpg",
+    "title": "Episode 70",
+    "youtubeId": "p_bMO82vaII"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/IvvlYe2VGbs/maxresdefault.jpg",
+    "title": "Episode 71",
+    "youtubeId": "IvvlYe2VGbs"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/MkojhinSQSc/maxresdefault.jpg",
+    "title": "Episode 72",
+    "youtubeId": "MkojhinSQSc"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/Io9hYLh1K5g/maxresdefault.jpg",
+    "title": "Episode 73",
+    "youtubeId": "Io9hYLh1K5g"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/e-ov4GXg3_c/maxresdefault.jpg",
+    "title": "Episode 74",
+    "youtubeId": "e-ov4GXg3_c"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/yn7Cof7c6ro/maxresdefault.jpg",
+    "title": "Episode 75",
+    "youtubeId": "yn7Cof7c6ro"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/X79sjgnETP8/maxresdefault.jpg",
+    "title": "Episode 76",
+    "youtubeId": "X79sjgnETP8"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/AJI1ry-Ajr8/maxresdefault.jpg",
+    "title": "Episode 77",
+    "youtubeId": "AJI1ry-Ajr8"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/35_32HiFRgU/maxresdefault.jpg",
+    "title": "Episode 78",
+    "youtubeId": "35_32HiFRgU"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/qzDDqQ9C6oU/maxresdefault.jpg",
+    "title": "Episode 79",
+    "youtubeId": "qzDDqQ9C6oU"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/LTWpieZGosQ/maxresdefault.jpg",
+    "title": "Episode 80",
+    "youtubeId": "LTWpieZGosQ"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/a9QZkGU658o/maxresdefault.jpg",
+    "title": "Episode 81",
+    "youtubeId": "a9QZkGU658o"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/W0rXTfx2Rf8/maxresdefault.jpg",
+    "title": "Episode 82",
+    "youtubeId": "W0rXTfx2Rf8"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/VThidL0tbb8/maxresdefault.jpg",
+    "title": "Episode 83",
+    "youtubeId": "VThidL0tbb8"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/rvHNTJ5p2Sg/maxresdefault.jpg",
+    "title": "Episode 84",
+    "youtubeId": "rvHNTJ5p2Sg"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/1yE1uCKU2mA/maxresdefault.jpg",
+    "title": "Episode 85",
+    "youtubeId": "1yE1uCKU2mA"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/AfG64z_o_28/maxresdefault.jpg",
+    "title": "Episode 86",
+    "youtubeId": "AfG64z_o_28"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/TCSK4opZb-4/maxresdefault.jpg",
+    "title": "Episode 87",
+    "youtubeId": "TCSK4opZb-4"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/bEDEhDyZ5FI/maxresdefault.jpg",
+    "title": "Episode 88",
+    "youtubeId": "bEDEhDyZ5FI"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/3eLdZBVEiPE/maxresdefault.jpg",
+    "title": "Episode 89",
+    "youtubeId": "3eLdZBVEiPE"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/KudPvihzmwA/maxresdefault.jpg",
+    "title": "Episode 90",
+    "youtubeId": "KudPvihzmwA"
+   }
+  ],
+  "genre": "Drama",
+  "industry": "ঢালিউড",
+  "kind": "series",
+  "language": "বাংলা",
+  "name": "শিউলি মালা (Sheuli Mala)",
+  "poster": "https://i.ytimg.com/vi/JKDNuZTbjug/maxresdefault.jpg",
+  "providerName": "Deepto TV (Official)",
+  "videoUrl": "",
+  "year": 2024,
+  "youtubeId": "JKDNuZTbjug"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "বাংলাদেশ",
+  "description": "Live Tech (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Thriller",
+  "industry": "ঢালিউড",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "Sona Bondhu",
+  "poster": "https://i.ytimg.com/vi/xyzP9I8gA9I/maxresdefault.jpg",
+  "providerName": "Live Tech (Official)",
+  "videoUrl": "",
+  "year": null,
+  "youtubeId": "xyzP9I8gA9I"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "বাংলাদেশ",
+  "description": "Live Tech (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Comedy",
+  "industry": "ঢালিউড",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "Panku Jamai",
+  "poster": "https://i.ytimg.com/vi/o65-N8hYi5k/maxresdefault.jpg",
+  "providerName": "Live Tech (Official)",
+  "videoUrl": "",
+  "year": 2018,
+  "youtubeId": "o65-N8hYi5k"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "বাংলাদেশ",
+  "description": "Live Tech (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Romance",
+  "industry": "ঢালিউড",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "Bhalobashle Dosh Ki Tate",
+  "poster": "https://i.ytimg.com/vi/rZ_SUeAsmR4/maxresdefault.jpg",
+  "providerName": "Live Tech (Official)",
+  "videoUrl": "",
+  "year": 2023,
+  "youtubeId": "rZ_SUeAsmR4"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "বাংলাদেশ",
+  "description": "Live Tech (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Romance",
+  "industry": "ঢালিউড",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "Poloke Poloke Tomake Chai",
+  "poster": "https://i.ytimg.com/vi/08QpMheDQEE/maxresdefault.jpg",
+  "providerName": "Live Tech (Official)",
+  "videoUrl": "",
+  "year": 2013,
+  "youtubeId": "08QpMheDQEE"
+ },
+ {
+  "addedDate": "2026-12-07",
+  "country": "বাংলাদেশ",
+  "description": "Live Tech (Official)-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Romance",
+  "industry": "ঢালিউড",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "Pure Jay Mon",
+  "poster": "https://i.ytimg.com/vi/JSiOSnxTqqc/maxresdefault.jpg",
+  "providerName": "Live Tech (Official)",
+  "videoUrl": "",
+  "year": 2015,
+  "youtubeId": "JSiOSnxTqqc"
+ },
+ {
+  "addedDate": "2026-12-08",
+  "country": "ভারত",
+  "description": "Shemaroo Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Comedy",
+  "industry": "বলিউড",
+  "kind": "movie",
+  "language": "হিন্দি",
+  "name": "Housefull 2",
+  "poster": "https://i.ytimg.com/vi/jcHHttzqtWw/maxresdefault.jpg",
+  "providerName": "Shemaroo Movies (Official)",
+  "videoUrl": "",
+  "year": 2012,
+  "youtubeId": "jcHHttzqtWw"
+ },
+ {
+  "addedDate": "2026-12-08",
+  "country": "ভারত",
+  "description": "Shemaroo Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Action",
+  "industry": "বলিউড",
+  "kind": "movie",
+  "language": "হিন্দি",
+  "name": "Khiladi 786",
+  "poster": "https://i.ytimg.com/vi/825cmYUXRLI/maxresdefault.jpg",
+  "providerName": "Shemaroo Movies (Official)",
+  "videoUrl": "",
+  "year": 2012,
+  "youtubeId": "825cmYUXRLI"
+ },
+ {
+  "addedDate": "2026-12-08",
+  "country": "ভারত",
+  "description": "RKD Studios-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Comedy",
+  "industry": "কলিউড",
+  "kind": "movie",
+  "language": "হিন্দি ডাবড",
+  "name": "Lucky Man",
+  "poster": "https://i.ytimg.com/vi/hxcoBJH2hFQ/maxresdefault.jpg",
+  "providerName": "RKD Studios (Official)",
+  "videoUrl": "",
+  "year": 2023,
+  "youtubeId": "hxcoBJH2hFQ"
+ },
+ {
+  "addedDate": "2026-12-08",
+  "country": "ভারত",
+  "description": "Shemaroo Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Action",
+  "industry": "কলিউড",
+  "kind": "movie",
+  "language": "হিন্দি ডাবড",
+  "name": "Daringbaaz 2 (Komban)",
+  "poster": "https://i.ytimg.com/vi/CU-qOWWJVLs/maxresdefault.jpg",
+  "providerName": "Shemaroo Movies (Official)",
+  "videoUrl": "",
+  "year": 2015,
+  "youtubeId": "CU-qOWWJVLs"
+ },
+ {
+  "addedDate": "2026-12-08",
+  "country": "আমেরিকা",
+  "description": "FilmRise Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Comedy",
+  "industry": "হলিউড",
+  "kind": "movie",
+  "language": "ইংরেজি",
+  "name": "Operator",
+  "poster": "https://i.ytimg.com/vi/shhH7cY9pJg/maxresdefault.jpg",
+  "providerName": "FilmRise Movies (Official)",
+  "videoUrl": "",
+  "year": 2016,
+  "youtubeId": "shhH7cY9pJg"
+ },
+ {
+  "addedDate": "2026-12-08",
+  "country": "ভারত",
+  "description": "Ultra Bengali-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Drama",
+  "industry": "টালিগঞ্জ",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "27B Beadon Street",
+  "poster": "https://i.ytimg.com/vi/56arhH-JYrU/maxresdefault.jpg",
+  "providerName": "Ultra Bengali (Official)",
+  "videoUrl": "",
+  "year": 2014,
+  "youtubeId": "56arhH-JYrU"
+ },
+ {
+  "addedDate": "2026-12-08",
+  "country": "ভারত",
+  "description": "Ultra Bengali-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Drama",
+  "industry": "টালিগঞ্জ",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "Namte Namte",
+  "poster": "https://i.ytimg.com/vi/9Cap9Q44_Sg/maxresdefault.jpg",
+  "providerName": "Ultra Bengali (Official)",
+  "videoUrl": "",
+  "year": 2013,
+  "youtubeId": "9Cap9Q44_Sg"
+ },
+ {
+  "addedDate": "2026-12-08",
+  "country": "ভারত",
+  "description": "Echo Bengali Movie-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Action",
+  "industry": "টলিউড",
+  "kind": "movie",
+  "language": "বাংলা ডাবড",
+  "name": "Fighter (Rama Rama Krishna Krishna)",
+  "poster": "https://i.ytimg.com/vi/1UeIRPrpJ0I/maxresdefault.jpg",
+  "providerName": "Echo Bengali Movie (Official)",
+  "videoUrl": "",
+  "year": 2010,
+  "youtubeId": "1UeIRPrpJ0I"
+ },
+ {
+  "addedDate": "2026-12-08",
+  "country": "ভারত",
+  "description": "Echo Bengali Movie-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Action",
+  "industry": "টালিগঞ্জ",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "Amar Shapath",
+  "poster": "https://i.ytimg.com/vi/swH_4KAByWk/maxresdefault.jpg",
+  "providerName": "Echo Bengali Movie (Official)",
+  "videoUrl": "",
+  "year": 2015,
+  "youtubeId": "swH_4KAByWk"
  }
 ]
