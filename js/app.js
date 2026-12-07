@@ -1142,14 +1142,26 @@ const LIVE_CHANNELS = [
   // 2026-12-06T15:33:47Z; new fEJjC1F3Dgg verified: oEmbed author
   // "News18 Bangla", isLive:true, play OK, started 2026-12-06T15:29:12Z,
   // max 1080p, embedding allowed.
-  { name: 'News18 Bangla', nameBn: 'নিউজ১৮ বাংলা', cat: 'bd', youtubeId: 'fEJjC1F3Dgg', liveChannel: 'UCbf0XHULBkTfv2hBjaaDw9Q' },
+  // v97: ID refreshed 2026-12-07 06:00 sweep — old fEJjC1F3Dgg rotated
+  // out; new l9jFqUuX-Q4 verified: oEmbed author "News18 Bangla",
+  // isLive:true, play OK, started 2026-12-06T16:07:08Z, max 1080p,
+  // embedding allowed.
+  { name: 'News18 Bangla', nameBn: 'নিউজ১৮ বাংলা', cat: 'bd', youtubeId: 'l9jFqUuX-Q4', liveChannel: 'UCbf0XHULBkTfv2hBjaaDw9Q' },
   // v73: ID refreshed 2026-12-06 13:51 sweep — old cipmZ94qwT0 ended
   // 2026-12-06T07:17Z; new hjZCcYbmxYk verified: oEmbed author
   // "Zee 24 Ghanta", isLive:true, play OK, started 2026-12-06T06:37:51Z,
   // max 720p, embedding allowed.
-  { name: 'Zee 24 Ghanta', nameBn: 'জি ২৪ ঘণ্টা', cat: 'bd', youtubeId: 'hjZCcYbmxYk', liveChannel: 'UCdF5Q5QVbYstYrTfpgUl0ZA' },
+  // v97: ID refreshed 2026-12-07 06:00 sweep — old hjZCcYbmxYk rotated
+  // out; new WkRHesaQvBg verified: oEmbed author "Zee 24 Ghanta",
+  // isLive:true, play OK, started 2026-12-06T17:37:27Z, max 720p,
+  // embedding allowed.
+  { name: 'Zee 24 Ghanta', nameBn: 'জি ২৪ ঘণ্টা', cat: 'bd', youtubeId: 'WkRHesaQvBg', liveChannel: 'UCdF5Q5QVbYstYrTfpgUl0ZA' },
   // v91: ID refreshed 2026-12-06 21:00 sweep — old q13kaOjgdeE ended 2026-12-06T12:22:09Z; new verified live, started 14:35:59Z, 1080p; new 4hylee5C_50 verified: oEmbed official author + isLive:true + play OK + embedding allowed.
-  { name: 'Republic Bangla', nameBn: 'রিপাবলিক বাংলা', cat: 'bd', youtubeId: '4hylee5C_50', liveChannel: 'UCajVjEHDoVn_AHsunUZz_EQ' },
+  // v97: ID refreshed 2026-12-07 06:00 sweep — old 4hylee5C_50 rotated
+  // out; new WpvTGZ5Gv-w verified: oEmbed author "Republic Bangla",
+  // isLive:true, play OK, started 2026-12-07T00:07:43Z, max 1080p,
+  // embedding allowed.
+  { name: 'Republic Bangla', nameBn: 'রিপাবলিক বাংলা', cat: 'bd', youtubeId: 'WpvTGZ5Gv-w', liveChannel: 'UCajVjEHDoVn_AHsunUZz_EQ' },
   // v42: +4 Bangladeshi channels promoted from link-outs (verified
   // 2026-12-05 16:19 sweep: oEmbed official author + isLive:true +
   // play OK + embedding allowed). BTV 1080p (started 2026-12-05T09:41Z);
@@ -1199,7 +1211,12 @@ const LIVE_CHANNELS = [
   // Boishakhi TV stays a link-out — its /live video is not a live stream.
   { name: 'Maasranga TV', nameBn: 'মাছরাঙা টিভি', cat: 'bd', youtubeId: 'os1F-lba5LE', liveChannel: 'UCtsMSFafzAFwKwiINyZwUCA' },
   { name: 'Mohona TV', nameBn: 'মোহনা টিভি', cat: 'bd', youtubeId: '4GSvuIY9O-I', liveChannel: 'UClaB4nJvlzjoDgRjGsHITYQ' },
-  { name: 'Global TV', nameBn: 'গ্লোবাল টিভি', cat: 'bd', youtubeId: 'yqbdz4mK0A8', liveChannel: 'UCvmFHb_tbHx59TvXMldoRQQ' },
+  // v96: ID refreshed 2026-12-06 22:30 sweep — old yqbdz4mK0A8 ended;
+  // new ky_sDxe61DU verified: oEmbed author "Global Folk"
+  // (@globaltvfolk), isLiveContent:true, isLive:true, play OK, started
+  // 2026-12-06T16:30:09Z, max 1080p, "গ্লোবাল মিউজিক এর পুন:প্রচার"
+  // (Global Folk music rebroadcast on Global TV's /live).
+  { name: 'Global TV', nameBn: 'গ্লোবাল টিভি', cat: 'bd', youtubeId: 'ky_sDxe61DU', liveChannel: 'UCvmFHb_tbHx59TvXMldoRQQ' },
   { name: 'Sangsad TV', nameBn: 'সংসদ টিভি', cat: 'bd', youtubeId: 'uLZ7JpykJGo', liveChannel: 'UCyJPTg0QP6FqUkvOocf2Gtg' },
   { name: 'Bangla TV', nameBn: 'বাংলা টিভি', cat: 'bd', youtubeId: 'c6jHwHsWhXE', liveChannel: 'UCjar4HMbjkbSu1vN1jtKiyQ' },
   // v47: Kolkata TV — verified 2026-12-05 19:19 sweep: oEmbed author
@@ -1556,7 +1573,12 @@ const LIVE_CHANNELS = [
   // playable live recording g_nGvrIEGJ4 (oEmbed "24 News HD", 1080p,
   // embedding allowed, ended 2026-12-05T13:41Z). liveChannel embed is
   // primary; the fixed ID is only the fallback.
-  { name: '24 News HD', nameBn: '২৪ নিউজ এইচডি', cat: 'pk', youtubeId: '_dKZtT4PD2I', liveChannel: 'UCcmpeVbSSQlZRvHfdC-CRwg' },
+  // v97: stored ID _dKZtT4PD2I DEAD 2026-12-07 06:00 sweep (oEmbed 403);
+  // /live top SCcSb4hIO4U also ended 2026-12-06T11:40Z — no verified live
+  // right now, so the dead fixed ID is REMOVED; liveChannel embed stays
+  // and follows the next live automatically. Re-add a fixed ID when a
+  // verified live appears.
+  { name: '24 News HD', nameBn: '২৪ নিউজ এইচডি', cat: 'pk', liveChannel: 'UCcmpeVbSSQlZRvHfdC-CRwg' },
   { name: 'Neo News', nameBn: 'নিও নিউজ', cat: 'pk', youtubeId: 'r17QuTy4mtk', liveChannel: 'UCVFRuO5SJ45-pu8PMLKzS2Q' },
   // v33: Express Entertainment, Zee TV + Sony SAB DELETED — no live
   // stream in months (Express last live 2026-04-13, Zee TV 2024-08-26,
