@@ -1436,7 +1436,11 @@ const LIVE_CHANNELS = [
   // 2026-12-07T06:34:14Z; new g-_YeujpQmA verified: oEmbed author
   // "Aaj Tak", isLive:true, play OK, started 2026-12-07T06:40:06Z,
   // max 1080p, embedding allowed. Re-verified still live 12:45 sweep.
-  { name: 'Aaj Tak', nameBn: 'আজ তক', cat: 'in', youtubeId: 'g-_YeujpQmA', liveChannel: 'UCt4t-jeY85JegMlZ-E5UWtA' },
+  // v111: ID refreshed 2026-12-07 13:30 sweep — old g-_YeujpQmA ended
+  // 2026-12-07T07:21:08Z; new ouhWhVRI0JI verified: oEmbed author
+  // "Aaj Tak", isLive:true, play OK, started 2026-12-07T06:17:30Z,
+  // max 720p, embedding allowed.
+  { name: 'Aaj Tak', nameBn: 'আজ তক', cat: 'in', youtubeId: 'ouhWhVRI0JI', liveChannel: 'UCt4t-jeY85JegMlZ-E5UWtA' },
   { name: 'Al Jazeera English', nameBn: 'আল জাজিরা ইংলিশ', cat: 'intl', youtubeId: 'gCNeDWCI0vo', liveChannel: 'UCNye-wNBqNL5ZzHSJj3l8Bg' },
   { name: 'DW News', nameBn: 'ডিডব্লিউ নিউজ', cat: 'intl', youtubeId: 'LuKwFajn37U', liveChannel: 'UCknLrEdhRCp1aegoMqRaCZg' },
   { name: 'TRT World', nameBn: 'টিআরটি ওয়ার্ল্ড', cat: 'intl', youtubeId: 'inJSphFFhaw', liveChannel: 'UC7fWeaHhqgM4Ry-RMpM2YYw' },
@@ -1574,7 +1578,11 @@ const LIVE_CHANNELS = [
   // 2026-12-06T11:17:32Z; new cP1m6iXtTjI verified: oEmbed author
   // "Republic World", isLiveNow:true, play OK, started
   // 2026-12-06T11:14:03Z, max 1080p, embedding allowed.
-  { name: 'Republic TV', nameBn: 'রিপাবলিক টিভি', cat: 'in', youtubeId: 'edfqAP_d2fo', liveChannel: 'UCwqusr8YDwM-3mEYTDeJHzw' },
+  // v111: ID refreshed 2026-12-07 13:30 sweep — old edfqAP_d2fo ended
+  // 2026-12-07T07:07:14Z; new O1F2EGYfGjE verified: oEmbed author
+  // "Republic World", isLive:true, play OK, started 2026-12-07T07:20:28Z,
+  // max 1080p, embedding allowed.
+  { name: 'Republic TV', nameBn: 'রিপাবলিক টিভি', cat: 'in', youtubeId: 'O1F2EGYfGjE', liveChannel: 'UCwqusr8YDwM-3mEYTDeJHzw' },
   // v73: ID refreshed 2026-12-06 13:51 sweep — old JZjGdpZji3E ended
   // 2026-12-06T07:10Z; new DQIvs2YaFTA verified: oEmbed author
   // "ABP NEWS", isLive:true, play OK, started 2026-12-06T07:50:01Z,
@@ -1634,7 +1642,11 @@ const LIVE_CHANNELS = [
   // 2026-12-06T11:17:18Z; new qYVKtjhAjyk verified: oEmbed author
   // "Republic Bharat", isLiveNow:true, play OK, started
   // 2026-12-06T11:44:29Z, max 720p, embedding allowed.
-  { name: 'Republic Bharat', nameBn: 'রিপাবলিক ভারত', cat: 'in', youtubeId: 'c-UWec_mKsA', liveChannel: 'UC7wXt18f2iA3EDXeqAVuKng' },
+  // v111: ID refreshed 2026-12-07 13:30 sweep — old c-UWec_mKsA ended
+  // 2026-12-07T07:33:33Z; new 1FRyUHTEFvQ verified: oEmbed author
+  // "Republic Bharat", isLive:true, play OK, started 2026-12-07T07:31:40Z,
+  // max 1080p, embedding allowed.
+  { name: 'Republic Bharat', nameBn: 'রিপাবলিক ভারত', cat: 'in', youtubeId: '1FRyUHTEFvQ', liveChannel: 'UC7wXt18f2iA3EDXeqAVuKng' },
   // v73: ID refreshed 2026-12-06 13:51 sweep — old yFsc97VEzRc ended
   // 2026-12-06T07:43Z and is now UNPLAYABLE ("This live stream recording
   // is not available"); new l3joQNRTASc verified: oEmbed author
@@ -1654,7 +1666,11 @@ const LIVE_CHANNELS = [
   // 2026-12-07T06:57:45Z (27-min segment); new _7X58HFgmG0 verified:
   // oEmbed author "Zee Business", isLive:true, play OK, started
   // 2026-12-07T07:00:46Z, max 720p, embedding allowed.
-  { name: 'Zee Business', nameBn: 'জি বিজনেস', cat: 'in', youtubeId: '_7X58HFgmG0', liveChannel: 'UCkXopQ3ubd-rnXnStZqCl2w' },
+  // v111: ID refreshed 2026-12-07 13:30 sweep — old _7X58HFgmG0 ended
+  // 2026-12-07T07:21:45Z (21-min segment); new 8RGcT1_gOhE verified:
+  // oEmbed author "Zee Business", isLive:true, play OK, started
+  // 2026-12-07T07:29:26Z, max 720p, embedding allowed.
+  { name: 'Zee Business', nameBn: 'জি বিজনেস', cat: 'in', youtubeId: '8RGcT1_gOhE', liveChannel: 'UCkXopQ3ubd-rnXnStZqCl2w' },
   // v59: News Nation — verified 2026-12-06 07:45 sweep: oEmbed author
   // "News Nation", isLiveNow:true, play OK, title "RJD Cross Voting
   // Row Updates: Lalu Yadav Family…", one unbroken run since
