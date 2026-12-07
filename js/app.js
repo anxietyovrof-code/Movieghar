@@ -1084,7 +1084,7 @@ const LIVE_CHANNELS = [
   // 2026-12-06T02:08Z (UNPLAYABLE); new BzclvFDuLww verified: oEmbed
   // author "DBC NEWS", isLive:true, play OK, started 2026-12-06T03:11:55Z,
   // max 1080p, embedding allowed.
-  { name: 'DBC News', nameBn: 'ডিবিসি নিউজ', cat: 'bd', youtubeId: 'k4ZXk5BeSbo', liveChannel: 'UCUvXoiDEKI8VZJrr58g4VAw' },
+  { name: 'DBC News', nameBn: 'ডিবিসি নিউজ', cat: 'bd', youtubeId: 'YNHSLCZCrJc', liveChannel: 'UCUvXoiDEKI8VZJrr58g4VAw' },
   { name: 'ATN News', nameBn: 'এটিএন নিউজ', cat: 'bd', youtubeId: '5r1dyMd9XFE', liveChannel: 'UC9Rgo0CrNyd7OWliLekqqGA' },
   { name: 'News24', nameBn: 'নিউজ ২৪', cat: 'bd', youtubeId: 'Cd9UTKYlTjY', liveChannel: 'UCb2O5Uo4a26CdTE7_2QA-jA' },
   { name: 'Channel i', nameBn: 'চ্যানেল আই', cat: 'bd', youtubeId: 'XaFxLJiBpP8', liveChannel: 'UCA9CI-VL_LzlIROr2_n4iqA' },
@@ -1164,6 +1164,15 @@ const LIVE_CHANNELS = [
   // or no live now): Republic Bangla, News Nation, TV9 Bharatvarsh, Kolkata
   // TV, Zee 24 Ghanta still live; Ekattor/My TV/Asian TV/SA/Maasranga/Mohona/
   // Bangla TV/BanglaVision no verified live now; CBS top is a scheduled
+  // Golden Globes premiere (12:55Z), NOT the 24/7 feed; Al Arabiya top ended.
+  // v103: 3 live IDs refreshed 2026-12-07 12:15 sweep (stored IDs ended;
+  // /live tops verified strict: oEmbed official author + watch-page isLive:true
+  // + embedding allowed, all 1080p). DBC News k4ZXk5BeSbo (ended 06:16:43Z) ->
+  // YNHSLCZCrJc (live 03:16:54Z, unbroken main stream); NDTV India H9kimfepWRw
+  // (ended 06:13:35Z) -> WpCbVyKtGGg (live 06:22:59Z); T Sports dAg_53WapmU
+  // (ended 06:05:12Z) -> i7_xo8MBcaQ (live 06:10:24Z). 10 other changed-top
+  // stored IDs still live (kept); Ekattor/My TV/Asian TV/SA/Maasranga/Mohona/
+  // Bangla TV/BanglaVision no verified live now; CBS top still the scheduled
   // Golden Globes premiere (12:55Z), NOT the 24/7 feed; Al Arabiya top ended.
   { name: 'News18 Bangla', nameBn: 'নিউজ১৮ বাংলা', cat: 'bd', youtubeId: 'qy2wLvQ2Qrw', liveChannel: 'UCbf0XHULBkTfv2hBjaaDw9Q' },
   // v73: ID refreshed 2026-12-06 13:51 sweep — old cipmZ94qwT0 ended
@@ -1278,7 +1287,7 @@ const LIVE_CHANNELS = [
   // timeouts) — re-refreshed 11:40 sweep: new dAg_53WapmU verified live,
   // started 2026-12-07T05:05:02Z (Wave24 vs Kalbela football), 1080p,
   // embedding allowed.
-  { name: 'T Sports', nameBn: 'টি স্পোর্টস', cat: 'bd', youtubeId: 'dAg_53WapmU', liveChannel: 'UC2t9imwIR7xlDfma3CmRKJQ' },
+  { name: 'T Sports', nameBn: 'টি স্পোর্টস', cat: 'bd', youtubeId: 'i7_xo8MBcaQ', liveChannel: 'UC2t9imwIR7xlDfma3CmRKJQ' },
   // v89: Bangladesh Cricket (BCB) — added at the user's request (cricket +
   // football channels, 2026-12-06). Official channel "Bangladesh Cricket :
   // The Tigers" (@bcbtigercricket, 1.28M subs) — streams home matches free
@@ -1513,7 +1522,7 @@ const LIVE_CHANNELS = [
   // max 1080p, embedding allowed. Topic-titled rolling live (v33/v39 pattern).
   // v91: ID refreshed 2026-12-06 21:00 sweep — old 09FJKGraTkg ended 2026-12-06T14:49:58Z; new verified live, started 14:51:10Z, 1080p; new _TPbm8t1jok verified: oEmbed official author + isLive:true + play OK + embedding allowed.
   // v94: ID refreshed 2026-12-06 21:45 sweep — old _TPbm8t1jok ended 2026-12-06T15:39:45Z; new gV6nErm5IzQ verified: oEmbed author "NDTV India" + isLive:true, started 15:16:07Z, 1080p, playableInEmbed:true.
-  { name: 'NDTV India', nameBn: 'এনডিটিভি ইন্ডিয়া', cat: 'in', youtubeId: 'H9kimfepWRw', liveChannel: 'UC9CYT9gSNLevX5ey2_6CK0Q' },
+  { name: 'NDTV India', nameBn: 'এনডিটিভি ইন্ডিয়া', cat: 'in', youtubeId: 'WpCbVyKtGGg', liveChannel: 'UC9CYT9gSNLevX5ey2_6CK0Q' },
   // v47: +5 Indian 24/7 news channels (verified 2026-12-05 19:19 sweep:
   // oEmbed official author + isLive:true + play OK + embedding allowed;
   // same topic-titled rolling-live pattern as the v33/v39 Indian
