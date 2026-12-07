@@ -567,7 +567,10 @@ const ADULT_SITES = [
   { name: 'SpankBang', url: 'https://spankbang.com' },
   { name: 'Eporner', url: 'https://www.eporner.com' },
   { name: 'Tube8', url: 'https://www.tube8.com' },
-  { name: 'TNAFlix', url: 'https://www.tnaflix.com' }
+  { name: 'TNAFlix', url: 'https://www.tnaflix.com' },
+  { name: 'XVideos Hindi', url: 'https://www.xvideos.com/tags/hindi' },
+  { name: 'XNXX Hindi', url: 'https://www.xnxx.com/search/hindi' },
+  { name: 'Pornhub Hindi', url: 'https://www.pornhub.com/video/search?search=hindi' }
 ];
 function renderAdultSites() {
   let sec = $('#adultSites');
