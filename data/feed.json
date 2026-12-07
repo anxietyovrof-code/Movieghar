@@ -1086,7 +1086,7 @@
  },
  {
   "country": "বাংলাদেশ",
-  "description": "Bongo India-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "description": "Bongo India-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে। মোট ২৬ পর্ব (৭টি বান্ডল ভিডিও), সবগুলো এখানে।",
   "episodes": [
    {
     "poster": "https://i.ytimg.com/vi/74MvryzF2no/maxresdefault.jpg",
@@ -1112,6 +1112,16 @@
     "poster": "https://i.ytimg.com/vi/HINH7SxDLiU/maxresdefault.jpg",
     "title": "পর্ব ১৭–২০",
     "youtubeId": "HINH7SxDLiU"
+   },
+   {
+    "youtubeId": "TRYW5BIOkI8",
+    "title": "পর্ব ২১–২৩",
+    "poster": "https://i.ytimg.com/vi/TRYW5BIOkI8/maxresdefault.jpg"
+   },
+   {
+    "youtubeId": "WZxHd4SZqdA",
+    "title": "পর্ব ২৪–২৬",
+    "poster": "https://i.ytimg.com/vi/WZxHd4SZqdA/maxresdefault.jpg"
    }
   ],
   "genre": "Drama",
@@ -1127,12 +1137,27 @@
  },
  {
   "country": "বাংলাদেশ",
-  "description": "Bongo-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "description": "Bongo-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে। মোট ৭ পর্ব, সবগুলো এখানে।",
   "episodes": [
    {
     "poster": "https://i.ytimg.com/vi/UKoc-mgfAk0/maxresdefault.jpg",
     "title": "Episode 01",
     "youtubeId": "UKoc-mgfAk0"
+   },
+   {
+    "youtubeId": "-v-Qnp3dvfc",
+    "title": "Episode 02",
+    "poster": "https://i.ytimg.com/vi/-v-Qnp3dvfc/maxresdefault.jpg"
+   },
+   {
+    "youtubeId": "v3PoFUvXtuk",
+    "title": "Episode 03",
+    "poster": "https://i.ytimg.com/vi/v3PoFUvXtuk/maxresdefault.jpg"
+   },
+   {
+    "youtubeId": "7weFeKFw_Mg",
+    "title": "Episode 04",
+    "poster": "https://i.ytimg.com/vi/7weFeKFw_Mg/maxresdefault.jpg"
    },
    {
     "poster": "https://i.ytimg.com/vi/EUg5taMxRe0/maxresdefault.jpg",
@@ -1163,7 +1188,7 @@
  },
  {
   "country": "বাংলাদেশ",
-  "description": "Bongo-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "description": "Bongo-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে। মোট ৮ পর্ব, সবগুলো এখানে।",
   "episodes": [
    {
     "poster": "https://i.ytimg.com/vi/cPuvtWQvmgg/maxresdefault.jpg",
@@ -1171,9 +1196,29 @@
     "youtubeId": "cPuvtWQvmgg"
    },
    {
+    "youtubeId": "4BeD-B7L-XU",
+    "title": "Episode 02",
+    "poster": "https://i.ytimg.com/vi/4BeD-B7L-XU/maxresdefault.jpg"
+   },
+   {
     "poster": "https://i.ytimg.com/vi/qstmgMNp2xI/maxresdefault.jpg",
     "title": "Episode 03",
     "youtubeId": "qstmgMNp2xI"
+   },
+   {
+    "youtubeId": "Tt78-d65ZNQ",
+    "title": "Episode 04",
+    "poster": "https://i.ytimg.com/vi/Tt78-d65ZNQ/maxresdefault.jpg"
+   },
+   {
+    "youtubeId": "BNkHk5Zc3KU",
+    "title": "Episode 05",
+    "poster": "https://i.ytimg.com/vi/BNkHk5Zc3KU/maxresdefault.jpg"
+   },
+   {
+    "youtubeId": "P1Mim8ETFgI",
+    "title": "Episode 06",
+    "poster": "https://i.ytimg.com/vi/P1Mim8ETFgI/maxresdefault.jpg"
    },
    {
     "poster": "https://i.ytimg.com/vi/_OGyOAjK4SI/maxresdefault.jpg",
@@ -1199,7 +1244,7 @@
  },
  {
   "country": "বাংলাদেশ",
-  "description": "Bongo Dramas-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "description": "Bongo Dramas-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে। মোট ৬ পর্ব, সবগুলো এখানে।",
   "episodes": [
    {
     "poster": "https://i.ytimg.com/vi/KptTCLC-yZU/maxresdefault.jpg",
@@ -1210,6 +1255,21 @@
     "poster": "https://i.ytimg.com/vi/tM3qacLFmQo/maxresdefault.jpg",
     "title": "Episode 2",
     "youtubeId": "tM3qacLFmQo"
+   },
+   {
+    "youtubeId": "Gx8L3nNBLhw",
+    "title": "Episode 3",
+    "poster": "https://i.ytimg.com/vi/Gx8L3nNBLhw/maxresdefault.jpg"
+   },
+   {
+    "youtubeId": "qecJw9RnytM",
+    "title": "Episode 4",
+    "poster": "https://i.ytimg.com/vi/qecJw9RnytM/maxresdefault.jpg"
+   },
+   {
+    "youtubeId": "t7xz5-wOv3g",
+    "title": "Episode 5",
+    "poster": "https://i.ytimg.com/vi/t7xz5-wOv3g/maxresdefault.jpg"
    },
    {
     "poster": "https://i.ytimg.com/vi/NwpHmWxaoWE/maxresdefault.jpg",
