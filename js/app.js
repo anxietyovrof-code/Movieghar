@@ -556,21 +556,26 @@ async function loadAdultPage(page, query) {
 /* v55: free adult tube sites as LINK cards inside the age-gated 18+ folder
    only (user order 22:12). Plain links opening in a new tab — these sites'
    videos CANNOT play inside this app's player (only direct video files can),
-   so no in-player playback is promised. Never on home/search/hero. */
+   so no in-player playback is promised. Never on home/search/hero.
+   v106: each card shows the site's official logo (hotlinked — the GitHub
+   push connector accepts UTF-8 files only, no binary images, so logos are
+   NOT stored in the repo). Logos verified clean text brand marks; the 3
+   Hindi cards reuse their parent site's logo. If a logo fails to load the
+   gradient + site name stays (see renderAdultSites). */
 const ADULT_SITES = [
-  { name: 'XNXX', url: 'https://www.xnxx.com' },
-  { name: 'XVideos', url: 'https://www.xvideos.com' },
-  { name: 'Pornhub', url: 'https://www.pornhub.com' },
-  { name: 'XHamster', url: 'https://xhamster.com' },
-  { name: 'RedTube', url: 'https://www.redtube.com' },
-  { name: 'YouPorn', url: 'https://www.youporn.com' },
-  { name: 'SpankBang', url: 'https://spankbang.com' },
-  { name: 'Eporner', url: 'https://www.eporner.com' },
-  { name: 'Tube8', url: 'https://www.tube8.com' },
-  { name: 'TNAFlix', url: 'https://www.tnaflix.com' },
-  { name: 'XVideos Hindi', url: 'https://www.xvideos.com/tags/hindi' },
-  { name: 'XNXX Hindi', url: 'https://www.xnxx.com/search/hindi' },
-  { name: 'Pornhub Hindi', url: 'https://www.pornhub.com/video/search?search=hindi' }
+  { name: 'XNXX', url: 'https://www.xnxx.com', logo: 'https://upload.wikimedia.org/wikipedia/commons/f/fb/XNXX_logo.png' },
+  { name: 'XVideos', url: 'https://www.xvideos.com', logo: 'https://upload.wikimedia.org/wikipedia/commons/6/60/XVideos_logo.svg' },
+  { name: 'Pornhub', url: 'https://www.pornhub.com', logo: 'https://upload.wikimedia.org/wikipedia/commons/f/f1/Pornhub-logo.svg' },
+  { name: 'XHamster', url: 'https://xhamster.com', logo: 'https://upload.wikimedia.org/wikipedia/commons/6/68/XHamster_logo.svg' },
+  { name: 'RedTube', url: 'https://www.redtube.com', logo: 'https://upload.wikimedia.org/wikipedia/commons/3/36/RedTube_logo.svg' },
+  { name: 'YouPorn', url: 'https://www.youporn.com', logo: 'https://upload.wikimedia.org/wikipedia/commons/f/f2/YouPorn_Logo.png' },
+  { name: 'SpankBang', url: 'https://spankbang.com', logo: 'https://www.google.com/s2/favicons?domain=spankbang.com&sz=128' },
+  { name: 'Eporner', url: 'https://www.eporner.com', logo: 'https://upload.wikimedia.org/wikipedia/commons/e/e6/Eporner_logo.svg' },
+  { name: 'Tube8', url: 'https://www.tube8.com', logo: 'https://upload.wikimedia.org/wikipedia/commons/c/cc/Tube_8_logo.jpg' },
+  { name: 'TNAFlix', url: 'https://www.tnaflix.com', logo: 'https://www.tnaflix.com/assets/img/favicon/tnaflix/apple-icon-180x180.png' },
+  { name: 'XVideos Hindi', url: 'https://www.xvideos.com/tags/hindi', logo: 'https://upload.wikimedia.org/wikipedia/commons/6/60/XVideos_logo.svg' },
+  { name: 'XNXX Hindi', url: 'https://www.xnxx.com/search/hindi', logo: 'https://upload.wikimedia.org/wikipedia/commons/f/fb/XNXX_logo.png' },
+  { name: 'Pornhub Hindi', url: 'https://www.pornhub.com/video/search?search=hindi', logo: 'https://upload.wikimedia.org/wikipedia/commons/f/f1/Pornhub-logo.svg' }
 ];
 function renderAdultSites() {
   let sec = $('#adultSites');
@@ -586,7 +591,19 @@ function renderAdultSites() {
   for (const s of ADULT_SITES) {
     const a = h('a', { class: 'card linkout-card', href: s.url, target: '_blank', rel: 'noopener' });
     const poster = h('div', { class: 'card-poster' });
-    poster.append(h('span', { class: 'ph-title', text: s.name }));
+    const title = h('span', { class: 'ph-title', text: s.name });
+    poster.append(title);
+    if (s.logo) {
+      // Official logo centred on the gradient; on load failure the img is
+      // removed and the gradient + site name stays (onload/onerror attached
+      // before src, so a cached instant load cannot slip past the handler).
+      const img = h('img', { class: 'site-logo', alt: s.name, loading: 'lazy',
+        onload: () => { title.style.display = 'none'; },
+        onerror: (e) => { e.target.remove(); },
+        src: s.logo });
+      poster.append(img);
+      if (img.complete && img.naturalWidth > 0) title.style.display = 'none';
+    }
     poster.append(h('span', { class: 'yt-badge', text: '↗ ' + t('openSite') }));
     a.append(poster);
     const body = h('div', { class: 'card-body' });
