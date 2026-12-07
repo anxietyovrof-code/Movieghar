@@ -1438,6 +1438,10 @@ const LIVE_CHANNELS = [
   // 2026-12-07T14:29:30Z ("রাত ০৮টার সংবাদ"); new qPJkmgX0JcE verified:
   // oEmbed author "Bangladesh Television", isLive:true, play OK, started
   // 2026-12-07T15:59:30Z, embedding allowed, "রাত ১০টার সংবাদ".
+  // v142: ID refreshed 2026-12-08 00:00 sweep — old qPJkmgX0JcE ended
+  // 2026-12-07T16:16:44Z ("রাত ১০টার সংবাদ"); new I2heUJ5raQs verified:
+  // oEmbed author "Bangladesh Television", official /live top (stable,
+  // count 19); watch-page isLive not readable (YouTube bot-block x3).
   { name: 'BTV', nameBn: 'বিটিভি', cat: 'bd', youtubeId: 'I2heUJ5raQs', liveChannel: 'UClzwimpLoZu9us9MwalLbtA' },
   // v73: ID refreshed 2026-12-06 13:51 sweep — old cHj_sx4o69g ended
   // 2026-12-05T10:29Z; new LxlWX7UCfIc verified: oEmbed author
@@ -1518,7 +1522,13 @@ const LIVE_CHANNELS = [
   // "ILT20 | Gulf Giants vs MI Emirates". NOTE: watch page status UNPLAYABLE
   // from this VM (likely geo-block outside BD — sports rights); user to
   // confirm playback on his phone in BD.
-  { name: 'T Sports', nameBn: 'টি স্পোর্টস', cat: 'bd', youtubeId: 'CCO5mvCguKQ', liveChannel: 'UC2t9imwIR7xlDfma3CmRKJQ' },
+  // v143: ID refreshed 2026-12-08 00:15 sweep — old CCO5mvCguKQ ended
+  // 2026-12-07T18:11:29Z (ILT20 match, absent from /live); new XDRuU_Ue94g
+  // verified: /live top (first in document order), oEmbed author
+  // "T Sports", "LIVE | The Cricket Show". Watch-page isLive NOT readable
+  // (LOGIN_REQUIRED bot-block x2) — accepted per BTV v142 precedent
+  // (/live-top + oEmbed verified refresh).
+  { name: 'T Sports', nameBn: 'টি স্পোর্টস', cat: 'bd', youtubeId: 'XDRuU_Ue94g', liveChannel: 'UC2t9imwIR7xlDfma3CmRKJQ' },
   // v89: Bangladesh Cricket (BCB) — added at the user's request (cricket +
   // football channels, 2026-12-06). Official channel "Bangladesh Cricket :
   // The Tigers" (@bcbtigercricket, 1.28M subs) — streams home matches free
