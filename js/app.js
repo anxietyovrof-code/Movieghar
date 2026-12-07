@@ -1067,6 +1067,8 @@ function renderTrending() {
    dimension was out of scope. No fake or non-working chips. */
 const COLLECTIONS = [
   { emoji: '🇧🇩', key: 'industry', value: 'ঢালিউড' },
+  { emoji: '🇮🇳', key: 'industry', value: 'বলিউড' },
+  { emoji: '⭐', key: 'industry', value: 'হলিউড' },
   { emoji: '🎬', key: 'lang', value: 'বাংলা' },
   { emoji: '🎥', key: 'lang', value: 'হিন্দি ডাবড' },
   { emoji: '🎭', key: 'lang', value: 'বাংলা ডাবড' },
