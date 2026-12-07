@@ -31,24 +31,24 @@
   </button>
   <div class="search-wrap">
     <svg class="search-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
-    <input id="searchInput" type="search" autocomplete="off" spellcheck="false" data-i18n-ph="searchPh" placeholder="মুভি খুঁজুন…">
+    <input id="searchInput" type="search" autocomplete="off" spellcheck="false" data-i18n-ph="searchPh" placeholder="Search movies…">
     <button id="searchClear" class="icon-btn" type="button" aria-label="Clear search">✕</button>
   </div>
   <nav class="top-actions" aria-label="Top actions">
-    <button id="settingsBtn" class="pill-btn" type="button">⚙ <span data-i18n="settings">সেটিংস</span></button>
-    <button id="adminBtn" class="pill-btn accent" type="button">🔒 <span data-i18n="admin">অ্যাডমিন</span></button>
+    <button id="settingsBtn" class="pill-btn" type="button">⚙ <span data-i18n="settings">Settings</span></button>
+    <button id="adminBtn" class="pill-btn accent" type="button">🔒 <span data-i18n="admin">Admin</span></button>
   </nav>
 </header>
 
 <nav class="tabs" id="tabs" aria-label="Sections">
-  <button class="tab active" data-tab="home" type="button" data-i18n="home">হোম</button>
-  <button class="tab" data-tab="movies" type="button" data-i18n="movies">মুভি</button>
-  <button class="tab" data-tab="series" type="button" data-i18n="series">সিরিজ</button>
-  <button class="tab" data-tab="natok" type="button" data-i18n="natok">নাটক</button>
-  <button class="tab" data-tab="other" type="button" data-i18n="other">অন্যান্য</button>
-  <button class="tab" data-tab="livetv" type="button" data-i18n="livetv">📺 লাইভ টিভি</button>
-  <button class="tab" data-tab="watchlist" type="button" data-i18n="watchlist">ওয়াচলিস্ট</button>
-  <button class="tab" data-tab="history" type="button" data-i18n="history">হিস্টরি</button>
+  <button class="tab active" data-tab="home" type="button" data-i18n="home">Home</button>
+  <button class="tab" data-tab="movies" type="button" data-i18n="movies">Movies</button>
+  <button class="tab" data-tab="series" type="button" data-i18n="series">Series</button>
+  <button class="tab" data-tab="natok" type="button" data-i18n="natok">Natok</button>
+  <button class="tab" data-tab="other" type="button" data-i18n="other">Other</button>
+  <button class="tab" data-tab="livetv" type="button" data-i18n="livetv">📺 Live TV</button>
+  <button class="tab" data-tab="watchlist" type="button" data-i18n="watchlist">Watchlist</button>
+  <button class="tab" data-tab="history" type="button" data-i18n="history">History</button>
   <button class="tab adult-tab" data-tab="adult" type="button">18+</button>
 </nav>
 
@@ -62,9 +62,9 @@
       <p class="hero-meta" id="heroMeta"></p>
       <p class="hero-desc" id="heroDesc"></p>
       <div class="hero-actions">
-        <button id="heroPlay" class="btn primary" type="button">▶ <span data-i18n="play">চালান</span></button>
-        <button id="heroInfo" class="btn ghost" type="button" data-i18n="details">বিস্তারিত</button>
-        <button id="heroWatch" class="btn ghost" type="button">＋ <span data-i18n="watchlist">ওয়াচলিস্ট</span></button>
+        <button id="heroPlay" class="btn primary" type="button">▶ <span data-i18n="play">Play</span></button>
+        <button id="heroInfo" class="btn ghost" type="button" data-i18n="details">Details</button>
+        <button id="heroWatch" class="btn ghost" type="button">＋ <span data-i18n="watchlist">Watchlist</span></button>
       </div>
     </div>
     <div class="hero-dots" id="heroDots" role="tablist" aria-label="Featured slides"></div>
@@ -77,17 +77,17 @@
     <select id="filterYear" aria-label="Year"></select>
     <select id="filterProvider" aria-label="Provider"></select>
     <select id="filterSort" aria-label="Sort">
-      <option value="rating" data-i18n="sortRating">রেটিং অনুযায়ী</option>
-      <option value="year" data-i18n="sortYear">সাল অনুযায়ী</option>
-      <option value="name" data-i18n="sortName">নাম অনুযায়ী</option>
-      <option value="newest" data-i18n="sortNewest">নতুন আগে</option>
+      <option value="rating" data-i18n="sortRating">By rating</option>
+      <option value="year" data-i18n="sortYear">By year</option>
+      <option value="name" data-i18n="sortName">By name</option>
+      <option value="newest" data-i18n="sortNewest">Newest first</option>
     </select>
     <span class="sync-pill" id="syncPill" role="status"></span>
   </section>
 
   <section id="continueSec" class="row-sec" hidden>
     <div class="row-head">
-      <h2 class="row-title" data-i18n="continueWatching">চালিয়ে দেখুন</h2>
+      <h2 class="row-title" data-i18n="continueWatching">Continue watching</h2>
       <button class="show-all" id="continueShowAll" type="button" data-i18n="showAll">Show All</button>
     </div>
     <div class="row" id="continueRow"></div>
@@ -95,7 +95,7 @@
 
   <section id="trendingSec" class="row-sec">
     <div class="row-head">
-      <h2 class="row-title" data-i18n="trending">ট্রেন্ডিং</h2>
+      <h2 class="row-title" data-i18n="trending">Trending</h2>
       <button class="show-all" id="trendingShowAll" type="button" data-i18n="showAll">Show All</button>
     </div>
     <div class="row" id="trendingRow"></div>
@@ -112,26 +112,26 @@
 
   <section class="grid-sec">
     <div class="row-head">
-      <h2 class="row-title" id="gridTitle" data-i18n="allTitles">সব টাইটেল</h2>
+      <h2 class="row-title" id="gridTitle" data-i18n="allTitles">All titles</h2>
       <button class="show-all" id="gridShowAll" type="button" data-i18n="showAll">Show All</button>
     </div>
-    <p class="hint" id="liveTvNote" hidden data-i18n="liveTvNote">চ্যানেলগুলোর অফিসিয়াল YouTube লাইভ — সরাসরি সম্প্রচার।</p>
+    <p class="hint" id="liveTvNote" hidden data-i18n="liveTvNote">Official YouTube live streams of the channels.</p>
     <div class="grid" id="grid"></div>
-    <p class="empty" id="gridEmpty" hidden data-i18n="emptyLibrary">এখনো কোনো টাইটেল নেই — রিপো যোগ করলে মুভি আসবে।</p>
-    <div class="load-more-wrap"><button id="loadMore" class="btn ghost" type="button" data-i18n="loadMore">আরও লোড করুন</button></div>
+    <p class="empty" id="gridEmpty" hidden data-i18n="emptyLibrary">No titles yet — add a repository to bring movies here.</p>
+    <div class="load-more-wrap"><button id="loadMore" class="btn ghost" type="button" data-i18n="loadMore">Load more</button></div>
   </section>
 
   <section id="providersSec" class="providers-sec">
-    <h2 class="row-title" data-i18n="providers">প্রোভাইডার ও মেগা রেপো</h2>
-    <input id="providerSearch" type="search" autocomplete="off" spellcheck="false" data-i18n-ph="providerSearchPh" placeholder="প্রোভাইডার খুঁজুন…" aria-label="Search providers">
+    <h2 class="row-title" data-i18n="providers">Providers &amp; Mega Repo</h2>
+    <input id="providerSearch" type="search" autocomplete="off" spellcheck="false" data-i18n-ph="providerSearchPh" placeholder="Search providers…" aria-label="Search providers">
     <div class="providers" id="providers"></div>
     <div class="sync-log" id="syncLog" aria-live="polite"></div>
   </section>
 </main>
 
 <footer class="footer">
-  <p><strong>সিনেমা ঝুলি</strong> · <span data-i18n="footerNote">শুধু ফ্রি, পাবলিক ডোমেইন ও অনুমোদিত কনটেন্ট — কোনো পাইরেটেড সোর্স নয়।</span></p>
-  <p class="fine" data-i18n="footerFine">লাইব্রেরি ও সেটিংস এই ডিভাইসের ব্রাউজারে সংরক্ষিত থাকে।</p>
+  <p><strong>সিনেমা ঝুলি</strong> · <span data-i18n="footerNote">Only free, public-domain and authorized content — no pirated sources.</span></p>
+  <p class="fine" data-i18n="footerFine">Library and settings are stored in this device’s browser.</p>
 </footer>
 
 <!-- Detail modal -->
@@ -145,14 +145,14 @@
       <p class="detail-meta" id="detailMeta"></p>
       <p id="detailDesc"></p>
       <div class="detail-actions">
-        <button id="detailPlay" class="btn primary" type="button">▶ <span data-i18n="play">চালান</span></button>
-        <button id="detailWatch" class="btn ghost" type="button">＋ <span data-i18n="watchlist">ওয়াচলিস্ট</span></button>
-        <button id="detailFav" class="btn ghost" type="button">♥ <span data-i18n="favorite">প্রিয়</span></button>
-        <button id="detailDl" class="btn ghost" type="button">↓ <span data-i18n="download">ডাউনলোড</span></button>
+        <button id="detailPlay" class="btn primary" type="button">▶ <span data-i18n="play">Play</span></button>
+        <button id="detailWatch" class="btn ghost" type="button">＋ <span data-i18n="watchlist">Watchlist</span></button>
+        <button id="detailFav" class="btn ghost" type="button">♥ <span data-i18n="favorite">Favorite</span></button>
+        <button id="detailDl" class="btn ghost" type="button">↓ <span data-i18n="download">Download</span></button>
       </div>
       <div id="detailEpisodes" class="episodes" hidden></div>
       <div id="detailProviders" class="detail-providers"></div>
-      <p class="detail-source"><span data-i18n="source">সোর্স</span>: <a id="detailSource" href="#" target="_blank" rel="noopener noreferrer"></a></p>
+      <p class="detail-source"><span data-i18n="source">Source</span>: <a id="detailSource" href="#" target="_blank" rel="noopener noreferrer"></a></p>
     </div>
   </div>
 </div>
@@ -178,7 +178,7 @@
       <span class="player-title" id="playerTitle"></span>
       <!-- Live channel switching (v21): only shown for live channels -->
       <button class="icon-btn ch-switch" id="ctrlPrevCh" type="button" aria-label="Previous channel" hidden>‹</button>
-      <button class="icon-btn ch-switch wide" id="ctrlChList" type="button" aria-label="Channels" hidden>📺 <span data-i18n="channels">চ্যানেল</span></button>
+      <button class="icon-btn ch-switch wide" id="ctrlChList" type="button" aria-label="Channels" hidden>📺 <span data-i18n="channels">Channels</span></button>
       <button class="icon-btn ch-switch" id="ctrlNextCh" type="button" aria-label="Next channel" hidden>›</button>
       <!-- Cast to TV (v25): shown only when a Cast device is on the same Wi-Fi -->
       <button class="icon-btn ch-cast" id="ctrlCast" type="button" aria-label="Cast to TV" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M1 18v3h3c0-1.66-1.34-3-3-3zm0-4v2c2.76 0 5 2.24 5 5h2c0-3.87-3.13-7-7-7zm0-4v2c4.97 0 9 4.03 9 9h2c0-6.08-4.92-11-11-11zM21 3H3c-1.1 0-2 .9-2 2v3h2V5h18v14h-7v2h7c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg></button>
@@ -216,9 +216,9 @@
   <div class="player-notice" id="playerNotice" hidden>
     <span id="playerNoticeText"></span>
     <div class="player-notice-actions">
-      <button id="playerNoticeRetry" class="btn primary" type="button">↻ <span data-i18n="retry">আবার চেষ্টা করুন</span></button>
-      <button id="playerNoticeOpenSrc" class="btn ghost" type="button" data-i18n="openSource">সোর্সে খুলুন</button>
-      <button id="playerNoticeVideos" class="btn ghost" type="button" hidden>📺 <span data-i18n="watchVideos">চ্যানেলের ভিডিও দেখুন</span></button>
+      <button id="playerNoticeRetry" class="btn primary" type="button">↻ <span data-i18n="retry">Try again</span></button>
+      <button id="playerNoticeOpenSrc" class="btn ghost" type="button" data-i18n="openSource">Open source</button>
+      <button id="playerNoticeVideos" class="btn ghost" type="button" hidden>📺 <span data-i18n="watchVideos">Watch the channel’s videos</span></button>
     </div>
   </div>
 </div>
@@ -228,22 +228,22 @@
   <div class="modal-backdrop" data-close="settingsModal"></div>
   <div class="modal-card">
     <button class="icon-btn close-x" type="button" data-close="settingsModal" aria-label="Close">✕</button>
-    <h2 id="settingsTitle" data-i18n="settings">সেটিংস</h2>
-    <label class="field"><span data-i18n="language">ভাষা</span>
+    <h2 id="settingsTitle" data-i18n="settings">Settings</h2>
+    <label class="field"><span data-i18n="language">Language</span>
       <select id="setLang"></select>
     </label>
-    <fieldset class="field"><legend data-i18n="accentTheme">অ্যাকসেন্ট থিম</legend>
+    <fieldset class="field"><legend data-i18n="accentTheme">Accent theme</legend>
       <div class="swatches" id="themeSwatches"></div>
     </fieldset>
-    <label class="field"><span data-i18n="density">কার্ড ঘনত্ব</span>
+    <label class="field"><span data-i18n="density">Card density</span>
       <select id="setDensity">
-        <option value="comfortable" data-i18n="densityComfort">আরামদায়ক</option>
-        <option value="compact" data-i18n="densityCompact">কমপ্যাক্ট</option>
+        <option value="comfortable" data-i18n="densityComfort">Comfortable</option>
+        <option value="compact" data-i18n="densityCompact">Compact</option>
       </select>
     </label>
-    <label class="check"><input type="checkbox" id="setHero"> <span data-i18n="showHero">হিরো ব্যানার দেখান</span></label>
-    <label class="check"><input type="checkbox" id="setAutoNext"> <span data-i18n="autoNext">পরের পর্ব নিজে থেকে চালু করুন</span></label>
-    <p class="hint" data-i18n="settingsHint">সেটিংস এই ডিভাইসেই সংরক্ষিত হয়।</p>
+    <label class="check"><input type="checkbox" id="setHero"> <span data-i18n="showHero">Show hero banner</span></label>
+    <label class="check"><input type="checkbox" id="setAutoNext"> <span data-i18n="autoNext">Autoplay next episode</span></label>
+    <p class="hint" data-i18n="settingsHint">Settings are saved on this device only.</p>
   </div>
 </div>
 
@@ -253,11 +253,11 @@
   <div class="modal-card">
     <button class="icon-btn close-x" type="button" data-close="adultGateModal" aria-label="Close">✕</button>
     <h2 id="adultGateTitle">18+</h2>
-    <p data-i18n="adultGateText">এই ফোল্ডারে প্রাপ্তবয়স্কদের সিনেমা আছে। আপনার বয়স কি ১৮ বা তার বেশি?</p>
-    <p class="hint" data-i18n="adultGateNote">এগুলো শুধু এই ফোল্ডারেই থাকে — হোম, সার্চ বা অন্য কোনো ট্যাবে কখনো দেখা যায় না।</p>
+    <p data-i18n="adultGateText">This folder contains adult films. Are you 18 or older?</p>
+    <p class="hint" data-i18n="adultGateNote">They stay only in this folder — never on home, in search, or any other tab.</p>
     <div class="detail-actions">
-      <button id="adultGateYes" class="btn primary" type="button" data-i18n="adultGateYes">হ্যাঁ, আমার বয়স ১৮+</button>
-      <button id="adultGateNo" class="btn ghost" type="button" data-i18n="adultGateNo">না, ফিরে যান</button>
+      <button id="adultGateYes" class="btn primary" type="button" data-i18n="adultGateYes">Yes, I am 18+</button>
+      <button id="adultGateNo" class="btn ghost" type="button" data-i18n="adultGateNo">No, take me back</button>
     </div>
   </div>
 </div>
@@ -267,117 +267,117 @@
   <div class="modal-backdrop" data-close="adminModal"></div>
   <div class="modal-card wide">
     <button class="icon-btn close-x" type="button" data-close="adminModal" aria-label="Close">✕</button>
-    <h2 id="adminTitle">🔒 <span data-i18n="admin">অ্যাডমিন</span></h2>
+    <h2 id="adminTitle">🔒 <span data-i18n="admin">Admin</span></h2>
     <div id="pinSetup" hidden>
-      <p data-i18n="pinSetupText">প্রথমবার অ্যাডমিন PIN সেট করুন (কমপক্ষে ৪ সংখ্যা, 1234/0000 নয়)।</p>
-      <input id="pinNew" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password" data-i18n-ph="pinPh" placeholder="নতুন PIN">
-      <input id="pinNew2" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password" data-i18n-ph="pinPh2" placeholder="আবার PIN দিন">
-      <button id="pinSetBtn" class="btn primary" type="button" data-i18n="setPin">PIN সেট করুন</button>
+      <p data-i18n="pinSetupText">Set your admin PIN for the first time (at least 4 digits, not 1234/0000).</p>
+      <input id="pinNew" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password" data-i18n-ph="pinPh" placeholder="PIN">
+      <input id="pinNew2" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password" data-i18n-ph="pinPh2" placeholder="PIN again">
+      <button id="pinSetBtn" class="btn primary" type="button" data-i18n="setPin">Set PIN</button>
     </div>
     <div id="pinUnlock" hidden>
-      <p data-i18n="pinUnlockText">অ্যাডমিন খুলতে PIN দিন।</p>
+      <p data-i18n="pinUnlockText">Enter your PIN to open admin.</p>
       <input id="pinInput" type="password" inputmode="numeric" maxlength="12" autocomplete="current-password" data-i18n-ph="pinPh" placeholder="PIN">
-      <button id="pinUnlockBtn" class="btn primary" type="button" data-i18n="unlock">আনলক</button>
+      <button id="pinUnlockBtn" class="btn primary" type="button" data-i18n="unlock">Unlock</button>
       <p class="hint" id="pinHint"></p>
     </div>
     <div id="adminPanel" hidden>
       <div class="admin-tabs" role="tablist">
-        <button class="tab active" data-atab="titles" type="button" data-i18n="titles">টাইটেল</button>
-        <button class="tab" data-atab="upload" type="button" data-i18n="upload">আপলোড</button>
-        <button class="tab" data-atab="repos" type="button" data-i18n="repos">রিপোজিটরি</button>
-        <button class="tab" data-atab="mega" type="button" data-i18n="megaRepo">মেগা রেপো</button>
-        <button class="tab" data-atab="channels" type="button" data-i18n="channels">চ্যানেল</button>
-        <button class="tab" data-atab="security" type="button" data-i18n="security">সিকিউরিটি</button>
+        <button class="tab active" data-atab="titles" type="button" data-i18n="titles">Titles</button>
+        <button class="tab" data-atab="upload" type="button" data-i18n="upload">Upload</button>
+        <button class="tab" data-atab="repos" type="button" data-i18n="repos">Repositories</button>
+        <button class="tab" data-atab="mega" type="button" data-i18n="megaRepo">Mega Repo</button>
+        <button class="tab" data-atab="channels" type="button" data-i18n="channels">Channels</button>
+        <button class="tab" data-atab="security" type="button" data-i18n="security">Security</button>
       </div>
       <div id="adminTitles" class="admin-pane">
         <form id="titleForm" class="form-grid">
-          <input id="tfName" required maxlength="200" data-i18n-ph="fName" placeholder="নাম *">
+          <input id="tfName" required maxlength="200" data-i18n-ph="fName" placeholder="Name *">
           <select id="tfKind"><option value="movie">Movie</option><option value="series">Series</option><option value="natok">Natok</option><option value="other">Other</option></select>
-          <input id="tfGenre" maxlength="60" data-i18n-ph="fGenre" placeholder="জনরা">
-          <input id="tfYear" type="number" min="1900" max="2100" data-i18n-ph="fYear" placeholder="সাল">
-          <input id="tfLang" maxlength="40" data-i18n-ph="fLang" placeholder="ভাষা">
-          <input id="tfVideo" type="url" data-i18n-ph="fVideo" placeholder="ভিডিও লিংক (http/https)">
-          <input id="tfPoster" type="url" data-i18n-ph="fPoster" placeholder="পোস্টার লিংক (ঐচ্ছিক)">
-          <textarea id="tfDesc" maxlength="2000" data-i18n-ph="fDesc" placeholder="বর্ণনা"></textarea>
-          <button class="btn primary" type="submit" data-i18n="addTitle">টাইটেল যোগ করুন</button>
+          <input id="tfGenre" maxlength="60" data-i18n-ph="fGenre" placeholder="Genre">
+          <input id="tfYear" type="number" min="1900" max="2100" data-i18n-ph="fYear" placeholder="Year">
+          <input id="tfLang" maxlength="40" data-i18n-ph="fLang" placeholder="Language">
+          <input id="tfVideo" type="url" data-i18n-ph="fVideo" placeholder="Video link (http/https)">
+          <input id="tfPoster" type="url" data-i18n-ph="fPoster" placeholder="Poster link (optional)">
+          <textarea id="tfDesc" maxlength="2000" data-i18n-ph="fDesc" placeholder="Description"></textarea>
+          <button class="btn primary" type="submit" data-i18n="addTitle">Add title</button>
         </form>
         <div id="adminTitleList" class="admin-list"></div>
       </div>
       <div id="adminUpload" class="admin-pane" hidden>
-        <p data-i18n="uploadText">নিজের ভিডিও/পোস্টার/সাবটাইটেল আপলোড করুন — এই ডিভাইসেই সংরক্ষিত হবে। শুধু নিজের বা লাইসেন্সপ্রাপ্ত কনটেন্ট আপলোড করুন।</p>
-        <label class="field"><span data-i18n="videoFile">ভিডিও ফাইল (video/*, সর্বোচ্চ 200MB)</span><input id="upVideo" type="file" accept="video/*"></label>
-        <label class="field"><span data-i18n="posterFile">পোস্টার ছবি (image/*)</span><input id="upPoster" type="file" accept="image/*"></label>
-        <label class="field"><span data-i18n="subFile">সাবটাইটেল (.srt / .vtt)</span><input id="upSub" type="file" accept=".srt,.vtt"></label>
-        <button id="upAddBtn" class="btn primary" type="button" data-i18n="saveUpload">আপলোড সংরক্ষণ করুন</button>
+        <p data-i18n="uploadText">Upload your own video / poster / subtitle — saved on this device only. Upload only content you own or are licensed to share.</p>
+        <label class="field"><span data-i18n="videoFile">Video file (video/*, max 200MB)</span><input id="upVideo" type="file" accept="video/*"></label>
+        <label class="field"><span data-i18n="posterFile">Poster image (image/*)</span><input id="upPoster" type="file" accept="image/*"></label>
+        <label class="field"><span data-i18n="subFile">Subtitle (.srt / .vtt)</span><input id="upSub" type="file" accept=".srt,.vtt"></label>
+        <button id="upAddBtn" class="btn primary" type="button" data-i18n="saveUpload">Save upload</button>
         <div id="uploadList" class="admin-list"></div>
       </div>
       <div id="adminRepos" class="admin-pane" hidden>
-        <label class="field"><span data-i18n="repoUrl">রিপোজিটরি URL (repo.json)</span>
+        <label class="field"><span data-i18n="repoUrl">Repository URL (repo.json)</span>
           <input id="repoUrl" type="url" placeholder="https://raw.githubusercontent.com/…/repo.json"></label>
-        <button id="repoAddBtn" class="btn primary" type="button" data-i18n="addRepo">রিপো যোগ করুন</button>
+        <button id="repoAddBtn" class="btn primary" type="button" data-i18n="addRepo">Add repository</button>
         <div id="repoList" class="admin-list"></div>
-        <h3 data-i18n="jsonImport">JSON পেস্ট-ইমপোর্ট (সর্বোচ্চ ৫০০)</h3>
+        <h3 data-i18n="jsonImport">JSON paste-import (max 500)</h3>
         <textarea id="jsonImport" rows="5" placeholder='{"movies": [...]}'></textarea>
-        <button id="jsonImportBtn" class="btn primary" type="button" data-i18n="importJson">ইমপোর্ট করুন</button>
+        <button id="jsonImportBtn" class="btn primary" type="button" data-i18n="importJson">Import</button>
       </div>
       <div id="adminMega" class="admin-pane" hidden>
         <p id="megaStatus"></p>
-        <button id="megaSyncBtn" class="btn primary" type="button" data-i18n="syncNow">এখনই সিঙ্ক করুন</button>
+        <button id="megaSyncBtn" class="btn primary" type="button" data-i18n="syncNow">Sync now</button>
         <div class="providers" id="megaProviders"></div>
         <div class="sync-log" id="megaLog"></div>
       </div>
       <div id="adminChannels" class="admin-pane" hidden>
         <form id="channelForm" class="form-grid">
-          <input id="cfName" required maxlength="200" data-i18n-ph="cfName" placeholder="চ্যানেলের নাম *">
+          <input id="cfName" required maxlength="200" data-i18n-ph="cfName" placeholder="Channel name *">
           <select id="cfCat"></select>
           <select id="cfType"></select>
           <input id="cfSrc" required maxlength="2000" placeholder="">
-          <button class="btn primary" type="submit" data-i18n="addChannel">চ্যানেল যোগ করুন</button>
+          <button class="btn primary" type="submit" data-i18n="addChannel">Add channel</button>
         </form>
         <!-- v28: test-link row (shown only for the HLS type) + m3u8 finder help -->
         <div class="form-row" id="hlsTestRow" hidden>
-          <button id="hlsTestBtn" class="btn ghost" type="button" data-i18n="testLink">লিংক যাচাই করুন</button>
+          <button id="hlsTestBtn" class="btn ghost" type="button" data-i18n="testLink">Test link</button>
           <span id="hlsTestStatus" class="hint" role="status"></span>
         </div>
         <details class="help-box" id="m3u8Help">
-          <summary data-i18n="m3u8HelpTitle">m3u8 লিংক কীভাবে খুঁজবেন</summary>
+          <summary data-i18n="m3u8HelpTitle">How to find an m3u8 link</summary>
           <ol>
-            <li data-i18n="m3u8Help1">m3u8 লিংক হলো লাইভ স্ট্রিমের ঠিকানা — এটি .m3u8 দিয়ে শেষ হয়।</li>
-            <li data-i18n="m3u8Help2">একটি IPTV/m3u প্লেলিস্ট ফাইল (.m3u বা .m3u8) খুলুন — প্রতিটি চ্যানেলের নামের নিচের লাইনেই তার লিংক থাকে। সেটি কপি করুন।</li>
-            <li data-i18n="m3u8Help3">অথবা Chrome-এ Chrome Web Store থেকে একটি স্ট্রিম-ডিটেক্টর এক্সটেনশন (যেমন HLS Downloader) ইনস্টল করে স্ট্রিমটি চালান — এক্সটেনশনটি .m3u8 ঠিকানাটি দেখাবে, সেটি কপি করুন।</li>
-            <li data-i18n="m3u8Help4">উপরে HLS / IPTV (.m3u8) ধরনটি বেছে কপি করা লিংকটি পেস্ট করুন, তারপর “লিংক যাচাই করুন” চাপুন।</li>
-            <li data-i18n="m3u8Help5">যাচাই সফল হলেই চ্যানেলটি যোগ করুন — ব্যর্থ লিংক চলবে না। শুধু অফিসিয়াল / অনুমোদিত স্ট্রিমের লিংক ব্যবহার করুন।</li>
+            <li data-i18n="m3u8Help1">An m3u8 link is a live stream’s address — it ends in .m3u8.</li>
+            <li data-i18n="m3u8Help2">Open an IPTV/m3u playlist file (.m3u or .m3u8) — the link sits on the line under each channel’s name. Copy it.</li>
+            <li data-i18n="m3u8Help3">Or, in Chrome, install a stream-detector extension (for example HLS Downloader) from the Chrome Web Store, play the stream, and the extension will show you its .m3u8 address — copy it.</li>
+            <li data-i18n="m3u8Help4">Choose the HLS / IPTV (.m3u8) type above, paste the copied link, then tap “Test link”.</li>
+            <li data-i18n="m3u8Help5">Only add the channel if the test succeeds — a failed link will not play. Use only official / authorized stream links.</li>
           </ol>
         </details>
-        <p class="hint" data-i18n="channelHelp">YouTube লাইভ ID পাবেন ভিডিও লিংকের v=… অংশ থেকে (যেমন youtube.com/watch?v=AbCdEfGhIjK — AbCdEfGhIjK অংশটুকু)। m3u8 হলো IPTV/লাইভ স্ট্রিমের ঠিকানা — .m3u8 দিয়ে শেষ হয়। এখানে যোগ করা চ্যানেল শুধু এই ডিভাইসেই সংরক্ষিত হয় — অন্য ভিজিটররা দেখতে পায় না।</p>
+        <p class="hint" data-i18n="channelHelp">Find a YouTube live ID in the v=… part of a video link (e.g. youtube.com/watch?v=AbCdEfGhIjK — the AbCdEfGhIjK part). An m3u8 is an IPTV/live-stream address — it ends in .m3u8. Channels added here are saved on this device only — other visitors do not see them.</p>
         <!-- v29: M3U playlist import (owner tool only, behind the admin PIN) -->
         <div class="playlist-box" id="playlistBox">
-          <h4 data-i18n="plTitle">প্লেলিস্ট থেকে আনুন</h4>
-          <p class="hint" data-i18n="plNote">প্লেলিস্ট থেকে আনা চ্যানেল শুধু এই ডিভাইসেই থাকবে — অন্য ভিজিটররা দেখতে পাবে না।</p>
-          <input id="plUrl" maxlength="2000" data-i18n-ph="plUrlPh" placeholder="প্লেলিস্ট লিংক (.m3u / .m3u8)">
+          <h4 data-i18n="plTitle">Import from playlist</h4>
+          <p class="hint" data-i18n="plNote">Playlist channels stay on this device only — other visitors will not see them.</p>
+          <input id="plUrl" maxlength="2000" data-i18n-ph="plUrlPh" placeholder="Playlist link (.m3u / .m3u8)">
           <!-- v29 presets: the owner's own playlists — tap to load into the
                preview (never auto-imported). 172.31.169.169 is excluded:
                dead/unreachable. bdix.app / link3.net are not playlists. -->
           <div class="pl-presets" id="plPresets">
-            <span class="hint" data-i18n="plPresets">জনপ্রিয় প্লেলিস্ট:</span>
+            <span class="hint" data-i18n="plPresets">Popular playlists:</span>
             <button class="btn ghost pl-preset" type="button" data-url="https://iptv-org.github.io/iptv/index.m3u">IPTV-org · 11,435</button>
             <button class="btn ghost pl-preset" type="button" data-url="https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8">Free-TV · 2,190</button>
-            <button class="btn ghost pl-preset" type="button" data-url="https://nexonic-technologies.github.io/nexonic-iptv/playlists/all.m3u">Nexonic সব · 4,458</button>
-            <button class="btn ghost pl-preset" type="button" data-url="https://nexonic-technologies.github.io/nexonic-iptv/playlists/verified.m3u">Nexonic যাচাইকৃত · 4,398</button>
-            <button class="btn ghost pl-preset" type="button" data-url="https://nexonic-technologies.github.io/nexonic-iptv/playlists/vod/movies.m3u">Nexonic মুভি · 3,378</button>
+            <button class="btn ghost pl-preset" type="button" data-url="https://nexonic-technologies.github.io/nexonic-iptv/playlists/all.m3u">Nexonic All · 4,458</button>
+            <button class="btn ghost pl-preset" type="button" data-url="https://nexonic-technologies.github.io/nexonic-iptv/playlists/verified.m3u">Nexonic Verified · 4,398</button>
+            <button class="btn ghost pl-preset" type="button" data-url="https://nexonic-technologies.github.io/nexonic-iptv/playlists/vod/movies.m3u">Nexonic Movies · 3,378</button>
           </div>
           <div class="form-row">
-            <button id="plFetchBtn" class="btn primary" type="button" data-i18n="plFetch">আনুন</button>
-            <button id="plPasteBtn" class="btn ghost" type="button" data-i18n="plPaste">টেক্সট থেকে আনুন</button>
+            <button id="plFetchBtn" class="btn primary" type="button" data-i18n="plFetch">Import</button>
+            <button id="plPasteBtn" class="btn ghost" type="button" data-i18n="plPaste">Import from text</button>
           </div>
-          <textarea id="plText" rows="4" data-i18n-ph="plTextPh" placeholder="অথবা এখানে M3U টেক্সট পেস্ট করুন…"></textarea>
+          <textarea id="plText" rows="4" data-i18n-ph="plTextPh" placeholder="Or paste M3U text here…"></textarea>
           <div class="form-row">
             <select id="plGroup"></select>
             <span id="plStatus" class="hint" role="status"></span>
           </div>
           <div id="plPreview" class="pl-preview"></div>
           <div class="form-row" id="plActionsRow" hidden>
-            <button id="plImportBtn" class="btn primary" type="button" data-i18n="plImport">বাছাই করা চ্যানেল যোগ করুন</button>
+            <button id="plImportBtn" class="btn primary" type="button" data-i18n="plImport">Add selected channels</button>
             <span id="plCount" class="hint"></span>
           </div>
         </div>
@@ -385,38 +385,38 @@
              custom channel on this device, then one delete button removes
              the dead ones. Built-in channels are never touched. -->
         <div class="playlist-box" id="myCheckBox">
-          <h4 data-i18n="myCheckTitle">আমার চ্যানেল যাচাই করুন</h4>
-          <p class="hint" data-i18n="myCheckNote">আপনার যোগ করা চ্যানেলগুলো একে একে যাচাই করে দেখাবে কোনটা চলে, কোনটা চলে না। শুধু আপনার চ্যানেল যাচাই হবে — সাইটের চ্যানেলগুলোতে হাত দেওয়া হবে না।</p>
+          <h4 data-i18n="myCheckTitle">Check my channels</h4>
+          <p class="hint" data-i18n="myCheckNote">Checks your added channels one by one and shows which ones play and which do not. Only your channels are checked — the site’s channels are untouched.</p>
           <div class="form-row">
-            <button id="myCheckBtn" class="btn primary" type="button" data-i18n="myCheckBtn">সব যাচাই করুন</button>
-            <button id="myCheckStopBtn" class="btn ghost" type="button" data-i18n="myCheckStop" hidden>থামান</button>
+            <button id="myCheckBtn" class="btn primary" type="button" data-i18n="myCheckBtn">Check all</button>
+            <button id="myCheckStopBtn" class="btn ghost" type="button" data-i18n="myCheckStop" hidden>Stop</button>
             <span id="myCheckStatus" class="hint" role="status"></span>
           </div>
           <div id="myCheckResults" class="pl-preview" hidden></div>
           <div class="form-row" id="myDelDeadRow" hidden>
-            <button id="myDelDeadBtn" class="btn danger" type="button" data-i18n="myDelDead">চলে না এমন সব ডিলিট করুন</button>
+            <button id="myDelDeadBtn" class="btn danger" type="button" data-i18n="myDelDead">Delete all that do not play</button>
           </div>
           <div class="form-row">
-            <button id="myDelAllBtn" class="btn danger" type="button" data-i18n="myDelAll">আমার সব চ্যানেল ডিলিট করুন</button>
+            <button id="myDelAllBtn" class="btn danger" type="button" data-i18n="myDelAll">Delete ALL my channels</button>
           </div>
-          <p class="hint" data-i18n="myCheckLimit">YouTube যাচাই: ভিডিওটি আছে কি না আর চালু হয় কি না দেখা হয় — লাইভ কি না তা যাচাই করা যায় না (API key ছাড়া)। HLS যাচাই: স্ট্রিমের প্লেলিস্ট লোড হয় কি না দেখা হয়। যাচাই হয়নি এমন চ্যানেল ডিলিট হয় না — সেগুলো রেখে দেওয়া হয়।</p>
+          <p class="hint" data-i18n="myCheckLimit">YouTube check: it verifies the video exists and starts playing — whether it is live right now cannot be checked without an API key. HLS check: it verifies the stream playlist loads. Channels that could not be verified are never deleted — they are kept.</p>
           <!-- v34 export: the owner can send their channel list to Muse so
                Muse can check each one — the channels themselves stay on
                this phone; the file carries names + links only. -->
-          <h4 data-i18n="myExportTitle">আমার চ্যানেল এক্সপোর্ট করুন</h4>
+          <h4 data-i18n="myExportTitle">Export my channels</h4>
           <div class="form-row">
-            <button id="myExportBtn" class="btn ghost" type="button" data-i18n="myExportBtn">এক্সপোর্ট করুন (JSON)</button>
+            <button id="myExportBtn" class="btn ghost" type="button" data-i18n="myExportBtn">Export (JSON)</button>
             <span id="myExportStatus" class="hint" role="status"></span>
           </div>
-          <p class="hint" data-i18n="myExportNote">এই ফাইলটি শুধু যাচাইয়ের জন্য — আপনার চ্যানেলগুলো এই ফোনেই থাকবে, ফাইলে শুধু তাদের নাম ও লিংক যাবে। ফাইলটি আমাকে (Muse) পাঠালে আমি প্রতিটি চ্যানেল যাচাই করে বলবো কোনগুলো চলে না — তারপর আপনি "চলে না এমন সব ডিলিট করুন" চাপলেই সেগুলো মুছে যাবে। প্লেলিস্ট থেকে আনা চ্যানেল পাবলিক সাইটে দেওয়া যায় না — সেগুলোর বেশিরভাগই অনুমোদনহীন কপি; পাবলিক সাইটে শুধু অফিসিয়াল / অনুমোদিত স্ট্রিম থাকে।</p>
+          <p class="hint" data-i18n="myExportNote">This file is for checking only — your channels stay on this phone; the file carries only their names and links. Send the file to me (Muse) and I will check every channel and tell you which ones do not play — then tap "Delete all that do not play" and they are gone. Playlist channels cannot be made public — most are unauthorized copies; the public site carries only official / authorized streams.</p>
         </div>
         <div id="customChannelList" class="admin-list"></div>
       </div>
       <div id="adminSecurity" class="admin-pane" hidden>
-        <button id="pinChangeBtn" class="btn ghost" type="button" data-i18n="changePin">PIN পরিবর্তন</button>
-        <button id="adminLockBtn" class="btn ghost" type="button" data-i18n="lockNow">এখনই লক করুন</button>
-        <button id="wipeBtn" class="btn danger" type="button" data-i18n="wipeData">সব লোকাল ডেটা মুছুন</button>
-        <p class="hint" data-i18n="securityNote">PIN শুধু PBKDF2 হ্যাশ হিসেবে সংরক্ষিত হয়। ভুল PIN ৫ বার দিলে অ্যাডমিন ১৫ মিনিট লক থাকে। ৩০ মিনিট নিষ্ক্রিয় থাকলে সেশন নিজে থেকে লক হয়।</p>
+        <button id="pinChangeBtn" class="btn ghost" type="button" data-i18n="changePin">Change PIN</button>
+        <button id="adminLockBtn" class="btn ghost" type="button" data-i18n="lockNow">Lock now</button>
+        <button id="wipeBtn" class="btn danger" type="button" data-i18n="wipeData">Erase all local data</button>
+        <p class="hint" data-i18n="securityNote">The PIN is stored only as a PBKDF2 hash. 5 wrong attempts lock admin for 15 minutes. The session auto-locks after 30 minutes idle.</p>
       </div>
     </div>
   </div>
@@ -426,7 +426,7 @@
 <div class="player-dl" id="playerDl" hidden>
   <div class="dl-info"><span id="dlLabel"></span><span id="dlPct">0%</span></div>
   <progress id="dlBar" max="100" value="0"></progress>
-  <button id="dlCancel" class="btn ghost" type="button" data-i18n="cancel">বাতিল</button>
+  <button id="dlCancel" class="btn ghost" type="button" data-i18n="cancel">Cancel</button>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <noscript><p style="padding:2rem;text-align:center">সিনেমা ঝুলি needs JavaScript enabled.</p></noscript>

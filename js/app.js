@@ -1091,7 +1091,7 @@ function renderCollections() {
     const n = lib.filter(it => it.kind === kind && (c.key === 'lang' ? it.language === c.value : it.industry === c.value)).length;
     if (!n) continue;
     shown++;
-    const b = h('button', { type: 'button', class: 'collection' });
+    const b = h('button', { type: 'button', class: 'collection' + (c.kind === 'series' ? ' collection-series' : '') }); /* v134: series collections get the full-width marquee tile */
     b.append(h('span', { class: 'c-emoji', text: c.emoji }));
     /* v132: a named collection (Turkish Series) shows its own name —
        English name, or the Bengali name when the site language is Bengali.
@@ -2075,7 +2075,7 @@ function liveCardEl(ch) {
   card.append(poster);
   const body = h('div', { class: 'card-body' });
   body.append(h('p', { class: 'card-name', text: ch.name }));
-  body.append(h('p', { class: 'card-sub', text: ch.nameBn + ' · ' + t(ch.cat === 'bd' ? 'catBd' : ch.cat === 'pk' ? 'catPk' : ch.cat === 'in' ? 'catIn' : ch.cat === 'intl' ? 'catIntl' : ch.cat === 'ent' ? 'catEnt' : ch.cat === 'music' ? 'catMusic' : ch.cat === 'kids' ? 'catKids' : 'catRel') }));
+  body.append(h('p', { class: 'card-sub', text: (S.settings.lang === 'bn' && ch.nameBn ? ch.nameBn + ' · ' : '') + t(ch.cat === 'bd' ? 'catBd' : ch.cat === 'pk' ? 'catPk' : ch.cat === 'in' ? 'catIn' : ch.cat === 'intl' ? 'catIntl' : ch.cat === 'ent' ? 'catEnt' : ch.cat === 'music' ? 'catMusic' : ch.cat === 'kids' ? 'catKids' : 'catRel') })); /* v134: Bengali channel name only in Bengali mode — English mode shows just the category */
   if (ch.custom) body.append(h('span', { class: 'mine-badge', text: t('chMine') }));
   card.append(body);
   return card;
@@ -2156,7 +2156,7 @@ function renderLiveLinkouts() {
     a.append(poster);
     const body = h('div', { class: 'card-body' });
     body.append(h('p', { class: 'card-name', text: lo.name }));
-    body.append(h('p', { class: 'card-sub', text: lo.nameBn + ' · ' + t('catBd') }));
+    body.append(h('p', { class: 'card-sub', text: (S.settings.lang === 'bn' && lo.nameBn ? lo.nameBn + ' · ' : '') + t('catBd') })); /* v134: Bengali name only in Bengali mode */
     a.append(body);
     wrap.append(a);
   }

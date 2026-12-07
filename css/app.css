@@ -482,13 +482,31 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .show-all:hover{border-color:var(--gold-line-strong);color:var(--accent)}
 .card-strip{position:absolute;left:0;right:0;bottom:0;padding:.95rem .55rem .3rem;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#f0ead6;font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 .continue-badge{bottom:1.65rem}
-.collections{display:grid;gap:.6rem}
-.collection{display:flex;align-items:center;gap:.8rem;width:100%;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:.8rem 1rem;cursor:pointer;transition:.15s}
-.collection:hover{border-color:var(--gold-line-strong);transform:translateY(-1px)}
-.collection .c-emoji{font-size:1.35rem;line-height:1}
-.collection .c-name{font-weight:800;font-size:1rem}
-.collection .c-count{margin-left:auto;color:var(--muted);font-size:.85rem;font-weight:700;white-space:nowrap}
-.collection .c-go{color:var(--accent);font-size:1.15rem;font-weight:800;line-height:1}
+/* v134 (user): Collections as a gilt-marquee tile grid — MovieLinkBD's grid
+   STRUCTURE (several columns of big tappable category tiles) in Cinema Jhuli's
+   OWN unique style: gilt-framed plaques with a marquee light bar, warm gold
+   glow and serif names. NOT red buttons, NOT a Netflix row, NOT any OTT grid.
+   3 columns on phone; the series collection is a full-width marquee tile. */
+.collections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.collection{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;min-height:5.6rem;width:100%;padding:.9rem .35rem .75rem;text-align:center;cursor:pointer;
+  background:radial-gradient(130% 100% at 50% 0%,rgba(212,175,55,.16),rgba(212,175,55,0) 62%),var(--surface);
+  border:1px solid var(--gold-line-strong);border-radius:var(--radius);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.55),inset 0 0 0 2px rgba(212,175,55,.13),0 6px 18px rgba(0,0,0,.35);
+  transition:.15s}
+.collection::before{content:'';position:absolute;top:0;left:14%;right:14%;height:2px;background:var(--gradient);border-radius:0 0 4px 4px}
+.collection:hover{border-color:var(--accent);transform:translateY(-1px)}
+.collection:active{transform:translateY(0)}
+.collection .c-emoji{font-size:1.4rem;line-height:1}
+.collection .c-name{font-family:var(--font-display);font-weight:700;font-size:.82rem;line-height:1.25;letter-spacing:.02em;color:#f2e9cf}
+.collection .c-count{font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
+.collection .c-go{display:none}
+.collection-series{grid-column:1/-1;flex-direction:row;justify-content:flex-start;gap:.8rem;min-height:3.5rem;padding:.7rem 1rem;text-align:left}
+.collection-series::before{left:0;right:0}
+.collection-series .c-emoji{font-size:1.5rem}
+.collection-series .c-name{font-size:1rem}
+.collection-series .c-count{margin-left:auto;font-size:.72rem}
 @media (min-width:1024px){
-  .collections{grid-template-columns:1fr 1fr}
+  .collections{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .collection{min-height:6.2rem}
+  .collection .c-name{font-size:.95rem}
 }
