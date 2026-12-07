@@ -43,9 +43,8 @@
   <button class="tab active" data-tab="home" type="button" data-i18n="home">হোম</button>
   <button class="tab" data-tab="movies" type="button" data-i18n="movies">মুভি</button>
   <button class="tab" data-tab="series" type="button" data-i18n="series">সিরিজ</button>
+  <button class="tab" data-tab="natok" type="button" data-i18n="natok">নাটক</button>
   <button class="tab" data-tab="other" type="button" data-i18n="other">অন্যান্য</button>
-  <button class="tab" data-tab="discover" type="button" data-i18n="discover">ডিসকভার</button>
-  <button class="tab" data-tab="archive" type="button" data-i18n="archive">আর্কাইভ</button>
   <button class="tab" data-tab="livetv" type="button" data-i18n="livetv">📺 লাইভ টিভি</button>
   <button class="tab" data-tab="watchlist" type="button" data-i18n="watchlist">ওয়াচলিস্ট</button>
   <button class="tab" data-tab="history" type="button" data-i18n="history">হিস্টরি</button>
@@ -119,16 +118,6 @@
     <div class="grid" id="grid"></div>
     <p class="empty" id="gridEmpty" hidden data-i18n="emptyLibrary">এখনো কোনো টাইটেল নেই — রিপো যোগ করলে মুভি আসবে।</p>
     <div class="load-more-wrap"><button id="loadMore" class="btn ghost" type="button" data-i18n="loadMore">আরও লোড করুন</button></div>
-  </section>
-
-  <section id="discoverSec" class="discover-sec" hidden>
-    <h2 class="row-title" data-i18n="discover">ডিসকভার</h2>
-    <div id="tmdbState" class="notice"></div>
-    <div class="tmdb-key-row" id="tmdbKeyRow">
-      <input id="tmdbKey" type="password" autocomplete="off" data-i18n-ph="tmdbKeyPh" placeholder="TMDb API key (optional)">
-      <button id="tmdbConnect" class="btn primary" type="button" data-i18n="connect">যুক্ত করুন</button>
-    </div>
-    <div class="row" id="tmdbRow"></div>
   </section>
 
   <section id="providersSec" class="providers-sec">
@@ -303,7 +292,7 @@
       <div id="adminTitles" class="admin-pane">
         <form id="titleForm" class="form-grid">
           <input id="tfName" required maxlength="200" data-i18n-ph="fName" placeholder="নাম *">
-          <select id="tfKind"><option value="movie">Movie</option><option value="series">Series</option><option value="other">Other</option></select>
+          <select id="tfKind"><option value="movie">Movie</option><option value="series">Series</option><option value="natok">Natok</option><option value="other">Other</option></select>
           <input id="tfGenre" maxlength="60" data-i18n-ph="fGenre" placeholder="জনরা">
           <input id="tfYear" type="number" min="1900" max="2100" data-i18n-ph="fYear" placeholder="সাল">
           <input id="tfLang" maxlength="40" data-i18n-ph="fLang" placeholder="ভাষা">

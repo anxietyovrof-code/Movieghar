@@ -274,7 +274,17 @@ textarea#jsonImport{width:100%;min-height:110px;font-family:ui-monospace,monospa
 /* Player */
 .player-modal{align-items:stretch;flex-direction:column;background:#000}
 .player-modal .modal-backdrop{display:none}
-.player-wrap{position:relative;flex:1 1 auto;min-height:0;width:100%;background:#000;overflow:hidden}
+/* v116: YouTube's own top controls (volume / CC / Settings gear) sit at
+   the top-right of the YouTube iframe, directly under this site's
+   player top bar — the bar used to cover them (and the v115 fullscreen
+   button sat on the Settings gear), so they were visible but not
+   tappable. The iframe now starts BELOW the bar (see loadYt): its top
+   offset is this variable, sized to the bar's tallest form (Live TV
+   channel buttons are 2.8rem + 1.4rem padding = 4.2rem; 4.6rem at
+   >=1600px where buttons grow to 3.2rem). The video itself is
+   width-limited (16:9 letterboxed), so the offset only eats black
+   letterbox space, never video. */
+.player-wrap{position:relative;flex:1 1 auto;min-height:0;width:100%;background:#000;overflow:hidden;--player-top-h:4.2rem}
 /* Fullscreen landscape (v115): the wrap fills the screen when
    fullscreened; the video/iframe already fill the wrap. Gold active
    state marks the fullscreen buttons while fullscreen is on. */
@@ -365,6 +375,7 @@ textarea#jsonImport{width:100%;min-height:110px;font-family:ui-monospace,monospa
   .hero-body{padding:3.5rem 3.2rem 4.5rem}
   .modal-card{max-width:880px}
   .player-top .icon-btn{min-width:3.2rem;height:3.2rem}
+  .player-wrap{--player-top-h:4.6rem} /* v116: taller top bar — see .player-wrap note */
   .player-title{font-size:1.15rem}
   .player-controls{padding:.9rem 1.2rem 1.1rem}
   .ctrl-row{gap:.6rem}
