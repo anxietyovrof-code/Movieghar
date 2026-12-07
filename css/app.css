@@ -359,6 +359,12 @@ textarea#jsonImport{width:100%;min-height:110px;font-family:ui-monospace,monospa
   .brand-sub{display:none}
   .pill-btn span{display:none}
   .pill-btn{padding:.5rem .6rem}
+  /* v149 (user): search bar full-width on phones — in the single top row
+     the brand + Settings/Admin buttons squeezed it to ~120px, so typed
+     text was cut off. Search now takes its own row, edge to edge, so a
+     full query stays visible while typing. */
+  .topbar{flex-wrap:wrap}
+  .search-wrap{order:3;flex:1 1 100%;max-width:none;margin:0}
   .hero{min-height:360px}
   .hero-body{padding:2rem 1.3rem 3.6rem}
   .hero::after{inset:10px}
