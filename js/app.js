@@ -978,9 +978,26 @@ function renderContinue() {
   row.textContent = '';
   for (const it of items.slice(0, 12)) row.append(cardEl(it));
 }
+/* Trending (2026-12-07, user): newest additions only — entries added in the
+   last 2 days (addedDate today or yesterday), newest first, rolling forever.
+   addedDate is stamped by the movie hunt on every new title (YYYY-MM-DD).
+   (Named addedDate, not addedAt: addedAt already means a numeric
+   Date.now() timestamp on user uploads, used by the 'newest' sort.)
+   Feed order breaks ties (later in the feed = newer). If the window is ever
+   empty (no hunt ran for 2 days), fall back to the newest 20 by feed order
+   so Trending is never empty. */
 function renderTrending() {
   const row = $('#trendingRow'); row.textContent = '';
-  const items = visibleLibrary().slice().sort((a, b) => (b.rating || 0) - (a.rating || 0)).slice(0, 14);
+  const lib = visibleLibrary();
+  const fmt = dt => dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+  const now = new Date();
+  const todayStr = fmt(now);
+  const y = new Date(now); y.setDate(y.getDate() - 1);
+  const yestStr = fmt(y);
+  const idx = new Map(lib.map((it, i) => [it, i]));
+  let items = lib.filter(it => it.addedDate === todayStr || it.addedDate === yestStr)
+    .sort((a, b) => (b.addedDate || '').localeCompare(a.addedDate || '') || (idx.get(b) - idx.get(a)));
+  if (!items.length) items = lib.slice(-20).reverse();
   for (const it of items) row.append(cardEl(it));
 }
 /* v75 (2026-12-06): the Industry + Language filter options are DATA values
@@ -1093,7 +1110,11 @@ function renderArchiveGrid() {
 const LIVE_CHANNELS = [
   { name: 'Jamuna TV', nameBn: 'যমুনা টিভি', cat: 'bd', youtubeId: '0-rwSA4wMp4', liveChannel: 'UCN6sm8iHiPd0cnoUardDAnw' },
   { name: 'Somoy TV', nameBn: 'সময় টিভি', cat: 'bd', youtubeId: 'bqRBvWSkWsA', liveChannel: 'UCxHoBXkY88Tb8z1Ssj6CWsQ' },
-  { name: 'Ekattor TV', nameBn: 'একাত্তর টিভি', cat: 'bd', youtubeId: '61AzOPSbhJg', liveChannel: 'UCtqvtAVmad5zywaziN6CbfA' },
+  // v107: ID refreshed 2026-12-07 13:00 sweep — old 61AzOPSbhJg ended
+  // 2026-12-07T03:09:09Z; new _6Xi56ZKYks verified: oEmbed author
+  // "Ekattor TV", isLive:true, play OK, started 2026-12-07T06:50:53Z,
+  // max 720p, embedding allowed, title "LIVE: EKATTOR TV LIVE".
+  { name: 'Ekattor TV', nameBn: 'একাত্তর টিভি', cat: 'bd', youtubeId: '_6Xi56ZKYks', liveChannel: 'UCtqvtAVmad5zywaziN6CbfA' },
   { name: 'Channel 24', nameBn: 'চ্যানেল ২৪', cat: 'bd', youtubeId: 'WMlDSbd6uB0', liveChannel: 'UCHLqIOMPk20w-6cFgkA90jw' },
   { name: 'Independent TV', nameBn: 'ইনডিপেনডেন্ট টিভি', cat: 'bd', youtubeId: '-GpTbaAbX5w', liveChannel: 'UCATUkaOHwO9EP_W87zCiPbA' },
   // v42: ID refreshed 2026-12-05 16:19 sweep — old 5dAD8uAyqdE dead since
@@ -1575,7 +1596,11 @@ const LIVE_CHANNELS = [
   // 2026-12-07T06:24:13Z; new rF-JTH3LiDM verified: oEmbed author
   // "Zee Business", isLive:true, play OK, started 2026-12-07T06:30:10Z,
   // max 1080p, embedding allowed. Re-verified still live 12:45 sweep.
-  { name: 'Zee Business', nameBn: 'জি বিজনেস', cat: 'in', youtubeId: 'rF-JTH3LiDM', liveChannel: 'UCkXopQ3ubd-rnXnStZqCl2w' },
+  // v107: ID refreshed 2026-12-07 13:00 sweep — old rF-JTH3LiDM ended
+  // 2026-12-07T06:57:45Z (27-min segment); new _7X58HFgmG0 verified:
+  // oEmbed author "Zee Business", isLive:true, play OK, started
+  // 2026-12-07T07:00:46Z, max 720p, embedding allowed.
+  { name: 'Zee Business', nameBn: 'জি বিজনেস', cat: 'in', youtubeId: '_7X58HFgmG0', liveChannel: 'UCkXopQ3ubd-rnXnStZqCl2w' },
   // v59: News Nation — verified 2026-12-06 07:45 sweep: oEmbed author
   // "News Nation", isLiveNow:true, play OK, title "RJD Cross Voting
   // Row Updates: Lalu Yadav Family…", one unbroken run since
@@ -1624,7 +1649,12 @@ const LIVE_CHANNELS = [
   // new Y4_jLKAwNi8 verified: oEmbed author "TV9 Bharatvarsh",
   // isLive:true, play OK, started 2026-12-07T03:02:06Z, max 1080p,
   // embedding allowed.
-  { name: 'TV9 Bharatvarsh', nameBn: 'টিভি৯ ভারতবর্ষ', cat: 'in', youtubeId: 'Y4_jLKAwNi8', liveChannel: 'UCOutOIcn_oho8pyVN3Ng-Pg' },
+  // v107: ID refreshed 2026-12-07 13:00 sweep — old Y4_jLKAwNi8 went
+  // oEmbed 403 again (TV9 privates old lives; watch page login-walled);
+  // new 9HteYGwWbPY verified: oEmbed author "TV9 Bharatvarsh",
+  // isLive:true, play OK, started 2026-12-07T06:51:41Z, max 720p,
+  // embedding allowed.
+  { name: 'TV9 Bharatvarsh', nameBn: 'টিভি৯ ভারতবর্ষ', cat: 'in', youtubeId: '9HteYGwWbPY', liveChannel: 'UCOutOIcn_oho8pyVN3Ng-Pg' },
   // v53: TV9 Bangla + ABP Ananda — verified 2026-12-05 22:00 sweep
   // (re-verified from 21:45 queue): TV9 oEmbed "TV9 Bangla", 1080p,
   // unbroken since 2025-08-14; ABP oEmbed "ABP ANANDA", 1080p,
