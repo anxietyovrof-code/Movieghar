@@ -1340,7 +1340,11 @@ const LIVE_CHANNELS = [
   // 2026-12-06T11:22:48Z; new sPt0Eehxh5s verified: oEmbed author
   // "Aaj Tak", isLiveNow:true, play OK, started 2026-12-06T12:46:38Z,
   // max 720p, embedding allowed.
-  { name: 'Aaj Tak', nameBn: 'আজ তক', cat: 'in', youtubeId: 'GKKzSt3qNf8', liveChannel: 'UCt4t-jeY85JegMlZ-E5UWtA' },
+  // v106: ID refreshed 2026-12-07 12:30 sweep — old GKKzSt3qNf8 ended
+  // 2026-12-07T06:34:14Z; new g-_YeujpQmA verified: oEmbed author
+  // "Aaj Tak", isLive:true, play OK, started 2026-12-07T06:40:06Z,
+  // max 1080p, embedding allowed. Re-verified still live 12:45 sweep.
+  { name: 'Aaj Tak', nameBn: 'আজ তক', cat: 'in', youtubeId: 'g-_YeujpQmA', liveChannel: 'UCt4t-jeY85JegMlZ-E5UWtA' },
   { name: 'Al Jazeera English', nameBn: 'আল জাজিরা ইংলিশ', cat: 'intl', youtubeId: 'gCNeDWCI0vo', liveChannel: 'UCNye-wNBqNL5ZzHSJj3l8Bg' },
   { name: 'DW News', nameBn: 'ডিডব্লিউ নিউজ', cat: 'intl', youtubeId: 'LuKwFajn37U', liveChannel: 'UCknLrEdhRCp1aegoMqRaCZg' },
   { name: 'TRT World', nameBn: 'টিআরটি ওয়ার্ল্ড', cat: 'intl', youtubeId: 'inJSphFFhaw', liveChannel: 'UC7fWeaHhqgM4Ry-RMpM2YYw' },
@@ -1550,7 +1554,11 @@ const LIVE_CHANNELS = [
   { name: 'News18 India', nameBn: 'নিউজ১৮ ইন্ডিয়া', cat: 'in', youtubeId: 'fpHE51JJjJ8', liveChannel: 'UCPP3etACgdUWvizcES1dJ8Q' },
   { name: 'Mirror Now', nameBn: 'মিরর নাউ', cat: 'in', youtubeId: 'HwaF2IOfAZY', liveChannel: 'UCWCEYVwSqr7Epo6sSCfUgiw' },
   // v91: ID refreshed 2026-12-06 21:00 sweep — old BcInLZtIFCg ended 2026-12-06T13:55:21Z; new verified live, started 13:55:51Z, 720p; new x3bsnakLRuo verified: oEmbed official author + isLive:true + play OK + embedding allowed.
-  { name: 'Zee Business', nameBn: 'জি বিজনেস', cat: 'in', youtubeId: 'EkRbtxaeCss', liveChannel: 'UCkXopQ3ubd-rnXnStZqCl2w' },
+  // v106: ID refreshed 2026-12-07 12:30 sweep — old EkRbtxaeCss ended
+  // 2026-12-07T06:24:13Z; new rF-JTH3LiDM verified: oEmbed author
+  // "Zee Business", isLive:true, play OK, started 2026-12-07T06:30:10Z,
+  // max 1080p, embedding allowed. Re-verified still live 12:45 sweep.
+  { name: 'Zee Business', nameBn: 'জি বিজনেস', cat: 'in', youtubeId: 'rF-JTH3LiDM', liveChannel: 'UCkXopQ3ubd-rnXnStZqCl2w' },
   // v59: News Nation — verified 2026-12-06 07:45 sweep: oEmbed author
   // "News Nation", isLiveNow:true, play OK, title "RJD Cross Voting
   // Row Updates: Lalu Yadav Family…", one unbroken run since
