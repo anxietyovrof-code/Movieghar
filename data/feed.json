@@ -1081,7 +1081,8 @@
     "providerName": "Boom Films (Official)",
     "videoUrl": "",
     "year": 2026,
-    "youtubeId": "mvHheGp216g"
+    "youtubeId": "mvHheGp216g",
+    "totalEpisodes": 134
   },
   {
     "country": "বাংলাদেশ",
@@ -5017,7 +5018,7 @@
     "country": "ভারত",
     "description": "Bongo Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
     "genre": "Action",
-    "industry": "টালিউড",
+    "industry": "তামিল",
     "kind": "movie",
     "language": "বাংলা ডাবড",
     "name": "Solid Politics",
@@ -5031,7 +5032,7 @@
     "country": "ভারত",
     "description": "Bongo Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
     "genre": "Thriller",
-    "industry": "টালিউড",
+    "industry": "তামিল",
     "kind": "movie",
     "language": "বাংলা ডাবড",
     "name": "Highway Janbazi",
@@ -9585,7 +9586,8 @@
     "videoUrl": "",
     "year": 2021,
     "youtubeId": "u2NkS7ymTK4",
-    "addedDate": "2026-12-07"
+    "addedDate": "2026-12-07",
+    "totalEpisodes": 71
   },
   {
     "country": "বাংলাদেশ",
@@ -9662,7 +9664,8 @@
     "videoUrl": "",
     "year": 2021,
     "youtubeId": "ZzhRiZYs28I",
-    "addedDate": "2026-12-07"
+    "addedDate": "2026-12-07",
+    "totalEpisodes": 48
   },
   {
     "country": "বাংলাদেশ",
@@ -9739,7 +9742,8 @@
     "videoUrl": "",
     "year": 2020,
     "youtubeId": "gdVQ0V1KSF0",
-    "addedDate": "2026-12-07"
+    "addedDate": "2026-12-07",
+    "totalEpisodes": 57
   },
   {
     "country": "বাংলাদেশ",
@@ -9786,7 +9790,8 @@
     "videoUrl": "",
     "year": 2022,
     "youtubeId": "h2RheE0U6DY",
-    "addedDate": "2026-12-07"
+    "addedDate": "2026-12-07",
+    "totalEpisodes": 27
   },
   {
     "country": "ভারত",
@@ -10009,7 +10014,8 @@
     "videoUrl": "",
     "year": 2011,
     "youtubeId": "rnCQo6bN1ow",
-    "addedDate": "2026-12-07"
+    "addedDate": "2026-12-07",
+    "totalEpisodes": 309
   },
   {
     "country": "তুরস্ক",
@@ -10086,7 +10092,8 @@
     "videoUrl": "",
     "year": 2015,
     "youtubeId": "iyM5C__e_R4",
-    "addedDate": "2026-12-07"
+    "addedDate": "2026-12-07",
+    "totalEpisodes": 167
   },
   {
     "addedDate": "2026-12-07",
@@ -10178,7 +10185,8 @@
     "videoUrl": "",
     "year": 2026,
     "youtubeId": "CZ_OpKsIQBo",
-    "addedDate": "2026-12-07"
+    "addedDate": "2026-12-07",
+    "totalEpisodes": 69
   },
   {
     "country": "বাংলাদেশ",
@@ -10255,7 +10263,8 @@
     "videoUrl": "",
     "year": 2025,
     "youtubeId": "GuaiwHSHLyI",
-    "addedDate": "2026-12-07"
+    "addedDate": "2026-12-07",
+    "totalEpisodes": 311
   },
   {
     "country": "বাংলাদেশ",
@@ -10332,7 +10341,8 @@
     "videoUrl": "",
     "year": 2026,
     "youtubeId": "aLXd8XCxeUM",
-    "addedDate": "2026-12-07"
+    "addedDate": "2026-12-07",
+    "totalEpisodes": 166
   },
   {
     "country": "বাংলাদেশ",
@@ -10409,6 +10419,7 @@
     "videoUrl": "",
     "year": 2025,
     "youtubeId": "NG_JrVYsP28",
-    "addedDate": "2026-12-07"
+    "addedDate": "2026-12-07",
+    "totalEpisodes": 373
   }
 ]
