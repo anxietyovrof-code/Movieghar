@@ -1395,7 +1395,11 @@ const LIVE_CHANNELS = [
   // 2026-12-06T08:12:21Z; new SqKCQGYp1K8 verified: oEmbed author
   // "mytv Bangladesh", isLiveNow:true, play OK, started
   // 2026-12-06T14:19:05Z, max 720p (up from 480p), embedding allowed.
-  { name: 'My TV', nameBn: 'মাই টিভি', cat: 'bd', youtubeId: 'SqKCQGYp1K8', liveChannel: 'UC9zgYOQB6zkleAQjW53DLeQ' },
+  // v126: ID refreshed 2026-12-07 20:30 sweep — old SqKCQGYp1K8 ended
+  // 2026-12-06T15:27:18Z ("50 Minutes | Mytv News"); new 163G1lDUgCU
+  // verified: oEmbed author "mytv Bangladesh", isLive:true, play OK,
+  // started 2026-12-07T14:13:21Z ("Mytv Songlap"), embedding allowed.
+  { name: 'My TV', nameBn: 'মাই টিভি', cat: 'bd', youtubeId: '163G1lDUgCU', liveChannel: 'UC9zgYOQB6zkleAQjW53DLeQ' },
   // v85: ID refreshed 2026-12-06 20:00 sweep — old lk7hc_WSKNI rotated
   // out; new 6yC3Kqxy6qc verified: oEmbed author "Asian Television",
   // isLiveNow:true, play OK, started 2026-12-06T13:59:55Z, max 480p,
