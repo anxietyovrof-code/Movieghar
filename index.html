@@ -113,6 +113,7 @@
   <section class="grid-sec">
     <div class="row-head">
       <h2 class="row-title" id="gridTitle" data-i18n="allTitles">All titles</h2>
+      <button class="clear-history-btn" id="clearHistoryBtn" type="button" data-i18n="clearHistory" style="display:none">Clear History</button>
       <button class="show-all" id="gridShowAll" type="button" data-i18n="showAll">Show All</button>
     </div>
     <p class="hint" id="liveTvNote" hidden data-i18n="liveTvNote">Official YouTube live streams of the channels.</p>
@@ -258,6 +259,20 @@
     <div class="detail-actions">
       <button id="adultGateYes" class="btn primary" type="button" data-i18n="adultGateYes">Yes, I am 18+</button>
       <button id="adultGateNo" class="btn ghost" type="button" data-i18n="adultGateNo">No, take me back</button>
+    </div>
+  </div>
+</div>
+
+<!-- Clear History confirm modal (v139) -->
+<div class="modal" id="clearHistoryModal" hidden role="dialog" aria-modal="true" aria-labelledby="clearHistoryTitle">
+  <div class="modal-backdrop" data-close="clearHistoryModal"></div>
+  <div class="modal-card">
+    <button class="icon-btn close-x" type="button" data-close="clearHistoryModal" aria-label="Close">✕</button>
+    <h2 id="clearHistoryTitle" data-i18n="clearHistory">Clear History</h2>
+    <p data-i18n="clearHistoryConfirm">Clear all history?</p>
+    <div class="detail-actions">
+      <button id="clearHistoryOk" class="btn danger" type="button" data-i18n="clear">Clear</button>
+      <button id="clearHistoryCancel" class="btn ghost" type="button" data-i18n="cancel">Cancel</button>
     </div>
   </div>
 </div>

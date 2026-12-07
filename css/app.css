@@ -204,6 +204,7 @@ a{color:var(--accent-2)}
 .card-sub{color:var(--muted);font-size:.78rem;letter-spacing:.015em;margin:.2rem 0 0}
 .card-actions{position:absolute;top:2.4rem;right:.45rem;display:flex;flex-direction:column;gap:.35rem}
 .card-actions .icon-btn{width:2rem;height:2rem;font-size:.85rem;background:rgba(0,0,0,.7)}
+.card-actions .icon-btn.hist-del{color:var(--danger)} /* v139: per-item history delete × */
 .empty{text-align:center;color:var(--muted);padding:2.4rem 0}
 .empty::before{content:"✦";display:flex;align-items:center;justify-content:center;width:84px;height:84px;margin:0 auto 1.1rem;border-radius:50%;border:1px solid var(--gold-line-strong);color:var(--accent);font-size:1.5rem}
 .load-more-wrap{text-align:center;padding:1rem 0 2rem}
@@ -490,6 +491,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .show-all{flex:0 0 auto;background:var(--surface-2);border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:.32rem .85rem;font-size:.8rem;font-weight:700;cursor:pointer;white-space:nowrap;transition:transform .15s,background-color .15s,border-color .15s,color .15s} /* v137: was transition:.15s (all properties) */
 .show-all::after{content:' ›'}
 .show-all:hover{border-color:var(--gold-line-strong);color:var(--accent)}
+/* v139: Clear History pill — danger-tinted, no chevron (unlike .show-all). */
+.clear-history-btn{flex:0 0 auto;background:rgba(255,90,110,.12);border:1px solid rgba(255,90,110,.4);color:var(--danger);border-radius:999px;padding:.32rem .85rem;font-size:.8rem;font-weight:700;cursor:pointer;white-space:nowrap;transition:transform .15s,background-color .15s,border-color .15s}
+.clear-history-btn:hover{border-color:var(--danger);background:rgba(255,90,110,.2)}
+.clear-history-btn:active{transform:scale(.96)}
 .card-strip{position:absolute;left:0;right:0;bottom:0;padding:.95rem .55rem .3rem;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#f0ead6;font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 .continue-badge{bottom:1.65rem}
 /* v134 (user): Collections as a gilt-marquee tile grid — MovieLinkBD's grid
