@@ -1221,7 +1221,12 @@ const LIVE_CHANNELS = [
   // max 1080p, embedding allowed.
   { name: 'DBC News', nameBn: 'ডিবিসি নিউজ', cat: 'bd', youtubeId: 'YNHSLCZCrJc', liveChannel: 'UCUvXoiDEKI8VZJrr58g4VAw' },
   { name: 'ATN News', nameBn: 'এটিএন নিউজ', cat: 'bd', youtubeId: '5r1dyMd9XFE', liveChannel: 'UC9Rgo0CrNyd7OWliLekqqGA' },
-  { name: 'News24', nameBn: 'নিউজ ২৪', cat: 'bd', youtubeId: 'Cd9UTKYlTjY', liveChannel: 'UCb2O5Uo4a26CdTE7_2QA-jA' },
+  // v114: ID refreshed 2026-12-07 17:45 sweep — old Cd9UTKYlTjY ended
+  // 2026-12-07T08:58:21Z; new l5jkgXKKFns verified strict (x3 checks
+  // 17:15/17:30/17:45): oEmbed author "NEWS24 LIVE", isLive:true, play
+  // OK, started 2026-12-07T09:00:04Z, max 1080p, embedding allowed,
+  // title "NEWS24 সরাসরি সম্প্রচার | ... | 24/7 নিউজ স্ট্রিমিং".
+  { name: 'News24', nameBn: 'নিউজ ২৪', cat: 'bd', youtubeId: 'l5jkgXKKFns', liveChannel: 'UCb2O5Uo4a26CdTE7_2QA-jA' },
   { name: 'Channel i', nameBn: 'চ্যানেল আই', cat: 'bd', youtubeId: 'XaFxLJiBpP8', liveChannel: 'UCA9CI-VL_LzlIROr2_n4iqA' },
   // v42: ID refreshed 2026-12-05 16:19 sweep — old zNYRUVQSNCs dead since
   // 2026-11-27 ("This live stream recording is not available"); new
