@@ -139,6 +139,16 @@ a{color:var(--accent-2)}
 .live-linkouts{padding:1.4rem .9rem 0}
 .live-linkouts .hint{margin:.1rem 0 .8rem}
 .linkout-card{text-decoration:none;color:inherit;display:block}
+/* v105: colorful gradient posters for the 18+ link-out cards only.
+   The poster area was empty black; rotating gradients keep the site
+   name readable (existing text-shadow) and vary across all 13 cards. */
+#adultSites .grid .card:nth-child(7n+1) .card-poster{background:linear-gradient(135deg,#7b2ff7,#f107a3)}
+#adultSites .grid .card:nth-child(7n+2) .card-poster{background:linear-gradient(135deg,#f12711,#f5af19)}
+#adultSites .grid .card:nth-child(7n+3) .card-poster{background:linear-gradient(135deg,#11998e,#38ef7d)}
+#adultSites .grid .card:nth-child(7n+4) .card-poster{background:linear-gradient(135deg,#2193b0,#6dd5ed)}
+#adultSites .grid .card:nth-child(7n+5) .card-poster{background:linear-gradient(135deg,#cc2b5e,#753a88)}
+#adultSites .grid .card:nth-child(7n+6) .card-poster{background:linear-gradient(135deg,#f7971e,#ffd200)}
+#adultSites .grid .card:nth-child(7n) .card-poster{background:linear-gradient(135deg,#4568dc,#b06ab3)}
 /* v28: admin m3u8 finder help + test-link row */
 .form-row{display:flex;gap:.6rem;align-items:center;margin:.6rem 0;flex-wrap:wrap}
 .form-row .hint{margin:0}
