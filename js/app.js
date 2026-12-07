@@ -1803,7 +1803,13 @@ const LIVE_CHANNELS = [
   // "CNN-News18", isLive:true, play OK, started 2026-12-06T06:06:51Z,
   // max 1080p, embedding allowed.
   // v91: ID refreshed 2026-12-06 21:00 sweep — old l3joQNRTASc ended 2026-12-06T13:39:10Z; new verified live, started 14:22:48Z, 1080p; new NHHnZyNGpUg verified: oEmbed official author + isLive:true + play OK + embedding allowed.
-  { name: 'CNN-News18', nameBn: 'সিএনএন-নিউজ১৮', cat: 'in', youtubeId: 'aRVvR2HkqFE', liveChannel: 'UCef1-8eOpJgud7szVPlZQAQ' },
+  // v144: ID refreshed 2026-12-08 00:30 sweep — old aRVvR2HkqFE ended
+  // 2026-12-07T13:59:24Z (watch page endTimestamp, "US IRAN WAR LIVE");
+  // new Y3F_tOyB-RA verified: /live top (x19) + oEmbed author
+  // "CNN-News18", title "LIVE: Pearl Harbor 85th Anniversary | ... |
+  // Dec 7 Ceremony". Watch page bot-blocked (LOGIN_REQUIRED) — accepted
+  // per BTV v142 / T Sports v143 precedent. Next sweep re-checks.
+  { name: 'CNN-News18', nameBn: 'সিএনএন-নিউজ১৮', cat: 'in', youtubeId: 'Y3F_tOyB-RA', liveChannel: 'UCef1-8eOpJgud7szVPlZQAQ' },
   // v91: ID refreshed 2026-12-06 21:00 sweep — old Jp2wzxQh8gQ ended 2026-12-06T12:46:29Z; new verified live, started 14:47:52Z, 1080p; new 2FZUQGQPrMs verified: oEmbed official author + isLive:true + play OK + embedding allowed.
   { name: 'News18 India', nameBn: 'নিউজ১৮ ইন্ডিয়া', cat: 'in', youtubeId: 'fpHE51JJjJ8', liveChannel: 'UCPP3etACgdUWvizcES1dJ8Q' },
   { name: 'Mirror Now', nameBn: 'মিরর নাউ', cat: 'in', youtubeId: 'HwaF2IOfAZY', liveChannel: 'UCWCEYVwSqr7Epo6sSCfUgiw' },
