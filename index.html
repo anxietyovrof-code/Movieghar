@@ -83,17 +83,35 @@
   </section>
 
   <section id="continueSec" class="row-sec" hidden>
-    <h2 class="row-title" data-i18n="continueWatching">চালিয়ে দেখুন</h2>
+    <div class="row-head">
+      <h2 class="row-title" data-i18n="continueWatching">চালিয়ে দেখুন</h2>
+      <button class="show-all" id="continueShowAll" type="button" data-i18n="showAll">Show All</button>
+    </div>
     <div class="row" id="continueRow"></div>
   </section>
 
   <section id="trendingSec" class="row-sec">
-    <h2 class="row-title" data-i18n="trending">ট্রেন্ডিং</h2>
+    <div class="row-head">
+      <h2 class="row-title" data-i18n="trending">ট্রেন্ডিং</h2>
+      <button class="show-all" id="trendingShowAll" type="button" data-i18n="showAll">Show All</button>
+    </div>
     <div class="row" id="trendingRow"></div>
   </section>
 
+  <!-- v110: Collections — themed rows derived from the live feed (counts
+       computed at render time) + studio rail. Home tab only. -->
+  <section id="collectionsSec" class="row-sec" hidden>
+    <div class="row-head">
+      <h2 class="row-title" data-i18n="collections">Collections</h2>
+    </div>
+    <div id="collectionsList" class="collections"></div>
+  </section>
+
   <section class="grid-sec">
-    <h2 class="row-title" id="gridTitle" data-i18n="allTitles">সব টাইটেল</h2>
+    <div class="row-head">
+      <h2 class="row-title" id="gridTitle" data-i18n="allTitles">সব টাইটেল</h2>
+      <button class="show-all" id="gridShowAll" type="button" data-i18n="showAll">Show All</button>
+    </div>
     <p class="hint" id="liveTvNote" hidden data-i18n="liveTvNote">চ্যানেলগুলোর অফিসিয়াল YouTube লাইভ — সরাসরি সম্প্রচার।</p>
     <div class="grid" id="grid"></div>
     <p class="empty" id="gridEmpty" hidden data-i18n="emptyLibrary">এখনো কোনো টাইটেল নেই — রিপো যোগ করলে মুভি আসবে।</p>

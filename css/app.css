@@ -366,3 +366,27 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* v110 (2026-12-07, user): MovieLinkBD design study — layout ideas only
+   (no content/links, no red/rainbow scheme; gold-black Gilt Frame kept).
+   1) Section headers: gold left bar + "Show All ›" pill, same on every row.
+   2) Poster badge grammar: year top-left, language/kind strip at the
+      poster's bottom — one position per fact, same on every card.
+   3) Collections: themed text-led rows (emoji + name + live count). */
+.row-head{display:flex;align-items:center;justify-content:space-between;gap:.8rem}
+.row-head .row-title{flex:1 1 auto;min-width:0;border-left:3px solid var(--accent);padding-left:.6rem}
+.show-all{flex:0 0 auto;background:var(--surface-2);border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:.32rem .85rem;font-size:.8rem;font-weight:700;cursor:pointer;white-space:nowrap;transition:.15s}
+.show-all::after{content:' ›'}
+.show-all:hover{border-color:var(--gold-line-strong);color:var(--accent)}
+.card-strip{position:absolute;left:0;right:0;bottom:0;padding:.95rem .55rem .3rem;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#f0ead6;font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.continue-badge{bottom:1.65rem}
+.collections{display:grid;gap:.6rem}
+.collection{display:flex;align-items:center;gap:.8rem;width:100%;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:.8rem 1rem;cursor:pointer;transition:.15s}
+.collection:hover{border-color:var(--gold-line-strong);transform:translateY(-1px)}
+.collection .c-emoji{font-size:1.35rem;line-height:1}
+.collection .c-name{font-weight:800;font-size:1rem}
+.collection .c-count{margin-left:auto;color:var(--muted);font-size:.85rem;font-weight:700;white-space:nowrap}
+.collection .c-go{color:var(--accent);font-size:1.15rem;font-weight:800;line-height:1}
+@media (min-width:1024px){
+  .collections{grid-template-columns:1fr 1fr}
+}
