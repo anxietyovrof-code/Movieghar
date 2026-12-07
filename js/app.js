@@ -1129,12 +1129,14 @@ function buildFilterOptions() {
     for (const v of list) el.append(h('option', { value: String(v), text: labelFn ? labelFn(String(v)) : String(v) }));
     el.value = list.includes(cur) || cur === '' ? cur : '';
   };
-  fill('#filterGenre', genres, '— ' + t('movies') + ' · Genre —');
-  fill('#filterLang', langs, '— Language —', labelEn);
-  fill('#filterIndustry', industries, '— Industry —', labelEn);
-  fill('#filterYear', years, '— Year —');
+  // v123 (user): filter labels are clean words — the "— X —" dashes looked
+  // cheap and the user hated them. Same six selects, same options/handlers.
+  fill('#filterGenre', genres, 'Genre');
+  fill('#filterLang', langs, 'Language', labelEn);
+  fill('#filterIndustry', industries, 'Industry', labelEn);
+  fill('#filterYear', years, 'Year');
   const provSel = $('#filterProvider'); const provCur = provSel.value;
-  provSel.textContent = ''; provSel.append(h('option', { value: '', text: '— Provider —' }));
+  provSel.textContent = ''; provSel.append(h('option', { value: '', text: 'Provider' }));
   for (const p of S.providers) if (p.enabled) provSel.append(h('option', { value: p.id, text: p.name }));
   provSel.value = provCur || '';
 }
@@ -1246,7 +1248,12 @@ const LIVE_CHANNELS = [
   // 2026-12-07T06:30:44Z (30-min bulletin); new 8iw80TDFMY0 verified:
   // oEmbed author "GTV News", isLive:true, play OK, started
   // 2026-12-07T12:00:42Z, embedding allowed, "Songbad Songlap | Gtv Live".
-  { name: 'Gazi TV (GTV)', nameBn: 'গাজী টিভি', cat: 'bd', youtubeId: '8iw80TDFMY0', liveChannel: 'UCjIi0uZg4h5Ar8gvLDTrGwA' },
+  // v123 (19:15 sweep): old 8iw80TDFMY0 ended 2026-12-07T12:48:36Z
+  // (watch page: isLive false, endTimestamp present); new eJRuFJhyTw4
+  // verified: oEmbed author "GTV News", isLive:true, play OK, started
+  // 2026-12-07T13:00:36Z, embedding allowed; re-verified still live
+  // at 19:15 ("জিটিভির সন্ধ্যার সংবাদ, ০৭ ডিসেম্বর ২০২৬").
+  { name: 'Gazi TV (GTV)', nameBn: 'গাজী টিভি', cat: 'bd', youtubeId: 'eJRuFJhyTw4', liveChannel: 'UCjIi0uZg4h5Ar8gvLDTrGwA' },
   { name: 'EKHON TV', nameBn: 'এখন টিভি', cat: 'bd', youtubeId: 'VfTpNyBbvEQ', liveChannel: 'UCWVqdPTigfQ-cSNwG7O9MeA' },
   { name: 'NTV', nameBn: 'এনটিভি', cat: 'bd', youtubeId: 'bzkwxuW8Z4k', liveChannel: 'UC0V3IJCnr6ZNjB9t_GLhFFA' },
   { name: 'RTV', nameBn: 'আরটিভি', cat: 'bd', youtubeId: 'QPznOv9g7fM', liveChannel: 'UCR0hSGudjeZfnGL3uodU9Sw' },
