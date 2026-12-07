@@ -132,8 +132,6 @@ a{color:var(--accent-2)}
 .live-badge{position:absolute;top:.45rem;right:.45rem;background:#e62117;color:#fff;font-size:.72rem;font-weight:800;padding:.15rem .5rem;border-radius:999px;box-shadow:0 0 10px rgba(230,33,23,.45)}
 .live-badge::before{content:"";display:inline-block;width:.45rem;height:.45rem;border-radius:50%;background:#fff;margin-right:.3rem;animation:liveBlink 1.4s ease-in-out infinite}
 .mine-badge{display:inline-block;margin-top:.3rem;padding:.1rem .5rem;border:1px solid var(--accent);border-radius:999px;font-size:.7rem;font-weight:700;color:var(--accent)}
-.card-videos{display:inline-block;margin:.45rem 0 0 .4rem;padding:.2rem .6rem;border:1px solid var(--border);border-radius:999px;background:transparent;color:var(--muted);font-size:.72rem;font-weight:700;cursor:pointer}
-.card-videos:hover{color:var(--text);border-color:var(--accent)}
 /* v27: YouTube link-out section (below the playable Live TV channels).
    Gold badge (not the red LIVE badge) so link-outs are never mistaken
    for playable channels; the anchor keeps card styling, no underline. */

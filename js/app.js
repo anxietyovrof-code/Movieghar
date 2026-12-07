@@ -1812,17 +1812,6 @@ function liveCardEl(ch) {
   body.append(h('p', { class: 'card-name', text: ch.name }));
   body.append(h('p', { class: 'card-sub', text: ch.nameBn + ' · ' + t(ch.cat === 'bd' ? 'catBd' : ch.cat === 'pk' ? 'catPk' : ch.cat === 'in' ? 'catIn' : ch.cat === 'intl' ? 'catIntl' : ch.cat === 'ent' ? 'catEnt' : ch.cat === 'music' ? 'catMusic' : ch.cat === 'kids' ? 'catKids' : 'catRel') }));
   if (ch.custom) body.append(h('span', { class: 'mine-badge', text: t('chMine') }));
-  // v100: Videos moved here from the player top bar (user asked — the
-  // player stays clean). Small per-card button, only when the channel
-  // has a YouTube channel page. stopPropagation so the tap doesn't also
-  // open the player (the whole card is a play button).
-  const vUrl = videosUrlFor(ch);
-  if (vUrl) {
-    const vb = h('button', { class: 'card-videos', type: 'button', text: '📺 ' + t('videosShort') });
-    vb.addEventListener('click', ev => { ev.stopPropagation(); window.open(vUrl, '_blank', 'noopener'); });
-    vb.addEventListener('keydown', ev => ev.stopPropagation());
-    body.append(vb);
-  }
   card.append(body);
   return card;
 }
@@ -2256,10 +2245,10 @@ async function openPlayer(item, opts) {
   // v63: warm the other 18+ seeds in the background, so the NEXT tap is a
   // cache hit even if this title was opened without visiting the grid.
   if (epItem.iaId) prewarmIaCandidates(ADULT_SEED.map(s => s.iaId).filter(id => id && id !== epItem.iaId));
-  // v100: the player top-bar Videos button was removed at the user's
-  // request — channel videos now live on each Live TV list card instead
-  // (liveCardEl). videosUrlFor stays: the player NOTICE button and the
-  // list cards still use it.
+  // v100/v101: the player top-bar Videos button was removed at the user's
+  // request; the home-screen Live TV list was left exactly as-is (user:
+  // "let it stay"), so there is no per-card videos button either.
+  // videosUrlFor stays: the player NOTICE button still uses it.
   $('#playerTitle').textContent = epItem.name;
   hideNotice();
   $('#playerLoading').style.display = '';
