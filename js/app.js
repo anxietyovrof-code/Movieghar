@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v166';
+const APP_VERSION = 'v167';
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -1650,7 +1650,11 @@ const LIVE_CHANNELS = [
   // 2026-12-08T05:08:37Z; new 6WVPaMPvRmI verified: oEmbed author "Aaj Tak",
   // isLiveNow:true, play OK, started 2026-12-08T05:15:35Z, max 1080p,
   // embedding allowed.
-  { name: 'Aaj Tak', nameBn: 'আজ তক', cat: 'in', youtubeId: '6WVPaMPvRmI', liveChannel: 'UCt4t-jeY85JegMlZ-E5UWtA' },
+  // v167: ID refreshed 2026-12-08 12:30 sweep — old 6WVPaMPvRmI ended
+  // 2026-12-08T05:56:09Z; new Zi23b2h9w8M verified: oEmbed author "Aaj Tak",
+  // isLiveNow:true, play OK, started 2026-12-08T06:06:14Z, max 720p,
+  // embedding allowed.
+  { name: 'Aaj Tak', nameBn: 'আজ তক', cat: 'in', youtubeId: 'Zi23b2h9w8M', liveChannel: 'UCt4t-jeY85JegMlZ-E5UWtA' },
   { name: 'Al Jazeera English', nameBn: 'আল জাজিরা ইংলিশ', cat: 'intl', youtubeId: 'gCNeDWCI0vo', liveChannel: 'UCNye-wNBqNL5ZzHSJj3l8Bg' },
   { name: 'DW News', nameBn: 'ডিডব্লিউ নিউজ', cat: 'intl', youtubeId: 'LuKwFajn37U', liveChannel: 'UCknLrEdhRCp1aegoMqRaCZg' },
   { name: 'TRT World', nameBn: 'টিআরটি ওয়ার্ল্ড', cat: 'intl', youtubeId: 'inJSphFFhaw', liveChannel: 'UC7fWeaHhqgM4Ry-RMpM2YYw' },
