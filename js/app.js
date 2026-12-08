@@ -1801,7 +1801,12 @@ const LIVE_CHANNELS = [
   // new ufuzI8g93vg verified: /live top + oEmbed author "NDTV" +
   // watch page isLiveNow:true / isLiveContent:true, play OK, started
   // 2026-12-08T05:40:16Z, embedding allowed.
-  { name: 'NDTV 24x7', nameBn: 'এনডিটিভি ২৪x৭', cat: 'in', youtubeId: 'ufuzI8g93vg', liveChannel: 'UCZFMm1mMw0F81Z37aaEzTUA' },
+  // v174: ID refreshed 2026-12-08 15:00 sweep — old ufuzI8g93vg ended
+  // 2026-12-08T07:08:20Z (watch page: isLive false, endTimestamp present);
+  // new E7eKpyyC6nc verified: /live top + oEmbed author "NDTV" +
+  // watch page isLiveNow:true / isLiveContent:true, play OK, started
+  // 2026-12-08T08:47:30Z, max 1080p, embedding allowed.
+  { name: 'NDTV 24x7', nameBn: 'এনডিটিভি ২৪x৭', cat: 'in', youtubeId: 'E7eKpyyC6nc', liveChannel: 'UCZFMm1mMw0F81Z37aaEzTUA' },
   // v62: ID refreshed 2026-12-06 12:15 sweep — old N8Rw749J99Y ended
   // 2026-12-04T03:40Z; new giTvfpbaWm8 verified: oEmbed author
   // "Republic World", isLive:true, play OK, started 2026-12-06T05:22:45Z,
@@ -1839,7 +1844,12 @@ const LIVE_CHANNELS = [
   // new ip-SRbCtbSM verified: /live top + oEmbed author "ABP NEWS" +
   // watch page isLiveNow:true / isLiveContent:true, play OK, started
   // 2026-12-08T05:39:15Z, embedding allowed.
-  { name: 'ABP News', nameBn: 'এবিপি নিউজ', cat: 'in', youtubeId: 'ip-SRbCtbSM', liveChannel: 'UCRWFSbif-RFENbBrSiez1DA' },
+  // v174: ID refreshed 2026-12-08 15:00 sweep — old ip-SRbCtbSM ended
+  // 2026-12-08T08:11:16Z (watch page: isLive false, endTimestamp present);
+  // new wTYBcV2a88M verified: /live top + oEmbed author "ABP NEWS" +
+  // watch page isLiveNow:true / isLiveContent:true, play OK, started
+  // 2026-12-08T08:50:32Z, max 720p, embedding allowed.
+  { name: 'ABP News', nameBn: 'এবিপি নিউজ', cat: 'in', youtubeId: 'wTYBcV2a88M', liveChannel: 'UCRWFSbif-RFENbBrSiez1DA' },
   // v39: +4 Indian 24/7 news channels (verified 2026-12-05 00:19 sweep:
   // oEmbed official author + isLive:true + play OK + embedding allowed).
   // DD News: one unbroken run since 2026-04-17, "24x7 News Channel",
