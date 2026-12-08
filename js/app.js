@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v163';
+const APP_VERSION = 'v164';
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -1809,7 +1809,12 @@ const LIVE_CHANNELS = [
   // 2026-12-06T13:39:36Z; new LXfURwLa4EU verified: oEmbed author
   // "NDTV", isLiveNow:true, play OK, started 2026-12-06T14:00:27Z,
   // max 1080p, embedding allowed. Topic-titled rolling live (v33/v39 pattern).
-  { name: 'NDTV 24x7', nameBn: 'এনডিটিভি ২৪x৭', cat: 'in', youtubeId: 'xHZSwfsgBJg', liveChannel: 'UCZFMm1mMw0F81Z37aaEzTUA' },
+  // v164: ID refreshed 2026-12-08 12:05 sweep — old xHZSwfsgBJg ended
+  // 2026-12-08T05:57:23Z (watch page: isLive false, endTimestamp present);
+  // new ufuzI8g93vg verified: /live top + oEmbed author "NDTV" +
+  // watch page isLiveNow:true / isLiveContent:true, play OK, started
+  // 2026-12-08T05:40:16Z, embedding allowed.
+  { name: 'NDTV 24x7', nameBn: 'এনডিটিভি ২৪x৭', cat: 'in', youtubeId: 'ufuzI8g93vg', liveChannel: 'UCZFMm1mMw0F81Z37aaEzTUA' },
   // v62: ID refreshed 2026-12-06 12:15 sweep — old N8Rw749J99Y ended
   // 2026-12-04T03:40Z; new giTvfpbaWm8 verified: oEmbed author
   // "Republic World", isLive:true, play OK, started 2026-12-06T05:22:45Z,
@@ -1842,7 +1847,12 @@ const LIVE_CHANNELS = [
   // 2026-12-08T05:21:12Z; new zWTvT5PRA0M verified: oEmbed author "ABP NEWS",
   // isLiveNow:true, play OK, started 2026-12-08T05:20:22Z, max 720p,
   // embedding allowed.
-  { name: 'ABP News', nameBn: 'এবিপি নিউজ', cat: 'in', youtubeId: 'zWTvT5PRA0M', liveChannel: 'UCRWFSbif-RFENbBrSiez1DA' },
+  // v164: ID refreshed 2026-12-08 12:05 sweep — old zWTvT5PRA0M ended
+  // 2026-12-08T05:45:23Z (watch page: isLive false, endTimestamp present);
+  // new ip-SRbCtbSM verified: /live top + oEmbed author "ABP NEWS" +
+  // watch page isLiveNow:true / isLiveContent:true, play OK, started
+  // 2026-12-08T05:39:15Z, embedding allowed.
+  { name: 'ABP News', nameBn: 'এবিপি নিউজ', cat: 'in', youtubeId: 'ip-SRbCtbSM', liveChannel: 'UCRWFSbif-RFENbBrSiez1DA' },
   // v39: +4 Indian 24/7 news channels (verified 2026-12-05 00:19 sweep:
   // oEmbed official author + isLive:true + play OK + embedding allowed).
   // DD News: one unbroken run since 2026-04-17, "24x7 News Channel",
