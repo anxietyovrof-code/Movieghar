@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v167';
+const APP_VERSION = 'v168';
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -2004,7 +2004,10 @@ const LIVE_CHANNELS = [
   // right now, so the dead fixed ID is REMOVED; liveChannel embed stays
   // and follows the next live automatically. Re-add a fixed ID when a
   // verified live appears.
-  { name: '24 News HD', nameBn: '২৪ নিউজ এইচডি', cat: 'pk', liveChannel: 'UCcmpeVbSSQlZRvHfdC-CRwg' },
+  // v168: verified live re-appeared 2026-12-08 13:00 sweep — c8R6Ca9WJl4:
+  // oEmbed "24 News HD", isLiveNow:true, play OK, embedding allowed,
+  // 720p, unbroken since 2026-12-08T02:23:22Z, channelId matches.
+  { name: '24 News HD', nameBn: '২৪ নিউজ এইচডি', cat: 'pk', youtubeId: 'c8R6Ca9WJl4', liveChannel: 'UCcmpeVbSSQlZRvHfdC-CRwg' },
   // v161: ID refreshed 2026-12-08 11:30 sweep — old r17QuTy4mtk ended
   // 2026-12-07T13:27:44Z (watch page: UNPLAYABLE, recording not available);
   // new MXtH9SWJ4mA verified: oEmbed author "Neo News", isLiveNow:true,
