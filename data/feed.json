@@ -19691,7 +19691,7 @@
  {
   "addedDate": "2026-12-07",
   "country": "ভারত",
-  "description": "Bongo Dub-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে। হিন্দি ওয়েব সিরিজের বাংলা ডাবড সংস্করণ। মোট 11 পর্ব (সিজন ১–৩), সবগুলো এখানে।",
+  "description": "Bongo Dub-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে। হিন্দি ওয়েব সিরিজের বাংলা ডাবড সংস্করণ। মোট 12 পর্ব (সিজন ১–৩), সবগুলো এখানে।",
   "genre": "Comedy",
   "industry": "বলিউড",
   "kind": "series",
@@ -19757,6 +19757,11 @@
     "poster": "https://i.ytimg.com/vi/LaJCilU5EAE/maxresdefault.jpg",
     "title": "S3 E1",
     "youtubeId": "LaJCilU5EAE"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/eq0kxqgvcUY/maxresdefault.jpg",
+    "title": "S3 E2",
+    "youtubeId": "eq0kxqgvcUY"
    }
   ]
  },
