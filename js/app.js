@@ -2691,6 +2691,10 @@ function setTab(tab) {
   if (tab !== 'adult') S.adultEntered = false;
   if (tab === 'adult' && !S.adultEntered) { showModal('adultGateModal'); return; }
   S.tab = tab; S.gridShown = 24; if (tab === 'livetv') S.liveCustomShown = 50;
+  // v171: remember the tab so a refresh lands back on the same tab (Series,
+  // 18+ etc.) instead of Home. Saved only on a real switch — the 18+ gate
+  // above returns early, so a blocked adult tap never saves 'adult'.
+  LS.set('tab', tab);
   const as = $('#adultSites'); if (as) as.hidden = tab !== 'adult';
   const lc = $('#liveCats'); if (lc) lc.hidden = tab !== 'livetv';
   const ll = $('#liveLinkouts'); if (ll) ll.hidden = tab !== 'livetv';
@@ -5237,7 +5241,14 @@ async function init() {
   renderAll();
   restartHeroTimer();
   syncMegaRepo(true); // live sync in background; failure keeps the baked catalog
-  setTab('home');
+  // v171: restore the tab the user was on (saved by setTab) so a refresh
+  // stays on the same tab instead of Home. Unknown/stale names fall back
+  // to Home; 'discover'/'archive' are normalised inside setTab. 18+ still
+  // goes through its every-tap age gate (v135) — setTab('adult') shows the
+  // modal and stays on Home until Yes is tapped.
+  const VALID_TABS = ['home', 'movies', 'series', 'natok', 'other', 'livetv', 'watchlist', 'history', 'adult'];
+  const savedTab = LS.get('tab', 'home');
+  setTab(VALID_TABS.includes(savedTab) ? savedTab : 'home');
   // v23: custom repos used to be fetched (up to 6 sequential network
   // round-trips) BEFORE the first paint. They only feed the providers
   // section below the fold, so load them after the first render instead;
