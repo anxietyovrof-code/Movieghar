@@ -1607,7 +1607,13 @@ const LIVE_CHANNELS = [
   // "🔴সরাসরি | টকশো 'ফ্রন্ট লাইন' | 08 December 2026".
   // (Talk-show bulletin — next sweep converts back to channel-embed
   // when it ends, per the GTV pattern.)
-  { name: 'BanglaVision', nameBn: 'বাংলাভিশন', cat: 'bd', youtubeId: 'G6Nv-4LQ3Ig', liveChannel: 'UCAIEufoszs1J38-pKECORRg' },
+  // v184: ID refreshed 2026-12-08 19:30 sweep — old G6Nv-4LQ3Ig ENDED
+  // 2026-12-08T13:23:29Z (watch page: \"This live event has ended\",
+  // \"ফ্রন্ট লাইন\"); new pD2D1pJ6EM0 verified: /live top + oEmbed author
+  // \"BanglaVision LIVE\" + watch-page isLiveNow:true, play OK, started
+  // 2026-12-08T13:30:19Z, max 720p, channelId matches,
+  // \"🔴সন্ধ্যার বাংলাভিশন সংবাদ | BanglaVision Live News Bulletin\".
+  { name: 'BanglaVision', nameBn: 'বাংলাভিশন', cat: 'bd', youtubeId: 'pD2D1pJ6EM0', liveChannel: 'UCAIEufoszs1J38-pKECORRg' },
   { name: 'Ekushey TV', nameBn: 'একুশে টিভি', cat: 'bd', hlsUrl: 'https://ekusheyserver.com/etvlivesn.m3u8' },
   // v180: NEW 2026-12-08 18:45 sweep — Green TV (BD satellite channel).
   // Official @GreenTelevisionNews (UCF6ow6hHAHL2yTAVqR_sbow), daily live
