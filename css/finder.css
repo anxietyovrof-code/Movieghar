@@ -1,0 +1,128 @@
+/* Finder (v185) — the Ultimate Video Player finder embedded INSIDE index.html.
+   Scoped copy of css/player.css: every selector lives under #finderModal so
+   NOTHING restyles the main site (player.css :root vars, body/button/input
+   rules and .btn/.card/.row classes would otherwise leak onto the site).
+   player.css itself is untouched — standalone player.html still uses it. */
+#finderModal {
+  --gold:#d4af37; --gold-2:#f7ecc8; --gold-deep:#8a6d1b;
+  --accent:var(--gold);
+  --bg:#000; --surface:#0d0d0f; --surface-2:#16161a; --surface-3:#1f1f24;
+  --text:#f5f1e6; --muted:#a9a49a; --line:rgba(212,175,55,.28);
+  --danger:#ff5d5d; --ok:#3ecf6f;
+  --font-display:'Playfair Display','Noto Serif Bengali',Georgia,serif;
+  --font-sans:'Inter','Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif;
+}
+#finderModal *, #finderModal {box-sizing:border-box}
+#finderModal a {color:var(--gold)}
+#finderModal button {font-family:var(--font-sans);cursor:pointer}
+#finderModal input, #finderModal select, #finderModal textarea {font-family:var(--font-sans)}
+#finderModal h1, #finderModal h2, #finderModal h3 {font-family:var(--font-display);margin:0}
+#finderModal .muted {color:var(--muted)}
+#finderModal .small {font-size:12.5px}
+#finderModal .hidden {display:none!important}
+#finderModal .pv-top {position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:.6rem;padding:.6rem .8rem;background:rgba(0,0,0,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+#finderModal .pv-back {color:var(--gold);text-decoration:none;font-weight:700;white-space:nowrap}
+#finderModal .pv-title {font-family:var(--font-display);font-size:19px;font-weight:800;letter-spacing:.02em;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#finderModal .pv-title .gold {color:var(--gold)}
+#finderModal .pv-theme {display:flex;gap:.35rem}
+#finderModal .dot {width:22px;height:22px;border-radius:50%;border:2px solid transparent;padding:0}
+#finderModal .dot.on {border-color:#fff;box-shadow:0 0 0 2px var(--gold)}
+#finderModal .dot.gold {background:linear-gradient(135deg,#f7ecc8,#d4af37,#8a6d1b)}
+#finderModal .dot.crimson {background:#ff4d6d}
+#finderModal .dot.emerald {background:#2dd4a7}
+#finderModal .dot.violet {background:#8b5cf6}
+#finderModal .pv-wrap {max-width:980px;margin:0 auto;padding:0 .7rem 4rem}
+#finderModal .stage-wrap {margin-top:.7rem}
+#finderModal .stage {position:relative;width:100%;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.6),0 18px 50px rgba(212,175,55,.12)}
+#finderModal .stage video, #finderModal .stage .yt-box {position:absolute;inset:0;width:100%;height:100%;background:#000}
+#finderModal .stage video {object-fit:contain}
+#finderModal .stage .yt-box iframe {position:absolute;inset:0;width:100%;height:100%;border:0}
+#finderModal .stage.fit video {object-fit:contain}
+#finderModal .stage.fill video {object-fit:cover}
+#finderModal .stage.stretch video {object-fit:fill}
+#finderModal .stage .zoomed video, #finderModal .stage .zoomed .yt-box {transform:scale(1.6)}
+#finderModal .sub-overlay {position:absolute;left:0;right:0;bottom:12%;text-align:center;pointer-events:none;z-index:6;padding:0 8%}
+#finderModal .sub-overlay span {display:inline-block;background:rgba(0,0,0,.72);color:#fff;padding:.15em .5em;border-radius:6px;line-height:1.35}
+#finderModal .bright-overlay {position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:5}
+#finderModal .stage-msg {position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;text-align:center;padding:1rem;z-index:8;background:rgba(0,0,0,.55)}
+#finderModal .stage-msg .big {font-size:34px}
+#finderModal .stage-msg p {margin:0;max-width:420px}
+#finderModal .stage-msg .btn {margin-top:.3rem}
+#finderModal .gesture-toast {position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.75);border:1px solid var(--line);color:var(--gold-2);padding:.35rem .8rem;border-radius:999px;font-size:13px;font-weight:700;z-index:9;pointer-events:none;opacity:0;transition:opacity .2s}
+#finderModal .gesture-toast.show {opacity:1}
+#finderModal .lock-overlay {position:absolute;inset:0;z-index:12;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35)}
+#finderModal .lock-overlay button {background:rgba(0,0,0,.7);border:1px solid var(--gold);color:var(--gold-2);border-radius:999px;padding:.7rem 1.2rem;font-size:15px;font-weight:700}
+#finderModal .spin {width:42px;height:42px;border-radius:50%;border:3px solid rgba(212,175,55,.25);border-top-color:var(--gold);animation:fvspin 1s linear infinite}
+@keyframes fvspin {to{transform:rotate(360deg)}}
+#finderModal .controls {margin-top:.55rem;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.55rem .6rem}
+#finderModal .seek-row {display:flex;align-items:center;gap:.55rem}
+#finderModal .seek-row .t {font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+#finderModal input[type=range].seek {flex:1;accent-color:var(--gold);height:22px}
+#finderModal .btn-row {display:flex;align-items:center;gap:.35rem;flex-wrap:wrap;margin-top:.45rem}
+#finderModal .cbtn {background:var(--surface-2);border:1px solid rgba(255,255,255,.1);color:var(--text);border-radius:9px;min-height:2.5rem;min-width:2.5rem;padding:.35rem .6rem;font-size:14px;font-weight:700}
+#finderModal .cbtn:hover {border-color:var(--gold)}
+#finderModal .cbtn.on {background:var(--gold);color:#000;border-color:var(--gold)}
+#finderModal .cbtn.wide {padding:.35rem .8rem}
+#finderModal .cbtn:disabled {opacity:.4;cursor:default}
+#finderModal .now-playing {margin-top:.55rem;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#finderModal .now-playing b {color:var(--gold-2);font-weight:700}
+#finderModal .card {background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.9rem;margin-top:.7rem}
+#finderModal .card h2 {font-size:17px;margin-bottom:.55rem;color:var(--gold-2)}
+#finderModal .card h2 .sub {font-family:var(--font-sans);font-size:12px;color:var(--muted);font-weight:400}
+#finderModal .row {display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+#finderModal .row+.row {margin-top:.55rem}
+#finderModal input[type=text], #finderModal input[type=url], #finderModal textarea, #finderModal select {background:var(--surface-2);border:1px solid rgba(255,255,255,.14);color:var(--text);border-radius:10px;padding:.6rem .7rem;font-size:14px;width:100%}
+#finderModal input[type=text]:focus, #finderModal input[type=url]:focus, #finderModal textarea:focus {outline:none;border-color:var(--gold)}
+#finderModal textarea {min-height:74px;resize:vertical}
+#finderModal .btn {background:linear-gradient(135deg,#f7ecc8,#d4af37,#8a6d1b);color:#1a1405;border:0;border-radius:999px;padding:.6rem 1.15rem;font-weight:800;font-size:14px;box-shadow:0 6px 16px rgba(212,175,55,.3)}
+#finderModal .btn.ghost {background:var(--surface-2);color:var(--text);border:1px solid rgba(255,255,255,.14);box-shadow:none}
+#finderModal .btn.danger {background:#3a1414;color:#ffb3b3;border:1px solid rgba(255,93,93,.4);box-shadow:none}
+#finderModal .btn:disabled {opacity:.5}
+#finderModal .file-btn {display:inline-flex;align-items:center;gap:.4rem}
+#finderModal .hint {font-size:12.5px;color:var(--muted);margin:.45rem 0 0}
+#finderModal .tabs {display:flex;gap:.4rem;margin-top:.8rem;overflow-x:auto;padding-bottom:.2rem}
+#finderModal .tab-btn {background:var(--surface-2);border:1px solid rgba(255,255,255,.1);color:var(--text);border-radius:999px;padding:.5rem .95rem;font-weight:700;white-space:nowrap;font-size:13.5px}
+#finderModal .tab-btn.on {background:var(--gold);color:#000;border-color:var(--gold)}
+#finderModal .pane {margin-top:.1rem}
+#finderModal .list {display:flex;flex-direction:column;gap:.45rem}
+#finderModal .item {display:flex;align-items:center;gap:.6rem;background:var(--surface-2);border:1px solid rgba(255,255,255,.08);border-radius:11px;padding:.55rem .65rem}
+#finderModal .item .thumb {width:64px;height:36px;border-radius:6px;background:#000;object-fit:cover;flex:0 0 auto}
+#finderModal .item .meta {flex:1;min-width:0}
+#finderModal .item .nm {font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#finderModal .item .sb {font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#finderModal .item .acts {display:flex;gap:.3rem;flex:0 0 auto}
+#finderModal .mini {background:var(--surface-3);border:1px solid rgba(255,255,255,.1);color:var(--text);border-radius:8px;padding:.35rem .55rem;font-size:12.5px;font-weight:700}
+#finderModal .mini.gold {background:var(--gold);color:#000;border-color:var(--gold)}
+#finderModal .progress-line {height:4px;background:rgba(255,255,255,.12);border-radius:99px;margin-top:.3rem;overflow:hidden}
+#finderModal .progress-line i {display:block;height:100%;background:var(--gold)}
+#finderModal .empty-note {color:var(--muted);font-size:13.5px;padding:.4rem 0}
+#finderModal .eq-bands {display:flex;gap:.7rem;align-items:flex-end;height:150px;padding:.6rem .2rem 0}
+#finderModal .eq-band {flex:1;display:flex;flex-direction:column;align-items:center;gap:.35rem;height:100%}
+#finderModal .eq-band input[type=range] {writing-mode:vertical-lr;direction:rtl;width:26px;height:104px;accent-color:var(--gold)}
+#finderModal .eq-band label {font-size:11px;color:var(--muted);text-align:center}
+#finderModal .eq-band .val {font-size:11px;color:var(--gold-2);font-weight:700}
+#finderModal .presets {display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem}
+#finderModal .slider-row {display:flex;align-items:center;gap:.6rem;margin-top:.6rem}
+#finderModal .slider-row label {flex:0 0 110px;font-size:13px;color:var(--muted)}
+#finderModal .slider-row input[type=range] {flex:1;accent-color:var(--gold)}
+#finderModal .slider-row output {flex:0 0 64px;text-align:right;font-size:13px;font-weight:700;color:var(--gold-2)}
+#finderModal .note {border:1px solid var(--line);background:rgba(212,175,55,.07);border-radius:10px;padding:.6rem .7rem;font-size:12.5px;color:var(--muted);margin-top:.6rem}
+#finderModal .note b {color:var(--gold-2)}
+#finderModal details {margin-top:.6rem}
+#finderModal details summary {cursor:pointer;color:var(--gold-2);font-weight:700;font-size:13.5px}
+@media (max-width:520px) {
+#finderModal .pv-title {font-size:16px}
+#finderModal .cbtn {min-width:2.3rem;padding:.35rem .45rem}
+#finderModal .eq-band label {font-size:10px}
+}
+/* ---- finder modal chrome (v185) ---- */
+#finderModal .finder-card{max-width:980px}
+#finderModal .finder-title{font-family:var(--font-display);font-size:19px;font-weight:800;color:var(--gold-2);margin:.1rem 0 .6rem}
+#finderModal .finder-title .gold{color:var(--gold)}
+#finderModal .pv-wrap{padding:0 .2rem 1rem}
+/* v185: app.css leaks that must not reach the finder — its .row scrolls
+   horizontally with snap, its .card is a tappable movie card, its .tabs
+   has site padding. Scoped resets win by ID specificity. */
+#finderModal .row{overflow:visible;scroll-snap-type:none}
+#finderModal .card{cursor:default;content-visibility:visible;transition:none}
+#finderModal .tabs{padding:.2rem 0;border-bottom:0}

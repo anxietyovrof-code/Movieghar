@@ -1,13 +1,14 @@
 /* Cinema Ghor service worker — makes the app installable (PWA) and fast on repeat visits.
    Caches only same-origin app files (the app shell + local data). Videos, Archive.org
    and TMDb traffic always go to the network. Safe to delete: the site works without it. */
-const CACHE = 'cinemaghar-v184';
+const CACHE = 'cinemaghar-v185';
 const CORE = [
   './',
   'index.html',
   'player.html',
   'css/app.css',
   'css/player.css',
+  'css/finder.css', // v185: scoped finder styles for the embedded finder modal
   'js/app.js',
   'js/player.js',
   'manifest.webmanifest',

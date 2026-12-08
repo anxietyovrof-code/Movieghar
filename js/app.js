@@ -74,8 +74,10 @@ const I18N = {
 function t(key) { const lang = S.settings.lang; const d = I18N[lang] || I18N.en; return d[key] || I18N.en[key] || key; }
 function applyI18n() {
   document.documentElement.lang = S.settings.lang;
-  $$('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
-  $$('[data-i18n-ph]').forEach(el => { el.setAttribute('placeholder', t(el.dataset.i18nPh)); });
+  // v185: the embedded finder modal's labels belong to player.js — its
+  // keys (emptyTitle, ytPh...) are not in I18N, so t() would blank them.
+  $$('[data-i18n]').forEach(el => { if (el.closest('#finderModal')) return; el.textContent = t(el.dataset.i18n); });
+  $$('[data-i18n-ph]').forEach(el => { if (el.closest('#finderModal')) return; el.setAttribute('placeholder', t(el.dataset.i18nPh)); });
   const fab = $('#guideFab'); if (fab) fab.setAttribute('aria-label', t('guideTitle'));
   renderSiteStatus(); const gm = $('#guideModal'); if (gm && !gm.hidden) renderGuide();
   document.title = 'সিনেমা ঝুলি — CinemaJhuli';
@@ -3529,11 +3531,17 @@ function ensureYtApi() {
     if (window.YT && window.YT.Player) { resolve(true); return; }
     let settled = false;
     const done = (ok) => { if (settled) return; settled = true; resolve(ok); };
-    window.onYouTubeIframeAPIReady = () => done(true);
-    const s = document.createElement('script');
-    s.src = YT_API_URL; s.async = true;
-    s.onerror = () => done(false);
-    document.head.appendChild(s);
+    // v185: the embedded finder may already own the API script — never
+    // steal its onYouTubeIframeAPIReady callback; chain the previous
+    // handler, and don't append a second script tag for the same URL.
+    const prevReady = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => { try { if (typeof prevReady === 'function') prevReady(); } catch (e) {} done(true); };
+    if (!document.querySelector('script[src="' + YT_API_URL + '"]')) {
+      const s = document.createElement('script');
+      s.src = YT_API_URL; s.async = true;
+      s.onerror = () => done(false);
+      document.head.appendChild(s);
+    }
     setTimeout(() => done(!!(window.YT && window.YT.Player)), 8000);
   });
   return ytApiPromise;
@@ -5363,6 +5371,10 @@ function handlePlayHash() {
   const m = (location.hash || '').match(/^#play=(yt:.+|url:.+)$/);
   if (!m) return;
   try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  // v185: a video chosen in the embedded finder — close the finder modal
+  // so the main player opens on top (finder playback stops via its observer).
+  const fm = document.getElementById('finderModal');
+  if (fm && !fm.hidden) { fm.hidden = true; document.body.style.overflow = ''; }
   const raw = m[1];
   const today = new Date(); const pad = n => String(n).padStart(2, '0');
   const addedDate = today.getFullYear() + '-' + pad(today.getMonth() + 1) + '-' + pad(today.getDate());
@@ -5443,11 +5455,31 @@ async function init() {
   try { handlePlayHash(); } catch (e) {}
 }
 document.addEventListener('DOMContentLoaded', init);
+// v185: the embedded finder hands off with location.hash = 'play=...' (no
+// reload) — handle it the same way as the init-time #play= hash.
+window.addEventListener('hashchange', () => { try { handlePlayHash(); } catch (e) {} });
 
 // PWA: register the service worker so the app can be installed (Add to Home Screen) and loads fast on repeat visits.
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.register('sw.js').then(reg => {
+      // v185 auto-update: check for a new worker on every load (the
+      // browser otherwise throttles update checks). sw.js already
+      // skipWaits + claims, so when the new worker takes over, reload
+      // once — one refresh then shows the new version, no tab-close
+      // needed. First install has no controller yet, so no reload then;
+      // the in-memory flag makes a reload loop impossible (after the
+      // reload the new controller is already in place, so no second
+      // controllerchange fires).
+      try { reg.update(); } catch (e) {}
+      const hadController = !!navigator.serviceWorker.controller;
+      let swReloaded = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!hadController || swReloaded) return;
+        swReloaded = true;
+        location.reload();
+      });
+    }).catch(() => {});
   });
 }
 

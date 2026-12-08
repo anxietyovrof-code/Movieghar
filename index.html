@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; frame-src https://www.youtube-nocookie.com; script-src 'self' https://www.gstatic.com https://www.youtube.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://archive.org https://*.archive.org https://image.tmdb.org https://i.ytimg.com https://*.ytimg.com; media-src 'self' blob: https:; connect-src 'self' https:;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; frame-src https://www.youtube-nocookie.com; script-src 'self' https://www.gstatic.com https://www.youtube.com https://cdn.dashjs.org; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://archive.org https://*.archive.org https://image.tmdb.org https://i.ytimg.com https://*.ytimg.com https://commondatastorage.googleapis.com; media-src 'self' blob: https:; connect-src 'self' https:;">
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preconnect" href="https://www.youtube-nocookie.com">
 <link rel="preconnect" href="https://www.youtube.com">
@@ -19,9 +19,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,600&family=Inter:wght@400;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/finder.css">
 <!-- v23: hls.js is no longer loaded on every visit (624KB parsed before first
      paint). It loads on demand when an HLS channel is opened (see ensureHls). -->
 <script defer src="js/app.js"></script>
+<script defer src="js/player.js"></script>
 </head>
 <body>
 <header class="topbar" id="topbar">
@@ -36,7 +38,7 @@
     <button id="searchClear" class="icon-btn" type="button" aria-label="Clear search">✕</button>
   </div>
   <nav class="top-actions" aria-label="Top actions">
-    <a class="pill-btn accent" href="player.html" style="text-decoration:none">▶ <span data-i18n="player">Player</span></a>
+    <button id="finderBtn" class="pill-btn accent" type="button">▶ <span data-i18n="player">Player</span></button>
     <button id="settingsBtn" class="pill-btn" type="button">⚙ <span data-i18n="settings">Settings</span></button>
     <button id="adminBtn" class="pill-btn accent" type="button">🔒 <span data-i18n="admin">Admin</span></button>
   </nav>
@@ -233,6 +235,181 @@
       <button id="playerNoticeOpenSrc" class="btn ghost" type="button" data-i18n="openSource">Open source</button>
       <button id="playerNoticeVideos" class="btn ghost" type="button" hidden>📺 <span data-i18n="watchVideos">Watch the channel’s videos</span></button>
     </div>
+  </div>
+</div>
+
+<!-- Finder (v185): the Ultimate Video Player finder lives INSIDE the site —
+     ▶ Player opens this modal; no navigation to player.html. player.html is
+     kept for old bookmarks. The paste box lives ONLY here, never on Home. -->
+<div class="modal" id="finderModal" hidden role="dialog" aria-modal="true" aria-label="Player">
+  <div class="modal-backdrop" data-close="finderModal"></div>
+  <div class="modal-card wide finder-card">
+    <button class="icon-btn close-x" type="button" data-close="finderModal" aria-label="Close">✕</button>
+    <h2 class="finder-title">▶ <span class="gold" data-i18n="playerTitle">Player</span></h2>
+<div class="pv-wrap">
+  <!-- ======== STAGE ======== -->
+  <div class="stage-wrap">
+    <div class="stage" id="stage">
+      <video id="video" playsinline preload="metadata" crossorigin="anonymous"></video>
+      <div class="yt-box hidden" id="ytBox"></div>
+      <div class="bright-overlay" id="brightOverlay"></div>
+      <div class="sub-overlay hidden" id="subOverlay"><span id="subText"></span></div>
+      <div class="gesture-toast" id="gestureToast"></div>
+      <div class="stage-msg" id="stageMsg">
+        <div class="big">🎬</div>
+        <h2 data-i18n="emptyTitle">Play anything</h2>
+        <p class="muted" data-i18n="emptyText">Paste a YouTube link below, open a video file, or try the sample video.</p>
+        <button class="btn" id="stageSampleBtn" type="button" data-i18n="trySample">▶ Try sample video</button>
+      </div>
+      <div class="stage-msg hidden" id="spinnerWrap"><div class="spin"></div><p class="muted" data-i18n="loading">Loading…</p></div>
+      <div class="stage-msg hidden" id="errorBox">
+        <div class="big">⚠️</div>
+        <p id="errorText"></p>
+        <button class="btn ghost" id="errorYtBtn" type="button">▶ YouTube-এ খুলুন</button>
+        <button class="btn ghost" id="errorDismiss" type="button" data-i18n="dismiss">ঠিক আছে</button>
+      </div>
+      <div class="lock-overlay hidden" id="lockOverlay"><button id="unlockBtn" type="button">🔓 <span data-i18n="unlock">Unlock</span></button></div>
+    </div>
+
+    <!-- ======== CONTROLS ======== -->
+    <div class="controls" id="controls">
+      <div class="seek-row">
+        <span class="t" id="curTime">0:00</span>
+        <input type="range" class="seek" id="seek" min="0" max="100" step="0.1" value="0" aria-label="Seek">
+        <span class="t" id="durTime">0:00</span>
+      </div>
+      <div class="btn-row">
+        <button class="cbtn" id="prevBtn" type="button" title="Previous">⏮</button>
+        <button class="cbtn" id="back10" type="button" title="-10s">−10s</button>
+        <button class="cbtn wide" id="playBtn" type="button">▶</button>
+        <button class="cbtn" id="fwd10" type="button" title="+10s">+10s</button>
+        <button class="cbtn" id="nextBtn" type="button" title="Next">⏭</button>
+        <button class="cbtn wide" id="speedBtn" type="button" title="Speed">1×</button>
+        <button class="cbtn" id="muteBtn" type="button" title="Mute">🔊</button>
+        <input type="range" id="volSeek" min="0" max="100" value="100" style="width:74px;accent-color:var(--gold)" aria-label="Volume">
+        <button class="cbtn" id="abBtn" type="button" title="A-B repeat">A-B</button>
+        <button class="cbtn" id="frameBtn" type="button" title="Frame step">⏭︎▪</button>
+        <button class="cbtn" id="aspectBtn" type="button" title="Aspect">⛶ Fit</button>
+        <button class="cbtn" id="rotateBtn" type="button" title="Rotate">⟳</button>
+        <button class="cbtn" id="shotBtn" type="button" title="Screenshot">📷</button>
+        <button class="cbtn" id="pipBtn" type="button" title="Picture-in-picture">PiP</button>
+        <button class="cbtn" id="sleepBtn" type="button" title="Sleep timer">😴</button>
+        <button class="cbtn" id="lockBtn" type="button" title="Lock screen">🔒</button>
+        <button class="cbtn" id="fsBtn" type="button" title="Fullscreen">⛶</button>
+      </div>
+      <p class="now-playing" id="nowPlaying"><span data-i18n="nothingPlaying">Nothing playing yet</span></p>
+    </div>
+  </div>
+
+  <!-- ======== SOURCES ======== -->
+  <section class="card">
+    <h2 data-i18n="openVideo">Open a video</h2>
+    <div class="row">
+      <input type="text" id="ytInput" inputmode="url" autocomplete="off" spellcheck="false" data-i18n-ph="ytPh" placeholder="YouTube link — watch, youtu.be, Shorts, Live…">
+      <button class="btn" id="ytPlay" type="button">▶ <span data-i18n="play">Play</span></button>
+    </div>
+    <div class="row">
+      <input type="url" id="urlInput" inputmode="url" autocomplete="off" spellcheck="false" data-i18n-ph="urlPh" placeholder="Direct video link — .mp4 / .webm / .m3u8 / .mpd">
+      <button class="btn ghost" id="urlPlay" type="button">▶ <span data-i18n="play">Play</span></button>
+    </div>
+    <div class="row">
+      <button class="btn ghost file-btn" id="fileBtn" type="button">📁 <span data-i18n="openFile">Open file from phone</span></button>
+      <input type="file" id="fileInput" accept="video/*,.mkv,.avi,.mov,.flv,.ts,.m3u,.m3u8,.mpd" class="hidden">
+      <button class="btn ghost file-btn" id="m3uBtn" type="button">📺 <span data-i18n="importM3u">Import M3U playlist</span></button>
+      <input type="file" id="m3uFile" accept=".m3u,.m3u8,text/plain" class="hidden">
+      <button class="btn ghost" id="sampleBtn" type="button">🎬 <span data-i18n="sample">Sample video</span></button>
+    </div>
+    <details>
+      <summary data-i18n="m3uPasteTitle">Or paste an M3U playlist here</summary>
+      <div class="row" style="margin-top:.5rem">
+        <textarea id="m3uText" data-i18n-ph="m3uPh" placeholder="#EXTM3U&#10;#EXTINF:-1,Channel name&#10;https://…/stream.m3u8"></textarea>
+      </div>
+      <div class="row"><button class="btn ghost" id="m3uImport" type="button" data-i18n="import">Import</button></div>
+    </details>
+    <p class="hint" data-i18n="srcHint">YouTube, direct MP4/WebM, HLS (.m3u8) and DASH (.mpd) play here. MKV / AVI / FLV files depend on the phone browser — most browsers cannot decode them, and the player will say so clearly.</p>
+  </section>
+
+  <!-- ======== TABS ======== -->
+  <div class="tabs" id="paneTabs">
+    <button class="tab-btn on" type="button" data-pane="library" data-i18n="library">Library</button>
+    <button class="tab-btn" type="button" data-pane="queue" data-i18n="queue">Queue</button>
+    <button class="tab-btn" type="button" data-pane="audio" data-i18n="audioStudio">Audio Studio</button>
+    <button class="tab-btn" type="button" data-pane="subs" data-i18n="subtitles">Subtitles</button>
+    <button class="tab-btn" type="button" data-pane="settings" data-i18n="settings">Settings</button>
+  </div>
+
+  <section class="card pane" id="pane-library">
+    <h2><span data-i18n="continueWatching">Continue watching</span></h2>
+    <div class="list" id="cwList"><p class="empty-note" data-i18n="emptyCw">Nothing started yet.</p></div>
+    <h2 style="margin-top:1rem"><span data-i18n="favorites">Favorites</span></h2>
+    <div class="list" id="favList"><p class="empty-note" data-i18n="emptyFav">No favorites yet.</p></div>
+    <h2 style="margin-top:1rem"><span data-i18n="history">History</span></h2>
+    <div class="list" id="histList"><p class="empty-note" data-i18n="emptyHist">No history yet.</p></div>
+    <h2 style="margin-top:1rem"><span data-i18n="playlists">My playlists</span></h2>
+    <div class="row">
+      <input type="text" id="plName" data-i18n-ph="plNamePh" placeholder="New playlist name…" style="flex:1">
+      <button class="btn ghost" id="plCreate" type="button" data-i18n="create">Create</button>
+    </div>
+    <div class="list" id="plList" style="margin-top:.55rem"><p class="empty-note" data-i18n="emptyPl">No playlists yet.</p></div>
+  </section>
+
+  <section class="card pane hidden" id="pane-queue">
+    <h2><span data-i18n="upNext">Up next</span> <span class="sub" data-i18n="autoNextNote">— plays automatically when a video ends</span></h2>
+    <div class="list" id="queueList"><p class="empty-note" data-i18n="emptyQueue">Queue is empty — open a playlist or use “＋ Queue” on any item.</p></div>
+    <div class="row"><button class="btn ghost" id="queueClear" type="button" data-i18n="clearQueue">Clear queue</button></div>
+  </section>
+
+  <section class="card pane hidden" id="pane-audio">
+    <h2><span data-i18n="audioStudio">Audio Studio</span></h2>
+    <div class="row">
+      <button class="btn" id="eqEnable" type="button" data-i18n="eqOff">EQ: Off</button>
+      <span class="small muted" data-i18n="eqYtNote">EQ works on files, direct links and HLS — not on YouTube videos (YouTube audio cannot be processed by the browser).</span>
+    </div>
+    <div class="eq-bands" id="eqBands"></div>
+    <div class="presets" id="eqPresets"></div>
+    <div class="slider-row"><label data-i18n="bassBoost">Bass boost</label><input type="range" id="bassBoost" min="0" max="15" step="1" value="0"><output id="bassBoostVal">+0 dB</output></div>
+    <div class="slider-row"><label data-i18n="volBoost">Volume boost</label><input type="range" id="volBoost" min="100" max="300" step="10" value="100"><output id="volBoostVal">100%</output></div>
+    <div class="slider-row"><label data-i18n="audioDelay">Audio delay</label><input type="range" id="audioDelay" min="0" max="500" step="10" value="0"><output id="audioDelayVal">0 ms</output></div>
+    <p class="note" data-i18n="eqCorsNote"><b>Note:</b> on some online videos, turning EQ on may silence the audio (the video server does not allow audio processing). If that happens, turn EQ off — the video will play normally.</p>
+  </section>
+
+  <section class="card pane hidden" id="pane-subs">
+    <h2><span data-i18n="subtitles">Subtitles</span></h2>
+    <div class="row">
+      <button class="btn ghost file-btn" id="subBtn" type="button">📄 <span data-i18n="loadSub">Load subtitle file (.srt / .vtt / .ass)</span></button>
+      <input type="file" id="subFile" accept=".srt,.vtt,.ass,.ssa" class="hidden">
+      <button class="btn ghost" id="subOff" type="button" data-i18n="subOff">Subtitles off</button>
+    </div>
+    <div class="slider-row"><label data-i18n="subDelay">Sync delay</label><input type="range" id="subDelay" min="-5" max="5" step="0.1" value="0"><output id="subDelayVal">0.0s</output></div>
+    <div class="slider-row"><label data-i18n="subSize">Text size</label><input type="range" id="subSize" min="14" max="34" step="1" value="20"><output id="subSizeVal">20px</output></div>
+    <p class="hint" id="subStatus" data-i18n="noSubLoaded">No subtitle file loaded.</p>
+  </section>
+
+  <section class="card pane hidden" id="pane-settings">
+    <h2><span data-i18n="settings">Settings</span></h2>
+    <div class="slider-row"><label data-i18n="sleepTimer">Sleep timer</label>
+      <select id="sleepSelect" style="flex:1">
+        <option value="0" data-i18n="sleepOff">Off</option>
+        <option value="15">15 min</option>
+        <option value="30">30 min</option>
+        <option value="60">60 min</option>
+        <option value="90">90 min</option>
+      </select>
+    </div>
+    <div class="row" style="margin-top:.7rem">
+      <label style="display:flex;gap:.5rem;align-items:center"><input type="checkbox" id="autoNextChk" checked> <span data-i18n="autoNext">Auto-play next in queue</span></label>
+    </div>
+    <div class="row" style="margin-top:.7rem">
+      <button class="btn ghost" id="exportData" type="button" data-i18n="backup">Backup library (JSON)</button>
+      <button class="btn ghost" id="importData" type="button" data-i18n="restore">Restore backup</button>
+      <input type="file" id="importFile" accept=".json,application/json" class="hidden">
+    </div>
+    <div class="row" style="margin-top:.7rem">
+      <button class="btn danger" id="clearData" type="button" data-i18n="clearAll">Erase player library &amp; history</button>
+    </div>
+    <p class="hint" data-i18n="privacyNote">Everything is saved only on this device (localStorage). No account, no ads, nothing is uploaded anywhere.</p>
+  </section>
+</div>
   </div>
 </div>
 

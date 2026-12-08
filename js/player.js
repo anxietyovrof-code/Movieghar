@@ -1,3 +1,4 @@
+(function () {
 /* Ultimate Video Player — সিনেমা ঝুলি
    Standalone player page. No server, no account, no ads.
    Library/history live in this device's localStorage only (uvp_* keys).
@@ -19,6 +20,11 @@ const store = {
 let toastTimer = null;
 function toast(msg) { const t = $('#gestureToast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2200); }
 
+/* v185 — embedded finder: when this script runs on index.html, #finderModal
+   exists and the finder lives inside the site (no navigation to player.html).
+   Standalone player.html has no #finderModal, so all old behavior is kept. */
+const EMBEDDED = () => !!document.getElementById('finderModal');
+
 /* ---------- language (site's saved language, else English) ---------- */
 let LANG = 'en';
 try { const s = JSON.parse(localStorage.getItem('cg_settings') || '{}'); if (s && (s.lang === 'bn' || s.lang === 'en')) LANG = s.lang; } catch (e) {}
@@ -29,9 +35,12 @@ const STR = {
 const T = k => (STR[LANG] && STR[LANG][k]) || STR.en[k] || k;
 function applyI18n() {
   document.documentElement.lang = LANG;
-  $$('[data-i18n]').forEach(el => { el.textContent = T(el.dataset.i18n); });
-  $$('[data-i18n-ph]').forEach(el => { el.setAttribute('placeholder', T(el.dataset.i18nPh)); });
-  document.title = (LANG === 'bn' ? 'প্লেয়ার' : 'Player') + ' — সিনেমা ঝুলি';
+  // v185 embedded: only the finder's own labels — the main site's
+  // [data-i18n] elements belong to app.js (its applyI18n skips the modal).
+  const scope = EMBEDDED() ? '#finderModal ' : '';
+  $$(scope + '[data-i18n]').forEach(el => { el.textContent = T(el.dataset.i18n); });
+  $$(scope + '[data-i18n-ph]').forEach(el => { el.setAttribute('placeholder', T(el.dataset.i18nPh)); });
+  if (!EMBEDDED()) document.title = (LANG === 'bn' ? 'প্লেয়ার' : 'Player') + ' — সিনেমা ঝুলি';
 }
 
 /* ---------- state ---------- */
@@ -62,6 +71,7 @@ const video = () => $('#video');
 /* ---------- theme accent ---------- */
 const ACCENTS = { gold: '#d4af37', crimson: '#ff4d6d', emerald: '#2dd4a7', violet: '#8b5cf6' };
 function applyTheme(name) {
+  if (EMBEDDED()) return; // v185 embedded: the finder keeps gold; never retheme the main site
   const c = ACCENTS[name] || ACCENTS.gold;
   document.documentElement.style.setProperty('--gold', c);
   document.documentElement.style.setProperty('--accent', c);
@@ -104,7 +114,7 @@ function setNowPlaying(item) {
   const b = document.createElement('b'); b.textContent = item.title || 'Video';
   const span = document.createElement('span'); span.textContent = ' — ' + (item.kind === 'yt' ? 'YouTube' : item.kind === 'file' ? (LANG === 'bn' ? 'ফোনের ফাইল' : 'Phone file') : (item.src || '').split('/').pop().slice(0, 60));
   $('#nowPlaying').append(b, span);
-  document.title = (item.title || 'Player') + ' — সিনেমা ঝুলি';
+  if (!EMBEDDED()) document.title = (item.title || 'Player') + ' — সিনেমা ঝুলি';
 }
 function rememberItem(item) { S.items[item.id] = item; saveLib(); }
 
@@ -118,7 +128,8 @@ function playItem(item, opts) {
     const payload = item.kind === 'yt'
       ? 'yt:' + item.ytId
       : 'url:' + encodeURIComponent(item.src || '');
-    location.href = 'index.html#play=' + payload;
+    if (EMBEDDED()) { closeFinder(); location.hash = 'play=' + payload; } // v185: same page, no reload — app.js hashchange opens the main player
+    else location.href = 'index.html#play=' + payload;
     return true;
   }
   stopAll();
@@ -298,8 +309,18 @@ function ensureYtApi() {
   return new Promise(res => {
     if (window.YT && window.YT.Player) return res(true);
     if (window.__ytApiLoading) { const iv = setInterval(() => { if (window.YT && window.YT.Player) { clearInterval(iv); res(true); } }, 300); setTimeout(() => { clearInterval(iv); res(!!(window.YT && window.YT.Player)); }, 12000); return; }
+    // v185: another loader (the main site's app.js) may already own the
+    // API script — never steal its onYouTubeIframeAPIReady callback; chain
+    // the previous handler, and if the script tag already exists just wait.
+    if (document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
+      window.__ytApiLoading = true;
+      const iv2 = setInterval(() => { if (window.YT && window.YT.Player) { clearInterval(iv2); res(true); } }, 300);
+      setTimeout(() => { clearInterval(iv2); res(!!(window.YT && window.YT.Player)); }, 12000);
+      return;
+    }
     window.__ytApiLoading = true;
-    window.onYouTubeIframeAPIReady = () => { S.ytReady = true; res(true); };
+    const prevReady = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => { try { if (typeof prevReady === 'function') prevReady(); } catch (e) {} S.ytReady = true; res(true); };
     const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api';
     s.onerror = () => res(false);
     document.head.appendChild(s);
@@ -937,6 +958,23 @@ function bindSources() {
   });
 }
 
+/* ---------- v185 embedded finder (index.html #finderModal) ---------- */
+function openFinder() {
+  const fm = document.getElementById('finderModal'); if (!fm) return;
+  // Language may have changed in the main site's settings since load.
+  try { const s = JSON.parse(localStorage.getItem('cg_settings') || '{}'); if (s && (s.lang === 'bn' || s.lang === 'en')) LANG = s.lang; } catch (e) {}
+  applyI18n(); renderAll();
+  if (window.showModal) window.showModal('finderModal'); else fm.hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+function closeFinder() {
+  const fm = document.getElementById('finderModal'); if (!fm || fm.hidden) return;
+  try { stopAll(); } catch (e) {}
+  fm.hidden = true;
+  const pm = document.getElementById('playerModal');
+  if (!pm || pm.hidden) document.body.style.overflow = '';
+}
+
 /* ---------- init ---------- */
 function init() {
   applyI18n();
@@ -949,6 +987,28 @@ function init() {
   bindGestures();
   setBrightness(1);
   renderAll();
+  // v185 embedded finder wiring (index.html only — standalone has no #finderModal).
+  const fm = document.getElementById('finderModal');
+  if (fm) {
+    const fb = document.getElementById('finderBtn');
+    if (fb) fb.addEventListener('click', openFinder);
+    // Any path that hides the modal (✕, backdrop, main-player handoff)
+    // must stop finder playback and restore scrolling — unless the main
+    // player is open, which owns the scroll lock then.
+    new MutationObserver(() => {
+      if (fm.hidden) {
+        try { stopAll(); } catch (e) {}
+        const pm = document.getElementById('playerModal');
+        if (!pm || pm.hidden) document.body.style.overflow = '';
+      }
+    }).observe(fm, { attributes: true, attributeFilter: ['hidden'] });
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      const pm = document.getElementById('playerModal');
+      if (!fm.hidden && (!pm || pm.hidden)) closeFinder();
+    });
+  }
+  if (fm) return; // v185: no query-param autoplay into a hidden modal
   const q = new URLSearchParams(location.search);
   const yt = q.get('yt') || q.get('v');
   const url = q.get('url');
@@ -957,3 +1017,5 @@ function init() {
   else if (q.get('sample')) playItem(SAMPLE);
 }
 document.addEventListener('DOMContentLoaded', init);
+
+})();
