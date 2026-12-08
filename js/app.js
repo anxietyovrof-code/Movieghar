@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v160';
+const APP_VERSION = 'v161';
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -1500,7 +1500,13 @@ const LIVE_CHANNELS = [
   // 2026-12-06T15:27:18Z ("50 Minutes | Mytv News"); new 163G1lDUgCU
   // verified: oEmbed author "mytv Bangladesh", isLive:true, play OK,
   // started 2026-12-07T14:13:21Z ("Mytv Songlap"), embedding allowed.
-  { name: 'My TV', nameBn: 'মাই টিভি', cat: 'bd', youtubeId: '163G1lDUgCU', liveChannel: 'UC9zgYOQB6zkleAQjW53DLeQ' },
+  // v161: ID refreshed 2026-12-08 11:30 sweep — old 163G1lDUgCU ended
+  // 2026-12-07T15:27:25Z (watch page: isLive false, endTimestamp present);
+  // new xGsglSGdXnE verified: oEmbed author "mytv Bangladesh",
+  // isLiveNow:true, play OK, started 2026-12-08T05:33:13Z, max 480p,
+  // embedding allowed, title "সরাসরি | ফিজিক্যাল মেডিসিন ও রিহ্যাবিলিটেশন
+  // বিষয়ে ১৩তম জাতীয় সম্মেলন".
+  { name: 'My TV', nameBn: 'মাই টিভি', cat: 'bd', youtubeId: 'xGsglSGdXnE', liveChannel: 'UC9zgYOQB6zkleAQjW53DLeQ' },
   // v85: ID refreshed 2026-12-06 20:00 sweep — old lk7hc_WSKNI rotated
   // out; new 6yC3Kqxy6qc verified: oEmbed author "Asian Television",
   // isLiveNow:true, play OK, started 2026-12-06T13:59:55Z, max 480p,
@@ -1646,7 +1652,11 @@ const LIVE_CHANNELS = [
   // 2026-12-07T07:21:08Z; new ouhWhVRI0JI verified: oEmbed author
   // "Aaj Tak", isLive:true, play OK, started 2026-12-07T06:17:30Z,
   // max 720p, embedding allowed.
-  { name: 'Aaj Tak', nameBn: 'আজ তক', cat: 'in', youtubeId: 'DAANxTM7GUU', liveChannel: 'UCt4t-jeY85JegMlZ-E5UWtA' },
+  // v161: ID refreshed 2026-12-08 11:30 sweep — old DAANxTM7GUU ended
+  // 2026-12-08T05:08:37Z; new 6WVPaMPvRmI verified: oEmbed author "Aaj Tak",
+  // isLiveNow:true, play OK, started 2026-12-08T05:15:35Z, max 1080p,
+  // embedding allowed.
+  { name: 'Aaj Tak', nameBn: 'আজ তক', cat: 'in', youtubeId: '6WVPaMPvRmI', liveChannel: 'UCt4t-jeY85JegMlZ-E5UWtA' },
   { name: 'Al Jazeera English', nameBn: 'আল জাজিরা ইংলিশ', cat: 'intl', youtubeId: 'gCNeDWCI0vo', liveChannel: 'UCNye-wNBqNL5ZzHSJj3l8Bg' },
   { name: 'DW News', nameBn: 'ডিডব্লিউ নিউজ', cat: 'intl', youtubeId: 'LuKwFajn37U', liveChannel: 'UCknLrEdhRCp1aegoMqRaCZg' },
   { name: 'TRT World', nameBn: 'টিআরটি ওয়ার্ল্ড', cat: 'intl', youtubeId: 'inJSphFFhaw', liveChannel: 'UC7fWeaHhqgM4Ry-RMpM2YYw' },
@@ -1809,7 +1819,11 @@ const LIVE_CHANNELS = [
   // 2026-12-08T04:21:35Z; new Igvin81uomo verified: oEmbed author
   // "ABP NEWS", isLive:true, play OK, started 2026-12-08T04:27:40Z,
   // max 1080p, embedding allowed, channelId matches liveChannel.
-  { name: 'ABP News', nameBn: 'এবিপি নিউজ', cat: 'in', youtubeId: 'Igvin81uomo', liveChannel: 'UCRWFSbif-RFENbBrSiez1DA' },
+  // v161: ID refreshed 2026-12-08 11:30 sweep — old Igvin81uomo ended
+  // 2026-12-08T05:21:12Z; new zWTvT5PRA0M verified: oEmbed author "ABP NEWS",
+  // isLiveNow:true, play OK, started 2026-12-08T05:20:22Z, max 720p,
+  // embedding allowed.
+  { name: 'ABP News', nameBn: 'এবিপি নিউজ', cat: 'in', youtubeId: 'zWTvT5PRA0M', liveChannel: 'UCRWFSbif-RFENbBrSiez1DA' },
   { name: 'Times Now', nameBn: 'টাইমস নাউ', cat: 'in', youtubeId: 'H-5FHS3ECEY', liveChannel: 'UC6RJ7-PaXg6TIH2BzZfTV7w' },
   // v39: +4 Indian 24/7 news channels (verified 2026-12-05 00:19 sweep:
   // oEmbed official author + isLive:true + play OK + embedding allowed).
@@ -1832,7 +1846,11 @@ const LIVE_CHANNELS = [
   // new 5XOx_lqBtHA verified: /live top + oEmbed author "Zee News" +
   // watch page isLiveNow:true, play OK, started 2026-12-07T18:34:42Z,
   // max 1080p, embedding allowed, channelId matches stored liveChannel.
-  { name: 'Zee News', nameBn: 'জি নিউজ', cat: 'in', youtubeId: '5XOx_lqBtHA', liveChannel: 'UCIvaYmXn910QMdemBG3v1pQ' },
+  // v161: ID refreshed 2026-12-08 11:30 sweep — old 5XOx_lqBtHA ended
+  // 2026-12-08T05:18:00Z; new xUkIWRpaD7A verified: oEmbed author "Zee News",
+  // isLiveNow:true, play OK, started 2026-12-08T05:26:16Z, max 480p,
+  // embedding allowed.
+  { name: 'Zee News', nameBn: 'জি নিউজ', cat: 'in', youtubeId: 'xUkIWRpaD7A', liveChannel: 'UCIvaYmXn910QMdemBG3v1pQ' },
   // v73: ID refreshed 2026-12-06 13:51 sweep — old k7HbmrLPARU ended
   // 2026-12-06T07:22Z; new bH05N7J14z8 verified: oEmbed author
   // "IndiaTV", isLive:true, play OK, started 2026-12-06T07:27:52Z,
@@ -1865,7 +1883,11 @@ const LIVE_CHANNELS = [
   // 2026-12-07T07:33:33Z; new 1FRyUHTEFvQ verified: oEmbed author
   // "Republic Bharat", isLive:true, play OK, started 2026-12-07T07:31:40Z,
   // max 1080p, embedding allowed.
-  { name: 'Republic Bharat', nameBn: 'রিপাবলিক ভারত', cat: 'in', youtubeId: '-vUQmg3Q5Kc', liveChannel: 'UC7wXt18f2iA3EDXeqAVuKng' },
+  // v161: ID refreshed 2026-12-08 11:30 sweep — old -vUQmg3Q5Kc ended
+  // 2026-12-08T05:26:37Z; new DysW-Po0VOQ verified: oEmbed author
+  // "Republic Bharat", isLiveNow:true, play OK, started 2026-12-08T05:25:36Z,
+  // max 1080p, embedding allowed.
+  { name: 'Republic Bharat', nameBn: 'রিপাবলিক ভারত', cat: 'in', youtubeId: 'DysW-Po0VOQ', liveChannel: 'UC7wXt18f2iA3EDXeqAVuKng' },
   // v73: ID refreshed 2026-12-06 13:51 sweep — old yFsc97VEzRc ended
   // 2026-12-06T07:43Z and is now UNPLAYABLE ("This live stream recording
   // is not available"); new l3joQNRTASc verified: oEmbed author
@@ -1880,7 +1902,12 @@ const LIVE_CHANNELS = [
   // per BTV v142 / T Sports v143 precedent. Next sweep re-checks.
   { name: 'CNN-News18', nameBn: 'সিএনএন-নিউজ১৮', cat: 'in', youtubeId: 'VGcSXNaQM8A', liveChannel: 'UCef1-8eOpJgud7szVPlZQAQ' },
   // v91: ID refreshed 2026-12-06 21:00 sweep — old Jp2wzxQh8gQ ended 2026-12-06T12:46:29Z; new verified live, started 14:47:52Z, 1080p; new 2FZUQGQPrMs verified: oEmbed official author + isLive:true + play OK + embedding allowed.
-  { name: 'News18 India', nameBn: 'নিউজ১৮ ইন্ডিয়া', cat: 'in', youtubeId: '6Gb4_9e_dX4', liveChannel: 'UCPP3etACgdUWvizcES1dJ8Q' },
+  // v161: ID refreshed 2026-12-08 11:30 sweep — old 6Gb4_9e_dX4 ended
+  // 2026-12-08T04:48:50Z; new 6VeG2d_PmIg verified: oEmbed author
+  // "News18 India", isLiveNow:true, play OK, started 2026-12-08T05:01:11Z,
+  // max 720p, embedding allowed. (First /live top H4L30i8sU1c ended
+  // 05:35:07Z mid-check; re-resolved to 6VeG2d_PmIg and verified.)
+  { name: 'News18 India', nameBn: 'নিউজ১৮ ইন্ডিয়া', cat: 'in', youtubeId: '6VeG2d_PmIg', liveChannel: 'UCPP3etACgdUWvizcES1dJ8Q' },
   { name: 'Mirror Now', nameBn: 'মিরর নাউ', cat: 'in', youtubeId: '8_JeIU_s8JM', liveChannel: 'UCWCEYVwSqr7Epo6sSCfUgiw' },
   // v91: ID refreshed 2026-12-06 21:00 sweep — old BcInLZtIFCg ended 2026-12-06T13:55:21Z; new verified live, started 13:55:51Z, 720p; new x3bsnakLRuo verified: oEmbed official author + isLive:true + play OK + embedding allowed.
   // v106: ID refreshed 2026-12-07 12:30 sweep — old EkRbtxaeCss ended
@@ -1926,7 +1953,11 @@ const LIVE_CHANNELS = [
   // allowed. Major Indian English news (Network18), rolling live, same
   // pattern as the v33/v39 Indian additions — liveChannel so the embed
   // follows the channel's current live when the ID rotates.
-  { name: 'Firstpost', nameBn: 'ফার্স্টপোস্ট', cat: 'in', youtubeId: 'p2uYkQRiOmY', liveChannel: 'UCz8QaiQxApLq8sLNcszYyJw' },
+  // v161: ID refreshed 2026-12-08 11:30 sweep — old p2uYkQRiOmY ended
+  // 2026-12-08T05:02:16Z; new pxlhtTxWvdU verified: oEmbed author "Firstpost",
+  // isLiveNow:true, play OK, started 2026-12-08T05:32:14Z, max 1080p,
+  // embedding allowed.
+  { name: 'Firstpost', nameBn: 'ফার্স্টপোস্ট', cat: 'in', youtubeId: 'pxlhtTxWvdU', liveChannel: 'UCz8QaiQxApLq8sLNcszYyJw' },
   // v76: TV9 Bharatvarsh — verified 2026-12-06 14:45 sweep: oEmbed
   // author "TV9 Bharatvarsh", isLiveNow:true, play OK, title "TV9
   // Bharatvarsh LIVE: Delimitation Bill | PM Modi | RJD | BJP | Rahul
@@ -1949,7 +1980,11 @@ const LIVE_CHANNELS = [
   // new 9HteYGwWbPY verified: oEmbed author "TV9 Bharatvarsh",
   // isLive:true, play OK, started 2026-12-07T06:51:41Z, max 720p,
   // embedding allowed.
-  { name: 'TV9 Bharatvarsh', nameBn: 'টিভি৯ ভারতবর্ষ', cat: 'in', youtubeId: '8JlLe1hHjW0', liveChannel: 'UCOutOIcn_oho8pyVN3Ng-Pg' },
+  // v161: ID refreshed 2026-12-08 11:30 sweep — old 8JlLe1hHjW0 ended
+  // 2026-12-08T05:07:20Z; new 6YOgYu3F8Sw verified: oEmbed author
+  // "TV9 Bharatvarsh", isLiveNow:true, play OK, started 2026-12-08T05:17:11Z,
+  // max 720p, embedding allowed.
+  { name: 'TV9 Bharatvarsh', nameBn: 'টিভি৯ ভারতবর্ষ', cat: 'in', youtubeId: '6YOgYu3F8Sw', liveChannel: 'UCOutOIcn_oho8pyVN3Ng-Pg' },
   // v53: TV9 Bangla + ABP Ananda — verified 2026-12-05 22:00 sweep
   // (re-verified from 21:45 queue): TV9 oEmbed "TV9 Bangla", 1080p,
   // unbroken since 2025-08-14; ABP oEmbed "ABP ANANDA", 1080p,
@@ -1980,7 +2015,12 @@ const LIVE_CHANNELS = [
   // and follows the next live automatically. Re-add a fixed ID when a
   // verified live appears.
   { name: '24 News HD', nameBn: '২৪ নিউজ এইচডি', cat: 'pk', liveChannel: 'UCcmpeVbSSQlZRvHfdC-CRwg' },
-  { name: 'Neo News', nameBn: 'নিও নিউজ', cat: 'pk', youtubeId: 'r17QuTy4mtk', liveChannel: 'UCVFRuO5SJ45-pu8PMLKzS2Q' },
+  // v161: ID refreshed 2026-12-08 11:30 sweep — old r17QuTy4mtk ended
+  // 2026-12-07T13:27:44Z (watch page: UNPLAYABLE, recording not available);
+  // new MXtH9SWJ4mA verified: oEmbed author "Neo News", isLiveNow:true,
+  // play OK, started 2026-12-08T04:46:18Z, max 720p, embedding allowed,
+  // title "NEO NEWS LIVE | Latest Pakistan News 24/7".
+  { name: 'Neo News', nameBn: 'নিও নিউজ', cat: 'pk', youtubeId: 'MXtH9SWJ4mA', liveChannel: 'UCVFRuO5SJ45-pu8PMLKzS2Q' },
   // v33: Express Entertainment, Zee TV + Sony SAB DELETED — no live
   // stream in months (Express last live 2026-04-13, Zee TV 2024-08-26,
   // Sony SAB 2025-02-24 — a 2.5-minute test). The channel-embed only
