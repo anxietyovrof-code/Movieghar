@@ -110,6 +110,12 @@
     <div id="collectionsList" class="collections"></div>
   </section>
 
+  <!-- v155: Site status strip — Home tab only, one line, filled by JS
+       from data/status.json (fallback: locally computed counts). -->
+  <section id="statusStripSec" class="row-sec" hidden>
+    <p class="status-strip" id="statusStrip" aria-live="polite"></p>
+  </section>
+
   <section class="grid-sec">
     <div class="row-head">
       <h2 class="row-title" id="gridTitle" data-i18n="allTitles">All titles</h2>
@@ -441,12 +447,34 @@
   </div>
 </div>
 
+<!-- Guide + Site Status (v155): floating "?" opens a bottom sheet with
+     plain-language how-to topics and the site's live status, so the site
+     guides visitors and shows what's wrong where even when the owner is away. -->
+<div class="modal" id="guideModal" hidden role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+  <div class="modal-backdrop" data-close="guideModal"></div>
+  <div class="modal-card guide-card">
+    <button class="icon-btn close-x" type="button" data-close="guideModal" aria-label="Close">✕</button>
+    <h2 id="guideTitle" data-i18n="guideTitle">সহায়ক</h2>
+    <h3 class="guide-sub" data-i18n="statusTitle">সাইটের অবস্থা</h3>
+    <div id="guideStatusBox" class="guide-status" aria-live="polite"></div>
+    <h3 class="guide-sub" data-i18n="guideTopics">গাইড</h3>
+    <div id="guideTopics" class="guide-topics"></div>
+    <div id="guideStepsWrap" class="guide-steps-wrap" hidden>
+      <h3 id="guideStepsTitle" class="guide-steps-title"></h3>
+      <ol id="guideSteps" class="guide-steps"></ol>
+    </div>
+  </div>
+</div>
+
 <!-- Download progress (v121): global — visible even when a download is started from the detail modal -->
 <div class="player-dl" id="playerDl" hidden>
   <div class="dl-info"><span id="dlLabel"></span><span id="dlPct">0%</span></div>
   <progress id="dlBar" max="100" value="0"></progress>
   <button id="dlCancel" class="btn ghost" type="button" data-i18n="cancel">Cancel</button>
 </div>
+<!-- v155: floating help button — gold "?", bottom-right; hidden while the
+     player is open (see bindGuideFab in app.js), never covers player controls. -->
+<button id="guideFab" class="guide-fab" type="button" aria-label="Help">?</button>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <noscript><p style="padding:2rem;text-align:center">সিনেমা ঝুলি needs JavaScript enabled.</p></noscript>
 </body>

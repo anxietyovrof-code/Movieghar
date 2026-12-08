@@ -531,3 +531,28 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
   .collection{min-height:6.2rem}
   .collection .c-name{font-size:.95rem}
 }
+
+/* v155: Guide FAB + Site Status — Gilt Frame gold, One UI simplicity.
+   The floating "?" sits bottom-right, below the modal layer (z-index 80)
+   so it never covers the player or any sheet; JS hides it while the
+   player modal is open. */
+.guide-fab{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:60;width:3.4rem;height:3.4rem;border-radius:50%;background:var(--gradient);color:var(--on-accent);font-family:var(--font-display);font-size:1.7rem;font-weight:800;line-height:1;box-shadow:0 8px 22px rgba(0,0,0,.6),0 0 18px rgba(212,175,55,.35);display:flex;align-items:center;justify-content:center}
+.guide-fab:active{transform:scale(.94)}
+.guide-card h2{font-family:var(--font-display)}
+.guide-sub{font-family:var(--font-display);font-size:1.05rem;margin:.2rem 0 .6rem}
+.guide-status{border:1px solid var(--gold-line);border-radius:var(--radius-sm);padding:.8rem .9rem;margin-bottom:1rem;background:var(--surface-2)}
+.guide-status-row{display:flex;gap:.6rem;justify-content:space-between;padding:.28rem 0;font-size:.92rem}
+.guide-status-k{color:var(--muted);flex:0 0 auto}
+.guide-status-v{font-weight:650;text-align:right}
+.guide-status-fixes{align-items:flex-start;flex-direction:column;gap:.3rem}
+.guide-fixes{margin:.1rem 0 0;padding-left:1.1rem;color:var(--muted);font-size:.88rem}
+.guide-fixes li{margin:.15rem 0}
+.guide-topics{display:flex;flex-direction:column;gap:.5rem}
+.guide-topic{display:flex;align-items:center;justify-content:space-between;gap:.6rem;width:100%;text-align:left;padding:.85rem 1rem;min-height:3rem;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface-2);font-weight:650}
+.guide-topic.open{border-color:var(--gold-line-strong);color:var(--accent-2)}
+.guide-topic-c{color:var(--accent);font-size:1.1rem}
+.guide-steps-wrap{margin-top:.9rem;border-top:1px solid var(--border);padding-top:.8rem}
+.guide-steps-title{font-family:var(--font-display);font-size:1.05rem;margin:.1rem 0 .5rem}
+.guide-steps{margin:0;padding-left:1.3rem;line-height:1.65}
+.guide-steps li{margin:.35rem 0}
+.status-strip{margin:0;padding:.2rem 0;font-size:.85rem;color:var(--muted);text-align:center}
