@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v164';
+const APP_VERSION = 'v165';
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -1372,7 +1372,12 @@ const LIVE_CHANNELS = [
   // new J7ejgn-DXI8 verified: oEmbed author "GTV News", isLive:true,
   // play OK, started 2026-12-07T16:01:48Z, embedding allowed,
   // "টাইমলাইন বাংলাদেশ | Gtv Live".
-  { name: 'Gazi TV (GTV)', nameBn: 'গাজী টিভি', cat: 'bd', youtubeId: 'hCtYQm1LfuM', liveChannel: 'UCjIi0uZg4h5Ar8gvLDTrGwA' },
+  // v165: ID refreshed 2026-12-08 12:15 sweep — old hCtYQm1LfuM ended
+  // 2026-12-08T04:26:29Z (\"জিটিভির সকালের সংবাদ\"); new Q9DxNs2gvCI
+  // verified: /live top (count 21) + oEmbed author \"GTV News\" +
+  // watch page isLiveNow:true, play OK, started 2026-12-08T06:00:50Z,
+  // embedding allowed, \"জিটিভির মধ্যাহ্নের সংবাদ, ০৮ ডিসেম্বর ২০২৬\".
+  { name: 'Gazi TV (GTV)', nameBn: 'গাজী টিভি', cat: 'bd', youtubeId: 'Q9DxNs2gvCI', liveChannel: 'UCjIi0uZg4h5Ar8gvLDTrGwA' },
   { name: 'EKHON TV', nameBn: 'এখন টিভি', cat: 'bd', youtubeId: 'VfTpNyBbvEQ', liveChannel: 'UCWVqdPTigfQ-cSNwG7O9MeA' },
   { name: 'NTV', nameBn: 'এনটিভি', cat: 'bd', youtubeId: 'bzkwxuW8Z4k', liveChannel: 'UC0V3IJCnr6ZNjB9t_GLhFFA' },
   { name: 'RTV', nameBn: 'আরটিভি', cat: 'bd', youtubeId: 'QPznOv9g7fM', liveChannel: 'UCR0hSGudjeZfnGL3uodU9Sw' },
@@ -1614,9 +1619,15 @@ const LIVE_CHANNELS = [
   // "T Sports" + watch-page isLiveContent:true, started
   // 2026-12-08T04:49:26Z, 1080p, embeddable, channelId matches,
   // "LIVE | Samakal vs New Nation | ABG Media Cup Football 2026".
+  // v165: ID refreshed 2026-12-08 12:15 sweep — old Rc5maDoFL_Y ENDED
+  // 2026-12-08T05:54:52Z (Samakal vs New Nation match over);
+  // new 8m4skj0Ybbo verified: /live top (count 21) + oEmbed author
+  // \"T Sports\" + watch-page isLiveNow:true, play OK, started
+  // 2026-12-08T06:05:55Z, embedding allowed,
+  // \"LIVE | Jugantor vs Jagonews24 | ABG Media Cup Football 2026\".
   // Event-based (football match) — replaces the dead stored fallback ID
   // only; channel-embed keeps it live between events.
-  { name: 'T Sports', nameBn: 'টি স্পোর্টস', cat: 'bd', youtubeId: 'Rc5maDoFL_Y', liveChannel: 'UC2t9imwIR7xlDfma3CmRKJQ' },
+  { name: 'T Sports', nameBn: 'টি স্পোর্টস', cat: 'bd', youtubeId: '8m4skj0Ybbo', liveChannel: 'UC2t9imwIR7xlDfma3CmRKJQ' },
   // v89: Bangladesh Cricket (BCB) — added at the user's request (cricket +
   // football channels, 2026-12-06). Official channel "Bangladesh Cricket :
   // The Tigers" (@bcbtigercricket, 1.28M subs) — streams home matches free
