@@ -108,8 +108,19 @@ function setNowPlaying(item) {
 }
 function rememberItem(item) { S.items[item.id] = item; saveLib(); }
 
+/* v180: every video plays in the site's own main player — player.html only
+   finds/chooses videos. Link-based plays hand off to index.html#play=...
+   Local files keep in-page playback: their blob URLs die on navigation. */
 function playItem(item, opts) {
   opts = opts || {};
+  if (item && (item.kind === 'yt' || item.kind === 'url')) {
+    recordHistory(item); // uvp history + main-site mirror (cg_played/cg_history)
+    const payload = item.kind === 'yt'
+      ? 'yt:' + item.ytId
+      : 'url:' + encodeURIComponent(item.src || '');
+    location.href = 'index.html#play=' + payload;
+    return true;
+  }
   stopAll();
   hideError(); hideSpinner(); showEmpty();
   S.cur = item; S.retry = 0; S.ab = null; $('#abBtn').classList.remove('on');
@@ -118,6 +129,7 @@ function playItem(item, opts) {
   if (item.kind === 'yt') playYouTube(item, opts.resume !== false);
   else playVideoSrc(item, opts.resume !== false);
   renderAll();
+  return false;
 }
 
 const SAMPLE = { id: 'sample-bbb', kind: 'url', src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4', title: 'Big Buck Bunny — ' + (LANG === 'bn' ? 'নমুনা ভিডিও (Blender, পাবলিক ডোমেইন)' : 'Sample video (Blender, public domain)'), thumb: '' };
@@ -799,7 +811,7 @@ function playYtInput() {
   const id = extractYtId(val);
   if (!id) { toast(LANG === 'bn' ? 'সঠিক YouTube লিংক দিন।' : 'Enter a valid YouTube link.'); return; }
   const item = { id: 'yt:' + id, kind: 'yt', ytId: id, src: 'https://www.youtube.com/watch?v=' + id, title: 'YouTube • ' + id, thumb: ytThumb(id) };
-  playItem(item);
+  if (playItem(item)) return; // v180: handed off to the main player
   updateYtTitle(item);
 }
 function playUrlInput() {
