@@ -56683,5 +56683,64 @@
   "videoUrl": "",
   "year": 2022,
   "youtubeId": "7HYL2GQXhcs"
+ },
+ {
+  "addedDate": "2026-12-08",
+  "country": "বাংলাদেশ",
+  "description": "Rtv Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Drama",
+  "industry": "ঢালিউড",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "Phera",
+  "poster": "https://i.ytimg.com/vi/QBp8tGOgqlA/maxresdefault.jpg",
+  "providerName": "Rtv Movies (Official)",
+  "videoUrl": "",
+  "year": 2023,
+  "youtubeId": "QBp8tGOgqlA",
+  "cast": [
+   "Yash Rohan",
+   "Prarthana Fardin Dighi"
+  ]
+ },
+ {
+  "addedDate": "2026-12-08",
+  "country": "ভারত",
+  "description": "Bongo Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Drama",
+  "industry": "টলিউড",
+  "kind": "movie",
+  "language": "বাংলা ডাবড",
+  "name": "Poribar",
+  "poster": "https://i.ytimg.com/vi/ry7yLxCYyVo/maxresdefault.jpg",
+  "providerName": "Bongo Movies (Official)",
+  "videoUrl": "",
+  "year": 2017,
+  "youtubeId": "ry7yLxCYyVo",
+  "cast": [
+   "Sharwanand",
+   "Anupama Parameswaran",
+   "Prakash Raj"
+  ]
+ },
+ {
+  "addedDate": "2026-12-08",
+  "country": "বাংলাদেশ",
+  "description": "Tiger Media-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Action",
+  "industry": "ঢালিউড",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "Gunda The Terrorist",
+  "poster": "https://i.ytimg.com/vi/bVJDtrzBPmE/maxresdefault.jpg",
+  "providerName": "Tiger Media (Official)",
+  "videoUrl": "",
+  "year": 2015,
+  "youtubeId": "bVJDtrzBPmE",
+  "cast": [
+   "Bappy",
+   "Achol",
+   "Misha Sawdagar"
+  ]
  }
 ]
