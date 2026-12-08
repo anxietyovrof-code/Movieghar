@@ -1600,8 +1600,22 @@ const LIVE_CHANNELS = [
   // v32: promoted back from link-outs as a channel-embed — its v27 ID
   // was only a 29-minute bulletin, not 24/7; the embed plays the
   // channel's live whenever it is on. Verified from @banglavisionlive.
-  { name: 'BanglaVision', nameBn: 'বাংলাভিশন', cat: 'bd', liveChannel: 'UCAIEufoszs1J38-pKECORRg' },
+  // v180: ID stored 2026-12-08 18:45 sweep — /live top G6Nv-4LQ3Ig
+  // verified live: oEmbed author "BanglaVision LIVE", watch page
+  // isLiveNow:true, started 2026-12-08T12:34:02Z, max 720p,
+  // "🔴সরাসরি | টকশো 'ফ্রন্ট লাইন' | 08 December 2026".
+  // (Talk-show bulletin — next sweep converts back to channel-embed
+  // when it ends, per the GTV pattern.)
+  { name: 'BanglaVision', nameBn: 'বাংলাভিশন', cat: 'bd', youtubeId: 'G6Nv-4LQ3Ig', liveChannel: 'UCAIEufoszs1J38-pKECORRg' },
   { name: 'Ekushey TV', nameBn: 'একুশে টিভি', cat: 'bd', hlsUrl: 'https://ekusheyserver.com/etvlivesn.m3u8' },
+  // v180: NEW 2026-12-08 18:45 sweep — Green TV (BD satellite channel).
+  // Official @GreenTelevisionNews (UCF6ow6hHAHL2yTAVqR_sbow), daily live
+  // bulletins (11AM/noon/5PM/10PM); latest 5PM bulletin ended
+  // 2026-12-08T11:11:32Z (8 min, 1080p). Channel-embed (bulletin-style,
+  // like GTV/SA TV — embed follows the next live automatically).
+  // Deepto/ATN Bangla were deleted for never going live; Green TV goes
+  // live daily, so it stays.
+  { name: 'Green TV', nameBn: 'গ্রিন টিভি', cat: 'bd', liveChannel: 'UCF6ow6hHAHL2yTAVqR_sbow' },
   // v87: T Sports — added at the user's request ("টি-স্পোর্টস থেকে শুরু
   // করে সব"). Verified 2026-12-06 20:45: oEmbed author "T Sports",
   // isLiveContent:true, live now (ILT20 match sQCHL0FNb68). The match
@@ -5319,6 +5333,60 @@ function bindGuideFab() {
   sync();
 }
 
+/* v180: #play= handoff from player.html — every video plays in the site's
+   own main player. player.html only finds/chooses videos; playback lives
+   here. Local files never arrive here (blob URLs die on navigation). */
+function hashStr(s) { // same algorithm as player.js hash() — 'pl:' ids must match
+  let h = 0; for (let i = 0; i < s.length; i++) { h = ((h << 5) - h + s.charCodeAt(i)) | 0; }
+  return 'h' + Math.abs(h).toString(36);
+}
+function handlePlayHash() {
+  const m = (location.hash || '').match(/^#play=(yt:.+|url:.+)$/);
+  if (!m) return;
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  const raw = m[1];
+  const today = new Date(); const pad = n => String(n).padStart(2, '0');
+  const addedDate = today.getFullYear() + '-' + pad(today.getMonth() + 1) + '-' + pad(today.getDate());
+  let item = null;
+  if (raw.startsWith('yt:')) {
+    const id = raw.slice(3);
+    if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+    const played = (LS.get('played', []) || []).find(r => r.id === 'yt:' + id);
+    item = { id: 'yt:' + id, youtubeId: id, name: (played && played.name) || 'YouTube ভিডিও', poster: (played && played.poster) || ('https://i.ytimg.com/vi/' + id + '/hqdefault.jpg'), kind: 'movie', language: '', addedDate };
+    // Resolve the real title via oEmbed so the player + History show the
+    // video's name instead of the placeholder.
+    fetch('https://www.youtube.com/oembed?url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id) + '&format=json').then(r => r.ok ? r.json() : null).then(j => {
+      if (!j || !j.title) return;
+      item.name = j.title;
+      if (j.thumbnail_url) item.poster = j.thumbnail_url;
+      if (P.item === item) { const t = document.getElementById('playerTitle'); if (t) t.textContent = j.title; }
+      const played2 = LS.get('played', []) || [];
+      const i = played2.findIndex(r => r.id === item.id);
+      if (i >= 0) { played2[i].name = j.title; if (j.thumbnail_url) played2[i].poster = j.thumbnail_url; LS.set('played', played2); }
+    }).catch(() => {});
+  } else {
+    let url = '';
+    try { url = decodeURIComponent(raw.slice(4)); } catch (e) { return; }
+    if (!/^https?:\/\//i.test(url)) return;
+    const pid = 'pl:' + hashStr(url);
+    const played = (LS.get('played', []) || []).find(r => r.id === pid);
+    let name = (played && played.name) || '';
+    if (!name) { try { name = decodeURIComponent(url.split('/').pop().split('?')[0] || url); } catch (e) { name = url; } }
+    // custom:true — a video the user chose in the Player page, same trust
+    // as a user upload: resolveCandidates accepts any https videoUrl.
+    item = { id: pid, videoUrl: url, name, poster: null, kind: 'movie', language: '', custom: true, addedDate };
+  }
+  if (!item) return;
+  // Safety net — player.html normally mirrors the record before navigating —
+  // so History + Continue Watching pick the video up even from a bare link.
+  const playedAll = LS.get('played', []) || [];
+  if (!playedAll.some(r => r.id === item.id)) {
+    playedAll.unshift({ id: item.id, youtubeId: item.youtubeId || '', videoUrl: item.videoUrl || '', name: item.name, poster: item.poster || null, kind: 'movie', language: '', custom: !!item.custom, addedDate });
+    LS.set('played', playedAll.slice(0, 50));
+  }
+  openPlayer(item);
+}
+
 async function init() {
   S.library = []; S.uploadItems = [];
   applySettings();
@@ -5352,6 +5420,8 @@ async function init() {
   // section below the fold, so load them after the first render instead;
   // loadProviderFeed re-renders the library when a feed arrives.
   loadCustomRepos();
+  // v180: a video chosen in player.html opens here in the main player.
+  try { handlePlayHash(); } catch (e) {}
 }
 document.addEventListener('DOMContentLoaded', init);
 
