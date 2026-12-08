@@ -5263,9 +5263,16 @@ async function init() {
   // to Home; 'discover'/'archive' are normalised inside setTab. 18+ still
   // goes through its every-tap age gate (v135) — setTab('adult') shows the
   // modal and stays on Home until Yes is tapped.
+  // v173: a saved 'adult' tab restores ONLY on a reload. On a fresh entry
+  // the 18+ warning must not pop up uninvited — the user opens the site
+  // and gets the gate before tapping anything. A reload from 18+ still
+  // returns there (through the v135 gate, Yes to enter). Other tabs
+  // restore as before.
   const VALID_TABS = ['home', 'movies', 'series', 'natok', 'other', 'livetv', 'watchlist', 'history', 'adult'];
   const savedTab = LS.get('tab', 'home');
-  setTab(VALID_TABS.includes(savedTab) ? savedTab : 'home');
+  const navType = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0] || {}).type;
+  const restoreTab = (savedTab === 'adult' && navType !== 'reload') ? 'home' : savedTab;
+  setTab(VALID_TABS.includes(restoreTab) ? restoreTab : 'home');
   // v23: custom repos used to be fetched (up to 6 sequential network
   // round-trips) BEFORE the first paint. They only feed the providers
   // section below the fold, so load them after the first render instead;
