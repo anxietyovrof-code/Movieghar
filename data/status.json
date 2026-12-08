@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-08T13:15:00+06:00",
+  "checkedAt": "2026-12-08T14:23:00+06:00",
   "liveChannels": 85,
   "recentFixes": [
     "24 News HD-এর লাইভ আইডি যোগ করা হয়েছে (v168)",
@@ -7,10 +7,10 @@
     "NDTV 24x7 ও ABP News-এর লাইভ আইডি বদলানো হয়েছে (v164)"
   ],
   "titles": {
-    "movies": 767,
+    "movies": 768,
     "natoks": 83,
     "series": 76,
-    "total": 926
+    "total": 927
   },
   "version": "v168"
 }
