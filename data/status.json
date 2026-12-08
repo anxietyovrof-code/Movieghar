@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-08T14:23:00+06:00",
+  "checkedAt": "2026-12-08T14:28:00+06:00",
   "liveChannels": 85,
   "recentFixes": [
+    "Gazi TV ও My TV-এর লাইভ আইডি বদলানো হয়েছে (v169)",
     "24 News HD-এর লাইভ আইডি যোগ করা হয়েছে (v168)",
-    "Gazi TV ও T Sports-এর লাইভ আইডি বদলানো হয়েছে (v165)",
-    "NDTV 24x7 ও ABP News-এর লাইভ আইডি বদলানো হয়েছে (v164)"
+    "Gazi TV ও T Sports-এর লাইভ আইডি বদলানো হয়েছে (v165)"
   ],
   "titles": {
     "movies": 768,
@@ -12,5 +12,5 @@
     "series": 76,
     "total": 927
   },
-  "version": "v168"
+  "version": "v169"
 }

@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v168';
+const APP_VERSION = 'v169';
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -1338,7 +1338,11 @@ const LIVE_CHANNELS = [
   // verified: /live top (count 21) + oEmbed author \"GTV News\" +
   // watch page isLiveNow:true, play OK, started 2026-12-08T06:00:50Z,
   // embedding allowed, \"জিটিভির মধ্যাহ্নের সংবাদ, ০৮ ডিসেম্বর ২০২৬\".
-  { name: 'Gazi TV (GTV)', nameBn: 'গাজী টিভি', cat: 'bd', youtubeId: 'Q9DxNs2gvCI', liveChannel: 'UCjIi0uZg4h5Ar8gvLDTrGwA' },
+  // v169: ID refreshed 2026-12-08 14:15 sweep — old Q9DxNs2gvCI ended
+  // 2026-12-08T06:27:20Z; new 2HE291kUsb8 verified: oEmbed author "GTV News",
+  // isLiveNow:true, play OK, started 2026-12-08T08:00:32Z, max 1080p,
+  // embedding allowed.
+  { name: 'Gazi TV (GTV)', nameBn: 'গাজী টিভি', cat: 'bd', youtubeId: '2HE291kUsb8', liveChannel: 'UCjIi0uZg4h5Ar8gvLDTrGwA' },
   { name: 'EKHON TV', nameBn: 'এখন টিভি', cat: 'bd', youtubeId: 'VfTpNyBbvEQ', liveChannel: 'UCWVqdPTigfQ-cSNwG7O9MeA' },
   { name: 'NTV', nameBn: 'এনটিভি', cat: 'bd', youtubeId: 'bzkwxuW8Z4k', liveChannel: 'UC0V3IJCnr6ZNjB9t_GLhFFA' },
   { name: 'RTV', nameBn: 'আরটিভি', cat: 'bd', youtubeId: 'QPznOv9g7fM', liveChannel: 'UCR0hSGudjeZfnGL3uodU9Sw' },
@@ -1495,7 +1499,11 @@ const LIVE_CHANNELS = [
   // isLiveNow:true, play OK, started 2026-12-08T05:33:13Z, max 480p,
   // embedding allowed, title "সরাসরি | ফিজিক্যাল মেডিসিন ও রিহ্যাবিলিটেশন
   // বিষয়ে ১৩তম জাতীয় সম্মেলন".
-  { name: 'My TV', nameBn: 'মাই টিভি', cat: 'bd', youtubeId: 'xGsglSGdXnE', liveChannel: 'UC9zgYOQB6zkleAQjW53DLeQ' },
+  // v169: ID refreshed 2026-12-08 14:15 sweep — old xGsglSGdXnE ended
+  // 2026-12-08T07:38:17Z; new s1n7KubLAek verified: oEmbed author
+  // "mytv Bangladesh", isLiveNow:true, play OK, started 2026-12-08T08:21:34Z,
+  // max 480p (channel's own stream), embedding allowed.
+  { name: 'My TV', nameBn: 'মাই টিভি', cat: 'bd', youtubeId: 's1n7KubLAek', liveChannel: 'UC9zgYOQB6zkleAQjW53DLeQ' },
   // v85: ID refreshed 2026-12-06 20:00 sweep — old lk7hc_WSKNI rotated
   // out; new 6yC3Kqxy6qc verified: oEmbed author "Asian Television",
   // isLiveNow:true, play OK, started 2026-12-06T13:59:55Z, max 480p,
