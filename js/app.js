@@ -1671,11 +1671,12 @@ const LIVE_CHANNELS = [
   // 2026-12-08T05:08:37Z; new 6WVPaMPvRmI verified: oEmbed author "Aaj Tak",
   // isLiveNow:true, play OK, started 2026-12-08T05:15:35Z, max 1080p,
   // embedding allowed.
-  // v167: ID refreshed 2026-12-08 12:30 sweep — old 6WVPaMPvRmI ended
-  // 2026-12-08T05:56:09Z; new Zi23b2h9w8M verified: oEmbed author "Aaj Tak",
-  // isLiveNow:true, play OK, started 2026-12-08T06:06:14Z, max 720p,
-  // embedding allowed.
-  { name: 'Aaj Tak', nameBn: 'আজ তক', cat: 'in', youtubeId: 'Zi23b2h9w8M', liveChannel: 'UCt4t-jeY85JegMlZ-E5UWtA' },
+  // v176: ID refreshed 2026-12-08 18:15 sweep — old Zi23b2h9w8M ended
+  // 2026-12-08T08:07:37Z (Akhilesh Yadav event live); new Nq2wYlWFucg
+  // verified strict: oEmbed author "Aaj Tak", isLiveNow:true, play OK,
+  // started 2022-11-20T19:08:04Z (unbroken 24/7 run), max 1080p,
+  // embedding allowed, channelId matches, "Aaj Tak LIVE TV".
+  { name: 'Aaj Tak', nameBn: 'আজ তক', cat: 'in', youtubeId: 'Nq2wYlWFucg', liveChannel: 'UCt4t-jeY85JegMlZ-E5UWtA' },
   { name: 'Al Jazeera English', nameBn: 'আল জাজিরা ইংলিশ', cat: 'intl', youtubeId: 'gCNeDWCI0vo', liveChannel: 'UCNye-wNBqNL5ZzHSJj3l8Bg' },
   { name: 'DW News', nameBn: 'ডিডব্লিউ নিউজ', cat: 'intl', youtubeId: 'LuKwFajn37U', liveChannel: 'UCknLrEdhRCp1aegoMqRaCZg' },
   { name: 'TRT World', nameBn: 'টিআরটি ওয়ার্ল্ড', cat: 'intl', youtubeId: 'inJSphFFhaw', liveChannel: 'UC7fWeaHhqgM4Ry-RMpM2YYw' },
@@ -1689,12 +1690,13 @@ const LIVE_CHANNELS = [
   // News", isLive:true, play OK, unbroken 24/7 run since 2026-10-24,
   // max 720p, embedding allowed.
   { name: 'ABC News Live', nameBn: 'এবিসি নিউজ লাইভ', cat: 'intl', youtubeId: 'KQhNZQ_Uag8', liveChannel: 'UCBi2mrWuNuyYy4gbM6fU18Q' },
-  // v49: NBC News NOW — verified 2026-12-05 20:15 sweep (corrected
-  // isLiveNow check): oEmbed author "NBC News", isLiveNow:true, play
-  // OK, title "LIVE: NBC News NOW", started 2026-12-04T22:59Z
-  // (~17h unbroken), max 1080p, embedding allowed. NBC rotates the
-  // live ID ~daily, so the channel-embed always serves the current live.
-  { name: 'NBC News NOW', nameBn: 'এনবিসি নিউজ নাউ', cat: 'intl', youtubeId: 'l4YcgWusdwk', liveChannel: 'UCeY0bbntWzzVIaj2z3QigXg' },
+  // v176: ID refreshed 2026-12-08 18:15 sweep — old l4YcgWusdwk ended
+  // 2026-12-08T11:46:44Z; new eH6alBeXhEc verified: oEmbed author
+  // "NBC News", isLiveNow:true, play OK, started 2026-12-08T11:46:42Z,
+  // max 1080p, embedding allowed, channelId matches, "LIVE: NBC News
+  // NOW - Dec. 8". NBC rotates the live ID ~daily, so the
+  // channel-embed always serves the current live.
+  { name: 'NBC News NOW', nameBn: 'এনবিসি নিউজ নাউ', cat: 'intl', youtubeId: 'eH6alBeXhEc', liveChannel: 'UCeY0bbntWzzVIaj2z3QigXg' },
   // v53: CBC News + Fox Weather + CBS News 24/7 — verified 2026-12-05
   // 22:00 sweep (re-verified from 21:45 queue): CBC oEmbed "CBC News",
   // isLiveNow:true, 1080p, unbroken since 2025-04-10; Fox Weather
@@ -1708,11 +1710,12 @@ const LIVE_CHANNELS = [
   // after 2026-12-07 12:55Z.
   { name: 'CBC News', nameBn: 'সিবিসি নিউজ', cat: 'intl', youtubeId: '5vfaDsMhCF4', liveChannel: 'UCuFFtHWoLl5fauMMD5Ww2jA' },
   { name: 'Fox Weather', nameBn: 'ফক্স ওয়েদার', cat: 'intl', youtubeId: 'wt6SIE7BXS8', liveChannel: 'UC1FbPiXx59_ltnFVx7IxWow' },
-  // v119: ID refreshed 2026-12-07 18:00 sweep — old i-CxHWy-Plc ended
-  // 2026-12-05T21:26:01Z (status UNPLAYABLE); new V-oL7XfE8Zw verified:
-  // oEmbed author "CBS News", isLive:true, play OK, started
-  // 2026-12-07T12:00:46Z, embedding allowed, 24/7 title.
-  { name: 'CBS News 24/7', nameBn: 'সিবিএস নিউজ ২৪/৭', cat: 'intl', youtubeId: '70YWHdZlO7I', liveChannel: 'UC8p1vwvWtl6T73JiExfWs1g' },
+  // v176: ID refreshed 2026-12-08 18:15 sweep — old 70YWHdZlO7I ended
+  // 2026-12-08T11:56:49Z; new ep_R2F9KSvg verified: oEmbed author
+  // "CBS News", isLiveNow:true, play OK, started 2026-12-08T12:00:39Z,
+  // max 480p (official stream quality), embedding allowed, channelId
+  // matches, "LIVE: Breaking News and Top Stories on CBS News 24/7".
+  { name: 'CBS News 24/7', nameBn: 'সিবিএস নিউজ ২৪/৭', cat: 'intl', youtubeId: 'ep_R2F9KSvg', liveChannel: 'UC8p1vwvWtl6T73JiExfWs1g' },
   // v56: GB News — verified 2026-12-05 22:15 queue, re-verified 22:30
   // sweep: oEmbed author "GBNews", isLiveNow:true, embedding allowed,
   // title "GB News: Watch GB News LIVE and FREE 24/7", one unbroken
