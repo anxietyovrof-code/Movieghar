@@ -3383,6 +3383,16 @@ function playYoutube(epItem) {
           if (!player) { player = new YT.Player(fr, {}); P.ytPlayer = player; }
           const st = player.getPlayerState();
           P.ytApiSeen = true; // v159: the API answered — the verdict has evidence
+          if (st === 5 || st === -1) {
+            // v183 — tap-to-play: autoplay=1 can be refused when the embed
+            // finishes loading after the tap's activation window, leaving
+            // the video CUED for ever while the watchdog only watches it
+            // fail at the deadline. Ask the player to start on every
+            // tick while it is cued/unstarted: inside the window it
+            // plays, outside it the call is a harmless no-op. PLAYING
+            // (1), PAUSED (2) and ENDED (0) are never touched.
+            try { player.playVideo(); } catch (e) {}
+          }
           if (st === 1) { // PLAYING — visible motion (ad or content)
             P.ytConfirmed = true;
             if (P.liveList && (mode === 'channel' || mode === 'video')) {
