@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v165';
+const APP_VERSION = 'v166';
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -500,6 +500,10 @@ async function loadIaPage(page, query) {
    - JK Elf's Parallel World Conception Plan 2 (2022) 1920x1080, 29 min
    - JK Elf's Parallel World Conception Plan (2023) 1920x1080, 39 min
    - JK Elf's Parallel World Conception Plan 1 (2021) 1920x1080, 26 min */
+/* v166: 18+ HD-ONLY RULE (user order 2026-12-08) — every seed below is
+   ffprobe-verified >=720p (1080p/720p). The 3 JK Elf seeds were removed:
+   archive.org darkened them (details page 404, downloads 403, metadata
+   lists no files) — their cards could never play anything. */
 const ADULT_SEED = [
   { iaId: 'soft-breasts-tayuu-moonlit-night-love-trouble', name: 'Soft Breasts Tayuu: Moonlit Night Love Trouble', year: 2016 },
   { iaId: 'rki-400-rookie-x-hobikorekorabo-work-scourge-of-the-evil-sato-airi', name: 'RKI-400: Scourge of the Evil', year: 2015 },
@@ -510,9 +514,6 @@ const ADULT_SEED = [
   { iaId: 'youth-h2-papii-old-man-2012', name: 'Youth H2: Papii Old Man', year: 2012 },
   { iaId: 'soccer-step-mom-crushes-and-eats-the-team', name: 'Soccer Step-Mom crushes and eats the team', year: 2021 },
   { iaId: 'the-oedipal-shrinking-man', name: 'The Oedipal Shrinking Man', year: 2016 },
-  { iaId: 'aoharu-fetishism-jk-elfs-parallel-world-conception-plan-2-businesslike-sexual-relief-with-elf-maid-pu', name: "JK Elf's Parallel World Conception Plan 2", year: 2022 },
-  { iaId: 'jk-elfs-parallel-world-conception-plan-tall-thick-dark-elf-sweetly-but-forcefully-wrings-out-your-smn', name: "JK Elf's Parallel World Conception Plan", year: 2023 },
-  { iaId: 'aoharu-fetishism-jk-elfs-parallel-world-conception-plan-1-studying-abroad-to-receive-your-seed', name: "JK Elf's Parallel World Conception Plan 1", year: 2021 }
 ];
 function adultSeedItems() {
   return ADULT_SEED.map(d => ({
@@ -757,7 +758,7 @@ function withTimeout(promise, ms, label) {
 // v57: cache resolved IA candidates per item for the session — the metadata
 // JSON is re-fetched on every tap otherwise, and a slow fetch could time
 // out and leave the player with no candidates at all.
-/* v74: CURATED FALLBACK for the 12 18+ seeds — the exact file(s) the live
+/* v74: CURATED FALLBACK for the 9 18+ seeds — the exact file(s) the live
    resolve returns for each seed (same order, labels and URLs: verified by
    ffprobe h264 >=720p + HTTP 206 + faststart, 2026-12-06). This table is
    NOT part of ADULT_SEED (v71/v72 own that) and changes no seed — it only
@@ -795,46 +796,6 @@ const IA_SEED_FILES = {
   ],
   "the-oedipal-shrinking-man": [
     { label: "1080p · 489 MB", url: "https://archive.org/download/the-oedipal-shrinking-man/9675701-1080p.mp4", size: 512623256 },
-  ],
-  "aoharu-fetishism-jk-elfs-parallel-world-conception-plan-2-businesslike-sexual-relief-with-elf-maid-pu": [
-    { label: "413 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-2-businesslike-sexual-relief-with-elf-maid-pu/track03%20I%20won't%20allow%20you%20to%20look%20at%20other%20girls.MP4", size: 432881931 },
-    { label: "413 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-2-businesslike-sexual-relief-with-elf-maid-pu/track04%20Flirting%20only%20because%20it's%20more%20efficient.MP4", size: 432655419 },
-    { label: "370 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-2-businesslike-sexual-relief-with-elf-maid-pu/track06_Don't%20misunderstand%2C%20Master.mp4", size: 387713560 },
-    { label: "366 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-2-businesslike-sexual-relief-with-elf-maid-pu/track01%20I'm%20Aina%2C%20your%20sexual%20relief%20elf%20maid.MP4", size: 383716492 },
-    { label: "362 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-2-businesslike-sexual-relief-with-elf-maid-pu/track02%20There's%20no%20love%20involved%2C%20but%20it's%20my%20job.MP4", size: 379979653 },
-    { label: "211 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-2-businesslike-sexual-relief-with-elf-maid-pu/track05%20This%20concludes%20my%20duties.%20By%20the%20way....MP4", size: 220892064 },
-    { label: "176 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-2-businesslike-sexual-relief-with-elf-maid-pu/track03%20I%20won't%20allow%20you%20to%20look%20at%20other%20girls.mp4", size: 184143955 },
-    { label: "176 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-2-businesslike-sexual-relief-with-elf-maid-pu/TRACK0~3.mp4", size: 184143845 },
-    { label: "176 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-2-businesslike-sexual-relief-with-elf-maid-pu/TRACK0~4.mp4", size: 184122028 },
-    { label: "176 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-2-businesslike-sexual-relief-with-elf-maid-pu/track04%20Flirting%20only%20because%20it's%20more%20efficient.mp4", size: 184118818 },
-    { label: "167 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-2-businesslike-sexual-relief-with-elf-maid-pu/track07_Some%20days%20later.mp4", size: 175072973 },
-    { label: "150 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-2-businesslike-sexual-relief-with-elf-maid-pu/track02%20There's%20no%20love%20involved%2C%20but%20it's%20my%20job.mp4", size: 157070875 },
-    { label: "150 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-2-businesslike-sexual-relief-with-elf-maid-pu/TRACK0~2.mp4", size: 157070241 },
-    { label: "31 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-2-businesslike-sexual-relief-with-elf-maid-pu/track01%20I'm%20Aina%2C%20your%20sexual%20relief%20elf%20maid.mp4", size: 32950139 },
-    { label: "31 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-2-businesslike-sexual-relief-with-elf-maid-pu/TRACK0~1.mp4", size: 32949114 },
-    { label: "31 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-2-businesslike-sexual-relief-with-elf-maid-pu/TR7097~1.mp4", size: 32700211 },
-    { label: "31 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-2-businesslike-sexual-relief-with-elf-maid-pu/track05%20This%20concludes%20my%20duties.%20By%20the%20way....mp4", size: 32698841 },
-  ],
-  "jk-elfs-parallel-world-conception-plan-tall-thick-dark-elf-sweetly-but-forcefully-wrings-out-your-smn": [
-    { label: "549 MB", url: "https://archive.org/download/jk-elfs-parallel-world-conception-plan-tall-thick-dark-elf-sweetly-but-forcefully-wrings-out-your-smn/track03%20Outdoor%20semen%20wringing%20as%20seen%20in%20manga.mp4", size: 575570746 },
-    { label: "525 MB", url: "https://archive.org/download/jk-elfs-parallel-world-conception-plan-tall-thick-dark-elf-sweetly-but-forcefully-wrings-out-your-smn/track01%20I've%20found%20my%20fated%20dick.mp4", size: 551021064 },
-    { label: "441 MB", url: "https://archive.org/download/jk-elfs-parallel-world-conception-plan-tall-thick-dark-elf-sweetly-but-forcefully-wrings-out-your-smn/track02%20Let%20Lala%20be%20your%20big%20mommy.mp4", size: 461989224 },
-    { label: "422 MB", url: "https://archive.org/download/jk-elfs-parallel-world-conception-plan-tall-thick-dark-elf-sweetly-but-forcefully-wrings-out-your-smn/track05%20Wedding%20pregnancy%20sex...%20This%20is%20happy%20sex.mp4", size: 442022264 },
-    { label: "190 MB", url: "https://archive.org/download/jk-elfs-parallel-world-conception-plan-tall-thick-dark-elf-sweetly-but-forcefully-wrings-out-your-smn/track04%20So%2C%20this%20is%20love....mp4", size: 199452319 },
-    { label: "145 MB", url: "https://archive.org/download/jk-elfs-parallel-world-conception-plan-tall-thick-dark-elf-sweetly-but-forcefully-wrings-out-your-smn/track06%20Looks%20like%20we%20might%20be%20able%20to%20see%20each%20other%20again.MP4", size: 151582422 },
-    { label: "102 MB", url: "https://archive.org/download/jk-elfs-parallel-world-conception-plan-tall-thick-dark-elf-sweetly-but-forcefully-wrings-out-your-smn/track00%20Title%20call.mp4", size: 107302940 },
-    { label: "63 MB", url: "https://archive.org/download/jk-elfs-parallel-world-conception-plan-tall-thick-dark-elf-sweetly-but-forcefully-wrings-out-your-smn/TRF942~1.mp4", size: 66564007 },
-    { label: "63 MB", url: "https://archive.org/download/jk-elfs-parallel-world-conception-plan-tall-thick-dark-elf-sweetly-but-forcefully-wrings-out-your-smn/track06%20Looks%20like%20we%20might%20be%20able%20to%20see%20each%20other%20again.mp4", size: 66558420 },
-  ],
-  "aoharu-fetishism-jk-elfs-parallel-world-conception-plan-1-studying-abroad-to-receive-your-seed": [
-    { label: "412 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-1-studying-abroad-to-receive-your-seed/%5BRJ362163%5D%5Baoharu%20fetishism%5D%20JK%20Elf's%20Parallel%20World%20Conception%20Plan%201%20~Studying%20abroad%20to%20receive%20your%20seed~/03%20-%20Subtitled%20Video/chapter02_English.mp4", size: 432400739 },
-    { label: "406 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-1-studying-abroad-to-receive-your-seed/%5BRJ362163%5D%5Baoharu%20fetishism%5D%20JK%20Elf's%20Parallel%20World%20Conception%20Plan%201%20~Studying%20abroad%20to%20receive%20your%20seed~/03%20-%20Subtitled%20Video/chapter06_English.mp4", size: 425366919 },
-    { label: "394 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-1-studying-abroad-to-receive-your-seed/%5BRJ362163%5D%5Baoharu%20fetishism%5D%20JK%20Elf's%20Parallel%20World%20Conception%20Plan%201%20~Studying%20abroad%20to%20receive%20your%20seed~/03%20-%20Subtitled%20Video/chapter04_English.mp4", size: 413033097 },
-    { label: "373 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-1-studying-abroad-to-receive-your-seed/%5BRJ362163%5D%5Baoharu%20fetishism%5D%20JK%20Elf's%20Parallel%20World%20Conception%20Plan%201%20~Studying%20abroad%20to%20receive%20your%20seed~/03%20-%20Subtitled%20Video/chapter03_English.mp4", size: 390831699 },
-    { label: "351 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-1-studying-abroad-to-receive-your-seed/%5BRJ362163%5D%5Baoharu%20fetishism%5D%20JK%20Elf's%20Parallel%20World%20Conception%20Plan%201%20~Studying%20abroad%20to%20receive%20your%20seed~/03%20-%20Subtitled%20Video/chapter05_English.mp4", size: 368415543 },
-    { label: "344 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-1-studying-abroad-to-receive-your-seed/%5BRJ362163%5D%5Baoharu%20fetishism%5D%20JK%20Elf's%20Parallel%20World%20Conception%20Plan%201%20~Studying%20abroad%20to%20receive%20your%20seed~/03%20-%20Subtitled%20Video/chapter01_English.mp4", size: 360558538 },
-    { label: "328 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-1-studying-abroad-to-receive-your-seed/%5BRJ362163%5D%5Baoharu%20fetishism%5D%20JK%20Elf's%20Parallel%20World%20Conception%20Plan%201%20~Studying%20abroad%20to%20receive%20your%20seed~/03%20-%20Subtitled%20Video/chapter07_English.mp4", size: 343683674 },
-    { label: "27 MB", url: "https://archive.org/download/aoharu-fetishism-jk-elfs-parallel-world-conception-plan-1-studying-abroad-to-receive-your-seed/%5BRJ362163%5D%5Baoharu%20fetishism%5D%20JK%20Elf's%20Parallel%20World%20Conception%20Plan%201%20~Studying%20abroad%20to%20receive%20your%20seed~/03%20-%20Subtitled%20Video/chapter01_English.ia.mp4", size: 27914330 },
   ],
 };
 const iaCandCache = new Map();
