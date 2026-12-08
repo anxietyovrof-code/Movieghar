@@ -1377,7 +1377,12 @@ const LIVE_CHANNELS = [
   // new gL85fkzldbg verified: /live top + oEmbed author "GTV News" +
   // watch-page isLiveNow:true, play OK, started 2026-12-08T13:00:21Z,
   // max 720p, channelId matches, "জিটিভির সন্ধ্যার সংবাদ, ০৮ ডিসেম্বর ২০২৬".
-  { name: 'Gazi TV (GTV)', nameBn: 'গাজী টিভি', cat: 'bd', youtubeId: 'gL85fkzldbg', liveChannel: 'UCjIi0uZg4h5Ar8gvLDTrGwA' },
+  // v186: ID refreshed 2026-12-08 20:00 sweep — old gL85fkzldbg ended
+  // (evening-news bulletin; watch page: no live flag); new MXW4bP2085s
+  // verified: /live top (count 21) + oEmbed 200 (author/title blank —
+  // known quirk) + watch-page isLive:true / isLiveContent:true,
+  // channelId matches, "শেষ বিকেলের গল্প | প্রিমিয়ার শো সরাসরি সম্প্রচার".
+  { name: 'Gazi TV (GTV)', nameBn: 'গাজী টিভি', cat: 'bd', youtubeId: 'MXW4bP2085s', liveChannel: 'UCjIi0uZg4h5Ar8gvLDTrGwA' },
   { name: 'EKHON TV', nameBn: 'এখন টিভি', cat: 'bd', youtubeId: 'VfTpNyBbvEQ', liveChannel: 'UCWVqdPTigfQ-cSNwG7O9MeA' },
   { name: 'NTV', nameBn: 'এনটিভি', cat: 'bd', youtubeId: 'bzkwxuW8Z4k', liveChannel: 'UC0V3IJCnr6ZNjB9t_GLhFFA' },
   { name: 'RTV', nameBn: 'আরটিভি', cat: 'bd', youtubeId: 'QPznOv9g7fM', liveChannel: 'UCR0hSGudjeZfnGL3uodU9Sw' },
@@ -1522,7 +1527,13 @@ const LIVE_CHANNELS = [
   // new CI7GlC_VgqE verified: /live top + oEmbed author "Bangladesh
   // Television" + watch-page isLiveNow:true, play OK, started
   // 2026-12-08T13:03:22Z, max 1080p, channelId matches, "আজ বাংলাদেশ".
-  { name: 'BTV', nameBn: 'বিটিভি', cat: 'bd', youtubeId: 'CI7GlC_VgqE', liveChannel: 'UClzwimpLoZu9us9MwalLbtA' },
+  // v186: ID refreshed 2026-12-08 20:00 sweep — old CI7GlC_VgqE ended
+  // ("আজ বাংলাদেশ"; watch page: no live flag); new GGlwQx7tcRA verified:
+  // /live top (count 19) + oEmbed author "Bangladesh Television" +
+  // watch-page isLive:true, channelId matches, "রাত ০৮টার সংবাদ
+  // তারিখ: ০৮ ডিসেম্বর, ২০২৬". Quality labels not readable on this
+  // page variant; earlier BTV streams were 1080p.
+  { name: 'BTV', nameBn: 'বিটিভি', cat: 'bd', youtubeId: 'GGlwQx7tcRA', liveChannel: 'UClzwimpLoZu9us9MwalLbtA' },
   // v73: ID refreshed 2026-12-06 13:51 sweep — old cHj_sx4o69g ended
   // 2026-12-05T10:29Z; new LxlWX7UCfIc verified: oEmbed author
   // "mytv Bangladesh", isLive:true, play OK, started 2026-12-06T06:52:19Z,
@@ -1890,7 +1901,13 @@ const LIVE_CHANNELS = [
   // new E7eKpyyC6nc verified: /live top + oEmbed author "NDTV" +
   // watch page isLiveNow:true / isLiveContent:true, play OK, started
   // 2026-12-08T08:47:30Z, max 1080p, embedding allowed.
-  { name: 'NDTV 24x7', nameBn: 'এনডিটিভি ২৪x৭', cat: 'in', youtubeId: 'E7eKpyyC6nc', liveChannel: 'UCZFMm1mMw0F81Z37aaEzTUA' },
+  // v186: ID refreshed 2026-12-08 20:00 sweep — old E7eKpyyC6nc ended
+  // ("PM Modi LIVE: BJP-SAD rally"; watch page: no live flag at all);
+  // new ZMhvU-j-KPw verified: /live top (count 19) + oEmbed 200 +
+  // watch page isLive:true / isLiveContent:true, play OK, started
+  // 2026-12-08T13:52:03Z, channelId matches, "WATCH LIVE: Owaisi
+  // Questions Akhilesh Over Ayodhya Visit | NDTV".
+  { name: 'NDTV 24x7', nameBn: 'এনডিটিভি ২৪x৭', cat: 'in', youtubeId: 'ZMhvU-j-KPw', liveChannel: 'UCZFMm1mMw0F81Z37aaEzTUA' },
   // v62: ID refreshed 2026-12-06 12:15 sweep — old N8Rw749J99Y ended
   // 2026-12-04T03:40Z; new giTvfpbaWm8 verified: oEmbed author
   // "Republic World", isLive:true, play OK, started 2026-12-06T05:22:45Z,
