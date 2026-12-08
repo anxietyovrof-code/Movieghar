@@ -56742,5 +56742,50 @@
    "Achol",
    "Misha Sawdagar"
   ]
+ },
+ {
+  "addedDate": "2026-12-08",
+  "country": "ভারত",
+  "description": "Bongo Cinema-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Romance",
+  "industry": "টলিউড",
+  "kind": "movie",
+  "language": "বাংলা ডাবড",
+  "name": "Love Story",
+  "poster": "https://i.ytimg.com/vi/v55JKhOqfDE/maxresdefault.jpg",
+  "providerName": "Bongo Cinema (Official)",
+  "videoUrl": "",
+  "year": 2021,
+  "youtubeId": "v55JKhOqfDE"
+ },
+ {
+  "addedDate": "2026-12-08",
+  "country": "ভারত",
+  "description": "Bongo Cinema-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Comedy",
+  "industry": "মলিউড",
+  "kind": "movie",
+  "language": "বাংলা ডাবড",
+  "name": "Tin Tanete Raja Ujir",
+  "poster": "https://i.ytimg.com/vi/Rxc5HeCju7Q/maxresdefault.jpg",
+  "providerName": "Bongo Cinema (Official)",
+  "videoUrl": "",
+  "year": 2020,
+  "youtubeId": "Rxc5HeCju7Q"
+ },
+ {
+  "addedDate": "2026-12-08",
+  "country": "বাংলাদেশ",
+  "description": "Channel i Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Drama",
+  "industry": "ঢালিউড",
+  "kind": "movie",
+  "language": "বাংলা",
+  "name": "Uttorer Sur",
+  "poster": "https://i.ytimg.com/vi/Xk6Beqm8818/maxresdefault.jpg",
+  "providerName": "Channel i Movies (Official)",
+  "videoUrl": "",
+  "year": 2012,
+  "youtubeId": "Xk6Beqm8818"
  }
 ]
