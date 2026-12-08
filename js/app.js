@@ -1788,7 +1788,11 @@ const LIVE_CHANNELS = [
   // 2026-12-06T12:26:24Z; new ZCkAfNaGe64 verified: oEmbed author
   // "ABP NEWS", isLive:true, play OK, started 2026-12-06T14:21:29Z,
   // max 720p, embedding allowed.
-  { name: 'ABP News', nameBn: 'এবিপি নিউজ', cat: 'in', youtubeId: 'kWZiQQFcQgc', liveChannel: 'UCRWFSbif-RFENbBrSiez1DA' },
+  // v154: ID refreshed 2026-12-08 10:15 sweep — old kWZiQQFcQgc ended
+  // 2026-12-08T04:21:35Z; new Igvin81uomo verified: oEmbed author
+  // "ABP NEWS", isLive:true, play OK, started 2026-12-08T04:27:40Z,
+  // max 1080p, embedding allowed, channelId matches liveChannel.
+  { name: 'ABP News', nameBn: 'এবিপি নিউজ', cat: 'in', youtubeId: 'Igvin81uomo', liveChannel: 'UCRWFSbif-RFENbBrSiez1DA' },
   { name: 'Times Now', nameBn: 'টাইমস নাউ', cat: 'in', youtubeId: 'H-5FHS3ECEY', liveChannel: 'UC6RJ7-PaXg6TIH2BzZfTV7w' },
   // v39: +4 Indian 24/7 news channels (verified 2026-12-05 00:19 sweep:
   // oEmbed official author + isLive:true + play OK + embedding allowed).
