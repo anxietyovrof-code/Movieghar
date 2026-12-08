@@ -1371,11 +1371,11 @@ const LIVE_CHANNELS = [
   // new Rvfntc-FaQc verified: /live top + oEmbed author "GTV News" +
   // watch-page isLiveNow:true, play OK, max 1080p, channelId matches,
   // "উস্কানির ফাঁদ.. | Songbad Songlap | Talk Show | Gtv Live".
-  // v178: ID refreshed 2026-12-08 18:30 sweep — old Rvfntc-FaQc ENDED
-  // 2026-12-08T12:28:45Z (watch page: isLiveNow false, endTimestamp);
-  // /live top ntIIF8Oxk8c NOT live (isLiveNow false, no timestamps) —
-  // no verified live right now, so channel-embed (follows next bulletin).
-  { name: 'Gazi TV (GTV)', nameBn: 'গাজী টিভি', cat: 'bd', liveChannel: 'UCjIi0uZg4h5Ar8gvLDTrGwA' },
+  // v182: ID refreshed 2026-12-08 19:00 sweep — channel-embed since v178;
+  // new gL85fkzldbg verified: /live top + oEmbed author "GTV News" +
+  // watch-page isLiveNow:true, play OK, started 2026-12-08T13:00:21Z,
+  // max 720p, channelId matches, "জিটিভির সন্ধ্যার সংবাদ, ০৮ ডিসেম্বর ২০২৬".
+  { name: 'Gazi TV (GTV)', nameBn: 'গাজী টিভি', cat: 'bd', youtubeId: 'gL85fkzldbg', liveChannel: 'UCjIi0uZg4h5Ar8gvLDTrGwA' },
   { name: 'EKHON TV', nameBn: 'এখন টিভি', cat: 'bd', youtubeId: 'VfTpNyBbvEQ', liveChannel: 'UCWVqdPTigfQ-cSNwG7O9MeA' },
   { name: 'NTV', nameBn: 'এনটিভি', cat: 'bd', youtubeId: 'bzkwxuW8Z4k', liveChannel: 'UC0V3IJCnr6ZNjB9t_GLhFFA' },
   { name: 'RTV', nameBn: 'আরটিভি', cat: 'bd', youtubeId: 'QPznOv9g7fM', liveChannel: 'UCR0hSGudjeZfnGL3uodU9Sw' },
@@ -1516,10 +1516,11 @@ const LIVE_CHANNELS = [
   // 2026-12-07T16:16:44Z ("রাত ১০টার সংবাদ"); new I2heUJ5raQs verified:
   // oEmbed author "Bangladesh Television", official /live top (stable,
   // count 19); watch-page isLive not readable (YouTube bot-block x3).
-  // v178: ID refreshed 2026-12-08 18:30 sweep — old I2heUJ5raQs ENDED
-  // 2026-12-07T18:37:09Z; /live top 0kKa-ig-UVk also ENDED 2026-12-08
-  // 12:18:51Z — no verified live right now, so channel-embed.
-  { name: 'BTV', nameBn: 'বিটিভি', cat: 'bd', liveChannel: 'UClzwimpLoZu9us9MwalLbtA' },
+  // v182: ID refreshed 2026-12-08 19:00 sweep — channel-embed since v178;
+  // new CI7GlC_VgqE verified: /live top + oEmbed author "Bangladesh
+  // Television" + watch-page isLiveNow:true, play OK, started
+  // 2026-12-08T13:03:22Z, max 1080p, channelId matches, "আজ বাংলাদেশ".
+  { name: 'BTV', nameBn: 'বিটিভি', cat: 'bd', youtubeId: 'CI7GlC_VgqE', liveChannel: 'UClzwimpLoZu9us9MwalLbtA' },
   // v73: ID refreshed 2026-12-06 13:51 sweep — old cHj_sx4o69g ended
   // 2026-12-05T10:29Z; new LxlWX7UCfIc verified: oEmbed author
   // "mytv Bangladesh", isLive:true, play OK, started 2026-12-06T06:52:19Z,
@@ -1613,9 +1614,11 @@ const LIVE_CHANNELS = [
   // bulletins (11AM/noon/5PM/10PM); latest 5PM bulletin ended
   // 2026-12-08T11:11:32Z (8 min, 1080p). Channel-embed (bulletin-style,
   // like GTV/SA TV — embed follows the next live automatically).
-  // Deepto/ATN Bangla were deleted for never going live; Green TV goes
-  // live daily, so it stays.
-  { name: 'Green TV', nameBn: 'গ্রিন টিভি', cat: 'bd', liveChannel: 'UCF6ow6hHAHL2yTAVqR_sbow' },
+  // v182: ID refreshed 2026-12-08 19:00 sweep — evening bulletin live now:
+  // new Z0h2qDJxhqg verified: /live top + oEmbed author "GreenTV News" +
+  // watch-page isLiveNow:true, play OK, started 2026-12-08T13:01:00Z,
+  // max 1080p, channelId matches, "🔴 Live: সন্ধ্যার গ্রীন নিউজ | 08-12-26".
+  { name: 'Green TV', nameBn: 'গ্রিন টিভি', cat: 'bd', youtubeId: 'Z0h2qDJxhqg', liveChannel: 'UCF6ow6hHAHL2yTAVqR_sbow' },
   // v87: T Sports — added at the user's request ("টি-স্পোর্টস থেকে শুরু
   // করে সব"). Verified 2026-12-06 20:45: oEmbed author "T Sports",
   // isLiveContent:true, live now (ILT20 match sQCHL0FNb68). The match
