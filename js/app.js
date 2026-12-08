@@ -1556,7 +1556,15 @@ const LIVE_CHANNELS = [
   // 2026-12-08T07:38:17Z; new s1n7KubLAek verified: oEmbed author
   // "mytv Bangladesh", isLiveNow:true, play OK, started 2026-12-08T08:21:34Z,
   // max 480p (channel's own stream), embedding allowed.
-  { name: 'My TV', nameBn: 'মাই টিভি', cat: 'bd', youtubeId: 's1n7KubLAek', liveChannel: 'UC9zgYOQB6zkleAQjW53DLeQ' },
+  // v187: ID refreshed 2026-12-08 20:15 sweep — old s1n7KubLAek ended
+  // (watch page: no live flag); new Hq2pj1quTpk verified: /live top +
+  // oEmbed author "mytv Bangladesh" + watch-page "11 watching now" /
+  // isLive:true, channelId UC9zgYOQB6zkleAQjW53DLeQ matches, "Live:
+  // ঢাকা-দিল্লি সম্পর্কে নতুন অস্বস্তি | Mytv Songlap". NOTE: watch pages
+  // now serve a bot-check variant (playerResponse LOGIN_REQUIRED), so
+  // liveness was verified via the rendered watching-now block, not
+  // isLiveNow markers; quality labels unreadable on this variant.
+  { name: 'My TV', nameBn: 'মাই টিভি', cat: 'bd', youtubeId: 'Hq2pj1quTpk', liveChannel: 'UC9zgYOQB6zkleAQjW53DLeQ' },
   // v85: ID refreshed 2026-12-06 20:00 sweep — old lk7hc_WSKNI rotated
   // out; new 6yC3Kqxy6qc verified: oEmbed author "Asian Television",
   // isLiveNow:true, play OK, started 2026-12-06T13:59:55Z, max 480p,
@@ -1565,7 +1573,12 @@ const LIVE_CHANNELS = [
   // 2026-12-06T14:59:02Z; new 0H26AzyseVI verified: oEmbed author
   // "Asian Television", isLive:true, play OK, started 2026-12-07T14:02:17Z,
   // embedding allowed, "Table Talk | 07 December 2026".
-  { name: 'Asian TV', nameBn: 'এশিয়ান টিভি', cat: 'bd', youtubeId: '0H26AzyseVI', liveChannel: 'UClVZ6GRSWj2oEUQQCW_xdaw' },
+  // v187: ID refreshed 2026-12-08 20:15 sweep — old 0H26AzyseVI ended
+  // (watch page: no live flag); new YLHzkuW7R2k verified: /live top +
+  // oEmbed author "Asian Television" + watch-page "18 watching now" /
+  // isLive:true, channelId UClVZ6GRSWj2oEUQQCW_xdaw matches, "Live:
+  // সংলাপহীনতায় দীর্ঘায়িত হচ্ছে রাজনৈতিক সঙ্কট? | Table Talk | 08.12.2026".
+  { name: 'Asian TV', nameBn: 'এশিয়ান টিভি', cat: 'bd', youtubeId: 'YLHzkuW7R2k', liveChannel: 'UClVZ6GRSWj2oEUQQCW_xdaw' },
   { name: 'Nagorik TV', nameBn: 'নাগরিক টিভি', cat: 'bd', youtubeId: 'hxEFuUX6oHw', liveChannel: 'UCig6MgICx3g8p3IHZM45oEA' },
   // v43: +5 Bangladeshi channels promoted from link-outs (verified
   // 2026-12-05 17:19 sweep: oEmbed official author + isLive:true +
@@ -1907,7 +1920,13 @@ const LIVE_CHANNELS = [
   // watch page isLive:true / isLiveContent:true, play OK, started
   // 2026-12-08T13:52:03Z, channelId matches, "WATCH LIVE: Owaisi
   // Questions Akhilesh Over Ayodhya Visit | NDTV".
-  { name: 'NDTV 24x7', nameBn: 'এনডিটিভি ২৪x৭', cat: 'in', youtubeId: 'ZMhvU-j-KPw', liveChannel: 'UCZFMm1mMw0F81Z37aaEzTUA' },
+  // v187: ID refreshed 2026-12-08 20:15 sweep — ZMhvU-j-KPw (set only
+  // 15 min earlier at v186) already ended (watch page: no live flag);
+  // new 4WrsK8_CBrg verified: /live top + oEmbed author "NDTV" +
+  // watch-page "298 watching now" / isLive:true, channelId
+  // UCZFMm1mMw0F81Z37aaEzTUA matches, "WATCH LIVE: Saints Clash With
+  // Police As Akhilesh Yadav Reaches Hanumangarhi | Dimple Yadav".
+  { name: 'NDTV 24x7', nameBn: 'এনডিটিভি ২৪x৭', cat: 'in', youtubeId: '4WrsK8_CBrg', liveChannel: 'UCZFMm1mMw0F81Z37aaEzTUA' },
   // v62: ID refreshed 2026-12-06 12:15 sweep — old N8Rw749J99Y ended
   // 2026-12-04T03:40Z; new giTvfpbaWm8 verified: oEmbed author
   // "Republic World", isLive:true, play OK, started 2026-12-06T05:22:45Z,
