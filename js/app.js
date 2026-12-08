@@ -5008,12 +5008,35 @@ function bindEvents() {
     else { renderGrid(); if (S.query.length >= 2) renderSearchIa(); }
   }, 350));
   $('#searchClear').addEventListener('click', () => { $('#searchInput').value = ''; S.query = ''; if (S.tab === 'adult') { S.adultItems = []; S.adultPage = 0; S.adultDone = false; S.adultQuery = ''; const g = $('#grid'); if (g) g.textContent = ''; loadAdultPage(1, ''); } else renderGrid(); });
-  $('#loadMore').addEventListener('click', () => {
-    if (S.tab === 'archive') { if (!S.iaDone) loadIaPage(S.iaPage + 1, S.iaQuery); }
-    else if (S.tab === 'adult') { if (!S.adultDone) loadAdultPage(S.adultPage + 1, S.adultQuery); }
-    else if (S.tab === 'livetv') { S.liveCustomShown += 50; renderLiveTv(); }
+  // v172: infinite scroll — one loader for every tab. #loadMore is now a
+  // hidden sentinel (kept in layout so the observer can see it): scrolling
+  // near it loads the next batch, no tap needed. A tap still works as a
+  // fallback (e.g. where IntersectionObserver is unavailable). Batch size
+  // stays 24 (50 for Live TV custom channels).
+  function loadMoreItems() {
+    if (S.tab === 'archive') { if (!S.iaDone && !S.iaLoading) loadIaPage(S.iaPage + 1, S.iaQuery); }
+    else if (S.tab === 'adult') { if (!S.adultDone && !S.adultLoading) loadAdultPage(S.adultPage + 1, S.adultQuery); }
+    else if (S.tab === 'livetv' && !S.query) { S.liveCustomShown += 50; renderLiveTv(); }
     else { S.gridShown += 24; renderGrid(); }
-  });
+  }
+  $('#loadMore').addEventListener('click', loadMoreItems);
+  let lmObs = null;
+  function armInfiniteScroll() {
+    const btn = $('#loadMore');
+    if (!btn || !('IntersectionObserver' in window)) return; // no IO: tap-to-load stays
+    btn.style.visibility = 'hidden'; // sentinel stays in layout, so it can be observed
+    if (lmObs) lmObs.disconnect();
+    lmObs = new IntersectionObserver(entries => {
+      if (!entries.some(en => en.isIntersecting)) return;
+      const b = $('#loadMore');
+      if (!b || b.style.display === 'none') return; // nothing more to load
+      lmObs.unobserve(b); // re-arm after this batch renders, so a still-visible sentinel keeps loading
+      loadMoreItems();
+      setTimeout(() => { if (b.isConnected && lmObs) lmObs.observe(b); }, 300);
+    }, { rootMargin: '600px' });
+    lmObs.observe(btn);
+  }
+  armInfiniteScroll();
   [['#filterGenre', 'genre'], ['#filterLang', 'lang'], ['#filterIndustry', 'industry'], ['#filterYear', 'year'], ['#filterProvider', 'provider'], ['#filterSort', 'sort']].forEach(([sel, key]) => {
     $(sel).addEventListener('change', ev => { S.filters[key] = ev.target.value; S.gridShown = 24; renderGrid(); });
   });
@@ -5120,15 +5143,9 @@ function bindEvents() {
   $('#repoAddBtn').addEventListener('click', () => { const u = $('#repoUrl').value.trim(); if (u) addCustomRepo(u); });
   $('#jsonImportBtn').addEventListener('click', () => importJsonText($('#jsonImport').value));
   $('#megaSyncBtn').addEventListener('click', () => syncMegaRepo(true));
-  window.addEventListener('scroll', debounce(() => {
-    if (S.tab === 'adult') {
-      if (S.adultLoading || S.adultDone) return;
-      if (window.innerHeight + window.scrollY > document.body.scrollHeight - 900) loadAdultPage(S.adultPage + 1, S.adultQuery);
-      return;
-    }
-    if (S.tab !== 'archive' || S.iaLoading || S.iaDone) return;
-    if (window.innerHeight + window.scrollY > document.body.scrollHeight - 900) loadIaPage(S.iaPage + 1, S.iaQuery);
-  }, 200));
+  // v172: the old scroll listener that auto-loaded adult/archive pages is
+  // gone — the #loadMore IntersectionObserver above owns every tab now, so
+  // adult/archive cannot double-fire from two triggers.
   document.addEventListener('visibilitychange', () => { if (!document.hidden) renderContinue(); });
 }
 /* ---------------- Guide + Site Status (v155) ---------------- */
