@@ -3222,7 +3222,7 @@ function playYoutube(epItem) {
   // fallback (e.g. when a pre-roll ad runs first).
   const ytResumeStart = (!P.liveList && !epItem._forcePlaylist && epItem.youtubeId) ? savedResumeAt(P.item) : 0;
   const ytSrcVideo = epItem.youtubeId
-    ? 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(epItem.youtubeId) + '&autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin) + (ytResumeStart > 0 ? '&start=' + Math.floor(ytResumeStart) : '') + '&controls=0&modestbranding=1&fs=0&disablekb=1'
+    ? 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(epItem.youtubeId) + '?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin) + (ytResumeStart > 0 ? '&start=' + Math.floor(ytResumeStart) : '') + '&controls=0&modestbranding=1&fs=0&disablekb=1'
     : null;
   // v40 — continuous TV (user: "টিভির মতো অনবরত চলে এমন আপডেট হবে
   // না" + "অল"): a channel that is not live plays ITS OWN videos for
