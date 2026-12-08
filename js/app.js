@@ -1579,7 +1579,12 @@ const LIVE_CHANNELS = [
   // isLive:true, channelId UClVZ6GRSWj2oEUQQCW_xdaw matches, "Live:
   // সংলাপহীনতায় দীর্ঘায়িত হচ্ছে রাজনৈতিক সঙ্কট? | Table Talk | 08.12.2026".
   { name: 'Asian TV', nameBn: 'এশিয়ান টিভি', cat: 'bd', youtubeId: 'YLHzkuW7R2k', liveChannel: 'UClVZ6GRSWj2oEUQQCW_xdaw' },
-  { name: 'Nagorik TV', nameBn: 'নাগরিক টিভি', cat: 'bd', youtubeId: 'hxEFuUX6oHw', liveChannel: 'UCig6MgICx3g8p3IHZM45oEA' },
+  // v188: 2026-12-08 20:45 sweep — stored hxEFuUX6oHw (7th Embassy
+  // Football Fest Day 2, an event stream) ended; /live shows no live
+  // player (no dominant ID, no live markers — control Channel i shows
+  // 21 + watching-now on the same fetch). Channel-embed now (like
+  // SA TV v178): embed follows the next live automatically.
+  { name: 'Nagorik TV', nameBn: 'নাগরিক টিভি', cat: 'bd', liveChannel: 'UCig6MgICx3g8p3IHZM45oEA' },
   // v43: +5 Bangladeshi channels promoted from link-outs (verified
   // 2026-12-05 17:19 sweep: oEmbed official author + isLive:true +
   // play OK + embedding allowed, all 720p). Maasranga TV (started
@@ -1650,7 +1655,10 @@ const LIVE_CHANNELS = [
   // new Z0h2qDJxhqg verified: /live top + oEmbed author "GreenTV News" +
   // watch-page isLiveNow:true, play OK, started 2026-12-08T13:01:00Z,
   // max 1080p, channelId matches, "🔴 Live: সন্ধ্যার গ্রীন নিউজ | 08-12-26".
-  { name: 'Green TV', nameBn: 'গ্রিন টিভি', cat: 'bd', youtubeId: 'Z0h2qDJxhqg', liveChannel: 'UCF6ow6hHAHL2yTAVqR_sbow' },
+  // v188: 2026-12-08 20:45 sweep — evening bulletin Z0h2qDJxhqg ended;
+  // /live shows no live player (next bulletin 10PM). Back to
+  // channel-embed (v180 plan): embed follows the next live automatically.
+  { name: 'Green TV', nameBn: 'গ্রিন টিভি', cat: 'bd', liveChannel: 'UCF6ow6hHAHL2yTAVqR_sbow' },
   // v87: T Sports — added at the user's request ("টি-স্পোর্টস থেকে শুরু
   // করে সব"). Verified 2026-12-06 20:45: oEmbed author "T Sports",
   // isLiveContent:true, live now (ILT20 match sQCHL0FNb68). The match
@@ -1834,7 +1842,13 @@ const LIVE_CHANNELS = [
   // official stream's quality, not a downgrade choice.
   { name: 'BBC News', nameBn: 'বিবিসি নিউজ', cat: 'intl', youtubeId: '-NabWfv-VdA', liveChannel: 'UC16niRr50-MSBwiO3YDb3RA' },
   { name: 'Makkah Live', nameBn: 'মক্কা লাইভ', cat: 'rel', youtubeId: 'IsJTAdC3-Jw', liveChannel: 'UCos52azQNBgW63_9uDJoPDA' },
-  { name: 'Madinah Live', nameBn: 'মদিনা লাইভ', cat: 'rel', youtubeId: '10aUPlTW8wQ', liveChannel: 'UCROKYPep-UuODNwyipe6JMw' },
+  // v188: ID refreshed 2026-12-08 20:45 sweep — old 10aUPlTW8wQ ENDED
+  // 2026-12-06T15:25:16Z (watch-page endTimestamp; it was the ended
+  // recording). New 27cln-IxOGo verified: /live top + oEmbed 200
+  // author "قناة السنة النبوية" + standing live title "بث مباشر ||
+  // قناة السنة النبوية Madinah Live HD"; watch page shows no ended /
+  // upcoming markers (bot-check hides live flags — see v187 notes).
+  { name: 'Madinah Live', nameBn: 'মদিনা লাইভ', cat: 'rel', youtubeId: '27cln-IxOGo', liveChannel: 'UCROKYPep-UuODNwyipe6JMw' },
   { name: 'Madani Channel Bangla', nameBn: 'মাদানী চ্যানেল বাংলা', cat: 'rel', hlsUrl: 'https://streaming.madanichannel.tv/static/streaming-playlists/hls/d3e49b76-ac06-4689-a641-9200445b647f/master.m3u8' },
   { name: 'Al Jazeera Arabic', nameBn: 'আল জাজিরা আরবি', cat: 'intl', youtubeId: 'FelGGahCbS8', liveChannel: 'UCfiwzLy-8yKzIbsmZTzxDgw' },
   // v33: Al Jazeera Mubasher DELETED — no live stream since 2026-01-31
@@ -2867,7 +2881,7 @@ function setTab(tab) {
    all: the only failure UI is #playerNotice, a small bar in normal
    flow BELOW the video area (it can never cover the video), shown only
    after a genuine playback failure. */
-const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, candFor: null, resetting: false, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0, openFallbackTimer: null, openAt: null, stuckNotified: false, stuckWatch: null, loadError: false, ytWatchdog: null, ytDeadline: 0, ytPlaylistGraceUntil: 0, ytConfirmed: false, ytOnError: null, ytShiftMsg: false, ytRetried: false, ytFrameReady: false, ytApiSeen: false, ytBlindRearms: 0, ytLastPlayhead: -1, ytLastPlayheadAt: 0, noticeAutoTimer: null, noticeAutoForOpen: 0, noticeAutoCount: 0, ytResumeDone: false, ytProgressTimer: null, ytStallTimer: null, boostCtx: null, boostNodes: null, boostLevel: 0, playerHistory: false };
+const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, candFor: null, resetting: false, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0, openFallbackTimer: null, openAt: null, stuckNotified: false, stuckWatch: null, loadError: false, ytWatchdog: null, ytDeadline: 0, ytPlaylistGraceUntil: 0, ytConfirmed: false, ytOnError: null, ytShiftMsg: false, ytRetried: false, ytFrameReady: false, ytApiSeen: false, ytBlindRearms: 0, ytLastPlayhead: -1, ytLastPlayheadAt: 0, noticeAutoTimer: null, noticeAutoForOpen: 0, noticeAutoCount: 0, ytResumeDone: false, ytProgressTimer: null, ytStallTimer: null, ytUiTimer: null, boostCtx: null, boostNodes: null, boostLevel: 0, playerHistory: false };
 const video = () => $('#playerVideo');
 function destroyHls() { if (P.hls) { try { P.hls.destroy(); } catch (e) {} P.hls = null; } }
 /* v23: hls.js (624KB) is no longer parsed on every visit — it loads on
@@ -2940,7 +2954,7 @@ function resetVideoElement() {
   $('#ctrlQuality').textContent = 'Auto';
   $('#timeCur').textContent = '0:00';
   $('#timeDur').textContent = '0:00';
-  const bar = $('#seekBar'); if (bar) bar.value = '0';
+  const bar = $('#seekBar'); if (bar) { bar.value = '0'; bar.disabled = false; } // v188: a live YouTube open disables the seek bar
   hideNotice();
 }
 function stopPlayer() {
@@ -2950,6 +2964,7 @@ function stopPlayer() {
   clearInterval(P.ytProgressTimer); P.ytProgressTimer = null;
   clearInterval(P.ytStallTimer); P.ytStallTimer = null;
   clearTimeout(P.ytPrebufTimer); P.ytPrebufTimer = null; // v160: never resume a closed player
+  clearInterval(P.ytUiTimer); P.ytUiTimer = null; // v188: stop mirroring YouTube state into the site controls
   // v119: suspend the boost AudioContext when the player closes — it
   // resumes on the next play gesture / boost tap; no silent battery use.
   try { if (P.boostCtx && P.boostCtx.state === 'running') P.boostCtx.suspend(); } catch (e) {}
@@ -2968,6 +2983,7 @@ function stopPlayer() {
   clearTimeout(P.openFallbackTimer); P.openFallbackTimer = null; // v66
   P.openAt = null; P.stuckNotified = false; // v68: no stuck open anymore
   $('#playerControls').style.display = ''; // playYoutube hides these; restore for MP4 playback
+  $('#ctrlBoost').style.display = ''; $('#ctrlPip').style.display = ''; $('#ctrlAudio').style.display = ''; // v188: unhide the MP4-only buttons hidden for YouTube
   $('#playerGesture').style.display = ''; // playYoutube hides the gesture layer so taps reach YouTube
   v.style.display = '';
   clearInterval(P.watchTimer); P.watchTimer = null;
@@ -3055,11 +3071,14 @@ async function openPlayer(item, opts) {
   clearTimeout(P.ytTimer); P.ytTimer = null;
   clearInterval(P.ytWatchdog); P.ytWatchdog = null; P.ytOnError = null;
   clearInterval(P.ytProgressTimer); P.ytProgressTimer = null; clearInterval(P.ytStallTimer); P.ytStallTimer = null; P.ytResumeDone = false; // v119: resume state is per-open
+  clearInterval(P.ytUiTimer); P.ytUiTimer = null; // v188
   destroyHls(); // a previous HLS stream must not keep fetching under the new player
   // Channel switching (v21): a previous YouTube frame must not stay on top
   // of the new stream (YouTube -> HLS/MP4), and vice versa.
   destroyYtPlayer();
   if (P.ytFrame) { P.ytFrame.remove(); P.ytFrame = null; }
+  // v188: unhide the MP4-only buttons (playYoutube hides them for YouTube).
+  $('#ctrlBoost').style.display = ''; $('#ctrlPip').style.display = ''; $('#ctrlAudio').style.display = '';
   // Live channel switching state (v21): null for VOD movies / MP4 titles —
   // the switcher buttons only appear for live channels.
   P.liveList = opts.liveList || null; P.liveIdx = opts.liveIndex || 0;
@@ -3167,13 +3186,17 @@ function playYoutube(epItem) {
   // was ever saved, and resume could never work.
   try { ensureYtApi(); } catch (e) {}
   hideNotice();
-  // Let taps reach YouTube's own player: the old gesture layer sat
-  // above the iframe (z-index 3 > 2) and swallowed every tap, so the
-  // user could not pause, seek or use YouTube's own controls on a live
-  // stream at all. Our bottom controls stay hidden for YouTube (they
-  // drive the <video> element, not the iframe).
+  // v188 — the site's OWN player: YouTube's own control bar is hidden
+  // (controls=0 in the embed URL), so the site's bottom controls drive
+  // the iframe through the IFrame API (togglePlay / skipBy / seek /
+  // speed / quality / captions). The gesture layer stays hidden so taps
+  // reach the iframe — a tap on the video toggles play/pause. MP4-only
+  // buttons stay hidden for YouTube (boost, PiP, audio tracks).
   $('#playerGesture').style.display = 'none';
-  $('#playerControls').style.display = 'none';
+  $('#playerControls').style.display = '';
+  $('#ctrlBoost').style.display = 'none'; // MP4/HLS only — Web Audio boost
+  $('#ctrlPip').style.display = 'none'; // PiP needs the <video> element
+  $('#ctrlAudio').style.display = 'none'; // audio tracks are <video>-only
   $('#playerLoading').style.display = '';
   $('#playerLoadingText').textContent = t('loading');
   // youtube-nocookie + unsafe-url referrer: a plain embed fails with
@@ -3187,7 +3210,7 @@ function playYoutube(epItem) {
   // API watch for the live ENDING (v32 auto-reload); the stored video
   // ID stays as the fallback if the channel embed fails to load.
   const ytSrcChannel = epItem.liveChannel
-    ? 'https://www.youtube-nocookie.com/embed/live_stream?channel=' + encodeURIComponent(epItem.liveChannel) + '&autoplay=1&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin)
+    ? 'https://www.youtube-nocookie.com/embed/live_stream?channel=' + encodeURIComponent(epItem.liveChannel) + '&autoplay=1&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin) + '&controls=0&modestbranding=1&fs=0&rel=0&disablekb=1'
     : null;
   // enablejsapi + origin (v35): the stall watchdog reads the player state
   // through the IFrame API — without it a movie embed that never starts
@@ -3199,7 +3222,7 @@ function playYoutube(epItem) {
   // fallback (e.g. when a pre-roll ad runs first).
   const ytResumeStart = (!P.liveList && !epItem._forcePlaylist && epItem.youtubeId) ? savedResumeAt(P.item) : 0;
   const ytSrcVideo = epItem.youtubeId
-    ? 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(epItem.youtubeId) + '?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin) + (ytResumeStart > 0 ? '&start=' + Math.floor(ytResumeStart) : '')
+    ? 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(epItem.youtubeId) + '&autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin) + (ytResumeStart > 0 ? '&start=' + Math.floor(ytResumeStart) : '') + '&controls=0&modestbranding=1&fs=0&disablekb=1'
     : null;
   // v40 — continuous TV (user: "টিভির মতো অনবরত চলে এমন আপডেট হবে
   // না" + "অল"): a channel that is not live plays ITS OWN videos for
@@ -3215,7 +3238,7 @@ function playYoutube(epItem) {
   // uploads playlist genuinely loops forever.
   const ytPlaylistId = epItem.liveChannel ? 'UU' + epItem.liveChannel.slice(2) : null;
   const ytSrcPlaylist = ytPlaylistId
-    ? 'https://www.youtube-nocookie.com/embed/videoseries?list=' + ytPlaylistId + '&playlist=' + ytPlaylistId + '&autoplay=1&loop=1&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin)
+    ? 'https://www.youtube-nocookie.com/embed/videoseries?list=' + ytPlaylistId + '&playlist=' + ytPlaylistId + '&autoplay=1&loop=1&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin) + '&controls=0&modestbranding=1&fs=0&rel=0&disablekb=1'
     : null;
   // v31 — resilient YouTube loading. Root causes found 2026-12-03: the
   // old code set the iframe src at creation (before the load listener
@@ -3225,8 +3248,8 @@ function playYoutube(epItem) {
   // (Sony SAB: @SonySAB/live has no live stream) sat black with no
   // explanation and no way out. Now: (a) listeners are attached
   // BEFORE src is set; (b) the site spinner drops after 12s even if
-  // the embed is still loading — YouTube's own loading UI / play
-  // button stays visible and tappable inside the frame; (c) a stalled
+  // the embed is still loading — the frame keeps loading underneath
+  // and the site's own controls drive it once it starts; (c) a stalled
   // or failed embed is retried once, then the notice bar appears
   // (Retry / Open on YouTube) instead of a black screen. No error
   // overlay over the video — the notice bar stays below it, as in v20.
@@ -3503,12 +3526,9 @@ function playYoutube(epItem) {
     fr.id = 'ytPlayerFrame';
     fr.setAttribute('referrerpolicy', 'unsafe-url');
     // v116: the frame starts BELOW the site's player top bar
-    // (--player-top-h) instead of under it: YouTube's own top controls
-    // (volume / CC / Settings gear) sit at the iframe's top-right, and
-    // the bar used to cover them — visible through its gradient but not
-    // tappable, and the v115 fullscreen button sat on the Settings gear
-    // (Avengement, 2026-12-07). The video is width-limited 16:9, so the
-    // offset only eats black letterbox space, never video.
+    // (--player-top-h) instead of under it, so the bar never covers the
+    // video. The video is width-limited 16:9, so the offset only eats
+    // black letterbox space, never video.
     fr.style.cssText = 'position:absolute;left:0;right:0;top:var(--player-top-h,4.2rem);width:100%;height:calc(100% - var(--player-top-h,4.2rem));border:0;z-index:2';
     let settled = false;
     const done = () => { if (settled) return; settled = true; clearTimeout(P.ytTimer); P.ytTimer = null; $('#playerLoading').style.display = 'none'; P.ytFrameReady = true; if (mode !== 'playlist') P.ytOnError = () => { if ($('#playerModal').hidden || P.ytFrame !== fr) return; fallThrough(mode); }; else P.ytOnError = null; watchYtEnded(mode); /* v145: movies/series need the watcher too — series auto-next on ENDED + fast failure on YouTube errors (a blocked movie used to spin ~60s with no error handler). */ /* v126: start the resume poller when the frame loads — not only when the watchdog later sees PLAYING (the API can arrive late on a slow network, and until it does nothing is saved). */ if (!P.liveList && mode === 'video') { try { tryYtResumeSeek(); startYtProgressTimer(); } catch (e) {} } };
@@ -3529,7 +3549,7 @@ function playYoutube(epItem) {
     P.ytTimer = setTimeout(() => {
       if (settled) return;
       // Embed is slow: stop showing OUR spinner — the frame keeps
-      // loading underneath and YouTube's own UI stays usable.
+      // loading underneath; the site's controls take over once it starts.
       $('#playerLoading').style.display = 'none';
       // If it still has not loaded after another 15s, retry / fail.
       P.ytTimer = setTimeout(() => { if (!settled) onYtFail(); }, 15000);
@@ -3550,6 +3570,7 @@ function playYoutube(epItem) {
     $('#playerTitle').textContent = base + ' — ' + t('videosShort');
   }
   loadYt(startMode);
+  startYtUiTimer(); // v188: the site's own controls mirror the YouTube state
 }
 /* v32 always-on: YouTube IFrame API — watch for a live stream ENDING so
    the channel embed can reload once automatically. The API script loads
@@ -3889,8 +3910,37 @@ function updateSeekUI() {
   const bar = $('#seekBar');
   if (document.activeElement !== bar) bar.value = String((v.currentTime / v.duration) * 100);
 }
-function togglePlay() { const v = video(); if (v.paused) v.play().catch(() => {}); else v.pause(); }
-function skipBy(sec) { const v = video(); v.currentTime = Math.max(0, Math.min((v.duration || 0), v.currentTime + sec)); }
+function ytActive() { return !!(P.ytFrame && P.ytPlayer); } // v188: a YouTube frame with a live API player
+// v188 — the site's own controls drive YouTube through the IFrame API
+// (the embed hides YouTube's own control bar with controls=0). The
+// poller mirrors state into the bottom bar every 500ms; live streams
+// report duration 0/Infinity, so their seek bar is disabled.
+function updateYtTimeUI() {
+  if (!ytActive() || $('#playerModal').hidden) return;
+  try {
+    const st = P.ytPlayer.getPlayerState();
+    const cur = P.ytPlayer.getCurrentTime() || 0;
+    const d = P.ytPlayer.getDuration() || 0;
+    $('#ctrlPlay').textContent = st === 1 ? '❚❚' : '▶';
+    $('#timeCur').textContent = fmtTime(cur);
+    $('#timeDur').textContent = (d && isFinite(d)) ? fmtTime(d) : 'LIVE';
+    const bar = $('#seekBar');
+    if (d && isFinite(d)) { bar.disabled = false; if (document.activeElement !== bar) bar.value = String((cur / d) * 100); }
+    else { bar.disabled = true; bar.value = '0'; }
+  } catch (e) {}
+}
+function startYtUiTimer() {
+  clearInterval(P.ytUiTimer); P.ytUiTimer = null;
+  P.ytUiTimer = setInterval(() => { if ($('#playerModal').hidden || !P.ytFrame) { clearInterval(P.ytUiTimer); P.ytUiTimer = null; return; } updateYtTimeUI(); }, 500);
+}
+function togglePlay() {
+  if (ytActive()) { try { const st = P.ytPlayer.getPlayerState(); if (st === 1) P.ytPlayer.pauseVideo(); else P.ytPlayer.playVideo(); } catch (e) {} updateYtTimeUI(); return; }
+  const v = video(); if (v.paused) v.play().catch(() => {}); else v.pause();
+}
+function skipBy(sec) {
+  if (ytActive()) { try { const cur = P.ytPlayer.getCurrentTime() || 0; const d = P.ytPlayer.getDuration() || 0; P.ytPlayer.seekTo(Math.max(0, d && isFinite(d) ? Math.min(d, cur + sec) : cur + sec), true); } catch (e) {} return; }
+  const v = video(); v.currentTime = Math.max(0, Math.min((v.duration || 0), v.currentTime + sec));
+}
 function showGesture(text) {
   if (P.ytFrame) return; // YouTube is the active player — no gesture feedback over the iframe
   const g = $('#playerGesture');
@@ -3906,10 +3956,17 @@ function openPlayerMenu(kind) {
   const add = (label, active, fn) => { const b = h('button', { type: 'button', class: active ? 'active' : '', text: label }); b.addEventListener('click', () => { menu.hidden = true; P.menuKind = null; fn(); }); menu.append(b); };
   if (kind === 'quality') {
     menu.append(h('div', { text: t('quality'), style: 'padding:.4rem .7rem;font-weight:700;color:var(--muted);font-size:.8rem' }));
+    // v188: YouTube has no file candidates — offer 1080p / 720p through
+    // the IFrame API (the player already requests 1080p on start and
+    // steps down to 720p only on sustained bad net, never lower).
+    if (ytActive()) {
+      add('1080p', P.ytQuality === 'hd1080', () => { ytSetQuality('hd1080'); $('#ctrlQuality').textContent = '1080p'; });
+      add('720p', P.ytQuality === 'hd720', () => { ytSetQuality('hd720'); $('#ctrlQuality').textContent = '720p'; });
+    }
     // v61: never show another title's files — candidates are cleared on
     // every open and only stamped for the current item when the resolve
     // lands (P.candFor). While resolving, show Loading… instead.
-    if (!P.candidates.length || P.candFor !== P.item) add(t('loading'), false, () => {});
+    else if (!P.candidates.length || P.candFor !== P.item) add(t('loading'), false, () => {});
     // v63: Tayuu has two files of the same size (h.264 .ia.mp4 + original
     // MPEG4, both 1795 MB) — the menu showed "1795 MB" twice. Collapse
     // identical labels in the MENU only (P.candidates keeps both files, so
@@ -3918,13 +3975,26 @@ function openPlayerMenu(kind) {
     else { const seen = new Set(); P.candidates.forEach((c, i) => { if (seen.has(c.label)) return; seen.add(c.label); add(c.label, i === P.candIdx || (P.candidates[P.candIdx] && P.candidates[P.candIdx].label === c.label), () => loadCandidate(i)); }); }
   } else if (kind === 'speed') {
     menu.append(h('div', { text: t('speed'), style: 'padding:.4rem .7rem;font-weight:700;color:var(--muted);font-size:.8rem' }));
-    [0.5, 0.75, 1, 1.25, 1.5, 2].forEach(s => add(s + '×', v.playbackRate === s, () => { v.playbackRate = s; $('#ctrlSpeed').textContent = s + '×'; }));
+    // v188: YouTube speed goes through the IFrame API, not the <video>.
+    const curRate = ytActive() ? (function () { try { return P.ytPlayer.getPlaybackRate(); } catch (e) { return 1; } })() : v.playbackRate;
+    [0.5, 0.75, 1, 1.25, 1.5, 2].forEach(s => add(s + '×', curRate === s, () => { if (ytActive()) { try { P.ytPlayer.setPlaybackRate(s); } catch (e) {} } else v.playbackRate = s; $('#ctrlSpeed').textContent = s + '×'; }));
   } else if (kind === 'subs') {
     menu.append(h('div', { text: t('subs'), style: 'padding:.4rem .7rem;font-weight:700;color:var(--muted);font-size:.8rem' }));
-    add(t('noSubs'), !P.subTrack, () => { if (P.subTrack) { P.subTrack.remove(); P.subTrack = null; } });
-    add('＋ Upload .srt / .vtt…', false, () => pickSubtitleFile());
-    const it = P.item;
-    if (it && it.subs) it.subs.forEach(s => add(s.label || 'Subtitle', false, () => attachSubtitle(s.text, s.label)));
+    // v188: YouTube captions go through the IFrame API (the <video>
+    // subtitle track cannot apply to an iframe).
+    if (ytActive()) {
+      let curTrack = null; try { curTrack = P.ytPlayer.getOption('captions', 'track'); } catch (e) {}
+      const curLang = curTrack && curTrack.languageCode;
+      add(t('noSubs'), !curLang, () => { try { P.ytPlayer.setOption('captions', 'track', {}); } catch (e) {} });
+      let tracks = null; try { tracks = P.ytPlayer.getOption('captions', 'tracklist'); } catch (e) {}
+      if (tracks && tracks.length) tracks.forEach(tr => add(tr.languageName || tr.languageCode, curLang === tr.languageCode, () => { try { P.ytPlayer.setOption('captions', 'track', { languageCode: tr.languageCode }); } catch (e) {} }));
+      else add('English', curLang === 'en', () => { try { P.ytPlayer.setOption('captions', 'track', { languageCode: 'en' }); } catch (e) {} });
+    } else {
+      add(t('noSubs'), !P.subTrack, () => { if (P.subTrack) { P.subTrack.remove(); P.subTrack = null; } });
+      add('＋ Upload .srt / .vtt…', false, () => pickSubtitleFile());
+      const it = P.item;
+      if (it && it.subs) it.subs.forEach(s => add(s.label || 'Subtitle', false, () => attachSubtitle(s.text, s.label)));
+    }
   } else if (kind === 'audio') {
     menu.append(h('div', { text: t('audio'), style: 'padding:.4rem .7rem;font-weight:700;color:var(--muted);font-size:.8rem' }));
     const tracks = v.audioTracks;
@@ -4225,7 +4295,7 @@ function bindPlayer() {
   // hidden for YouTube, so this is the landscape/fullscreen control for
   // every playback type (movies, series, Live TV, 18+).
   $('#ctrlFullTop').addEventListener('click', toggleFullscreenLandscape);
-  $('#seekBar').addEventListener('input', ev => { if (v.duration) v.currentTime = (parseFloat(ev.target.value) / 100) * v.duration; });
+  $('#seekBar').addEventListener('input', ev => { if (ytActive()) { try { const d = P.ytPlayer.getDuration() || 0; if (d && isFinite(d)) P.ytPlayer.seekTo((parseFloat(ev.target.value) / 100) * d, true); } catch (e) {} return; } if (v.duration) v.currentTime = (parseFloat(ev.target.value) / 100) * v.duration; });
   v.addEventListener('click', () => togglePlay());
   // center-tap / double-tap gestures on the gesture layer (MP4/HLS only —
   // for YouTube the layer is hidden so taps reach YouTube's own player)

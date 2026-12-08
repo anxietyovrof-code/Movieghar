@@ -29,8 +29,8 @@ const EMBEDDED = () => !!document.getElementById('finderModal');
 let LANG = 'en';
 try { const s = JSON.parse(localStorage.getItem('cg_settings') || '{}'); if (s && (s.lang === 'bn' || s.lang === 'en')) LANG = s.lang; } catch (e) {}
 const STR = {
-  en: { back: 'সিনেমা ঝুলি', playerTitle: 'Player', emptyTitle: 'Play anything', emptyText: 'Paste a YouTube link below, open a video file, or try the sample video.', trySample: '▶ Try sample video', loading: 'Loading…', dismiss: 'OK', unlock: 'Unlock', nothingPlaying: 'Nothing playing yet', openVideo: 'Open a video', ytPh: 'YouTube link — watch, youtu.be, Shorts, Live…', play: 'Play', urlPh: 'Direct video link — .mp4 / .webm / .m3u8 / .mpd', openFile: 'Open file from phone', importM3u: 'Import M3U playlist', sample: 'Sample video', m3uPasteTitle: 'Or paste an M3U playlist here', m3uPh: '#EXTM3U\n#EXTINF:-1,Channel name\nhttps://…/stream.m3u8', import: 'Import', srcHint: 'YouTube, direct MP4/WebM, HLS (.m3u8) and DASH (.mpd) play here. MKV / AVI / FLV files depend on the phone browser — most browsers cannot decode them, and the player will say so clearly.', library: 'Library', queue: 'Queue', audioStudio: 'Audio Studio', subtitles: 'Subtitles', settings: 'Settings', continueWatching: 'Continue watching', favorites: 'Favorites', history: 'History', playlists: 'My playlists', plNamePh: 'New playlist name…', create: 'Create', upNext: 'Up next', autoNextNote: '— plays automatically when a video ends', emptyQueue: 'Queue is empty — open a playlist or use “＋ Queue” on any item.', clearQueue: 'Clear queue', eqOff: 'EQ: Off', eqOn: 'EQ: On', eqYtNote: 'EQ works on files, direct links and HLS — not on YouTube videos (YouTube audio cannot be processed by the browser).', bassBoost: 'Bass boost', volBoost: 'Volume boost', audioDelay: 'Audio delay', eqCorsNote: 'Note: on some online videos, turning EQ on may silence the audio (the video server does not allow audio processing). If that happens, turn EQ off — the video will play normally.', loadSub: 'Load subtitle file (.srt / .vtt / .ass)', subOff: 'Subtitles off', subDelay: 'Sync delay', subSize: 'Text size', noSubLoaded: 'No subtitle file loaded.', sleepTimer: 'Sleep timer', sleepOff: 'Off', autoNext: 'Auto-play next in queue', backup: 'Backup library (JSON)', restore: 'Restore backup', clearAll: 'Erase player library & history', privacyNote: 'Everything is saved only on this device (localStorage). No account, no ads, nothing is uploaded anywhere.', emptyCw: 'Nothing started yet.', emptyFav: 'No favorites yet.', emptyHist: 'No history yet.', emptyPl: 'No playlists yet.' },
-  bn: { back: 'সিনেমা ঝুলি', playerTitle: 'প্লেয়ার', emptyTitle: 'যেকোনো ভিডিও চালান', emptyText: 'নিচে YouTube লিংক দিন, ফোন থেকে ফাইল খুলুন, অথবা নমুনা ভিডিও চালিয়ে দেখুন।', trySample: '▶ নমুনা ভিডিও চালান', loading: 'লোড হচ্ছে…', dismiss: 'ঠিক আছে', unlock: 'আনলক', nothingPlaying: 'এখনো কিছু চলছে না', openVideo: 'ভিডিও খুলুন', ytPh: 'YouTube লিংক — watch, youtu.be, Shorts, Live…', play: 'চালান', urlPh: 'সরাসরি ভিডিও লিংক — .mp4 / .webm / .m3u8 / .mpd', openFile: 'ফোন থেকে ফাইল খুলুন', importM3u: 'M3U প্লেলিস্ট আনুন', sample: 'নমুনা ভিডিও', m3uPasteTitle: 'অথবা M3U প্লেলিস্ট এখানে পেস্ট করুন', m3uPh: '#EXTM3U\n#EXTINF:-1,চ্যানেলের নাম\nhttps://…/stream.m3u8', import: 'আনুন', srcHint: 'YouTube, সরাসরি MP4/WebM, HLS (.m3u8) ও DASH (.mpd) এখানে চলে। MKV / AVI / FLV ফাইল ফোনের ব্রাউজারের উপর নির্ভর করে — বেশিরভাগ ব্রাউজার এগুলো চালাতে পারে না, আর প্লেয়ার সেটা পরিষ্কার করে জানিয়ে দেবে।', library: 'লাইব্রেরি', queue: 'কিউ', audioStudio: 'অডিও স্টুডিও', subtitles: 'সাবটাইটেল', settings: 'সেটিংস', continueWatching: 'যেখানে থেমেছিলেন', favorites: 'প্রিয়', history: 'হিস্ট্রি', playlists: 'আমার প্লেলিস্ট', plNamePh: 'নতুন প্লেলিস্টের নাম…', create: 'তৈরি করুন', upNext: 'এরপর', autoNextNote: '— ভিডিও শেষ হলে নিজে থেকেই চলবে', emptyQueue: 'কিউ খালি — প্লেলিস্ট খুলুন বা যেকোনো আইটেমে “＋ কিউ” চাপুন।', clearQueue: 'কিউ মুছুন', eqOff: 'EQ: বন্ধ', eqOn: 'EQ: চালু', eqYtNote: 'EQ ফাইল, সরাসরি লিংক ও HLS-এ কাজ করে — YouTube ভিডিওতে নয় (ব্রাউজার YouTube অডিও প্রসেস করতে পারে না)।', bassBoost: 'বাস বুস্ট', volBoost: 'ভলিউম বুস্ট', audioDelay: 'অডিও দেরি', eqCorsNote: 'নোট: কিছু অনলাইন ভিডিওতে EQ চালু করলে শব্দ বন্ধ হয়ে যেতে পারে (ভিডিওর সার্ভার অডিও প্রসেস করতে দেয় না)। এমন হলে EQ বন্ধ করুন — ভিডিও স্বাভাবিকভাবে চলবে।', loadSub: 'সাবটাইটেল ফাইল আনুন (.srt / .vtt / .ass)', subOff: 'সাবটাইটেল বন্ধ', subDelay: 'সিঙ্ক দেরি', subSize: 'অক্ষরের সাইজ', noSubLoaded: 'কোনো সাবটাইটেল ফাইল আনা হয়নি।', sleepTimer: 'স্লিপ টাইমার', sleepOff: 'বন্ধ', autoNext: 'কিউয়ের পরেরটা নিজে থেকে চালান', backup: 'লাইব্রেরি ব্যাকআপ (JSON)', restore: 'ব্যাকআপ ফেরান', clearAll: 'প্লেয়ারের লাইব্রেরি ও হিস্ট্রি মুছুন', privacyNote: 'সবকিছু শুধু এই ডিভাইসেই থাকে (localStorage)। কোনো অ্যাকাউন্ট নেই, বিজ্ঞাপন নেই, কিছুই কোথাও আপলোড হয় না।', emptyCw: 'এখনো কিছু শুরু হয়নি।', emptyFav: 'এখনো প্রিয় কিছু নেই।', emptyHist: 'এখনো হিস্ট্রি নেই।', emptyPl: 'এখনো প্লেলিস্ট নেই।' }
+  en: { back: 'সিনেমা ঝুলি', playerTitle: 'Player', emptyTitle: 'Play anything', emptyText: 'Open a video file, or try the sample video.', trySample: '▶ Try sample video', loading: 'Loading…', dismiss: 'OK', unlock: 'Unlock', nothingPlaying: 'Nothing playing yet', openVideo: 'Open a video', ytPh: 'YouTube link — watch, youtu.be, Shorts, Live…', play: 'Play', urlPh: 'Direct video link — .mp4 / .webm / .m3u8 / .mpd', openFile: 'Open file from phone', importM3u: 'Import M3U playlist', sample: 'Sample video', m3uPasteTitle: 'Or paste an M3U playlist here', m3uPh: '#EXTM3U\n#EXTINF:-1,Channel name\nhttps://…/stream.m3u8', import: 'Import', srcHint: 'YouTube, direct MP4/WebM, HLS (.m3u8) and DASH (.mpd) play here. MKV / AVI / FLV files depend on the phone browser — most browsers cannot decode them, and the player will say so clearly.', library: 'Library', queue: 'Queue', audioStudio: 'Audio Studio', subtitles: 'Subtitles', settings: 'Settings', continueWatching: 'Continue watching', favorites: 'Favorites', history: 'History', playlists: 'My playlists', plNamePh: 'New playlist name…', create: 'Create', upNext: 'Up next', autoNextNote: '— plays automatically when a video ends', emptyQueue: 'Queue is empty — open a playlist or use “＋ Queue” on any item.', clearQueue: 'Clear queue', eqOff: 'EQ: Off', eqOn: 'EQ: On', eqYtNote: 'EQ works on files, direct links and HLS — not on YouTube videos (YouTube audio cannot be processed by the browser).', bassBoost: 'Bass boost', volBoost: 'Volume boost', audioDelay: 'Audio delay', eqCorsNote: 'Note: on some online videos, turning EQ on may silence the audio (the video server does not allow audio processing). If that happens, turn EQ off — the video will play normally.', loadSub: 'Load subtitle file (.srt / .vtt / .ass)', subOff: 'Subtitles off', subDelay: 'Sync delay', subSize: 'Text size', noSubLoaded: 'No subtitle file loaded.', sleepTimer: 'Sleep timer', sleepOff: 'Off', autoNext: 'Auto-play next in queue', backup: 'Backup library (JSON)', restore: 'Restore backup', clearAll: 'Erase player library & history', privacyNote: 'Everything is saved only on this device (localStorage). No account, no ads, nothing is uploaded anywhere.', emptyCw: 'Nothing started yet.', emptyFav: 'No favorites yet.', emptyHist: 'No history yet.', emptyPl: 'No playlists yet.' },
+  bn: { back: 'সিনেমা ঝুলি', playerTitle: 'প্লেয়ার', emptyTitle: 'যেকোনো ভিডিও চালান', emptyText: 'ফোন থেকে ফাইল খুলুন, অথবা নমুনা ভিডিও চালিয়ে দেখুন।', trySample: '▶ নমুনা ভিডিও চালান', loading: 'লোড হচ্ছে…', dismiss: 'ঠিক আছে', unlock: 'আনলক', nothingPlaying: 'এখনো কিছু চলছে না', openVideo: 'ভিডিও খুলুন', ytPh: 'YouTube লিংক — watch, youtu.be, Shorts, Live…', play: 'চালান', urlPh: 'সরাসরি ভিডিও লিংক — .mp4 / .webm / .m3u8 / .mpd', openFile: 'ফোন থেকে ফাইল খুলুন', importM3u: 'M3U প্লেলিস্ট আনুন', sample: 'নমুনা ভিডিও', m3uPasteTitle: 'অথবা M3U প্লেলিস্ট এখানে পেস্ট করুন', m3uPh: '#EXTM3U\n#EXTINF:-1,চ্যানেলের নাম\nhttps://…/stream.m3u8', import: 'আনুন', srcHint: 'YouTube, সরাসরি MP4/WebM, HLS (.m3u8) ও DASH (.mpd) এখানে চলে। MKV / AVI / FLV ফাইল ফোনের ব্রাউজারের উপর নির্ভর করে — বেশিরভাগ ব্রাউজার এগুলো চালাতে পারে না, আর প্লেয়ার সেটা পরিষ্কার করে জানিয়ে দেবে।', library: 'লাইব্রেরি', queue: 'কিউ', audioStudio: 'অডিও স্টুডিও', subtitles: 'সাবটাইটেল', settings: 'সেটিংস', continueWatching: 'যেখানে থেমেছিলেন', favorites: 'প্রিয়', history: 'হিস্ট্রি', playlists: 'আমার প্লেলিস্ট', plNamePh: 'নতুন প্লেলিস্টের নাম…', create: 'তৈরি করুন', upNext: 'এরপর', autoNextNote: '— ভিডিও শেষ হলে নিজে থেকেই চলবে', emptyQueue: 'কিউ খালি — প্লেলিস্ট খুলুন বা যেকোনো আইটেমে “＋ কিউ” চাপুন।', clearQueue: 'কিউ মুছুন', eqOff: 'EQ: বন্ধ', eqOn: 'EQ: চালু', eqYtNote: 'EQ ফাইল, সরাসরি লিংক ও HLS-এ কাজ করে — YouTube ভিডিওতে নয় (ব্রাউজার YouTube অডিও প্রসেস করতে পারে না)।', bassBoost: 'বাস বুস্ট', volBoost: 'ভলিউম বুস্ট', audioDelay: 'অডিও দেরি', eqCorsNote: 'নোট: কিছু অনলাইন ভিডিওতে EQ চালু করলে শব্দ বন্ধ হয়ে যেতে পারে (ভিডিওর সার্ভার অডিও প্রসেস করতে দেয় না)। এমন হলে EQ বন্ধ করুন — ভিডিও স্বাভাবিকভাবে চলবে।', loadSub: 'সাবটাইটেল ফাইল আনুন (.srt / .vtt / .ass)', subOff: 'সাবটাইটেল বন্ধ', subDelay: 'সিঙ্ক দেরি', subSize: 'অক্ষরের সাইজ', noSubLoaded: 'কোনো সাবটাইটেল ফাইল আনা হয়নি।', sleepTimer: 'স্লিপ টাইমার', sleepOff: 'বন্ধ', autoNext: 'কিউয়ের পরেরটা নিজে থেকে চালান', backup: 'লাইব্রেরি ব্যাকআপ (JSON)', restore: 'ব্যাকআপ ফেরান', clearAll: 'প্লেয়ারের লাইব্রেরি ও হিস্ট্রি মুছুন', privacyNote: 'সবকিছু শুধু এই ডিভাইসেই থাকে (localStorage)। কোনো অ্যাকাউন্ট নেই, বিজ্ঞাপন নেই, কিছুই কোথাও আপলোড হয় না।', emptyCw: 'এখনো কিছু শুরু হয়নি।', emptyFav: 'এখনো প্রিয় কিছু নেই।', emptyHist: 'এখনো হিস্ট্রি নেই।', emptyPl: 'এখনো প্লেলিস্ট নেই।' }
 };
 const T = k => (STR[LANG] && STR[LANG][k]) || STR.en[k] || k;
 function applyI18n() {
@@ -338,7 +338,7 @@ async function playYouTube(item, doResume) {
   S.ytPlayer = new YT.Player('ytBox', {
     host: 'https://www.youtube-nocookie.com',
     videoId: item.ytId,
-    playerVars: { playsinline: 1, rel: 0, modestbranding: 1, autoplay: 1, start: pos },
+    playerVars: { playsinline: 1, rel: 0, modestbranding: 1, autoplay: 1, start: pos, controls: 0, fs: 0, disablekb: 1 }, // v188: no YouTube buttons — the finder's own controls drive playback
     events: {
       onReady: e => { hideSpinner(); applySpeed(); },
       onStateChange: e => {
@@ -827,23 +827,7 @@ async function updateYtTitle(item) {
     }
   } catch (e) {}
 }
-function playYtInput() {
-  const val = $('#ytInput').value.trim();
-  const id = extractYtId(val);
-  if (!id) { toast(LANG === 'bn' ? 'সঠিক YouTube লিংক দিন।' : 'Enter a valid YouTube link.'); return; }
-  const item = { id: 'yt:' + id, kind: 'yt', ytId: id, src: 'https://www.youtube.com/watch?v=' + id, title: 'YouTube • ' + id, thumb: ytThumb(id) };
-  if (playItem(item)) return; // v180: handed off to the main player
-  updateYtTitle(item);
-}
-function playUrlInput() {
-  const val = $('#urlInput').value.trim();
-  if (!val) return;
-  const id = extractYtId(val);
-  if (id) { $('#ytInput').value = val; playYtInput(); return; }
-  if (!/^https?:\/\//i.test(val)) { toast(LANG === 'bn' ? 'সঠিক লিংক দিন (https://…)।' : 'Enter a valid link (https://…).'); return; }
-  const name = decodeURIComponent(val.split('/').pop().split('?')[0] || val);
-  playItem({ id: 'url:' + hash(val), kind: 'url', src: val, title: name, thumb: '' });
-}
+// v188: the paste-link handlers are gone — no link box anywhere on the site.
 function readFile(file, asText) {
   return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; if (asText) r.readAsText(file); else r.readAsDataURL(file); });
 }
@@ -889,10 +873,7 @@ function bindControls() {
 
 /* ---------- sources binding ---------- */
 function bindSources() {
-  $('#ytPlay').addEventListener('click', playYtInput);
-  $('#ytInput').addEventListener('keydown', e => { if (e.key === 'Enter') playYtInput(); });
-  $('#urlPlay').addEventListener('click', playUrlInput);
-  $('#urlInput').addEventListener('keydown', e => { if (e.key === 'Enter') playUrlInput(); });
+  // v188: no link/paste inputs — files, the sample and the library only.
   $('#fileBtn').addEventListener('click', () => $('#fileInput').click());
   $('#fileInput').addEventListener('change', async e => {
     const f = e.target.files[0]; if (!f) return; e.target.value = '';
@@ -905,7 +886,6 @@ function bindSources() {
     const f = e.target.files[0]; if (!f) return; e.target.value = '';
     importM3U(await readFile(f, true));
   });
-  $('#m3uImport').addEventListener('click', () => importM3U($('#m3uText').value));
   $('#sampleBtn').addEventListener('click', () => playItem(SAMPLE));
   $('#stageSampleBtn').addEventListener('click', () => playItem(SAMPLE));
   $('#queueClear').addEventListener('click', () => { S.queue = []; saveLib(); renderAll(); });
@@ -1013,7 +993,6 @@ function init() {
   const yt = q.get('yt') || q.get('v');
   const url = q.get('url');
   if (yt) { const id = extractYtId(yt); if (id) { const item = { id: 'yt:' + id, kind: 'yt', ytId: id, src: 'https://www.youtube.com/watch?v=' + id, title: 'YouTube • ' + id, thumb: ytThumb(id) }; playItem(item); updateYtTitle(item); } }
-  else if (url) { $('#urlInput').value = url; playUrlInput(); }
   else if (q.get('sample')) playItem(SAMPLE);
 }
 document.addEventListener('DOMContentLoaded', init);
