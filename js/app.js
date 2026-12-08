@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v162';
+const APP_VERSION = 'v163';
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -1449,7 +1449,6 @@ const LIVE_CHANNELS = [
   // 2026-12-07T11:16:54Z (Assembly session); new Ym2A1-8DiPs verified:
   // oEmbed author "News18 Bangla", isLive:true, play OK, started
   // 2026-12-07T11:50:20Z, embedding allowed.
-  { name: 'News18 Bangla', nameBn: 'নিউজ১৮ বাংলা', cat: 'bd', youtubeId: 'UIh5zVzRXfk', liveChannel: 'UCbf0XHULBkTfv2hBjaaDw9Q' },
   // v73: ID refreshed 2026-12-06 13:51 sweep — old cipmZ94qwT0 ended
   // 2026-12-06T07:17Z; new hjZCcYbmxYk verified: oEmbed author
   // "Zee 24 Ghanta", isLive:true, play OK, started 2026-12-06T06:37:51Z,
@@ -1465,13 +1464,11 @@ const LIVE_CHANNELS = [
   // before the push landed (approval timeouts) — re-refreshed 11:40
   // sweep: new -6NTO5OZx4s verified live, started 2026-12-07T04:56:22Z,
   // max 1080p, embedding allowed.
-  { name: 'Zee 24 Ghanta', nameBn: 'জি ২৪ ঘণ্টা', cat: 'bd', youtubeId: '-6NTO5OZx4s', liveChannel: 'UCdF5Q5QVbYstYrTfpgUl0ZA' },
   // v91: ID refreshed 2026-12-06 21:00 sweep — old q13kaOjgdeE ended 2026-12-06T12:22:09Z; new verified live, started 14:35:59Z, 1080p; new 4hylee5C_50 verified: oEmbed official author + isLive:true + play OK + embedding allowed.
   // v97: ID refreshed 2026-12-07 06:00 sweep — old 4hylee5C_50 rotated
   // out; new WpvTGZ5Gv-w verified: oEmbed author "Republic Bangla",
   // isLive:true, play OK, started 2026-12-07T00:07:43Z, max 1080p,
   // embedding allowed.
-  { name: 'Republic Bangla', nameBn: 'রিপাবলিক বাংলা', cat: 'bd', youtubeId: 'gyNmdMgoEcY', liveChannel: 'UCajVjEHDoVn_AHsunUZz_EQ' },
   // v42: +4 Bangladeshi channels promoted from link-outs (verified
   // 2026-12-05 16:19 sweep: oEmbed official author + isLive:true +
   // play OK + embedding allowed). BTV 1080p (started 2026-12-05T09:41Z);
@@ -1568,7 +1565,6 @@ const LIVE_CHANNELS = [
   // 2026-12-05T16:22Z; new D1NMci92BKg verified: oEmbed author
   // "Kolkata Tv", isLive:true, play OK, one unbroken run since
   // 2026-10-22, max 720p, embedding allowed.
-  { name: 'Kolkata TV', nameBn: 'কলকাতা টিভি', cat: 'bd', youtubeId: 'D1NMci92BKg', liveChannel: 'UCNvCQpcafnbW4KQ8X7oQ9kg' },
   // v33: Deepto TV + ATN Bangla DELETED — no live stream in weeks/months
   // (Deepto last live 2026-11-07, ATN Bangla 2025-05-06); the
   // channel-embed only ever showed "not live". Deleted per the
@@ -1793,7 +1789,6 @@ const LIVE_CHANNELS = [
   // 2026-12-06T13:18:08Z; new 2yOnjnoBEmA verified: oEmbed author
   // "India Today", isLive:true, play OK, started 2026-12-06T12:55:21Z,
   // max 720p, embedding allowed.
-  { name: 'India Today', nameBn: 'ইন্ডিয়া টুডে', cat: 'in', youtubeId: 'TOl9C0x-rxU', liveChannel: 'UCYPvAwZP8pZhSMW8qs7cVCw' },
   // v33: +5 Indian 24/7 news channels — all verified live 2026-12-03
   // (oEmbed official author + isLive:true, started today). They fill
   // the slots left by the deleted entertainment channels, so the list
@@ -1802,7 +1797,6 @@ const LIVE_CHANNELS = [
   // 2026-12-03T17:56Z; new z05TMSGLP_M verified: oEmbed author "WION",
   // isLive:true, play OK, started 2026-12-06T02:55:28Z, max 720p,
   // embedding allowed.
-  { name: 'WION', nameBn: 'উইয়ন', cat: 'in', youtubeId: 'LpZWR42HSs4', liveChannel: 'UC_gUM8rL-Lrg6O3adPW9K1g' },
   // v62: ID refreshed 2026-12-06 12:15 sweep — old fAYkoS_r81M ended
   // 2026-12-04T02:29Z; new k-I8VKB9DWc verified: oEmbed author "NDTV",
   // isLive:true, play OK, started 2026-12-06T06:18:56Z, max 1080p,
@@ -1828,7 +1822,6 @@ const LIVE_CHANNELS = [
   // 2026-12-07T07:07:14Z; new O1F2EGYfGjE verified: oEmbed author
   // "Republic World", isLive:true, play OK, started 2026-12-07T07:20:28Z,
   // max 1080p, embedding allowed.
-  { name: 'Republic TV', nameBn: 'রিপাবলিক টিভি', cat: 'in', youtubeId: 'Pj5Mm7r-xrQ', liveChannel: 'UCwqusr8YDwM-3mEYTDeJHzw' },
   // v73: ID refreshed 2026-12-06 13:51 sweep — old JZjGdpZji3E ended
   // 2026-12-06T07:10Z; new DQIvs2YaFTA verified: oEmbed author
   // "ABP NEWS", isLive:true, play OK, started 2026-12-06T07:50:01Z,
@@ -1850,14 +1843,12 @@ const LIVE_CHANNELS = [
   // isLiveNow:true, play OK, started 2026-12-08T05:20:22Z, max 720p,
   // embedding allowed.
   { name: 'ABP News', nameBn: 'এবিপি নিউজ', cat: 'in', youtubeId: 'zWTvT5PRA0M', liveChannel: 'UCRWFSbif-RFENbBrSiez1DA' },
-  { name: 'Times Now', nameBn: 'টাইমস নাউ', cat: 'in', youtubeId: 'H-5FHS3ECEY', liveChannel: 'UC6RJ7-PaXg6TIH2BzZfTV7w' },
   // v39: +4 Indian 24/7 news channels (verified 2026-12-05 00:19 sweep:
   // oEmbed official author + isLive:true + play OK + embedding allowed).
   // DD News: one unbroken run since 2026-04-17, "24x7 News Channel",
   // 1080p. Zee News / India TV / NDTV India: channel's current live,
   // 1080p (started 2026-12-04, topic-titled rolling live — same pattern
   // as the v33 Aaj Tak/Republic additions, still live on re-check).
-  { name: 'DD News', nameBn: 'ডিডি নিউজ', cat: 'in', youtubeId: 'qD6GkaU2lD0', liveChannel: 'UCKwucPzHZ7zCUIf7If-Wo1g' },
   // v73: ID refreshed 2026-12-06 13:51 sweep — old flH9KDmEDRo ended
   // 2026-12-06T07:18Z; new x2HBJvoFWf8 verified: oEmbed author
   // "Zee News", isLive:true, play OK, started 2026-12-06T07:35:34Z,
@@ -1876,12 +1867,10 @@ const LIVE_CHANNELS = [
   // 2026-12-08T05:18:00Z; new xUkIWRpaD7A verified: oEmbed author "Zee News",
   // isLiveNow:true, play OK, started 2026-12-08T05:26:16Z, max 480p,
   // embedding allowed.
-  { name: 'Zee News', nameBn: 'জি নিউজ', cat: 'in', youtubeId: 'xUkIWRpaD7A', liveChannel: 'UCIvaYmXn910QMdemBG3v1pQ' },
   // v73: ID refreshed 2026-12-06 13:51 sweep — old k7HbmrLPARU ended
   // 2026-12-06T07:22Z; new bH05N7J14z8 verified: oEmbed author
   // "IndiaTV", isLive:true, play OK, started 2026-12-06T07:27:52Z,
   // max 1080p, embedding allowed.
-  { name: 'India TV', nameBn: 'ইন্ডিয়া টিভি', cat: 'in', youtubeId: 'KptRyhL2oBY', liveChannel: 'UCttspZesZIDEwwpVIgoZtWQ' },
   // v80: ID refreshed 2026-12-06 16:30 sweep — old ahN52wqEqIY ended
   // 2026-12-06T10:22:00Z; new 6X6u9JGmAXY verified: oEmbed author
   // "NDTV India", isLiveNow:true, play OK, started 2026-12-06T10:34:23Z,
@@ -1892,7 +1881,6 @@ const LIVE_CHANNELS = [
   // max 1080p, embedding allowed. Topic-titled rolling live (v33/v39 pattern).
   // v91: ID refreshed 2026-12-06 21:00 sweep — old 09FJKGraTkg ended 2026-12-06T14:49:58Z; new verified live, started 14:51:10Z, 1080p; new _TPbm8t1jok verified: oEmbed official author + isLive:true + play OK + embedding allowed.
   // v94: ID refreshed 2026-12-06 21:45 sweep — old _TPbm8t1jok ended 2026-12-06T15:39:45Z; new gV6nErm5IzQ verified: oEmbed author "NDTV India" + isLive:true, started 15:16:07Z, 1080p, playableInEmbed:true.
-  { name: 'NDTV India', nameBn: 'এনডিটিভি ইন্ডিয়া', cat: 'in', youtubeId: 'm-NMwNHZuTY', liveChannel: 'UC9CYT9gSNLevX5ey2_6CK0Q' },
   // v47: +5 Indian 24/7 news channels (verified 2026-12-05 19:19 sweep:
   // oEmbed official author + isLive:true + play OK + embedding allowed;
   // same topic-titled rolling-live pattern as the v33/v39 Indian
@@ -1913,7 +1901,6 @@ const LIVE_CHANNELS = [
   // 2026-12-08T05:26:37Z; new DysW-Po0VOQ verified: oEmbed author
   // "Republic Bharat", isLiveNow:true, play OK, started 2026-12-08T05:25:36Z,
   // max 1080p, embedding allowed.
-  { name: 'Republic Bharat', nameBn: 'রিপাবলিক ভারত', cat: 'in', youtubeId: 'DysW-Po0VOQ', liveChannel: 'UC7wXt18f2iA3EDXeqAVuKng' },
   // v73: ID refreshed 2026-12-06 13:51 sweep — old yFsc97VEzRc ended
   // 2026-12-06T07:43Z and is now UNPLAYABLE ("This live stream recording
   // is not available"); new l3joQNRTASc verified: oEmbed author
@@ -1926,15 +1913,12 @@ const LIVE_CHANNELS = [
   // "CNN-News18", title "LIVE: Pearl Harbor 85th Anniversary | ... |
   // Dec 7 Ceremony". Watch page bot-blocked (LOGIN_REQUIRED) — accepted
   // per BTV v142 / T Sports v143 precedent. Next sweep re-checks.
-  { name: 'CNN-News18', nameBn: 'সিএনএন-নিউজ১৮', cat: 'in', youtubeId: 'VGcSXNaQM8A', liveChannel: 'UCef1-8eOpJgud7szVPlZQAQ' },
   // v91: ID refreshed 2026-12-06 21:00 sweep — old Jp2wzxQh8gQ ended 2026-12-06T12:46:29Z; new verified live, started 14:47:52Z, 1080p; new 2FZUQGQPrMs verified: oEmbed official author + isLive:true + play OK + embedding allowed.
   // v161: ID refreshed 2026-12-08 11:30 sweep — old 6Gb4_9e_dX4 ended
   // 2026-12-08T04:48:50Z; new 6VeG2d_PmIg verified: oEmbed author
   // "News18 India", isLiveNow:true, play OK, started 2026-12-08T05:01:11Z,
   // max 720p, embedding allowed. (First /live top H4L30i8sU1c ended
   // 05:35:07Z mid-check; re-resolved to 6VeG2d_PmIg and verified.)
-  { name: 'News18 India', nameBn: 'নিউজ১৮ ইন্ডিয়া', cat: 'in', youtubeId: '6VeG2d_PmIg', liveChannel: 'UCPP3etACgdUWvizcES1dJ8Q' },
-  { name: 'Mirror Now', nameBn: 'মিরর নাউ', cat: 'in', youtubeId: '8_JeIU_s8JM', liveChannel: 'UCWCEYVwSqr7Epo6sSCfUgiw' },
   // v91: ID refreshed 2026-12-06 21:00 sweep — old BcInLZtIFCg ended 2026-12-06T13:55:21Z; new verified live, started 13:55:51Z, 720p; new x3bsnakLRuo verified: oEmbed official author + isLive:true + play OK + embedding allowed.
   // v106: ID refreshed 2026-12-07 12:30 sweep — old EkRbtxaeCss ended
   // 2026-12-07T06:24:13Z; new rF-JTH3LiDM verified: oEmbed author
@@ -1948,7 +1932,6 @@ const LIVE_CHANNELS = [
   // 2026-12-07T07:21:45Z (21-min segment); new 8RGcT1_gOhE verified:
   // oEmbed author "Zee Business", isLive:true, play OK, started
   // 2026-12-07T07:29:26Z, max 720p, embedding allowed.
-  { name: 'Zee Business', nameBn: 'জি বিজনেস', cat: 'in', youtubeId: 'wehQENkm8Qo', liveChannel: 'UCkXopQ3ubd-rnXnStZqCl2w' },
   // v59: News Nation — verified 2026-12-06 07:45 sweep: oEmbed author
   // "News Nation", isLiveNow:true, play OK, title "RJD Cross Voting
   // Row Updates: Lalu Yadav Family…", one unbroken run since
@@ -1972,7 +1955,6 @@ const LIVE_CHANNELS = [
   // 2026-12-06T15:44:48Z; new tIUN2R0aXbg verified: oEmbed author
   // "News Nation" + isLive:true, started 15:09:38Z, 1080p,
   // playableInEmbed:true. Topic-titled rolling live (v33/v39 pattern).
-  { name: 'News Nation', nameBn: 'নিউজ নেশন', cat: 'in', youtubeId: 'tIUN2R0aXbg', liveChannel: 'UCsNdeLwEZf86swPD3qJJ7Dw' },
   // v78: Firstpost — verified 2026-12-06 16:00 sweep: oEmbed author
   // "Firstpost", isLiveNow:true, play OK, title "LIVE | Houthis Announce
   // Possible Targets…", started 2026-12-06T07:30:24Z, max 1080p, embedding
@@ -1983,7 +1965,6 @@ const LIVE_CHANNELS = [
   // 2026-12-08T05:02:16Z; new pxlhtTxWvdU verified: oEmbed author "Firstpost",
   // isLiveNow:true, play OK, started 2026-12-08T05:32:14Z, max 1080p,
   // embedding allowed.
-  { name: 'Firstpost', nameBn: 'ফার্স্টপোস্ট', cat: 'in', youtubeId: 'pxlhtTxWvdU', liveChannel: 'UCz8QaiQxApLq8sLNcszYyJw' },
   // v76: TV9 Bharatvarsh — verified 2026-12-06 14:45 sweep: oEmbed
   // author "TV9 Bharatvarsh", isLiveNow:true, play OK, title "TV9
   // Bharatvarsh LIVE: Delimitation Bill | PM Modi | RJD | BJP | Rahul
@@ -2010,15 +1991,12 @@ const LIVE_CHANNELS = [
   // 2026-12-08T05:07:20Z; new 6YOgYu3F8Sw verified: oEmbed author
   // "TV9 Bharatvarsh", isLiveNow:true, play OK, started 2026-12-08T05:17:11Z,
   // max 720p, embedding allowed.
-  { name: 'TV9 Bharatvarsh', nameBn: 'টিভি৯ ভারতবর্ষ', cat: 'in', youtubeId: '6YOgYu3F8Sw', liveChannel: 'UCOutOIcn_oho8pyVN3Ng-Pg' },
   // v53: TV9 Bangla + ABP Ananda — verified 2026-12-05 22:00 sweep
   // (re-verified from 21:45 queue): TV9 oEmbed "TV9 Bangla", 1080p,
   // unbroken since 2025-08-14; ABP oEmbed "ABP ANANDA", 1080p,
   // unbroken since 2022-02-03. FIXED youtubeId only, NO liveChannel:
   // both channels' /live pages rotate to breaking-news streams, so
   // the fixed 24/7 feed IDs are stored instead.
-  { name: 'TV9 Bangla', nameBn: 'টিভি৯ বাংলা', cat: 'in', youtubeId: '4P_P5KAn7AU' },
-  { name: 'ABP Ananda', nameBn: 'এবিপি আনন্দ', cat: 'in', youtubeId: 'PKwLsAu-z10' },
   { name: 'Dunya News', nameBn: 'দুনিয়া নিউজ', cat: 'pk', youtubeId: 'MNBVAYMxFhI', liveChannel: 'UCnMBV5Iw4WqKILKue1nP6Hg' },
   // v47: Samaa TV — verified 2026-12-05 19:19 sweep: oEmbed author
   // "SAMAA TV" + isLive:true + play OK + embedding allowed, 720p, one
