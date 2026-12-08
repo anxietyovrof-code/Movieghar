@@ -58694,5 +58694,65 @@
     "youtubeId": "",
     "adult": true,
     "addedDate": "2026-12-08"
+  },
+  {
+    "addedDate": "2026-12-08",
+    "country": "ভারত",
+    "description": "B4U Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+    "genre": "Crime",
+    "industry": "বলিউড",
+    "kind": "movie",
+    "language": "হিন্দি",
+    "name": "Once Upon a Time in Mumbaai",
+    "poster": "https://i.ytimg.com/vi/wwr67bSUmEs/maxresdefault.jpg",
+    "providerName": "B4U Movies (Official)",
+    "videoUrl": "",
+    "year": 2010,
+    "youtubeId": "wwr67bSUmEs",
+    "cast": [
+      "Ajay Devgn",
+      "Emraan Hashmi",
+      "Kangana Ranaut",
+      "Prachi Desai",
+      "Randeep Hooda"
+    ]
+  },
+  {
+    "addedDate": "2026-12-08",
+    "country": "ভারত",
+    "description": "B4U Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+    "genre": "Romance",
+    "industry": "বলিউড",
+    "kind": "movie",
+    "language": "হিন্দি",
+    "name": "Lootera",
+    "poster": "https://i.ytimg.com/vi/snqmCoFMbjE/maxresdefault.jpg",
+    "providerName": "B4U Movies (Official)",
+    "videoUrl": "",
+    "year": 2013,
+    "youtubeId": "snqmCoFMbjE",
+    "cast": [
+      "Ranveer Singh",
+      "Sonakshi Sinha"
+    ]
+  },
+  {
+    "addedDate": "2026-12-08",
+    "country": "ভারত",
+    "description": "B4U Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+    "genre": "Comedy",
+    "industry": "বলিউড",
+    "kind": "movie",
+    "language": "হিন্দি",
+    "name": "Kuku Mathur Ki Jhand Ho Gayi",
+    "poster": "https://i.ytimg.com/vi/rIlv7mtOmBY/maxresdefault.jpg",
+    "providerName": "B4U Movies (Official)",
+    "videoUrl": "",
+    "year": 2014,
+    "youtubeId": "rIlv7mtOmBY",
+    "cast": [
+      "Siddharth Gupta",
+      "Simran Kaur Mundi"
+    ]
   }
 ]
