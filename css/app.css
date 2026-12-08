@@ -339,30 +339,6 @@ textarea#jsonImport{width:100%;min-height:110px;font-family:ui-monospace,monospa
 .player-menu button{display:block;width:100%;text-align:left;padding:.55rem .7rem;border-radius:6px;font-size:.88rem}
 .player-menu button:hover,.player-menu button.active{background:rgba(255,255,255,.1)}
 .player-menu button.active{color:var(--accent-2)}
-/* v190 — Vega-style player (gold on black): title + subtitle up top,
-   big center −10/pause/+10, labeled bottom row (audio/subs/speed/
-   boost/PiP/quality/fit/episodes). */
-.player-title-wrap{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:.1rem}
-.player-title-wrap .player-title{flex:none}
-.player-sub{font-size:.78rem;font-weight:500;color:rgba(255,255,255,.65);text-shadow:0 1px 6px #000;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.player-top .icon-btn.active{color:var(--accent-2);border-color:rgba(212,175,55,.6)}
-.player-gesture{touch-action:none}
-.player-center{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;gap:16vw;z-index:6;pointer-events:none}
-.center-btn{pointer-events:auto;width:4.4rem;height:4.4rem;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;border:1px solid rgba(255,255,255,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
-.center-btn .cc-arrow{font-size:1.5rem}
-.center-btn .cc-num{font-size:.8rem;font-weight:800}
-.center-btn.play{width:5.2rem;height:5.2rem;font-size:2.1rem;background:rgba(212,175,55,.92);border-color:var(--accent-2);color:#000}
-.ctrl-row.labeled{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding-top:.4rem}
-.ctrl-row.labeled::-webkit-scrollbar{display:none}
-.lbl-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:.35rem;padding:.5rem .6rem;border-radius:8px;background:transparent;color:#fff;font-size:.86rem;font-weight:600}
-.lbl-btn:hover{background:rgba(255,255,255,.12)}
-.lbl-btn.active{color:var(--accent-2)}
-.lbl-ico{font-size:1rem;line-height:1;opacity:.95}
-.lbl-txt{white-space:nowrap}
-.hd-badge{display:inline-flex;align-items:center;justify-content:center;min-width:1.55rem;height:1.05rem;padding:0 .22rem;border-radius:4px;background:#fff;color:#000;font-size:.68rem;font-weight:800}
-.player-lockbtn{position:absolute;left:.6rem;top:50%;transform:translateY(-50%);z-index:10;width:3rem;height:3rem;border-radius:50%;background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.4);color:#fff;font-size:1.2rem}
-.player-lockbtn.active{background:var(--accent);border-color:var(--accent);color:#000}
-.player-wrap.locked .player-top,.player-wrap.locked .player-controls,.player-wrap.locked .player-center,.player-wrap.locked .player-menu{display:none}
 /* v121: download bar is global (moved out of the player) so a download
    started from the detail modal shows its progress too — fixed above
    everything, bottom of the screen. */
