@@ -16681,7 +16681,7 @@
   {
     "addedDate": "2026-12-07",
     "country": "বাংলাদেশ",
-    "description": "Deepto TV-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে। মোট ৩৭৩ পর্বের মেগা ধারাবাহিক, সব পর্ব এখানে।",
+    "description": "Deepto TV-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে। মোট ৩৭৪ পর্বের মেগা ধারাবাহিক, সব পর্ব এখানে।",
     "genre": "Drama",
     "industry": "ঢালিউড",
     "kind": "series",
@@ -18552,9 +18552,14 @@
         "poster": "https://i.ytimg.com/vi/W2mPqG5KP0Q/maxresdefault.jpg",
         "title": "Episode 373",
         "youtubeId": "W2mPqG5KP0Q"
+      },
+      {
+        "poster": "https://i.ytimg.com/vi/D_edpsMB76c/maxresdefault.jpg",
+        "title": "Episode 374",
+        "youtubeId": "D_edpsMB76c"
       }
     ],
-    "totalEpisodes": 373
+    "totalEpisodes": 374
   },
   {
     "addedDate": "2026-12-07",
@@ -59009,6 +59014,121 @@
       "Sunny Wayne",
       "Alencier Ley Lopez",
       "Ananya"
+    ]
+  },
+  {
+    "addedDate": "2026-12-08",
+    "country": "ভারত",
+    "description": "RKD Studios-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+    "genre": "Romantic Comedy",
+    "industry": "বলিউড",
+    "kind": "movie",
+    "language": "হিন্দি",
+    "name": "Atrangi Re",
+    "poster": "https://i.ytimg.com/vi/aacR6EWAfGk/maxresdefault.jpg",
+    "providerName": "RKD Studios (Official)",
+    "videoUrl": "",
+    "year": 2021,
+    "youtubeId": "aacR6EWAfGk",
+    "cast": [
+      "Dhanush",
+      "Sara Ali Khan",
+      "Akshay Kumar"
+    ]
+  },
+  {
+    "addedDate": "2026-12-08",
+    "country": "ভারত",
+    "description": "RKD Studios-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+    "genre": "Action Comedy",
+    "industry": "টলিউড",
+    "kind": "movie",
+    "language": "হিন্দি ডাবড",
+    "name": "Kick 2",
+    "poster": "https://i.ytimg.com/vi/gc9fVisM_jM/maxresdefault.jpg",
+    "providerName": "RKD Studios (Official)",
+    "videoUrl": "",
+    "year": 2015,
+    "youtubeId": "gc9fVisM_jM",
+    "cast": [
+      "Ravi Teja",
+      "Rakul Preet Singh"
+    ]
+  },
+  {
+    "addedDate": "2026-12-08",
+    "country": "ভারত",
+    "description": "Eros Universe-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+    "genre": "Thriller",
+    "industry": "বলিউড",
+    "kind": "movie",
+    "language": "হিন্দি",
+    "name": "Janleva 555",
+    "poster": "https://i.ytimg.com/vi/cm6DPDU6qVk/maxresdefault.jpg",
+    "providerName": "Eros Universe (Official)",
+    "videoUrl": "",
+    "year": 2012,
+    "youtubeId": "cm6DPDU6qVk",
+    "cast": [
+      "Anant Nag",
+      "Akash Hora"
+    ]
+  },
+  {
+    "addedDate": "2026-12-08",
+    "country": "বাংলাদেশ",
+    "description": "Rtv Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+    "genre": "Drama",
+    "industry": "ঢালিউড",
+    "kind": "movie",
+    "language": "বাংলা",
+    "name": "Babar Bike",
+    "poster": "https://i.ytimg.com/vi/lw405Al4_aY/maxresdefault.jpg",
+    "providerName": "Rtv Movies (Official)",
+    "videoUrl": "",
+    "year": 2024,
+    "youtubeId": "lw405Al4_aY",
+    "cast": [
+      "Arosh Khan",
+      "Anamika Oyshe"
+    ]
+  },
+  {
+    "addedDate": "2026-12-08",
+    "country": "বাংলাদেশ",
+    "description": "Rtv Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+    "genre": "Drama",
+    "industry": "ঢালিউড",
+    "kind": "movie",
+    "language": "বাংলা",
+    "name": "Neelar Chithi",
+    "poster": "https://i.ytimg.com/vi/IVW6mJdsyOg/maxresdefault.jpg",
+    "providerName": "Rtv Movies (Official)",
+    "videoUrl": "",
+    "year": 2023,
+    "youtubeId": "IVW6mJdsyOg",
+    "cast": [
+      "Irfan Sajjad",
+      "Safa Kabir"
+    ]
+  },
+  {
+    "addedDate": "2026-12-08",
+    "country": "বাংলাদেশ",
+    "description": "Rtv Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+    "genre": "Drama",
+    "industry": "ঢালিউড",
+    "kind": "movie",
+    "language": "বাংলা",
+    "name": "Sondha Namer Nodita",
+    "poster": "https://i.ytimg.com/vi/rt1tXSFyR3g/maxresdefault.jpg",
+    "providerName": "Rtv Movies (Official)",
+    "videoUrl": "",
+    "year": 2023,
+    "youtubeId": "rt1tXSFyR3g",
+    "cast": [
+      "Shamol Mawla",
+      "Mihi Ahsan"
     ]
   }
 ]
