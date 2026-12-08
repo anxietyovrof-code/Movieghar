@@ -1550,7 +1550,14 @@ const LIVE_CHANNELS = [
   // "T Sports", "LIVE | The Cricket Show". Watch-page isLive NOT readable
   // (LOGIN_REQUIRED bot-block x2) — accepted per BTV v142 precedent
   // (/live-top + oEmbed verified refresh).
-  { name: 'T Sports', nameBn: 'টি স্পোর্টস', cat: 'bd', youtubeId: 'XDRuU_Ue94g', liveChannel: 'UC2t9imwIR7xlDfma3CmRKJQ' },
+  // v150: ID refreshed 2026-12-08 08:30 sweep — old XDRuU_Ue94g ENDED
+  // 2026-12-07T15:33:46Z ("The Cricket Show", isLiveNow:false, confirmed
+  // this run); new Ej0JvlPNElo verified: /live top + oEmbed author
+  // "T Sports" (@TSportsbd) + watch-page isLiveNow:true / isLiveContent:
+  // true / playability OK, "LIVE | The News vs News24 | ABG Media Cup
+  // Football 2026". Event-based (football match) — replaces the dead
+  // stored fallback ID only; channel-embed keeps it live between events.
+  { name: 'T Sports', nameBn: 'টি স্পোর্টস', cat: 'bd', youtubeId: 'Ej0JvlPNElo', liveChannel: 'UC2t9imwIR7xlDfma3CmRKJQ' },
   // v89: Bangladesh Cricket (BCB) — added at the user's request (cricket +
   // football channels, 2026-12-06). Official channel "Bangladesh Cricket :
   // The Tigers" (@bcbtigercricket, 1.28M subs) — streams home matches free
