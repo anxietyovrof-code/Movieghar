@@ -110,7 +110,7 @@ const S = {
   adultItems: [], adultPage: 0, adultTotal: 0, adultLoading: false, adultDone: false, adultQuery: '',
   providers: [], syncLog: [], syncState: 'saved',
   watchlist: new Set(LS.get('watchlist', [])), favorites: new Set(LS.get('favorites', [])),
-  history: LS.get('history', []), progress: LS.get('progress', {}),
+  history: LS.get('history', []), progress: LS.get('progress', {}), played: LS.get('played', []), /* v179: link-videos played in the Player page (cg_played) */
   customTitles: LS.get('titles', []), customRepos: ensureUserRepos(LS.get('repos', [])),
   customChannels: null, // v52: parsed lazily on first Live TV use (customChannels()) — was parsed on every boot.
   tmdbKey: '', tmdbTrending: [],
@@ -952,7 +952,20 @@ function filteredItems() {
     if (S.tab === 'other') items = items.filter(it => it.kind === 'other');
   }
   if (S.tab === 'watchlist') items = items.filter(it => S.watchlist.has(it.id));
-  if (S.tab === 'history') { const ids = S.history.slice().reverse(); items = ids.map(id => items.find(x => x.id === id)).filter(Boolean); }
+  if (S.tab === 'history') {
+    /* v179: played link-videos from the Player page (cg_played) merge into
+       History in cg_history order — the single ordering source. A played
+       record whose YouTube video is already a feed title is dropped, so the
+       same video never shows twice. */
+    S.history = LS.get('history', []); S.played = LS.get('played', []);
+    const ids = S.history.slice().reverse();
+    const playedById = new Map(S.played.map(r => [r.id, r]));
+    const feedItems = ids.map(id => items.find(x => x.id === id)).filter(Boolean);
+    const feedYt = new Set(feedItems.filter(x => x.youtubeId).map(x => x.youtubeId));
+    items = ids.map(id => items.find(x => x.id === id) || playedById.get(id)).filter(Boolean)
+      .filter(it => !(playedById.has(it.id) && it.youtubeId && feedYt.has(it.youtubeId)));
+    if (q) items = items.filter(it => !playedById.has(it.id) || norm(it.name || '').includes(q));
+  }
   const s = f.sort;
   items = items.slice();
   if (s === 'rating') items.sort((a, b) => (b.rating || 0) - (a.rating || 0));
@@ -1011,7 +1024,7 @@ function cardEl(item, opts) {
          title; keydown is stopped too so Enter/Space on the × does not
          trigger the card's openDetail handler. No confirm for one item. */
       const dBtn = h('button', { class: 'icon-btn hist-del', type: 'button', 'aria-label': t('removeFromHistory'), text: '✕' });
-      dBtn.addEventListener('click', ev => { ev.stopPropagation(); S.history = S.history.filter(x => x !== item.id); LS.set('history', S.history); renderGrid(); });
+      dBtn.addEventListener('click', ev => { ev.stopPropagation(); S.history = S.history.filter(x => x !== item.id); LS.set('history', S.history); S.played = S.played.filter(x => x.id !== item.id); LS.set('played', S.played); renderGrid(); });
       dBtn.addEventListener('keydown', ev => ev.stopPropagation());
       acts.append(dBtn);
     }
@@ -1069,11 +1082,19 @@ function renderGrid() {
   const ch = $('#clearHistoryBtn'); if (ch) ch.style.display = (S.tab === 'history' && S.history.length) ? '' : 'none'; // v139: Clear History only on the History tab, only when history is non-empty
 }
 function renderContinue() {
+  /* v179: re-read progress + played fresh (the Player page writes them
+     while this page sits in the back-stack) and merge played link-videos
+     whose progress is mid-way. A played record duplicating a feed title's
+     YouTube video is dropped. */
+  S.progress = LS.get('progress', {}); S.played = LS.get('played', []);
   const sec = $('#continueSec'); const row = $('#continueRow');
   const items = visibleLibrary().filter(it => { const p = S.progress[it.id]; return p && p.frac > 0.02 && p.frac < 0.95; });
-  sec.hidden = !items.length;
+  const feedYt = new Set(items.filter(x => x.youtubeId).map(x => x.youtubeId));
+  const playedCw = S.played.filter(r => { const p = S.progress[r.id]; return p && p.frac > 0.02 && p.frac < 0.95 && !(r.youtubeId && feedYt.has(r.youtubeId)); });
+  const all = items.concat(playedCw);
+  sec.hidden = !all.length;
   row.textContent = '';
-  for (const it of items.slice(0, 12)) row.append(cardEl(it, { continue: true }));
+  for (const it of all.slice(0, 12)) row.append(cardEl(it, { continue: true }));
 }
 /* Trending (2026-12-07, user): newest additions only — entries added in the
    last 2 days (addedDate today or yesterday), newest first, rolling forever.

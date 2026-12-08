@@ -136,17 +136,62 @@ function stopAll() {
   S.ytPlayer = null;
 }
 
+/* ---------- main-site mirror (v179): link-based plays also land in the
+   main site's History + Continue Watching (cg_* keys, same origin, this
+   device only). Local files are NEVER mirrored — their blob URLs die on
+   reload, so they could never replay. DASH (.mpd) is not mirrored either —
+   the main player has no DASH engine. Nothing is written to feed.json. */
+const cg = {
+  get(k, d) { try { const v = localStorage.getItem('cg_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('cg_' + k, JSON.stringify(v)); } catch (e) {} }
+};
+function cgRecordFor(item) {
+  if (!item || item.kind === 'file') return null;
+  const today = new Date(); const pad = n => String(n).padStart(2, '0');
+  const addedDate = today.getFullYear() + '-' + pad(today.getMonth() + 1) + '-' + pad(today.getDate());
+  if (item.kind === 'yt' && item.ytId) return { id: 'yt:' + item.ytId, youtubeId: item.ytId, videoUrl: '', name: item.title || ('YouTube • ' + item.ytId), poster: 'https://i.ytimg.com/vi/' + item.ytId + '/maxresdefault.jpg', kind: 'movie', language: '', addedDate, ts: Date.now() };
+  if (item.kind === 'url' && item.src && !/\.mpd(\?|$)/i.test(item.src)) return { id: 'pl:' + hash(item.src), youtubeId: '', videoUrl: item.src, name: item.title || item.src, poster: null, kind: 'movie', language: '', custom: true, addedDate, ts: Date.now() };
+  return null;
+}
+function mirrorCgPlayed(item) {
+  const rec = cgRecordFor(item); if (!rec) return;
+  const played = cg.get('played', []);
+  const i = played.findIndex(x => x.id === rec.id);
+  if (i >= 0) played[i] = Object.assign({}, played[i], rec); // refresh name/poster (the YouTube title resolves later)
+  else played.unshift(rec);
+  cg.set('played', played.slice(0, 50));
+  const hist = cg.get('history', []);
+  cg.set('history', [rec.id, ...hist.filter(x => x !== rec.id)].slice(0, 100));
+  // YouTube poster: keep maxres only if it really exists, else hqdefault.
+  if (rec.youtubeId) {
+    fetch('https://i.ytimg.com/vi/' + rec.youtubeId + '/maxresdefault.jpg', { method: 'HEAD' }).then(r => {
+      if (r.ok) return;
+      const p2 = cg.get('played', []); const j = p2.findIndex(x => x.id === rec.id);
+      if (j >= 0) { p2[j].poster = 'https://i.ytimg.com/vi/' + rec.youtubeId + '/hqdefault.jpg'; cg.set('played', p2); }
+    }).catch(() => {});
+  }
+}
+function mirrorCgProgress(pos, dur) {
+  const rec = cgRecordFor(S.cur); if (!rec) return;
+  if (!dur || dur <= 0 || !isFinite(pos)) return;
+  const prog = cg.get('progress', {});
+  prog[rec.id] = { t: Math.floor(pos), d: Math.floor(dur), frac: pos / dur };
+  cg.set('progress', prog);
+}
+
 /* ---------- history / continue watching ---------- */
 function recordHistory(item) {
   const rec = { id: item.id, kind: item.kind, src: item.kind === 'file' ? '' : item.src, ytId: item.ytId || '', title: item.title, thumb: item.thumb || '', at: Date.now() };
   S.history = [rec, ...S.history.filter(x => x.id !== item.id)].slice(0, 100);
   saveLib();
+  mirrorCgPlayed(item); // v179: also into the main site's History
 }
 function saveProgress(pos, dur) {
   if (!S.cur || !isFinite(pos) || pos < 2) return;
-  if (dur && pos / dur > 0.95) { delete S.cont[S.cur.id]; saveLib(); renderAll(); return; }
+  if (dur && pos / dur > 0.95) { delete S.cont[S.cur.id]; saveLib(); renderAll(); mirrorCgProgress(pos, dur); return; }
   S.cont[S.cur.id] = { pos: Math.floor(pos), dur: Math.floor(dur || 0), title: S.cur.title, kind: S.cur.kind, src: S.cur.kind === 'file' ? '' : S.cur.src, ytId: S.cur.ytId || '', thumb: S.cur.thumb || '', at: Date.now() };
   saveLib();
+  mirrorCgProgress(pos, dur); // v179: also into the main site's Continue Watching
 }
 function resumePos(item) {
   const c = S.cont[item.id];
