@@ -1289,7 +1289,13 @@ const LIVE_CHANNELS = [
   // author "DBC NEWS", isLive:true, play OK, started 2026-12-06T03:11:55Z,
   // max 1080p, embedding allowed.
   { name: 'DBC News', nameBn: 'ডিবিসি নিউজ', cat: 'bd', youtubeId: 'YNHSLCZCrJc', liveChannel: 'UCUvXoiDEKI8VZJrr58g4VAw' },
-  { name: 'ATN News', nameBn: 'এটিএন নিউজ', cat: 'bd', youtubeId: '5r1dyMd9XFE', liveChannel: 'UC9Rgo0CrNyd7OWliLekqqGA' },
+  // v151: ID refreshed 2026-12-08 08:45 sweep — old 5r1dyMd9XFE ended
+  // 2026-12-07T08:17:31Z (watch page: UNPLAYABLE, isLiveNow false);
+  // new n6IyJ5RNt9I verified strict: oEmbed author "ATN News",
+  // isLiveNow:true + isLiveContent:true, play OK, started
+  // 2026-12-07T09:14:06Z, max 1080p, embedding allowed,
+  // title "Live🔴 | ATN News Live Stream".
+  { name: 'ATN News', nameBn: 'এটিএন নিউজ', cat: 'bd', youtubeId: 'n6IyJ5RNt9I', liveChannel: 'UC9Rgo0CrNyd7OWliLekqqGA' },
   // v114: ID refreshed 2026-12-07 17:45 sweep — old Cd9UTKYlTjY ended
   // 2026-12-07T08:58:21Z; new l5jkgXKKFns verified strict (x3 checks
   // 17:15/17:30/17:45): oEmbed author "NEWS24 LIVE", isLive:true, play
