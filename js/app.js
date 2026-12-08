@@ -547,7 +547,9 @@ function adultQuery(q, page) {
 // future ones. Search matches the same fields as the main search.
 function feedAdultItems(query) {
   const list = (S.library || []).filter(it => it.adult);
-  if (!query) return list;
+  // v170: browse view — newest feed movies first (addedDate desc; same
+  // date keeps feed order — sort is stable). Search keeps its own path.
+  if (!query) return list.slice().sort((a, b) => String(b.addedDate || '').localeCompare(String(a.addedDate || '')));
   const nq = norm(query);
   return list.filter(it => norm(it.name).includes(nq) || norm(it.description || '').includes(nq) || norm(it.genre || '').includes(nq) || norm(it.language || '').includes(nq) || norm(it.industry || '').includes(nq) || norm(String(it.year || '')).includes(nq) || norm((it.cast || []).join(' ')).includes(nq));
 }
@@ -577,8 +579,9 @@ async function loadAdultPage(page, query) {
       provider: 'archive-org', providerName: 'Internet Archive — 18+',
       iaId: d.identifier, adult: true
     }));
-    // v53: seeds first on browse page 1; keep them out of later browse pages
-    // (the same IA item must not appear twice) — search results are unfiltered.
+    // v170: feed movies first on browse page 1 (newest first), then seeds;
+    // keep seeds out of later browse pages (the same IA item must not
+    // appear twice) — search results are unfiltered.
     const seedIds = new Set(ADULT_SEED.map(s => s.iaId));
     const browseItems = query ? items : items.filter(it => !seedIds.has(it.iaId));
     // v53 unlimited: append by IA id (the old name+year dedupe could drop
@@ -589,7 +592,7 @@ async function loadAdultPage(page, query) {
     // others — so a search must always put the matching seeds first
     // (same norm() matching as the main search), deduped by iaId.
     if (page === 1) {
-      if (!query) S.adultItems = [...adultSeedItems(), ...feedAdultItems(''), ...browseItems];
+      if (!query) S.adultItems = [...feedAdultItems(''), ...adultSeedItems(), ...browseItems];
       else {
         const nq = norm(query);
         const seedHits = adultSeedItems().filter(s => norm(s.name).includes(nq) || norm(s.iaId).includes(nq));
@@ -610,7 +613,7 @@ async function loadAdultPage(page, query) {
     // show the verified starter picks instead of coming up empty.
     // v66: on a failed search, still show the matching seeds — a seed must
     // be findable by name even when the IA search itself is unreachable.
-    if (page === 1 && !query) { S.adultItems = [...adultSeedItems(), ...feedAdultItems('')]; S.adultPage = 1; if (S.tab === 'adult') renderAdultGrid(); }
+    if (page === 1 && !query) { S.adultItems = [...feedAdultItems(''), ...adultSeedItems()]; S.adultPage = 1; if (S.tab === 'adult') renderAdultGrid(); }
     else if (page === 1 && query) { const nq = norm(query); S.adultItems = [...adultSeedItems().filter(s => norm(s.name).includes(nq) || norm(s.iaId).includes(nq)), ...feedAdultItems(query)]; S.adultPage = 1; if (S.tab === 'adult') renderAdultGrid(); }
   } finally { if (gen === adultGen) S.adultLoading = false; } // a superseding load owns the flag now
 }
@@ -684,7 +687,7 @@ function renderAdultGrid() {
   if (!S.adultQuery) {
     const have = new Set(S.adultItems.map(it => it.id));
     const extra = feedAdultItems('').filter(it => !have.has(it.id));
-    if (extra.length) S.adultItems = [...adultSeedItems(), ...extra, ...S.adultItems.filter(it => !it.seed)];
+    if (extra.length) S.adultItems = [...extra, ...adultSeedItems(), ...S.adultItems.filter(it => !it.seed)];
   }
   $('#liveTvNote').hidden = true;
   const grid = $('#grid'); const empty = $('#gridEmpty');
