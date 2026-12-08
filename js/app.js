@@ -1345,7 +1345,12 @@ const LIVE_CHANNELS = [
   // 2026-12-08T06:27:20Z; new 2HE291kUsb8 verified: oEmbed author "GTV News",
   // isLiveNow:true, play OK, started 2026-12-08T08:00:32Z, max 1080p,
   // embedding allowed.
-  { name: 'Gazi TV (GTV)', nameBn: 'গাজী টিভি', cat: 'bd', youtubeId: '2HE291kUsb8', liveChannel: 'UCjIi0uZg4h5Ar8gvLDTrGwA' },
+  // v175: ID refreshed 2026-12-08 18:00 sweep — old 2HE291kUsb8 ENDED
+  // (watch page: "This live event has ended" — দুপুরের সংবাদ bulletin);
+  // new Rvfntc-FaQc verified: /live top + oEmbed author "GTV News" +
+  // watch-page isLiveNow:true, play OK, max 1080p, channelId matches,
+  // "উস্কানির ফাঁদ.. | Songbad Songlap | Talk Show | Gtv Live".
+  { name: 'Gazi TV (GTV)', nameBn: 'গাজী টিভি', cat: 'bd', youtubeId: 'Rvfntc-FaQc', liveChannel: 'UCjIi0uZg4h5Ar8gvLDTrGwA' },
   { name: 'EKHON TV', nameBn: 'এখন টিভি', cat: 'bd', youtubeId: 'VfTpNyBbvEQ', liveChannel: 'UCWVqdPTigfQ-cSNwG7O9MeA' },
   { name: 'NTV', nameBn: 'এনটিভি', cat: 'bd', youtubeId: 'bzkwxuW8Z4k', liveChannel: 'UC0V3IJCnr6ZNjB9t_GLhFFA' },
   { name: 'RTV', nameBn: 'আরটিভি', cat: 'bd', youtubeId: 'QPznOv9g7fM', liveChannel: 'UCR0hSGudjeZfnGL3uodU9Sw' },
@@ -1599,7 +1604,12 @@ const LIVE_CHANNELS = [
   // \"LIVE | Jugantor vs Jagonews24 | ABG Media Cup Football 2026\".
   // Event-based (football match) — replaces the dead stored fallback ID
   // only; channel-embed keeps it live between events.
-  { name: 'T Sports', nameBn: 'টি স্পোর্টস', cat: 'bd', youtubeId: '8m4skj0Ybbo', liveChannel: 'UC2t9imwIR7xlDfma3CmRKJQ' },
+  // v175: ID refreshed 2026-12-08 18:00 sweep — old 8m4skj0Ybbo ENDED
+  // (watch page: "This live event has ended" — Jugantor vs Jagonews24
+  // match over); new 588Cs8EIiRc verified: /live top + oEmbed author
+  // "T Sports" + watch-page isLiveNow:true, play OK, max 1080p,
+  // channelId matches, "LIVE | Player Auction | Bangladesh Super League".
+  { name: 'T Sports', nameBn: 'টি স্পোর্টস', cat: 'bd', youtubeId: '588Cs8EIiRc', liveChannel: 'UC2t9imwIR7xlDfma3CmRKJQ' },
   // v89: Bangladesh Cricket (BCB) — added at the user's request (cricket +
   // football channels, 2026-12-06). Official channel "Bangladesh Cricket :
   // The Tigers" (@bcbtigercricket, 1.28M subs) — streams home matches free
@@ -2034,7 +2044,12 @@ const LIVE_CHANNELS = [
   // new MXtH9SWJ4mA verified: oEmbed author "Neo News", isLiveNow:true,
   // play OK, started 2026-12-08T04:46:18Z, max 720p, embedding allowed,
   // title "NEO NEWS LIVE | Latest Pakistan News 24/7".
-  { name: 'Neo News', nameBn: 'নিও নিউজ', cat: 'pk', youtubeId: 'MXtH9SWJ4mA', liveChannel: 'UCVFRuO5SJ45-pu8PMLKzS2Q' },
+  // v175: ID refreshed 2026-12-08 18:00 sweep — old MXtH9SWJ4mA DEAD
+  // (oEmbed 404 — video gone); new T4N5IKnvAbo verified: /live top +
+  // oEmbed author "Neo News Live" + watch page play OK, startTimestamp
+  // 2026-12-08T11:08:46Z, LIVE badges, max 720p, channelId matches,
+  // same title "NEO NEWS LIVE | Latest Pakistan News 24/7".
+  { name: 'Neo News', nameBn: 'নিও নিউজ', cat: 'pk', youtubeId: 'T4N5IKnvAbo', liveChannel: 'UCVFRuO5SJ45-pu8PMLKzS2Q' },
   // v33: Express Entertainment, Zee TV + Sony SAB DELETED — no live
   // stream in months (Express last live 2026-04-13, Zee TV 2024-08-26,
   // Sony SAB 2025-02-24 — a 2.5-minute test). The channel-embed only
