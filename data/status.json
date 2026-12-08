@@ -1,16 +1,1 @@
-{
-  "checkedAt": "2026-12-08T14:28:00+06:00",
-  "liveChannels": 85,
-  "recentFixes": [
-    "Gazi TV ও My TV-এর লাইভ আইডি বদলানো হয়েছে (v169)",
-    "24 News HD-এর লাইভ আইডি যোগ করা হয়েছে (v168)",
-    "Gazi TV ও T Sports-এর লাইভ আইডি বদলানো হয়েছে (v165)"
-  ],
-  "titles": {
-    "movies": 768,
-    "natoks": 83,
-    "series": 76,
-    "total": 927
-  },
-  "version": "v169"
-}
+{"checkedAt":"2026-12-08T14:32:06+06:00","liveChannels":85,"recentFixes":["Gazi TV ও My TV-এর লাইভ আইডি বদলানো হয়েছে (v169)","24 News HD-এর লাইভ আইডি যোগ করা হয়েছে (v168)","Gazi TV ও T Sports-এর লাইভ আইডি বদলানো হয়েছে (v165)"],"titles":{"movies":771,"natoks":83,"series":76,"total":930},"version":"v169"}
