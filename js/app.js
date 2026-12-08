@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v161';
+const APP_VERSION = 'v162';
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -227,6 +227,9 @@ function feedItemToTitle(m, i, providerId) {
   return {
     id: 'feed-' + providerId + '-' + i,
     name: m.name, kind: m.kind === 'series' ? 'series' : (m.kind === 'natok' ? 'natok' : (m.kind === 'other' ? 'other' : 'movie')),
+    adult: !!m.adult, /* v162: feed/repo 18+ flag — carried through so the
+      guards below can see it (it was dropped here, so a feed adult entry
+      was indistinguishable from a normal title) */
     genre: m.genre || '', year: m.year || null, language: m.language || '',
     country: m.country || '', industry: m.industry || '',
     description: m.description || '', rating: typeof m.rating === 'number' ? m.rating : null,
@@ -536,6 +539,17 @@ function adultQuery(q, page) {
   if (!q) params.set('sort[]', 'downloads desc');
   return IA_SEARCH + '?' + params.toString();
 }
+// v162: feed adult entries (adult: true in feed.json / repo feeds) belong
+// to the 18+ folder ONLY — merged into S.adultItems on page 1 (browse and
+// search), never into the library grids (visibleLibrary excludes them).
+// The live feed currently has 0 adult entries; this is the guard for
+// future ones. Search matches the same fields as the main search.
+function feedAdultItems(query) {
+  const list = (S.library || []).filter(it => it.adult);
+  if (!query) return list;
+  const nq = norm(query);
+  return list.filter(it => norm(it.name).includes(nq) || norm(it.description || '').includes(nq) || norm(it.genre || '').includes(nq) || norm(it.language || '').includes(nq) || norm(it.industry || '').includes(nq) || norm(String(it.year || '')).includes(nq) || norm((it.cast || []).join(' ')).includes(nq));
+}
 // v74: generation token + abort controller for the adult shelf — a new
 // search/page must SUPERSEDE an in-flight load, not be silently dropped
 // by it. The old `if (S.adultLoading || S.adultDone) return` guard meant
@@ -574,12 +588,12 @@ async function loadAdultPage(page, query) {
     // others — so a search must always put the matching seeds first
     // (same norm() matching as the main search), deduped by iaId.
     if (page === 1) {
-      if (!query) S.adultItems = [...adultSeedItems(), ...browseItems];
+      if (!query) S.adultItems = [...adultSeedItems(), ...feedAdultItems(''), ...browseItems];
       else {
         const nq = norm(query);
         const seedHits = adultSeedItems().filter(s => norm(s.name).includes(nq) || norm(s.iaId).includes(nq));
         const seen = new Set(seedHits.map(s => s.iaId));
-        S.adultItems = [...seedHits, ...items.filter(it => !seen.has(it.iaId))];
+        S.adultItems = [...seedHits, ...feedAdultItems(query), ...items.filter(it => !seen.has(it.iaId))];
       }
     } else {
       const seen = new Set(S.adultItems.map(it => it.iaId));
@@ -595,8 +609,8 @@ async function loadAdultPage(page, query) {
     // show the verified starter picks instead of coming up empty.
     // v66: on a failed search, still show the matching seeds — a seed must
     // be findable by name even when the IA search itself is unreachable.
-    if (page === 1 && !query) { S.adultItems = adultSeedItems(); S.adultPage = 1; if (S.tab === 'adult') renderAdultGrid(); }
-    else if (page === 1 && query) { const nq = norm(query); S.adultItems = adultSeedItems().filter(s => norm(s.name).includes(nq) || norm(s.iaId).includes(nq)); S.adultPage = 1; if (S.tab === 'adult') renderAdultGrid(); }
+    if (page === 1 && !query) { S.adultItems = [...adultSeedItems(), ...feedAdultItems('')]; S.adultPage = 1; if (S.tab === 'adult') renderAdultGrid(); }
+    else if (page === 1 && query) { const nq = norm(query); S.adultItems = [...adultSeedItems().filter(s => norm(s.name).includes(nq) || norm(s.iaId).includes(nq)), ...feedAdultItems(query)]; S.adultPage = 1; if (S.tab === 'adult') renderAdultGrid(); }
   } finally { if (gen === adultGen) S.adultLoading = false; } // a superseding load owns the flag now
 }
 /* v55: free adult tube sites as LINK cards inside the age-gated 18+ folder
@@ -663,6 +677,14 @@ function renderAdultSites() {
 function renderAdultGrid() {
   if (S.tab !== 'adult') return;
   renderAdultSites();
+  // v162: feed adult entries join the folder even if the feed loaded AFTER
+  // it was opened (browse only — a search keeps its own results).
+  // Idempotent by id, so repeated renders never duplicate.
+  if (!S.adultQuery) {
+    const have = new Set(S.adultItems.map(it => it.id));
+    const extra = feedAdultItems('').filter(it => !have.has(it.id));
+    if (extra.length) S.adultItems = [...adultSeedItems(), ...extra, ...S.adultItems.filter(it => !it.seed)];
+  }
   $('#liveTvNote').hidden = true;
   const grid = $('#grid'); const empty = $('#gridEmpty');
   grid.textContent = '';
@@ -935,7 +957,11 @@ async function resolveCandidates(item) {
 /* ---------------- rendering ---------------- */
 function providerEnabled(id) { const p = S.providers.find(x => x.id === id); return !p || p.enabled; }
 function visibleLibrary() {
-  return S.library.filter(it => providerEnabled(it.provider));
+  /* v162: 18+ guard — feed entries flagged adult: true NEVER appear in any
+     library surface (all tabs' grids, search, Trending, Continue Watching,
+     hero, Collections, filter options). They live only in the 18+ folder
+     (S.adultItems, see feedAdultItems). */
+  return S.library.filter(it => providerEnabled(it.provider) && !it.adult);
 }
 function filteredItems() {
   let items = visibleLibrary();
