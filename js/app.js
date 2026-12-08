@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v158';
+const APP_VERSION = 'v159';
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -2428,6 +2428,7 @@ function saveYtPosition(force) {
   try {
     if (!P.item || P.liveList || !P.ytPlayer || !P.ytFrame) return;
     const st = P.ytPlayer.getPlayerState ? P.ytPlayer.getPlayerState() : -1;
+    P.ytApiSeen = true; // v159: the API answered — the failure verdict has evidence
     const now = Date.now();
     if (st === 0) { // ENDED — mark finished so it never resumes mid-way
       const d = P.ytPlayer.getDuration ? P.ytPlayer.getDuration() : 0;
@@ -2439,9 +2440,32 @@ function saveYtPosition(force) {
     const t = P.ytPlayer.getCurrentTime ? P.ytPlayer.getCurrentTime() : 0;
     const d = P.ytPlayer.getDuration ? P.ytPlayer.getDuration() : 0;
     if (!t || !d || !isFinite(d) || d <= 0) return;
+    P.ytLastPlayhead = t; P.ytLastPlayheadAt = now; // v159: fresh baseline for the playing-check
     P.lastSave = now;
     saveProgress(P.item, t, d);
   } catch (e) {}
+}
+// v159 — is the YouTube video REALLY playing right now? State PLAYING
+// plus a playhead that advanced past the last value the progress
+// poller recorded (fresh within 10s). A frozen playhead, a paused
+// video, or an unreadable player all return false — the normal failure
+// path then proceeds. Used as a last-moment guard before any failure
+// verdict (fallThrough, notice auto-retry) so a false "failed to load"
+// bar can never land on a playing video.
+function ytIsActuallyPlaying() {
+  try {
+    if (!P.ytPlayer || !P.ytFrame || $('#playerModal').hidden) return false;
+    const st = P.ytPlayer.getPlayerState ? P.ytPlayer.getPlayerState() : -1;
+    if (st !== 1) return false;
+    P.ytApiSeen = true;
+    const cur = P.ytPlayer.getCurrentTime ? P.ytPlayer.getCurrentTime() : 0;
+    if (!cur || cur <= 0) return false;
+    const last = P.ytLastPlayhead || 0, at = P.ytLastPlayheadAt || 0;
+    const fresh = at && (Date.now() - at <= 10000);
+    const adv = fresh ? cur > last : cur > 0;
+    P.ytLastPlayhead = cur; P.ytLastPlayheadAt = Date.now();
+    return adv;
+  } catch (e) { return false; }
 }
 function tryYtResumeSeek() {
   try {
@@ -2475,6 +2499,11 @@ function startYtProgressTimer() {
     try {
       const st = P.ytPlayer.getPlayerState ? P.ytPlayer.getPlayerState() : -1;
       if (st === 0) { saveYtPosition(true); clearInterval(P.ytProgressTimer); P.ytProgressTimer = null; return; }
+      // v159 — second confirmation path: the video is PLAYING here, so
+      // the watchdog may have missed it (late API attach). Hide any
+      // false failure bar at once; the watchdog stands down on its own
+      // next tick once it reads the same state.
+      if (st === 1) { P.ytApiSeen = true; hideNotice(); }
       // v119: resume-seek retry — the first PLAYING poll can be a
       // pre-roll ad (seekTo is ignored during ads), so keep trying
       // while the playhead is still near the start.
@@ -2611,7 +2640,7 @@ function setTab(tab) {
    all: the only failure UI is #playerNotice, a small bar in normal
    flow BELOW the video area (it can never cover the video), shown only
    after a genuine playback failure. */
-const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, candFor: null, resetting: false, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0, openFallbackTimer: null, openAt: null, stuckNotified: false, stuckWatch: null, loadError: false, ytWatchdog: null, ytDeadline: 0, ytPlaylistGraceUntil: 0, ytConfirmed: false, ytOnError: null, ytShiftMsg: false, ytRetried: false, ytFrameReady: false, noticeAutoTimer: null, noticeAutoForOpen: 0, noticeAutoCount: 0, ytResumeDone: false, ytProgressTimer: null, ytStallTimer: null, boostCtx: null, boostNodes: null, boostLevel: 0, playerHistory: false };
+const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, candFor: null, resetting: false, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0, openFallbackTimer: null, openAt: null, stuckNotified: false, stuckWatch: null, loadError: false, ytWatchdog: null, ytDeadline: 0, ytPlaylistGraceUntil: 0, ytConfirmed: false, ytOnError: null, ytShiftMsg: false, ytRetried: false, ytFrameReady: false, ytApiSeen: false, ytBlindRearms: 0, ytLastPlayhead: -1, ytLastPlayheadAt: 0, noticeAutoTimer: null, noticeAutoForOpen: 0, noticeAutoCount: 0, ytResumeDone: false, ytProgressTimer: null, ytStallTimer: null, boostCtx: null, boostNodes: null, boostLevel: 0, playerHistory: false };
 const video = () => $('#playerVideo');
 function destroyHls() { if (P.hls) { try { P.hls.destroy(); } catch (e) {} P.hls = null; } }
 /* v23: hls.js (624KB) is no longer parsed on every visit — it loads on
@@ -2901,7 +2930,7 @@ function playYoutube(epItem) {
   // The MP4 watchdog must never run under a YouTube frame.
   clearInterval(P.watchTimer); P.watchTimer = null;
   clearTimeout(P.ytTimer); P.ytTimer = null;
-  clearInterval(P.ytWatchdog); P.ytWatchdog = null; P.ytConfirmed = false; P.ytFrameReady = false; P.ytOnError = null; P.ytShiftMsg = false;
+  clearInterval(P.ytWatchdog); P.ytWatchdog = null; P.ytConfirmed = false; P.ytFrameReady = false; P.ytOnError = null; P.ytShiftMsg = false; P.ytApiSeen = false; P.ytBlindRearms = 0; P.ytLastPlayhead = -1; P.ytLastPlayheadAt = 0; // v159: fresh verdict evidence per attempt
   clearInterval(P.ytProgressTimer); P.ytProgressTimer = null; clearInterval(P.ytStallTimer); P.ytStallTimer = null; P.ytResumeDone = false; // v119: fresh frame — resume is re-attempted for the new load
   // v126: warm the IFrame API with the frame — the VOD path never loaded
   // it (only Live TV's list render did), so in a session that opened a
@@ -3029,6 +3058,13 @@ function playYoutube(epItem) {
     return true;
   };
   const fallThrough = (mode) => {
+    // v159 — never declare failure over a playing video. The API can
+    // glitch after confirmation (a stale player object, or an onError
+    // fired while the video keeps playing). If the playhead is
+    // advancing right now, stand down: confirm, hide any bar, restart
+    // the stall watcher so a later stall is still caught — and return
+    // without failing, retrying, or surfing.
+    if (ytIsActuallyPlaying()) { P.ytConfirmed = true; hideNotice(); startYtStallWatcher(P.ytFrame, mode); return; }
     // v119: resume — save the position BEFORE the chain reloads the
     // frame, so the auto-retry resumes instead of restarting from 0:00.
     try { saveYtPosition(true); } catch (e) {}
@@ -3110,6 +3146,7 @@ function playYoutube(epItem) {
       };
       try {
         const st = P.ytPlayer.getPlayerState ? P.ytPlayer.getPlayerState() : -1;
+        P.ytApiSeen = true; // v159: the API answered — the verdict has evidence
         if (st === 0 || st === 2) { stallSince = 0; lastT = -1; return; }
         const cur = P.ytPlayer.getCurrentTime ? P.ytPlayer.getCurrentTime() : 0;
         if (st === 1 && cur > lastT) { stallSince = 0; lastT = cur; return; }
@@ -3124,7 +3161,6 @@ function playYoutube(epItem) {
   };
   const armYtWatchdog = (fr, mode) => {
     clearInterval(P.ytWatchdog); P.ytWatchdog = null;
-    const dl = Math.max(P.ytDeadline || 0, (mode === 'playlist' ? (P.ytPlaylistGraceUntil || 0) : 0));
     P.ytWatchdog = setInterval(() => {
       if ($('#playerModal').hidden || !P.ytFrame || P.ytFrame !== fr || P.ytConfirmed) { clearInterval(P.ytWatchdog); P.ytWatchdog = null; return; }
       if (P.ytFrameReady && window.YT && window.YT.Player) {
@@ -3132,6 +3168,7 @@ function playYoutube(epItem) {
           let player = P.ytPlayer;
           if (!player) { player = new YT.Player(fr, {}); P.ytPlayer = player; }
           const st = player.getPlayerState();
+          P.ytApiSeen = true; // v159: the API answered — the verdict has evidence
           if (st === 1) { // PLAYING — visible motion (ad or content)
             P.ytConfirmed = true;
             if (P.liveList && (mode === 'channel' || mode === 'video')) {
@@ -3156,9 +3193,36 @@ function playYoutube(epItem) {
           }
         } catch (e) { /* state unreadable — keep waiting for the deadline */ }
       }
-      if (Date.now() >= dl) {
+      // v159 — the deadline is read LIVE each tick (not captured) so a
+      // blind-API re-arm below can extend it.
+      const curDl = Math.max(P.ytDeadline || 0, (mode === 'playlist' ? (P.ytPlaylistGraceUntil || 0) : 0));
+      if (Date.now() >= curDl) {
+        if (P.ytConfirmed) { clearInterval(P.ytWatchdog); P.ytWatchdog = null; return; }
+        if (!P.ytApiSeen) {
+          // v159 — the IFrame API never answered once this whole budget
+          // (script blocked or too slow). That is NOT proof the video
+          // failed: the iframe can be playing behind a blind API
+          // (tap-test 2026-12-08: Aranmanai 3 played 75s while the
+          // notice claimed it failed). Do not declare failure on blind
+          // evidence — hide our spinner, leave YouTube's own player
+          // visible, and give the API one more budget to arrive.
+          if ((P.ytBlindRearms || 0) < 1) {
+            P.ytBlindRearms = (P.ytBlindRearms || 0) + 1;
+            P.ytDeadline = Date.now() + (P.liveList ? 15000 : 30000);
+            $('#playerLoading').style.display = 'none';
+            return; // keep ticking — do NOT clear the watchdog
+          }
+          // Still blind after the extra budget: still no failure
+          // verdict. YouTube's own error screen (for a truly blocked
+          // video) is the honest signal, and the user can retry from
+          // the player — a false "failed" bar over a playing video is
+          // worse than no bar. Clear the watchdog; no more verdicts.
+          clearInterval(P.ytWatchdog); P.ytWatchdog = null;
+          $('#playerLoading').style.display = 'none';
+          return;
+        }
         clearInterval(P.ytWatchdog); P.ytWatchdog = null;
-        if (!P.ytConfirmed) { P.ytShiftMsg = true; fallThrough(mode); }
+        P.ytShiftMsg = true; fallThrough(mode);
       }
     }, 2000);
   };
@@ -3531,6 +3595,9 @@ function showPlayerNotice(epItem) {
         try {
           if ($('#playerModal').hidden || $('#playerNotice').hidden) return;
           if (P.openSeq !== P.noticeAutoForOpen) return;
+          // v159 — never reload a playing video: if the playhead is
+          // advancing now, the earlier failure verdict was wrong.
+          if (ytIsActuallyPlaying()) { hideNotice(); return; }
           hideNotice(); P.retried = false; P.ytFellBack = false; P.ytPlaylistTried = false; P.ytVideoTried = false; P.ytSurfHops = 0; P.ytReloadedOnce = false; P.ytRetried = false; // v94: the timer's retry gets a full chain + auto-retry budget again — without this the retry went straight to surf/notice
           const it = currentEpItem();
           if (it && (it.youtubeId || it.liveChannel)) { toast(t('retrying')); playYoutube(it); }
