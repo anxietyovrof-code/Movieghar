@@ -193,8 +193,6 @@
       <button class="icon-btn ch-switch" id="ctrlNextCh" type="button" aria-label="Next channel" hidden>›</button>
       <!-- Sleep timer (v190, Vega-style): moon — Off / 15 / 30 / 45 / 60 min, pauses when it ends. -->
       <button class="icon-btn" id="ctrlSleep" type="button" aria-label="Sleep timer">🌙</button>
-      <!-- Screen lock (v190, Vega-style): hides every control; tap the floating 🔒 to unlock. -->
-      <button class="icon-btn" id="ctrlLock" type="button" aria-label="Lock screen">🔒</button>
       <!-- Cast to TV (v25): shown only when a Cast device is on the same Wi-Fi -->
       <button class="icon-btn ch-cast" id="ctrlCast" type="button" aria-label="Cast to TV" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M1 18v3h3c0-1.66-1.34-3-3-3zm0-4v2c2.76 0 5 2.24 5 5h2c0-3.87-3.13-7-7-7zm0-4v2c4.97 0 9 4.03 9 9h2c0-6.08-4.92-11-11-11zM21 3H3c-1.1 0-2 .9-2 2v3h2V5h18v14h-7v2h7c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg></button>
       <!-- Fullscreen landscape (v115): always visible — fullscreen for every playback type (movies, series, Live TV, 18+). -->
@@ -203,8 +201,8 @@
            next episode exists (see openPlayer). -->
       <button class="icon-btn" id="ctrlNextTop" type="button" aria-label="Next episode" hidden>⏭</button>
     </div>
-    <!-- v190, Vega-style: floating unlock — the only control visible while the screen is locked. -->
-    <button class="player-lockbtn" id="playerLockBtn" type="button" aria-label="Unlock" hidden>🔒</button>
+    <!-- v191: side lock — lives on the left edge of the video (not the top bar); tap to lock, tap again to unlock. Always visible while the player is open. -->
+    <button class="player-lockbtn" id="playerLockBtn" type="button" aria-label="Lock screen">🔒</button>
     <!-- v190, Vega-style: center transport — big −10s / pause / +10s over the video. -->
     <div class="player-center" id="playerCenter">
       <button class="center-btn" id="ctrlBack10" type="button" aria-label="Back 10 seconds"><span class="cc-arrow">↺</span><span class="cc-num">10</span></button>

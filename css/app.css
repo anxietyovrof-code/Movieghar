@@ -360,7 +360,8 @@ textarea#jsonImport{width:100%;min-height:110px;font-family:ui-monospace,monospa
 .lbl-ico{font-size:1rem;line-height:1;opacity:.95}
 .lbl-txt{white-space:nowrap}
 .hd-badge{display:inline-flex;align-items:center;justify-content:center;min-width:1.55rem;height:1.05rem;padding:0 .22rem;border-radius:4px;background:#fff;color:#000;font-size:.68rem;font-weight:800}
-.player-lockbtn{position:absolute;right:1rem;bottom:7rem;z-index:10;width:3.4rem;height:3.4rem;border-radius:50%;background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.4);color:#fff;font-size:1.35rem}
+.player-lockbtn{position:absolute;left:.6rem;top:50%;transform:translateY(-50%);z-index:10;width:3rem;height:3rem;border-radius:50%;background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.4);color:#fff;font-size:1.2rem}
+.player-lockbtn.active{background:var(--accent);border-color:var(--accent);color:#000}
 .player-wrap.locked .player-top,.player-wrap.locked .player-controls,.player-wrap.locked .player-center,.player-wrap.locked .player-menu{display:none}
 /* v121: download bar is global (moved out of the player) so a download
    started from the detail modal shows its progress too — fixed above

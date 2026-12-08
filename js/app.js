@@ -4004,8 +4004,9 @@ function playerSubFor(item, epItem) {
 function setPlayerLock(on, silent) {
   P.locked = !!on;
   const wrap = $('#playerWrap'); if (wrap) wrap.classList.toggle('locked', P.locked);
-  const b = $('#playerLockBtn'); if (b) b.hidden = !P.locked;
-  const tb = $('#ctrlLock'); if (tb) tb.classList.toggle('active', P.locked);
+  // v191: the lock lives on the side now — always visible while the player
+  // is open; 'active' (gold) shows the locked state.
+  const b = $('#playerLockBtn'); if (b) { b.hidden = false; b.classList.toggle('active', P.locked); }
   if (P.locked) { $('#playerMenu').hidden = true; P.menuKind = null; if (!silent) toast(t('lockedNote')); }
   else if (!silent) toast(t('unlockedNote'));
 }
@@ -4401,8 +4402,7 @@ function bindPlayer() {
   $('#ctrlAudio').addEventListener('click', () => openPlayerMenu('audio'));
   // v190 (Vega-style): sleep timer, screen lock, fit cycle, episodes list.
   $('#ctrlSleep').addEventListener('click', () => openPlayerMenu('sleep'));
-  $('#ctrlLock').addEventListener('click', () => setPlayerLock(!P.locked));
-  $('#playerLockBtn').addEventListener('click', () => setPlayerLock(false));
+  $('#playerLockBtn').addEventListener('click', () => setPlayerLock(!P.locked));
   $('#ctrlFit').addEventListener('click', cycleFit);
   $('#ctrlEpisodes').addEventListener('click', () => openPlayerMenu('episodes'));
   // v119: sound booster (MP4/HLS only — cycles Off -> Clear voice ->
