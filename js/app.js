@@ -1350,7 +1350,11 @@ const LIVE_CHANNELS = [
   // new Rvfntc-FaQc verified: /live top + oEmbed author "GTV News" +
   // watch-page isLiveNow:true, play OK, max 1080p, channelId matches,
   // "উস্কানির ফাঁদ.. | Songbad Songlap | Talk Show | Gtv Live".
-  { name: 'Gazi TV (GTV)', nameBn: 'গাজী টিভি', cat: 'bd', youtubeId: 'Rvfntc-FaQc', liveChannel: 'UCjIi0uZg4h5Ar8gvLDTrGwA' },
+  // v178: ID refreshed 2026-12-08 18:30 sweep — old Rvfntc-FaQc ENDED
+  // 2026-12-08T12:28:45Z (watch page: isLiveNow false, endTimestamp);
+  // /live top ntIIF8Oxk8c NOT live (isLiveNow false, no timestamps) —
+  // no verified live right now, so channel-embed (follows next bulletin).
+  { name: 'Gazi TV (GTV)', nameBn: 'গাজী টিভি', cat: 'bd', liveChannel: 'UCjIi0uZg4h5Ar8gvLDTrGwA' },
   { name: 'EKHON TV', nameBn: 'এখন টিভি', cat: 'bd', youtubeId: 'VfTpNyBbvEQ', liveChannel: 'UCWVqdPTigfQ-cSNwG7O9MeA' },
   { name: 'NTV', nameBn: 'এনটিভি', cat: 'bd', youtubeId: 'bzkwxuW8Z4k', liveChannel: 'UC0V3IJCnr6ZNjB9t_GLhFFA' },
   { name: 'RTV', nameBn: 'আরটিভি', cat: 'bd', youtubeId: 'QPznOv9g7fM', liveChannel: 'UCR0hSGudjeZfnGL3uodU9Sw' },
@@ -1358,7 +1362,10 @@ const LIVE_CHANNELS = [
   // now (oEmbed official author + isLive:true, 2026-12-03); Gaan Bangla
   // TV also live now (6th anniversary celebration, author
   // "Gaan Bangla TV", embedding allowed).
-  { name: 'SA TV', nameBn: 'এসএ টিভি', cat: 'bd', youtubeId: 'y_6UzaR5YVQ', liveChannel: 'UCl13d2BTcnn_wQmlpWV_Ctw' },
+  // v178: ID refreshed 2026-12-08 18:30 sweep — old y_6UzaR5YVQ ENDED
+  // 2026-12-03T18:27:21Z; /live top 1w6YQ3_GGu4 also ENDED 2026-12-08
+  // 07:12:53Z — no verified live right now, so channel-embed.
+  { name: 'SA TV', nameBn: 'এসএ টিভি', cat: 'bd', liveChannel: 'UCl13d2BTcnn_wQmlpWV_Ctw' },
   // v42: T Sports DELETED 2026-12-05 16:19 sweep — old ts85oOr1dxg dead
   // ("Video unavailable"), no live on @tsportsbd (event-only lives),
   // and no verified 24/7 sports replacement found (PTV Sports, A Sports,
@@ -1488,7 +1495,10 @@ const LIVE_CHANNELS = [
   // 2026-12-07T16:16:44Z ("রাত ১০টার সংবাদ"); new I2heUJ5raQs verified:
   // oEmbed author "Bangladesh Television", official /live top (stable,
   // count 19); watch-page isLive not readable (YouTube bot-block x3).
-  { name: 'BTV', nameBn: 'বিটিভি', cat: 'bd', youtubeId: 'I2heUJ5raQs', liveChannel: 'UClzwimpLoZu9us9MwalLbtA' },
+  // v178: ID refreshed 2026-12-08 18:30 sweep — old I2heUJ5raQs ENDED
+  // 2026-12-07T18:37:09Z; /live top 0kKa-ig-UVk also ENDED 2026-12-08
+  // 12:18:51Z — no verified live right now, so channel-embed.
+  { name: 'BTV', nameBn: 'বিটিভি', cat: 'bd', liveChannel: 'UClzwimpLoZu9us9MwalLbtA' },
   // v73: ID refreshed 2026-12-06 13:51 sweep — old cHj_sx4o69g ended
   // 2026-12-05T10:29Z; new LxlWX7UCfIc verified: oEmbed author
   // "mytv Bangladesh", isLive:true, play OK, started 2026-12-06T06:52:19Z,
@@ -1528,8 +1538,18 @@ const LIVE_CHANNELS = [
   // 2026-11-13); Mohona TV (2026-12-01); Global TV (2024-10-25, ~1yr
   // unbroken run); Sangsad TV (2026-11-18); Bangla TV (2026-12-03).
   // Boishakhi TV stays a link-out — its /live video is not a live stream.
-  { name: 'Maasranga TV', nameBn: 'মাছরাঙা টিভি', cat: 'bd', youtubeId: 'os1F-lba5LE', liveChannel: 'UCtsMSFafzAFwKwiINyZwUCA' },
-  { name: 'Mohona TV', nameBn: 'মোহনা টিভি', cat: 'bd', youtubeId: '4GSvuIY9O-I', liveChannel: 'UClaB4nJvlzjoDgRjGsHITYQ' },
+  // v178: 2026-12-08 18:30 sweep — old os1F-lba5LE ENDED 2026-11-13;
+  // /live top OFfbGtvnp1k is a Shera Radhuni VOD, not a live. ALSO FIXED:
+  // liveChannel was UCtsMSFafzAFwKwiINyZwUCA (Shera Radhuni, wrong
+  // channel) — now UCJGnNvYgPpUhd7ImU9diBSQ (Maasranga TV Official,
+  // from the stored video's channelId). Channel-embed now.
+  { name: 'Maasranga TV', nameBn: 'মাছরাঙা টিভি', cat: 'bd', liveChannel: 'UCJGnNvYgPpUhd7ImU9diBSQ' },
+  // v178: 2026-12-08 18:30 sweep — old 4GSvuIY9O-I ENDED 2026-12-01;
+  // /live top AcO_jtILLTI is a VOD ("Hide"), not a live. ALSO FIXED:
+  // liveChannel was UClaB4nJvlzjoDgRjGsHITYQ (Mohona TV Entertainment,
+  // sibling channel) — now UC9b_MnX3HN9ABYT89QqYMTw (Mohona Tv Ltd,
+  // from the stored video's channelId). Channel-embed now.
+  { name: 'Mohona TV', nameBn: 'মোহনা টিভি', cat: 'bd', liveChannel: 'UC9b_MnX3HN9ABYT89QqYMTw' },
   // v140: ID refreshed 2026-12-07 22:30 sweep — old ky_sDxe61DU ended
   // 2026-12-06T18:57:30Z; new drtTLBGzU3U verified: oEmbed author
   // "Global Folk" (@globaltvfolk), isLiveContent:true, play OK, started
@@ -1538,7 +1558,12 @@ const LIVE_CHANNELS = [
   // program — ID rotates, sweep follows /live each run).
   { name: 'Global TV', nameBn: 'গ্লোবাল টিভি', cat: 'bd', youtubeId: 'drtTLBGzU3U', liveChannel: 'UCvmFHb_tbHx59TvXMldoRQQ' },
   { name: 'Sangsad TV', nameBn: 'সংসদ টিভি', cat: 'bd', youtubeId: 'uLZ7JpykJGo', liveChannel: 'UCyJPTg0QP6FqUkvOocf2Gtg' },
-  { name: 'Bangla TV', nameBn: 'বাংলা টিভি', cat: 'bd', youtubeId: 'c6jHwHsWhXE', liveChannel: 'UCjar4HMbjkbSu1vN1jtKiyQ' },
+  // v178: 2026-12-08 18:30 sweep — old c6jHwHsWhXE ENDED 2026-12-03;
+  // /live top 6i3ZbBVCYXQ ENDED 2026-02-18 (other channel). ALSO FIXED:
+  // liveChannel was UCjar4HMbjkbSu1vN1jtKiyQ (Bangla TV News) — now
+  // UCgsp7WfVvh94TiDoPagPkrg (Bangla TV, from the stored video's
+  // channelId). Channel-embed now.
+  { name: 'Bangla TV', nameBn: 'বাংলা টিভি', cat: 'bd', liveChannel: 'UCgsp7WfVvh94TiDoPagPkrg' },
   // v47: Kolkata TV — verified 2026-12-05 19:19 sweep: oEmbed author
   // "Kolkata Tv" + isLive:true + play OK + embedding allowed, 720p,
   // Bengali news channel (Kolkata), rolling live started 2026-12-05
