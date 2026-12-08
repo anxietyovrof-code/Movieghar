@@ -13437,7 +13437,7 @@
   {
     "addedDate": "2026-12-07",
     "country": "বাংলাদেশ",
-    "description": "Deepto TV-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে। মোট ৬৯ পর্বের মেগা ধারাবাহিক, সব পর্ব এখানে।",
+    "description": "Deepto TV-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে। মোট ৭০ পর্বের মেগা ধারাবাহিক, সব পর্ব এখানে।",
     "genre": "Drama",
     "industry": "ঢালিউড",
     "kind": "series",
@@ -13783,9 +13783,14 @@
         "poster": "https://i.ytimg.com/vi/8oBFXPz_HHU/maxresdefault.jpg",
         "title": "Episode 69",
         "youtubeId": "8oBFXPz_HHU"
+      },
+      {
+        "poster": "https://i.ytimg.com/vi/2nPp9yywbNk/maxresdefault.jpg",
+        "title": "Episode 70",
+        "youtubeId": "2nPp9yywbNk"
       }
     ],
-    "totalEpisodes": 69
+    "totalEpisodes": 70
   },
   {
     "addedDate": "2026-12-07",
