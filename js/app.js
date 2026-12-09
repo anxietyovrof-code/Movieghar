@@ -1396,7 +1396,11 @@ const LIVE_CHANNELS = [
   // verified: /live top + oEmbed author "GTV News" + watch-page
   // isLiveNow:true, channelId matches, started 2026-12-09T12:00:32Z,
   // "সীমান্তে সংকেত! | Songbad Songlap | Talk Show | Gtv Live".
-  { name: 'Gazi TV (GTV)', nameBn: 'গাজী টিভি', cat: 'bd', youtubeId: 'LKbqRA7kttA', liveChannel: 'UCjIi0uZg4h5Ar8gvLDTrGwA' },
+  // v211: stored LKbqRA7kttA ENDED 2026-12-09T12:00:32Z (47-min talk
+  // show, lengthSeconds 2825); /live top MXW4bP2085s already ended
+  // earlier today (v199) and is LIVE_STREAM_OFFLINE now — no verified
+  // live, so channel-embed (embed follows the next live automatically).
+  { name: 'Gazi TV (GTV)', nameBn: 'গাজী টিভি', cat: 'bd', liveChannel: 'UCjIi0uZg4h5Ar8gvLDTrGwA' },
   { name: 'EKHON TV', nameBn: 'এখন টিভি', cat: 'bd', youtubeId: 'VfTpNyBbvEQ', liveChannel: 'UCWVqdPTigfQ-cSNwG7O9MeA' },
   { name: 'NTV', nameBn: 'এনটিভি', cat: 'bd', youtubeId: 'bzkwxuW8Z4k', liveChannel: 'UC0V3IJCnr6ZNjB9t_GLhFFA' },
   { name: 'RTV', nameBn: 'আরটিভি', cat: 'bd', youtubeId: 'QPznOv9g7fM', liveChannel: 'UCR0hSGudjeZfnGL3uodU9Sw' },
@@ -1751,7 +1755,15 @@ const LIVE_CHANNELS = [
   // isLive:true / isLiveContent:true, no end, started 2026-12-09T11:30:00Z,
   // playableInEmbed:true, channelId matches, "LIVE | The Cricket Show |
   // Talk Show". oEmbed author blank (known live-video quirk).
-  { name: 'T Sports', nameBn: 'টি স্পোর্টস', cat: 'bd', youtubeId: 'Y1LDAg3Y9MU', liveChannel: 'UC2t9imwIR7xlDfma3CmRKJQ' },
+  // v211: ID refreshed 2026-12-09 23:45 sweep — old Y1LDAg3Y9MU ENDED
+  // 2026-12-09T11:29:12Z ("LIVE | The Cricket Show", 31-min talk show,
+  // lengthSeconds 1865); new N_N5m8D5mLU verified: /live top (count 20)
+  // + oEmbed author "T Sports" + watch-page isLive:true, started
+  // 2026-12-09T13:59:14Z, channelId matches, "LIVE: ILT20 | Sharjah
+  // Warriorz vs Abu Dhabi Knight Riders | Match 24". Watch-page
+  // UNPLAYABLE from this VM (likely BD-only geo, per v125 precedent —
+  // user to confirm playback on his phone in BD).
+  { name: 'T Sports', nameBn: 'টি স্পোর্টস', cat: 'bd', youtubeId: 'N_N5m8D5mLU', liveChannel: 'UC2t9imwIR7xlDfma3CmRKJQ' },
   // v89: Bangladesh Cricket (BCB) — added at the user's request (cricket +
   // football channels, 2026-12-06). Official channel "Bangladesh Cricket :
   // The Tigers" (@bcbtigercricket, 1.28M subs) — streams home matches free
