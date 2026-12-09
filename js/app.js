@@ -3007,7 +3007,7 @@ function setTab(tab) {
    all: the only failure UI is #playerNotice, a small bar in normal
    flow BELOW the video area (it can never cover the video), shown only
    after a genuine playback failure. */
-const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, candFor: null, resetting: false, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0, openFallbackTimer: null, openAt: null, stuckNotified: false, stuckWatch: null, loadError: false, ytWatchdog: null, ytDeadline: 0, ytPlaylistGraceUntil: 0, ytConfirmed: false, ytOnError: null, ytShiftMsg: false, ytRetried: false, ytFrameReady: false, ytApiSeen: false, ytBlindRearms: 0, ytLastPlayhead: -1, ytLastPlayheadAt: 0, noticeAutoTimer: null, noticeAutoForOpen: 0, noticeAutoCount: 0, ytResumeDone: false, ytProgressTimer: null, ytStallTimer: null, ytUiTimer: null, boostCtx: null, boostNodes: null, boostLevel: 0, playerHistory: false, locked: false, fitMode: 'crop', bright: 1, ctrlTimer: null, ytWasPlaying: false, zoom: 1, panX: 0, panY: 0 };
+const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, candFor: null, resetting: false, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0, openFallbackTimer: null, openAt: null, stuckNotified: false, stuckWatch: null, loadError: false, ytWatchdog: null, ytDeadline: 0, ytPlaylistGraceUntil: 0, ytConfirmed: false, ytOnError: null, ytShiftMsg: false, ytRetried: false, ytFrameReady: false, ytApiSeen: false, ytBlindRearms: 0, ytLastPlayhead: -1, ytLastPlayheadAt: 0, noticeAutoTimer: null, noticeAutoForOpen: 0, noticeAutoCount: 0, ytResumeDone: false, ytProgressTimer: null, ytStallTimer: null, ytUiTimer: null, uiTapHideAt: 0, boostCtx: null, boostNodes: null, boostLevel: 0, playerHistory: false, locked: false, fitMode: 'crop', bright: 1, ctrlTimer: null, ytWasPlaying: false, zoom: 1, panX: 0, panY: 0 };
 const video = () => $('#playerVideo');
 function destroyHls() { if (P.hls) { try { P.hls.destroy(); } catch (e) {} P.hls = null; } }
 /* v23: hls.js (624KB) is no longer parsed on every visit — it loads on
@@ -4070,7 +4070,14 @@ function updateYtTimeUI() {
     // v201: auto-hide follows YouTube state changes (edge-triggered).
     const playing = st === 1;
     if (playing && !P.ytWasPlaying) armAutoHide();
-    if (!playing && P.ytWasPlaying) showControls();
+    // v207: only a genuine STOP (paused / ended) brings the UI back — a
+    // BUFFERING blip (state 3) must never undo the user's tap-to-hide.
+    // The v206 cloud tap-test found the 2nd tap "did nothing": the 260ms
+    // hide fired, but the 500ms poller re-showed the UI on every
+    // playing -> buffering edge, so the controls looked stuck visible
+    // until the 3s auto-hide. A tap-hide also wins for 1.5s over any
+    // state edge, so the user's tap is authoritative.
+    if ((st === 2 || st === 0) && P.ytWasPlaying && !(P.uiTapHideAt && Date.now() - P.uiTapHideAt < 1500)) showControls();
     P.ytWasPlaying = playing;
     $('#timeCur').textContent = fmtTime(cur);
     $('#timeDur').textContent = (d && isFinite(d)) ? fmtTime(d) : 'LIVE';
@@ -4731,7 +4738,7 @@ function bindPlayer() {
     P.tapCount++;
     if (P.tapTimer) clearTimeout(P.tapTimer);
     P.tapTimer = setTimeout(() => {
-      if (P.tapCount === 1) hideControls(true); // v205: tap hides the UI (top text + controls) — even while paused
+      if (P.tapCount === 1) { hideControls(true); P.uiTapHideAt = Date.now(); } // v207: stamp the tap-hide — the YT poller must not undo it on a state edge for 1.5s
       else if (P.tapCount >= 2) {
         // v205: double-tap seeks by half and NEVER changes the zoom —
         // after pinch-enlarging, the video stays enlarged no matter how
