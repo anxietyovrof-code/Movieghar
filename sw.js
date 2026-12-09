@@ -1,7 +1,7 @@
 /* Cinema Ghor service worker — makes the app installable (PWA) and fast on repeat visits.
    Caches only same-origin app files (the app shell + local data). Videos, Archive.org
    and TMDb traffic always go to the network. Safe to delete: the site works without it. */
-const CACHE = 'cinemaghar-v209';
+const CACHE = 'cinemaghar-v210';
 const CORE = [
   './',
   'index.html',
@@ -26,9 +26,11 @@ const CORE = [
 
 self.addEventListener('install', (e) => {
   // Cache each core file individually: one missing file must not fail the install.
+  // v210: precache with {cache:'reload'} so the new worker's cache is filled
+  // with genuinely fresh bytes, never a stale HTTP-cached copy.
   e.waitUntil(
     caches.open(CACHE)
-      .then((c) => Promise.all(CORE.map((u) => c.add(u).catch(() => {}))))
+      .then((c) => Promise.all(CORE.map((u) => c.add(new Request(u, { cache: 'reload' })).catch(() => {}))))
       .then(() => self.skipWaiting())
   );
 });
@@ -45,38 +47,30 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return; // external hosts: network only
+  // v210: EVERYTHING same-origin is network-first with {cache:'no-cache'}.
+  // Why: the old cache-first app shell meant a plain refresh served the OLD
+  // shell from the old cache — the new version only appeared after the
+  // worker-update + auto-reload chain ran, and any break in that chain left
+  // the phone stuck on the old version until the tab was closed (reported
+  // 2026-12-09 23:13: refresh did not show the telefilm move or v209).
+  // {cache:'no-cache'} forces revalidation with the server (a cheap 304 when
+  // nothing changed), so a plain refresh always shows the newest files.
+  // The cache is only the offline fallback now — the site still works offline.
   // v141: data/feed.json is network-first. The catalog updates several times
   // a day via feed-only pushes (no version bump), so a cached copy would hide
   // new movies/series forever — refresh alone never helped. Fall back to the
   // cached copy only when the network fails (offline).
   // v155: data/status.json is network-first too — the Guide panel and the
   // Home status strip must show the fresh check, never a stale one.
-  if (url.pathname.endsWith('data/feed.json') || url.pathname.endsWith('data/status.json')) {
-    e.respondWith(
-      fetch(e.request)
-        .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE).then((c) => c.put(e.request, copy));
-          }
-          return res;
-        })
-        .catch(() => caches.match(e.request))
-    );
-    return;
-  }
   e.respondWith(
-    caches.match(e.request).then((hit) => {
-      if (hit) return hit;
-      return fetch(e.request)
-        .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE).then((c) => c.put(e.request, copy));
-          }
-          return res;
-        })
-        .catch(() => caches.match('index.html'));
-    })
+    fetch(e.request, { cache: 'no-cache' })
+      .then((res) => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(e.request, copy));
+        }
+        return res;
+      })
+      .catch(() => caches.match(e.request).then((hit) => hit || caches.match('index.html')))
   );
 });
