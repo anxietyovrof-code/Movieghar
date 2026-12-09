@@ -4059,12 +4059,17 @@ function skipBy(sec) {
   if (ytActive()) { try { const cur = P.ytPlayer.getCurrentTime() || 0; const d = P.ytPlayer.getDuration() || 0; P.ytPlayer.seekTo(Math.max(0, d && isFinite(d) ? Math.min(d, cur + sec) : cur + sec), true); } catch (e) {} return; }
   const v = video(); v.currentTime = Math.max(0, Math.min((v.duration || 0), v.currentTime + sec));
 }
+let gestureToastTimer = null;
 function showGesture(text) {
-  // v201: feedback shows for YouTube too — the gesture layer now sits
-  // over the iframe, so swipes and double-taps are the site's own.
-  const g = $('#playerGesture');
-  g.textContent = text; g.style.cssText = 'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:800;color:#fff;text-shadow:0 2px 10px #000;pointer-events:none;z-index:4';
-  setTimeout(() => { g.textContent = ''; g.style.cssText = ''; }, 450);
+  // v205: the toast lives in its own overlay (playerGestureToast) — the
+  // old version restyled #playerGesture itself with pointer-events:none
+  // for 450ms, which silently swallowed the start of any pinch or tap
+  // begun right after a swipe/seek toast. The gesture layer is never
+  // touched now, so gestures always work.
+  const t = $('#playerGestureToast'); if (!t) return;
+  t.textContent = text; t.hidden = false;
+  clearTimeout(gestureToastTimer);
+  gestureToastTimer = setTimeout(() => { t.hidden = true; t.textContent = ''; }, 450);
 }
 /* v201 (Vega-style) — labeled-button values, screen lock, sleep timer,
    video fit, swipe volume/brightness, and control auto-hide. */
@@ -4184,8 +4189,9 @@ function showControls() {
   clearTimeout(P.ctrlTimer); P.ctrlTimer = null;
   if (playerIsPlaying()) armAutoHide();
 }
-function hideControls() {
-  if (!playerIsPlaying() || P.locked || P.menuKind) return;
+function hideControls(force) {
+  if (P.locked || P.menuKind) return;
+  if (!force && !playerIsPlaying()) return;
   const wrap = $('#playerWrap'); if (wrap) wrap.classList.add('hide-ctrl');
 }
 function armAutoHide() {
@@ -4557,10 +4563,19 @@ function bindPlayer() {
   // v201 (Vega-style) gestures on the gesture layer — it now also sits
   // over the YouTube iframe, so every tap and swipe is the site's own:
   // tap = play/pause (or show controls when they are auto-hidden),
-  // double-tap left/right = ∓10s, horizontal swipe = seek, vertical
-  // swipe right = volume, vertical swipe left = brightness.
+  // v205 (user asked 2026-12-09): a single tap on the video toggles the
+  // whole UI (hidden = clean video, exactly like the Vega screenshot);
+  // tap NEVER toggles play/pause. Double-tap left/right = ∓10s (never
+  // touches the zoom — an enlarged video stays enlarged; only the Fit
+  // button resets the size). Horizontal swipe = seek, vertical swipe
+  // right = volume, vertical swipe left = brightness.
   const g = $('#playerGesture');
+  const wrapEl = $('#playerWrap');
   let gStart = null, gSwiped = false;
+  // v205: a press starting on a real control (button / seek bar / menu)
+  // belongs to that control, not to the video — but it is still tracked
+  // in gPointers so a second finger can join it into a pinch.
+  const onPlayerControl = ev => { const t = ev.target; return !!(t && t.closest && t.closest('button, input, .player-menu')); };
   // v203: pinch tracking — two fingers on the video = free resize + pan.
   const gPointers = new Map(); // pointerId -> {x, y}
   let gPinch = null; // { startDist, startScale, startMidX, startMidY, startPanX, startPanY }
@@ -4586,23 +4601,30 @@ function bindPlayer() {
     const b = $('#holdSpeedBadge'); if (b) b.hidden = true;
   };
   const cancelHold = () => { clearTimeout(gHoldTimer); gHoldTimer = null; if (gHoldActive) endHold2x(); };
-  g.addEventListener('pointerdown', ev => {
+  wrapEl.addEventListener('pointerdown', ev => {
     if (P.locked) return;
     gPointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
     if (gPointers.size >= 2) {
-      // v203: two fingers = pinch/pan only — never a tap, swipe, or 2x hold.
+      // v203/v205: two fingers = pinch/pan only — never a tap, swipe, or
+      // 2x hold. Cancel any pending single-tap so a pinch never ends up
+      // toggling the UI.
       cancelHold(); gStart = null; gSwiped = false;
+      P.tapCount = 0; if (P.tapTimer) { clearTimeout(P.tapTimer); P.tapTimer = null; }
       if (!gPinch && gPointers.size === 2 && !P.menuKind && $('#playerMenu').hidden) {
         const pts = [...gPointers.values()];
         gPinch = { startDist: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y), startScale: P.zoom || 1, startMidX: (pts[0].x + pts[1].x) / 2, startMidY: (pts[0].y + pts[1].y) / 2, startPanX: P.panX || 0, startPanY: P.panY || 0 };
       }
       return;
     }
+    // v205: a press starting on a real control belongs to that control —
+    // it is not a video tap, swipe or hold (it is still tracked above,
+    // so a second finger can join it into a pinch).
+    if (onPlayerControl(ev)) return;
     gStart = { x: ev.clientX, y: ev.clientY }; gSwiped = false;
     clearTimeout(gHoldTimer); gHoldTimer = null;
     if (playerIsPlaying() && !P.menuKind && $('#playerMenu').hidden) gHoldTimer = setTimeout(() => { gHoldTimer = null; startHold2x(); }, 400);
   });
-  g.addEventListener('pointermove', ev => {
+  wrapEl.addEventListener('pointermove', ev => {
     if (P.locked || !gPointers.has(ev.pointerId)) return;
     gPointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
     if (gPointers.size === 2 && gPinch) {
@@ -4624,7 +4646,7 @@ function bindPlayer() {
     if (!gStart) return;
     if (Math.abs(ev.clientX - gStart.x) > 24 || Math.abs(ev.clientY - gStart.y) > 24) { gSwiped = true; cancelHold(); }
   });
-  g.addEventListener('pointercancel', ev => {
+  wrapEl.addEventListener('pointercancel', ev => {
     cancelHold();
     if (ev && ev.pointerId != null) gPointers.delete(ev.pointerId);
     if (gPointers.size < 2) gPinch = null;
@@ -4633,15 +4655,17 @@ function bindPlayer() {
   // v203: backstop — if the pointer is released anywhere else while a hold
   // is active (e.g. finger slid off the video), the speed must still restore.
   document.addEventListener('pointerup', () => { if (gHoldActive) endHold2x(); });
-  g.addEventListener('pointerup', ev => {
+  wrapEl.addEventListener('pointerup', ev => {
     clearTimeout(gHoldTimer); gHoldTimer = null;
     const wasPinch = gPointers.size >= 2;
     gPointers.delete(ev.pointerId);
     if (wasPinch) {
-      // v203: a pinch just ended — swallow the release (and the other
-      // finger's later release) so a pinch never becomes a tap or a seek.
+      // v203/v205: a pinch just ended — swallow the release (and the other
+      // finger's later release) so a pinch never becomes a tap, a seek or
+      // a UI toggle. The enlarged size STAYS (double-tap never resets it).
       if (gPointers.size < 2) gPinch = null;
       gStart = null;
+      P.tapCount = 0; if (P.tapTimer) { clearTimeout(P.tapTimer); P.tapTimer = null; }
       return;
     }
     if (P.locked || !gStart) { gStart = null; return; }
@@ -4659,19 +4683,31 @@ function bindPlayer() {
       } else if (Math.abs(dx) > 40) { skipBy(dx > 0 ? 10 : -10); showGesture(dx > 0 ? '+10s' : '−10s'); }
       return;
     }
-    // v201: a tap while controls are auto-hidden only SHOWS them — it
-    // must not also toggle play.
-    if ($('#playerWrap').classList.contains('hide-ctrl')) { showControls(); P.tapCount = 0; if (P.tapTimer) { clearTimeout(P.tapTimer); P.tapTimer = null; } return; }
+    // v205: a tap on the video toggles the whole UI (Vega clean look) —
+    // tap NEVER toggles play/pause; play/pause is the center ▶/⏸ button
+    // only. A tap while a menu is open just closes the menu.
+    if (P.menuKind || !$('#playerMenu').hidden) { $('#playerMenu').hidden = true; P.menuKind = null; P.tapCount = 0; if (P.tapTimer) { clearTimeout(P.tapTimer); P.tapTimer = null; } return; }
+    if ($('#playerWrap').classList.contains('hide-ctrl')) {
+      showControls();
+      // This tap may be the first half of a double-tap: wait the usual
+      // window — a lone tap leaves the UI shown, a second tap seeks.
+      P.tapCount = 1;
+      if (P.tapTimer) clearTimeout(P.tapTimer);
+      P.tapTimer = setTimeout(() => { P.tapCount = 0; P.tapTimer = null; }, 260);
+      return;
+    }
     P.tapCount++;
     if (P.tapTimer) clearTimeout(P.tapTimer);
     P.tapTimer = setTimeout(() => {
-      if (P.tapCount === 1) togglePlay();
+      if (P.tapCount === 1) hideControls(true); // v205: tap hides the UI (top text + controls) — even while paused
       else if (P.tapCount >= 2) {
-        // v203: double-tap while zoomed resets the size instead of skipping.
-        if ((P.zoom || 1) !== 1 || (P.panX || 0) || (P.panY || 0)) { resetZoom(); showGesture('1×'); }
-        else if (x < 0.35) { skipBy(-10); showGesture('−10s'); }
+        // v205: double-tap seeks by half and NEVER changes the zoom —
+        // after pinch-enlarging, the video stays enlarged no matter how
+        // many times the user double-taps (user correction 2026-12-09).
+        // The ONLY reset is the Fit button (cycle crop/fit/stretch).
+        if (x < 0.35) { skipBy(-10); showGesture('−10s'); }
         else if (x > 0.65) { skipBy(10); showGesture('+10s'); }
-        else togglePlay();
+        // center double-tap: nothing — play/pause is the center button only
       }
       P.tapCount = 0;
     }, 260);

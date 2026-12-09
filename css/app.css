@@ -350,9 +350,13 @@ textarea#jsonImport{width:100%;min-height:110px;font-family:ui-monospace,monospa
 .player-top .icon-btn.active{color:var(--accent-2);border-color:rgba(212,175,55,.6)}
 #ctrlLock svg{width:1.25rem;height:1.25rem;display:block}
 .player-gesture{touch-action:none}
-/* v203: press-and-hold 2x speed badge — top-center, above the video, never
-   intercepts touches, survives control auto-hide. */
+#playerWrap{touch-action:none}
 .hold-speed-badge{position:absolute;top:18%;left:50%;transform:translateX(-50%);z-index:8;pointer-events:none;background:rgba(0,0,0,.65);color:#fff;font-weight:800;font-size:1.05rem;line-height:1;padding:.35rem .75rem;border-radius:999px;border:1px solid rgba(255,255,255,.3);text-shadow:0 1px 4px #000}
+/* v205: gesture feedback (+10s / volume / brightness) in its own overlay —
+   the old code restyled #playerGesture with pointer-events:none for
+   450ms, swallowing any pinch/tap started right after a toast. */
+.gesture-toast{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:8;pointer-events:none;font-size:2rem;font-weight:800;color:#fff;text-shadow:0 2px 10px #000}
+.gesture-toast[hidden]{display:none}
 .player-top,.player-controls,.player-center{transition:opacity .35s ease}
 .player-center{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;gap:14vw;z-index:6;pointer-events:none}
 .center-btn{pointer-events:auto;width:4.2rem;height:4.2rem;border:0;background:transparent;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;text-shadow:0 1px 8px #000,0 0 18px rgba(0,0,0,.6)}
@@ -373,6 +377,11 @@ textarea#jsonImport{width:100%;min-height:110px;font-family:ui-monospace,monospa
    bottom controls fade out (clean video, like Vega's 2nd screenshot);
    any tap brings them back. */
 .player-wrap.hide-ctrl .player-top,.player-wrap.hide-ctrl .player-center,.player-wrap.hide-ctrl .player-controls{opacity:0;pointer-events:none}
+/* v205: the center buttons re-enable pointer events (pointer-events:auto),
+   so without this they stay tappable while hidden — an invisible ▶ would
+   swallow the tap that should bring the UI back, and a pinch finger
+   landing on it would break the pinch. Hidden means untouchable. */
+.player-wrap.hide-ctrl .center-btn{pointer-events:none}
 .player-controls .seek-row input{accent-color:#fff}
 /* v121: download bar is global (moved out of the player) so a download
    started from the detail modal shows its progress too — fixed above

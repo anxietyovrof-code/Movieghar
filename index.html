@@ -187,6 +187,9 @@
     <!-- v203: press-and-hold 2x speed badge (user asked 2026-12-09) — shown
          while the video is held at 2x, hidden on release. -->
     <div class="hold-speed-badge" id="holdSpeedBadge" hidden>2×</div>
+    <!-- v205: gesture feedback (+10s / volume / brightness) — its own
+         overlay, so the gesture layer never goes pointer-events:none. -->
+    <div class="gesture-toast" id="playerGestureToast" hidden></div>
     <div class="player-top">
       <button class="icon-btn" id="playerBack" type="button" aria-label="Back">←</button>
       <span class="player-title-wrap"><span class="player-title" id="playerTitle"></span><span class="player-sub" id="playerSub"></span></span>
