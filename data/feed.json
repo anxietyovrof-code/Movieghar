@@ -4605,7 +4605,6 @@
   "youtubeId": "Dud0wxEmBuQ"
  },
  {
-  "addedDate": "2026-12-09",
   "country": "বাংলাদেশ",
   "description": "Channel i Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
   "genre": "Action",
@@ -5460,7 +5459,6 @@
   "youtubeId": "H9nHjzj3jiw"
  },
  {
-  "addedDate": "2026-12-09",
   "country": "বাংলাদেশ",
   "description": "Tiger Media-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
   "genre": "Action",
@@ -5475,7 +5473,6 @@
   "youtubeId": "2dPSTj0TEmQ"
  },
  {
-  "addedDate": "2026-12-09",
   "country": "বাংলাদেশ",
   "description": "Tiger Media-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
   "genre": "Thriller",
@@ -5490,7 +5487,6 @@
   "youtubeId": "vn0JV9j1wL0"
  },
  {
-  "addedDate": "2026-12-09",
   "country": "বাংলাদেশ",
   "description": "Tiger Media-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
   "genre": "Action",
@@ -6508,7 +6504,6 @@
   "youtubeId": "S5i_T2bNy64"
  },
  {
-  "addedDate": "2026-12-09",
   "country": "ভারত",
   "description": "Tiger Media-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
   "genre": "Romance",
@@ -68846,20 +68841,5 @@
   "videoUrl": "",
   "year": 2025,
   "youtubeId": "sQd9JBN970A"
- },
- {
-  "addedDate": "2026-12-09",
-  "country": "ভারত",
-  "description": "Goldmines-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
-  "genre": "Romance",
-  "industry": "টলিউড",
-  "kind": "movie",
-  "language": "হিন্দি ডাবড",
-  "name": "Heart Attack",
-  "poster": "https://i.ytimg.com/vi/pr0bFX6pLcM/maxresdefault.jpg",
-  "providerName": "Goldmines (Official)",
-  "videoUrl": "",
-  "year": 2014,
-  "youtubeId": "pr0bFX6pLcM"
  }
 ]
