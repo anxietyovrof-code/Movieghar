@@ -2975,7 +2975,7 @@ function setTab(tab) {
    all: the only failure UI is #playerNotice, a small bar in normal
    flow BELOW the video area (it can never cover the video), shown only
    after a genuine playback failure. */
-const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, candFor: null, resetting: false, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0, openFallbackTimer: null, openAt: null, stuckNotified: false, stuckWatch: null, loadError: false, ytWatchdog: null, ytDeadline: 0, ytPlaylistGraceUntil: 0, ytConfirmed: false, ytOnError: null, ytShiftMsg: false, ytRetried: false, ytFrameReady: false, ytApiSeen: false, ytBlindRearms: 0, ytLastPlayhead: -1, ytLastPlayheadAt: 0, noticeAutoTimer: null, noticeAutoForOpen: 0, noticeAutoCount: 0, ytResumeDone: false, ytProgressTimer: null, ytStallTimer: null, ytUiTimer: null, boostCtx: null, boostNodes: null, boostLevel: 0, playerHistory: false, locked: false, sleepTimer: null, sleepUntil: 0, fitMode: 'crop', bright: 1, ctrlTimer: null, ytWasPlaying: false };
+const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, candFor: null, resetting: false, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0, openFallbackTimer: null, openAt: null, stuckNotified: false, stuckWatch: null, loadError: false, ytWatchdog: null, ytDeadline: 0, ytPlaylistGraceUntil: 0, ytConfirmed: false, ytOnError: null, ytShiftMsg: false, ytRetried: false, ytFrameReady: false, ytApiSeen: false, ytBlindRearms: 0, ytLastPlayhead: -1, ytLastPlayheadAt: 0, noticeAutoTimer: null, noticeAutoForOpen: 0, noticeAutoCount: 0, ytResumeDone: false, ytProgressTimer: null, ytStallTimer: null, ytUiTimer: null, boostCtx: null, boostNodes: null, boostLevel: 0, playerHistory: false, locked: false, sleepTimer: null, sleepUntil: 0, fitMode: 'crop', bright: 1, ctrlTimer: null, ytWasPlaying: false, zoom: 1, panX: 0, panY: 0 };
 const video = () => $('#playerVideo');
 function destroyHls() { if (P.hls) { try { P.hls.destroy(); } catch (e) {} P.hls = null; } }
 /* v23: hls.js (624KB) is no longer parsed on every visit — it loads on
@@ -3073,6 +3073,7 @@ function stopPlayer() {
   destroyHls();
   destroyYtPlayer();
   if (P.ytFrame) { P.ytFrame.remove(); P.ytFrame = null; }
+  resetZoom(); // v203: next video starts at normal size (clears native-video transform too)
   clearTimeout(P.ytTimer); P.ytTimer = null;
   clearInterval(P.ytWatchdog); P.ytWatchdog = null; P.ytOnError = null; P.ytConfirmed = false;
   clearTimeout(P.openFallbackTimer); P.openFallbackTimer = null; // v66
@@ -3223,6 +3224,8 @@ async function openPlayer(item, opts) {
   $('#ctrlEpisodes').hidden = !(item.episodes && item.episodes.length > 1);
   setPlayerLock(false, true);
   P.fitMode = LS.get('fitMode', 'crop') || 'crop';
+  P.zoom = 1; P.panX = 0; P.panY = 0; // v203: each video starts at normal size
+  try { video().style.transform = ''; } catch (e) {}
   P.bright = 1;
   updatePlayerLabels();
   setTimeout(updatePlayerLabels, 2000); // v201: YouTube captions/tracklist arrive with the API
@@ -4131,13 +4134,16 @@ function applyFit() {
     const r = P.ytFrame.getBoundingClientRect();
     if (r.width > 0 && r.height > 0) {
       const a = 16 / 9;
+      // v203: free pinch zoom (P.zoom) + pan compose on top of the Fit preset.
+      const z = P.zoom || 1, px = P.panX || 0, py = P.panY || 0;
+      const tr = (px || py) ? 'translate(' + px + 'px, ' + py + 'px) ' : '';
       if (mode === 'crop') {
         const s = Math.max(r.width / (r.height * a), (r.height * a) / r.width);
-        P.ytFrame.style.transform = 'scale(' + s.toFixed(3) + ')';
+        P.ytFrame.style.transform = tr + 'scale(' + (s * z).toFixed(3) + ')';
       } else if (mode === 'stretch') {
         const vw = Math.min(r.width, r.height * a), vh = Math.min(r.height, r.width / a);
-        P.ytFrame.style.transform = 'scale(' + (r.width / vw).toFixed(3) + ', ' + (r.height / vh).toFixed(3) + ')';
-      } else P.ytFrame.style.transform = '';
+        P.ytFrame.style.transform = tr + 'scale(' + ((r.width / vw) * z).toFixed(3) + ', ' + ((r.height / vh) * z).toFixed(3) + ')';
+      } else P.ytFrame.style.transform = (z === 1 && !px && !py) ? '' : tr + 'scale(' + z + ')';
     }
   } else if (v) v.style.objectFit = mode === 'crop' ? 'cover' : mode === 'stretch' ? 'fill' : 'contain';
   setFitLabel();
@@ -4145,8 +4151,19 @@ function applyFit() {
 function cycleFit() {
   P.fitMode = P.fitMode === 'crop' ? 'fit' : P.fitMode === 'fit' ? 'stretch' : 'crop';
   try { LS.set('fitMode', P.fitMode); } catch (e) {}
+  resetZoom(); // v203: a Fit preset starts from normal size
   applyFit();
 }
+// v203: free pinch-to-resize (user asked 2026-12-09) — continuous 0.5x–3x
+// zoom + two-finger pan, on top of the Fit preset. No new buttons.
+function applyZoom() {
+  if (P.ytFrame) { applyFit(); return; } // the iframe transform is owned by applyFit
+  const v = video(); if (!v) return;
+  const z = P.zoom || 1, px = P.panX || 0, py = P.panY || 0;
+  v.style.transform = (z === 1 && !px && !py) ? '' : 'translate(' + px + 'px, ' + py + 'px) scale(' + z + ')';
+  v.style.transformOrigin = 'center center';
+}
+function resetZoom() { P.zoom = 1; P.panX = 0; P.panY = 0; applyZoom(); }
 function adjustVolume(deltaPct) {
   if (ytActive()) {
     try { const cur = P.ytPlayer.getVolume(); P.ytPlayer.setVolume(Math.max(0, Math.min(100, cur + deltaPct))); showGesture('🔊 ' + Math.round(P.ytPlayer.getVolume()) + '%'); } catch (e) {}
@@ -4553,13 +4570,93 @@ function bindPlayer() {
   // swipe right = volume, vertical swipe left = brightness.
   const g = $('#playerGesture');
   let gStart = null, gSwiped = false;
-  g.addEventListener('pointerdown', ev => { if (P.locked) return; gStart = { x: ev.clientX, y: ev.clientY }; gSwiped = false; });
-  g.addEventListener('pointermove', ev => {
-    if (!gStart || P.locked) return;
-    if (Math.abs(ev.clientX - gStart.x) > 24 || Math.abs(ev.clientY - gStart.y) > 24) gSwiped = true;
+  // v203: pinch tracking — two fingers on the video = free resize + pan.
+  const gPointers = new Map(); // pointerId -> {x, y}
+  let gPinch = null; // { startDist, startScale, startMidX, startMidY, startPanX, startPanY }
+  // v203: press-and-hold for 2x speed (MX Player / YouTube / Vega behavior,
+  // user asked 2026-12-09) — hold ~400ms on the video to play at 2x with a
+  // "2×" badge; release restores the previous speed. A normal tap still
+  // just toggles controls/play; a swipe still seeks / changes volume /
+  // brightness. Never fires while locked, paused, or a menu/drawer is open.
+  let gHoldTimer = null, gHoldActive = false, gHoldPrevRate = 1;
+  const curRate = () => { if (ytActive()) { try { return P.ytPlayer.getPlaybackRate() || 1; } catch (e) { return 1; } } return video().playbackRate || 1; };
+  const setRate = r => { if (ytActive()) { try { P.ytPlayer.setPlaybackRate(r); } catch (e) {} } else { try { video().playbackRate = r; } catch (e) {} } };
+  const startHold2x = () => {
+    if (gHoldActive || !playerIsPlaying() || P.locked || P.menuKind || !$('#playerMenu').hidden) return;
+    gHoldPrevRate = curRate();
+    gHoldActive = true;
+    setRate(2); setSpeedLabel(2);
+    const b = $('#holdSpeedBadge'); if (b) b.hidden = false;
+  };
+  const endHold2x = () => {
+    if (!gHoldActive) return;
+    gHoldActive = false;
+    setRate(gHoldPrevRate); setSpeedLabel(gHoldPrevRate);
+    const b = $('#holdSpeedBadge'); if (b) b.hidden = true;
+  };
+  const cancelHold = () => { clearTimeout(gHoldTimer); gHoldTimer = null; if (gHoldActive) endHold2x(); };
+  g.addEventListener('pointerdown', ev => {
+    if (P.locked) return;
+    gPointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    if (gPointers.size >= 2) {
+      // v203: two fingers = pinch/pan only — never a tap, swipe, or 2x hold.
+      cancelHold(); gStart = null; gSwiped = false;
+      if (!gPinch && gPointers.size === 2 && !P.menuKind && $('#playerMenu').hidden) {
+        const pts = [...gPointers.values()];
+        gPinch = { startDist: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y), startScale: P.zoom || 1, startMidX: (pts[0].x + pts[1].x) / 2, startMidY: (pts[0].y + pts[1].y) / 2, startPanX: P.panX || 0, startPanY: P.panY || 0 };
+      }
+      return;
+    }
+    gStart = { x: ev.clientX, y: ev.clientY }; gSwiped = false;
+    clearTimeout(gHoldTimer); gHoldTimer = null;
+    if (playerIsPlaying() && !P.menuKind && $('#playerMenu').hidden) gHoldTimer = setTimeout(() => { gHoldTimer = null; startHold2x(); }, 400);
   });
+  g.addEventListener('pointermove', ev => {
+    if (P.locked || !gPointers.has(ev.pointerId)) return;
+    gPointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    if (gPointers.size === 2 && gPinch) {
+      // v203: free pinch-to-resize (0.5x–3x) + two-finger pan while zoomed.
+      // The video stays at the chosen size when the fingers lift.
+      const pts = [...gPointers.values()];
+      const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      const midX = (pts[0].x + pts[1].x) / 2, midY = (pts[0].y + pts[1].y) / 2;
+      if (gPinch.startDist > 0) {
+        P.zoom = Math.max(0.5, Math.min(3, gPinch.startScale * d / gPinch.startDist));
+        const wrap = $('#playerWrap').getBoundingClientRect();
+        const maxX = Math.max(0, (P.zoom - 1) * wrap.width / 2), maxY = Math.max(0, (P.zoom - 1) * wrap.height / 2);
+        P.panX = Math.max(-maxX, Math.min(maxX, gPinch.startPanX + (midX - gPinch.startMidX)));
+        P.panY = Math.max(-maxY, Math.min(maxY, gPinch.startPanY + (midY - gPinch.startMidY)));
+        applyZoom();
+      }
+      return;
+    }
+    if (!gStart) return;
+    if (Math.abs(ev.clientX - gStart.x) > 24 || Math.abs(ev.clientY - gStart.y) > 24) { gSwiped = true; cancelHold(); }
+  });
+  g.addEventListener('pointercancel', ev => {
+    cancelHold();
+    if (ev && ev.pointerId != null) gPointers.delete(ev.pointerId);
+    if (gPointers.size < 2) gPinch = null;
+    gStart = null;
+  });
+  // v203: backstop — if the pointer is released anywhere else while a hold
+  // is active (e.g. finger slid off the video), the speed must still restore.
+  document.addEventListener('pointerup', () => { if (gHoldActive) endHold2x(); });
   g.addEventListener('pointerup', ev => {
+    clearTimeout(gHoldTimer); gHoldTimer = null;
+    const wasPinch = gPointers.size >= 2;
+    gPointers.delete(ev.pointerId);
+    if (wasPinch) {
+      // v203: a pinch just ended — swallow the release (and the other
+      // finger's later release) so a pinch never becomes a tap or a seek.
+      if (gPointers.size < 2) gPinch = null;
+      gStart = null;
+      return;
+    }
     if (P.locked || !gStart) { gStart = null; return; }
+    // v203: releasing a 2x hold only restores the speed — it must never
+    // also toggle play/pause or fire a double-tap skip.
+    if (gHoldActive) { endHold2x(); gStart = null; P.tapCount = 0; if (P.tapTimer) { clearTimeout(P.tapTimer); P.tapTimer = null; } return; }
     const dx = ev.clientX - gStart.x, dy = ev.clientY - gStart.y; gStart = null;
     const rect = g.getBoundingClientRect();
     const x = (ev.clientX - rect.left) / rect.width;
@@ -4579,7 +4676,9 @@ function bindPlayer() {
     P.tapTimer = setTimeout(() => {
       if (P.tapCount === 1) togglePlay();
       else if (P.tapCount >= 2) {
-        if (x < 0.35) { skipBy(-10); showGesture('−10s'); }
+        // v203: double-tap while zoomed resets the size instead of skipping.
+        if ((P.zoom || 1) !== 1 || (P.panX || 0) || (P.panY || 0)) { resetZoom(); showGesture('1×'); }
+        else if (x < 0.35) { skipBy(-10); showGesture('−10s'); }
         else if (x > 0.65) { skipBy(10); showGesture('+10s'); }
         else togglePlay();
       }
