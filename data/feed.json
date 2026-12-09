@@ -69131,5 +69131,20 @@
   "industry": "কলিউড",
   "addedDate": "2026-12-09",
   "aRated": true
+ },
+ {
+  "name": "Osomvob Kharap",
+  "kind": "natok",
+  "genre": "Drama",
+  "year": 2026,
+  "language": "বাংলা",
+  "description": "Banglavision DRAMA-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল নাটক — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "poster": "https://i.ytimg.com/vi/U2LRBmKQ8Ro/maxresdefault.jpg",
+  "providerName": "Banglavision DRAMA (Official)",
+  "youtubeId": "U2LRBmKQ8Ro",
+  "videoUrl": "",
+  "country": "বাংলাদেশ",
+  "industry": "ঢালিউড",
+  "addedDate": "2026-12-09"
  }
 ]
