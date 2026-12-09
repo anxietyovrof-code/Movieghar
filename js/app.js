@@ -3017,7 +3017,7 @@ function setTab(tab) {
    all: the only failure UI is #playerNotice, a small bar in normal
    flow BELOW the video area (it can never cover the video), shown only
    after a genuine playback failure. */
-const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, candFor: null, resetting: false, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0, openFallbackTimer: null, openAt: null, stuckNotified: false, stuckWatch: null, loadError: false, ytWatchdog: null, ytDeadline: 0, ytPlaylistGraceUntil: 0, ytConfirmed: false, ytOnError: null, ytShiftMsg: false, ytRetried: false, ytFrameReady: false, ytApiSeen: false, ytBlindRearms: 0, ytLastPlayhead: -1, ytLastPlayheadAt: 0, noticeAutoTimer: null, noticeAutoForOpen: 0, noticeAutoCount: 0, ytResumeDone: false, ytProgressTimer: null, ytStallTimer: null, ytQuality: '', ytQualityManual: false, ytUiTimer: null, uiTapHideAt: 0, boostCtx: null, boostNodes: null, boostLevel: 0, playerHistory: false, locked: false, fitMode: 'crop', bright: 1, ctrlTimer: null, ytWasPlaying: false, zoom: 1, panX: 0, panY: 0 };
+const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, candFor: null, resetting: false, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0, openFallbackTimer: null, openAt: null, stuckNotified: false, stuckWatch: null, loadError: false, ytWatchdog: null, ytDeadline: 0, ytPlaylistGraceUntil: 0, ytConfirmed: false, ytOnError: null, ytShiftMsg: false, ytRetried: false, ytFrameReady: false, ytApiSeen: false, ytBlindRearms: 0, ytLastPlayhead: -1, ytLastPlayheadAt: 0, noticeAutoTimer: null, noticeAutoForOpen: 0, noticeAutoCount: 0, ytResumeDone: false, ytProgressTimer: null, ytStallTimer: null, ytQuality: '', ytQualityManual: false, ytUiTimer: null, uiTapHideAt: 0, boostCtx: null, boostNodes: null, boostLevel: 0, playerHistory: false, locked: false, fitMode: 'fit', bright: 1, ctrlTimer: null, ytWasPlaying: false, zoom: 1, panX: 0, panY: 0 };
 const video = () => $('#playerVideo');
 function destroyHls() { if (P.hls) { try { P.hls.destroy(); } catch (e) {} P.hls = null; } }
 /* v23: hls.js (624KB) is no longer parsed on every visit — it loads on
@@ -3263,7 +3263,12 @@ async function openPlayer(item, opts) {
   $('#playerSub').textContent = playerSubFor(item, epItem);
   $('#ctrlEpisodes').hidden = !(item.episodes && item.episodes.length > 1);
   setPlayerLock(false, true);
-  P.fitMode = LS.get('fitMode', 'crop') || 'crop';
+  // v209: default fit is 'fit' (Vega-style — whole picture visible, a
+  // little black on the sides, portrait AND landscape fullscreen).
+  // One-time migration: a stored 'crop' was the v201–v208 default, not
+  // an explicit choice — reset it to the new default once.
+  P.fitMode = LS.get('fitMode', 'fit') || 'fit';
+  if (!LS.get('fitV209Migrated')) { try { LS.set('fitV209Migrated', '1'); if (P.fitMode === 'crop') { P.fitMode = 'fit'; LS.set('fitMode', 'fit'); } } catch (e) {} }
   P.zoom = 1; P.panX = 0; P.panY = 0; // v203: each video starts at normal size
   try { video().style.transform = ''; } catch (e) {}
   P.bright = 1;
@@ -4164,19 +4169,15 @@ function setPlayerLock(on, silent) {
   if (P.locked) { $('#playerMenu').hidden = true; P.menuKind = null; if (!silent) toast(t('lockedNote')); }
   else { if (!silent) toast(t('unlockedNote')); showControls(); }
 }
-// v204: TV-style fill — in LANDSCAPE fullscreen the video must cover the
-// whole screen like a TV (no black bands). Portrait keeps the user's Fit
-// choice (crop/fit/stretch) exactly as before. This only changes what is
-// RENDERED; P.fitMode and the Fit label are untouched, so going back to
-// portrait restores the user's chosen mode.
-function landscapeCover() {
-  try {
-    const fs = !!(document.fullscreenElement || document.webkitFullscreenElement);
-    return fs && window.innerWidth > window.innerHeight;
-  } catch (e) { return false; }
-}
+// v209: default fit is 'fit' (Vega-style) — the whole picture is visible
+// with a little black on the sides, in portrait AND in landscape
+// fullscreen. The Fit button cycles fit → crop (full) → stretch → fit,
+// so the user can make it full the moment he wants. This supersedes
+// v204's landscape-cover rule, which forced 'crop' in landscape
+// fullscreen. P.fitMode is always what is RENDERED now, so the Fit label
+// and the picture always agree.
 function applyFit() {
-  const mode = landscapeCover() ? 'crop' : (P.fitMode || 'crop');
+  const mode = P.fitMode || 'fit';
   const v = video();
   if (P.ytFrame) {
     // v201: measure unscaled — getBoundingClientRect includes any old scale.
@@ -4199,7 +4200,7 @@ function applyFit() {
   setFitLabel();
 }
 function cycleFit() {
-  P.fitMode = P.fitMode === 'crop' ? 'fit' : P.fitMode === 'fit' ? 'stretch' : 'crop';
+  P.fitMode = P.fitMode === 'fit' ? 'crop' : P.fitMode === 'crop' ? 'stretch' : 'fit';
   try { LS.set('fitMode', P.fitMode); } catch (e) {}
   resetZoom(); // v203: a Fit preset starts from normal size
   applyFit();
@@ -4784,7 +4785,7 @@ function bindPlayer() {
     else if (ev.key === 'ArrowDown') { if (P.liveList) { ev.preventDefault(); switchLiveChannel(1); } }
     else if (ev.key === 'f') toggleFullscreenLandscape();
   });
-  // v201: rotation / window resize re-applies the cover scale.
+  // v201: rotation / window resize re-applies the fit.
   window.addEventListener('resize', () => { if (!$('#playerModal').hidden) applyFit(); });
 }
 /* ---------------- TMDb Discover (key in memory only, never saved) ---------------- */
