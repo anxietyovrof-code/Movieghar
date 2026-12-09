@@ -1645,13 +1645,15 @@ const LIVE_CHANNELS = [
   // "🔴সরাসরি | টকশো 'ফ্রন্ট লাইন' | 08 December 2026".
   // (Talk-show bulletin — next sweep converts back to channel-embed
   // when it ends, per the GTV pattern.)
-  // v184: ID refreshed 2026-12-08 19:30 sweep — old G6Nv-4LQ3Ig ENDED
-  // 2026-12-08T13:23:29Z (watch page: \"This live event has ended\",
-  // \"ফ্রন্ট লাইন\"); new pD2D1pJ6EM0 verified: /live top + oEmbed author
-  // \"BanglaVision LIVE\" + watch-page isLiveNow:true, play OK, started
-  // 2026-12-08T13:30:19Z, max 720p, channelId matches,
-  // \"🔴সন্ধ্যার বাংলাভিশন সংবাদ | BanglaVision Live News Bulletin\".
-  { name: 'BanglaVision', nameBn: 'বাংলাভিশন', cat: 'bd', youtubeId: 'pD2D1pJ6EM0', liveChannel: 'UCAIEufoszs1J38-pKECORRg' },
+  // v197: BanglaVision -> channel-embed 2026-12-09 14:45 sweep — stored
+  // pD2D1pJ6EM0 ENDED 2026-12-08T14:18:11Z (watch page: isLiveNow false;
+  // "সন্ধ্যার বাংলাভিশন সংবাদ"); /live tops ALSO ended — noon bulletin
+  // 6OX_Zo1CfVg ended 2026-12-09T08:23:12Z, Front Page Yq5ABrP7eW0 ended
+  // 2026-12-09T03:52:11Z — no verified live on BanglaVision right now,
+  // so channel-embed (follows /live automatically when it goes live again,
+  // same as BTV / SA TV / Nagorik / Maasranga). Re-add a stored ID when a
+  // live verifies.
+  { name: 'BanglaVision', nameBn: 'বাংলাভিশন', cat: 'bd', liveChannel: 'UCAIEufoszs1J38-pKECORRg' },
   { name: 'Ekushey TV', nameBn: 'একুশে টিভি', cat: 'bd', hlsUrl: 'https://ekusheyserver.com/etvlivesn.m3u8' },
   // v180: NEW 2026-12-08 18:45 sweep — Green TV (BD satellite channel).
   // Official @GreenTelevisionNews (UCF6ow6hHAHL2yTAVqR_sbow), daily live
