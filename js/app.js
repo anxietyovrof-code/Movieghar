@@ -2589,6 +2589,35 @@ function renderLiveCats() {
 }
 
 /* detail */
+// v206: hero Play resumes the series — the last-watched episode (matched
+// by the item.id progress record, which saveProgress overwrites on every
+// save), the next episode after a finished one, else the furthest episode
+// with resumable progress, else Episode 1. Position inside the episode is
+// resumed by the existing savedResumeAt() once that episode opens.
+function resumeEpisodeIndex(item) {
+  if (!item || !item.episodes || !item.episodes.length) return 0;
+  S.progress = LS.get('progress', {});
+  const progFor = i => {
+    const ep = item.episodes[i] || {};
+    return (ep.youtubeId && S.progress['yt:' + ep.youtubeId]) || S.progress[item.id + ':' + i] || null;
+  };
+  const last = S.progress[item.id];
+  if (last) {
+    for (let i = 0; i < item.episodes.length; i++) {
+      const p = progFor(i);
+      if (p && p.t === last.t && p.d === last.d) {
+        if (p.frac < 0.95 && p.t > 10) return i;
+        if (i + 1 < item.episodes.length) return i + 1;
+        return i;
+      }
+    }
+  }
+  for (let i = item.episodes.length - 1; i >= 0; i--) {
+    const p = progFor(i);
+    if (p && p.t > 10 && p.frac < 0.95) return i;
+  }
+  return 0;
+}
 function openDetail(item) {
   S.detailItem = item;
   const m = $('#detailModal');
@@ -2599,6 +2628,9 @@ function openDetail(item) {
   $('#detailMeta').textContent = [item.year || '', item.genre || '', labelEn(item.language || ''), item.kind === 'series' ? t('series') : item.kind === 'natok' ? t('natok') : item.kind === 'other' ? t('other') : t('movies'), item.episodes && item.episodes.length ? (item.totalEpisodes ? item.episodes.length + ' of ' + item.totalEpisodes + ' ' : item.episodes.length + ' ') + t('episodes') : '', item.rating ? '★ ' + item.rating.toFixed(1) : '', item.providerName || ''].filter(Boolean).join(' · '); /* v135: episode count at the top of the detail view */
   $('#detailDesc').textContent = item.description || '';
   $('#detailPlay').onclick = () => { closeModal('detailModal'); openPlayer(item); };
+  // v206: big gold Play on the poster — Episode 1, or resume the last-watched episode.
+  const heroPlay = $('#detailHeroPlay');
+  if (heroPlay) heroPlay.onclick = () => { closeModal('detailModal'); openPlayer(item, { episodeIndex: resumeEpisodeIndex(item) }); };
   // 18+ titles never join the watchlist or favorites — those tabs must stay clean.
   $('#detailWatch').style.display = item.adult ? 'none' : '';
   $('#detailFav').style.display = item.adult ? 'none' : '';
@@ -3237,7 +3269,7 @@ async function openPlayer(item, opts) {
   // presses to close. The popstate handler below consumes the entry.
   const playerWasHidden = $('#playerModal').hidden;
   showModal('playerModal');
-  showControls(); // v201: controls visible on open; auto-hide arms once playback starts
+  hideControls(true); // v206: player opens CLEAN — UI hidden from the first frame (user: "শুরু তেই এতোটুকু থাকতে হবে"); first tap shows the controls (v205 tap-toggle)
   if (playerWasHidden && !P.playerHistory) {
     try { history.pushState({ player: true }, ''); P.playerHistory = true; } catch (e) {}
   }
@@ -4513,7 +4545,7 @@ function bindPlayer() {
   v.addEventListener('stalled', () => { if (!P.stallStart) P.stallStart = Date.now(); });
   v.addEventListener('canplay', () => { $('#playerLoading').style.display = 'none'; hideNotice(); }); // v69: a late-loading video clears a stale stuck notice
   v.addEventListener('playing', () => { $('#playerLoading').style.display = 'none'; hideNotice(); $('#ctrlPlay').textContent = '❚❚'; P.stallStart = null; try { if (P.boostCtx && P.boostCtx.state === 'suspended') P.boostCtx.resume(); } catch (e) {} armAutoHide(); }); // v119: boost context resumes on the play gesture if it started suspended
-  v.addEventListener('pause', () => { $('#ctrlPlay').textContent = '▶'; showControls(); });
+  v.addEventListener('pause', () => { $('#ctrlPlay').textContent = '▶'; if (P.openAt && Date.now() - P.openAt < 2000) return; showControls(); }); // v206: a stale pause from resetVideoElement() during a re-open must not re-show the UI the player just opened hidden with
   v.addEventListener('error', () => {
     if (P.resetting) return; // v61: the src-less load() in resetVideoElement fires an async error event — not a failure
     if ($('#playerModal').hidden || !P.item) return;

@@ -255,6 +255,9 @@ a{color:var(--accent-2)}
 .detail-card{max-width:720px;padding:0;overflow-y:auto;overflow-x:hidden} /* v137 GLITCH FIX: was overflow:hidden, which overrode .modal-card's overflow:auto — the detail sheet could not scroll at all on a phone, so entering a series froze the page and the episode list (below the fold) was unreachable. Vertical scroll works now; horizontal stays clipped so the hero poster keeps its rounded corners. */
 .detail-hero{position:relative;aspect-ratio:16/8;background:linear-gradient(135deg,#1c1710,#000)}
 .detail-hero img{width:100%;height:100%;object-fit:cover}
+/* v206: big gold Play on the detail poster — Episode 1 (or resume). */
+.detail-hero-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:76px;height:76px;border-radius:50%;background:var(--gradient);color:var(--on-accent);font-size:30px;line-height:1;display:flex;align-items:center;justify-content:center;padding-left:7px;box-shadow:0 8px 28px rgba(0,0,0,.65),0 0 0 6px rgba(0,0,0,.25);border:2px solid rgba(255,255,255,.35)}
+.detail-hero-play:active{transform:translate(-50%,-50%) scale(.94)}
 .detail-body{padding:1.1rem 1.2rem 1.4rem}
 .detail-body h2{margin:0 0 .35rem;font-size:1.4rem}
 .detail-meta{color:var(--muted);font-size:.88rem;margin:0 0 .6rem}
