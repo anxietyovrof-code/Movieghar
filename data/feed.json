@@ -70644,241 +70644,700 @@
  {
   "addedDate": "2026-12-09",
   "country": "ভারত",
-  "description": "Goldmines Action Heroes-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
-  "genre": "Thriller",
-  "industry": "কন্নড়",
-  "kind": "movie",
-  "language": "হিন্দি ডাবড",
-  "name": "U Turn",
-  "poster": "https://i.ytimg.com/vi/dQX9uj6k9ik/maxresdefault.jpg",
-  "providerName": "Goldmines Action Heroes (Official)",
+  "description": "MX Player by Prime Video-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "episodes": [
+   {
+    "poster": "https://i.ytimg.com/vi/YF1sodshzpk/maxresdefault.jpg",
+    "title": "Episode 1",
+    "youtubeId": "YF1sodshzpk"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/Oki_-U1Ucv4/maxresdefault.jpg",
+    "title": "Episode 2",
+    "youtubeId": "Oki_-U1Ucv4"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/-CZPNNzkS_g/maxresdefault.jpg",
+    "title": "Episode 3",
+    "youtubeId": "-CZPNNzkS_g"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/U6UW8MScaiA/maxresdefault.jpg",
+    "title": "Episode 4",
+    "youtubeId": "U6UW8MScaiA"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/Kf6u7lFPVFQ/maxresdefault.jpg",
+    "title": "Episode 5",
+    "youtubeId": "Kf6u7lFPVFQ"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/oAmpl9RfWew/maxresdefault.jpg",
+    "title": "Episode 6",
+    "youtubeId": "oAmpl9RfWew"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/2wsCHS6bmvc/maxresdefault.jpg",
+    "title": "Episode 7",
+    "youtubeId": "2wsCHS6bmvc"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/Mnh53O__4rg/maxresdefault.jpg",
+    "title": "Episode 8",
+    "youtubeId": "Mnh53O__4rg"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/V3EPRxljdx0/maxresdefault.jpg",
+    "title": "Episode 9",
+    "youtubeId": "V3EPRxljdx0"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/OYzakWDTOM4/maxresdefault.jpg",
+    "title": "Episode 10",
+    "youtubeId": "OYzakWDTOM4"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/8Wub9Sg4h6E/maxresdefault.jpg",
+    "title": "Episode 11",
+    "youtubeId": "8Wub9Sg4h6E"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/cDc2FIBpGag/maxresdefault.jpg",
+    "title": "Episode 12",
+    "youtubeId": "cDc2FIBpGag"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/FgHCLNr9pRs/maxresdefault.jpg",
+    "title": "Episode 13",
+    "youtubeId": "FgHCLNr9pRs"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/vP1ZGtZM_Vw/maxresdefault.jpg",
+    "title": "Episode 14",
+    "youtubeId": "vP1ZGtZM_Vw"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/umS1O-YdZ2E/maxresdefault.jpg",
+    "title": "Episode 15",
+    "youtubeId": "umS1O-YdZ2E"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/Drxz5RV56uE/maxresdefault.jpg",
+    "title": "Episode 16",
+    "youtubeId": "Drxz5RV56uE"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/Wqjl9DifimI/maxresdefault.jpg",
+    "title": "Episode 17",
+    "youtubeId": "Wqjl9DifimI"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/4U8tU_CXKZk/maxresdefault.jpg",
+    "title": "Episode 18",
+    "youtubeId": "4U8tU_CXKZk"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/iTeNesS43wk/maxresdefault.jpg",
+    "title": "Episode 19",
+    "youtubeId": "iTeNesS43wk"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/twaOVhrENK0/maxresdefault.jpg",
+    "title": "Episode 20",
+    "youtubeId": "twaOVhrENK0"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/QKE-D8q7cZc/maxresdefault.jpg",
+    "title": "Episode 21",
+    "youtubeId": "QKE-D8q7cZc"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/difRRHBgmHg/maxresdefault.jpg",
+    "title": "Episode 22",
+    "youtubeId": "difRRHBgmHg"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/Gu2R_8Nx4tk/maxresdefault.jpg",
+    "title": "Episode 23",
+    "youtubeId": "Gu2R_8Nx4tk"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/jnkzniUHAPM/maxresdefault.jpg",
+    "title": "Episode 24",
+    "youtubeId": "jnkzniUHAPM"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/gzvnyvYqhBs/maxresdefault.jpg",
+    "title": "Episode 25",
+    "youtubeId": "gzvnyvYqhBs"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/X1j87x5OP2U/maxresdefault.jpg",
+    "title": "Episode 26",
+    "youtubeId": "X1j87x5OP2U"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/eqzTFvlrHnQ/maxresdefault.jpg",
+    "title": "Episode 27",
+    "youtubeId": "eqzTFvlrHnQ"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/ybTyIliaOdY/maxresdefault.jpg",
+    "title": "Episode 28",
+    "youtubeId": "ybTyIliaOdY"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/YoXoOFLQEg4/maxresdefault.jpg",
+    "title": "Episode 29",
+    "youtubeId": "YoXoOFLQEg4"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/TTVOsm9NXhA/maxresdefault.jpg",
+    "title": "Episode 30",
+    "youtubeId": "TTVOsm9NXhA"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/yQGwvKjdmko/maxresdefault.jpg",
+    "title": "Episode 31",
+    "youtubeId": "yQGwvKjdmko"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/SG5dmuJwSlQ/maxresdefault.jpg",
+    "title": "Episode 32",
+    "youtubeId": "SG5dmuJwSlQ"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/GlEhq5LXG2I/maxresdefault.jpg",
+    "title": "Episode 33",
+    "youtubeId": "GlEhq5LXG2I"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/JYdgp9tbq1Y/maxresdefault.jpg",
+    "title": "Episode 34",
+    "youtubeId": "JYdgp9tbq1Y"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/mj3B1ScZVZc/maxresdefault.jpg",
+    "title": "Episode 35",
+    "youtubeId": "mj3B1ScZVZc"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/28RSvIQVGkU/maxresdefault.jpg",
+    "title": "Episode 36",
+    "youtubeId": "28RSvIQVGkU"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/nykPE0s-LZE/maxresdefault.jpg",
+    "title": "Episode 37",
+    "youtubeId": "nykPE0s-LZE"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/GBx_McJRvB8/maxresdefault.jpg",
+    "title": "Episode 38",
+    "youtubeId": "GBx_McJRvB8"
+   }
+  ],
+  "genre": "Drama",
+  "industry": "বলিউড",
+  "kind": "series",
+  "language": "হিন্দি",
+  "name": "Battleground — Season 2",
+  "poster": "https://i.ytimg.com/vi/YF1sodshzpk/maxresdefault.jpg",
+  "providerName": "MX Player by Prime Video (Official)",
   "videoUrl": "",
-  "year": 2018,
-  "youtubeId": "dQX9uj6k9ik"
+  "year": 2025,
+  "youtubeId": "YF1sodshzpk"
  },
  {
   "addedDate": "2026-12-09",
-  "country": "বাংলাদেশ",
-  "description": "Bongo-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
-  "genre": "Telefilm",
-  "industry": "ঢালিউড",
-  "kind": "movie",
-  "language": "বাংলা",
-  "name": "Birds Eye",
-  "poster": "https://i.ytimg.com/vi/6XT5RrqJpTk/maxresdefault.jpg",
-  "providerName": "Bongo (Official)",
+  "country": "ভারত",
+  "description": "MX Player by Prime Video-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "episodes": [
+   {
+    "poster": "https://i.ytimg.com/vi/BuR72j61hzw/maxresdefault.jpg",
+    "title": "Episode 1",
+    "youtubeId": "BuR72j61hzw"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/_F8p2IU1_Kw/maxresdefault.jpg",
+    "title": "Episode 2",
+    "youtubeId": "_F8p2IU1_Kw"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/xfIXeW4ulps/maxresdefault.jpg",
+    "title": "Episode 3",
+    "youtubeId": "xfIXeW4ulps"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/77nCylPcAhc/maxresdefault.jpg",
+    "title": "Episode 4",
+    "youtubeId": "77nCylPcAhc"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/pMQ1b7nzUQY/maxresdefault.jpg",
+    "title": "Episode 5",
+    "youtubeId": "pMQ1b7nzUQY"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/hp_RPBwx3nk/maxresdefault.jpg",
+    "title": "Episode 6",
+    "youtubeId": "hp_RPBwx3nk"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/NEpw6KNpucQ/maxresdefault.jpg",
+    "title": "Episode 7",
+    "youtubeId": "NEpw6KNpucQ"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/FjyVyZL3DPo/maxresdefault.jpg",
+    "title": "Episode 8",
+    "youtubeId": "FjyVyZL3DPo"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/Ij0edzEtCQ0/maxresdefault.jpg",
+    "title": "Episode 9",
+    "youtubeId": "Ij0edzEtCQ0"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/9n831rW1N9Q/maxresdefault.jpg",
+    "title": "Episode 10",
+    "youtubeId": "9n831rW1N9Q"
+   }
+  ],
+  "genre": "Crime",
+  "industry": "বলিউড",
+  "kind": "series",
+  "language": "হিন্দি",
+  "name": "Crimes Aaj Kal — Season 1",
+  "poster": "https://i.ytimg.com/vi/BuR72j61hzw/maxresdefault.jpg",
+  "providerName": "MX Player by Prime Video (Official)",
+  "videoUrl": "",
+  "year": 2023,
+  "youtubeId": "BuR72j61hzw"
+ },
+ {
+  "addedDate": "2026-12-09",
+  "country": "ভারত",
+  "description": "MX Player by Prime Video-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "episodes": [
+   {
+    "poster": "https://i.ytimg.com/vi/aRCFGAMzdVI/maxresdefault.jpg",
+    "title": "Episode 1",
+    "youtubeId": "aRCFGAMzdVI"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/5PBPWUD4mFI/maxresdefault.jpg",
+    "title": "Episode 2",
+    "youtubeId": "5PBPWUD4mFI"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/Yb669lKBe6k/maxresdefault.jpg",
+    "title": "Episode 3",
+    "youtubeId": "Yb669lKBe6k"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/mzReU3lANNw/maxresdefault.jpg",
+    "title": "Episode 4",
+    "youtubeId": "mzReU3lANNw"
+   }
+  ],
+  "genre": "Crime",
+  "industry": "বলিউড",
+  "kind": "series",
+  "language": "হিন্দি",
+  "name": "Crimes Aaj Kal — Season 2",
+  "poster": "https://i.ytimg.com/vi/aRCFGAMzdVI/maxresdefault.jpg",
+  "providerName": "MX Player by Prime Video (Official)",
+  "videoUrl": "",
+  "year": 2023,
+  "youtubeId": "aRCFGAMzdVI"
+ },
+ {
+  "addedDate": "2026-12-09",
+  "country": "ভারত",
+  "description": "MX Player by Prime Video-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "episodes": [
+   {
+    "poster": "https://i.ytimg.com/vi/vxHZPlKRidE/maxresdefault.jpg",
+    "title": "Episode 1",
+    "youtubeId": "vxHZPlKRidE"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/iPqVSxXH9jA/maxresdefault.jpg",
+    "title": "Episode 2",
+    "youtubeId": "iPqVSxXH9jA"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/4m--pVKxQ4I/maxresdefault.jpg",
+    "title": "Episode 3",
+    "youtubeId": "4m--pVKxQ4I"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/a-_8QgdDfFI/maxresdefault.jpg",
+    "title": "Episode 4",
+    "youtubeId": "a-_8QgdDfFI"
+   }
+  ],
+  "genre": "Crime",
+  "industry": "বলিউড",
+  "kind": "series",
+  "language": "হিন্দি",
+  "name": "Crimes Aaj Kal — Season 3",
+  "poster": "https://i.ytimg.com/vi/vxHZPlKRidE/maxresdefault.jpg",
+  "providerName": "MX Player by Prime Video (Official)",
+  "videoUrl": "",
+  "year": 2023,
+  "youtubeId": "vxHZPlKRidE"
+ },
+ {
+  "addedDate": "2026-12-09",
+  "country": "ভারত",
+  "description": "MX Player by Prime Video-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "episodes": [
+   {
+    "poster": "https://i.ytimg.com/vi/ZckRXw5VT8A/maxresdefault.jpg",
+    "title": "Episode 1",
+    "youtubeId": "ZckRXw5VT8A"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/HRCFJdPRpZU/maxresdefault.jpg",
+    "title": "Episode 2",
+    "youtubeId": "HRCFJdPRpZU"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/igEBpwnBpOw/maxresdefault.jpg",
+    "title": "Episode 3",
+    "youtubeId": "igEBpwnBpOw"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/j77P1FkB5U8/maxresdefault.jpg",
+    "title": "Episode 4",
+    "youtubeId": "j77P1FkB5U8"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/YIxdKcipwpk/maxresdefault.jpg",
+    "title": "Episode 5",
+    "youtubeId": "YIxdKcipwpk"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/pEtLkerNCBE/maxresdefault.jpg",
+    "title": "Episode 6",
+    "youtubeId": "pEtLkerNCBE"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/3j8tUxj9BFQ/maxresdefault.jpg",
+    "title": "Episode 7",
+    "youtubeId": "3j8tUxj9BFQ"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/01VMDfbMcVA/maxresdefault.jpg",
+    "title": "Episode 8",
+    "youtubeId": "01VMDfbMcVA"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/6Pm0C5K0HEI/maxresdefault.jpg",
+    "title": "Episode 9",
+    "youtubeId": "6Pm0C5K0HEI"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/pifAtoQ6QRQ/maxresdefault.jpg",
+    "title": "Episode 10",
+    "youtubeId": "pifAtoQ6QRQ"
+   }
+  ],
+  "genre": "Romance",
+  "industry": "বলিউড",
+  "kind": "series",
+  "language": "হিন্দি",
+  "name": "Kill Dill – The Heartbreak Club",
+  "poster": "https://i.ytimg.com/vi/ZckRXw5VT8A/maxresdefault.jpg",
+  "providerName": "MX Player by Prime Video (Official)",
+  "videoUrl": "",
+  "year": 2025,
+  "youtubeId": "ZckRXw5VT8A"
+ },
+ {
+  "addedDate": "2026-12-09",
+  "country": "ভারত",
+  "description": "MX Player by Prime Video-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "episodes": [
+   {
+    "poster": "https://i.ytimg.com/vi/txl2kFd2xrQ/maxresdefault.jpg",
+    "title": "Episode 1",
+    "youtubeId": "txl2kFd2xrQ"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/TsaD51Fxaoo/maxresdefault.jpg",
+    "title": "Episode 2",
+    "youtubeId": "TsaD51Fxaoo"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/ixvC9oXUQ2Q/maxresdefault.jpg",
+    "title": "Episode 3",
+    "youtubeId": "ixvC9oXUQ2Q"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/BnP2tzbvEMc/maxresdefault.jpg",
+    "title": "Episode 4",
+    "youtubeId": "BnP2tzbvEMc"
+   }
+  ],
+  "genre": "Romance",
+  "industry": "বলিউড",
+  "kind": "series",
+  "language": "হিন্দি",
+  "name": "Love Adhura",
+  "poster": "https://i.ytimg.com/vi/txl2kFd2xrQ/maxresdefault.jpg",
+  "providerName": "MX Player by Prime Video (Official)",
+  "videoUrl": "",
+  "year": 2024,
+  "youtubeId": "txl2kFd2xrQ"
+ },
+ {
+  "addedDate": "2026-12-09",
+  "country": "ভারত",
+  "description": "MX Player by Prime Video-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "episodes": [
+   {
+    "poster": "https://i.ytimg.com/vi/vJy3_K1qlJE/maxresdefault.jpg",
+    "title": "Episode 1",
+    "youtubeId": "vJy3_K1qlJE"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/5ffU3Ermnes/maxresdefault.jpg",
+    "title": "Episode 2",
+    "youtubeId": "5ffU3Ermnes"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/ADL_NFfsh1I/maxresdefault.jpg",
+    "title": "Episode 3",
+    "youtubeId": "ADL_NFfsh1I"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/SsuuHk3lV8s/maxresdefault.jpg",
+    "title": "Episode 4",
+    "youtubeId": "SsuuHk3lV8s"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/q4MlKhKcKFM/maxresdefault.jpg",
+    "title": "Episode 5",
+    "youtubeId": "q4MlKhKcKFM"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/Vqh_QFxQRX4/maxresdefault.jpg",
+    "title": "Episode 6",
+    "youtubeId": "Vqh_QFxQRX4"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/IMMZApSS2xU/maxresdefault.jpg",
+    "title": "Episode 7",
+    "youtubeId": "IMMZApSS2xU"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/V4k986WjPYI/maxresdefault.jpg",
+    "title": "Episode 8",
+    "youtubeId": "V4k986WjPYI"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/7YR-pVUuXOQ/maxresdefault.jpg",
+    "title": "Episode 9",
+    "youtubeId": "7YR-pVUuXOQ"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/hmEfu4bRb0Q/maxresdefault.jpg",
+    "title": "Episode 10",
+    "youtubeId": "hmEfu4bRb0Q"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/NIoOiKK9cNU/maxresdefault.jpg",
+    "title": "Episode 11",
+    "youtubeId": "NIoOiKK9cNU"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/3I8_5E85Kro/maxresdefault.jpg",
+    "title": "Episode 12",
+    "youtubeId": "3I8_5E85Kro"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/W0Qk1Y0bpSk/maxresdefault.jpg",
+    "title": "Episode 13",
+    "youtubeId": "W0Qk1Y0bpSk"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/OrMmAP4kPxs/maxresdefault.jpg",
+    "title": "Episode 14",
+    "youtubeId": "OrMmAP4kPxs"
+   }
+  ],
+  "genre": "Romance",
+  "industry": "বলিউড",
+  "kind": "series",
+  "language": "হিন্দি",
+  "name": "Love Unpacked",
+  "poster": "https://i.ytimg.com/vi/vJy3_K1qlJE/maxresdefault.jpg",
+  "providerName": "MX Player by Prime Video (Official)",
+  "videoUrl": "",
+  "year": 2026,
+  "youtubeId": "vJy3_K1qlJE",
+  "vertical": true
+ },
+ {
+  "addedDate": "2026-12-09",
+  "country": "ভারত",
+  "description": "MX Player by Prime Video-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "episodes": [
+   {
+    "poster": "https://i.ytimg.com/vi/ixozEX53Da0/maxresdefault.jpg",
+    "title": "Episode 1",
+    "youtubeId": "ixozEX53Da0"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/aJkoa5PyryQ/maxresdefault.jpg",
+    "title": "Episode 2",
+    "youtubeId": "aJkoa5PyryQ"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/NN42z8Dpol0/maxresdefault.jpg",
+    "title": "Episode 3",
+    "youtubeId": "NN42z8Dpol0"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/_yEKNI6yqCE/maxresdefault.jpg",
+    "title": "Episode 4",
+    "youtubeId": "_yEKNI6yqCE"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/gpSC9P1GdxU/maxresdefault.jpg",
+    "title": "Episode 5",
+    "youtubeId": "gpSC9P1GdxU"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/o6FMnT8AFzk/maxresdefault.jpg",
+    "title": "Episode 6",
+    "youtubeId": "o6FMnT8AFzk"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/c2pbnUYzUC0/maxresdefault.jpg",
+    "title": "Episode 7",
+    "youtubeId": "c2pbnUYzUC0"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/60AdCDZtbVc/maxresdefault.jpg",
+    "title": "Episode 8",
+    "youtubeId": "60AdCDZtbVc"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/o7RgA6jcdxI/maxresdefault.jpg",
+    "title": "Episode 9",
+    "youtubeId": "o7RgA6jcdxI"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/4KwwyYeNe8U/maxresdefault.jpg",
+    "title": "Episode 10",
+    "youtubeId": "4KwwyYeNe8U"
+   }
+  ],
+  "genre": "Comedy",
+  "industry": "বলিউড",
+  "kind": "series",
+  "language": "হিন্দি",
+  "name": "Pati Patni Aur Woh (Web Series)",
+  "poster": "https://i.ytimg.com/vi/ixozEX53Da0/maxresdefault.jpg",
+  "providerName": "MX Player by Prime Video (Official)",
   "videoUrl": "",
   "year": 2020,
-  "youtubeId": "6XT5RrqJpTk"
+  "youtubeId": "ixozEX53Da0"
  },
  {
   "addedDate": "2026-12-09",
-  "country": "যুক্তরাষ্ট্র",
-  "description": "Popcornflix-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
-  "genre": "Comedy",
-  "industry": "",
-  "kind": "movie",
-  "language": "ইংরেজি",
-  "name": "A Birder's Guide to Everything",
-  "poster": "https://i.ytimg.com/vi/bopJV_Xk_Ls/maxresdefault.jpg",
-  "providerName": "Popcornflix (Official)",
-  "videoUrl": "",
-  "year": 2013,
-  "youtubeId": "bopJV_Xk_Ls"
- },
- {
-  "addedDate": "2026-12-09",
-  "country": "ফিনল্যান্ড",
-  "description": "Popcornflix-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
-  "genre": "Action",
-  "industry": "",
-  "kind": "movie",
-  "language": "ইংরেজি",
-  "name": "Rendel: Dark Vengeance",
-  "poster": "https://i.ytimg.com/vi/ra0vF8YSvps/maxresdefault.jpg",
-  "providerName": "Popcornflix (Official)",
-  "videoUrl": "",
-  "year": 2017,
-  "youtubeId": "ra0vF8YSvps"
- },
- {
-  "addedDate": "2026-12-09",
-  "country": "যুক্তরাষ্ট্র",
-  "description": "Popcornflix-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
-  "genre": "Action",
-  "industry": "",
-  "kind": "movie",
-  "language": "ইংরেজি",
-  "name": "Halo 4: Forward Unto Dawn",
-  "poster": "https://i.ytimg.com/vi/eXPFCTYqCag/maxresdefault.jpg",
-  "providerName": "Popcornflix (Official)",
-  "videoUrl": "",
-  "year": 2012,
-  "youtubeId": "eXPFCTYqCag"
- },
- {
-  "addedDate": "2026-12-09",
-  "country": "যুক্তরাজ্য",
-  "description": "Popcornflix-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
-  "genre": "Horror",
-  "industry": "",
-  "kind": "movie",
-  "language": "ইংরেজি",
-  "name": "Lair",
-  "poster": "https://i.ytimg.com/vi/_9uzCpsANQs/sddefault.jpg",
-  "providerName": "Popcornflix (Official)",
-  "videoUrl": "",
-  "year": 2021,
-  "youtubeId": "_9uzCpsANQs"
- },
- {
-  "addedDate": "2026-12-09",
-  "country": "যুক্তরাষ্ট্র",
-  "description": "Popcornflix-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
-  "genre": "Horror",
-  "industry": "",
-  "kind": "movie",
-  "language": "ইংরেজি",
-  "name": "Preservation",
-  "poster": "https://i.ytimg.com/vi/QRqB4T28fuU/sddefault.jpg",
-  "providerName": "Popcornflix (Official)",
-  "videoUrl": "",
-  "year": 2014,
-  "youtubeId": "QRqB4T28fuU"
- },
- {
-  "addedDate": "2026-12-09",
-  "country": "যুক্তরাষ্ট্র",
-  "description": "Maverick Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
-  "genre": "Thriller",
-  "industry": "",
-  "kind": "movie",
-  "language": "ইংরেজি",
-  "name": "False Profits",
-  "poster": "https://i.ytimg.com/vi/ux_qLt4mpZs/maxresdefault.jpg",
-  "providerName": "Maverick Movies (Official)",
-  "videoUrl": "",
-  "year": 2025,
-  "youtubeId": "ux_qLt4mpZs"
- },
- {
-  "addedDate": "2026-12-09",
-  "country": "যুক্তরাষ্ট্র",
-  "description": "Maverick Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "country": "ভারত",
+  "description": "MX Player by Prime Video-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "episodes": [
+   {
+    "poster": "https://i.ytimg.com/vi/mM6WH6Xrt4I/maxresdefault.jpg",
+    "title": "Episode 1",
+    "youtubeId": "mM6WH6Xrt4I"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/jJ8iHoKUet4/maxresdefault.jpg",
+    "title": "Episode 2",
+    "youtubeId": "jJ8iHoKUet4"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/yg2s2wc6IT8/maxresdefault.jpg",
+    "title": "Episode 3",
+    "youtubeId": "yg2s2wc6IT8"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/sG7Yynl6weI/maxresdefault.jpg",
+    "title": "Episode 4",
+    "youtubeId": "sG7Yynl6weI"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/kqzNshuaQUs/maxresdefault.jpg",
+    "title": "Episode 5",
+    "youtubeId": "kqzNshuaQUs"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/tLLS6HMebt0/maxresdefault.jpg",
+    "title": "Episode 6",
+    "youtubeId": "tLLS6HMebt0"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/ky_fwf4oqxM/maxresdefault.jpg",
+    "title": "Episode 7",
+    "youtubeId": "ky_fwf4oqxM"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/YFCsBr9qp-M/maxresdefault.jpg",
+    "title": "Episode 8",
+    "youtubeId": "YFCsBr9qp-M"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/zTNUXbCuXRQ/maxresdefault.jpg",
+    "title": "Episode 9",
+    "youtubeId": "zTNUXbCuXRQ"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/5nlS5kyOwqA/maxresdefault.jpg",
+    "title": "Episode 10",
+    "youtubeId": "5nlS5kyOwqA"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/9kbH1sdqs5s/maxresdefault.jpg",
+    "title": "Episode 11",
+    "youtubeId": "9kbH1sdqs5s"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/la-rfQfV7gY/maxresdefault.jpg",
+    "title": "Episode 12",
+    "youtubeId": "la-rfQfV7gY"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/Emz5X35UVfQ/maxresdefault.jpg",
+    "title": "Episode 13",
+    "youtubeId": "Emz5X35UVfQ"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/bjgMo5l_590/maxresdefault.jpg",
+    "title": "Episode 14",
+    "youtubeId": "bjgMo5l_590"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/P5mq-kHprjk/maxresdefault.jpg",
+    "title": "Episode 15",
+    "youtubeId": "P5mq-kHprjk"
+   }
+  ],
   "genre": "Romance",
-  "industry": "",
-  "kind": "movie",
-  "language": "ইংরেজি",
-  "name": "Sneaky Links",
-  "poster": "https://i.ytimg.com/vi/JBftttlaE_0/maxresdefault.jpg",
-  "providerName": "Maverick Movies (Official)",
+  "industry": "বলিউড",
+  "kind": "series",
+  "language": "হিন্দি",
+  "name": "Tujhpe Main Fida",
+  "poster": "https://i.ytimg.com/vi/mM6WH6Xrt4I/maxresdefault.jpg",
+  "providerName": "MX Player by Prime Video (Official)",
   "videoUrl": "",
-  "year": 2023,
-  "youtubeId": "JBftttlaE_0"
- },
- {
-  "addedDate": "2026-12-09",
-  "country": "যুক্তরাষ্ট্র",
-  "description": "Maverick Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
-  "genre": "Drama",
-  "industry": "",
-  "kind": "movie",
-  "language": "ইংরেজি",
-  "name": "Through Sickness and Hell",
-  "poster": "https://i.ytimg.com/vi/Cyb1Bdvll4A/maxresdefault.jpg",
-  "providerName": "Maverick Movies (Official)",
-  "videoUrl": "",
-  "year": 2025,
-  "youtubeId": "Cyb1Bdvll4A"
- },
- {
-  "addedDate": "2026-12-09",
-  "country": "যুক্তরাষ্ট্র",
-  "description": "Maverick Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
-  "genre": "Crime",
-  "industry": "",
-  "kind": "movie",
-  "language": "ইংরেজি",
-  "name": "Born Again Baddie",
-  "poster": "https://i.ytimg.com/vi/pB8yV4fevkg/maxresdefault.jpg",
-  "providerName": "Maverick Movies (Official)",
-  "videoUrl": "",
-  "year": 2025,
-  "youtubeId": "pB8yV4fevkg"
- },
- {
-  "addedDate": "2026-12-09",
-  "country": "যুক্তরাষ্ট্র",
-  "description": "Maverick Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
-  "genre": "Drama",
-  "industry": "",
-  "kind": "movie",
-  "language": "ইংরেজি",
-  "name": "Love Beat the Hell Out of Me",
-  "poster": "https://i.ytimg.com/vi/6QVrnMBshIU/maxresdefault.jpg",
-  "providerName": "Maverick Movies (Official)",
-  "videoUrl": "",
-  "year": 2023,
-  "youtubeId": "6QVrnMBshIU"
- },
- {
-  "addedDate": "2026-12-09",
-  "country": "যুক্তরাষ্ট্র",
-  "description": "Maverick Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
-  "genre": "Romance",
-  "industry": "",
-  "kind": "movie",
-  "language": "ইংরেজি",
-  "name": "His Masterpiece",
-  "poster": "https://i.ytimg.com/vi/a1DRySTLliQ/maxresdefault.jpg",
-  "providerName": "Maverick Movies (Official)",
-  "videoUrl": "",
-  "year": 2025,
-  "youtubeId": "a1DRySTLliQ"
- },
- {
-  "addedDate": "2026-12-09",
-  "country": "যুক্তরাষ্ট্র",
-  "description": "Maverick Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
-  "genre": "Drama",
-  "industry": "",
-  "kind": "movie",
-  "language": "ইংরেজি",
-  "name": "Broken Buckets",
-  "poster": "https://i.ytimg.com/vi/-CLoreO-S7M/maxresdefault.jpg",
-  "providerName": "Maverick Movies (Official)",
-  "videoUrl": "",
-  "year": 2025,
-  "youtubeId": "-CLoreO-S7M"
- },
- {
-  "addedDate": "2026-12-09",
-  "country": "যুক্তরাষ্ট্র",
-  "description": "Maverick Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
-  "genre": "Comedy",
-  "industry": "",
-  "kind": "movie",
-  "language": "ইংরেজি",
-  "name": "Thanksgiving Roast 2",
-  "poster": "https://i.ytimg.com/vi/Xx5-y6RbRS8/maxresdefault.jpg",
-  "providerName": "Maverick Movies (Official)",
-  "videoUrl": "",
-  "year": 2023,
-  "youtubeId": "Xx5-y6RbRS8"
- },
- {
-  "addedDate": "2026-12-09",
-  "country": "",
-  "description": "Internet Archive-এর ফ্রি CC লাইসেন্স সিনেমা — সরাসরি প্লেয়ারেই চলবে।",
-  "genre": "Horror",
-  "industry": "",
-  "kind": "movie",
-  "language": "ইংরেজি",
-  "name": "Decay",
-  "poster": "https://archive.org/services/img/Decay2012-TheLhcZombieFilmfullFilm",
-  "providerName": "Internet Archive",
-  "videoUrl": "https://archive.org/download/Decay2012-TheLhcZombieFilmfullFilm/Decay_2012_720p.mp4",
-  "year": 2012,
-  "youtubeId": ""
+  "year": 2024,
+  "youtubeId": "mM6WH6Xrt4I"
  }
 ]
