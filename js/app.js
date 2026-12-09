@@ -2162,7 +2162,16 @@ const LIVE_CHANNELS = [
   // v168: verified live re-appeared 2026-12-08 13:00 sweep — c8R6Ca9WJl4:
   // oEmbed "24 News HD", isLiveNow:true, play OK, embedding allowed,
   // 720p, unbroken since 2026-12-08T02:23:22Z, channelId matches.
-  { name: '24 News HD', nameBn: '২৪ নিউজ এইচডি', cat: 'pk', youtubeId: 'c8R6Ca9WJl4', liveChannel: 'UCcmpeVbSSQlZRvHfdC-CRwg' },
+  // v193: stored ID c8R6Ca9WJl4 DEAD 2026-12-09 02:30 sweep (oEmbed 403
+  // twice on retry; /live top rotated); replaced with current live
+  // kJu2ntJ9lLI — oEmbed "24 News HD", watch page isLiveContent:true,
+  // started 2026-12-08T13:47:14Z, embedding allowed.
+  // v193 refresh 2026-12-09 08:15 sweep: kJu2ntJ9lLI ENDED before the push
+  // landed (watch page: isLive:false, 940s recording, absent from /live);
+  // replaced with current live VyL7qhLoWXw — oEmbed "24 News HD",
+  // watch page isLiveContent:true, started 2026-12-09T02:14:28Z,
+  // channelId UCcmpeVbSSQlZRvHfdC-CRwg, embedding allowed.
+  { name: '24 News HD', nameBn: '২৪ নিউজ এইচডি', cat: 'pk', youtubeId: 'VyL7qhLoWXw', liveChannel: 'UCcmpeVbSSQlZRvHfdC-CRwg' },
   // v161: ID refreshed 2026-12-08 11:30 sweep — old r17QuTy4mtk ended
   // 2026-12-07T13:27:44Z (watch page: UNPLAYABLE, recording not available);
   // new MXtH9SWJ4mA verified: oEmbed author "Neo News", isLiveNow:true,
