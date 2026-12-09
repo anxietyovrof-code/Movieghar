@@ -1333,7 +1333,11 @@ const LIVE_CHANNELS = [
   // OK, started 2026-12-07T09:00:04Z, max 1080p, embedding allowed,
   // title "NEWS24 সরাসরি সম্প্রচার | ... | 24/7 নিউজ স্ট্রিমিং".
   { name: 'News24', nameBn: 'নিউজ ২৪', cat: 'bd', youtubeId: 'l5jkgXKKFns', liveChannel: 'UCb2O5Uo4a26CdTE7_2QA-jA' },
-  { name: 'Channel i', nameBn: 'চ্যানেল আই', cat: 'bd', youtubeId: 'XaFxLJiBpP8', liveChannel: 'UCA9CI-VL_LzlIROr2_n4iqA' },
+  // v199: ID refreshed 2026-12-09 17:30 sweep — old XaFxLJiBpP8 ended
+  // 2026-12-08T18:03:16Z; new Ghyn1vqk2oo verified: /live top + oEmbed +
+  // watch-page isLiveNow:true, channelId matches, started
+  // 2026-12-07T09:33:29Z, "চ্যানেল আই নিউজ ভিউজ | LIVE STREAMING".
+  { name: 'Channel i', nameBn: 'চ্যানেল আই', cat: 'bd', youtubeId: 'Ghyn1vqk2oo', liveChannel: 'UCA9CI-VL_LzlIROr2_n4iqA' },
   // v42: ID refreshed 2026-12-05 16:19 sweep — old zNYRUVQSNCs dead since
   // 2026-11-27 ("This live stream recording is not available"); new
   // tA5zFy1KJJU verified: oEmbed author "Desh TV LIVE", isLive:true,
@@ -1383,7 +1387,11 @@ const LIVE_CHANNELS = [
   // verified: /live top (count 21) + oEmbed 200 (author/title blank —
   // known quirk) + watch-page isLive:true / isLiveContent:true,
   // channelId matches, "শেষ বিকেলের গল্প | প্রিমিয়ার শো সরাসরি সম্প্রচার".
-  { name: 'Gazi TV (GTV)', nameBn: 'গাজী টিভি', cat: 'bd', youtubeId: 'MXW4bP2085s', liveChannel: 'UCjIi0uZg4h5Ar8gvLDTrGwA' },
+  // v199: ID refreshed 2026-12-09 17:30 sweep — old MXW4bP2085s ended
+  // (premiere show); new 9cNj1n3gnVw verified: /live top + oEmbed +
+  // watch-page isLiveNow:true, channelId matches, started
+  // 2026-12-09T11:30:44Z, "জিটিভির সংবাদ সারাদেশ, ০৯ ডিসেম্বর ২০২৬".
+  { name: 'Gazi TV (GTV)', nameBn: 'গাজী টিভি', cat: 'bd', youtubeId: '9cNj1n3gnVw', liveChannel: 'UCjIi0uZg4h5Ar8gvLDTrGwA' },
   { name: 'EKHON TV', nameBn: 'এখন টিভি', cat: 'bd', youtubeId: 'VfTpNyBbvEQ', liveChannel: 'UCWVqdPTigfQ-cSNwG7O9MeA' },
   { name: 'NTV', nameBn: 'এনটিভি', cat: 'bd', youtubeId: 'bzkwxuW8Z4k', liveChannel: 'UC0V3IJCnr6ZNjB9t_GLhFFA' },
   { name: 'RTV', nameBn: 'আরটিভি', cat: 'bd', youtubeId: 'QPznOv9g7fM', liveChannel: 'UCR0hSGudjeZfnGL3uodU9Sw' },
@@ -1571,7 +1579,12 @@ const LIVE_CHANNELS = [
   // now serve a bot-check variant (playerResponse LOGIN_REQUIRED), so
   // liveness was verified via the rendered watching-now block, not
   // isLiveNow markers; quality labels unreadable on this variant.
-  { name: 'My TV', nameBn: 'মাই টিভি', cat: 'bd', youtubeId: 'Hq2pj1quTpk', liveChannel: 'UC9zgYOQB6zkleAQjW53DLeQ' },
+  // v199: My TV -> channel-embed 2026-12-09 17:30 sweep — stored
+  // Hq2pj1quTpk ENDED 2026-12-08T15:27:03Z; /live top tCYwL7c1efw ALSO
+  // ended 2026-12-09T09:13:08Z — no verified live right now, so
+  // channel-embed (follows /live automatically when My TV goes live
+  // again, same as BTV / SA TV). Re-add a stored ID when a live verifies.
+  { name: 'My TV', nameBn: 'মাই টিভি', cat: 'bd', liveChannel: 'UC9zgYOQB6zkleAQjW53DLeQ' },
   // v85: ID refreshed 2026-12-06 20:00 sweep — old lk7hc_WSKNI rotated
   // out; new 6yC3Kqxy6qc verified: oEmbed author "Asian Television",
   // isLiveNow:true, play OK, started 2026-12-06T13:59:55Z, max 480p,
@@ -1814,7 +1827,11 @@ const LIVE_CHANNELS = [
   // max 1080p, embedding allowed, channelId matches, "LIVE: NBC News
   // NOW - Dec. 8". NBC rotates the live ID ~daily, so the
   // channel-embed always serves the current live.
-  { name: 'NBC News NOW', nameBn: 'এনবিসি নিউজ নাউ', cat: 'intl', youtubeId: 'eH6alBeXhEc', liveChannel: 'UCeY0bbntWzzVIaj2z3QigXg' },
+  // v199: ID refreshed 2026-12-09 17:30 sweep — old eH6alBeXhEc ended
+  // 2026-12-08T22:59:54Z (daily stream); new 4badlWVugoY verified: /live
+  // top + watch-page isLiveNow:true, channelId matches, started
+  // 2026-12-08T22:59:12Z, "LIVE: NBC News NOW".
+  { name: 'NBC News NOW', nameBn: 'এনবিসি নিউজ নাউ', cat: 'intl', youtubeId: '4badlWVugoY', liveChannel: 'UCeY0bbntWzzVIaj2z3QigXg' },
   // v53: CBC News + Fox Weather + CBS News 24/7 — verified 2026-12-05
   // 22:00 sweep (re-verified from 21:45 queue): CBC oEmbed "CBC News",
   // isLiveNow:true, 1080p, unbroken since 2025-04-10; Fox Weather
@@ -1833,7 +1850,12 @@ const LIVE_CHANNELS = [
   // "CBS News", isLiveNow:true, play OK, started 2026-12-08T12:00:39Z,
   // max 480p (official stream quality), embedding allowed, channelId
   // matches, "LIVE: Breaking News and Top Stories on CBS News 24/7".
-  { name: 'CBS News 24/7', nameBn: 'সিবিএস নিউজ ২৪/৭', cat: 'intl', youtubeId: 'ep_R2F9KSvg', liveChannel: 'UC8p1vwvWtl6T73JiExfWs1g' },
+  // v199: ID refreshed 2026-12-09 17:30 sweep — old ep_R2F9KSvg ended
+  // 2026-12-08T23:59:56Z (daily stream); new cKcPzUlBzvw verified: /live
+  // top + watch-page isLiveNow:true, channelId matches, started
+  // 2026-12-08T23:59:51Z, "LIVE: Breaking News and Top Stories on CBS
+  // News 24/7".
+  { name: 'CBS News 24/7', nameBn: 'সিবিএস নিউজ ২৪/৭', cat: 'intl', youtubeId: 'cKcPzUlBzvw', liveChannel: 'UC8p1vwvWtl6T73JiExfWs1g' },
   // v56: GB News — verified 2026-12-05 22:15 queue, re-verified 22:30
   // sweep: oEmbed author "GBNews", isLiveNow:true, embedding allowed,
   // title "GB News: Watch GB News LIVE and FREE 24/7", one unbroken
@@ -1896,7 +1918,12 @@ const LIVE_CHANNELS = [
   // v30: Al Arabiya English — verified 2026-12-03: oEmbed author
   // "Al Arabiya English", isLive:true, no end, max 1080p. v32 converted
   // it to a channel-embed.
-  { name: 'Al Arabiya English', nameBn: 'আল আরাবিয়া ইংলিশ', cat: 'intl', youtubeId: 'myaZvuxuNV4', liveChannel: 'UCIZJ9a6P_nxCFJTmL0gh_IQ' },
+  // v199: Al Arabiya English -> channel-embed 2026-12-09 17:30 sweep —
+  // stored myaZvuxuNV4 ENDED 2026-12-03T22:11:17Z; /live top OUggQLoZ21o
+  // ALSO ended 2026-12-08T22:04:19Z — no verified live right now, so
+  // channel-embed (follows /live automatically when it goes live again).
+  // Re-add a stored ID when a live verifies.
+  { name: 'Al Arabiya English', nameBn: 'আল আরাবিয়া ইংলিশ', cat: 'intl', liveChannel: 'UCIZJ9a6P_nxCFJTmL0gh_IQ' },
   // v43: ID refreshed 2026-12-05 17:19 sweep — old FQv0XKowp7E dead
   // ("This live stream recording is not available"); new zfKtf_dFhIE
   // verified: oEmbed author "India Today", isLive:true, play OK,
@@ -1955,7 +1982,12 @@ const LIVE_CHANNELS = [
   // watch-page "298 watching now" / isLive:true, channelId
   // UCZFMm1mMw0F81Z37aaEzTUA matches, "WATCH LIVE: Saints Clash With
   // Police As Akhilesh Yadav Reaches Hanumangarhi | Dimple Yadav".
-  { name: 'NDTV 24x7', nameBn: 'এনডিটিভি ২৪x৭', cat: 'in', youtubeId: '4WrsK8_CBrg', liveChannel: 'UCZFMm1mMw0F81Z37aaEzTUA' },
+  // v199: ID refreshed 2026-12-09 17:30 sweep — old 4WrsK8_CBrg ended
+  // 2026-12-08T15:16:39Z; new zVQyjBOtOEM verified: /live top + oEmbed +
+  // watch-page isLiveNow:true, channelId matches, started
+  // 2026-12-09T11:17:01Z, "LIVE: EAM S Jaishankar Addresses Second
+  // Aravalli Summit at JNU".
+  { name: 'NDTV 24x7', nameBn: 'এনডিটিভি ২৪x৭', cat: 'in', youtubeId: 'zVQyjBOtOEM', liveChannel: 'UCZFMm1mMw0F81Z37aaEzTUA' },
   // v62: ID refreshed 2026-12-06 12:15 sweep — old N8Rw749J99Y ended
   // 2026-12-04T03:40Z; new giTvfpbaWm8 verified: oEmbed author
   // "Republic World", isLive:true, play OK, started 2026-12-06T05:22:45Z,
@@ -1998,7 +2030,11 @@ const LIVE_CHANNELS = [
   // new wTYBcV2a88M verified: /live top + oEmbed author "ABP NEWS" +
   // watch page isLiveNow:true / isLiveContent:true, play OK, started
   // 2026-12-08T08:50:32Z, max 720p, embedding allowed.
-  { name: 'ABP News', nameBn: 'এবিপি নিউজ', cat: 'in', youtubeId: 'wTYBcV2a88M', liveChannel: 'UCRWFSbif-RFENbBrSiez1DA' },
+  // v199: ID refreshed 2026-12-09 17:30 sweep — old wTYBcV2a88M ended
+  // 2026-12-08T22:33:47Z; new B7F61lZ6dqY verified: /live top + oEmbed +
+  // watch-page isLiveNow:true, channelId matches, started
+  // 2026-12-09T11:21:16Z, "Chitra Tripathi LIVE".
+  { name: 'ABP News', nameBn: 'এবিপি নিউজ', cat: 'in', youtubeId: 'B7F61lZ6dqY', liveChannel: 'UCRWFSbif-RFENbBrSiez1DA' },
   // v39: +4 Indian 24/7 news channels (verified 2026-12-05 00:19 sweep:
   // oEmbed official author + isLive:true + play OK + embedding allowed).
   // DD News: one unbroken run since 2026-04-17, "24x7 News Channel",
@@ -2202,7 +2238,12 @@ const LIVE_CHANNELS = [
   // oEmbed author "Neo News Live" + watch page play OK, startTimestamp
   // 2026-12-08T11:08:46Z, LIVE badges, max 720p, channelId matches,
   // same title "NEO NEWS LIVE | Latest Pakistan News 24/7".
-  { name: 'Neo News', nameBn: 'নিও নিউজ', cat: 'pk', youtubeId: 'T4N5IKnvAbo', liveChannel: 'UCVFRuO5SJ45-pu8PMLKzS2Q' },
+  // v199: ID refreshed 2026-12-09 17:30 sweep — old T4N5IKnvAbo ended
+  // 2026-12-08T11:20:08Z (12-min bulletin); new RjEyVoh01gA verified:
+  // /live top + oEmbed + watch-page isLiveNow:true, channelId matches,
+  // started 2026-12-09T04:52:37Z, "NEO NEWS LIVE | Latest Pakistan News
+  // 24/7".
+  { name: 'Neo News', nameBn: 'নিও নিউজ', cat: 'pk', youtubeId: 'RjEyVoh01gA', liveChannel: 'UCVFRuO5SJ45-pu8PMLKzS2Q' },
   // v33: Express Entertainment, Zee TV + Sony SAB DELETED — no live
   // stream in months (Express last live 2026-04-13, Zee TV 2024-08-26,
   // Sony SAB 2025-02-24 — a 2.5-minute test). The channel-embed only
