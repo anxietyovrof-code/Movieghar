@@ -1721,7 +1721,13 @@ const LIVE_CHANNELS = [
   // match over); new 588Cs8EIiRc verified: /live top + oEmbed author
   // "T Sports" + watch-page isLiveNow:true, play OK, max 1080p,
   // channelId matches, "LIVE | Player Auction | Bangladesh Super League".
-  { name: 'T Sports', nameBn: 'টি স্পোর্টস', cat: 'bd', youtubeId: '588Cs8EIiRc', liveChannel: 'UC2t9imwIR7xlDfma3CmRKJQ' },
+  // v198: ID refreshed 2026-12-09 17:15 sweep — old 588Cs8EIiRc ENDED
+  // 2026-12-08T15:38:02Z (Player Auction over; watch page "Video
+  // unavailable"); new Y1LDAg3Y9MU verified: /live top + watch-page
+  // isLive:true / isLiveContent:true, no end, started 2026-12-09T11:30:00Z,
+  // playableInEmbed:true, channelId matches, "LIVE | The Cricket Show |
+  // Talk Show". oEmbed author blank (known live-video quirk).
+  { name: 'T Sports', nameBn: 'টি স্পোর্টস', cat: 'bd', youtubeId: 'Y1LDAg3Y9MU', liveChannel: 'UC2t9imwIR7xlDfma3CmRKJQ' },
   // v89: Bangladesh Cricket (BCB) — added at the user's request (cricket +
   // football channels, 2026-12-06). Official channel "Bangladesh Cricket :
   // The Tigers" (@bcbtigercricket, 1.28M subs) — streams home matches free
