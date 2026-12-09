@@ -2171,7 +2171,12 @@ const LIVE_CHANNELS = [
   // replaced with current live VyL7qhLoWXw — oEmbed "24 News HD",
   // watch page isLiveContent:true, started 2026-12-09T02:14:28Z,
   // channelId UCcmpeVbSSQlZRvHfdC-CRwg, embedding allowed.
-  { name: '24 News HD', nameBn: '২৪ নিউজ এইচডি', cat: 'pk', youtubeId: 'VyL7qhLoWXw', liveChannel: 'UCcmpeVbSSQlZRvHfdC-CRwg' },
+  // v194: ID refreshed 2026-12-09 09:30 sweep — old VyL7qhLoWXw ENDED
+  // 2026-12-09T02:55:00Z (watch page: endTimestamp present); new
+  // KtDgZ_M7_IM verified: /live top + oEmbed "24 News HD" + watch-page
+  // isLive:true / isLiveContent:true, started 2026-12-09T02:34:00Z,
+  // channelId matches.
+  { name: '24 News HD', nameBn: '২৪ নিউজ এইচডি', cat: 'pk', youtubeId: 'KtDgZ_M7_IM', liveChannel: 'UCcmpeVbSSQlZRvHfdC-CRwg' },
   // v161: ID refreshed 2026-12-08 11:30 sweep — old r17QuTy4mtk ended
   // 2026-12-07T13:27:44Z (watch page: UNPLAYABLE, recording not available);
   // new MXtH9SWJ4mA verified: oEmbed author "Neo News", isLiveNow:true,
