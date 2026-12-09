@@ -68469,5 +68469,52 @@
   "videoUrl": "",
   "year": 2025,
   "youtubeId": "OocqG7u1r6U"
+ },
+ {
+  "addedDate": "2026-12-09",
+  "country": "বাংলাদেশ",
+  "description": "SATV Natok-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে। মোট ৬ পর্বের ধারাবাহিক — সম্পূর্ণ সিরিজ।",
+  "episodes": [
+   {
+    "poster": "https://i.ytimg.com/vi/g-XxlIxQ__Y/maxresdefault.jpg",
+    "title": "Episode 1",
+    "youtubeId": "g-XxlIxQ__Y"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/AxO7ZF5z6bI/maxresdefault.jpg",
+    "title": "Episode 2",
+    "youtubeId": "AxO7ZF5z6bI"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/5Ton0i8C7XU/maxresdefault.jpg",
+    "title": "Episode 3",
+    "youtubeId": "5Ton0i8C7XU"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/zDgA9iLNWdA/maxresdefault.jpg",
+    "title": "Episode 4",
+    "youtubeId": "zDgA9iLNWdA"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/xLXFzxkr97U/maxresdefault.jpg",
+    "title": "Episode 5",
+    "youtubeId": "xLXFzxkr97U"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/dRQavQGOF7g/maxresdefault.jpg",
+    "title": "Episode 6",
+    "youtubeId": "dRQavQGOF7g"
+   }
+  ],
+  "genre": "Drama",
+  "industry": "ঢালিউড",
+  "kind": "series",
+  "language": "বাংলা",
+  "name": "Journey by Launch (জার্নি বাই লঞ্চ)",
+  "poster": "https://i.ytimg.com/vi/g-XxlIxQ__Y/maxresdefault.jpg",
+  "providerName": "SATV Natok (Official)",
+  "videoUrl": "",
+  "year": 2023,
+  "youtubeId": "g-XxlIxQ__Y"
  }
 ]
