@@ -998,6 +998,7 @@ function cardEl(item, opts) {
   if (!item.adult && item.year) poster.append(h('span', { class: 'card-badge', text: String(item.year) }));
   if (item.adult) poster.append(h('span', { class: 'adult-badge', text: '18+' }));
   if (item.rating) poster.append(h('span', { class: 'card-rating', text: '★ ' + item.rating.toFixed(1) }));
+  if (item.aRated) poster.append(h('span', { class: 'arated-badge' + (item.rating ? ' arated-below' : ''), text: 'A rated' }));
   if (!item.adult) {
     const stripText = [labelEn(item.language || ''), kindLabel].filter(Boolean).join(' · ');
     if (stripText) poster.append(h('span', { class: 'card-strip', text: stripText }));

@@ -151,6 +151,8 @@ a{color:var(--accent-2)}
 .card-badge{position:absolute;top:.45rem;left:.45rem;background:rgba(0,0,0,.72);color:var(--accent-2);font-size:.72rem;font-weight:800;padding:.15rem .5rem;border-radius:999px}
 .card-rating{position:absolute;top:.45rem;right:.45rem;background:var(--accent);color:var(--on-accent);font-size:.72rem;font-weight:800;padding:.15rem .45rem;border-radius:999px}
 .adult-badge{position:absolute;top:.45rem;right:.45rem;background:#000;color:var(--accent-2);border:1px solid var(--gold-line-strong);font-size:.72rem;font-weight:800;padding:.15rem .45rem;border-radius:999px}
+.arated-badge{position:absolute;top:.45rem;right:.45rem;background:#000;color:var(--accent-2);border:1px solid var(--gold-line-strong);font-size:.72rem;font-weight:800;padding:.15rem .45rem;border-radius:999px}
+.arated-badge.arated-below{top:2.2rem}
 .live-badge{position:absolute;top:.45rem;right:.45rem;background:#e62117;color:#fff;font-size:.72rem;font-weight:800;padding:.15rem .5rem;border-radius:999px;box-shadow:0 0 10px rgba(230,33,23,.45)}
 .live-badge::before{content:"";display:inline-block;width:.45rem;height:.45rem;border-radius:50%;background:#fff;margin-right:.3rem;animation:liveBlink 1.4s ease-in-out infinite}
 .mine-badge{display:inline-block;margin-top:.3rem;padding:.1rem .5rem;border:1px solid var(--accent);border-radius:999px;font-size:.7rem;font-weight:700;color:var(--accent)}
