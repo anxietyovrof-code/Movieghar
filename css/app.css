@@ -295,17 +295,13 @@ textarea#jsonImport{width:100%;min-height:110px;font-family:ui-monospace,monospa
 /* Player */
 .player-modal{align-items:stretch;flex-direction:column;background:#000}
 .player-modal .modal-backdrop{display:none}
-/* v116: YouTube's own top controls (volume / CC / Settings gear) sit at
-   the top-right of the YouTube iframe, directly under this site's
-   player top bar — the bar used to cover them (and the v115 fullscreen
-   button sat on the Settings gear), so they were visible but not
-   tappable. The iframe now starts BELOW the bar (see loadYt): its top
-   offset is this variable, sized to the bar's tallest form (Live TV
-   channel buttons are 2.8rem + 1.4rem padding = 4.2rem; 4.6rem at
-   >=1600px where buttons grow to 3.2rem). The video itself is
-   width-limited (16:9 letterboxed), so the offset only eats black
-   letterbox space, never video. */
-.player-wrap{position:relative;flex:1 1 auto;min-height:0;width:100%;background:#000;overflow:hidden;--player-top-h:4.2rem}
+/* v201 (Vega-style): the video/iframe fills the ENTIRE wrap (top:0,
+   height:100% in loadYt) — no top offset, no black band. The top bar
+   and bottom controls are overlays on the video (gradient scrims), and
+   the gesture layer sits over the iframe, so every tap is the site's
+   own. YouTube's own top controls sit under the site's top bar and are
+   not needed — the site has its own CC / quality / speed controls. */
+.player-wrap{position:relative;flex:1 1 auto;min-height:0;width:100%;background:#000;overflow:hidden}
 /* Fullscreen landscape (v115): the wrap fills the screen when
    fullscreened; the video/iframe already fill the wrap. Gold active
    state marks the fullscreen buttons while fullscreen is on. */
@@ -341,6 +337,36 @@ textarea#jsonImport{width:100%;min-height:110px;font-family:ui-monospace,monospa
 .player-menu button{display:block;width:100%;text-align:left;padding:.55rem .7rem;border-radius:6px;font-size:.88rem}
 .player-menu button:hover,.player-menu button.active{background:rgba(255,255,255,.1)}
 .player-menu button.active{color:var(--accent-2)}
+/* v201 — Vega-style player: white center controls (no gold disc), title
+   + subtitle up top, labeled bottom row (max 7: audio/subs/speed/PiP/
+   quality/fit/episodes), auto-hide, edge-to-edge fit (no black bands). */
+.player-title-wrap{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:.1rem}
+.player-title-wrap .player-title{flex:none}
+.player-sub{font-size:.78rem;font-weight:500;color:rgba(255,255,255,.65);text-shadow:0 1px 6px #000;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.player-top .icon-btn.active{color:var(--accent-2);border-color:rgba(212,175,55,.6)}
+#ctrlLock svg{width:1.25rem;height:1.25rem;display:block}
+.player-gesture{touch-action:none}
+.player-top,.player-controls,.player-center{transition:opacity .35s ease}
+.player-center{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;gap:14vw;z-index:6;pointer-events:none}
+.center-btn{pointer-events:auto;width:4.2rem;height:4.2rem;border:0;background:transparent;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;text-shadow:0 1px 8px #000,0 0 18px rgba(0,0,0,.6)}
+.center-btn .cc-arrow{font-size:1.6rem}
+.center-btn .cc-num{font-size:.85rem;font-weight:800}
+.center-btn.play{width:5rem;height:5rem;font-size:2.4rem}
+.ctrl-row.labeled{flex-wrap:nowrap;justify-content:space-between;overflow-x:auto;scrollbar-width:none;padding-top:.4rem}
+.ctrl-row.labeled::-webkit-scrollbar{display:none}
+.lbl-btn{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:.3rem;padding:.5rem .25rem;border-radius:8px;background:transparent;color:#fff;font-size:.8rem;font-weight:600}
+.lbl-btn:hover{background:rgba(255,255,255,.12)}
+.lbl-btn.active{color:var(--accent-2)}
+.lbl-ico{font-size:.95rem;line-height:1;opacity:.95;flex:none}
+.lbl-txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd-badge{display:inline-flex;align-items:center;justify-content:center;min-width:1.55rem;height:1.05rem;padding:0 .22rem;border-radius:4px;background:#fff;color:#000;font-size:.68rem;font-weight:800;flex:none}
+.player-lockbtn{position:absolute;right:1rem;bottom:7rem;z-index:10;width:3.4rem;height:3.4rem;border-radius:50%;background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.4);color:#fff;font-size:1.35rem}
+.player-wrap.locked .player-top,.player-wrap.locked .player-controls,.player-wrap.locked .player-center,.player-wrap.locked .player-menu{display:none}
+/* v201: auto-hide — after ~3s idle while playing, top bar + center +
+   bottom controls fade out (clean video, like Vega's 2nd screenshot);
+   any tap brings them back. */
+.player-wrap.hide-ctrl .player-top,.player-wrap.hide-ctrl .player-center,.player-wrap.hide-ctrl .player-controls{opacity:0;pointer-events:none}
+.player-controls .seek-row input{accent-color:#fff}
 /* v121: download bar is global (moved out of the player) so a download
    started from the detail modal shows its progress too — fixed above
    everything, bottom of the screen. */
@@ -420,7 +446,6 @@ textarea#jsonImport{width:100%;min-height:110px;font-family:ui-monospace,monospa
   .hero-body{padding:3.5rem 3.2rem 4.5rem}
   .modal-card{max-width:880px}
   .player-top .icon-btn{min-width:3.2rem;height:3.2rem}
-  .player-wrap{--player-top-h:4.6rem} /* v116: taller top bar — see .player-wrap note */
   .player-title{font-size:1.15rem}
   .player-controls{padding:.9rem 1.2rem 1.1rem}
   .ctrl-row{gap:.6rem}
