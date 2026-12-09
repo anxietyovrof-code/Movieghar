@@ -1391,7 +1391,12 @@ const LIVE_CHANNELS = [
   // (premiere show); new 9cNj1n3gnVw verified: /live top + oEmbed +
   // watch-page isLiveNow:true, channelId matches, started
   // 2026-12-09T11:30:44Z, "জিটিভির সংবাদ সারাদেশ, ০৯ ডিসেম্বর ২০২৬".
-  { name: 'Gazi TV (GTV)', nameBn: 'গাজী টিভি', cat: 'bd', youtubeId: '9cNj1n3gnVw', liveChannel: 'UCjIi0uZg4h5Ar8gvLDTrGwA' },
+  // v200: ID refreshed 2026-12-09 18:30 sweep — old 9cNj1n3gnVw ended
+  // 2026-12-09T11:51:05Z ("জিটিভির সংবাদ সারাদেশ"); new LKbqRA7kttA
+  // verified: /live top + oEmbed author "GTV News" + watch-page
+  // isLiveNow:true, channelId matches, started 2026-12-09T12:00:32Z,
+  // "সীমান্তে সংকেত! | Songbad Songlap | Talk Show | Gtv Live".
+  { name: 'Gazi TV (GTV)', nameBn: 'গাজী টিভি', cat: 'bd', youtubeId: 'LKbqRA7kttA', liveChannel: 'UCjIi0uZg4h5Ar8gvLDTrGwA' },
   { name: 'EKHON TV', nameBn: 'এখন টিভি', cat: 'bd', youtubeId: 'VfTpNyBbvEQ', liveChannel: 'UCWVqdPTigfQ-cSNwG7O9MeA' },
   { name: 'NTV', nameBn: 'এনটিভি', cat: 'bd', youtubeId: 'bzkwxuW8Z4k', liveChannel: 'UC0V3IJCnr6ZNjB9t_GLhFFA' },
   { name: 'RTV', nameBn: 'আরটিভি', cat: 'bd', youtubeId: 'QPznOv9g7fM', liveChannel: 'UCR0hSGudjeZfnGL3uodU9Sw' },
@@ -1666,7 +1671,13 @@ const LIVE_CHANNELS = [
   // so channel-embed (follows /live automatically when it goes live again,
   // same as BTV / SA TV / Nagorik / Maasranga). Re-add a stored ID when a
   // live verifies.
-  { name: 'BanglaVision', nameBn: 'বাংলাভিশন', cat: 'bd', liveChannel: 'UCAIEufoszs1J38-pKECORRg' },
+  // v200: ID stored 2026-12-09 18:30 sweep — embed promoted: /live top
+  // iHAi-Rkfc58 verified live: oEmbed author "BanglaVision LIVE" +
+  // watch-page isLiveNow:true, channelId matches, started
+  // 2026-12-09T12:33:17Z, "সরাসরি | টকশো 'ফ্রন্ট লাইন' | 09 December
+  // 2026". (Talk-show live — next sweep converts back to channel-embed
+  // when it ends, per the v180 pattern.)
+  { name: 'BanglaVision', nameBn: 'বাংলাভিশন', cat: 'bd', youtubeId: 'iHAi-Rkfc58', liveChannel: 'UCAIEufoszs1J38-pKECORRg' },
   { name: 'Ekushey TV', nameBn: 'একুশে টিভি', cat: 'bd', hlsUrl: 'https://ekusheyserver.com/etvlivesn.m3u8' },
   // v180: NEW 2026-12-08 18:45 sweep — Green TV (BD satellite channel).
   // Official @GreenTelevisionNews (UCF6ow6hHAHL2yTAVqR_sbow), daily live
@@ -1831,7 +1842,11 @@ const LIVE_CHANNELS = [
   // 2026-12-08T22:59:54Z (daily stream); new 4badlWVugoY verified: /live
   // top + watch-page isLiveNow:true, channelId matches, started
   // 2026-12-08T22:59:12Z, "LIVE: NBC News NOW".
-  { name: 'NBC News NOW', nameBn: 'এনবিসি নিউজ নাউ', cat: 'intl', youtubeId: '4badlWVugoY', liveChannel: 'UCeY0bbntWzzVIaj2z3QigXg' },
+  // v200: ID refreshed 2026-12-09 18:30 sweep — old 4badlWVugoY ended
+  // 2026-12-09T11:59:01Z; new RP4vFAkGZTU verified: /live top + oEmbed
+  // author "NBC News" + watch-page isLiveNow:true, channelId matches,
+  // started 2026-12-09T11:55:39Z, "LIVE: NBC News NOW - Dec. 9".
+  { name: 'NBC News NOW', nameBn: 'এনবিসি নিউজ নাউ', cat: 'intl', youtubeId: 'RP4vFAkGZTU', liveChannel: 'UCeY0bbntWzzVIaj2z3QigXg' },
   // v53: CBC News + Fox Weather + CBS News 24/7 — verified 2026-12-05
   // 22:00 sweep (re-verified from 21:45 queue): CBC oEmbed "CBC News",
   // isLiveNow:true, 1080p, unbroken since 2025-04-10; Fox Weather
@@ -1855,7 +1870,12 @@ const LIVE_CHANNELS = [
   // top + watch-page isLiveNow:true, channelId matches, started
   // 2026-12-08T23:59:51Z, "LIVE: Breaking News and Top Stories on CBS
   // News 24/7".
-  { name: 'CBS News 24/7', nameBn: 'সিবিএস নিউজ ২৪/৭', cat: 'intl', youtubeId: 'cKcPzUlBzvw', liveChannel: 'UC8p1vwvWtl6T73JiExfWs1g' },
+  // v200: ID refreshed 2026-12-09 18:30 sweep — old cKcPzUlBzvw ended
+  // 2026-12-09T11:59:29Z; new u3SSXSGfZLg verified: /live top + oEmbed
+  // author "CBS News" + watch-page isLiveNow:true, channelId matches,
+  // started 2026-12-09T11:59:14Z, "LIVE: Breaking News and Top Stories
+  // on CBS News 24/7".
+  { name: 'CBS News 24/7', nameBn: 'সিবিএস নিউজ ২৪/৭', cat: 'intl', youtubeId: 'u3SSXSGfZLg', liveChannel: 'UC8p1vwvWtl6T73JiExfWs1g' },
   // v56: GB News — verified 2026-12-05 22:15 queue, re-verified 22:30
   // sweep: oEmbed author "GBNews", isLiveNow:true, embedding allowed,
   // title "GB News: Watch GB News LIVE and FREE 24/7", one unbroken
@@ -2034,7 +2054,11 @@ const LIVE_CHANNELS = [
   // 2026-12-08T22:33:47Z; new B7F61lZ6dqY verified: /live top + oEmbed +
   // watch-page isLiveNow:true, channelId matches, started
   // 2026-12-09T11:21:16Z, "Chitra Tripathi LIVE".
-  { name: 'ABP News', nameBn: 'এবিপি নিউজ', cat: 'in', youtubeId: 'B7F61lZ6dqY', liveChannel: 'UCRWFSbif-RFENbBrSiez1DA' },
+  // v200: ID refreshed 2026-12-09 18:30 sweep — old B7F61lZ6dqY ended
+  // 2026-12-09T12:10:14Z; new _mih9AxCq78 verified: /live top + oEmbed
+  // author "ABP NEWS" + watch-page isLiveNow:true, channelId matches,
+  // started 2026-12-09T12:30:55Z, "BIG BREAKING on UP Elections LIVE".
+  { name: 'ABP News', nameBn: 'এবিপি নিউজ', cat: 'in', youtubeId: '_mih9AxCq78', liveChannel: 'UCRWFSbif-RFENbBrSiez1DA' },
   // v39: +4 Indian 24/7 news channels (verified 2026-12-05 00:19 sweep:
   // oEmbed official author + isLive:true + play OK + embedding allowed).
   // DD News: one unbroken run since 2026-04-17, "24x7 News Channel",
