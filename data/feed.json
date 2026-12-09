@@ -68568,5 +68568,32 @@
   "videoUrl": "",
   "year": 2024,
   "youtubeId": "j6bJKnV753k"
+ },
+ {
+  "addedDate": "2026-12-09",
+  "country": "বাংলাদেশ",
+  "description": "SATV Natok-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে। মোট ২ পর্বের ধারাবাহিক — সম্পূর্ণ সিরিজ।",
+  "episodes": [
+   {
+    "poster": "https://i.ytimg.com/vi/d7STuPL9a2I/maxresdefault.jpg",
+    "title": "Episode 1",
+    "youtubeId": "d7STuPL9a2I"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/J0zF9S3swCk/maxresdefault.jpg",
+    "title": "Episode 2",
+    "youtubeId": "J0zF9S3swCk"
+   }
+  ],
+  "genre": "Drama",
+  "industry": "ঢালিউড",
+  "kind": "series",
+  "language": "বাংলা",
+  "name": "Gopal Bharer Kiccha (গোপাল ভাঁড়ের কিচ্ছা)",
+  "poster": "https://i.ytimg.com/vi/d7STuPL9a2I/maxresdefault.jpg",
+  "providerName": "SATV Natok (Official)",
+  "videoUrl": "",
+  "year": 2024,
+  "youtubeId": "d7STuPL9a2I"
  }
 ]
