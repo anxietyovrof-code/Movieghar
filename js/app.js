@@ -4532,6 +4532,8 @@ function bindPlayer() {
   // gone; the Episodes drawer + auto-next cover episode switching.
   $('#ctrlSleep').addEventListener('click', () => openPlayerMenu('sleep'));
   $('#ctrlLock').addEventListener('click', () => setPlayerLock(!P.locked));
+  // v202: landscape / fullscreen (top bar, top-right — user asked 2026-12-09).
+  $('#ctrlFullTop').addEventListener('click', toggleFullscreenLandscape);
   $('#playerLockBtn').addEventListener('click', () => setPlayerLock(false));
   $('#ctrlFit').addEventListener('click', cycleFit);
   $('#ctrlEpisodes').addEventListener('click', () => openPlayerMenu('episodes'));
