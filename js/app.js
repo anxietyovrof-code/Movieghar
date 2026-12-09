@@ -2975,7 +2975,7 @@ function setTab(tab) {
    all: the only failure UI is #playerNotice, a small bar in normal
    flow BELOW the video area (it can never cover the video), shown only
    after a genuine playback failure. */
-const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, candFor: null, resetting: false, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0, openFallbackTimer: null, openAt: null, stuckNotified: false, stuckWatch: null, loadError: false, ytWatchdog: null, ytDeadline: 0, ytPlaylistGraceUntil: 0, ytConfirmed: false, ytOnError: null, ytShiftMsg: false, ytRetried: false, ytFrameReady: false, ytApiSeen: false, ytBlindRearms: 0, ytLastPlayhead: -1, ytLastPlayheadAt: 0, noticeAutoTimer: null, noticeAutoForOpen: 0, noticeAutoCount: 0, ytResumeDone: false, ytProgressTimer: null, ytStallTimer: null, ytUiTimer: null, boostCtx: null, boostNodes: null, boostLevel: 0, playerHistory: false, locked: false, sleepTimer: null, sleepUntil: 0, fitMode: 'crop', bright: 1, ctrlTimer: null, ytWasPlaying: false, zoom: 1, panX: 0, panY: 0 };
+const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, candFor: null, resetting: false, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0, openFallbackTimer: null, openAt: null, stuckNotified: false, stuckWatch: null, loadError: false, ytWatchdog: null, ytDeadline: 0, ytPlaylistGraceUntil: 0, ytConfirmed: false, ytOnError: null, ytShiftMsg: false, ytRetried: false, ytFrameReady: false, ytApiSeen: false, ytBlindRearms: 0, ytLastPlayhead: -1, ytLastPlayheadAt: 0, noticeAutoTimer: null, noticeAutoForOpen: 0, noticeAutoCount: 0, ytResumeDone: false, ytProgressTimer: null, ytStallTimer: null, ytUiTimer: null, boostCtx: null, boostNodes: null, boostLevel: 0, playerHistory: false, locked: false, fitMode: 'crop', bright: 1, ctrlTimer: null, ytWasPlaying: false, zoom: 1, panX: 0, panY: 0 };
 const video = () => $('#playerVideo');
 function destroyHls() { if (P.hls) { try { P.hls.destroy(); } catch (e) {} P.hls = null; } }
 /* v23: hls.js (624KB) is no longer parsed on every visit — it loads on
@@ -3094,10 +3094,7 @@ function stopPlayer() {
   $('#ctrlCast').hidden = true; $('#ctrlCast').classList.remove('casting');
   $('#playerMenu').hidden = true; P.menuKind = null;
   P.liveList = null; P.liveIdx = 0;
-  // v201: sleep timer + screen lock + auto-hide die with the player (the
-  // sleep timer survives episode auto-next, which re-opens without stopping).
-  clearTimeout(P.sleepTimer); P.sleepTimer = null; P.sleepUntil = 0;
-  const sl = $('#ctrlSleep'); if (sl) sl.classList.remove('active');
+  // v201: screen lock + auto-hide die with the player.
   setPlayerLock(false, true);
   clearTimeout(P.ctrlTimer); P.ctrlTimer = null;
   const pw = $('#playerWrap'); if (pw) pw.classList.remove('hide-ctrl');
@@ -4076,7 +4073,7 @@ function setQualityLabel(txt) {
   const b = $('#ctrlQualityBadge'); if (b) b.style.display = /^1080/.test(txt || '') ? '' : 'none';
 }
 function setSpeedLabel(rate) { const el = $('#ctrlSpeedTxt'); if (el) el.textContent = (rate || 1) + '×'; }
-function setSubsLabel(label) { const el = $('#ctrlSubsTxt'); if (el) el.textContent = label || t('noSubs'); }
+function setSubsLabel(label) { const el = $('#ctrlSubsTxt'); if (el) el.textContent = label || t('noSubs'); const cc = $('#ctrlCcTop'); if (cc) cc.classList.toggle('active', !!(label && label !== t('noSubs'))); }
 function setAudioLabel(label) { const el = $('#ctrlAudioTxt'); if (el) el.textContent = label || 'Original'; }
 function setFitLabel() { const el = $('#ctrlFitTxt'); if (el) el.textContent = P.fitMode === 'crop' ? t('fitCrop') : P.fitMode === 'stretch' ? t('fitStretch') : t('fitFit'); }
 function updatePlayerLabels() {
@@ -4112,21 +4109,19 @@ function setPlayerLock(on, silent) {
   if (P.locked) { $('#playerMenu').hidden = true; P.menuKind = null; if (!silent) toast(t('lockedNote')); }
   else { if (!silent) toast(t('unlockedNote')); showControls(); }
 }
-function setSleepTimer(mins) {
-  clearTimeout(P.sleepTimer); P.sleepTimer = null; P.sleepUntil = 0;
-  const b = $('#ctrlSleep'); if (b) b.classList.toggle('active', !!mins);
-  if (!mins) { toast(t('sleepOff')); return; }
-  P.sleepUntil = Date.now() + mins * 60000;
-  P.sleepTimer = setTimeout(() => {
-    P.sleepTimer = null; P.sleepUntil = 0;
-    const b2 = $('#ctrlSleep'); if (b2) b2.classList.remove('active');
-    try { if (ytActive()) P.ytPlayer.pauseVideo(); else video().pause(); } catch (e) {}
-    toast(t('sleepPaused'));
-  }, mins * 60000);
-  toast(t('sleepTimer') + ': ' + mins + ' min');
+// v204: TV-style fill — in LANDSCAPE fullscreen the video must cover the
+// whole screen like a TV (no black bands). Portrait keeps the user's Fit
+// choice (crop/fit/stretch) exactly as before. This only changes what is
+// RENDERED; P.fitMode and the Fit label are untouched, so going back to
+// portrait restores the user's chosen mode.
+function landscapeCover() {
+  try {
+    const fs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    return fs && window.innerWidth > window.innerHeight;
+  } catch (e) { return false; }
 }
 function applyFit() {
-  const mode = P.fitMode || 'crop';
+  const mode = landscapeCover() ? 'crop' : (P.fitMode || 'crop');
   const v = video();
   if (P.ytFrame) {
     // v201: measure unscaled — getBoundingClientRect includes any old scale.
@@ -4260,11 +4255,6 @@ function openPlayerMenu(kind) {
       menu.append(h('div', { text: 'Sound boost', style: 'padding:.4rem .7rem;font-weight:700;color:var(--muted);font-size:.8rem' }));
       BOOST_LEVELS.forEach((L, i) => add(i === 0 ? '🔊 Off' : L.label, (P.boostLevel || 0) === i, () => applyBoost(i)));
     }
-  } else if (kind === 'sleep') {
-    menu.append(h('div', { text: t('sleepTimer'), style: 'padding:.4rem .7rem;font-weight:700;color:var(--muted);font-size:.8rem' }));
-    const remain = P.sleepUntil ? Math.round((P.sleepUntil - Date.now()) / 60000) : 0;
-    add(t('sleepOff'), !P.sleepTimer, () => setSleepTimer(0));
-    [15, 30, 45, 60].forEach(m => add(m + ' min', !!(P.sleepTimer && remain === m), () => setSleepTimer(m)));
   } else if (kind === 'episodes') {
     menu.append(h('div', { text: t('episodes'), style: 'padding:.4rem .7rem;font-weight:700;color:var(--muted);font-size:.8rem' }));
     (P.item.episodes || []).forEach((ep, i) => add('EP ' + (i + 1) + ' — ' + (ep.title || ''), i === P.epIndex, () => { P.epIndex = i; openPlayer(P.item, { episodeIndex: i }); }));
@@ -4541,13 +4531,14 @@ function bindPlayer() {
   $('#ctrlFwd10').addEventListener('click', () => skipBy(10));
   $('#ctrlSpeed').addEventListener('click', () => openPlayerMenu('speed'));
   $('#ctrlQuality').addEventListener('click', () => openPlayerMenu('quality'));
-  $('#ctrlSubs').addEventListener('click', () => openPlayerMenu('subs'));
+  // v204: CC moved to the top bar (ctrlCcTop) — same subtitles menu as
+  // the old bottom button. Sleep timer removed (user: not needed).
+  $('#ctrlCcTop').addEventListener('click', () => openPlayerMenu('subs'));
   $('#ctrlAudio').addEventListener('click', () => openPlayerMenu('audio'));
-  // v201 (Vega-style): sleep timer, screen lock (top bar, like Vega),
-  // fit cycle, episodes list. Sound boost lives in the Audio menu now
-  // (MP4/HLS only) — no 8th bottom button. Next-episode buttons are
-  // gone; the Episodes drawer + auto-next cover episode switching.
-  $('#ctrlSleep').addEventListener('click', () => openPlayerMenu('sleep'));
+  // v201 (Vega-style): screen lock (top bar, like Vega), fit cycle,
+  // episodes list. Sound boost lives in the Audio menu now (MP4/HLS
+  // only) — no 8th bottom button. Next-episode buttons are gone; the
+  // Episodes drawer + auto-next cover episode switching.
   $('#ctrlLock').addEventListener('click', () => setPlayerLock(!P.locked));
   // v202: landscape / fullscreen (top bar, top-right — user asked 2026-12-09).
   $('#ctrlFullTop').addEventListener('click', toggleFullscreenLandscape);

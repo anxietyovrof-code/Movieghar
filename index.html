@@ -194,8 +194,10 @@
       <button class="icon-btn ch-switch" id="ctrlPrevCh" type="button" aria-label="Previous channel" hidden>‹</button>
       <button class="icon-btn ch-switch wide" id="ctrlChList" type="button" aria-label="Channels" hidden>📺 <span data-i18n="channels">Channels</span></button>
       <button class="icon-btn ch-switch" id="ctrlNextCh" type="button" aria-label="Next channel" hidden>›</button>
-      <!-- Sleep timer (v201, Vega-style): moon — Off / 15 / 30 / 45 / 60 min, pauses when it ends. -->
-      <button class="icon-btn" id="ctrlSleep" type="button" aria-label="Sleep timer">☾</button>
+      <!-- CC / subtitles (v204): moved up from the bottom row (user asked
+           2026-12-09) — opens the same subtitles menu. The moon / sleep
+           timer is gone (user: not needed). -->
+      <button class="icon-btn" id="ctrlCcTop" type="button" aria-label="Subtitles">CC</button>
       <!-- Screen lock (v201, Vega-style): top bar, exactly like Vega (user correction 2026-12-09). -->
       <button class="icon-btn" id="ctrlLock" type="button" aria-label="Lock screen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
       <!-- Cast to TV (v25): shown only when a Cast device is on the same Wi-Fi -->
@@ -217,11 +219,11 @@
         <input id="seekBar" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek">
         <span id="timeDur">0:00</span>
       </div>
-      <!-- v201, Vega-style labeled row (max 7): audio / subtitles / speed / PiP / quality / fit / episodes.
+      <!-- v201, Vega-style labeled row (v204: 6 — CC moved to the top bar,
+           audio / speed / PiP / quality / fit / episodes).
            Sound boost lives in the Audio menu (MP4/HLS only) — never an 8th button. -->
       <div class="ctrl-row labeled">
         <button class="lbl-btn" id="ctrlAudio" type="button" aria-label="Audio track"><span class="lbl-ico">♪</span><span class="lbl-txt" id="ctrlAudioTxt">Original</span></button>
-        <button class="lbl-btn" id="ctrlSubs" type="button" aria-label="Subtitles"><span class="lbl-ico">CC</span><span class="lbl-txt" id="ctrlSubsTxt">None</span></button>
         <button class="lbl-btn" id="ctrlSpeed" type="button" aria-label="Speed"><span class="lbl-ico">◷</span><span class="lbl-txt" id="ctrlSpeedTxt">1×</span></button>
         <button class="lbl-btn" id="ctrlPip" type="button" aria-label="Picture in picture"><span class="lbl-ico">⧉</span><span class="lbl-txt">PIP</span></button>
         <button class="lbl-btn" id="ctrlQuality" type="button" aria-label="Quality"><span class="lbl-ico hd-badge" id="ctrlQualityBadge">HD</span><span class="lbl-txt" id="ctrlQualityTxt">Auto</span></button>
