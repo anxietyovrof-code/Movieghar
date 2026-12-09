@@ -1534,7 +1534,13 @@ const LIVE_CHANNELS = [
   // watch-page isLive:true, channelId matches, "রাত ০৮টার সংবাদ
   // তারিখ: ০৮ ডিসেম্বর, ২০২৬". Quality labels not readable on this
   // page variant; earlier BTV streams were 1080p.
-  { name: 'BTV', nameBn: 'বিটিভি', cat: 'bd', youtubeId: 'GGlwQx7tcRA', liveChannel: 'UClzwimpLoZu9us9MwalLbtA' },
+  // v196: BTV -> channel-embed 2026-12-09 13:45 sweep — stored GGlwQx7tcRA
+  // ENDED 2026-12-08T14:26:45Z (watch page: isLiveNow false; "রাত ০৮টার
+  // সংবাদ ০৮ ডিসেম্বর"); /live top -UAwbyl1GBQ ALSO ended 2026-12-08T18:37:19Z
+  // ("এবং পত্রিকা") — no verified live on Bangladesh Television right now,
+  // so channel-embed (follows /live automatically when BTV goes live again,
+  // same as SA TV / Nagorik / Maasranga). Re-add a stored ID when a live verifies.
+  { name: 'BTV', nameBn: 'বিটিভি', cat: 'bd', liveChannel: 'UClzwimpLoZu9us9MwalLbtA' },
   // v73: ID refreshed 2026-12-06 13:51 sweep — old cHj_sx4o69g ended
   // 2026-12-05T10:29Z; new LxlWX7UCfIc verified: oEmbed author
   // "mytv Bangladesh", isLive:true, play OK, started 2026-12-06T06:52:19Z,
