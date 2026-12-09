@@ -2796,10 +2796,20 @@ function ytIsActuallyPlaying() {
 // 720p ~2.5 Mbps sustained; no code can make 1080p play on a slower
 // connection — this only copes as well as possible within the floor
 // (pre-buffer, smart retry, 720p step-down when truly bad).
+// v208 — Quality menu now offers Auto / 4K (hd2160) / 2K (hd1440) /
+// 1080p / 720p. DEFAULT is still 1080p (phone is Full HD). A manual
+// pick sets P.ytQualityManual and sticks for that playback session:
+// the auto step-down/step-up and the start-time 1080p requests all
+// skip while it is set; picking Auto hands quality back to YouTube
+// ('default') and the auto logic stays hands-off too. A video whose
+// max is lower simply has no such level, so the request is skipped
+// instead of erroring (setPlaybackQuality is only a suggestion;
+// YouTube falls back to the nearest available).
 function ytSetQuality(q) {
   try {
     if (!P.ytPlayer || !P.ytFrame || $('#playerModal').hidden) return false;
     if (P.ytQuality === q) return true; // already requested
+    if (q === 'default') { P.ytPlayer.setPlaybackQuality('default'); P.ytQuality = 'default'; return true; } // v208: Auto — YouTube picks; 'default' is not a level, so no levels check
     const levels = P.ytPlayer.getAvailableQualityLevels ? P.ytPlayer.getAvailableQualityLevels() : null;
     if (levels && levels.length && levels.indexOf(q) === -1) return false; // video offers no such level
     P.ytPlayer.setPlaybackQuality(q);
@@ -2866,7 +2876,7 @@ function startYtProgressTimer() {
       // the watchdog may have missed it (late API attach). Hide any
       // false failure bar at once; the watchdog stands down on its own
       // next tick once it reads the same state.
-      if (st === 1) { P.ytApiSeen = true; hideNotice(); ytSetQuality('hd1080'); } // v160: second confirmation path — request 1080p here too (watchdog may have missed it)
+      if (st === 1) { P.ytApiSeen = true; hideNotice(); if (!P.ytQualityManual) ytSetQuality('hd1080'); } // v160: second confirmation path — request 1080p here too (watchdog may have missed it); v208: never overrides a manual pick
       // v119: resume-seek retry — the first PLAYING poll can be a
       // pre-roll ad (seekTo is ignored during ads), so keep trying
       // while the playhead is still near the start.
@@ -3007,7 +3017,7 @@ function setTab(tab) {
    all: the only failure UI is #playerNotice, a small bar in normal
    flow BELOW the video area (it can never cover the video), shown only
    after a genuine playback failure. */
-const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, candFor: null, resetting: false, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0, openFallbackTimer: null, openAt: null, stuckNotified: false, stuckWatch: null, loadError: false, ytWatchdog: null, ytDeadline: 0, ytPlaylistGraceUntil: 0, ytConfirmed: false, ytOnError: null, ytShiftMsg: false, ytRetried: false, ytFrameReady: false, ytApiSeen: false, ytBlindRearms: 0, ytLastPlayhead: -1, ytLastPlayheadAt: 0, noticeAutoTimer: null, noticeAutoForOpen: 0, noticeAutoCount: 0, ytResumeDone: false, ytProgressTimer: null, ytStallTimer: null, ytUiTimer: null, uiTapHideAt: 0, boostCtx: null, boostNodes: null, boostLevel: 0, playerHistory: false, locked: false, fitMode: 'crop', bright: 1, ctrlTimer: null, ytWasPlaying: false, zoom: 1, panX: 0, panY: 0 };
+const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, candFor: null, resetting: false, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0, openFallbackTimer: null, openAt: null, stuckNotified: false, stuckWatch: null, loadError: false, ytWatchdog: null, ytDeadline: 0, ytPlaylistGraceUntil: 0, ytConfirmed: false, ytOnError: null, ytShiftMsg: false, ytRetried: false, ytFrameReady: false, ytApiSeen: false, ytBlindRearms: 0, ytLastPlayhead: -1, ytLastPlayheadAt: 0, noticeAutoTimer: null, noticeAutoForOpen: 0, noticeAutoCount: 0, ytResumeDone: false, ytProgressTimer: null, ytStallTimer: null, ytQuality: '', ytQualityManual: false, ytUiTimer: null, uiTapHideAt: 0, boostCtx: null, boostNodes: null, boostLevel: 0, playerHistory: false, locked: false, fitMode: 'crop', bright: 1, ctrlTimer: null, ytWasPlaying: false, zoom: 1, panX: 0, panY: 0 };
 const video = () => $('#playerVideo');
 function destroyHls() { if (P.hls) { try { P.hls.destroy(); } catch (e) {} P.hls = null; } }
 /* v23: hls.js (624KB) is no longer parsed on every visit — it loads on
@@ -3078,6 +3088,7 @@ function resetVideoElement() {
   P.loadError = false;
   P.lastProgress = 0;
   P.autoplayBlocked = false;
+  P.ytQualityManual = false; // v208: fresh session — no manual pick yet
   setQualityLabel('Auto');
   $('#timeCur').textContent = '0:00';
   $('#timeDur').textContent = '0:00';
@@ -3316,7 +3327,7 @@ function playYoutube(epItem) {
   clearTimeout(P.ytTimer); P.ytTimer = null;
   clearInterval(P.ytWatchdog); P.ytWatchdog = null; P.ytConfirmed = false; P.ytFrameReady = false; P.ytOnError = null; P.ytShiftMsg = false; P.ytApiSeen = false; P.ytBlindRearms = 0; P.ytLastPlayhead = -1; P.ytLastPlayheadAt = 0; // v159: fresh verdict evidence per attempt
   clearInterval(P.ytProgressTimer); P.ytProgressTimer = null; clearInterval(P.ytStallTimer); P.ytStallTimer = null; P.ytResumeDone = false; // v119: fresh frame — resume is re-attempted for the new load
-  P.ytQuality = ''; P.ytBufferSince = 0; P.ytGoodSince = 0; P.ytSoftRetried = false; P.ytBufferMsgShown = false; clearTimeout(P.ytPrebufTimer); P.ytPrebufTimer = null; // v160: fresh quality state per attempt — 1080p requested, 720p only on sustained bad net, never below
+  P.ytQuality = ''; P.ytQualityManual = false; P.ytBufferSince = 0; P.ytGoodSince = 0; P.ytSoftRetried = false; P.ytBufferMsgShown = false; clearTimeout(P.ytPrebufTimer); P.ytPrebufTimer = null; // v160: fresh quality state per attempt — 1080p requested, 720p only on sustained bad net, never below; v208: manual pick cleared per attempt
   // v126: warm the IFrame API with the frame — the VOD path never loaded
   // it (only Live TV's list render did), so in a session that opened a
   // movie first the watchdog could never confirm PLAYING, no position
@@ -3547,7 +3558,7 @@ function playYoutube(epItem) {
           // (only if we had stepped down to 720p).
           stallSince = 0; lastT = cur; P.ytBufferSince = 0;
           if (P.ytBufferMsgShown) { P.ytBufferMsgShown = false; $('#playerLoading').style.display = 'none'; $('#playerLoadingText').textContent = t('loading'); }
-          if (P.ytQuality === 'hd720') {
+          if (!P.ytQualityManual && P.ytQuality === 'hd720') {
             if (!P.ytGoodSince) P.ytGoodSince = Date.now();
             if (Date.now() - P.ytGoodSince >= 20000) { P.ytGoodSince = 0; ytSetQuality('hd1080'); }
           } else P.ytGoodSince = 0;
@@ -3564,7 +3575,7 @@ function playYoutube(epItem) {
           $('#playerLoadingText').textContent = t('slowNet');
           $('#playerLoading').style.display = '';
         }
-        if (Date.now() - P.ytBufferSince >= 10000 && P.ytQuality !== 'hd720') ytSetQuality('hd720');
+        if (Date.now() - P.ytBufferSince >= 10000 && !P.ytQualityManual && P.ytQuality !== 'hd720') ytSetQuality('hd720');
         // v160 — one in-place soft retry at 15s frozen: seek back a
         // couple of seconds and play again; a stuck buffer often clears
         // without reloading the whole frame. The 30s failure budget
@@ -3614,7 +3625,7 @@ function playYoutube(epItem) {
               // the duration cannot be read, do not guess.
               try { const d = player.getDuration ? player.getDuration() : -1; if (d === 0 || d === Infinity) { clearNotLive(epItem.liveChannel); markLiveAgain(epItem.liveChannel); } } catch (e) {}
             }
-            ytSetQuality('hd1080'); // v160: request 1080p on every confirmed start — the floor is 720p, never lower
+            if (!P.ytQualityManual) ytSetQuality('hd1080'); // v160: request 1080p on every confirmed start — the floor is 720p, never lower; v208: never overrides a manual pick
             // v119: resume — VOD only. Seek to the saved position
             // (seekTo is the fallback for the &start= URL param, e.g.
             // when a pre-roll ad runs first) and start the position
@@ -4114,7 +4125,7 @@ function showGesture(text) {
    video fit, swipe volume/brightness, and control auto-hide. */
 function setQualityLabel(txt) {
   const el = $('#ctrlQualityTxt'); if (el) el.textContent = txt || 'Auto';
-  const b = $('#ctrlQualityBadge'); if (b) b.style.display = /^1080/.test(txt || '') ? '' : 'none';
+  const b = $('#ctrlQualityBadge'); if (b) b.style.display = /^(4K|2K|1080)/.test(txt || '') ? '' : 'none'; // v208: HD badge for 4K/2K/1080p
 }
 function setSpeedLabel(rate) { const el = $('#ctrlSpeedTxt'); if (el) el.textContent = (rate || 1) + '×'; }
 function setSubsLabel(label) { const el = $('#ctrlSubsTxt'); if (el) el.textContent = label || t('noSubs'); const cc = $('#ctrlCcTop'); if (cc) cc.classList.toggle('active', !!(label && label !== t('noSubs'))); }
@@ -4126,7 +4137,7 @@ function updatePlayerLabels() {
     const v = video();
     setSpeedLabel(ytActive() ? (function () { try { return P.ytPlayer.getPlaybackRate(); } catch (e) { return 1; } })() : v.playbackRate);
     if (ytActive()) {
-      setQualityLabel(P.ytQuality === 'hd1080' ? '1080p' : P.ytQuality === 'hd720' ? '720p' : 'Auto');
+      setQualityLabel(P.ytQuality === 'hd2160' ? '4K' : P.ytQuality === 'hd1440' ? '2K' : P.ytQuality === 'hd1080' ? '1080p' : P.ytQuality === 'hd720' ? '720p' : 'Auto');
       let cur = null; try { cur = P.ytPlayer.getOption('captions', 'track'); } catch (e) {}
       let tracks = null; try { tracks = P.ytPlayer.getOption('captions', 'tracklist'); } catch (e) {}
       if (cur && cur.languageCode) { const tr = (tracks || []).find(x => x.languageCode === cur.languageCode); setSubsLabel(tr ? (tr.languageName || tr.languageCode) : cur.languageCode); }
@@ -4247,12 +4258,20 @@ function openPlayerMenu(kind) {
   const add = (label, active, fn) => { const b = h('button', { type: 'button', class: active ? 'active' : '', text: label }); b.addEventListener('click', () => { menu.hidden = true; P.menuKind = null; fn(); }); menu.append(b); };
   if (kind === 'quality') {
     menu.append(h('div', { text: t('quality'), style: 'padding:.4rem .7rem;font-weight:700;color:var(--muted);font-size:.8rem' }));
-    // v188: YouTube has no file candidates — offer 1080p / 720p through
-    // the IFrame API (the player already requests 1080p on start and
-    // steps down to 720p only on sustained bad net, never lower).
+    // v188: YouTube has no file candidates — offer qualities through
+    // the IFrame API. v208: Auto / 4K (hd2160) / 2K (hd1440) / 1080p /
+    // 720p. DEFAULT is still 1080p (requested on start; steps down to
+    // 720p only on sustained bad net, never lower) — a manual pick
+    // sets P.ytQualityManual and sticks for the session; Auto hands
+    // quality back to YouTube ('default'). A source without 4K/2K
+    // simply has no such level, so the request is skipped and YouTube
+    // falls back to the nearest available.
     if (ytActive()) {
-      add('1080p', P.ytQuality === 'hd1080', () => { ytSetQuality('hd1080'); setQualityLabel('1080p'); });
-      add('720p', P.ytQuality === 'hd720', () => { ytSetQuality('hd720'); setQualityLabel('720p'); });
+      add('Auto', P.ytQuality === 'default' || !P.ytQuality, () => { P.ytQualityManual = true; ytSetQuality('default'); setQualityLabel('Auto'); });
+      add('4K', P.ytQuality === 'hd2160', () => { P.ytQualityManual = true; ytSetQuality('hd2160'); setQualityLabel('4K'); });
+      add('2K', P.ytQuality === 'hd1440', () => { P.ytQualityManual = true; ytSetQuality('hd1440'); setQualityLabel('2K'); });
+      add('1080p', P.ytQuality === 'hd1080', () => { P.ytQualityManual = true; ytSetQuality('hd1080'); setQualityLabel('1080p'); });
+      add('720p', P.ytQuality === 'hd720', () => { P.ytQualityManual = true; ytSetQuality('hd720'); setQualityLabel('720p'); });
     }
     // v61: never show another title's files — candidates are cleared on
     // every open and only stamped for the current item when the resolve
