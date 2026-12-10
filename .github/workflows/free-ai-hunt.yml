@@ -1,12 +1,22 @@
-# Free AI movie hunt for সিনেমা ঝুলি (public movie site)
+# Free AI movie + natok + series hunt for সিনেমা ঝুলি (public movie site)
 #
-# WHAT IT DOES: every 2 hours this scans the recent uploads of a small list
+# WHAT IT DOES: every 2 hours this scans the recent uploads of small lists
 # of VERIFIED official studio YouTube channels, strictly verifies each
-# candidate (official channel, full movie, 720p+, film year >= 2010, oEmbed
-# 200, embeddable) and appends new movies to data/feed.json.
+# candidate and appends new items to data/feed.json — full movies
+# (official channel, full movie, 720p+, film year >= 2010, oEmbed 200,
+# embeddable), full natoks (--kind natok: official channel, full natok,
+# 720p+, upload year >= 2020, at least 15 min, oEmbed 200, embeddable)
+# and full series episodes (--kind series: official channel, full
+# episode 8 min–3 h, 720p+, episode number required, matched to exactly
+# one series already in the feed — a genuinely new series is created
+# only from Episode 1 — oEmbed 200, embeddable).
+# All three hunts run as sequential steps in ONE job so they share a
+# single commit + push (no race on data/feed.json).
 # A free Gemini API key (secret GEMINI_API_KEY) is used only for judgement
-# calls (film year / genre / dubbed language / A-rated); without it the
-# script falls back to Wikipedia year lookup and skips unverifiable titles.
+# calls in movie mode (film year / genre / dubbed language / A-rated);
+# without it the script falls back to Wikipedia year lookup and skips
+# unverifiable titles. Natok and series modes are rule-based (upload year
+# / structural matching) and need no Gemini calls.
 #
 # HOW TO INSTALL (from your phone, on github.com — the Muse GitHub App
 # cannot push workflow files, so create this file yourself):
@@ -53,10 +63,20 @@ jobs:
       - name: Install yt-dlp + requests
         run: pip install --quiet yt-dlp requests
 
-      - name: Run the free AI hunt
+      - name: Run the free AI movie hunt
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python3 scripts/free_ai_hunt.py
+
+      - name: Run the free AI natok hunt
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 scripts/free_ai_hunt.py --kind natok
+
+      - name: Run the free AI series hunt
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 scripts/free_ai_hunt.py --kind series
 
       - name: Commit + push if the feed changed
         run: |
@@ -69,6 +89,6 @@ jobs:
             git status --porcelain
             exit 1
           fi
-          git diff --cached --quiet && echo "No new movies — nothing to push." && exit 0
-          git commit -m "Free AI hunt: add verified movies"
+          git diff --cached --quiet && echo "No new movies/natoks/series episodes — nothing to push." && exit 0
+          git commit -m "Free AI hunt: add verified movies, natoks and series episodes"
           git push
