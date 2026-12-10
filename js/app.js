@@ -1763,7 +1763,13 @@ const LIVE_CHANNELS = [
   // Warriorz vs Abu Dhabi Knight Riders | Match 24". Watch-page
   // UNPLAYABLE from this VM (likely BD-only geo, per v125 precedent —
   // user to confirm playback on his phone in BD).
-  { name: 'T Sports', nameBn: 'টি স্পোর্টস', cat: 'bd', youtubeId: 'N_N5m8D5mLU', liveChannel: 'UC2t9imwIR7xlDfma3CmRKJQ' },
+  // v213: stored ID N_N5m8D5mLU ENDED 2026-12-10 06:00 sweep (watch page:
+  // endTimestamp 2026-12-09T18:23:57Z, ILT20 match over); /live top
+  // Y1LDAg3Y9MU also ENDED 2026-12-09T12:00:17Z ("The Cricket Show",
+  // 31-min recording) — no verified live right now, so the dead fixed
+  // ID is REMOVED; liveChannel embed stays and follows the next live
+  // automatically. Re-add a fixed ID when a verified live appears.
+  { name: 'T Sports', nameBn: 'টি স্পোর্টস', cat: 'bd', liveChannel: 'UC2t9imwIR7xlDfma3CmRKJQ' },
   // v89: Bangladesh Cricket (BCB) — added at the user's request (cricket +
   // football channels, 2026-12-06). Official channel "Bangladesh Cricket :
   // The Tigers" (@bcbtigercricket, 1.28M subs) — streams home matches free
