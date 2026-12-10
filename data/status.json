@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-10T08:35:28+06:00",
+ "checkedAt": "2026-12-10T10:03:09+06:00",
  "liveChannels": 86,
  "recentFixes": [
   "১২টি যাচাইকৃত নতুন মুভি যোগ হয়েছে (v213)",
@@ -7,10 +7,10 @@
   "২টি বোল্ড রোমান্টিক A-rated মুভি যোগ হয়েছে — Young Ones, Arthur Newman (v213)"
  ],
  "titles": {
-  "total": 3080,
-  "movies": 1466,
+  "total": 3093,
+  "movies": 1478,
   "series": 266,
-  "natoks": 1348
+  "natoks": 1349
  },
  "version": "v213"
 }
