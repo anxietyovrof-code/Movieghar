@@ -9649,7 +9649,7 @@
   "addedDate": "2026-12-07",
   "country": "আমেরিকা",
   "description": "FilmRise Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
-  "genre": "Drama",
+  "genre": "Romance",
   "industry": "হলিউড",
   "kind": "movie",
   "language": "ইংরেজি",
@@ -9658,7 +9658,8 @@
   "providerName": "FilmRise Movies (Official)",
   "videoUrl": "",
   "year": 2012,
-  "youtubeId": "H9Yjuul5GIU"
+  "youtubeId": "H9Yjuul5GIU",
+  "aRated": true
  },
  {
   "addedDate": "2026-12-07",
@@ -127897,8 +127898,7 @@
   "videoUrl": "",
   "year": 2014,
   "youtubeId": "9mX5u63_QGA"
- }
-,
+ },
  {
   "addedDate": "2026-12-10",
   "country": "দক্ষিণ আফ্রিকা",
@@ -127979,7 +127979,7 @@
   "addedDate": "2026-12-10",
   "country": "আমেরিকা",
   "description": "আল পাচিনো অভিনীত বার্ধক্য ও প্রেমের কমেডি-ড্রামা — FilmRise Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি।",
-  "genre": "Drama",
+  "genre": "Romance",
   "industry": "হলিউড",
   "kind": "movie",
   "language": "ইংরেজি",
@@ -127988,7 +127988,8 @@
   "providerName": "FilmRise Movies (Official)",
   "videoUrl": "",
   "year": 2014,
-  "youtubeId": "ciDB2PPl5H8"
+  "youtubeId": "ciDB2PPl5H8",
+  "aRated": true
  },
  {
   "addedDate": "2026-12-10",
@@ -128350,5 +128351,37 @@
   "videoUrl": "",
   "year": 2010,
   "youtubeId": "RitSdWtBreM"
+ },
+ {
+  "aRated": true,
+  "addedDate": "2026-12-10",
+  "country": "আমেরিকা",
+  "description": "Popcornflix-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Romance",
+  "industry": "হলিউড",
+  "kind": "movie",
+  "language": "ইংরেজি",
+  "name": "Young Ones",
+  "poster": "https://i.ytimg.com/vi/qHIAfJl9wkE/maxresdefault.jpg",
+  "providerName": "Popcornflix (Official)",
+  "videoUrl": "",
+  "year": 2014,
+  "youtubeId": "qHIAfJl9wkE"
+ },
+ {
+  "aRated": true,
+  "addedDate": "2026-12-10",
+  "country": "আমেরিকা",
+  "description": "Free Movies By Cineverse-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Romance",
+  "industry": "হলিউড",
+  "kind": "movie",
+  "language": "ইংরেজি",
+  "name": "Arthur Newman",
+  "poster": "https://i.ytimg.com/vi/xaZiPfkj2lU/maxresdefault.jpg",
+  "providerName": "Free Movies By Cineverse (Official)",
+  "videoUrl": "",
+  "year": 2012,
+  "youtubeId": "xaZiPfkj2lU"
  }
 ]
