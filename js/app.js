@@ -1899,7 +1899,8 @@ const LIVE_CHANNELS = [
   // author "NBC News" + watch-page isLiveNow:true, channelId matches,
   // started 2026-12-09T11:55:39Z, "LIVE: NBC News NOW - Dec. 9".
   // v217: ID refreshed 2026-12-10 22:05 sweep — old RP4vFAkGZTU ended; new 60WXsWIw0xI verified live, 1080p, oEmbed 200.
-  { name: 'NBC News NOW', nameBn: 'এনবিসি নিউজ নাউ', cat: 'intl', youtubeId: '60WXsWIw0xI', liveChannel: 'UCeY0bbntWzzVIaj2z3QigXg' },
+  // v218: ID refreshed 2026-12-10 22:15 sweep — 60WXsWIw0xI ended (was_live, Trump FBI Academy remarks); new D2Dur_SJJfE verified live, 1080p, oEmbed author "NBC News", watch-page isLive:true, started 2026-12-10T11:43:40Z, "LIVE: NBC News NOW - Dec. 10".
+  { name: 'NBC News NOW', nameBn: 'এনবিসি নিউজ নাউ', cat: 'intl', youtubeId: 'D2Dur_SJJfE', liveChannel: 'UCeY0bbntWzzVIaj2z3QigXg' },
   // v53: CBC News + Fox Weather + CBS News 24/7 — verified 2026-12-05
   // 22:00 sweep (re-verified from 21:45 queue): CBC oEmbed "CBC News",
   // isLiveNow:true, 1080p, unbroken since 2025-04-10; Fox Weather
