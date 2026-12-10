@@ -1308,7 +1308,8 @@ const LIVE_CHANNELS = [
   // 2026-12-07T03:09:09Z; new _6Xi56ZKYks verified: oEmbed author
   // "Ekattor TV", isLive:true, play OK, started 2026-12-07T06:50:53Z,
   // max 720p, embedding allowed, title "LIVE: EKATTOR TV LIVE".
-  { name: 'Ekattor TV', nameBn: 'একাত্তর টিভি', cat: 'bd', youtubeId: '_6Xi56ZKYks', liveChannel: 'UCtqvtAVmad5zywaziN6CbfA' },
+  // v217: ID refreshed 2026-12-10 22:05 sweep — old _6Xi56ZKYks ended; new we-X2YVtiSk verified live, 1080p, oEmbed 200.
+  { name: 'Ekattor TV', nameBn: 'একাত্তর টিভি', cat: 'bd', youtubeId: 'we-X2YVtiSk', liveChannel: 'UCtqvtAVmad5zywaziN6CbfA' },
   { name: 'Channel 24', nameBn: 'চ্যানেল ২৪', cat: 'bd', youtubeId: 'WMlDSbd6uB0', liveChannel: 'UCHLqIOMPk20w-6cFgkA90jw' },
   { name: 'Independent TV', nameBn: 'ইনডিপেনডেন্ট টিভি', cat: 'bd', youtubeId: '-GpTbaAbX5w', liveChannel: 'UCATUkaOHwO9EP_W87zCiPbA' },
   // v42: ID refreshed 2026-12-05 16:19 sweep — old 5dAD8uAyqdE dead since
@@ -1871,7 +1872,8 @@ const LIVE_CHANNELS = [
   // 2026-12-09T11:59:01Z; new RP4vFAkGZTU verified: /live top + oEmbed
   // author "NBC News" + watch-page isLiveNow:true, channelId matches,
   // started 2026-12-09T11:55:39Z, "LIVE: NBC News NOW - Dec. 9".
-  { name: 'NBC News NOW', nameBn: 'এনবিসি নিউজ নাউ', cat: 'intl', youtubeId: 'RP4vFAkGZTU', liveChannel: 'UCeY0bbntWzzVIaj2z3QigXg' },
+  // v217: ID refreshed 2026-12-10 22:05 sweep — old RP4vFAkGZTU ended; new 60WXsWIw0xI verified live, 1080p, oEmbed 200.
+  { name: 'NBC News NOW', nameBn: 'এনবিসি নিউজ নাউ', cat: 'intl', youtubeId: '60WXsWIw0xI', liveChannel: 'UCeY0bbntWzzVIaj2z3QigXg' },
   // v53: CBC News + Fox Weather + CBS News 24/7 — verified 2026-12-05
   // 22:00 sweep (re-verified from 21:45 queue): CBC oEmbed "CBC News",
   // isLiveNow:true, 1080p, unbroken since 2025-04-10; Fox Weather
@@ -1900,7 +1902,8 @@ const LIVE_CHANNELS = [
   // author "CBS News" + watch-page isLiveNow:true, channelId matches,
   // started 2026-12-09T11:59:14Z, "LIVE: Breaking News and Top Stories
   // on CBS News 24/7".
-  { name: 'CBS News 24/7', nameBn: 'সিবিএস নিউজ ২৪/৭', cat: 'intl', youtubeId: 'u3SSXSGfZLg', liveChannel: 'UC8p1vwvWtl6T73JiExfWs1g' },
+  // v217: ID refreshed 2026-12-10 22:05 sweep — old u3SSXSGfZLg ended; new 52AopC7KVIM verified live, 720p, oEmbed 200.
+  { name: 'CBS News 24/7', nameBn: 'সিবিএস নিউজ ২৪/৭', cat: 'intl', youtubeId: '52AopC7KVIM', liveChannel: 'UC8p1vwvWtl6T73JiExfWs1g' },
   // v56: GB News — verified 2026-12-05 22:15 queue, re-verified 22:30
   // sweep: oEmbed author "GBNews", isLiveNow:true, embedding allowed,
   // title "GB News: Watch GB News LIVE and FREE 24/7", one unbroken
@@ -2032,7 +2035,8 @@ const LIVE_CHANNELS = [
   // watch-page isLiveNow:true, channelId matches, started
   // 2026-12-09T11:17:01Z, "LIVE: EAM S Jaishankar Addresses Second
   // Aravalli Summit at JNU".
-  { name: 'NDTV 24x7', nameBn: 'এনডিটিভি ২৪x৭', cat: 'in', youtubeId: 'zVQyjBOtOEM', liveChannel: 'UCZFMm1mMw0F81Z37aaEzTUA' },
+  // v217: ID refreshed 2026-12-10 22:05 sweep — old zVQyjBOtOEM ended; new ISxk0PsaYOE verified live, 1080p, oEmbed 200.
+  { name: 'NDTV 24x7', nameBn: 'এনডিটিভি ২৪x৭', cat: 'in', youtubeId: 'ISxk0PsaYOE', liveChannel: 'UCZFMm1mMw0F81Z37aaEzTUA' },
   // v62: ID refreshed 2026-12-06 12:15 sweep — old N8Rw749J99Y ended
   // 2026-12-04T03:40Z; new giTvfpbaWm8 verified: oEmbed author
   // "Republic World", isLive:true, play OK, started 2026-12-06T05:22:45Z,
@@ -2083,7 +2087,8 @@ const LIVE_CHANNELS = [
   // 2026-12-09T12:10:14Z; new _mih9AxCq78 verified: /live top + oEmbed
   // author "ABP NEWS" + watch-page isLiveNow:true, channelId matches,
   // started 2026-12-09T12:30:55Z, "BIG BREAKING on UP Elections LIVE".
-  { name: 'ABP News', nameBn: 'এবিপি নিউজ', cat: 'in', youtubeId: '_mih9AxCq78', liveChannel: 'UCRWFSbif-RFENbBrSiez1DA' },
+  // v217: ID refreshed 2026-12-10 22:05 sweep — old _mih9AxCq78 ended; new _RM2nC4M3VA verified live, 720p, oEmbed 200.
+  { name: 'ABP News', nameBn: 'এবিপি নিউজ', cat: 'in', youtubeId: '_RM2nC4M3VA', liveChannel: 'UCRWFSbif-RFENbBrSiez1DA' },
   // v39: +4 Indian 24/7 news channels (verified 2026-12-05 00:19 sweep:
   // oEmbed official author + isLive:true + play OK + embedding allowed).
   // DD News: one unbroken run since 2026-04-17, "24x7 News Channel",
