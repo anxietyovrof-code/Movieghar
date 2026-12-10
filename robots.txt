@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://anxietyovrof-code.github.io/Movieghar/sitemap.xml
