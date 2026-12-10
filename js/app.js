@@ -2263,7 +2263,14 @@ const LIVE_CHANNELS = [
   // KtDgZ_M7_IM verified: /live top + oEmbed "24 News HD" + watch-page
   // isLive:true / isLiveContent:true, started 2026-12-09T02:34:00Z,
   // channelId matches.
-  { name: '24 News HD', nameBn: '২৪ নিউজ এইচডি', cat: 'pk', youtubeId: 'KtDgZ_M7_IM', liveChannel: 'UCcmpeVbSSQlZRvHfdC-CRwg' },
+  // v212: stored ID KtDgZ_M7_IM went PRIVATE 2026-12-10 05:45 sweep
+  // (oEmbed 403 twice; watch page: "Private video", LOGIN_REQUIRED);
+  // /live top AFS1mXmP_do is an ended 7-min recording (endTimestamp
+  // 2026-12-09T12:48:34Z, isLiveNow:false) — no verified live right now,
+  // so the dead fixed ID is REMOVED; liveChannel embed stays and follows
+  // the next live automatically. Re-add a fixed ID when a verified live
+  // appears.
+  { name: '24 News HD', nameBn: '২৪ নিউজ এইচডি', cat: 'pk', liveChannel: 'UCcmpeVbSSQlZRvHfdC-CRwg' },
   // v161: ID refreshed 2026-12-08 11:30 sweep — old r17QuTy4mtk ended
   // 2026-12-07T13:27:44Z (watch page: UNPLAYABLE, recording not available);
   // new MXtH9SWJ4mA verified: oEmbed author "Neo News", isLiveNow:true,
