@@ -3411,20 +3411,6 @@
  },
  {
   "country": "ভারত",
-  "description": "Bongo India-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
-  "genre": "Romance",
-  "industry": "মারাঠি",
-  "kind": "movie",
-  "language": "বাংলা ডাবড",
-  "name": "Preetam",
-  "poster": "https://i.ytimg.com/vi/uXE8btca9IU/maxresdefault.jpg",
-  "providerName": "Bongo India (Official)",
-  "videoUrl": "",
-  "year": 1971,
-  "youtubeId": "uXE8btca9IU"
- },
- {
-  "country": "ভারত",
   "description": "Bongo-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
   "genre": "Romantic Comedy",
   "industry": "টলিউড",
@@ -7033,21 +7019,6 @@
   "videoUrl": "",
   "year": 2022,
   "youtubeId": "325rDjempjM"
- },
- {
-  "addedDate": "2026-12-07",
-  "country": "ভারত",
-  "description": "Bongo Cinema-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
-  "genre": "",
-  "industry": "টলিউড",
-  "kind": "movie",
-  "language": "বাংলা ডাবড",
-  "name": "Amigos",
-  "poster": "https://i.ytimg.com/vi/ZJRAObG3kmo/maxresdefault.jpg",
-  "providerName": "Bongo Cinema (Official)",
-  "videoUrl": "",
-  "year": 2023,
-  "youtubeId": "ZJRAObG3kmo"
  },
  {
   "addedDate": "2026-12-07",
@@ -19360,7 +19331,7 @@
  {
   "addedDate": "2026-12-07",
   "country": "বাংলাদেশ",
-  "description": "CINEMAWALA-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে। মোট 21 পর্ব, সবগুলো এখানে।",
+  "description": "CINEMAWALA-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে। মোট 22 পর্ব, সবগুলো এখানে।",
   "episodes": [
    {
     "poster": "https://i.ytimg.com/vi/lhtrvOvbJxc/maxresdefault.jpg",
@@ -19466,6 +19437,11 @@
     "poster": "https://i.ytimg.com/vi/M02OqCDaf2E/maxresdefault.jpg",
     "title": "Episode 21",
     "youtubeId": "M02OqCDaf2E"
+   },
+   {
+    "poster": "https://i.ytimg.com/vi/Mpc5oKjAOa0/maxresdefault.jpg",
+    "title": "Episode 22",
+    "youtubeId": "Mpc5oKjAOa0"
    }
   ],
   "genre": "Drama",
@@ -57261,21 +57237,6 @@
   "videoUrl": "",
   "year": 2021,
   "youtubeId": "v55JKhOqfDE"
- },
- {
-  "addedDate": "2026-12-08",
-  "country": "ভারত",
-  "description": "Bongo Cinema-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
-  "genre": "Comedy",
-  "industry": "মলিউড",
-  "kind": "movie",
-  "language": "বাংলা ডাবড",
-  "name": "Tin Tanete Raja Ujir",
-  "poster": "https://i.ytimg.com/vi/Rxc5HeCju7Q/maxresdefault.jpg",
-  "providerName": "Bongo Cinema (Official)",
-  "videoUrl": "",
-  "year": 2020,
-  "youtubeId": "Rxc5HeCju7Q"
  },
  {
   "addedDate": "2026-12-08",
@@ -128853,5 +128814,65 @@
   "videoUrl": "",
   "year": 2024,
   "youtubeId": "N8cd2QHHx3k"
+ },
+ {
+  "addedDate": "2026-12-10",
+  "country": "বাংলাদেশ",
+  "description": "Eagle Premier Station-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল নাটক — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Drama",
+  "industry": "ঢালিউড",
+  "kind": "natok",
+  "language": "বাংলা",
+  "name": "Gorib Beshe Kotipoti 7",
+  "poster": "https://i.ytimg.com/vi/VJ_E0mU0co8/maxresdefault.jpg",
+  "providerName": "Eagle Premier Station (Official)",
+  "videoUrl": "",
+  "year": 2026,
+  "youtubeId": "VJ_E0mU0co8"
+ },
+ {
+  "addedDate": "2026-12-10",
+  "country": "ভারত",
+  "description": "Bongo India-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Romance",
+  "industry": "টলিউড",
+  "kind": "movie",
+  "language": "বাংলা ডাবড",
+  "name": "Ninnu Kori",
+  "poster": "https://i.ytimg.com/vi/2dVo5QmJdLA/hqdefault.jpg",
+  "providerName": "Bongo India (Official)",
+  "videoUrl": "",
+  "year": 2017,
+  "youtubeId": "2dVo5QmJdLA"
+ },
+ {
+  "addedDate": "2026-12-10",
+  "country": "ভারত",
+  "description": "Bongo India-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Romance",
+  "industry": "টলিউড",
+  "kind": "movie",
+  "language": "বাংলা ডাবড",
+  "name": "Lover",
+  "poster": "https://i.ytimg.com/vi/aRsn3JxaRrs/maxresdefault.jpg",
+  "providerName": "Bongo India (Official)",
+  "videoUrl": "",
+  "year": 2018,
+  "youtubeId": "aRsn3JxaRrs"
+ },
+ {
+  "addedDate": "2026-12-10",
+  "country": "ভারত",
+  "description": "Bongo India-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Comedy",
+  "industry": "কলিউড",
+  "kind": "movie",
+  "language": "বাংলা ডাবড",
+  "name": "Odvut Ovishap",
+  "poster": "https://i.ytimg.com/vi/HWVUe3PZGQc/hqdefault.jpg",
+  "providerName": "Bongo India (Official)",
+  "videoUrl": "",
+  "year": null,
+  "youtubeId": "HWVUe3PZGQc"
  }
 ]

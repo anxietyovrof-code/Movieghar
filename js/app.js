@@ -1696,6 +1696,13 @@ const LIVE_CHANNELS = [
   // /live shows no live player (next bulletin 10PM). Back to
   // channel-embed (v180 plan): embed follows the next live automatically.
   { name: 'Green TV', nameBn: 'গ্রিন টিভি', cat: 'bd', liveChannel: 'UCF6ow6hHAHL2yTAVqR_sbow' },
+  // v214: Boishakhi TV PROMOTED from link-out (2026-12-10 13:00 sweep) —
+  // its news channel @BoishakhiTvNews now runs a genuine 24/7 live:
+  // /live top uZgFND44GoY verified: oEmbed author "Boishakhi Tv News",
+  // watch-page isLiveContent:true, play OK, started 2026-11-26T11:00:04Z
+  // (unbroken run), embedding allowed. Main channel @boishakhitvbd has
+  // no live — the news channel carries the live broadcast.
+  { name: 'Boishakhi TV', nameBn: 'বৈশাখী টিভি', cat: 'bd', youtubeId: 'uZgFND44GoY', liveChannel: 'UCTSvHZkOStz5Ak2J_q6YRlA' },
   // v87: T Sports — added at the user's request ("টি-স্পোর্টস থেকে শুরু
   // করে সব"). Verified 2026-12-06 20:45: oEmbed author "T Sports",
   // isLiveContent:true, live now (ILT20 match sQCHL0FNb68). The match
@@ -2337,9 +2344,12 @@ const LIVE_CHANNELS = [
    LIVE_CHANNELS (live ID dead, no 24/7 replacement).
    v43: Maasranga, Mohona, Global, Sangsad + Bangla TV PROMOTED to
    LIVE_CHANNELS (live simulcasts found 2026-12-05 17:19 sweep);
-   only Boishakhi TV remains a link-out (its /live video is not live). */
+   only Boishakhi TV remains a link-out (its /live video is not live).
+   v214: Boishakhi TV PROMOTED to LIVE_CHANNELS (2026-12-10 13:00 sweep —
+   24/7 live found on its news channel @BoishakhiTvNews); no link-outs
+   remain — the list is empty until a Bangladeshi channel is found with
+   an official YouTube channel but no 24/7 live. */
 const LIVE_LINKOUTS = [
-  { name: 'Boishakhi TV', nameBn: 'বৈশাখী টিভি', cat: 'bd', url: 'https://www.youtube.com/@boishakhitvbd' }
 ];
 function catKey(c) { return c === 'all' ? 'catAll' : c === 'bd' ? 'catBd' : c === 'pk' ? 'catPk' : c === 'in' ? 'catIn' : c === 'intl' ? 'catIntl' : c === 'ent' ? 'catEnt' : c === 'music' ? 'catMusic' : c === 'kids' ? 'catKids' : 'catRel'; }
 /* v52: custom channels (~1,200 on the owner's phone) are parsed from
@@ -2574,6 +2584,7 @@ function renderLiveLinkouts() {
   const show = S.liveCat === 'all' || S.liveCat === 'bd';
   sec.hidden = !show;
   if (!show) return;
+  if (!LIVE_LINKOUTS.length) { sec.hidden = true; return; } // v214: no link-outs left
   sec.append(h('h2', { class: 'row-title', text: t('linkoutTitle') + ' · ' + LIVE_LINKOUTS.length }));
   sec.append(h('p', { class: 'hint', text: t('linkoutNote') }));
   const wrap = h('div', { class: 'grid' });
