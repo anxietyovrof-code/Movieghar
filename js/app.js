@@ -979,7 +979,33 @@ function filteredItems() {
      did nothing. addedDate desc, then addedAt desc, then feed position desc
      (same-day additions, latest first) — same tiebreak as Trending. */
   else if (s === 'newest') { const idx = new Map(S.library.map((it, i) => [it, i])); items.sort((a, b) => (b.addedDate || '').localeCompare(a.addedDate || '') || (b.addedAt || 0) - (a.addedAt || 0) || (idx.get(b) - idx.get(a))); }
+  /* v218 (user 2026-12-10 22:25): Home mixes movies + natoks. Natok
+     batches used to land as one solid block (same addedDate, adjacent
+     feed positions), so the top of Home looked natok-only for a stretch.
+     With no query, no active filters and the default 'newest' sort on
+     Home, weave natoks evenly through the rest so movies and natoks
+     alternate down the page. Other tabs keep their own kind; search,
+     filters and other sorts are untouched. */
+  if (!q && S.tab === 'home' && s === 'newest' && !f.genre && !f.lang && !f.industry && !f.year && !f.provider) items = interleaveHome(items);
   return items;
+}
+function interleaveHome(items) {
+  /* Evenly space natoks through the rest of the list (movies, series,
+     other) — one natok after every (rest.length / natoks.length) items,
+     so neither kind ever forms a solid block. Either side empty means
+     there is nothing to mix. */
+  const natoks = items.filter(it => it.kind === 'natok');
+  const rest = items.filter(it => it.kind !== 'natok');
+  if (!natoks.length || !rest.length) return items;
+  const step = rest.length / natoks.length;
+  const out = [];
+  let n = 0;
+  for (let i = 0; i < rest.length; i++) {
+    out.push(rest[i]);
+    while (n < natoks.length && (n + 1) * step <= i + 1) { out.push(natoks[n]); n++; }
+  }
+  while (n < natoks.length) out.push(natoks[n++]);
+  return out;
 }
 function cardEl(item, opts) {
   const card = h('div', { class: 'card', role: 'button', tabindex: '0', onclick: () => openDetail(item) });
