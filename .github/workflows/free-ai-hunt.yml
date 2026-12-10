@@ -1,0 +1,74 @@
+# Free AI movie hunt for সিনেমা ঝুলি (public movie site)
+#
+# WHAT IT DOES: every 2 hours this scans the recent uploads of a small list
+# of VERIFIED official studio YouTube channels, strictly verifies each
+# candidate (official channel, full movie, 720p+, film year >= 2010, oEmbed
+# 200, embeddable) and appends new movies to data/feed.json.
+# A free Gemini API key (secret GEMINI_API_KEY) is used only for judgement
+# calls (film year / genre / dubbed language / A-rated); without it the
+# script falls back to Wikipedia year lookup and skips unverifiable titles.
+#
+# HOW TO INSTALL (from your phone, on github.com — the Muse GitHub App
+# cannot push workflow files, so create this file yourself):
+#   1. Repo -> Settings -> Secrets and variables -> Actions -> New secret:
+#      name GEMINI_API_KEY, value = your free key from aistudio.google.com
+#      (never share the key in chat).
+#   2. Repo -> Add file -> Create new file, path:
+#      .github/workflows/free-ai-hunt.yml — paste this whole file.
+#   3. Same way, create scripts/free_ai_hunt.py (paste that file).
+#   4. Actions tab -> run it once manually ("Run workflow") to test.
+#
+# COST: GitHub Actions is free + unlimited minutes for public repos on
+# standard runners. Gemini free tier is ~1,500 requests/day (Flash models),
+# no credit card. This workflow makes only a handful of Gemini calls per run.
+
+name: Free AI movie hunt
+
+on:
+  schedule:
+    # Every 2 hours, at :15 UTC (offset from the Muse jobs, which run at :45).
+    - cron: "15 */2 * * *"
+  workflow_dispatch:  # manual run from the Actions tab (for testing)
+
+permissions:
+  contents: write  # needed to commit data/feed.json with GITHUB_TOKEN
+
+concurrency:
+  group: free-ai-hunt
+  cancel-in-progress: true
+
+jobs:
+  hunt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install yt-dlp + requests
+        run: pip install --quiet yt-dlp requests
+
+      - name: Run the free AI hunt
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 scripts/free_ai_hunt.py
+
+      - name: Commit + push if the feed changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/feed.json
+          # Only data/feed.json may change; anything else aborts the push.
+          if [ -n "$(git status --porcelain -- ':!data/feed.json')" ]; then
+            echo "ERROR: files outside data/feed.json changed — refusing to push"
+            git status --porcelain
+            exit 1
+          fi
+          git diff --cached --quiet && echo "No new movies — nothing to push." && exit 0
+          git commit -m "Free AI hunt: add verified movies"
+          git push
