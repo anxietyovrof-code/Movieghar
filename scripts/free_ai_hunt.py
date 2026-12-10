@@ -43,7 +43,10 @@ UA = {"User-Agent": "CinemaJhuliFreeHunt/1.0 (github.com/anxietyovrof-code/Movie
 # ---------------------------------------------------------------- channels
 # Every URL below was verified (2026-12-10) to resolve to the real official
 # channel. Bongo Movies' handle is @BongoBDMovies, so its channel-ID URL is
-# used. If a handle ever stops resolving, the run skips that channel and
+# used. 8 more channels (Goldmines Bollywood/Dishoom/Movies/Housefull/Action/
+# Bhojpuri, B4U Movies, Eros Bengali) were verified the same day and added
+# 2026-12-10 — each resolves and its recent uploads include full movies.
+# If a handle ever stops resolving, the run skips that channel and
 # says so in the summary instead of guessing a replacement.
 CHANNELS = [
     {"key": "goldmines", "label": "Goldmines", "url": "https://www.youtube.com/@GoldminesTelefilms/videos",
@@ -70,6 +73,22 @@ CHANNELS = [
      "expect": "Aditya", "language": "হিন্দি ডাবড", "industry": "বলিউড", "country": "ভারত"},
     {"key": "filmrise", "label": "FilmRise Movies", "url": "https://www.youtube.com/@FilmRiseMovies/videos",
      "expect": "FilmRise", "language": "ইংরেজি", "industry": "হলিউড", "country": "আমেরিকা"},
+    {"key": "goldmines-bollywood", "label": "Goldmines Bollywood", "url": "https://www.youtube.com/@goldminesbollywood/videos",
+     "expect": "Goldmines", "language": "হিন্দি", "industry": "বলিউড", "country": "ভারত"},
+    {"key": "goldmines-dishoom", "label": "Goldmines Dishoom", "url": "https://www.youtube.com/@goldminesdishoom/videos",
+     "expect": "Goldmines", "language": "হিন্দি ডাবড", "industry": "বলিউড", "country": "ভারত"},
+    {"key": "goldmines-movies", "label": "Goldmines Movies", "url": "https://www.youtube.com/@goldmineshindi/videos",
+     "expect": "Goldmines", "language": "হিন্দি ডাবড", "industry": "বলিউড", "country": "ভারত"},
+    {"key": "goldmines-housefull", "label": "Goldmines Housefull", "url": "https://www.youtube.com/@goldmineshousefull/videos",
+     "expect": "Goldmines", "language": "হিন্দি ডাবড", "industry": "বলিউড", "country": "ভারত"},
+    {"key": "goldmines-action", "label": "Goldmines Action", "url": "https://www.youtube.com/@goldminesactionmovies/videos",
+     "expect": "Goldmines", "language": "হিন্দি ডাবড", "industry": "বলিউড", "country": "ভারত"},
+    {"key": "goldmines-bhojpuri", "label": "Goldmines Bhojpuri", "url": "https://www.youtube.com/@GoldminesBhojpuri/videos",
+     "expect": "Goldmines", "language": "ভোজপুরি ডাবড", "industry": "বলিউড", "country": "ভারত"},
+    {"key": "b4u-movies", "label": "B4U Movies", "url": "https://www.youtube.com/@B4UMovies/videos",
+     "expect": "B4U", "language": "হিন্দি", "industry": "বলিউড", "country": "ভারত"},
+    {"key": "eros-bengali", "label": "Eros Bengali", "url": "https://www.youtube.com/@erosuniversebengali/videos",
+     "expect": "Eros", "language": "বাংলা", "industry": "টালিগঞ্জ", "country": "ভারত"},
 ]
 
 BLOCKED_TITLES = ("dohon", "kistimaat", "দোহন", "কিস্তিমাত")
@@ -680,7 +699,10 @@ def main():
     seen_this_run = set()
     # Dubbed-first priority: sort channels so dubbed families go first.
     dubbed_keys = {"goldmines", "goldmines-bengali", "pen-movies",
-                   "aditya-movies", "shemaroo-bengali"}
+                   "aditya-movies", "shemaroo-bengali",
+                   "goldmines-dishoom", "goldmines-movies",
+                   "goldmines-housefull", "goldmines-action",
+                   "goldmines-bhojpuri"}
     ordered = sorted(CHANNELS,
                      key=lambda c: 0 if c["key"] in dubbed_keys else 1)
 
