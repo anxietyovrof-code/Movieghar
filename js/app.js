@@ -1665,7 +1665,12 @@ const LIVE_CHANNELS = [
   // 2026-12-07T16:30:11Z, max 1080p, "গ্লোবাল মিউজিক এর পুন:প্রচার"
   // (Global Folk music rebroadcast on Global TV's /live; daily 16:30
   // program — ID rotates, sweep follows /live each run).
-  { name: 'Global TV', nameBn: 'গ্লোবাল টিভি', cat: 'bd', youtubeId: 'drtTLBGzU3U', liveChannel: 'UCvmFHb_tbHx59TvXMldoRQQ' },
+  // v219: refreshed 2026-12-10 22:45 sweep — drtTLBGzU3U ENDED
+  // (was_live, "গ্লোবাল মিউজিক এর পুন:প্রচার"); new XRPg-IDX4Z8
+  // verified: oEmbed author "Global Folk", watch-page isLiveContent:true,
+  // isLive:true, channelId UCvmFHb_tbHx59TvXMldoRQQ (= stored liveChannel),
+  // started 2026-12-10T16:30:15Z, max 720p, "মনির বাউলা ও লাবনী আক্তার".
+  { name: 'Global TV', nameBn: 'গ্লোবাল টিভি', cat: 'bd', youtubeId: 'XRPg-IDX4Z8', liveChannel: 'UCvmFHb_tbHx59TvXMldoRQQ' },
   { name: 'Sangsad TV', nameBn: 'সংসদ টিভি', cat: 'bd', youtubeId: 'uLZ7JpykJGo', liveChannel: 'UCyJPTg0QP6FqUkvOocf2Gtg' },
   // v178: 2026-12-08 18:30 sweep — old c6jHwHsWhXE ENDED 2026-12-03;
   // /live top 6i3ZbBVCYXQ ENDED 2026-02-18 (other channel). ALSO FIXED:
