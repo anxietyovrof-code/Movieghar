@@ -19360,7 +19360,7 @@
  {
   "addedDate": "2026-12-07",
   "country": "বাংলাদেশ",
-  "description": "CINEMAWALA-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে। মোট 22 পর্ব, সবগুলো এখানে।",
+  "description": "CINEMAWALA-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে। মোট 21 পর্ব, সবগুলো এখানে।",
   "episodes": [
    {
     "poster": "https://i.ytimg.com/vi/lhtrvOvbJxc/maxresdefault.jpg",
@@ -19466,11 +19466,6 @@
     "poster": "https://i.ytimg.com/vi/M02OqCDaf2E/maxresdefault.jpg",
     "title": "Episode 21",
     "youtubeId": "M02OqCDaf2E"
-   },
-   {
-    "poster": "https://i.ytimg.com/vi/Mpc5oKjAOa0/maxresdefault.jpg",
-    "title": "Episode 22",
-    "youtubeId": "Mpc5oKjAOa0"
    }
   ],
   "genre": "Drama",
@@ -128858,20 +128853,5 @@
   "videoUrl": "",
   "year": 2024,
   "youtubeId": "N8cd2QHHx3k"
- },
- {
-  "addedDate": "2026-12-10",
-  "country": "বাংলাদেশ",
-  "description": "Eagle Premier Station-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল নাটক — সরাসরি YouTube প্লেয়ারেই চলবে।",
-  "genre": "Drama",
-  "industry": "ঢালিউড",
-  "kind": "natok",
-  "language": "বাংলা",
-  "name": "Gorib Beshe Kotipoti 7",
-  "poster": "https://i.ytimg.com/vi/VJ_E0mU0co8/maxresdefault.jpg",
-  "providerName": "Eagle Premier Station (Official)",
-  "videoUrl": "",
-  "year": 2026,
-  "youtubeId": "VJ_E0mU0co8"
  }
 ]
