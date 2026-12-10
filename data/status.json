@@ -1,16 +1,16 @@
 {
- "checkedAt": "2026-12-10T10:03:09+06:00",
- "liveChannels": 86,
- "recentFixes": [
-  "১২টি যাচাইকৃত নতুন মুভি যোগ হয়েছে (v213)",
-  "৫টি HD 18+ IA টাইটেল যোগ হয়েছে (v213)",
-  "২টি বোল্ড রোমান্টিক A-rated মুভি যোগ হয়েছে — Young Ones, Arthur Newman (v213)"
- ],
+ "checkedAt": "2026-12-10T10:17:01+06:00",
+ "version": "v213",
  "titles": {
   "total": 3093,
   "movies": 1478,
   "series": 266,
   "natoks": 1349
  },
- "version": "v213"
+ "liveChannels": 86,
+ "recentFixes": [
+  "১২টি যাচাইকৃত নতুন মুভি যোগ হয়েছে (v213)",
+  "৫টি HD 18+ IA টাইটেল যোগ হয়েছে (v213)",
+  "২টি বোল্ড রোমান্টিক A-rated মুভি যোগ হয়েছে — Young Ones, Arthur Newman (v213)"
+ ]
 }
