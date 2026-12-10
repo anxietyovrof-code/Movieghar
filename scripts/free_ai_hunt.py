@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Free AI movie + natok hunt for সিনেমা ঝুলি (public movie site).
+"""Free AI movie + natok + series hunt for সিনেমা ঝুলি (public movie site).
 
 Runs on GitHub Actions (free, public repo) on a schedule. It scans the
 recent uploads of small lists of VERIFIED official studio YouTube channels,
 strictly verifies each candidate, and appends new full movies (--kind movie,
-default) or full natoks (--kind natok) to data/feed.json. No Muse tokens
-are used.
+default), full natoks (--kind natok), or full series episodes
+(--kind series) to data/feed.json. No Muse tokens are used.
 
 - Official channels only. Never aggregators / re-uploads.
 - Movies: full movies only, 720p+, year >= 2010 (original film year, not
@@ -14,9 +14,19 @@ are used.
   (full natoks run ~20-60+ min; anything shorter is a clip). No serial
   episodes, no "Best Of"/"Combo" compilations, no web films (films go to
   the movie hunt, never here).
+- Series: full episodes only, 720p+, 8 min to 3 h (livestream archives
+  are not episodes). Every episode must carry an episode number
+  (Episode/EP/পর্ব/Part) and match exactly ONE series already in the feed
+  (by series name, season-aware); a genuinely new series is created
+  only from a clear series name + EPISODE 1 (a later episode of an
+  unknown series cannot seed a series). Ambiguous matches are
+  skipped, never attached to the wrong series. Clips, trailers, promos,
+  songs, "Best Of"/compilations and standalone natoks are rejected.
+  Mehmed is never added in any form (user's choice).
 - Optional Gemini API key (env GEMINI_API_KEY) for judgement calls
   (original year, genre, dubbed language, A-rated, clean title) in movie
-  mode. Natok mode is rule-based: the upload year is authoritative, so no
+  mode. Natok and series modes are rule-based: the upload year is
+  authoritative for natoks, and series matching is structural, so no
   Gemini/Wikipedia year lookup is needed there.
   Without a key it falls back to Wikipedia year lookup + rule-based checks;
   a title whose year cannot be verified is SKIPPED, never guessed.
@@ -27,7 +37,7 @@ are used.
 Usage:
     python3 scripts/free_ai_hunt.py [--root DIR] [--dry-run]
                                    [--limit-per-channel N]
-                                   [--kind {movie,natok}]
+                                   [--kind {movie,natok,series}]
 """
 
 import argparse
@@ -188,6 +198,224 @@ EP_RE = re.compile(r"\bep\.?\s*\d+\b", re.I)
 
 MIN_NATOK_DURATION_S = 15 * 60  # full natok: at least 15 min (typically 20-60+)
 MIN_NATOK_YEAR = 2020  # upload year; no natoks below 2020 (user rule)
+
+# ---------------------------------------------------------------- series
+# Watched series-provider channels (official only). Every channel ID below
+# was verified 2026-12-10 — either it is one of the 29 channels the
+# series auto-sync polls (fetch-rss scripts in the run notes), or it was
+# read off a live feed episode's own yt-dlp metadata (channel_id of an
+# episode already on the site). Deepto TV's ID is also the one given for
+# the Turkish Bengali-dubbed source. Never guessed; if an ID cannot be
+# verified it is left out and noted in the run notes.
+# "language"/"industry"/"country" are the defaults used ONLY when a
+# genuinely new series is created; episodes appended to an existing series
+# always inherit that series' own tags. Bongo Dub carries dubbed series
+# from several countries, so its industry/country stay blank until known.
+SERIES_CHANNELS = [
+    # Bangladeshi drama / serial channels (series auto-sync list).
+    {"key": "deepto-natok", "label": "Deepto Natok",
+     "url": "https://www.youtube.com/channel/UCVlUfN0sAILHcqgtWSxEPRg/videos",
+     "expect": "Deepto Natok", "channel_id": "UCVlUfN0sAILHcqgtWSxEPRg",
+     "language": "বাংলা", "industry": "ঢালিউড", "country": "বাংলাদেশ"},
+    {"key": "gaanchill-drama", "label": "Gaanchill Drama & Cinema",
+     "url": "https://www.youtube.com/channel/UC7OMFS5E44iESIiYBt9xUzg/videos",
+     "expect": "Gaanchill Drama & Cinema", "channel_id": "UC7OMFS5E44iESIiYBt9xUzg",
+     "language": "বাংলা", "industry": "ঢালিউড", "country": "বাংলাদেশ"},
+    {"key": "cd-choice-drama", "label": "CD CHOICE Drama",
+     "url": "https://www.youtube.com/channel/UCfjRxz-HBz_BhL_GpVJgRLg/videos",
+     "expect": "CD CHOICE Drama", "channel_id": "UCfjRxz-HBz_BhL_GpVJgRLg",
+     "language": "বাংলা", "industry": "ঢালিউড", "country": "বাংলাদেশ"},
+    {"key": "maasranga-drama", "label": "Maasranga Drama",
+     "url": "https://www.youtube.com/channel/UCGSWnwv4-V3sD6x9Ezd3yNw/videos",
+     "expect": "Maasranga Drama", "channel_id": "UCGSWnwv4-V3sD6x9Ezd3yNw",
+     "language": "বাংলা", "industry": "ঢালিউড", "country": "বাংলাদেশ"},
+    {"key": "banglavision-drama", "label": "Banglavision DRAMA",
+     "url": "https://www.youtube.com/channel/UCsr6QVeLlkitleHoS0T4IxQ/videos",
+     "expect": "Banglavision DRAMA", "channel_id": "UCsr6QVeLlkitleHoS0T4IxQ",
+     "language": "বাংলা", "industry": "ঢালিউড", "country": "বাংলাদেশ"},
+    {"key": "rtv-drama", "label": "Rtv Drama",
+     "url": "https://www.youtube.com/channel/UC2PvBto6gvSLVub6CdwaivA/videos",
+     "expect": "Rtv Drama", "channel_id": "UC2PvBto6gvSLVub6CdwaivA",
+     "language": "বাংলা", "industry": "ঢালিউড", "country": "বাংলাদেশ"},
+    {"key": "bongo-dramas", "label": "Bongo Dramas",
+     "url": "https://www.youtube.com/channel/UCOYO3aGLstUQQEGsy8PHU-g/videos",
+     "expect": "Bongo Dramas", "channel_id": "UCOYO3aGLstUQQEGsy8PHU-g",
+     "language": "বাংলা", "industry": "ঢালিউড", "country": "বাংলাদেশ"},
+    {"key": "eagle-bangla-natok", "label": "Eagle Bangla Natok",
+     "url": "https://www.youtube.com/channel/UCKRdwLxk_hBeiziMdNxDuoA/videos",
+     "expect": "Eagle Bangla Natok", "channel_id": "UCKRdwLxk_hBeiziMdNxDuoA",
+     "language": "বাংলা", "industry": "ঢালিউড", "country": "বাংলাদেশ"},
+    {"key": "eagle-premier-station", "label": "Eagle Premier Station",
+     "url": "https://www.youtube.com/channel/UCTJwrpjIWnQUhSXHgsIZPpw/videos",
+     "expect": "Eagle Premier Station", "channel_id": "UCTJwrpjIWnQUhSXHgsIZPpw",
+     "language": "বাংলা", "industry": "ঢালিউড", "country": "বাংলাদেশ"},
+    {"key": "cinemawala", "label": "CINEMAWALA",
+     "url": "https://www.youtube.com/channel/UCzUpRdOwrILcg6c6dKxPr0g/videos",
+     "expect": "CINEMAWALA", "channel_id": "UCzUpRdOwrILcg6c6dKxPr0g",
+     "language": "বাংলা", "industry": "ঢালিউড", "country": "বাংলাদেশ"},
+    {"key": "deepto-tv", "label": "Deepto TV",
+     "url": "https://www.youtube.com/channel/UC-xwwLWkh1Ypt90iJ7BvBew/videos",
+     "expect": "Deepto TV", "channel_id": "UC-xwwLWkh1Ypt90iJ7BvBew",
+     "language": "বাংলা ডাবড", "industry": "তুর্কি", "country": "তুরস্ক"},
+    {"key": "bongo-dub", "label": "Bongo Dub",
+     "url": "https://www.youtube.com/channel/UCf2w3l4N7fniekZEI8B9JBg/videos",
+     "expect": "Bongo Dub", "channel_id": "UCf2w3l4N7fniekZEI8B9JBg",
+     "language": "বাংলা ডাবড", "industry": "", "country": ""},
+    {"key": "satv-natok", "label": "SATV Natok",
+     "url": "https://www.youtube.com/channel/UCc-Kgc5toBaVu_sJAcqaxbQ/videos",
+     "expect": "SATV Natok", "channel_id": "UCc-Kgc5toBaVu_sJAcqaxbQ",
+     "language": "বাংলা", "industry": "ঢালিউড", "country": "বাংলাদেশ"},
+    {"key": "bongo", "label": "Bongo",
+     "url": "https://www.youtube.com/channel/UC9nuJbEL-AMJLLqc2-ej8xQ/videos",
+     "expect": "Bongo", "channel_id": "UC9nuJbEL-AMJLLqc2-ej8xQ",
+     "language": "বাংলা", "industry": "ঢালিউড", "country": "বাংলাদেশ"},
+    {"key": "boom-films", "label": "Boom Films",
+     "url": "https://www.youtube.com/channel/UCQzOw8ElUZ12QcvCiTJGNBA/videos",
+     "expect": "Boom Films", "channel_id": "UCQzOw8ElUZ12QcvCiTJGNBA",
+     "language": "বাংলা", "industry": "ঢালিউড", "country": "বাংলাদেশ"},
+    {"key": "eagle-web-series", "label": "Eagle Web Series",
+     "url": "https://www.youtube.com/channel/UCEKtrrr8Dmuw9RPXiWNSYFQ/videos",
+     "expect": "Eagle Web Series", "channel_id": "UCEKtrrr8Dmuw9RPXiWNSYFQ",
+     "language": "বাংলা", "industry": "ঢালিউড", "country": "বাংলাদেশ"},
+    {"key": "bongo-india", "label": "Bongo India",
+     "url": "https://www.youtube.com/channel/UCdtrTvOtGCFeo8OC5L954Ig/videos",
+     "expect": "Bongo India", "channel_id": "UCdtrTvOtGCFeo8OC5L954Ig",
+     "language": "বাংলা", "industry": "ঢালিউড", "country": "বাংলাদেশ"},
+    {"key": "nagorik-drama-series", "label": "Nagorik Drama Series",
+     "url": "https://www.youtube.com/channel/UC2hj_CEPzpE3frD8uWPSrRw/videos",
+     "expect": "Nagorik Drama Series", "channel_id": "UC2hj_CEPzpE3frD8uWPSrRw",
+     "language": "বাংলা ডাবড", "industry": "তুর্কি", "country": "তুরস্ক"},
+    {"key": "arafta-bengali", "label": "Arafta - Bengali",
+     "url": "https://www.youtube.com/channel/UCA59zwvmkPwL5pkQk9gkbmQ/videos",
+     "expect": "Arafta - Bengali", "channel_id": "UCA59zwvmkPwL5pkQk9gkbmQ",
+     "language": "বাংলা ডাবড", "industry": "তুর্কি", "country": "তুরস্ক"},
+    {"key": "apon-entertainment", "label": "APON Entertainment",
+     "url": "https://www.youtube.com/channel/UC12G9ZP-ifrOCCYMEWOp-6g/videos",
+     "expect": "APON Entertainment", "channel_id": "UC12G9ZP-ifrOCCYMEWOp-6g",
+     "language": "বাংলা ডাবড", "industry": "চীনা", "country": "চীন"},
+    {"key": "boishakhi-tv", "label": "Boishakhi TV",
+     "url": "https://www.youtube.com/channel/UCFlSrobAqUBzN80Et09iRQA/videos",
+     "expect": "Boishakhi TV", "channel_id": "UCFlSrobAqUBzN80Et09iRQA",
+     "language": "বাংলা", "industry": "ঢালিউড", "country": "বাংলাদেশ"},
+    {"key": "my-tv", "label": "My TV",
+     "url": "https://www.youtube.com/channel/UC9zgYOQB6zkleAQjW53DLeQ/videos",
+     "expect": "My TV", "channel_id": "UC9zgYOQB6zkleAQjW53DLeQ",
+     "language": "বাংলা", "industry": "ঢালিউড", "country": "বাংলাদেশ"},
+    {"key": "my-tv-natok", "label": "My TV Natok",
+     "url": "https://www.youtube.com/channel/UChPnCxb94HNmTFCBlaj3nqw/videos",
+     "expect": "My TV Natok", "channel_id": "UChPnCxb94HNmTFCBlaj3nqw",
+     "language": "বাংলা", "industry": "ঢালিউড", "country": "বাংলাদেশ"},
+    {"key": "my-tv-entertainment", "label": "My TV Entertainment",
+     "url": "https://www.youtube.com/channel/UCxH_2iu_9pWtfX-cXJuZh3g/videos",
+     "expect": "My TV Entertainment", "channel_id": "UCxH_2iu_9pWtfX-cXJuZh3g",
+     "language": "বাংলা", "industry": "ঢালিউড", "country": "বাংলাদেশ"},
+    {"key": "ntv-natok", "label": "NTV Natok",
+     "url": "https://www.youtube.com/channel/UCsjSRfeVFmJcps2Bki1dRCw/videos",
+     "expect": "NTV Natok", "channel_id": "UCsjSRfeVFmJcps2Bki1dRCw",
+     "language": "বাংলা", "industry": "ঢালিউড", "country": "বাংলাদেশ"},
+    {"key": "rtv-drama-serial", "label": "Rtv Drama Serial",
+     "url": "https://www.youtube.com/channel/UCLRgwoSpvgFGuzMeSzWG6xQ/videos",
+     "expect": "Rtv Drama Serial", "channel_id": "UCLRgwoSpvgFGuzMeSzWG6xQ",
+     "language": "বাংলা", "industry": "ঢালিউড", "country": "বাংলাদেশ"},
+    {"key": "dhruba-tv", "label": "Dhruba TV",
+     "url": "https://www.youtube.com/channel/UC7VrN38YkMmdr1hFrdaICAA/videos",
+     "expect": "Dhruba TV", "channel_id": "UC7VrN38YkMmdr1hFrdaICAA",
+     "language": "বাংলা", "industry": "ঢালিউড", "country": "বাংলাদেশ"},
+    {"key": "eagle-drama-series", "label": "Eagle Drama Series",
+     "url": "https://www.youtube.com/channel/UCZm6MFFcmSclhI-KqPun5lA/videos",
+     "expect": "Eagle Drama Series", "channel_id": "UCZm6MFFcmSclhI-KqPun5lA",
+     "language": "বাংলা", "industry": "ঢালিউড", "country": "বাংলাদেশ"},
+    {"key": "maasranga-tv", "label": "Maasranga TV",
+     "url": "https://www.youtube.com/channel/UCJGnNvYgPpUhd7ImU9diBSQ/videos",
+     "expect": "Maasranga TV", "channel_id": "UCJGnNvYgPpUhd7ImU9diBSQ",
+     "language": "বাংলা", "industry": "ঢালিউড", "country": "বাংলাদেশ"},
+    # Dubbed / foreign series providers already on the site (channel IDs
+    # read off live feed episodes' own metadata, 2026-12-10).
+    {"key": "osman-urdu-atv", "label": "Kurulus Osman Urdu by atv",
+     "url": "https://www.youtube.com/channel/UCc_ExYKEewFxSprpNUzxXiw/videos",
+     "expect": "Kurulus Osman Urdu by atv", "channel_id": "UCc_ExYKEewFxSprpNUzxXiw",
+     "language": "উর্দু ডাবড", "industry": "তুর্কি", "country": "তুরস্ক"},
+    {"key": "elif-urdu", "label": "Elif Urdu",
+     "url": "https://www.youtube.com/channel/UCfyK_QavDeUZ6bHyUND9EwQ/videos",
+     "expect": "Elif Urdu", "channel_id": "UCfyK_QavDeUZ6bHyUND9EwQ",
+     "language": "উর্দু ডাবড", "industry": "তুর্কি", "country": "তুরস্ক"},
+    {"key": "tabii-urdu", "label": "tabii Urdu",
+     "url": "https://www.youtube.com/channel/UCfiM9_Me5QJBEr0PItkbXgw/videos",
+     "expect": "tabii Urdu", "channel_id": "UCfiM9_Me5QJBEr0PItkbXgw",
+     "language": "উর্দু ডাবড", "industry": "তুর্কি", "country": "তুরস্ক"},
+    {"key": "pyaar-lafzon-mein-kahan", "label": "Pyaar Lafzon Mein Kahan",
+     "url": "https://www.youtube.com/channel/UCSZCTqWb3uP7ozMaZnYOA-A/videos",
+     "expect": "Pyaar Lafzon Mein Kahan", "channel_id": "UCSZCTqWb3uP7ozMaZnYOA-A",
+     "language": "উর্দু ডাবড", "industry": "তুর্কি", "country": "তুরস্ক"},
+    {"key": "destan", "label": "Destan",
+     "url": "https://www.youtube.com/channel/UCZKHEpftibo-F1WgX4oXeWw/videos",
+     "expect": "Destan", "channel_id": "UCZKHEpftibo-F1WgX4oXeWw",
+     "language": "তুর্কি", "industry": "তুর্কি", "country": "তুরস্ক"},
+    {"key": "teskilat", "label": "Teşkilat",
+     "url": "https://www.youtube.com/channel/UCt8FO3MT1fWD-UI7hnutj8A/videos",
+     "expect": "Teşkilat", "channel_id": "UCt8FO3MT1fWD-UI7hnutj8A",
+     "language": "তুর্কি", "industry": "তুর্কি", "country": "তুরস্ক"},
+    {"key": "great-seljuks", "label": "The Great Seljuks",
+     "url": "https://www.youtube.com/channel/UCubM4jGmZ8sA0ASaG1ly2sw/videos",
+     "expect": "The Great Seljuks", "channel_id": "UCubM4jGmZ8sA0ASaG1ly2sw",
+     "language": "তুর্কি", "industry": "তুর্কি", "country": "তুরস্ক"},
+    {"key": "hum-tv", "label": "HUM TV",
+     "url": "https://www.youtube.com/channel/UCEeEQxm6qc_qaTE7qTV5aLQ/videos",
+     "expect": "HUM TV", "channel_id": "UCEeEQxm6qc_qaTE7qTV5aLQ",
+     "language": "উর্দু", "industry": "ললিউড", "country": "পাকিস্তান"},
+    {"key": "ary-digital", "label": "ARY Digital",
+     "url": "https://www.youtube.com/channel/UC4JCksJF76g_MdzPVBJoC3Q/videos",
+     "expect": "ARY Digital", "channel_id": "UC4JCksJF76g_MdzPVBJoC3Q",
+     "language": "উর্দু", "industry": "ললিউড", "country": "পাকিস্তান"},
+    {"key": "kbs-world-tv", "label": "KBS WORLD TV",
+     "url": "https://www.youtube.com/channel/UC5BMQOsAB8hKUyHu9KI6yig/videos",
+     "expect": "KBS WORLD TV", "channel_id": "UC5BMQOsAB8hKUyHu9KI6yig",
+     "language": "কোরিয়ান", "industry": "কোরিয়ান", "country": "দক্ষিণ কোরিয়া"},
+    {"key": "mx-player", "label": "MX Player by Prime Video",
+     "url": "https://www.youtube.com/channel/UC1NtcHxG3wiyhtbbPmIaMnA/videos",
+     "expect": "MX Player by Prime Video", "channel_id": "UC1NtcHxG3wiyhtbbPmIaMnA",
+     "language": "হিন্দি", "industry": "বলিউড", "country": "ভারত"},
+    {"key": "kara-sevda", "label": "Endless Love – Kara Sevda",
+     "url": "https://www.youtube.com/channel/UCX6ldOa6LGspnsElVaGEKBg/videos",
+     # Expect is the short name: the channel spells itself with a hyphen
+     # ("Endless Love - Kara Sevda") while the feed uses an en dash —
+     # name_match would fail on the dash, so match the shared prefix.
+     "expect": "Endless Love", "channel_id": "UCX6ldOa6LGspnsElVaGEKBg",
+     "language": "তুর্কি", "industry": "তুর্কি", "country": "তুরস্ক"},
+    {"key": "toffee", "label": "Toffee",
+     "url": "https://www.youtube.com/channel/UC_x7Pq43PF8GUDXCTXur3CQ/videos",
+     "expect": "Toffee", "channel_id": "UC_x7Pq43PF8GUDXCTXur3CQ",
+     "language": "বাংলা", "industry": "ঢালিউড", "country": "বাংলাদেশ"},
+    {"key": "channel-nine-bd", "label": "Channel Nine BD",
+     "url": "https://www.youtube.com/channel/UC0ESiUN0fy6sS_zxO5jOP-g/videos",
+     "expect": "Channel Nine BD", "channel_id": "UC0ESiUN0fy6sS_zxO5jOP-g",
+     "language": "বাংলা", "industry": "ঢালিউড", "country": "বাংলাদেশ"},
+]
+
+# Extra reject words for series episodes. Unlike SKIP_WORDS this must NOT
+# contain "episode"/"serial"/"season"/"part"/"পর্ব" — an episode number is
+# REQUIRED for a video to be an episode at all. "live" rejects streams
+# and premiere announcements; a full episode is never titled "live".
+SERIES_SKIP_WORDS = [
+    "trailer", "teaser", "promo", "song", "scene", "clip", "short",
+    "behind the scenes", "interview", "best of", "lyrical", "video song",
+    "audio song", "first look", "motion poster", "sneak peek", "making of",
+    "funny scene", "comedy scene", "action scene", "compilation",
+    "countdown", "tribute", "top 10", "top 5", "coming soon", "reaction",
+    "vlog", "prank", "jukebox", "all songs", "full movie", "full film",
+    "full natok", "web film", "youtube film", "live",
+    "movie", "film", "মুভি", "ফিল্ম",
+    "highlight", "special", "বিশেষ",
+    "recipe", "cooking", "রেসিপি", "রান্না",
+    "ট্রেলার", "টিজার", "গান", "ক্লিপ", "প্রোমো", "দৃশ্য", "শর্ট",
+]
+# Mehmed is never added in any form (user's choice, 2026-12-09).
+SERIES_BLOCKED = ("mehmed", "মেহমেদ")
+
+MIN_SERIES_DURATION_S = 8 * 60   # shortest real episode parts (~10 min,
+# e.g. Arafta EP26 is 618s); anything shorter is a clip/promo.
+MAX_SERIES_DURATION_S = 3 * 60 * 60  # livestream archives (e.g. the 11h49m
+# NTV "Family Crisis" archive) are not discrete episodes.
 
 GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.0-flash"]
 
@@ -845,15 +1073,407 @@ def verify_and_build_natok(vid, title, ch, meta, existing_ids,
     return entry, f"OK (upload year {year})"
 
 
+# ---------------------------------------------------------------- series
+BN_DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
+
+EP_RE2 = re.compile(
+    r"\b(?:episodes?|ep\.?|পর্ব|part)\s*[-–.:]?\s*(\d+)\s*"
+    r"(?:(?:[-–]|\bto\b)\s*(\d+))?",
+    re.I)
+SEASON_RE2 = re.compile(r"(?:season|সিজন)\s*[-–.:]?\s*(\d+)", re.I)
+SEASON_S_RE = re.compile(r"\bS(\d+)\s*(?:EP|Episode|Ep\.?|পর্ব)", re.I)
+
+
+def _latin_digits(s):
+    return (s or "").translate(BN_DIGITS)
+
+
+def _fold_ascii(s):
+    """Fold diacritics so 'Kuruluş' matches 'Kurulus' and 'Teşkilat'
+    matches 'Teskilat'. NFKD strips most marks; dotless ı / dotted İ
+    do not decompose, so they are mapped by hand."""
+    s = unicodedata.normalize("NFKD", s or "")
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    return s.replace("ı", "i").replace("İ", "i")
+
+
+def _match_norm(s):
+    """Normalized text for series-name matching (folded, lower-cased,
+    punctuation stripped). Used for both feed names and video titles.
+    Bengali romanization varies ('Shongshar' in the feed name vs
+    'Songsar' in the channel's own titles), so 'sh' folds to 's' on
+    both sides — the same series then matches under either spelling."""
+    s = _fold_ascii(_latin_digits(s)).lower()
+    s = s.replace("sh", "s")
+    s = re.sub(r"[^a-z0-9\u0980-\u09ff ]", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _strip_parens(s):
+    return re.sub(r"\([^)]*\)", " ", s or "")
+
+
+def _series_season(name):
+    """Season number from a feed series name ('Bachelor Point — Season 5',
+    'Kuruluş: Osman S1 (...)', '... সিজন ১') or None."""
+    t = _latin_digits(name or "")
+    m = SEASON_RE2.search(t)
+    if m:
+        return int(m.group(1))
+    m = re.search(r"\bS(\d+)\b", t)
+    if m:
+        return int(m.group(1))
+    return None
+
+
+def _series_meta_for(entry):
+    """Matching keys for one feed series entry: the full name (season
+    kept), the base name (season stripped, so 'Bachelor Point' matches
+    all its seasons), and the Bengali name from parentheses, if any.
+    Plus alias keys from the provider name when it names the series
+    itself in another language — e.g. the feed entry is 'Kara Sevda'
+    but its channel (and its video titles) call it 'Endless Love',
+    and 'Aşk Laftan Anlamaz' airs as 'Pyaar Lafzon Mein Kahan'.
+    Generic channel brands (… TV / Natok / Drama / Films / Dub …)
+    never become keys: a channel tag in a title must not match."""
+    name = entry.get("name") or ""
+    full = _match_norm(_strip_parens(name))
+    base = re.sub(r"\s+season\s*\d+.*$", "", full)
+    base = re.sub(r"\s+s\d+\s*$", "", base)
+    base = re.sub(r"\s+সিজন\s*\d+.*$", "", base).strip()
+    keys = {k for k in (full, base) if k and len(k) >= 3}
+    m = re.search(r"\(([^)]*)\)", name)
+    if m:
+        bk = _match_norm(m.group(1))
+        if bk and len(bk) >= 3:
+            keys.add(bk)
+    keys |= _provider_keys(entry.get("providerName") or "")
+    return {"entry": entry, "keys": keys,
+            "season": _series_season(name)}
+
+
+GENERIC_PROVIDER_SUFFIX = (
+    "tv", "natok", "drama", "dramas", "serial", "series", "films",
+    "movies", "channel", "dub", "bd", "digital", "entertainment",
+    "television", "official", "bangladesh", "india", "cinema",
+    "station", "video", "prime", "network", "studio", "studios",
+)
+
+
+def _provider_keys(provider_name):
+    """Alias keys from a provider name, or an empty set.
+
+    Only a multi-word part that does NOT end in a generic channel
+    suffix ('… TV', '… Drama', '… Films', '… Dub', …) and is not a
+    'X by Y' brand qualifies — so 'Endless Love – Kara Sevda' yields
+    'endless love' and 'endless love kara sevda', while 'HUM TV',
+    'ARY Digital', 'Bongo Dub' and 'MX Player by Prime Video' yield
+    nothing (their names are channel brands, not series titles)."""
+    p = (provider_name or "").replace(" (Official)", "").strip()
+    keys = set()
+    candidates = re.split(r"\s*[–—-]\s*", p)
+    candidates.append(p)
+    for part in candidates:
+        k = _match_norm(part)
+        words = k.split()
+        if (len(words) >= 2 and len(k) >= 8
+                and words[-1] not in GENERIC_PROVIDER_SUFFIX
+                and " by " not in f" {k} "):
+            keys.add(k)
+    return keys
+
+
+def _series_index(feed):
+    """(all episode YouTube IDs, per-series matching metadata)."""
+    episode_ids = set()
+    meta = []
+    for e in feed:
+        if e.get("kind") != "series":
+            continue
+        for ep in e.get("episodes", []) or []:
+            if ep.get("youtubeId"):
+                episode_ids.add(ep["youtubeId"])
+        meta.append(_series_meta_for(e))
+    return episode_ids, meta
+
+
+def _extract_episode(title):
+    """(start, end|None) from 'Episode 12', 'EP 81-82', 'Episodes 01-05',
+    'পর্ব ৫', 'Part 3' (Bengali digits folded). None if no number."""
+    m = EP_RE2.search(_latin_digits(title or ""))
+    if not m:
+        return None
+    start = int(m.group(1))
+    end = int(m.group(2)) if m.group(2) else None
+    if end is not None and end <= start:
+        end = None
+    return (start, end)
+
+
+def _extract_season(title):
+    """Season number from a video title ('Season 5', 'S1 EP26',
+    'সিজন ১') or None."""
+    t = _latin_digits(title or "")
+    m = SEASON_RE2.search(t)
+    if m:
+        return int(m.group(1))
+    m = SEASON_S_RE.search(t)
+    if m:
+        return int(m.group(1))
+    return None
+
+
+def _episodes_overlap(a_start, a_end, b_start, b_end):
+    a_end = a_end or a_start
+    b_end = b_end or b_start
+    return a_start <= b_end and b_start <= a_end
+
+
+def _match_series(title, series_meta):
+    """Match a video title to exactly ONE feed series.
+    Returns (entry, kind, detail): kind is 'match', 'none' or
+    'ambiguous'. Longest matching key wins; ties are broken by the
+    season number in the title, and only then reported ambiguous —
+    never attached to the wrong series."""
+    t = _match_norm(title)
+    season = _extract_season(title)
+    best = []
+    for m in series_meta:
+        hit_len = 0
+        for k in m["keys"]:
+            if len(k) >= 3 and re.search(
+                    rf"(?<!\w){re.escape(k)}(?!\w)", t):
+                hit_len = max(hit_len, len(k))
+        if hit_len:
+            best.append((hit_len, m))
+    if not best:
+        return None, "none", None
+    top = max(h for h, _ in best)
+    cands = [m for h, m in best if h == top]
+    if len(cands) == 1:
+        return cands[0]["entry"], "match", None
+    if season is not None:
+        by_season = [m for m in cands if m["season"] == season]
+        if len(by_season) == 1:
+            return by_season[0]["entry"], "match", None
+    names = ", ".join(sorted({m["entry"].get("name", "?")
+                              for m in cands}))
+    return None, "ambiguous", names
+
+
+def looks_like_series_clip(title):
+    """Series version: clips/trailers/promos/songs/compilations/live.
+    Episode/serial/season/part/পর্ব are deliberately NOT in here."""
+    t = (title or "").lower()
+    if any(w in t for w in SERIES_SKIP_WORDS):
+        return True
+    if re.search(r"\blive\b", t):
+        return True
+    if re.search(r"\bost\b", t):
+        return True
+    if any(b in t for b in SERIES_BLOCKED):
+        return True
+    return False
+
+
+def _clean_series_text(t):
+    """Strip episode/season markers, dub junk and parentheticals from a
+    title segment, leaving just a series-name-like text (or '')."""
+    t = _latin_digits(t or "")
+    t = re.sub(r"\([^)]*\)", " ", t)
+    t = EP_RE2.sub(" ", t)
+    t = SEASON_RE2.sub(" ", t)
+    t = re.sub(r"\bS\d+\b", " ", t, flags=re.I)
+    for junk in ("bangla dubbed", "bengali dubbed", "hindi dubbed",
+                 "urdu dubbed", "bangla dub", "hindi dub", "urdu dub",
+                 "বাংলা ডাব", "full episode", "new episode",
+                 "latest episode", "episode", "full hd", "4k", "hd"):
+        t = re.sub(rf"\b{re.escape(junk)}\b", " ", t, flags=re.I)
+    t = "".join(c for c in t
+                if unicodedata.category(c)[0] in "LM"
+                or c.isdigit() or c in " -'")
+    return re.sub(r"\s+", " ", t).strip(" -:·•'")
+
+
+def _guess_series_name(title, channel_label):
+    """Best-effort series name from a video title: first segment
+    (' | ' or ' │ ' separated), cleaned. None if nothing usable is
+    left (the series then cannot be created)."""
+    t = _latin_digits(title or "")
+    first = re.split(r"[|│｜]|\s+l\s+", t)[0]
+    t = _clean_series_text(first)
+    if not t or len(t) < 2:
+        return None
+    if norm_title(t) == norm_title(channel_label):
+        return None
+    return t
+
+
+def _ep_segment_name(title):
+    """Cleaned name of the title segment that holds the episode marker
+    ('' if that segment is just the marker / dub junk). Used only when
+    creating a NEW series: if the marker's segment names a different
+    show than the first segment, the video is a featurette about that
+    show (e.g. 'Monty कैसे बना Baba Nirala? | Ek Badnaam Aashram
+    S3 Part 2'), not an episode of it."""
+    t = _latin_digits(title or "")
+    for seg in re.split(r"[|│｜]|\s+l\s+", t):
+        if EP_RE2.search(seg):
+            return _clean_series_text(seg)
+    return ""
+
+
+def verify_and_build_series(vid, title, ch, meta, existing_ids, series_meta):
+    """Strict series-episode verification (same standard as the
+    series-auto-sync job). Returns (action or None, reason string).
+    Action is {"type": "append", "series": entry, "episode": {...}} or
+    {"type": "new", "entry": {...}} — the caller applies it to the feed.
+    Reuses the shared helpers: channel match, oEmbed, poster HEAD-check,
+    duration/quality gates. Rule-based; no Gemini/Wikipedia needed."""
+    if vid in existing_ids:
+        return None, "already in feed (id)"
+    low = (title or "").lower()
+    if any(b in low for b in BLOCKED_TITLES):
+        return None, "blocked title (Dohon/Kistimaat)"
+    if any(b in low for b in SERIES_BLOCKED):
+        return None, "blocked title (Mehmed — left out by user choice)"
+    if looks_like_series_clip(title):
+        return None, "looks like clip/trailer/promo/song/compilation/live"
+    if not meta:
+        return None, "yt-dlp metadata failed"
+
+    # --- channel must match the watched official channel: exact
+    # channel_id first (strongest), name fallback if metadata has none.
+    cid = meta.get("channel_id")
+    canon = meta.get("channel") or meta.get("uploader") or ""
+    if cid:
+        if cid != ch.get("channel_id"):
+            return None, f"channel mismatch ({canon!r} / {cid})"
+    elif not name_match(ch["expect"], canon):
+        return None, f"channel mismatch ({canon!r})"
+    if meta.get("is_live"):
+        return None, "live stream, not an episode"
+    if meta.get("live_status") == "is_upcoming":
+        return None, "not yet premiered"
+    age = meta.get("age_limit")
+    if age:
+        return None, f"age-restricted (age_limit={age})"
+    if meta.get("playable_in_embed") is False:
+        return None, "not embeddable"
+
+    # --- full episode length: 8 min to 3 h. Livestream archives
+    # (e.g. the 11h49m NTV "Family Crisis" archive) are not episodes.
+    dur = meta.get("duration") or 0
+    if not dur:
+        return None, "no duration info (short or unreadable)"
+    if dur < MIN_SERIES_DURATION_S:
+        return None, f"too short ({dur // 60} min < 8 min)"
+    if dur > MAX_SERIES_DURATION_S:
+        return None, f"too long ({dur // 3600}h — livestream archive, not an episode)"
+    heights = [f.get("height") or 0 for f in meta.get("formats") or []]
+    if heights and max(heights) < 720:
+        return None, f"max height {max(heights)}p < 720p"
+
+    # --- oEmbed: 200 + official author name
+    status, author = oembed_author(vid)
+    if status != 200:
+        return None, f"oEmbed HTTP {status}"
+    if author and not name_match(ch["expect"], author):
+        return None, f"oEmbed author mismatch ({author!r})"
+
+    # --- an episode number is required — without it the video cannot
+    # be placed in any series (and a natok without one belongs to the
+    # natok hunt, never here).
+    ep = _extract_episode(title)
+    if not ep:
+        return None, "no episode number in title"
+    start, end = ep
+    ep_title = f"Episode {start}–{end}" if end else f"Episode {start}"
+
+    poster = best_poster(vid)
+    if not poster:
+        return None, "no usable poster thumbnail"
+
+    entry, kind, detail = _match_series(title, series_meta)
+    if kind == "ambiguous":
+        return None, f"ambiguous series match ({detail})"
+    if kind == "match":
+        # Same episode number (or an overlapping range) already there?
+        for e in entry.get("episodes", []) or []:
+            old = _extract_episode(e.get("title") or "")
+            if old and _episodes_overlap(start, end, old[0], old[1]):
+                return None, f"{ep_title} already in feed"
+        episode = {"addedDate": today_dhaka(), "poster": poster,
+                   "title": ep_title, "youtubeId": vid}
+        return ({"type": "append", "series": entry, "episode": episode},
+                f"OK ({ep_title} → {entry.get('name')})")
+
+    # --- genuinely new series: only from a clear series name, and only
+    # from EPISODE 1. A later episode of an unknown series cannot seed
+    # a series (it would be a 1-episode stub missing everything before
+    # it); a cooking-show episode (Chular Par EP166), a movie part
+    # (Pobitro Bondhon Part 1) or a highlights reel (Mera Ghar EP23)
+    # must never become a series either.
+    if start != 1:
+        return None, ("no series in feed matches; not episode 1 — "
+                      "cannot seed a new series")
+    name = _guess_series_name(title, ch["label"])
+    if not name:
+        return None, "no series in feed matches; series name unclear"
+    seg_name = _ep_segment_name(title)
+    if (seg_name and norm_title(seg_name) != norm_title(name)
+            and norm_title(seg_name) not in norm_title(name)
+            and norm_title(name) not in norm_title(seg_name)):
+        return None, ("episode marker belongs to another title in the "
+                      "video title")
+    year = None
+    ud = meta.get("upload_date") or ""
+    if isinstance(ud, str) and len(ud) >= 4 and ud[:4].isdigit():
+        year = int(ud[:4])
+    if year is None:
+        ry = meta.get("release_year")
+        if isinstance(ry, int) and 1900 <= ry <= 2026:
+            year = ry
+    if year is None:
+        return None, "new series, upload year unverifiable"
+    text = f"{title} {meta.get('description') or ''}"
+    language = detect_dubbed(text) or ch["language"]
+    new_entry = {
+        "addedDate": today_dhaka(),
+        "country": ch["country"],
+        "description": (f"{ch['label']}-এর অফিসিয়াল YouTube চ্যানেলের "
+                        "ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে।"),
+        "episodes": [{"addedDate": today_dhaka(), "poster": poster,
+                      "title": ep_title, "youtubeId": vid}],
+        "genre": "Drama",
+        "industry": ch["industry"],
+        "kind": "series",
+        "language": language,
+        "name": name,
+        "poster": poster,
+        "providerName": f"{ch['label']} (Official)",
+        "totalEpisodes": end or start,
+        "videoUrl": "",
+        "year": year,
+        "youtubeId": vid,
+    }
+    # kind "series" keeps it on the Series tab only — never in
+    # Movies/Trending.
+    return ({"type": "new", "entry": new_entry},
+            f"OK (new series {name}, {ep_title})")
+
+
 def main():
     ap = argparse.ArgumentParser(
-        description="Free AI movie/natok hunt for সিনেমা ঝুলি")
+        description="Free AI movie/natok/series hunt for সিনেমা ঝুলি")
     ap.add_argument("--root", default=".", help="repo checkout root (default: .)")
     ap.add_argument("--dry-run", action="store_true",
                     help="check everything but do not write data/feed.json")
     ap.add_argument("--limit-per-channel", type=int, default=9)
-    ap.add_argument("--kind", choices=["movie", "natok"], default="movie",
-                    help="hunt full movies (default) or full natoks")
+    ap.add_argument("--kind", choices=["movie", "natok", "series"],
+                    default="movie",
+                    help="hunt full movies (default), full natoks, "
+                         "or full series episodes")
     args = ap.parse_args()
 
     if requests is None:
@@ -864,20 +1484,37 @@ def main():
         return 2
 
     is_natok = args.kind == "natok"
+    is_series = args.kind == "series"
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    gemini_on = bool(api_key) and not is_natok
-    log(f"Free AI {'natok' if is_natok else 'movie'} hunt — "
-        f"Gemini {'ON' if gemini_on else 'OFF (Wikipedia fallback)' if not is_natok else 'OFF (upload-year rule)'}")
-    if not gemini_on and not is_natok:
+    # Natok and series modes are rule-based / structural — no Gemini.
+    gemini_on = bool(api_key) and not is_natok and not is_series
+    mode_note = ("OFF (Wikipedia fallback)" if args.kind == "movie"
+                 else "OFF (upload-year rule)" if is_natok
+                 else "OFF (structural matching)")
+    log(f"Free AI {args.kind} hunt — Gemini "
+        f"{'ON' if gemini_on else mode_note}")
+    if not gemini_on and not is_natok and not is_series:
         log("NOTE: no GEMINI_API_KEY set. Years come from Wikipedia; "
             "genre stays blank when unverifiable; titles are cleaned by rules.")
 
     feed, existing_ids, existing_titles = load_feed(args.root)
-    log(f"Feed loaded: {len(feed)} entries, {len(existing_ids)} YouTube IDs")
+    series_meta = []
+    if is_series:
+        # Dedupe must cover episode IDs inside series episodes arrays,
+        # not just top-level youtubeId.
+        episode_ids, series_meta = _series_index(feed)
+        existing_ids |= episode_ids
+        log(f"Feed loaded: {len(feed)} entries, {len(existing_ids)} "
+            f"YouTube IDs (incl. {len(episode_ids)} episode IDs), "
+            f"{len(series_meta)} series")
+    else:
+        log(f"Feed loaded: {len(feed)} entries, {len(existing_ids)} YouTube IDs")
 
     added, skipped = [], []
     seen_this_run = set()
-    if is_natok:
+    if is_series:
+        ordered = SERIES_CHANNELS
+    elif is_natok:
         ordered = NATOK_CHANNELS
     else:
         # Dubbed-first priority: sort channels so dubbed families go first.
@@ -905,7 +1542,12 @@ def main():
                 skipped.append((title, "already in feed"))
                 log(f"  - skip {title[:70]} — already in feed")
                 continue
-            clip_check = looks_like_natok_clip if is_natok else looks_like_clip
+            if is_series:
+                clip_check = looks_like_series_clip
+            elif is_natok:
+                clip_check = looks_like_natok_clip
+            else:
+                clip_check = looks_like_clip
             if clip_check(title):
                 skipped.append((title, "clip/trailer/song/scene/episode"))
                 log(f"  - skip {title[:70]} — clip/trailer/song/scene/episode")
@@ -914,7 +1556,49 @@ def main():
                 skipped.append((title, "blocked title"))
                 log(f"  - skip {title[:70]} — blocked title")
                 continue
+            if is_series and any(b in title.lower()
+                                 for b in SERIES_BLOCKED):
+                skipped.append((title, "blocked title (Mehmed)"))
+                log(f"  - skip {title[:70]} — blocked title (Mehmed)")
+                continue
             meta = video_metadata(vid)
+            if is_series:
+                action, reason = verify_and_build_series(
+                    vid, title, ch, meta, existing_ids, series_meta)
+                if action:
+                    if action["type"] == "append":
+                        se = action["series"]
+                        se.setdefault("episodes", []).append(
+                            action["episode"])
+                        # totalEpisodes is the true total when known
+                        # (e.g. Sultan Suleiman 309); only raise it,
+                        # never lower it.
+                        if "totalEpisodes" in se:
+                            se["totalEpisodes"] = max(
+                                se["totalEpisodes"], len(se["episodes"]))
+                        else:
+                            se["totalEpisodes"] = len(se["episodes"])
+                        entry = {
+                            "name": (f"{se.get('name')} — "
+                                     f"{action['episode']['title']}"),
+                            "year": se.get("year"),
+                            "language": se.get("language"),
+                            "providerName": se.get("providerName"),
+                            "youtubeId": vid}
+                    else:
+                        new_e = action["entry"]
+                        feed.append(new_e)
+                        series_meta.append(_series_meta_for(new_e))
+                        entry = new_e
+                    added.append(entry)
+                    existing_ids.add(vid)
+                    existing_titles.add(norm_title(entry["name"]))
+                    log(f"  + ADD {entry['name']} ({entry['year']}) "
+                        f"[{entry['language']}] — {reason}")
+                else:
+                    skipped.append((title, reason))
+                    log(f"  - skip {title[:70]} — {reason}")
+                continue
             if is_natok:
                 entry, reason = verify_and_build_natok(
                     vid, title, ch, meta, existing_ids, existing_titles)
@@ -943,7 +1627,10 @@ def main():
         log("Nothing new verified — feed unchanged.")
         return 0
     path = os.path.join(args.root, FEED_PATH)
-    feed.extend(added)
+    if not is_series:
+        # Series mode already applied its appends/new entries to the
+        # in-memory feed above; movie/natok modes append new entries.
+        feed.extend(added)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(feed, f, ensure_ascii=False, indent=2)
         f.write("\n")
