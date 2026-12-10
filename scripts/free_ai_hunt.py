@@ -1,15 +1,23 @@
 #!/usr/bin/env python3
-"""Free AI movie hunt for সিনেমা ঝুলি (public movie site).
+"""Free AI movie + natok hunt for সিনেমা ঝুলি (public movie site).
 
 Runs on GitHub Actions (free, public repo) on a schedule. It scans the
-recent uploads of a small list of VERIFIED official studio YouTube channels,
-strictly verifies each candidate, and appends new full movies to
-data/feed.json. No Muse tokens are used.
+recent uploads of small lists of VERIFIED official studio YouTube channels,
+strictly verifies each candidate, and appends new full movies (--kind movie,
+default) or full natoks (--kind natok) to data/feed.json. No Muse tokens
+are used.
 
 - Official channels only. Never aggregators / re-uploads.
-- Full movies only, 720p+, year >= 2010 (original film year, not upload date).
+- Movies: full movies only, 720p+, year >= 2010 (original film year, not
+  upload date).
+- Natoks: full natoks only, 720p+, upload year >= 2020, at least 15 min
+  (full natoks run ~20-60+ min; anything shorter is a clip). No serial
+  episodes, no "Best Of"/"Combo" compilations, no web films (films go to
+  the movie hunt, never here).
 - Optional Gemini API key (env GEMINI_API_KEY) for judgement calls
-  (original year, genre, dubbed language, A-rated, clean title).
+  (original year, genre, dubbed language, A-rated, clean title) in movie
+  mode. Natok mode is rule-based: the upload year is authoritative, so no
+  Gemini/Wikipedia year lookup is needed there.
   Without a key it falls back to Wikipedia year lookup + rule-based checks;
   a title whose year cannot be verified is SKIPPED, never guessed.
 - Never adds Dohon or Kistimaat (awaiting the user's decision).
@@ -19,6 +27,7 @@ data/feed.json. No Muse tokens are used.
 Usage:
     python3 scripts/free_ai_hunt.py [--root DIR] [--dry-run]
                                    [--limit-per-channel N]
+                                   [--kind {movie,natok}]
 """
 
 import argparse
@@ -129,6 +138,56 @@ LANG_MAP = {
 
 MIN_DURATION_S = 70 * 60  # full movie: at least 70 minutes
 MIN_YEAR = 2010
+
+# ---------------------------------------------------------------- natoks
+# Watched natok channels (official only, verified 2026-12-10 by channel ID —
+# never guessed). Same verification standard as the natok-auto-sync job:
+# uploader must match, full natok only, 720p+, upload year >= 2020.
+NATOK_CHANNELS = [
+    {"key": "deepto-natok", "label": "Deepto Natok",
+     "url": "https://www.youtube.com/channel/UCVlUfN0sAILHcqgtWSxEPRg/videos",
+     "expect": "Deepto Natok"},
+    {"key": "gaanchill-drama", "label": "Gaanchill Drama & Cinema",
+     "url": "https://www.youtube.com/channel/UC7OMFS5E44iESIiYBt9xUzg/videos",
+     "expect": "Gaanchill Drama & Cinema"},
+    {"key": "cd-choice-drama", "label": "CD CHOICE Drama",
+     "url": "https://www.youtube.com/channel/UCfjRxz-HBz_BhL_GpVJgRLg/videos",
+     "expect": "CD CHOICE Drama"},
+    {"key": "maasranga-drama", "label": "Maasranga Drama",
+     "url": "https://www.youtube.com/channel/UCGSWnwv4-V3sD6x9Ezd3yNw/videos",
+     "expect": "Maasranga Drama"},
+    {"key": "banglavision-drama", "label": "Banglavision DRAMA",
+     "url": "https://www.youtube.com/channel/UCsr6QVeLlkitleHoS0T4IxQ/videos",
+     "expect": "Banglavision DRAMA"},
+    {"key": "rtv-drama", "label": "Rtv Drama",
+     "url": "https://www.youtube.com/channel/UC2PvBto6gvSLVub6CdwaivA/videos",
+     "expect": "Rtv Drama"},
+    {"key": "bongo-dramas", "label": "Bongo Dramas",
+     "url": "https://www.youtube.com/channel/UCOYO3aGLstUQQEGsy8PHU-g/videos",
+     "expect": "Bongo Dramas"},
+    {"key": "eagle-bangla-natok", "label": "Eagle Bangla Natok",
+     "url": "https://www.youtube.com/channel/UCKRdwLxk_hBeiziMdNxDuoA/videos",
+     "expect": "Eagle Bangla Natok"},
+    {"key": "eagle-premier-station", "label": "Eagle Premier Station",
+     "url": "https://www.youtube.com/channel/UCTJwrpjIWnQUhSXHgsIZPpw/videos",
+     "expect": "Eagle Premier Station"},
+    {"key": "cinemawala", "label": "CINEMAWALA",
+     "url": "https://www.youtube.com/channel/UCzUpRdOwrILcg6c6dKxPr0g/videos",
+     "expect": "CINEMAWALA"},
+]
+
+# Extra reject words for natoks, on top of SKIP_WORDS (which already covers
+# trailer/teaser/promo/song/scene/clip/episode/serial/series/season/
+# best of/পর্ব). Web films and YouTube Films are films, not natoks —
+# they belong to the movie hunt, never here.
+NATOK_SKIP_WORDS = [
+    "web film", "youtube film", "full film", "full movie", "combo",
+    "ধারাবাহিক", "coming soon", "prank", "vlog", "reaction",
+]
+EP_RE = re.compile(r"\bep\.?\s*\d+\b", re.I)
+
+MIN_NATOK_DURATION_S = 15 * 60  # full natok: at least 15 min (typically 20-60+)
+MIN_NATOK_YEAR = 2020  # upload year; no natoks below 2020 (user rule)
 
 GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.0-flash"]
 
@@ -268,6 +327,36 @@ def looks_like_clip(title):
     if PART_RE.search(t):
         return True
     return False
+
+
+def looks_like_natok_clip(title):
+    """Natok version: SKIP_WORDS + natok extras + EP numbers."""
+    if looks_like_clip(title):
+        return True
+    t = (title or "").lower()
+    if any(w in t for w in NATOK_SKIP_WORDS):
+        return True
+    if EP_RE.search(t):
+        return True
+    return False
+
+
+def clean_natok_name(title):
+    """Clean a natok title: reuse the movie cleaner, then strip natok
+    descriptor words (Full Natok / Bangla Natok / নাটক / Drama ...).
+    Natok titles separate the name from the Bengali name / cast /
+    director with " | " or " l " (lowercase L) — keep only the first
+    segment, so "Kajoler Din Ratri l কাজলের দিনরাত্রি l ..." becomes
+    "Kajoler Din Ratri" (the shape the natok sync already uses)."""
+    t = title or ""
+    t = t.split("|")[0]
+    t = re.split(r"\s+l\s+", t, maxsplit=1)[0]
+    t = clean_name(t)
+    for junk in ("full natok", "bangla natok", "bangla drama", "new natok",
+                 "latest natok", "natok", "নাটক", "drama", "full drama"):
+        t = re.sub(rf"\b{re.escape(junk)}\b", " ", t, flags=re.I)
+    t = re.sub(r"\s+", " ", t).strip(" -:·•'")
+    return t or title
 
 
 def detect_dubbed(text):
@@ -670,12 +759,101 @@ def verify_and_build(vid, title, ch, meta, existing_ids, existing_titles,
     return entry, f"OK (year {year} via {year_src})"
 
 
+def verify_and_build_natok(vid, title, ch, meta, existing_ids,
+                           existing_titles):
+    """Strict natok verification (same standard as the natok-auto-sync job).
+    Returns (entry or None, reason string). Reuses the shared helpers:
+    channel match, oEmbed, poster HEAD-check, duration/quality gates.
+    No Gemini/Wikipedia needed — the upload year is authoritative."""
+    if vid in existing_ids:
+        return None, "already in feed (id)"
+    if norm_title(title) in existing_titles:
+        return None, "already in feed (title)"
+    low = (title or "").lower()
+    if any(b in low for b in BLOCKED_TITLES):
+        return None, "blocked title (Dohon/Kistimaat)"
+    if looks_like_natok_clip(title):
+        return None, "looks like clip/trailer/song/serial episode/compilation/web film"
+    if not meta:
+        return None, "yt-dlp metadata failed"
+
+    # --- channel must match the watched official channel
+    canon = meta.get("channel") or meta.get("uploader") or ""
+    if not name_match(ch["expect"], canon):
+        return None, f"channel mismatch ({canon!r})"
+    if meta.get("is_live"):
+        return None, "live stream, not a natok"
+    age = meta.get("age_limit")
+    if age:
+        return None, f"age-restricted (age_limit={age})"
+    if meta.get("playable_in_embed") is False:
+        return None, "not embeddable"
+
+    # --- full-length + quality (natoks run ~20-60+ min; <15 min is a clip)
+    dur = meta.get("duration") or 0
+    if not dur:
+        return None, "no duration info (short or unreadable)"
+    if dur < MIN_NATOK_DURATION_S:
+        return None, f"too short ({dur // 60} min < 15 min)"
+    heights = [f.get("height") or 0 for f in meta.get("formats") or []]
+    if heights and max(heights) < 720:
+        return None, f"max height {max(heights)}p < 720p"
+
+    # --- oEmbed: 200 + official author name
+    status, author = oembed_author(vid)
+    if status != 200:
+        return None, f"oEmbed HTTP {status}"
+    if author and not name_match(ch["expect"], author):
+        return None, f"oEmbed author mismatch ({author!r})"
+
+    # --- upload year >= 2020 (natok year rule; upload year, not film year)
+    year = None
+    ud = meta.get("upload_date") or ""
+    if isinstance(ud, str) and len(ud) >= 4 and ud[:4].isdigit():
+        year = int(ud[:4])
+    if year is None:
+        ry = meta.get("release_year")
+        if isinstance(ry, int) and 1900 <= ry <= 2026:
+            year = ry
+    if year is None:
+        return None, "upload year unverifiable"
+    if year < MIN_NATOK_YEAR:
+        return None, f"upload year {year} < 2020"
+
+    poster = best_poster(vid)
+    if not poster:
+        return None, "no usable poster thumbnail"
+
+    entry = {
+        "addedDate": today_dhaka(),
+        "country": "বাংলাদেশ",
+        "description": (f"{ch['label']}-এর অফিসিয়াল YouTube চ্যানেলের "
+                        "ফ্রি ফুল নাটক — সরাসরি YouTube প্লেয়ারেই চলবে।"),
+        "genre": "Drama",
+        "industry": "ঢালিউড",
+        "kind": "natok",
+        "language": "বাংলা",
+        "name": clean_natok_name(title),
+        "poster": poster,
+        "providerName": f"{ch['label']} (Official)",
+        "videoUrl": "",
+        "year": year,
+        "youtubeId": vid,
+    }
+    # addedDate is only for the 'newest' sort; natoks never appear in
+    # Trending (Trending is movies-only) and only on the Natok tab.
+    return entry, f"OK (upload year {year})"
+
+
 def main():
-    ap = argparse.ArgumentParser(description="Free AI movie hunt for সিনেমা ঝুলি")
+    ap = argparse.ArgumentParser(
+        description="Free AI movie/natok hunt for সিনেমা ঝুলি")
     ap.add_argument("--root", default=".", help="repo checkout root (default: .)")
     ap.add_argument("--dry-run", action="store_true",
                     help="check everything but do not write data/feed.json")
     ap.add_argument("--limit-per-channel", type=int, default=9)
+    ap.add_argument("--kind", choices=["movie", "natok"], default="movie",
+                    help="hunt full movies (default) or full natoks")
     args = ap.parse_args()
 
     if requests is None:
@@ -685,10 +863,12 @@ def main():
         log("ERROR: yt-dlp is required (pip install yt-dlp)")
         return 2
 
+    is_natok = args.kind == "natok"
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    gemini_on = bool(api_key)
-    log(f"Free AI hunt — Gemini {'ON' if gemini_on else 'OFF (Wikipedia fallback)'}")
-    if not gemini_on:
+    gemini_on = bool(api_key) and not is_natok
+    log(f"Free AI {'natok' if is_natok else 'movie'} hunt — "
+        f"Gemini {'ON' if gemini_on else 'OFF (Wikipedia fallback)' if not is_natok else 'OFF (upload-year rule)'}")
+    if not gemini_on and not is_natok:
         log("NOTE: no GEMINI_API_KEY set. Years come from Wikipedia; "
             "genre stays blank when unverifiable; titles are cleaned by rules.")
 
@@ -697,14 +877,17 @@ def main():
 
     added, skipped = [], []
     seen_this_run = set()
-    # Dubbed-first priority: sort channels so dubbed families go first.
-    dubbed_keys = {"goldmines", "goldmines-bengali", "pen-movies",
-                   "aditya-movies", "shemaroo-bengali",
-                   "goldmines-dishoom", "goldmines-movies",
-                   "goldmines-housefull", "goldmines-action",
-                   "goldmines-bhojpuri"}
-    ordered = sorted(CHANNELS,
-                     key=lambda c: 0 if c["key"] in dubbed_keys else 1)
+    if is_natok:
+        ordered = NATOK_CHANNELS
+    else:
+        # Dubbed-first priority: sort channels so dubbed families go first.
+        dubbed_keys = {"goldmines", "goldmines-bengali", "pen-movies",
+                       "aditya-movies", "shemaroo-bengali",
+                       "goldmines-dishoom", "goldmines-movies",
+                       "goldmines-housefull", "goldmines-action",
+                       "goldmines-bhojpuri"}
+        ordered = sorted(CHANNELS,
+                         key=lambda c: 0 if c["key"] in dubbed_keys else 1)
 
     for ch in ordered:
         log(f"\n== {ch['label']} ({ch['url']})")
@@ -722,7 +905,8 @@ def main():
                 skipped.append((title, "already in feed"))
                 log(f"  - skip {title[:70]} — already in feed")
                 continue
-            if looks_like_clip(title):
+            clip_check = looks_like_natok_clip if is_natok else looks_like_clip
+            if clip_check(title):
                 skipped.append((title, "clip/trailer/song/scene/episode"))
                 log(f"  - skip {title[:70]} — clip/trailer/song/scene/episode")
                 continue
@@ -731,9 +915,13 @@ def main():
                 log(f"  - skip {title[:70]} — blocked title")
                 continue
             meta = video_metadata(vid)
-            entry, reason = verify_and_build(
-                vid, title, ch, meta, existing_ids, existing_titles,
-                api_key, gemini_on)
+            if is_natok:
+                entry, reason = verify_and_build_natok(
+                    vid, title, ch, meta, existing_ids, existing_titles)
+            else:
+                entry, reason = verify_and_build(
+                    vid, title, ch, meta, existing_ids, existing_titles,
+                    api_key, gemini_on)
             if entry:
                 added.append(entry)
                 existing_ids.add(vid)
