@@ -740,23 +740,99 @@ def channel_recent_videos(ch, limit):
     return videos
 
 
+# --- Resilient metadata fetch (2026-12-11, Run #21 diagnosis) ---
+# On GitHub Actions runners (datacenter IP) YouTube bot-walls the
+# default player client ("Sign in to confirm you're not a bot" /
+# 403), so EVERY candidate died as a silent "metadata failed"
+# while the same script worked locally. Fixes, gates unchanged:
+#  * rotate player clients on bot-wall-style errors only
+#    (android/ios/tv/mweb/web_safari), stop early on definitive
+#    dead/private errors so we never hammer YouTube pointlessly;
+#  * remember the client that last worked and try it FIRST, so a
+#    run that finds a working client makes 1 call per candidate;
+#  * cache successes per run (no re-fetch of a known ID) and
+#    space metadata calls >=1s apart to ease rate limiting;
+#  * log the real yt-dlp error (first line) on final failure —
+#    a silent "metadata failed" is undiagnosable.
+_META_CACHE = {}
+_META_LAST_ERROR = {}
+_META_GOOD_CLIENT = [None]  # None = yt-dlp default client
+_META_LAST_CALL = [0.0]
+_META_WALL_STREAK = [0]  # consecutive all-client failures
+_META_CLIENTS = (None, "android", "ios", "tv", "mweb", "web_safari")
+_META_MIN_GAP_S = 1.0
+_META_DEFINITIVE = ("private video", "video unavailable",
+                    "has been removed", "account associated",
+                    "copyright claim", "no longer available",
+                    "this video is not available")
+
+
+def _meta_first_error_line(err):
+    for line in (err or "").splitlines():
+        line = line.strip()
+        if line:
+            return line[:220]
+    return "(no stderr)"
+
+
+def last_metadata_error(vid):
+    """First yt-dlp error line from the last failed fetch of vid."""
+    return _META_LAST_ERROR.get(vid, "")
+
+
+def _meta_client_order():
+    good = _META_GOOD_CLIENT[0]
+    rest = [c for c in _META_CLIENTS if c != good]
+    return [good] + rest
+
+
 def video_metadata(vid):
-    """Full metadata for one video via yt-dlp --dump-json. None on failure."""
+    """Full metadata for one video via yt-dlp --dump-json. None on
+    failure (reason via last_metadata_error(vid), also logged)."""
+    if vid in _META_CACHE:
+        return _META_CACHE[vid]
     url = f"https://www.youtube.com/watch?v={vid}"
-    args = ["--quiet", "--no-warnings", "--dump-json", "--no-download",
-            "--no-playlist", url]
-    rc, out, err = run_ytdlp(args, timeout=120)
-    if rc != 0 or not out.strip():
-        args2 = ["--quiet", "--no-warnings", "--dump-json", "--no-download",
-                 "--no-playlist",
-                 "--extractor-args", "youtube:player_client=android", url]
-        rc, out, err = run_ytdlp(args2, timeout=120)
-    if rc != 0 or not out.strip():
-        return None
-    try:
-        return json.loads(out)
-    except json.JSONDecodeError:
-        return None
+    last_err = ""
+    clients = _meta_client_order()
+    if _META_WALL_STREAK[0] >= 3:
+        # YouTube is walling this IP hard: full 6-client rotation
+        # per candidate would only add pressure/time. Probe with
+        # 2 clients; a success resets the streak and full
+        # rotation resumes.
+        clients = clients[:2]
+    for client in clients:
+        gap = _META_MIN_GAP_S - (time.time() - _META_LAST_CALL[0])
+        if gap > 0:
+            time.sleep(gap)
+        args = ["--quiet", "--no-warnings", "--dump-json",
+                "--no-download", "--no-playlist"]
+        if client:
+            args += ["--extractor-args",
+                     f"youtube:player_client={client}"]
+        args.append(url)
+        _META_LAST_CALL[0] = time.time()
+        rc, out, err = run_ytdlp(args, timeout=60)
+        if rc == 0 and out.strip():
+            try:
+                meta = json.loads(out)
+            except json.JSONDecodeError:
+                last_err = "yt-dlp returned non-JSON output"
+                continue
+            if _META_GOOD_CLIENT[0] != client:
+                _META_GOOD_CLIENT[0] = client
+                log(f"  [meta] player_client={client or 'default'} "
+                    f"works — using it first from now on")
+            _META_WALL_STREAK[0] = 0
+            _META_CACHE[vid] = meta
+            _META_LAST_ERROR.pop(vid, None)
+            return meta
+        last_err = _meta_first_error_line(err)
+        if any(p in last_err.lower() for p in _META_DEFINITIVE):
+            break  # dead/private: other clients will not help
+    _META_WALL_STREAK[0] += 1
+    _META_LAST_ERROR[vid] = last_err
+    log(f"  [meta] {vid} metadata failed via all clients: {last_err}")
+    return None
 
 
 def oembed_author(vid):
@@ -4432,7 +4508,8 @@ def yt_search(query, limit=SEARCH_RESULTS_PER_QUERY):
                              "title": title})
             if rows:
                 return rows
-    log(f"  [search] cannot search {query!r}")
+    log(f"  [search] cannot search {query!r}: "
+        f"{_meta_first_error_line(err)}")
     return None
 
 
@@ -4639,6 +4716,10 @@ def run_search_phase(feed, existing_ids, existing_titles, api_key,
             if vid in existing_ids:
                 skipped += 1
                 continue
+            if norm_title(title) in existing_titles or \
+                    norm_title(clean_name(title)) in existing_titles:
+                skipped += 1
+                continue
             if row["duration"] and row["duration"] < min_dur:
                 skipped += 1
                 continue
@@ -4668,8 +4749,14 @@ def run_search_phase(feed, existing_ids, existing_titles, api_key,
             ok, meta = _safe_call(f"search metadata {vid}",
                                   video_metadata, vid)
             if not ok or not meta:
+                # Flat search data + oEmbed cannot verify format
+                # height, and the 720p gate is never weakened —
+                # so this is a height-unverifiable skip, logged
+                # with the real yt-dlp error for diagnosis.
                 skipped += 1
-                log(f"  - skip {title[:70]} — metadata failed")
+                log(f"  - skip {title[:70]} — height unverifiable "
+                    f"(metadata failed: "
+                    f"{last_metadata_error(vid)[:140]})")
                 continue
             tier, why = _search_official_tier(meta, trusted_names,
                                               known_ids)
