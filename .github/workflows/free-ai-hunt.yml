@@ -50,7 +50,7 @@ concurrency:
 jobs:
   hunt:
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 90
     steps:
       - name: Check out repo
         uses: actions/checkout@v4
@@ -82,15 +82,25 @@ jobs:
         run: python3 scripts/free_ai_hunt.py --kind replace-dead --apply
       - name: Run the free AI Live TV auto-replace
         run: python3 scripts/free_ai_hunt.py --kind livetv-replace --apply
+      - name: Cast fill (lead hero)
+        run: python3 scripts/free_ai_hunt.py --kind cast-fill --apply
+      - name: Genre fill
+        run: python3 scripts/free_ai_hunt.py --kind genre-fill --apply
+      - name: Poster upgrade
+        run: python3 scripts/free_ai_hunt.py --kind poster-upgrade --apply
+      - name: Duplicate check (report only)
+        run: python3 scripts/free_ai_hunt.py --kind dup-check
+      - name: Weekly report
+        run: python3 scripts/free_ai_hunt.py --kind weekly-report --apply
           
       - name: Commit + push if the feed changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/feed.json js/app.js sw.js
+          git add data/feed.json js/app.js sw.js data/ai-report.json
           # Only data/feed.json, js/app.js and sw.js may change; anything else aborts the push.
-          if [ -n "$(git status --porcelain -- ':!data/feed.json' ':!js/app.js' ':!sw.js')" ]; then
-            echo "ERROR: files outside data/feed.json, js/app.js and sw.js changed — refusing to push"
+          if [ -n "$(git status --porcelain -- ':!data/feed.json' ':!js/app.js' ':!sw.js' ':!data/ai-report.json')" ]; then
+            echo "ERROR: files outside data/feed.json, js/app.js, sw.js and data/ai-report.json changed — refusing to push"
             git status --porcelain
             exit 1
           fi
