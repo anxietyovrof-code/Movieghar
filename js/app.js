@@ -1983,7 +1983,8 @@ const LIVE_CHANNELS = [
   // started 2026-12-09T11:59:14Z, "LIVE: Breaking News and Top Stories
   // on CBS News 24/7".
   // v224: ID refreshed 2026-12-11 10:30 sweep — 52AopC7KVIM ended (is_live False); new SezkeBF1Pd8 verified live, oEmbed author "CBS News", watch-page isLiveContent:true/isLive:true, started 2026-12-11T00:02:30Z, "LIVE: Breaking News and Top Stories on CBS News 24/7".
-  { name: 'CBS News 24/7', nameBn: 'সিবিএস নিউজ ২৪/৭', cat: 'intl', youtubeId: 'SezkeBF1Pd8', liveChannel: 'UC8p1vwvWtl6T73JiExfWs1g' },
+  // v229: ID refreshed 2026-12-11 18:30 sweep — SezkeBF1Pd8 ended (is_live False); new MzCMYABHGss verified live via /live + oEmbed author "CBS News", channelId matches, playable_in_embed, age 0, 720p, started 2026-12-11T12:26:05Z, "LIVE: Breaking News and Top Stories on CBS News 24/7".
+  { name: 'CBS News 24/7', nameBn: 'সিবিএস নিউজ ২৪/৭', cat: 'intl', youtubeId: 'MzCMYABHGss', liveChannel: 'UC8p1vwvWtl6T73JiExfWs1g' },
   // v56: GB News — verified 2026-12-05 22:15 queue, re-verified 22:30
   // sweep: oEmbed author "GBNews", isLiveNow:true, embedding allowed,
   // title "GB News: Watch GB News LIVE and FREE 24/7", one unbroken
