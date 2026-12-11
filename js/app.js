@@ -2119,7 +2119,7 @@ const LIVE_CHANNELS = [
   // 2026-12-09T11:17:01Z, "LIVE: EAM S Jaishankar Addresses Second
   // Aravalli Summit at JNU".
   // v217: ID refreshed 2026-12-10 22:05 sweep — old zVQyjBOtOEM ended; new ISxk0PsaYOE verified live, 1080p, oEmbed 200.
-  { name: 'NDTV 24x7', nameBn: 'এনডিটিভি ২৪x৭', cat: 'in', youtubeId: 'OenGDpOiIbs', liveChannel: 'UCZFMm1mMw0F81Z37aaEzTUA' },
+  { name: 'NDTV 24x7', nameBn: 'এনডিটিভি ২৪x৭', cat: 'in', youtubeId: 'qx4UQ89njdM', liveChannel: 'UCZFMm1mMw0F81Z37aaEzTUA' },
   // v62: ID refreshed 2026-12-06 12:15 sweep — old N8Rw749J99Y ended
   // 2026-12-04T03:40Z; new giTvfpbaWm8 verified: oEmbed author
   // "Republic World", isLive:true, play OK, started 2026-12-06T05:22:45Z,
@@ -2171,7 +2171,7 @@ const LIVE_CHANNELS = [
   // author "ABP NEWS" + watch-page isLiveNow:true, channelId matches,
   // started 2026-12-09T12:30:55Z, "BIG BREAKING on UP Elections LIVE".
   // v217: ID refreshed 2026-12-10 22:05 sweep — old _mih9AxCq78 ended; new _RM2nC4M3VA verified live, 720p, oEmbed 200.
-  { name: 'ABP News', nameBn: 'এবিপি নিউজ', cat: 'in', youtubeId: 'WKf3Sr15a0k', liveChannel: 'UCRWFSbif-RFENbBrSiez1DA' },
+  { name: 'ABP News', nameBn: 'এবিপি নিউজ', cat: 'in', youtubeId: '6oP2wjcxvKk', liveChannel: 'UCRWFSbif-RFENbBrSiez1DA' },
   // v39: +4 Indian 24/7 news channels (verified 2026-12-05 00:19 sweep:
   // oEmbed official author + isLive:true + play OK + embedding allowed).
   // DD News: one unbroken run since 2026-04-17, "24x7 News Channel",
