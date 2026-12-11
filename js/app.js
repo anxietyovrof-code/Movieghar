@@ -2170,7 +2170,7 @@ const LIVE_CHANNELS = [
   // author "ABP NEWS" + watch-page isLiveNow:true, channelId matches,
   // started 2026-12-09T12:30:55Z, "BIG BREAKING on UP Elections LIVE".
   // v217: ID refreshed 2026-12-10 22:05 sweep — old _mih9AxCq78 ended; new _RM2nC4M3VA verified live, 720p, oEmbed 200.
-  { name: 'ABP News', nameBn: 'এবিপি নিউজ', cat: 'in', youtubeId: 'cjHiN2kdy5s', liveChannel: 'UCRWFSbif-RFENbBrSiez1DA' },
+  { name: 'ABP News', nameBn: 'এবিপি নিউজ', cat: 'in', youtubeId: 'WKf3Sr15a0k', liveChannel: 'UCRWFSbif-RFENbBrSiez1DA' },
   // v39: +4 Indian 24/7 news channels (verified 2026-12-05 00:19 sweep:
   // oEmbed official author + isLive:true + play OK + embedding allowed).
   // DD News: one unbroken run since 2026-04-17, "24x7 News Channel",
