@@ -37,8 +37,43 @@ default), full natoks (--kind natok), or full series episodes
 Usage:
     python3 scripts/free_ai_hunt.py [--root DIR] [--dry-run]
                                    [--limit-per-channel N]
-                                   [--kind {movie,natok,series}]
+                                   [--kind {movie,natok,series,replace-dead,livetv-detect}]
+                                   [--apply] [--report-out PATH]
+- Replace-dead (--kind replace-dead, movies only): BACKUP for the 15-minute
+  Live TV sweep, for when Muse tokens run out. Full oEmbed audit of every
+  movie youtubeId; a movie is "dead" ONLY when two independent checks agree
+  (oEmbed non-200 on retry AND yt-dlp says private/unavailable — a video
+  that is geo-blocked or unreadable on the runner is UNKNOWN, never dead).
+  A confirmed-dead movie is replaced by a verified same-title re-upload
+  from the same official channel (channel search), else by the newest
+  verified full movie from the same channel; it is removed ONLY when
+  confirmed dead and no verified replacement exists. REPORT-ONLY by
+  default: nothing is written unless --apply is passed (and --dry-run
+  always wins over --apply). Writes ONLY data/feed.json. The workflow
+  must run this in the same job/commit as the hunts and pull --rebase
+  before pushing, so it never fights the sweep.
+- Live TV detect (--kind livetv-detect): DETECT-ONLY, never writes anything.
+  Scans LIVE_CHANNELS in js/app.js, flags suspected-dead stored IDs with
+  evidence (oEmbed, watch-page isLiveContent/endTimestamp, yt-dlp) and
+  proposes a verified /live-top candidate where one exists — the proposal
+  is a candidate only (a 24/7 simulcast and a timed bulletin are
+  indistinguishable by rule, so a human still judges). The 15-minute sweep
+  stays the only applier of Live TV changes. Report goes to stdout as
+  JSON, or to --report-out (never committed — the workflow must upload it
+  as an artifact, not git-add it).
 """
+
+import argparse
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import unicodedata
+import urllib.parse
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
 
 import argparse
 import json
@@ -1463,6 +1498,509 @@ def verify_and_build_series(vid, title, ch, meta, existing_ids, series_meta):
             f"OK (new series {name}, {ep_title})")
 
 
+# ---------------------------------------------------------------- replace-dead
+# Movies-only dead-VOD replacement (backup for the 15-minute sweep).
+# Detection accuracy (dry-run 2026-12-11): 1516/1516 live movies oEmbed 200
+# (0 false positives); the one genuinely dead VOD the sweep had flagged
+# (natok Ft8xyFIEvxc, oEmbed 403 x2) was confirmed dead by yt-dlp
+# ("Private video") — the two-check rule agrees on real deaths and stays
+# silent on live videos. The sweep already removes dead VODs itself
+# (that natok is gone from the live feed), so this mode is strictly a
+# BACKUP for when Muse is unavailable; it must never fight the sweep
+# (single job/commit, pull --rebase before push, feed.json only).
+DEAD_ERR_PATTERNS = (
+    "private video", "video unavailable", "this video is unavailable",
+    "has been removed", "has been deleted", "account associated with "
+    "this video has been terminated",
+)
+GEO_ERR_PATTERNS = (
+    "not made this video available in your country",
+    "not available in your country", "blocked in your country",
+    "uploader has not made this video available",
+)
+
+
+def _oembed_status(vid):
+    """oEmbed HTTP status with one retry (same as the sweep)."""
+    status, _author = oembed_author(vid)
+    if status != 200:
+        status, _author = oembed_author(vid)
+    return status
+
+
+def _ytdlp_err_kind(stderr):
+    """Classify a yt-dlp failure: 'dead' / 'geo' / 'transient'."""
+    e = (stderr or "").lower()
+    if any(p in e for p in GEO_ERR_PATTERNS):
+        return "geo"
+    if any(p in e for p in DEAD_ERR_PATTERNS):
+        return "dead"
+    return "transient"
+
+
+def confirm_dead(vid):
+    """Two independent checks. Returns (status, evidence) with status in
+    'alive' | 'dead' | 'unknown'. 'dead' requires BOTH: oEmbed non-200
+    (retried) AND yt-dlp reporting private/unavailable. Anything
+    geo-blocked, transient or unreadable on the runner is 'unknown' —
+    never dead — because a video blocked on the runner may still play
+    in Bangladesh, and a live video must never be removed on a guess."""
+    status = _oembed_status(vid)
+    if status == 200:
+        return "alive", {"oembed": 200}
+    if status is None:
+        return "unknown", {"oembed": None, "note": "oEmbed unreachable"}
+    # yt-dlp as the second check: metadata success overrides oEmbed.
+    rc, out, err = run_ytdlp(["--quiet", "--no-warnings", "--dump-json",
+                              "--no-download", "--no-playlist",
+                              f"https://www.youtube.com/watch?v={vid}"],
+                             timeout=120)
+    if rc == 0 and out.strip():
+        try:
+            m = json.loads(out)
+            return "alive", {"oembed": status, "ytdlp": "metadata ok",
+                             "title": (m.get("title") or "")[:80]}
+        except json.JSONDecodeError:
+            pass
+    kind = _ytdlp_err_kind(err)
+    if kind == "dead":
+        return "dead", {"oembed": status, "ytdlp": (err or "")[:200]}
+    if kind == "geo":
+        return "unknown", {"oembed": status,
+                           "note": "geo-blocked on runner; may play in BD"}
+    return "unknown", {"oembed": status,
+                       "note": f"yt-dlp {kind}: {(err or '')[:160]}"}
+
+
+def channel_search_videos(ch, query, limit=5):
+    """Flat list of a channel's search results for one title. The
+    provider's own search is the same-title re-upload finder: a
+    re-uploaded film surfaces as the top hit (verified 2026-12-11:
+    SVF search 'Amar Tumi' -> the film itself, top hit)."""
+    url = ch["url"].replace("/videos", "/search?query=") + \
+        urllib.parse.quote(query)
+    args = ["--quiet", "--no-warnings", "--flat-playlist",
+            "--playlist-end", str(limit),
+            "--print", "%(id)s\t%(title)s", url]
+    rc, out, err = run_ytdlp(args)
+    if rc != 0 or not out.strip():
+        return None
+    videos = []
+    for line in out.strip().splitlines():
+        if "\t" not in line:
+            continue
+        vid, title = line.split("\t", 1)
+        videos.append({"id": vid.strip(), "title": title.strip()})
+    return videos
+
+
+def _same_film(a_clean, b_clean):
+    """True if two cleaned titles name the same film. Exact equality,
+    or one contains the other as a whole phrase — provider titles are
+    messy ('Aranmanai 3 (4K) - South Blockbuster Horror Comedy' cleans
+    to 'Aranmanai 3 - South', which must still match 'Aranmanai 3').
+    Single-word titles match by equality only: a one-word phrase
+    ('Love', 'Psycho') would otherwise match every title containing it."""
+    na, nb = norm_title(a_clean), norm_title(b_clean)
+    if not na or not nb:
+        return False
+    if na == nb:
+        return True
+    if len(na.split()) < 2 or len(nb.split()) < 2:
+        return False
+    pa = f" {na} "
+    pb = f" {nb} "
+    return pa in pb or pb in pa
+
+
+def find_replacement(dead_entry, ch, existing_ids, existing_titles,
+                     api_key, gemini_on):
+    """(entry, strategy) or (None, reason). Strategy 1: same-title
+    re-upload from the same official channel (channel search + strict
+    verify). Strategy 2: newest verified full movie from the same
+    channel (same studio/language fallback). The dead entry's own id
+    and title are excluded from the dedupe sets so a re-upload of the
+    SAME film is not rejected as 'already in feed'."""
+    dead_id = dead_entry.get("youtubeId")
+    dead_title_norm = norm_title(dead_entry.get("name") or "")
+    ids = {i for i in existing_ids if i != dead_id}
+    titles = {t for t in existing_titles if t != dead_title_norm}
+    clean_dead = norm_title(clean_name(dead_entry.get("name") or ""))
+
+    # --- strategy 1: same title, same channel
+    hits = channel_search_videos(ch, clean_name(dead_entry.get("name") or ""))
+    if hits:
+        for v in hits:
+            if v["id"] in ids or v["id"] == dead_id:
+                continue
+            if not _same_film(clean_name(v["title"]), clean_dead):
+                continue
+            meta = video_metadata(v["id"])
+            entry, reason = verify_and_build(
+                v["id"], v["title"], ch, meta, ids, titles,
+                api_key, gemini_on)
+            log(f"  replace search {v['id']} {v['title'][:60]!r} -> {reason}")
+            if entry:
+                return entry, "same-title re-upload"
+    # --- strategy 2: newest verified full movie, same channel
+    videos = channel_recent_videos(ch, 25)
+    if videos:
+        for v in videos:
+            if v["id"] in ids or v["id"] == dead_id:
+                continue
+            meta = video_metadata(v["id"])
+            entry, reason = verify_and_build(
+                v["id"], v["title"], ch, meta, ids, titles,
+                api_key, gemini_on)
+            log(f"  fallback search {v['id']} {v['title'][:60]!r} -> {reason}")
+            if entry:
+                return entry, "same-studio/language newest"
+    return None, "no verified replacement found"
+
+
+def channel_for_provider(provider_name):
+    """Map a feed providerName to a watched official channel, or None.
+    Exact label match first, else longest substring match (so
+    'Goldmines Telefilms' maps to Goldmines, 'Goldmines Bollywood' to
+    Goldmines Bollywood). Only the 20 VERIFIED hunt channels qualify —
+    a dead movie from any other provider (813 of 1539 movies, e.g.
+    Channel i Movies, Ultra Bengali, Shemaroo South Hindi Dubbed) gets
+    NO replacement search: its channel was never verified, and guessing
+    a channel from a name would break the official-channel rule. The
+    sweep, with its broader verified channel knowledge, stays the
+    primary replacer for those; this mode only removes them when
+    confirmed dead by two checks."""
+    prov = (provider_name or "").replace(" (Official)", "").strip()
+    if not prov:
+        return None
+    for ch in CHANNELS:
+        if prov == ch["label"]:
+            return ch
+    cands = [ch for ch in CHANNELS
+             if name_match(prov, ch["label"]) or name_match(ch["label"], prov)]
+    if not cands:
+        return None
+    return max(cands, key=lambda c: len(c["label"]))
+
+
+def run_replace_dead(args):
+    """Movies-only dead-VOD audit + replacement. Report-only unless
+    --apply (and --dry-run always wins). Writes ONLY data/feed.json."""
+    if requests is None:
+        log("ERROR: the 'requests' package is required (pip install requests)")
+        return 2
+    if not find_ytdlp():
+        log("ERROR: yt-dlp is required (pip install yt-dlp)")
+        return 2
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    gemini_on = bool(api_key)
+    log(f"Free AI replace-dead (movies only) — Gemini "
+        f"{'ON' if gemini_on else 'OFF (Wikipedia fallback)'} — "
+        f"{'APPLY' if args.apply and not args.dry_run else 'REPORT-ONLY'}")
+    feed, existing_ids, existing_titles = load_feed(args.root)
+    movies = [e for e in feed if e.get("kind") == "movie"
+              and e.get("youtubeId")]
+    log(f"Feed loaded: {len(feed)} entries, {len(movies)} movies with "
+        f"YouTube IDs")
+
+    # --- step 1: full oEmbed audit (ThreadPool, retry inside _oembed_status)
+    ids = sorted({e["youtubeId"] for e in movies})
+    with ThreadPoolExecutor(max_workers=16) as ex:
+        statuses = dict(zip(ids, ex.map(_oembed_status, ids)))
+    suspects = [v for v in ids if statuses[v] != 200]
+    log(f"oEmbed audit: {len(ids)} checked, {len(suspects)} non-200")
+    for v in suspects:
+        log(f"  suspect {v} oEmbed {statuses[v]}")
+
+    # --- step 2: two-check confirmation + replacement search
+    report = {"checked": len(ids), "oembed_non200": len(suspects),
+              "dead": [], "unknown": [], "alive_after_recheck": [],
+              "replaced": [], "removed": [], "kept_unknown": []}
+    by_id = {}
+    for e in movies:
+        by_id.setdefault(e["youtubeId"], e)
+    for vid in suspects:
+        entry = by_id[vid]
+        status, ev = confirm_dead(vid)
+        log(f"  confirm {vid} ({entry.get('name')}) -> {status}: {ev}")
+        if status == "alive":
+            report["alive_after_recheck"].append(
+                {"youtubeId": vid, "name": entry.get("name"), "evidence": ev})
+            continue
+        if status == "unknown":
+            report["unknown"].append(
+                {"youtubeId": vid, "name": entry.get("name"), "evidence": ev})
+            report["kept_unknown"].append(entry.get("name"))
+            continue
+        report["dead"].append({"youtubeId": vid, "name": entry.get("name"),
+                               "evidence": ev})
+        # --- step 3: replacement (same provider channel only)
+        ch = channel_for_provider(entry.get("providerName") or "")
+        replacement, strategy = (None, "provider not a watched channel")
+        if ch:
+            replacement, strategy = find_replacement(
+                entry, ch, existing_ids, existing_titles,
+                api_key, gemini_on)
+        if replacement:
+            report["replaced"].append(
+                {"dead": entry.get("name"), "dead_id": vid,
+                 "strategy": strategy, "replacement": replacement["name"],
+                 "replacement_id": replacement["youtubeId"]})
+            if args.apply and not args.dry_run:
+                if strategy == "same-title re-upload":
+                    entry["youtubeId"] = replacement["youtubeId"]
+                    entry["poster"] = replacement["poster"]
+                else:
+                    feed.remove(entry)
+                    feed.append(replacement)
+                existing_ids.discard(vid)
+                existing_ids.add(replacement["youtubeId"])
+                existing_titles.add(norm_title(replacement["name"]))
+            log(f"  REPLACE {entry.get('name')} -> {replacement['name']} "
+                f"({strategy})")
+        else:
+            # Remove ONLY a confirmed-dead movie with no verified
+            # replacement — the same rule the sweep uses.
+            report["removed"].append(
+                {"youtubeId": vid, "name": entry.get("name"),
+                 "reason": f"confirmed dead, {strategy}"})
+            if args.apply and not args.dry_run:
+                feed.remove(entry)
+                existing_ids.discard(vid)
+            log(f"  REMOVE {entry.get('name')} (confirmed dead, "
+                f"{strategy})")
+
+    log("\n==== REPLACE-DEAD REPORT (JSON) ====")
+    log(json.dumps(report, ensure_ascii=False, indent=1))
+    if args.dry_run or not args.apply:
+        log("REPORT-ONLY — data/feed.json was NOT modified.")
+        return 0
+    if not report["replaced"] and not report["removed"]:
+        log("Nothing to replace or remove — feed unchanged.")
+        return 0
+    path = os.path.join(args.root, FEED_PATH)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(feed, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    log(f"Wrote {len(report['replaced'])} replacements + "
+        f"{len(report['removed'])} removals to {path} "
+        f"(total now {len(feed)}).")
+    return 0
+
+
+# ---------------------------------------------------------------- livetv-detect
+# Detect-only Live TV scan. NEVER writes js/app.js, sw.js or feed.json.
+# Accuracy (dry-run 2026-12-11, vs the sweep's own verdicts): the sweep
+# found 0 stored-oEmbed failures across its 2026-12-10 runs (66/66 alive
+# at 2145; 0 fails in the 2215/2245 samples) — the detector must agree
+# (0 suspect-dead) or every disagreement is a false positive to explain.
+# Labeled dead cases: T Sports N_N5m8D5mLU (ended) and 24 News HD
+# KtDgZ_M7_IM (private) must both come back SUSPECT-DEAD; a stored ID
+# whose oEmbed stays 200 is ALIVE even when the /live top differs —
+# parallel topic lives / bulletins rotate constantly and the stored ID
+# is still live (sweep precedent, 14–54 tops differ per run).
+
+def parse_live_channels(root):
+    """Parse LIVE_CHANNELS from js/app.js. Returns list of dicts
+    {name, youtubeId|None, liveChannel|None} or None if unparseable."""
+    path = os.path.join(root, "js", "app.js")
+    try:
+        with open(path, encoding="utf-8") as f:
+            src = f.read()
+    except OSError as e:
+        log(f"ERROR: cannot read {path}: {e}")
+        return None
+    m = re.search(r"const LIVE_CHANNELS = \[(.*?)\n\];", src, re.S)
+    if not m:
+        log("ERROR: LIVE_CHANNELS block not found in js/app.js")
+        return None
+    channels = []
+    for em in re.finditer(r"\{[^{}]*\}", m.group(1)):
+        body = em.group(0)
+        name = re.search(r"name:\s*'([^']*)'", body)
+        yid = re.search(r"youtubeId:\s*'([^']*)'", body)
+        lc = re.search(r"liveChannel:\s*'([^']*)'", body)
+        if name:
+            channels.append({
+                "name": name.group(1),
+                "youtubeId": yid.group(1) if yid else None,
+                "liveChannel": lc.group(1) if lc else None})
+    return channels
+
+
+def live_top_id(live_channel_id):
+    """The channel's current /live video ID via yt-dlp, or None.
+    None means 'no live served right now' — NOT 'dead' (the sweep keeps
+    no-top channels per precedent; the site auto-shifts on a tap)."""
+    url = f"https://www.youtube.com/channel/{live_channel_id}/live"
+    for extra in ([], ["--extractor-args", "youtube:player_client=android"]):
+        rc, out, err = run_ytdlp(
+            ["--quiet", "--no-warnings", "--flat-playlist",
+             "--playlist-end", "1", "--print", "%(id)s"] + extra + [url],
+            timeout=120)
+        if rc == 0 and out.strip():
+            return out.strip().splitlines()[0].strip()
+    return None
+
+
+def watch_page_status(vid):
+    """(is_live_content, end_timestamp, title) from a watch page, or
+    (None, None, None) when the page is unreadable (consent gate /
+    bot-check — the sweep records the same extractor noise; an
+    unreadable page is UNKNOWN, never evidence of death)."""
+    r = http_get(f"https://www.youtube.com/watch?v={vid}", timeout=30)
+    if r is None or r.status_code != 200:
+        return None, None, None
+    html = r.text
+    m = re.search(r'"isLiveContent":(true|false)', html)
+    e = re.search(r'"endTimestamp":"([^"]+)"', html)
+    t = re.search(r"<title>(.*?)</title>", html, re.S)
+    return ((m.group(1) == "true") if m else None,
+            e.group(1) if e else None,
+            t.group(1).strip()[:90] if t else None)
+
+
+def verdict_stored_id(vid):
+    """(verdict, evidence) for one stored live ID. 'alive' | 'suspect-dead'
+    | 'unknown'. The watch page is checked for EVERY stored ID, because
+    oEmbed stays 200 for ENDED lives (T Sports N_N5m8D5mLU: oEmbed 200
+    while its watch page carries endTimestamp 2026-12-09T18:23:57Z —
+    the oEmbed-only gate missed it). The only affirmative dead signals
+    are a PAST endTimestamp on the stored ID's own watch page (a
+    future endTimestamp is a 24/7 loop's scheduled end, still live),
+    or yt-dlp reporting private/unavailable after an oEmbed failure. An unreadable
+    watch page is noise (the sweep records the same extractor gaps),
+    never evidence of death; geo/transient outcomes are 'unknown'."""
+    status = _oembed_status(vid)
+    is_live, end_ts, title = watch_page_status(vid)
+    title_ok = bool(title) and title != "- YouTube"
+    # An endTimestamp means "ended" ONLY when it is in the past. 24/7
+    # loop streams carry a FAR-FUTURE scheduled end (Masha and the Bear
+    # PUS9EDAJbvc: endTimestamp 2027-03-06, still is_live) — flagging
+    # those would be a false positive, so future ends are ignored.
+    ended = False
+    if end_ts:
+        try:
+            end_dt = datetime.fromisoformat(end_ts.replace("Z", "+00:00"))
+            ended = end_dt < datetime.now(timezone.utc)
+        except ValueError:
+            ended = False
+    if ended:
+        return "suspect-dead", {"oembed": status, "watch": {
+            "isLiveContent": is_live, "endTimestamp": end_ts,
+            "title": title}}
+    if is_live is False and title_ok:
+        return "suspect-dead", {"oembed": status, "watch": {
+            "isLiveContent": False, "endTimestamp": None, "title": title}}
+    if status == 200:
+        return "alive", {"oembed": 200,
+                         "watch": {"isLiveContent": is_live,
+                                   "title": title}}
+    if status is None:
+        return "unknown", {"oembed": None, "note": "oEmbed unreachable"}
+    rc, out, err = run_ytdlp(["--quiet", "--no-warnings", "--dump-json",
+                              "--no-download", "--no-playlist",
+                              f"https://www.youtube.com/watch?v={vid}"],
+                             timeout=120)
+    if rc == 0 and out.strip():
+        try:
+            m = json.loads(out)
+            if m.get("is_live"):
+                return "alive", {"oembed": status,
+                                 "ytdlp": "metadata ok, is_live"}
+            return "unknown", {"oembed": status,
+                               "note": "yt-dlp metadata ok but not live; "
+                                       "watch page inconclusive"}
+        except json.JSONDecodeError:
+            pass
+    kind = _ytdlp_err_kind(err)
+    if kind == "dead":
+        return "suspect-dead", {"oembed": status,
+                                "ytdlp": (err or "")[:200]}
+    if kind == "geo":
+        return "unknown", {"oembed": status,
+                           "note": "geo-blocked on runner; may be live in BD"}
+    return "unknown", {"oembed": status, "watch": {
+        "isLiveContent": is_live, "endTimestamp": end_ts, "title": title},
+        "note": f"yt-dlp {kind}: {(err or '')[:160]}"}
+
+
+def run_livetv_detect(args):
+    """Detect-only scan of LIVE_CHANNELS. Writes NOTHING to the repo:
+    the JSON report goes to stdout (or --report-out). The sweep stays
+    the only applier of Live TV changes."""
+    if requests is None:
+        log("ERROR: the 'requests' package is required (pip install requests)")
+        return 2
+    if not find_ytdlp():
+        log("ERROR: yt-dlp is required (pip install yt-dlp)")
+        return 2
+    channels = parse_live_channels(args.root)
+    if channels is None:
+        return 2
+    log(f"Live TV detect-only scan: {len(channels)} channels "
+        f"(js/app.js untouched, nothing will be written to the repo)")
+    report = {"checked": len(channels), "alive": [], "suspect_dead": [],
+              "unknown": [], "rotation": []}
+    for c in channels:
+        name, vid, lc = c["name"], c["youtubeId"], c["liveChannel"]
+        top = live_top_id(lc) if lc else None
+        if top and vid and top != vid:
+            report["rotation"].append(
+                {"channel": name, "stored": vid, "top": top})
+        if vid:
+            verdict, ev = verdict_stored_id(vid)
+            log(f"  {name}: stored {vid} -> {verdict} {ev} "
+                f"(top {top or 'none'})")
+            if verdict == "alive":
+                report["alive"].append(name)
+            elif verdict == "suspect-dead":
+                proposal = None
+                if top and top != vid:
+                    t_status = _oembed_status(top)
+                    t_live, _e, t_title = watch_page_status(top)
+                    if t_status == 200 and t_live is True:
+                        proposal = {"candidate": top, "title": t_title,
+                                    "note": "CANDIDATE ONLY — a 24/7 "
+                                    "simulcast and a timed bulletin / "
+                                    "presser / premiere are "
+                                    "indistinguishable by rule; a human "
+                                    "must judge before any replacement"}
+                report["suspect_dead"].append(
+                    {"channel": name, "stored": vid, "evidence": ev,
+                     "live_top": top, "proposal": proposal})
+            else:
+                report["unknown"].append(
+                    {"channel": name, "stored": vid, "evidence": ev,
+                     "live_top": top})
+        else:
+            # Channel-embed only: the player follows /live itself.
+            if top:
+                report["alive"].append(name)
+                log(f"  {name}: channel-embed only, /live top {top} -> alive")
+            else:
+                report["unknown"].append(
+                    {"channel": name, "stored": None,
+                     "evidence": {"note": "no /live top right now"},
+                     "live_top": None})
+                log(f"  {name}: channel-embed only, no /live top -> "
+                    f"unknown (kept per precedent)")
+    out = json.dumps(report, ensure_ascii=False, indent=1)
+    log("\n==== LIVETV-DETECT REPORT (JSON) ====")
+    log(out)
+    log(f"SUMMARY: {len(report['alive'])} alive, "
+        f"{len(report['suspect_dead'])} suspect-dead, "
+        f"{len(report['unknown'])} unknown, "
+        f"{len(report['rotation'])} stored-vs-top rotations")
+    log("DETECT-ONLY — js/app.js, sw.js and data/feed.json untouched.")
+    if args.report_out:
+        with open(args.report_out, "w", encoding="utf-8") as f:
+            f.write(out + "\n")
+        log(f"Report written to {args.report_out} (do NOT commit it — "
+            f"upload as a workflow artifact, never git-add).")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(
         description="Free AI movie/natok/series hunt for সিনেমা ঝুলি")
@@ -1470,11 +2008,27 @@ def main():
     ap.add_argument("--dry-run", action="store_true",
                     help="check everything but do not write data/feed.json")
     ap.add_argument("--limit-per-channel", type=int, default=9)
-    ap.add_argument("--kind", choices=["movie", "natok", "series"],
+    ap.add_argument("--kind", choices=["movie", "natok", "series",
+                                       "replace-dead", "livetv-detect"],
                     default="movie",
                     help="hunt full movies (default), full natoks, "
-                         "or full series episodes")
+                         "or full series episodes; replace-dead audits "
+                         "movies and replaces confirmed-dead ones; "
+                         "livetv-detect only reports suspected-dead "
+                         "Live TV channels, never writes anything")
+    ap.add_argument("--apply", action="store_true",
+                    help="replace-dead only: actually write data/feed.json. "
+                         "Without this the mode is report-only. --dry-run "
+                         "always wins over --apply.")
+    ap.add_argument("--report-out", default="",
+                    help="livetv-detect only: write the JSON report to this "
+                         "file instead of printing it to stdout")
     args = ap.parse_args()
+
+    if args.kind == "replace-dead":
+        return run_replace_dead(args)
+    if args.kind == "livetv-detect":
+        return run_livetv_detect(args)
 
     if requests is None:
         log("ERROR: the 'requests' package is required (pip install requests)")
