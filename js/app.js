@@ -1921,8 +1921,8 @@ const LIVE_CHANNELS = [
   // author "NBC News" + watch-page isLiveNow:true, channelId matches,
   // started 2026-12-09T11:55:39Z, "LIVE: NBC News NOW - Dec. 9".
   // v217: ID refreshed 2026-12-10 22:05 sweep — old RP4vFAkGZTU ended; new 60WXsWIw0xI verified live, 1080p, oEmbed 200.
-  // v218: ID refreshed 2026-12-10 22:15 sweep — 60WXsWIw0xI ended (was_live, Trump FBI Academy remarks); new D2Dur_SJJfE verified live, 1080p, oEmbed author "NBC News", watch-page isLive:true, started 2026-12-10T11:43:40Z, "LIVE: NBC News NOW - Dec. 10".
-  { name: 'NBC News NOW', nameBn: 'এনবিসি নিউজ নাউ', cat: 'intl', youtubeId: 'D2Dur_SJJfE', liveChannel: 'UCeY0bbntWzzVIaj2z3QigXg' },
+  // v224: ID refreshed 2026-12-11 10:30 sweep — D2Dur_SJJfE ended (Dec-10 stream, is_live False); new unq2Ru7QiPw verified live, oEmbed author "NBC News", watch-page isLiveContent:true/isLive:true, started 2026-12-10T22:59:03Z, "LIVE: NBC News NOW".
+  { name: 'NBC News NOW', nameBn: 'এনবিসি নিউজ নাউ', cat: 'intl', youtubeId: 'unq2Ru7QiPw', liveChannel: 'UCeY0bbntWzzVIaj2z3QigXg' },
   // v53: CBC News + Fox Weather + CBS News 24/7 — verified 2026-12-05
   // 22:00 sweep (re-verified from 21:45 queue): CBC oEmbed "CBC News",
   // isLiveNow:true, 1080p, unbroken since 2025-04-10; Fox Weather
@@ -1951,8 +1951,8 @@ const LIVE_CHANNELS = [
   // author "CBS News" + watch-page isLiveNow:true, channelId matches,
   // started 2026-12-09T11:59:14Z, "LIVE: Breaking News and Top Stories
   // on CBS News 24/7".
-  // v217: ID refreshed 2026-12-10 22:05 sweep — old u3SSXSGfZLg ended; new 52AopC7KVIM verified live, 720p, oEmbed 200.
-  { name: 'CBS News 24/7', nameBn: 'সিবিএস নিউজ ২৪/৭', cat: 'intl', youtubeId: '52AopC7KVIM', liveChannel: 'UC8p1vwvWtl6T73JiExfWs1g' },
+  // v224: ID refreshed 2026-12-11 10:30 sweep — 52AopC7KVIM ended (is_live False); new SezkeBF1Pd8 verified live, oEmbed author "CBS News", watch-page isLiveContent:true/isLive:true, started 2026-12-11T00:02:30Z, "LIVE: Breaking News and Top Stories on CBS News 24/7".
+  { name: 'CBS News 24/7', nameBn: 'সিবিএস নিউজ ২৪/৭', cat: 'intl', youtubeId: 'SezkeBF1Pd8', liveChannel: 'UC8p1vwvWtl6T73JiExfWs1g' },
   // v56: GB News — verified 2026-12-05 22:15 queue, re-verified 22:30
   // sweep: oEmbed author "GBNews", isLiveNow:true, embedding allowed,
   // title "GB News: Watch GB News LIVE and FREE 24/7", one unbroken
@@ -2374,7 +2374,8 @@ const LIVE_CHANNELS = [
   // streams (2026-12-06 15:45 sweep): both official channels, isLiveNow
   // true with unbroken runs (Super Simple since 2026-12-04T15:15Z,
   // Pinkfong since 2026-12-02T04:36Z), max 1080p, embedding allowed.
-  { name: 'Super Simple Songs', nameBn: 'সুপার সিম্পল সংস', cat: 'kids', youtubeId: 'eO3vvdInW5c', liveChannel: 'UCLsooMJoIpl_7ux2jvdPB-Q' },
+  // v224: ID refreshed 2026-12-11 10:30 sweep — eO3vvdInW5c DEAD (yt-dlp: "live stream recording is not available"); new eVGghQAJyCk verified live, oEmbed author "Super Simple Songs - Kids Songs", watch-page isLiveContent:true/isLive:true, started 2026-12-09T14:30:15Z (unbroken run).
+  { name: 'Super Simple Songs', nameBn: 'সুপার সিম্পল সংস', cat: 'kids', youtubeId: 'eVGghQAJyCk', liveChannel: 'UCLsooMJoIpl_7ux2jvdPB-Q' },
   { name: 'Pinkfong', nameBn: 'পিংকফং (বেবি শার্ক)', cat: 'kids', youtubeId: '-Clso8l93WU', liveChannel: 'UCcdwLMPsaU2ezNSJU1nFoBQ' },
   // v41: JOJO TV — the only verified 24/7 movie-led live channel found
   // (2026-12-05 hunt): official FAST channel of JOJO Limited, live
