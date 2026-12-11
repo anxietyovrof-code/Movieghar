@@ -98,6 +98,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import traceback
 import time
 import unicodedata
 import urllib.parse
@@ -501,6 +502,20 @@ def log(msg):
     print(msg, flush=True)
 
 
+def _safe_call(label, fn, *args, **kwargs):
+    """Per-item containment: one bad title/channel is logged and
+    skipped, never allowed to abort the whole mode."""
+    try:
+        return True, fn(*args, **kwargs)
+    except Exception as e:  # noqa: BLE001 - containment is the point
+        log(f"  ERROR: {label} failed ({type(e).__name__}: {e}) — skipped")
+        return False, None
+
+
+def _text(value):
+    return value.strip() if isinstance(value, str) else ""
+
+
 def norm_title(t):
     t = unicodedata.normalize("NFKC", t or "").lower()
     t = re.sub(r"[^a-z0-9\u0980-\u09ff ]", " ", t)
@@ -532,6 +547,8 @@ def run_ytdlp(args, timeout=180):
         return p.returncode, p.stdout, p.stderr
     except subprocess.TimeoutExpired:
         return -1, "", "yt-dlp timed out"
+    except OSError as e:
+        return -1, "", f"yt-dlp could not start: {e}"
 
 
 def http_get(url, timeout=20):
@@ -1936,7 +1953,14 @@ def run_replace_dead(args):
         by_id.setdefault(e["youtubeId"], e)
     for vid in suspects:
         entry = by_id[vid]
-        status, ev = confirm_dead(vid)
+        ok, confirmed = _safe_call(f"confirm-dead {vid}", confirm_dead, vid)
+        if not ok:
+            report["unknown"].append(
+                {"youtubeId": vid, "name": entry.get("name"),
+                 "evidence": "confirmation crashed; kept"})
+            report["kept_unknown"].append(entry.get("name"))
+            continue
+        status, ev = confirmed
         log(f"  confirm {vid} ({entry.get('name')}) -> {status}: {ev}")
         if status == "alive":
             report["alive_after_recheck"].append(
@@ -1953,9 +1977,14 @@ def run_replace_dead(args):
         ch = channel_for_provider(entry.get("providerName") or "")
         replacement, strategy = (None, "provider not a watched channel")
         if ch:
-            replacement, strategy = find_replacement(
+            ok, found = _safe_call(
+                f"replacement search {vid}", find_replacement,
                 entry, ch, existing_ids, existing_titles,
                 api_key, gemini_on)
+            if ok:
+                replacement, strategy = found
+            else:
+                replacement, strategy = None, "replacement search crashed"
         if replacement:
             report["replaced"].append(
                 {"dead": entry.get("name"), "dead_id": vid,
@@ -2175,12 +2204,24 @@ def run_livetv_detect(args):
               "unknown": [], "rotation": []}
     for c in channels:
         name, vid, lc = c["name"], c["youtubeId"], c["liveChannel"]
-        top = live_top_id(lc) if lc else None
+        top = None
+        if lc:
+            ok, top = _safe_call(f"Live TV /live {name}", live_top_id, lc)
+            if not ok:
+                top = None
         if top and vid and top != vid:
             report["rotation"].append(
                 {"channel": name, "stored": vid, "top": top})
         if vid:
-            verdict, ev = verdict_stored_id(vid)
+            ok, verdict_pair = _safe_call(
+                f"Live TV verdict {name}", verdict_stored_id, vid)
+            if not ok:
+                report["unknown"].append(
+                    {"channel": name, "stored": vid,
+                     "evidence": "verdict crashed; kept",
+                     "live_top": top})
+                continue
+            verdict, ev = verdict_pair
             log(f"  {name}: stored {vid} -> {verdict} {ev} "
                 f"(top {top or 'none'})")
             if verdict == "alive":
@@ -2225,8 +2266,7 @@ def run_livetv_detect(args):
         f"{len(report['rotation'])} stored-vs-top rotations")
     log("DETECT-ONLY — js/app.js, sw.js and data/feed.json untouched.")
     if args.report_out:
-        with open(args.report_out, "w", encoding="utf-8") as f:
-            f.write(out + "\n")
+        _atomic_write_text(args.report_out, out + "\n")
         log(f"Report written to {args.report_out} (do NOT commit it — "
             f"upload as a workflow artifact, never git-add).")
     return 0
@@ -2376,8 +2416,7 @@ def _bump_sw_version(root):
         return None, None
     old, new = int(m.group(1)), int(m.group(1)) + 1
     src = src.replace(m.group(0), f"const CACHE = 'cinemaghar-v{new}';", 1)
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(src)
+    _atomic_write_text(path, src)
     return old, new
 
 
@@ -2412,7 +2451,17 @@ def run_livetv_replace(args):
                 {"channel": name, "reason": "channel-embed only"})
             log(f"  {name}: channel-embed only -> skip")
             continue
-        verdict, ev = verdict_stored_id(vid)
+        ok, verdict_pair = _safe_call(
+            f"Live TV verdict {name}", verdict_stored_id, vid)
+        if not ok:
+            report["unknown"].append(
+                {"channel": name, "stored": vid,
+                 "evidence": "verdict crashed; kept"})
+            report["kept"].append(
+                {"channel": name, "stored": vid,
+                 "reason": "verdict crashed — kept"})
+            continue
+        verdict, ev = verdict_pair
         log(f"  {name}: stored {vid} -> {verdict}")
         if verdict == "alive":
             report["alive"].append(name)
@@ -2427,7 +2476,11 @@ def run_livetv_replace(args):
         # suspect-dead: replacement ONLY from the SAME channel's /live top
         report["suspect_dead"].append(
             {"channel": name, "stored": vid, "evidence": ev})
-        top = live_top_id(lc) if lc else None
+        top = None
+        if lc:
+            ok, top = _safe_call(f"Live TV /live {name}", live_top_id, lc)
+            if not ok:
+                top = None
         if not top:
             report["kept"].append(
                 {"channel": name, "stored": vid,
@@ -2439,7 +2492,10 @@ def run_livetv_replace(args):
                 {"channel": name, "stored": vid,
                  "reason": "/live top is the stored ID itself — kept"})
             continue
-        ok, cev = verify_livetv_candidate(top, lc, stored_ids)
+        call_ok, verified = _safe_call(
+            f"Live TV candidate {name}", verify_livetv_candidate,
+            top, lc, stored_ids)
+        ok, cev = verified if call_ok else (False, {"reason": "verify crashed"})
         if not ok:
             report["kept"].append(
                 {"channel": name, "stored": vid, "candidate": top,
@@ -2456,8 +2512,8 @@ def run_livetv_replace(args):
     log("\n==== LIVETV-REPLACE REPORT (JSON) ====")
     log(json.dumps(report, ensure_ascii=False, indent=1))
     if args.report_out:
-        with open(args.report_out, "w", encoding="utf-8") as f:
-            f.write(json.dumps(report, ensure_ascii=False, indent=1) + "\n")
+        _atomic_write_text(args.report_out, json.dumps(
+            report, ensure_ascii=False, indent=1) + "\n")
         log(f"Report written to {args.report_out} (do NOT commit it — "
             f"upload as a workflow artifact, never git-add).")
     if not applying:
@@ -2475,6 +2531,7 @@ def run_livetv_replace(args):
     except OSError as e:
         log(f"ERROR: cannot read {app_path}: {e}")
         return 2
+    original_src = src
     applied = []
     for r in replacements:
         new_src, changed = _replace_stored_id(
@@ -2491,11 +2548,12 @@ def run_livetv_replace(args):
     if not applied:
         log("No replacement could be applied — files unchanged.")
         return 0
-    with open(app_path, "w", encoding="utf-8") as f:
-        f.write(src)
+    _atomic_write_text(app_path, src)
     old_v, new_v = _bump_sw_version(args.root)
     if old_v is None:
-        log("WARNING: js/app.js was written but sw.js could not be bumped")
+        _atomic_write_text(app_path, original_src)
+        log("ERROR: sw.js could not be bumped — js/app.js rolled back")
+        return 2
     else:
         log(f"sw.js cache version v{old_v} -> v{new_v}")
     # --- verify the write by re-parsing
@@ -2990,7 +3048,7 @@ def _run_enrich(args, field):
                 and not e.get("cast")]
     else:
         todo = [e for e in feed if e.get("kind") == "movie"
-                and not (e.get("genre") or "").strip()]
+                and not _text(e.get("genre"))]
     todo.sort(key=lambda e: (e.get("addedDate") or "",
                              e.get("name") or ""), reverse=True)
     # Rotating window: each 2-hourly run starts at a different offset
@@ -3094,7 +3152,8 @@ def run_poster_upgrade(args):
         try:
             r = requests.head(url, timeout=20, allow_redirects=True,
                               headers=UA)
-        except requests.RequestException:
+        except Exception as e:  # noqa: BLE001 - one poster never aborts mode
+            log(f"  ERROR: poster check {e} — kept")
             r = None
         size = 0
         if r is not None:
@@ -3143,13 +3202,13 @@ def _dup_check(feed):
             by_id.setdefault(vid, []).append(e)
         key_ty = (norm_title(e.get("name")), str(e.get("year")))
         by_ty.setdefault(key_ty, []).append(e)
-        key_tyt = key_ty + ((e.get("providerName") or "").strip(),)
+        key_tyt = key_ty + (_text(e.get("providerName")),)
         by_tyt.setdefault(key_tyt, []).append(e)
     id_dupes = {k: v for k, v in by_id.items() if len(v) > 1}
     title_dupes = {k: v for k, v in by_tyt.items() if len(v) > 1}
     info_pairs = {}
     for k, v in by_ty.items():
-        providers = {(e.get("providerName") or "").strip() for e in v}
+        providers = {_text(e.get("providerName")) for e in v}
         if len(v) > 1 and len(providers) > 1:
             info_pairs[k] = v
     return {"id_dupes": id_dupes, "title_dupes": title_dupes,
@@ -3342,7 +3401,7 @@ def run_weekly_report(args):
         "moviesWithCast": sum(1 for e in movies if e.get("cast")),
         "moviesTotal": len(movies),
         "moviesWithGenre": sum(
-            1 for e in movies if (e.get("genre") or "").strip()),
+            1 for e in movies if _text(e.get("genre"))),
         "duplicateIds": len(dup["id_dupes"]),
         "duplicateTitleYearProvider": len(dup["title_dupes"]),
         "newestTitles": [{"name": n, "kind": k, "addedDate": d}
@@ -3477,7 +3536,11 @@ def _main():
 
     for ch in ordered:
         log(f"\n== {ch['label']} ({ch['url']})")
-        videos = channel_recent_videos(ch, args.limit_per_channel)
+        ok, videos = _safe_call(
+            f"channel {ch.get('label')}", channel_recent_videos,
+            ch, args.limit_per_channel)
+        if not ok:
+            videos = None
         if videos is None:
             skipped.append((ch["label"], "channel unreadable"))
             continue
@@ -3510,10 +3573,30 @@ def _main():
                 skipped.append((title, "blocked title (Mehmed)"))
                 log(f"  - skip {title[:70]} — blocked title (Mehmed)")
                 continue
-            meta = video_metadata(vid)
+            ok, meta = _safe_call(f"metadata {vid}", video_metadata, vid)
+            if not ok:
+                skipped.append((title, "metadata crashed"))
+                continue
             if is_series:
-                action, reason = verify_and_build_series(
+                ok, verified = _safe_call(
+                    f"series verify {vid}", verify_and_build_series,
                     vid, title, ch, meta, existing_ids, series_meta)
+                if not ok:
+                    skipped.append((title, "series verification crashed"))
+                    continue
+                action, reason = verified
+                if action and not (
+                        isinstance(action, dict)
+                        and ((action.get("type") == "append"
+                              and isinstance(action.get("series"), dict)
+                              and isinstance(action.get("episode"), dict)
+                              and action["episode"].get("title"))
+                             or (action.get("type") == "new"
+                                 and isinstance(action.get("entry"), dict)
+                                 and action["entry"].get("name")))):
+                    log(f"  ERROR: malformed series action for {vid} — skipped")
+                    skipped.append((title, "malformed series action"))
+                    continue
                 if action:
                     if action["type"] == "append":
                         se = action["series"]
@@ -3549,12 +3632,22 @@ def _main():
                     log(f"  - skip {title[:70]} — {reason}")
                 continue
             if is_natok:
-                entry, reason = verify_and_build_natok(
+                ok, verified = _safe_call(
+                    f"natok verify {vid}", verify_and_build_natok,
                     vid, title, ch, meta, existing_ids, existing_titles)
+                if not ok:
+                    skipped.append((title, "natok verification crashed"))
+                    continue
+                entry, reason = verified
             else:
-                entry, reason = verify_and_build(
+                ok, verified = _safe_call(
+                    f"movie verify {vid}", verify_and_build,
                     vid, title, ch, meta, existing_ids, existing_titles,
                     api_key, gemini_on)
+                if not ok:
+                    skipped.append((title, "movie verification crashed"))
+                    continue
+                entry, reason = verified
             if entry:
                 added.append(entry)
                 existing_ids.add(vid)
@@ -3717,6 +3810,10 @@ def main():
         return _main()
     except FeedGuardError as e:
         log(f"ERROR: {e}")
+        return 2
+    except Exception as e:  # noqa: BLE001 - fail loud, never half-write
+        log(f"ERROR: free AI mode failed safely ({type(e).__name__}: {e})")
+        traceback.print_exc()
         return 2
 
 
