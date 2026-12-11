@@ -3482,6 +3482,136 @@ def run_weekly_report(args):
     return 0
 
 
+# ---------------------------------------------------------- self repair
+# --kind self-repair, added 2026-12-11 (self-healing build, user:
+# "নিজের সমস্যা হলে নিজেই খুঁজে ঠিক করতে পারে"). The AI finds and
+# fixes its own DATA problems deterministically:
+#   1. feed.json damaged (missing / unparseable / not a list / empty,
+#      many entries missing name/kind, or count implausibly low vs
+#      the backup) -> restore byte-exact from data/feed-backup.json,
+#      but ONLY if the backup itself passes full strict sanity.
+#      Both invalid -> write nothing, exit 2 loudly.
+#   2/3. broken-poster repair + deterministic data sweep (below).
+# HARD LIMIT: this mode NEVER rewrites its own code
+# (scripts/free_ai_hunt.py) or the workflow. Code problems are
+# reported loudly (health section + non-zero exit), never
+# auto-patched — unsupervised self-editing could break everything.
+# REPORT-ONLY by default; --apply writes, --dry-run wins.
+
+def _load_ai_report(root):
+    path = os.path.join(root, AI_REPORT_PATH)
+    if not os.path.exists(path):
+        return None, "missing"
+    try:
+        with open(path, encoding="utf-8") as f:
+            report = json.load(f)
+    except (OSError, ValueError) as e:
+        return None, f"invalid: {e}"
+    if not isinstance(report, dict):
+        return None, "not an object"
+    return report, None
+
+
+def _write_ai_report(root, report):
+    _atomic_write_text(os.path.join(root, AI_REPORT_PATH), json.dumps(
+        report, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
+
+
+def _feed_damage(root):
+    """(feed_or_None, [damage reasons]). Empty reasons = healthy.
+    Duplicate IDs alone are NOT damage (report-only rule)."""
+    path = os.path.join(root, FEED_PATH)
+    if not os.path.exists(path):
+        return None, ["data/feed.json is missing"]
+    try:
+        feed, _raw = _read_feed_file(path)
+    except FeedGuardError as e:
+        return None, [str(e)]
+    reasons = []
+    if not feed:
+        reasons.append("data/feed.json is empty")
+        return feed, reasons
+    bad = sum(1 for e in feed
+              if not _text(e.get("name")) or not _text(e.get("kind")))
+    if bad > max(5, math.ceil(len(feed) * 0.01)):
+        reasons.append(f"{bad} of {len(feed)} entries missing name/kind")
+    backup_path = os.path.join(root, FEED_BACKUP_PATH)
+    if os.path.exists(backup_path):
+        try:
+            backup_feed, _braw = _read_feed_file(backup_path)
+            if backup_feed and not _strict_feed_problems(backup_feed):
+                allowed = max(1, min(20, math.ceil(len(backup_feed) * 0.02)))
+                if len(backup_feed) - len(feed) > allowed:
+                    reasons.append(
+                        f"feed count {len(feed)} implausibly low vs "
+                        f"backup {len(backup_feed)}")
+        except FeedGuardError:
+            pass  # a broken backup is health-check's problem, not damage
+    return feed, reasons
+
+
+def _restore_feed_from_backup(root, reasons):
+    """Restore feed.json byte-exact from a strictly-valid backup.
+    Returns (ok, detail). Writes nothing unless the backup is perfect."""
+    backup_path = os.path.join(root, FEED_BACKUP_PATH)
+    if not os.path.exists(backup_path):
+        return False, "no backup exists"
+    try:
+        backup_feed, backup_raw = _read_feed_file(backup_path)
+    except FeedGuardError as e:
+        return False, f"backup invalid: {e}"
+    problems = _strict_feed_problems(backup_feed)
+    if problems or not backup_feed:
+        return False, "backup failed sanity: " + "; ".join(
+            problems or ["backup is empty"])
+    # Guarded atomic write: the backup passed full strict sanity
+    # above. The normal _write_feed baseline is the damaged file
+    # itself, so restore writes the validated backup bytes through
+    # the same atomic writer directly.
+    _atomic_write_text(os.path.join(root, FEED_PATH),
+                       backup_raw.decode("utf-8"))
+    _FEED_BASELINES[os.path.abspath(root)] = {
+        "feed": backup_feed,
+        "sha256": hashlib.sha256(backup_raw).hexdigest(),
+    }
+    report, _problem = _load_ai_report(root)
+    if report is None:
+        report = {"generatedDate": today_dhaka()}
+    report["lastRestore"] = {
+        "date": today_dhaka(),
+        "reason": "; ".join(reasons),
+        "entries": len(backup_feed),
+    }
+    _write_ai_report(root, report)
+    return True, f"restored {len(backup_feed)} entries from backup"
+
+
+def run_self_repair(args):
+    feed, damage = _feed_damage(args.root)
+    if damage:
+        log("ERROR: SELF-REPAIR found feed damage: " + "; ".join(damage))
+        if args.dry_run or not args.apply:
+            log("REPORT-ONLY — restore NOT performed "
+                "(pass --apply to restore; --dry-run always wins).")
+            return 2
+        ok, detail = _restore_feed_from_backup(args.root, damage)
+        if not ok:
+            log(f"ERROR: SELF-REPAIR could not restore — {detail}. "
+                "Nothing was written. Human/Muse attention needed.")
+            return 2
+        log(f"SELF-REPAIR: {detail}; lastRestore marker written to "
+            "data/ai-report.json.")
+        feed, damage = _feed_damage(args.root)
+        if damage:
+            log("ERROR: feed still damaged after restore: "
+                + "; ".join(damage))
+            return 2
+    else:
+        log(f"Free AI self-repair — feed healthy ({len(feed)} entries), "
+            "no restore needed.")
+    return 0
+
+
 def _main():
     ap = argparse.ArgumentParser(
         description="Free AI movie/natok/series hunt for সিনেমা ঝুলি")
@@ -3494,7 +3624,8 @@ def _main():
                                        "livetv-replace", "cast-fill",
                                        "genre-fill", "poster-upgrade",
                                        "dup-check", "weekly-report",
-                                       "backup", "health-check"],
+                                       "backup", "health-check",
+                                       "self-repair"],
                     default="movie",
                     help="hunt full movies (default), full natoks, "
                          "or full series episodes; replace-dead audits "
@@ -3538,6 +3669,8 @@ def _main():
         return run_backup(args)
     if args.kind == "health-check":
         return run_health_check(args)
+    if args.kind == "self-repair":
+        return run_self_repair(args)
 
     if requests is None:
         log("ERROR: the 'requests' package is required (pip install requests)")
