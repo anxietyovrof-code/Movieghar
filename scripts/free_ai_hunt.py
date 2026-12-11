@@ -759,7 +759,8 @@ _META_LAST_ERROR = {}
 _META_GOOD_CLIENT = [None]  # None = yt-dlp default client
 _META_LAST_CALL = [0.0]
 _META_WALL_STREAK = [0]  # consecutive all-client failures
-_META_CLIENTS = (None, "android", "ios", "tv", "mweb", "web_safari")
+_META_CLIENTS = (None, "tv_embedded", "android", "ios", "tv",
+                 "mweb", "web_safari")
 _META_MIN_GAP_S = 1.0
 _META_DEFINITIVE = ("private video", "video unavailable",
                     "has been removed", "account associated",
@@ -784,6 +785,203 @@ def _meta_client_order():
     good = _META_GOOD_CLIENT[0]
     rest = [c for c in _META_CLIENTS if c != good]
     return [good] + rest
+
+
+# --- Metadata fallback chain (2026-12-12, Run #22 diagnosis) ---
+# Run #22 proved EVERY yt-dlp player client is bot-walled on
+# GitHub runners ("Sign in to confirm you're not a bot"), while
+# flat ytsearch and oEmbed work there. Public Invidious/Piped/
+# LemnosLife APIs were probed 2026-12-12 and are dead/walled too.
+# What still answers without cookies/account:
+#  1. yt-dlp tv_embedded client (full formats incl. heights) —
+#     added to the rotation above; embeds are built for
+#     third-party sites, so this client may pass where others
+#     are walled.
+#  2. YouTube embed page (youtube.com + youtube-nocookie.com)
+#     with our site as Referer: previewPlayabilityStatus OK =
+#     embeddable, channel name/id, subscriber count, and the
+#     generated thumbnail ladder (max rung height).
+#  3. Innertube player (WEB/MWEB, key+visitor from embed page):
+#     videoDetails lengthSeconds/author/channelId/isLive even
+#     when playability is UNPLAYABLE (no PO token needed for
+#     details).
+#  4. oEmbed author cross-check (already a gate downstream).
+# Height honesty: the thumbnail ladder is YouTube's generated
+# rendition list; its max rung is used as the height ONLY when
+# embed+innertube agree on channel and preview is OK, and every
+# such verification is logged [meta] source=embed+innertube so
+# it is never silent. SD videos show max rung 360 and are
+# rejected by the same 720p gate. All other gates identical.
+_META_FALLBACK_CALLS = [0]
+_META_FALLBACK_CAP = 160
+_EMBED_UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+             "AppleWebKit/537.36 (KHTML, like Gecko) "
+             "Chrome/131.0 Safari/537.36",
+             "Accept-Language": "en-US",
+             "Referer": "https://anxietyovrof-code.github.io/Movieghar/"}
+_INNERTUBE_CACHE = {}
+
+
+def _parse_subscribers(text):
+    m = re.search(r"([\d.]+)\s*([KMB])?\s*subscribers", text or "", re.I)
+    if not m:
+        return None
+    mult = {"K": 1_000, "M": 1_000_000, "B": 1_000_000_000}.get(
+        (m.group(2) or "").upper(), 1)
+    try:
+        return int(float(m.group(1)) * mult)
+    except ValueError:
+        return None
+
+
+def _embed_preview(vid, host):
+    """Embed-page preview data or None. Also caches innertube
+    key/visitor for _innertube_details."""
+    if requests is None:
+        return None
+    try:
+        r = requests.get(f"https://{host}/embed/{vid}",
+                         headers=_EMBED_UA, timeout=20)
+    except Exception:
+        return None
+    if r.status_code != 200:
+        return None
+    html = r.text
+    km = re.search(r'INNERTUBE_API_KEY":"([^"]+)"', html)
+    vm = re.search(r'"VISITOR_DATA":"([^"]+)"', html)
+    if km and vm:
+        _INNERTUBE_CACHE["key"] = km.group(1)
+        _INNERTUBE_CACHE["visitor"] = vm.group(1)
+    i = html.find('"PLAYER_VARS":')
+    if i < 0:
+        return None
+    try:
+        obj, _ = json.JSONDecoder().raw_decode(
+            html[i + len('"PLAYER_VARS":'):])
+        d = json.loads(obj["embedded_player_response"])
+    except Exception:
+        return None
+    tpr = (d.get("embedPreview") or {}).get(
+        "thumbnailPreviewRenderer") or {}
+    thumbs = ((tpr.get("defaultThumbnail") or {})
+              .get("thumbnails") or [])
+    vd = ((tpr.get("videoDetails") or {})
+          .get("embeddedPlayerOverlayVideoDetailsRenderer") or {})
+    collapsed = ((vd.get("collapsedRenderer") or {}).get(
+        "embeddedPlayerOverlayVideoDetailsCollapsedRenderer") or {})
+    expanded = ((vd.get("expandedRenderer") or {}).get(
+        "embeddedPlayerOverlayVideoDetailsExpandedRenderer") or {})
+    def _runs(node, key):
+        runs = ((node.get(key) or {}).get("runs") or [])
+        return runs[0].get("text") if runs else None
+    chan_url = (((vd.get("channelThumbnailEndpoint") or {})
+                 .get("commandMetadata") or {})
+                .get("webCommandMetadata") or {}).get("url") or ""
+    cm = re.search(r"/channel/(UC[\w-]+)", chan_url)
+    return {
+        "preview_ok": (d.get("previewPlayabilityStatus") or {})
+                      .get("status") == "OK",
+        "title": _runs(collapsed, "title"),
+        "channel": _runs(collapsed, "subtitle")
+                   or _runs(expanded, "title"),
+        "channel_id": cm.group(1) if cm else None,
+        "followers": _parse_subscribers(_runs(expanded, "subtitle")),
+        "thumb_max_height": max(
+            [t.get("height") or 0 for t in thumbs], default=0),
+    }
+
+
+def _innertube_details(vid):
+    """videoDetails via innertube player (WEB then MWEB)."""
+    if requests is None or "key" not in _INNERTUBE_CACHE:
+        return None
+    key = _INNERTUBE_CACHE["key"]
+    visitor = _INNERTUBE_CACHE["visitor"]
+    for cname in ("WEB", "MWEB"):
+        ctx = {"client": {"clientName": cname,
+                          "clientVersion": "2.20261211.00.00",
+                          "hl": "en", "gl": "US",
+                          "visitorData": visitor}}
+        try:
+            r = requests.post(
+                f"https://www.youtube.com/youtubei/v1/player"
+                f"?key={key}&prettyPrint=false",
+                json={"context": ctx, "videoId": vid},
+                headers={**_EMBED_UA,
+                         "Content-Type": "application/json",
+                         "X-Goog-Visitor-Id": visitor,
+                         "Origin": "https://www.youtube.com",
+                         "Referer":
+                             f"https://www.youtube.com/watch?v={vid}"},
+                timeout=20)
+            d = r.json()
+        except Exception:
+            continue
+        vd = d.get("videoDetails") or {}
+        if vd.get("lengthSeconds"):
+            micro = ((d.get("microformat") or {})
+                     .get("playerMicroformatRenderer") or {})
+            return {"duration": int(vd["lengthSeconds"]),
+                    "channel": vd.get("author"),
+                    "channel_id": vd.get("channelId"),
+                    "title": vd.get("title"),
+                    "is_live": bool(vd.get("isLiveContent")),
+                    "publish_date": micro.get("publishDate"),
+                    "category": micro.get("category")}
+    return None
+
+
+def _fallback_metadata(vid):
+    """Synthetic meta dict from embed+innertube, or None.
+    Same fields the gates read from yt-dlp meta."""
+    if _META_FALLBACK_CALLS[0] >= _META_FALLBACK_CAP:
+        log(f"  [meta] {vid} fallback cap reached "
+            f"({_META_FALLBACK_CAP}/run) — skipping fallback")
+        return None
+    _META_FALLBACK_CALLS[0] += 1
+    time.sleep(0.5)  # courtesy spacing
+    emb = (_embed_preview(vid, "www.youtube.com")
+           or _embed_preview(vid, "www.youtube-nocookie.com"))
+    if not emb or not emb["preview_ok"]:
+        log(f"  [meta] {vid} fallback: embed preview not OK")
+        return None
+    det = _innertube_details(vid)
+    if not det or not det["duration"]:
+        log(f"  [meta] {vid} fallback: innertube details missing")
+        return None
+    # Sources must agree on the channel before we trust height.
+    if (emb["channel_id"] and det["channel_id"]
+            and emb["channel_id"] != det["channel_id"]):
+        log(f"  [meta] {vid} fallback: channel disagreement "
+            f"embed={emb['channel_id']} innertube={det['channel_id']}")
+        return None
+    channel = det["channel"] or emb["channel"]
+    if not channel:
+        return None
+    height = emb["thumb_max_height"] or 0
+    upload = (det["publish_date"] or "").replace("-", "")[:8] or None
+    meta = {
+        "id": vid,
+        "title": det["title"] or emb["title"],
+        "duration": det["duration"],
+        "channel": channel,
+        "uploader": channel,
+        "channel_id": det["channel_id"] or emb["channel_id"],
+        "channel_follower_count": emb["followers"],
+        "playable_in_embed": True,  # preview OK + oEmbed gate later
+        "is_live": det["is_live"],
+        "age_limit": 0,
+        "availability": "public",
+        "description": "",
+        "upload_date": upload,
+        "formats": [{"height": height}] if height else [],
+        "_meta_source": "embed+innertube",
+    }
+    log(f"  [meta] {vid} source=embed+innertube "
+        f"height={height}p duration={det['duration']}s "
+        f"channel={channel!r}")
+    return meta
+
 
 
 def video_metadata(vid):
@@ -832,6 +1030,12 @@ def video_metadata(vid):
     _META_WALL_STREAK[0] += 1
     _META_LAST_ERROR[vid] = last_err
     log(f"  [meta] {vid} metadata failed via all clients: {last_err}")
+    if not any(p in last_err.lower() for p in _META_DEFINITIVE):
+        meta = _fallback_metadata(vid)
+        if meta:
+            _META_CACHE[vid] = meta
+            _META_LAST_ERROR.pop(vid, None)
+            return meta
     return None
 
 
