@@ -3609,6 +3609,147 @@ def run_self_repair(args):
     else:
         log(f"Free AI self-repair — feed healthy ({len(feed)} entries), "
             "no restore needed.")
+    return _self_repair_sweep(args)
+
+
+# Items 2+3: broken-poster repair + deterministic data sweep.
+# Rotating HEAD-check (cap 100/run) of stored poster URLs. A poster
+# that definitively 404/410s is replaced with the best YouTube
+# thumbnail that actually exists for that video (HEAD-verified,
+# placeholder-sized bodies rejected); if none exists the poster
+# field is cleared so the app fallback shows — a 404 is never
+# stored. Archive.org posters are checked the same way (replaced
+# only by a verified thumbnail of the same item, else cleared).
+# Transient/ambiguous answers (timeout, 403, 5xx) keep the poster:
+# only a definitive 404/410 counts as broken. A working poster is
+# never downgraded. Entries with a youtubeId but no poster get the
+# best existing thumbnail filled. Missing addedDate is left alone
+# (dates are never invented); duplicate IDs and missing name/kind
+# are REPORTED ONLY, never deleted or guessed.
+
+SELF_REPAIR_MAX_CHECKS = 100
+
+
+def _http_head(url, timeout=15):
+    """HEAD response or None on network failure."""
+    if requests is None:
+        return None
+    try:
+        return requests.head(url, headers=UA, timeout=timeout,
+                             allow_redirects=True)
+    except Exception:  # noqa: BLE001 - network must never crash a run
+        return None
+
+
+def _head_size(resp):
+    try:
+        return int(resp.headers.get("Content-Length") or 0)
+    except (ValueError, AttributeError):
+        return 0
+
+
+def _best_thumbnail(vid):
+    """Best YouTube thumbnail that actually exists for vid, or None.
+    A 200 with a placeholder-sized body (<=8KB) is not a real poster."""
+    for variant in ("maxresdefault", "sddefault", "hqdefault",
+                    "mqdefault"):
+        url = f"https://i.ytimg.com/vi/{vid}/{variant}.jpg"
+        r = _http_head(url)
+        if r is not None and r.status_code == 200:
+            size = _head_size(r)
+            if size and size <= 8000:
+                continue
+            return url
+    return None
+
+
+def _self_repair_sweep(args):
+    if requests is None:
+        log("ERROR: the 'requests' package is required "
+            "(pip install requests)")
+        return 2
+    feed, _ids, _titles = load_feed(args.root)
+    dup = _dup_check(feed)
+    missing_name_kind = sum(
+        1 for e in feed
+        if not _text(e.get("name")) or not _text(e.get("kind")))
+    missing_added = sum(1 for e in feed if not e.get("addedDate"))
+    log(f"Free AI self-repair sweep — {len(feed)} entries; "
+        f"duplicate IDs {len(dup['id_dupes'])} (report only), "
+        f"missing name/kind {missing_name_kind} (report only), "
+        f"missing addedDate {missing_added} (left alone)")
+    for vid in sorted(dup["id_dupes"])[:10]:
+        log(f"  DUPLICATE ID {vid} x{len(dup['id_dupes'][vid])} "
+            "— reported, never auto-deleted")
+    candidates = [e for e in feed
+                  if _text(e.get("poster"))
+                  or _text(e.get("youtubeId"))]
+    candidates.sort(key=lambda e: (_text(e.get("youtubeId")),
+                                   _text(e.get("name"))))
+    if len(candidates) > SELF_REPAIR_MAX_CHECKS:
+        slot = int(time.time() // 7200)
+        start = (slot * SELF_REPAIR_MAX_CHECKS) % len(candidates)
+        candidates = candidates[start:] + candidates[:start]
+    head_cache, thumb_cache = {}, {}
+    repaired, filled, cleared, checks = [], [], [], 0
+    for e in candidates:
+        if checks >= SELF_REPAIR_MAX_CHECKS:
+            break
+        checks += 1
+        poster = _text(e.get("poster"))
+        vid = _text(e.get("youtubeId"))
+        try:
+            if poster:
+                if poster not in head_cache:
+                    head_cache[poster] = _http_head(poster)
+                r = head_cache[poster]
+                if r is None or r.status_code not in (404, 410):
+                    continue  # working, or ambiguous — keep, never downgrade
+                replacement = None
+                if vid:
+                    if vid not in thumb_cache:
+                        thumb_cache[vid] = _best_thumbnail(vid)
+                    replacement = thumb_cache[vid]
+                if replacement and replacement != poster:
+                    e["poster"] = replacement
+                    repaired.append(e)
+                    log(f"  + {e.get('name')}: broken poster "
+                        f"(HTTP {r.status_code}) -> {replacement}")
+                else:
+                    e["poster"] = ""
+                    cleared.append(e)
+                    log(f"  + {e.get('name')}: broken poster "
+                        f"(HTTP {r.status_code}), no verified "
+                        "thumbnail — poster cleared for app fallback")
+            elif vid:
+                if vid not in thumb_cache:
+                    thumb_cache[vid] = _best_thumbnail(vid)
+                if thumb_cache[vid]:
+                    e["poster"] = thumb_cache[vid]
+                    filled.append(e)
+                    log(f"  + {e.get('name')}: poster filled -> "
+                        f"{thumb_cache[vid]}")
+        except Exception as ex:  # noqa: BLE001 - one entry never aborts
+            log(f"  ERROR: self-repair {e.get('name')} failed "
+                f"({type(ex).__name__}: {ex}) — skipped")
+    changed = len(repaired) + len(filled) + len(cleared)
+    log(f"==== self-repair SUMMARY: {checks} checked, "
+        f"{len(repaired)} posters repaired, {len(filled)} filled, "
+        f"{len(cleared)} cleared ====")
+    if args.dry_run or not args.apply:
+        log("REPORT-ONLY — data/feed.json was NOT modified "
+            "(pass --apply to write; --dry-run always wins).")
+        return 0
+    if not changed:
+        log("Nothing to repair — feed unchanged.")
+        return 0
+    try:
+        _write_feed(args.root, feed)
+    except FeedGuardError as ex:
+        log(f"ERROR: self-repair write refused by feed guard: {ex}. "
+            "Human/Muse attention needed.")
+        return 2
+    log(f"Wrote {changed} poster repairs to data/feed.json.")
     return 0
 
 
