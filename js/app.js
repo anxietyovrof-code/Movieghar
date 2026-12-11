@@ -2375,7 +2375,7 @@ const LIVE_CHANNELS = [
   // true with unbroken runs (Super Simple since 2026-12-04T15:15Z,
   // Pinkfong since 2026-12-02T04:36Z), max 1080p, embedding allowed.
   { name: 'Super Simple Songs', nameBn: 'সুপার সিম্পল সংস', cat: 'kids', youtubeId: 'eO3vvdInW5c', liveChannel: 'UCLsooMJoIpl_7ux2jvdPB-Q' },
-  { name: 'Pinkfong', nameBn: 'পিংকফং (বেবি শার্ক)', cat: 'kids', youtubeId: 'TCFjDgPG7lg', liveChannel: 'UCcdwLMPsaU2ezNSJU1nFoBQ' },
+  { name: 'Pinkfong', nameBn: 'পিংকফং (বেবি শার্ক)', cat: 'kids', youtubeId: '-Clso8l93WU', liveChannel: 'UCcdwLMPsaU2ezNSJU1nFoBQ' },
   // v41: JOJO TV — the only verified 24/7 movie-led live channel found
   // (2026-12-05 hunt): official FAST channel of JOJO Limited, live
   // unbroken since 2026-11-26, 1080p, oEmbed author "JOJO", /live serves
