@@ -138801,22 +138801,18 @@
   "youtubeId": "8O8O0BNExDc"
  },
  {
-  "aRated": true,
   "addedDate": "2026-12-11",
-  "cast": [
-   "Ravi Teja"
-  ],
-  "country": "ভারত",
-  "description": "Telugu Filmnagar-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
-  "genre": "Action, Thriller",
-  "industry": "টলিউড",
-  "kind": "movie",
-  "language": "হিন্দি ডাবড",
-  "name": "Ravanasura",
-  "poster": "https://i.ytimg.com/vi/cn0dLikBpBs/maxresdefault.jpg",
-  "providerName": "Telugu Filmnagar (Official)",
+  "country": "বাংলাদেশ",
+  "description": "Deepto Natok-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল নাটক — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Drama",
+  "industry": "ঢালিউড",
+  "kind": "natok",
+  "language": "বাংলা",
+  "name": "Ondhokar Shohor (অন্ধকার শহর)",
+  "poster": "https://i.ytimg.com/vi/mOMkgo3y4qM/maxresdefault.jpg",
+  "providerName": "Deepto Natok (Official)",
   "videoUrl": "",
-  "year": 2023,
-  "youtubeId": "cn0dLikBpBs"
+  "year": 2026,
+  "youtubeId": "mOMkgo3y4qM"
  }
 ]
