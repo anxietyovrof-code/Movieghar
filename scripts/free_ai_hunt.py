@@ -551,24 +551,56 @@ def run_ytdlp(args, timeout=180):
         return -1, "", f"yt-dlp could not start: {e}"
 
 
-def http_get(url, timeout=20):
+_HTTP_RETRY_DELAYS = (0.5, 1.5)  # max 2 retries, transient errors only
+
+
+def _http_request(method, url, timeout=20):
+    """GET/HEAD with bounded retry on TRANSIENT failures only
+    (timeout, connection reset, HTTP 5xx). 4xx is never retried —
+    it is a definitive answer. Returns the response (the last 5xx
+    response if retries exhaust, so callers still see the status)
+    or None on network failure. Added 2026-12-11 (self-healing
+    item 5): one network blip must not kill an item or a mode.
+    Gemini POSTs deliberately do NOT use this — the circuit
+    breaker must see 429 immediately."""
     if requests is None:
         return None
-    try:
-        return requests.get(url, headers=UA, timeout=timeout)
-    except Exception as e:  # noqa: BLE001 - network must never crash a run
-        log(f"  [http] {url[:80]} failed: {e}")
-        return None
+    transient = (requests.Timeout, requests.ConnectionError,
+                 requests.exceptions.ChunkedEncodingError)
+    last_resp = None
+    for attempt in range(len(_HTTP_RETRY_DELAYS) + 1):
+        try:
+            r = requests.request(method, url, headers=UA,
+                                 timeout=timeout, allow_redirects=True)
+        except transient as e:
+            if attempt == len(_HTTP_RETRY_DELAYS):
+                log(f"  [http] {method} {url[:80]} failed after "
+                    f"{attempt + 1} tries: {e}")
+                return None
+            log(f"  [http] {method} {url[:80]} transient failure "
+                f"({type(e).__name__}), retry {attempt + 1}")
+        except Exception as e:  # noqa: BLE001 - non-transient, no retry
+            log(f"  [http] {method} {url[:80]} failed: {e}")
+            return None
+        else:
+            if r.status_code < 500:
+                return r
+            last_resp = r
+            if attempt == len(_HTTP_RETRY_DELAYS):
+                return last_resp
+            log(f"  [http] {method} {url[:80]} HTTP {r.status_code}, "
+                f"retry {attempt + 1}")
+        time.sleep(_HTTP_RETRY_DELAYS[attempt])
+    return last_resp
+
+
+def http_get(url, timeout=20):
+    return _http_request("GET", url, timeout=timeout)
 
 
 def http_head_ok(url, timeout=15):
-    if requests is None:
-        return False
-    try:
-        r = requests.head(url, headers=UA, timeout=timeout, allow_redirects=True)
-        return r.status_code == 200
-    except Exception:  # noqa: BLE001
-        return False
+    r = _http_request("HEAD", url, timeout=timeout)
+    return r is not None and r.status_code == 200
 
 
 # ---------------------------------------------------------------- YouTube
@@ -3204,12 +3236,7 @@ def run_poster_upgrade(args):
         checks += 1
         url = (f"https://i.ytimg.com/vi/{e['youtubeId']}/"
                "maxresdefault.jpg")
-        try:
-            r = requests.head(url, timeout=20, allow_redirects=True,
-                              headers=UA)
-        except Exception as e:  # noqa: BLE001 - one poster never aborts mode
-            log(f"  ERROR: poster check {e} — kept")
-            r = None
+        r = _http_head(url, timeout=20)
         size = 0
         if r is not None:
             try:
@@ -3636,14 +3663,8 @@ SELF_REPAIR_MAX_CHECKS = 100
 
 
 def _http_head(url, timeout=15):
-    """HEAD response or None on network failure."""
-    if requests is None:
-        return None
-    try:
-        return requests.head(url, headers=UA, timeout=timeout,
-                             allow_redirects=True)
-    except Exception:  # noqa: BLE001 - network must never crash a run
-        return None
+    """HEAD response or None on network failure (transient retry)."""
+    return _http_request("HEAD", url, timeout=timeout)
 
 
 def _head_size(resp):
