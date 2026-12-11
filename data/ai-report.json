@@ -1,12 +1,12 @@
 {
  "addedLast7Days": {
-  "movie": 1252,
+  "movie": 1262,
   "natok": 1390,
   "series": 282
  },
- "addedLast7DaysTotal": 2924,
+ "addedLast7DaysTotal": 2934,
  "byKind": {
-  "movie": 1646,
+  "movie": 1656,
   "natok": 1390,
   "series": 289
  },
@@ -17,22 +17,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 0.4,
+   "ageHours": 0.9,
    "entries": 3325,
    "present": true
   },
   "checkedDate": "2026-12-11",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 3325,
+  "feedEntries": 3335,
   "hosts": [
    {
-    "feedEntries": 3325,
+    "feedEntries": 3367,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 3325,
+    "feedEntries": 3367,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -47,9 +47,9 @@
   "swVersion": 230,
   "verdict": "ok"
  },
- "moviesTotal": 1646,
- "moviesWithCast": 895,
- "moviesWithGenre": 1591,
+ "moviesTotal": 1656,
+ "moviesWithCast": 921,
+ "moviesWithGenre": 1601,
  "newestTitles": [
   {
    "addedDate": "2026-12-11",
@@ -152,6 +152,6 @@
    "name": "Tikka Returns (টিক্কা রিটার্নস)"
   }
  ],
- "totalTitles": 3325,
+ "totalTitles": 3335,
  "windowDays": 7
 }
