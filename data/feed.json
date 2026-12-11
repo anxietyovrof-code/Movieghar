@@ -133631,5 +133631,32 @@
   "videoUrl": "",
   "year": 2026,
   "youtubeId": "aPKIPo981Mk"
+ },
+ {
+  "addedDate": "2026-12-11",
+  "cast": [
+   "Sandeepa Dhar",
+   "Omkar Kapoor"
+  ],
+  "country": "ভারত",
+  "description": "MX Player by Prime Video-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "episodes": [
+   {
+    "addedDate": "2026-12-11",
+    "poster": "https://i.ytimg.com/vi/3GG7SRA4O3o/maxresdefault.jpg",
+    "title": "Episode 1",
+    "youtubeId": "3GG7SRA4O3o"
+   }
+  ],
+  "genre": "Thriller",
+  "industry": "বলিউড",
+  "kind": "series",
+  "language": "হিন্দি",
+  "name": "Bisaat — Season 1",
+  "poster": "https://i.ytimg.com/vi/3GG7SRA4O3o/maxresdefault.jpg",
+  "providerName": "MX Player by Prime Video (Official)",
+  "videoUrl": "",
+  "year": 2021,
+  "youtubeId": "3GG7SRA4O3o"
  }
 ]
