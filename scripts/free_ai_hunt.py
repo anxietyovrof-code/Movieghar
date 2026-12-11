@@ -1,4 +1,68 @@
 #!/usr/bin/env python3
+# =====================================================================
+# ফ্রি এআই — সম্পূর্ণ কাজের তালিকা / FREE AI — COMPLETE JOB LIST
+# (মালিকের নির্দেশ 2026-12-11: "এআই কে আপডেট করে জানিয়ে দাও এভরিথিং
+# কি কি করতে হবে সব কিছু" — এই হেডারই সেই সম্পূর্ণ তালিকা; স্ক্রিপ্টের
+# প্রতিটি গেট এই তালিকা অনুযায়ী বসানো। / Owner's order 2026-12-11:
+# tell the AI everything it must do — this header is that full list,
+# and every gate in this script encodes it.)
+#
+# 1) কনটেন্ট হান্টিং, ডাবড আগে / CONTENT HUNTING, DUBBED FIRST:
+#    হিন্দি-ডাবড, উর্দু-ডাবড ও বাংলা-ডাবড ফুল মুভি সবার আগে (হিন্দি-ডাবড
+#    হলিউডসহ), তারপর বাংলাদেশি ছবি, তারপর অন্য অফিসিয়াল মুভি; টেলিফিল্ম
+#    (kind=natok, genre=Telefilm); 2020+ নাটক অফিসিয়াল BD চ্যানেল থেকে;
+#    সিরিজ/ওয়েব সিরিজের এপিসোড (পাকিস্তানি, তুর্কি উর্দু/বাংলা-ডাবড,
+#    কোরিয়ান বাংলা-ডাবড, হিন্দি/উর্দু-ডাবড) — সম্পূর্ণ সিরিজ, চলমান
+#    সিরিজের নতুন এপিসোড দ্রুত। / Hindi/Urdu/Bengali-dubbed full movies
+#    FIRST (incl. Hindi-dubbed Hollywood), then Bangladeshi films, then
+#    other official movies; telefilms (kind natok, genre Telefilm);
+#    natoks 2020+ from official BD channels; series episodes
+#    (Pakistani, Turkish Urdu/Bengali-dubbed, Korean Bengali-dubbed,
+#    Hindi/Urdu-dubbed) — complete series, new episodes fast.
+# 2) চ্যানেল কভারেজ / CHANNEL COVERAGE: শুধু যাচাই করা অফিসিয়াল চ্যানেল
+#    (Goldmines Bengali/Hindi/Action/Bhojpuri, Shemaroo Bengali/South
+#    Hindi Dubbed, Pen Movies, Bongo, Ultra Movie Parlour, Eros,
+#    Venus, Rajshri, SVF, Deepto TV/Natok, Har Pal Geo, HUM TV, ARY
+#    Digital, Green TV, tabii Urdu ইত্যাদি) — নতুন চ্যানেল শুধু
+#    yt-dlp-যাচাই করা ID দিয়ে, কখনো অনুমান নয়। / Only verified
+#    official channels; add a channel only with a yt-dlp-verified ID,
+#    never guess.
+# 3) নিয়ম / RULES: শুধু অফিসিয়াল আপলোডার; 720p+; embeddable + oEmbed
+#    200; মুভি 2010+ (Warner Bros. 2007-2008 ব্যতিক্রম, স্টুডিও যাচাই
+#    হলেই); নাটক 2020+; 85% রানটাইম গার্ড (শুধু গান কাটা হলে চলবে,
+#    সিন কাটা হলে নয়); A-rated হলে aRated:true (Home-এ ব্যাজসহ);
+#    YouTube ID + টাইটেল দিয়ে ডিডুপ; addedDate স্ট্যাম্প; সেরা বিদ্যমান
+#    পোস্টার; cast-এ শুধু নায়কের নাম; সঠিক genre (অনুমান নয়, না জানলে
+#    ফাঁকা); শুধু বাংলাদেশ থেকে চলবে এমন কনটেন্ট; Dohon / Kistimaat /
+#    Mehmed / Meray Paas Tum Ho কখনো নয়; পাইরেসি/আনঅফিসিয়াল কখনো নয়।
+#    / Official uploader only; 720p+; embeddable + oEmbed 200; movies
+#    2010+ (Warner Bros. 2007-2008 exception only when the studio
+#    verifies); natoks 2020+; 85% runtime guard (songs-only cut OK,
+#    scene cuts fail); A-rated -> aRated:true on Home; dedupe by
+#    YouTube ID + title; addedDate stamp; best existing poster; hero
+#    name only in cast; correct genre, never guessed (blank if
+#    unknown); BD-playable only; never Dohon/Kistimaat/Mehmed/Meray
+#    Paas Tum Ho; never piracy/unofficial.
+# 4) রক্ষণাবেক্ষণ / MAINTENANCE: মৃত VOD বদলি; মৃত Live TV বদলি (শুধু
+#    একই চ্যানেল, কখনো ডিলিট নয়); cast-fill; genre-fill; poster-
+#    upgrade; dup-check (শুধু রিপোর্ট); backup; health-check;
+#    self-repair সবার আগে; সাপ্তাহিক রিপোর্ট; ক্র্যাশ হলে ডায়াগনোসিস +
+#    প্রস্তাবিত ফিক্স (নিজে কোড বদলাবে না)। / Dead VOD replace; dead
+#    Live TV replace (same channel only, never delete); cast-fill;
+#    genre-fill; poster-upgrade; dup-check report-only; backup;
+#    health-check; self-repair first; weekly report; crash diagnosis
+#    with a proposed fix (never self-edit code).
+# 5) দ্বিতীয় ফ্রি এআই ব্যাকআপ / SECOND FREE-AI BACKUP: Gemini ব্যর্থ হলে
+#    (কী নেই / কোটা শেষ / এরর) একই বিচারের কাজ Groq (GROQ_API_KEY),
+#    তারপর OpenRouter (OPENROUTER_API_KEY) দিয়ে হবে — শুধু সিক্রেট
+#    থাকলেই; না থাকলে আগের নিয়মভিত্তিক পথই চলবে। ব্যাকআপের উত্তরও
+#    একই সব গেট পেরোবে; যাচাই না হলে কিছু লেখা হবে না। / If Gemini
+#    fails (no key / quota / error), the same judgement calls fall
+#    back to Groq (GROQ_API_KEY), then OpenRouter
+#    (OPENROUTER_API_KEY) — only if that secret exists; otherwise the
+#    rule-based path continues unchanged. Backup output passes the
+#    identical gates; unverified output is never written.
+# =====================================================================
 """Free AI movie + natok + series hunt for সিনেমা ঝুলি (public movie site).
 
 Runs on GitHub Actions (free, public repo) on a schedule. It scans the
@@ -30,6 +94,13 @@ default), full natoks (--kind natok), or full series episodes
   Gemini/Wikipedia year lookup is needed there.
   Without a key it falls back to Wikipedia year lookup + rule-based checks;
   a title whose year cannot be verified is SKIPPED, never guessed.
+- Second free-AI backup (item 5, 2026-12-11): if Gemini is unavailable
+  or a call fails, the same judgement + crash-proposal call sites use
+  Groq (env GROQ_API_KEY) then OpenRouter (env OPENROUTER_API_KEY,
+  :free models only) IF that key exists in the environment. Absent key
+  = behaviour unchanged. Backup replies pass the identical type
+  validation and downstream gates; each provider has its own circuit
+  breaker. Keys come from the environment only and are never logged.
 - Never adds Dohon or Kistimaat (awaiting the user's decision).
 - Writes ONLY data/feed.json. Exits 0 even when nothing verifies.
 - Never prints the API key.
@@ -165,6 +236,24 @@ CHANNELS = [
      "expect": "B4U", "language": "হিন্দি", "industry": "বলিউড", "country": "ভারত"},
     {"key": "eros-bengali", "label": "Eros Bengali", "url": "https://www.youtube.com/@erosuniversebengali/videos",
      "expect": "Eros", "language": "বাংলা", "industry": "টালিগঞ্জ", "country": "ভারত"},
+    # Added 2026-12-11 (item 7 audit): channel IDs read off live feed
+    # videos' own yt-dlp metadata (Shemaroo South Hindi Dubbed <-
+    # Pe-D2x2Y1JQ, Venus Movies <- 4uzIf5SOTHI, Eros Universe <-
+    # KCYpCxj0-RQ) and recent uploads checked — full movies present.
+    # Language/industry/country follow the feed's existing convention
+    # for these providers; dubbed detection + Wikipedia refine per film.
+    {"key": "shemaroo-south-hindi-dubbed", "label": "Shemaroo South Hindi Dubbed",
+     "url": "https://www.youtube.com/channel/UCG7S8WTXazVfT5N5KICowtw/videos",
+     "expect": "Shemaroo South Hindi Dubbed", "language": "হিন্দি ডাবড",
+     "industry": "টলিউড", "country": "ভারত"},
+    {"key": "venus-movies", "label": "Venus Movies",
+     "url": "https://www.youtube.com/channel/UCpcsv3Ow-8IhoUGDEfPetsQ/videos",
+     "expect": "Venus Movies", "language": "হিন্দি ডাবড",
+     "industry": "বলিউড", "country": "ভারত"},
+    {"key": "eros-universe", "label": "Eros Universe",
+     "url": "https://www.youtube.com/channel/UCX52tYZiEh_mHoFja3Veciw/videos",
+     "expect": "Eros Universe", "language": "হিন্দি",
+     "industry": "বলিউড", "country": "ভারত"},
 ]
 
 BLOCKED_TITLES = ("dohon", "kistimaat", "দোহন", "কিস্তিমাত")
@@ -487,7 +576,11 @@ SERIES_SKIP_WORDS = [
     "ট্রেলার", "টিজার", "গান", "ক্লিপ", "প্রোমো", "দৃশ্য", "শর্ট",
 ]
 # Mehmed is never added in any form (user's choice, 2026-12-09).
-SERIES_BLOCKED = ("mehmed", "মেহমেদ")
+# Mehmed: user choice. Meray Paas Tum Ho: episodes unavailable /
+# suspected BD regional block — never add without BD-playability
+# evidence (2026-12-11). Variants cover common title spellings.
+SERIES_BLOCKED = ("mehmed", "মেহমেদ", "meray paas tum ho",
+                  "mere paas tum ho", "meray pass tum ho")
 
 MIN_SERIES_DURATION_S = 8 * 60   # shortest real episode parts (~10 min,
 # e.g. Arafta EP26 is 618s); anything shorter is a clip/promo.
@@ -867,7 +960,9 @@ def _mentions(extract, words):
 
 
 def wiki_lookup(title):
-    """Return (year, language) for a film title via Wikipedia, or (None, None).
+    """Return (year, language, extract) via Wikipedia, or (None, None, "").
+    The extract lets the caller verify the Warner Bros. 2007-2008
+    exception from the article text instead of guessing the studio.
 
     Tries the cleaned title, then its first two words. YouTube titles carry
     actor names and junk, so the short forms are what actually match the
@@ -881,10 +976,10 @@ def wiki_lookup(title):
     that share a first word.
     """
     if requests is None:
-        return None, None
+        return None, None, ""
     words = [w for w in (title or "").split() if w]
     if not words:
-        return None, None
+        return None, None, ""
     full = " ".join(words)
     queries = [full]
     if len(words) >= 3:
@@ -896,7 +991,7 @@ def wiki_lookup(title):
         # (a) direct film page, e.g. "Walter (film)"
         year, lang, extract = _wiki_summary_extract(q + " (film)")
         if year and (qi == 0 or _mentions(extract, dropped)):
-            return year, lang
+            return year, lang, extract
         # (b) search hits
         for hit in _wiki_search(q + " film"):
             ht = hit.get("title", "")
@@ -910,22 +1005,50 @@ def wiki_lookup(title):
                 # Exact title match; shortened queries still need the
                 # article to mention a dropped word as confirmation.
                 if qi == 0 or _mentions(extract, dropped):
-                    return year, lang
+                    return year, lang, extract
             else:
                 # Film name is shorter than the query (actor words etc.):
                 # the article must mention one of the extra words.
                 extra = [w for w in qwords if w.lower() not in fname.lower()]
                 if extra and _mentions(extract, extra):
-                    return year, lang
-    return None, None
+                    return year, lang, extract
+    return None, None, ""
 
 
-# ---------------------------------------------------------------- Gemini
-# Circuit breaker: auth/quota failure disables Gemini for the rest of
-# this process; repeated transient failures do the same after 3. The
-# hunt then uses deterministic gates + Wikipedia/release_year and
-# skips unverifiable titles — it never writes unverified content.
+# ---------------------------------------------------------------- AI judge
+# Primary: Gemini. Circuit breaker: auth/quota failure disables Gemini
+# for the rest of this process; repeated transient failures do the same
+# after 3.
+#
+# Second free-AI backup (item 5, user-approved 2026-12-11): if Gemini
+# is unavailable (no key, circuit-breaker tripped, or a call fails),
+# the SAME judgement / crash-proposal call sites fall back to a second
+# provider IF its key exists in the environment — Groq first
+# (GROQ_API_KEY, free tier, no card), then OpenRouter
+# (OPENROUTER_API_KEY, :free models only). No key = no change at all:
+# deterministic gates + Wikipedia/release_year continue exactly as
+# before, and unverifiable titles are skipped, never guessed. Backup
+# output passes the identical _normalize_gemini_judge type validation
+# and every downstream gate (year / Warner / 85% / genre-vocab /
+# dedupe); a malformed reply counts as a failure, never written. Each
+# backup provider has its own circuit breaker (401/403/429 disables it
+# for the run; 3 transient failures do the same). Keys are read from
+# the environment only and never logged. Optional GROQ_MODEL /
+# OPENROUTER_MODEL env vars override the model list if a free model
+# is retired.
 _GEMINI_STATE = {"disabled": None, "failures": 0}
+
+_FALLBACK_PROVIDERS = (
+    {"name": "groq", "env": "GROQ_API_KEY", "model_env": "GROQ_MODEL",
+     "url": "https://api.groq.com/openai/v1/chat/completions",
+     "models": ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"]},
+    {"name": "openrouter", "env": "OPENROUTER_API_KEY",
+     "model_env": "OPENROUTER_MODEL",
+     "url": "https://openrouter.ai/api/v1/chat/completions",
+     "models": ["meta-llama/llama-3.3-70b-instruct:free"]},
+)
+_FALLBACK_STATE = {p["name"]: {"disabled": None, "failures": 0}
+                   for p in _FALLBACK_PROVIDERS}
 
 
 def _gemini_disable(reason):
@@ -939,6 +1062,80 @@ def _gemini_failure(reason, permanent=False):
     _GEMINI_STATE["failures"] += 1
     if permanent or _GEMINI_STATE["failures"] >= 3:
         _gemini_disable(reason)
+
+
+def _ai_backup_names():
+    """Backup providers whose key exists in the environment (names
+    only — key values are never logged or returned)."""
+    return [p["name"] for p in _FALLBACK_PROVIDERS
+            if os.environ.get(p["env"], "").strip()]
+
+
+def _fallback_failure(name, reason, permanent=False):
+    state = _FALLBACK_STATE[name]
+    state["failures"] += 1
+    if (permanent or state["failures"] >= 3) and not state["disabled"]:
+        state["disabled"] = reason
+        log(f"  [{name}] DISABLED for this run ({reason}); "
+            "deterministic/Wikipedia fallback continues")
+
+
+def _fallback_chat(prompt, validate):
+    """One prompt to the backup providers (Groq, then OpenRouter),
+    OpenAI-compatible chat completions. validate(text) must return a
+    truthy value or raise ValueError; a reply that fails validation
+    counts as a provider failure and the next model/provider is
+    tried. Returns (value, provider_name) or (None, None). Never
+    raises; a provider with no key in the environment is skipped
+    silently, so absent secrets change nothing."""
+    if requests is None:
+        return None, None
+    for prov in _FALLBACK_PROVIDERS:
+        name = prov["name"]
+        api_key = os.environ.get(prov["env"], "").strip()
+        if not api_key or _FALLBACK_STATE[name]["disabled"]:
+            continue
+        override = os.environ.get(prov["model_env"], "").strip()
+        models = [override] if override else prov["models"]
+        headers = {"Authorization": f"Bearer {api_key}",
+                   "Content-Type": "application/json"}
+        for model in models:
+            body = {"model": model, "temperature": 0,
+                    "messages": [{"role": "user", "content": prompt}]}
+            try:
+                r = requests.post(prov["url"], headers=headers,
+                                  json=body, timeout=30)
+            except Exception as e:  # noqa: BLE001
+                log(f"  [{name}] {model} request failed: {e}")
+                _fallback_failure(name, f"request failure: {e}")
+                if _FALLBACK_STATE[name]["disabled"]:
+                    break
+                continue
+            if r.status_code != 200:
+                log(f"  [{name}] {model} HTTP {r.status_code}")
+                _fallback_failure(
+                    name, f"HTTP {r.status_code}",
+                    permanent=r.status_code in (401, 403, 429))
+                if _FALLBACK_STATE[name]["disabled"]:
+                    break
+                continue
+            try:
+                text = r.json()["choices"][0]["message"]["content"]
+                if not isinstance(text, str) or not text.strip():
+                    raise ValueError("empty/non-text reply")
+                value = validate(text)
+                if not value:
+                    raise ValueError("reply failed validation")
+            except (ValueError, KeyError, IndexError, TypeError,
+                    AttributeError) as e:
+                log(f"  [{name}] {model} bad reply: {e}")
+                _fallback_failure(name, f"bad reply: {e}")
+                if _FALLBACK_STATE[name]["disabled"]:
+                    break
+                continue
+            _FALLBACK_STATE[name]["failures"] = 0
+            return value, name
+    return None, None
 
 
 def _normalize_gemini_judge(data):
@@ -959,70 +1156,111 @@ def _normalize_gemini_judge(data):
         "dubbed_language": dubbed,
         "a_rated": data.get("a_rated") is True,
         "is_telefilm": data.get("is_telefilm") is True,
+        "runtime_minutes": (data.get("runtime_minutes")
+                            if isinstance(data.get("runtime_minutes"), int)
+                            and not isinstance(data.get("runtime_minutes"), bool)
+                            and 30 <= data.get("runtime_minutes") <= 600
+                            else None),
+        "warner_bros": data.get("warner_bros") is True,
+        "songs_only_cut": data.get("songs_only_cut") is True,
+        "_source": "gemini",
     }
 
 
-def gemini_judge(api_key, title, channel_label, description):
-    """Ask Gemini to judge one candidate. Returns a dict or None on any
-    failure (the caller then falls back to rule-based checks)."""
-    if requests is None or not api_key or _GEMINI_STATE["disabled"]:
-        return None
-    prompt = (
+def _judge_prompt(title, channel_label, description):
+    return (
         "You check a YouTube upload for a movie site. Reply with JSON only, "
         "no other text, exactly this shape: "
-        '{"full_movie": true/false, "original_year": 2010-2026 or null, '
+        '{"full_movie": true/false, "original_year": 2007-2026 or null, '
         '"genre": "Action"/"Drama"/"Thriller"/"Comedy"/"Romance"/"Horror"/'
         '"Sci-Fi"/"Documentary"/"Family"/"Animation"/"Mystery"/"Fantasy"/'
         '"War"/"Western"/"Crime" or "", "clean_title": "film name" or "", '
         '"dubbed_language": "hindi"/"bengali"/"urdu"/null, '
-        '"a_rated": true/false, "is_telefilm": true/false}. '
+        '"a_rated": true/false, "is_telefilm": true/false, '
+        '"runtime_minutes": int or null, "warner_bros": true/false, '
+        '"songs_only_cut": true/false}. '
         "full_movie is true ONLY if this is one complete feature film "
         "(not a trailer, clip, song, scene, compilation or serial episode). "
         "original_year is the year the film itself was first released, "
         "NOT the upload year. a_rated is true only if the film is "
         "certified A (adults only) in India or R/NC-17 equivalent. "
+        "runtime_minutes is the film's full theatrical runtime, or null "
+        "if unsure — never guess. warner_bros is true only if Warner "
+        "Bros. produced/distributed the film. songs_only_cut is true "
+        "only if this upload's missing runtime is just removed songs. "
         f"Title: {title!r}. Channel: {channel_label}. "
         f"Description (first 400 chars): {(description or '')[:400]!r}."
     )
-    body = {"contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": 0,
-                                 "responseMimeType": "application/json"}}
-    headers = {"x-goog-api-key": api_key, "Content-Type": "application/json"}
-    for model in GEMINI_MODELS:
-        url = ("https://generativelanguage.googleapis.com/v1beta/models/"
-               f"{model}:generateContent")
-        try:
-            r = requests.post(url, headers=headers, json=body, timeout=30)
-        except Exception as e:  # noqa: BLE001
-            log(f"  [gemini] {model} request failed: {e}")
-            _gemini_failure(f"request failure: {e}")
-            if _GEMINI_STATE["disabled"]:
-                return None
-            continue
-        if r.status_code != 200:
-            log(f"  [gemini] {model} HTTP {r.status_code}")
-            _gemini_failure(
-                f"HTTP {r.status_code}",
-                permanent=r.status_code in (401, 403, 429))
-            if _GEMINI_STATE["disabled"]:
-                return None
-            continue
-        try:
-            text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
-            text = re.sub(r"^```(?:json)?", "", text.strip())
-            text = re.sub(r"```$", "", text.strip())
-            data = _normalize_gemini_judge(json.loads(text))
-            if data is not None:
-                _GEMINI_STATE["failures"] = 0
-                return data
-            raise ValueError("judge JSON failed type validation")
-        except (ValueError, KeyError, IndexError, TypeError,
-                AttributeError) as e:
-            log(f"  [gemini] {model} bad reply: {e}")
-            _gemini_failure(f"bad reply: {e}")
-            if _GEMINI_STATE["disabled"]:
-                return None
-            continue
+
+
+def _parse_judge_text(text):
+    """Judge reply text -> normalized dict. Raises ValueError on any
+    malformed/unverifiable reply (identical gates for every
+    provider)."""
+    text = re.sub(r"^```(?:json)?", "", text.strip())
+    text = re.sub(r"```$", "", text.strip())
+    lo, hi = text.find("{"), text.rfind("}")
+    if lo < 0 or hi <= lo:
+        raise ValueError("no JSON object in judge reply")
+    data = _normalize_gemini_judge(json.loads(text[lo:hi + 1]))
+    if data is None:
+        raise ValueError("judge JSON failed type validation")
+    return data
+
+
+def gemini_judge(api_key, title, channel_label, description):
+    """Ask the AI judge about one candidate: Gemini first, then the
+    second free-AI backup (Groq/OpenRouter) if Gemini is unavailable
+    or fails and a backup key exists. Returns a dict (with _source
+    naming the provider that answered) or None on any failure (the
+    caller then falls back to rule-based checks)."""
+    prompt = _judge_prompt(title, channel_label, description)
+    if requests is not None and api_key and not _GEMINI_STATE["disabled"]:
+        body = {"contents": [{"parts": [{"text": prompt}]}],
+                "generationConfig": {"temperature": 0,
+                                     "responseMimeType": "application/json"}}
+        headers = {"x-goog-api-key": api_key,
+                   "Content-Type": "application/json"}
+        for model in GEMINI_MODELS:
+            url = ("https://generativelanguage.googleapis.com/v1beta/models/"
+                   f"{model}:generateContent")
+            try:
+                r = requests.post(url, headers=headers, json=body,
+                                  timeout=30)
+            except Exception as e:  # noqa: BLE001
+                log(f"  [gemini] {model} request failed: {e}")
+                _gemini_failure(f"request failure: {e}")
+                if _GEMINI_STATE["disabled"]:
+                    break
+                continue
+            if r.status_code != 200:
+                log(f"  [gemini] {model} HTTP {r.status_code}")
+                _gemini_failure(
+                    f"HTTP {r.status_code}",
+                    permanent=r.status_code in (401, 403, 429))
+                if _GEMINI_STATE["disabled"]:
+                    break
+                continue
+            try:
+                text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
+                data = _parse_judge_text(text)
+            except (ValueError, KeyError, IndexError, TypeError,
+                    AttributeError) as e:
+                log(f"  [gemini] {model} bad reply: {e}")
+                _gemini_failure(f"bad reply: {e}")
+                if _GEMINI_STATE["disabled"]:
+                    break
+                continue
+            _GEMINI_STATE["failures"] = 0
+            return data
+    # Gemini unavailable or failed -> second provider, same prompt,
+    # same validation and downstream gates. No backup key = None,
+    # exactly as before.
+    data, source = _fallback_chat(prompt, _parse_judge_text)
+    if data is not None:
+        data["_source"] = source
+        log(f"  [ai-backup] judge answered by {source}")
+        return data
     return None
 
 
@@ -1174,6 +1412,38 @@ def _write_feed(root, feed, style="repo"):
     }
 
 
+# Genre vocabulary the site uses. A Gemini genre outside this set is
+# NOT trusted (never guess a genre): the entry keeps a blank genre and
+# genre-fill retries later from Wikipedia/IMDb.
+GENRE_VOCAB = {"Action", "Adventure", "Animation", "Comedy", "Crime",
+               "Documentary", "Drama", "Family", "Fantasy", "Horror",
+               "Mystery", "Romance", "Sci-Fi", "Thriller", "War",
+               "Western", "Telefilm", "Short Film", "Classic"}
+
+# yt-dlp availability values that mean "not freely playable" — such a
+# video can never be BD-playable for everyone, so it is rejected.
+_BLOCKED_AVAILABILITY = {"private", "premium_only", "subscriber_only",
+                         "needs_auth", "unlisted"}
+
+
+def _availability_block(meta):
+    """Reason string if yt-dlp says the video is not public/free."""
+    av = (meta or {}).get("availability")
+    if av in _BLOCKED_AVAILABILITY:
+        return f"not freely playable (availability={av})"
+    return None
+
+
+def _quality_block(meta):
+    """720p-minimum gate. Unknown quality is NOT assumed 720p+."""
+    heights = [f.get("height") or 0 for f in meta.get("formats") or []]
+    if not heights or max(heights) <= 0:
+        return "quality unverifiable (no format heights)"
+    if max(heights) < 720:
+        return f"max height {max(heights)}p < 720p"
+    return None
+
+
 # ---------------------------------------------------------------- main hunt
 def load_feed(root):
     path = os.path.join(root, FEED_PATH)
@@ -1194,6 +1464,8 @@ def verify_and_build(vid, title, ch, meta, existing_ids, existing_titles,
         return None, "already in feed (id)"
     if norm_title(title) in existing_titles:
         return None, "already in feed (title)"
+    if norm_title(clean_name(title)) in existing_titles:
+        return None, "already in feed (cleaned title)"
     low = _fold_title(title)
     if any(b in low for b in BLOCKED_TITLES):
         return None, "blocked title (Dohon/Kistimaat)"
@@ -1213,6 +1485,9 @@ def verify_and_build(vid, title, ch, meta, existing_ids, existing_titles,
         return None, f"age-restricted (age_limit={age})"
     if meta.get("playable_in_embed") is False:
         return None, "not embeddable"
+    _av = _availability_block(meta)
+    if _av:
+        return None, _av
 
     # --- full-length + quality
     dur = meta.get("duration") or 0
@@ -1220,9 +1495,9 @@ def verify_and_build(vid, title, ch, meta, existing_ids, existing_titles,
         return None, "no duration info (short or unreadable)"
     if dur < MIN_DURATION_S:
         return None, f"too short ({dur // 60} min < 70 min)"
-    heights = [f.get("height") or 0 for f in meta.get("formats") or []]
-    if heights and max(heights) < 720:
-        return None, f"max height {max(heights)}p < 720p"
+    _q = _quality_block(meta)
+    if _q:
+        return None, _q
 
     # --- oEmbed: 200 + official author name
     status, author = oembed_author(vid)
@@ -1234,7 +1509,8 @@ def verify_and_build(vid, title, ch, meta, existing_ids, existing_titles,
     desc = meta.get("description") or ""
     text = f"{title} {desc}"
 
-    # --- Gemini judgement (optional), then Wikipedia / release_year fallback
+    # --- AI judgement (Gemini, else backup provider; optional),
+    # then Wikipedia / release_year fallback
     judge = None
     if gemini_on:
         judge = gemini_judge(api_key, title, ch["label"], desc)
@@ -1249,12 +1525,12 @@ def verify_and_build(vid, title, ch, meta, existing_ids, existing_titles,
     name = clean_name(title)
     if judge:
         if judge.get("full_movie") is False:
-            return None, "Gemini: not a full movie"
+            return None, f"{judge.get('_source', 'gemini')}: not a full movie"
         y = judge.get("original_year")
-        if isinstance(y, int) and not isinstance(y, bool) and MIN_YEAR <= y <= 2026:
-            year, year_src = y, "gemini"
+        if isinstance(y, int) and not isinstance(y, bool) and 2007 <= y <= 2026:
+            year, year_src = y, judge.get("_source", "gemini")
         g = _text(judge.get("genre"))
-        if g:
+        if g in GENRE_VOCAB:
             genre = g
         dl = judge.get("dubbed_language")
         if dl == "hindi":
@@ -1270,11 +1546,14 @@ def verify_and_build(vid, title, ch, meta, existing_ids, existing_titles,
         ct = _text(judge.get("clean_title"))
         if ct:
             name = ct
-    if year is None:
-        wy, wlang = wiki_lookup(name)
-        if wy:
-            # Pre-2010 years are kept so the caller below rejects them
-            # with a clear 'film year YYYY < 2010' reason.
+    wiki_extract = ""
+    if year is None or year < MIN_YEAR:
+        # Also consulted for a Gemini 2007-2008 year, to verify the
+        # Warner Bros. exception from the article text.
+        wy, wlang, wiki_extract = wiki_lookup(name)
+        if wy and year is None:
+            # Pre-2010 years are kept so the gate below can apply the
+            # Warner exception or reject with a clear reason.
             year, year_src = wy, "wikipedia"
             wiki_lang = wlang
     if year is None:
@@ -1284,7 +1563,27 @@ def verify_and_build(vid, title, ch, meta, existing_ids, existing_titles,
     if year is None:
         return None, "year unverifiable (>= 2010 film year not found)"
     if year < MIN_YEAR:
-        return None, f"film year {year} < 2010"
+        # Warner Bros. 2007-2008 exception (user 2026-12-07): allowed
+        # ONLY when the studio verifies — the AI judge's warner_bros flag or
+        # the Wikipedia article naming Warner Bros. Everything else
+        # below 2010 is rejected, never guessed.
+        warner_ok = bool(judge and judge.get("warner_bros")) or bool(
+            re.search(r"warner bros", wiki_extract or "", re.I))
+        if year in (2007, 2008) and warner_ok:
+            year_src = f"{year_src}+warner-exception"
+        else:
+            return None, f"film year {year} < 2010 (no verified Warner exception)"
+    # --- 85% runtime guard: when the full runtime verifies (AI judge),
+    # the upload must run at least 85% of it. A songs-only cut is
+    # allowed; scene cuts fail. Unknown runtime is never guessed —
+    # the 70-minute floor + full-movie judgement still apply.
+    if judge and judge.get("runtime_minutes"):
+        full_s = judge["runtime_minutes"] * 60
+        if dur < 0.85 * full_s and not judge.get("songs_only_cut"):
+            return None, (f"85% guard: upload {dur // 60} min < 85% of "
+                          f"{judge['runtime_minutes']} min runtime")
+    if norm_title(name) in existing_titles:
+        return None, "already in feed (final title)"
 
     # --- language / industry / country
     language = dubbed or ch["language"]
@@ -1320,7 +1619,7 @@ def verify_and_build(vid, title, ch, meta, existing_ids, existing_titles,
         "year": year,
         "youtubeId": vid,
     }
-    if a_rated and kind == "movie":
+    if a_rated:
         entry["aRated"] = True
     if kind == "movie":
         # Stamp the lead hero's name when it verifies (same title+year
@@ -1347,6 +1646,8 @@ def verify_and_build_natok(vid, title, ch, meta, existing_ids,
         return None, "already in feed (id)"
     if norm_title(title) in existing_titles:
         return None, "already in feed (title)"
+    if norm_title(clean_natok_name(title)) in existing_titles:
+        return None, "already in feed (cleaned title)"
     low = _fold_title(title)
     if any(b in low for b in BLOCKED_TITLES):
         return None, "blocked title (Dohon/Kistimaat)"
@@ -1366,6 +1667,9 @@ def verify_and_build_natok(vid, title, ch, meta, existing_ids,
         return None, f"age-restricted (age_limit={age})"
     if meta.get("playable_in_embed") is False:
         return None, "not embeddable"
+    _av = _availability_block(meta)
+    if _av:
+        return None, _av
 
     # --- full-length + quality (natoks run ~20-60+ min; <15 min is a clip)
     dur = meta.get("duration") or 0
@@ -1373,9 +1677,9 @@ def verify_and_build_natok(vid, title, ch, meta, existing_ids,
         return None, "no duration info (short or unreadable)"
     if dur < MIN_NATOK_DURATION_S:
         return None, f"too short ({dur // 60} min < 15 min)"
-    heights = [f.get("height") or 0 for f in meta.get("formats") or []]
-    if heights and max(heights) < 720:
-        return None, f"max height {max(heights)}p < 720p"
+    _q = _quality_block(meta)
+    if _q:
+        return None, _q
 
     # --- oEmbed: 200 + official author name
     status, author = oembed_author(vid)
@@ -1407,7 +1711,10 @@ def verify_and_build_natok(vid, title, ch, meta, existing_ids,
         "country": "বাংলাদেশ",
         "description": (f"{ch['label']}-এর অফিসিয়াল YouTube চ্যানেলের "
                         "ফ্রি ফুল নাটক — সরাসরি YouTube প্লেয়ারেই চলবে।"),
-        "genre": "Drama",
+        # Telefilms live in the Natok tab with genre Telefilm, never
+        # Movies (user rule) — judged from the title only.
+        "genre": ("Telefilm" if re.search(r"telefilm|টেলিফিল্ম", title, re.I)
+                  else "Drama"),
         "industry": "ঢালিউড",
         "kind": "natok",
         "language": "বাংলা",
@@ -1690,7 +1997,7 @@ def verify_and_build_series(vid, title, ch, meta, existing_ids, series_meta):
     if any(b in low for b in BLOCKED_TITLES):
         return None, "blocked title (Dohon/Kistimaat)"
     if any(b in low for b in SERIES_BLOCKED):
-        return None, "blocked title (Mehmed — left out by user choice)"
+        return None, "blocked title (Mehmed / Meray Paas Tum Ho)"
     if looks_like_series_clip(title):
         return None, "looks like clip/trailer/promo/song/compilation/live"
     if not meta:
@@ -1714,6 +2021,9 @@ def verify_and_build_series(vid, title, ch, meta, existing_ids, series_meta):
         return None, f"age-restricted (age_limit={age})"
     if meta.get("playable_in_embed") is False:
         return None, "not embeddable"
+    _av = _availability_block(meta)
+    if _av:
+        return None, _av
 
     # --- full episode length: 8 min to 3 h. Livestream archives
     # (e.g. the 11h49m NTV "Family Crisis" archive) are not episodes.
@@ -1724,9 +2034,9 @@ def verify_and_build_series(vid, title, ch, meta, existing_ids, series_meta):
         return None, f"too short ({dur // 60} min < 8 min)"
     if dur > MAX_SERIES_DURATION_S:
         return None, f"too long ({dur // 3600}h — livestream archive, not an episode)"
-    heights = [f.get("height") or 0 for f in meta.get("formats") or []]
-    if heights and max(heights) < 720:
-        return None, f"max height {max(heights)}p < 720p"
+    _q = _quality_block(meta)
+    if _q:
+        return None, _q
 
     # --- oEmbed: 200 + official author name
     status, author = oembed_author(vid)
@@ -1981,7 +2291,7 @@ def channel_for_provider(provider_name):
     """Map a feed providerName to a watched official channel, or None.
     Exact label match first, else longest substring match (so
     'Goldmines Telefilms' maps to Goldmines, 'Goldmines Bollywood' to
-    Goldmines Bollywood). Only the 20 VERIFIED hunt channels qualify —
+    Goldmines Bollywood). Only the VERIFIED hunt channels qualify —
     a dead movie from any other provider (813 of 1539 movies, e.g.
     Channel i Movies, Ultra Bengali, Shemaroo South Hindi Dubbed) gets
     NO replacement search: its channel was never verified, and guessing
@@ -2012,9 +2322,11 @@ def run_replace_dead(args):
         log("ERROR: yt-dlp is required (pip install yt-dlp)")
         return 2
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    gemini_on = bool(api_key)
+    backup = _ai_backup_names()
+    gemini_on = bool(api_key) or bool(backup)
     log(f"Free AI replace-dead (movies only) — Gemini "
-        f"{'ON' if gemini_on else 'OFF (Wikipedia fallback)'} — "
+        f"{'ON' if api_key else 'OFF'}"
+        f"{' + backup ' + '/'.join(backup) if backup else ''} — "
         f"{'APPLY' if args.apply and not args.dry_run else 'REPORT-ONLY'}")
     feed, existing_ids, existing_titles = load_feed(args.root)
     movies = [e for e in feed if e.get("kind") == "movie"
@@ -3581,10 +3893,11 @@ def _classify_error(exc):
 
 
 def _gemini_propose_fix(diagnosis):
-    """Ask Gemini for a PROPOSED fix as plain text. None on any
-    failure/unavailability. The proposal is stored, never applied."""
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if requests is None or not api_key or _GEMINI_STATE["disabled"]:
+    """Ask the AI for a PROPOSED fix as plain text: Gemini first,
+    then the second free-AI backup if Gemini is unavailable/fails
+    and a backup key exists. None on any failure/unavailability.
+    The proposal is stored, never applied."""
+    if requests is None:
         return None
     prompt = (
         "A Python automation script for a movie site crashed. "
@@ -3596,40 +3909,48 @@ def _gemini_propose_fix(diagnosis):
         f"Error: {diagnosis['errorType']}: {diagnosis['error']}\n"
         f"Category: {diagnosis['category']}\n"
         f"Traceback tail:\n{diagnosis['tracebackTail']}")
-    body = {"contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": 0}}
-    headers = {"x-goog-api-key": api_key,
-               "Content-Type": "application/json"}
-    for model in GEMINI_MODELS:
-        url = ("https://generativelanguage.googleapis.com/v1beta/models/"
-               f"{model}:generateContent")
-        try:
-            r = requests.post(url, headers=headers, json=body, timeout=30)
-        except Exception as e:  # noqa: BLE001 - proposal is optional
-            log(f"  [gemini] proposal request failed: {e}")
-            _gemini_failure(f"proposal request failure: {e}")
-            if _GEMINI_STATE["disabled"]:
-                return None
-            continue
-        if r.status_code != 200:
-            log(f"  [gemini] proposal HTTP {r.status_code}")
-            _gemini_failure(
-                f"proposal HTTP {r.status_code}",
-                permanent=r.status_code in (401, 403, 429))
-            if _GEMINI_STATE["disabled"]:
-                return None
-            continue
-        try:
-            text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
-            text = _text(text)[:2000]
-            if text:
-                return text
-        except (ValueError, KeyError, IndexError, TypeError,
-                AttributeError) as e:
-            log(f"  [gemini] proposal bad reply: {e}")
-            _gemini_failure(f"proposal bad reply: {e}")
-            if _GEMINI_STATE["disabled"]:
-                return None
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if api_key and not _GEMINI_STATE["disabled"]:
+        body = {"contents": [{"parts": [{"text": prompt}]}],
+                "generationConfig": {"temperature": 0}}
+        headers = {"x-goog-api-key": api_key,
+                   "Content-Type": "application/json"}
+        for model in GEMINI_MODELS:
+            url = ("https://generativelanguage.googleapis.com/v1beta/models/"
+                   f"{model}:generateContent")
+            try:
+                r = requests.post(url, headers=headers, json=body,
+                                  timeout=30)
+            except Exception as e:  # noqa: BLE001 - proposal is optional
+                log(f"  [gemini] proposal request failed: {e}")
+                _gemini_failure(f"proposal request failure: {e}")
+                if _GEMINI_STATE["disabled"]:
+                    break
+                continue
+            if r.status_code != 200:
+                log(f"  [gemini] proposal HTTP {r.status_code}")
+                _gemini_failure(
+                    f"proposal HTTP {r.status_code}",
+                    permanent=r.status_code in (401, 403, 429))
+                if _GEMINI_STATE["disabled"]:
+                    break
+                continue
+            try:
+                text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
+                text = _text(text)[:2000]
+                if text:
+                    return text
+            except (ValueError, KeyError, IndexError, TypeError,
+                    AttributeError) as e:
+                log(f"  [gemini] proposal bad reply: {e}")
+                _gemini_failure(f"proposal bad reply: {e}")
+                if _GEMINI_STATE["disabled"]:
+                    break
+    text, source = _fallback_chat(
+        prompt, lambda t: _text(t)[:2000] or None)
+    if text:
+        log(f"  [ai-backup] crash proposal answered by {source}")
+        return text
     return None
 
 
@@ -3967,15 +4288,19 @@ def _main():
     is_natok = args.kind == "natok"
     is_series = args.kind == "series"
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    # Natok and series modes are rule-based / structural — no Gemini.
-    gemini_on = bool(api_key) and not is_natok and not is_series
+    backup = _ai_backup_names()
+    # Natok and series modes are rule-based / structural — no AI judge.
+    gemini_on = (bool(api_key) or bool(backup)) \
+        and not is_natok and not is_series
     mode_note = ("OFF (Wikipedia fallback)" if args.kind == "movie"
                  else "OFF (upload-year rule)" if is_natok
                  else "OFF (structural matching)")
     log(f"Free AI {args.kind} hunt — Gemini "
-        f"{'ON' if gemini_on else mode_note}")
+        f"{'ON' if api_key and gemini_on else mode_note}"
+        f"{' + backup ' + '/'.join(backup) if backup and gemini_on else ''}")
     if not gemini_on and not is_natok and not is_series:
-        log("NOTE: no GEMINI_API_KEY set. Years come from Wikipedia; "
+        log("NOTE: no GEMINI_API_KEY (and no GROQ_API_KEY / "
+            "OPENROUTER_API_KEY backup) set. Years come from Wikipedia; "
             "genre stays blank when unverifiable; titles are cleaned by rules.")
 
     feed, existing_ids, existing_titles = load_feed(args.root)
@@ -3998,14 +4323,22 @@ def _main():
     elif is_natok:
         ordered = NATOK_CHANNELS
     else:
-        # Dubbed-first priority: sort channels so dubbed families go first.
+        # Priority (user rule): dubbed first (Hindi/Urdu/Bengali-dubbed
+        # incl. Hindi-dubbed Hollywood), then Bangladeshi films, then
+        # other official movies. Stable sort keeps list order in-tier.
         dubbed_keys = {"goldmines", "goldmines-bengali", "pen-movies",
                        "aditya-movies", "shemaroo-bengali",
                        "goldmines-dishoom", "goldmines-movies",
                        "goldmines-housefull", "goldmines-action",
-                       "goldmines-bhojpuri"}
-        ordered = sorted(CHANNELS,
-                         key=lambda c: 0 if c["key"] in dubbed_keys else 1)
+                       "goldmines-bhojpuri", "shemaroo-south-hindi-dubbed",
+                       "venus-movies"}
+        def _tier(c):
+            if c["key"] in dubbed_keys:
+                return 0
+            if c.get("country") == "বাংলাদেশ":
+                return 1
+            return 2
+        ordered = sorted(CHANNELS, key=_tier)
 
     for ch in ordered:
         log(f"\n== {ch['label']} ({ch['url']})")
@@ -4043,8 +4376,8 @@ def _main():
                 continue
             if is_series and any(b in _fold_title(title)
                                  for b in SERIES_BLOCKED):
-                skipped.append((title, "blocked title (Mehmed)"))
-                log(f"  - skip {title[:70]} — blocked title (Mehmed)")
+                skipped.append((title, "blocked title (Mehmed/Meray Paas Tum Ho)"))
+                log(f"  - skip {title[:70]} — blocked title (Mehmed/Meray Paas Tum Ho)")
                 continue
             ok, meta = _safe_call(f"metadata {vid}", video_metadata, vid)
             if not ok:
