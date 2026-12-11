@@ -4283,8 +4283,8 @@ def _self_repair_sweep(args):
 # <= 70 metadata checks, <= 25 adds, ~13 min phase budget.
 
 SEARCH_MAX_ADDS = 25
-SEARCH_MAX_CHECKS = 80
-SEARCH_TIME_BUDGET_S = 780
+SEARCH_MAX_CHECKS = 96
+SEARCH_TIME_BUDGET_S = 900
 SEARCH_RESULTS_PER_QUERY = 40
 SEARCH_TIER_A_MIN_FOLLOWERS = 100_000
 SEARCH_TIER_B_MIN_FOLLOWERS = 1_000_000
@@ -4332,7 +4332,7 @@ SEARCH_QUERY_POOLS = [
         ("chinese hindi dubbed full movie action", "movie", "হিন্দি ডাবড", "চীনা", "চীন"),
         ("hindi dubbed horror full movie 2023", "movie", "হিন্দি ডাবড", "বলিউড", "ভারত"),
     ]),
-    ("bengali-dubbed", 1, [
+    ("bengali-dubbed", 2, [
         ("bangla dubbed full movie south indian", "movie", "বাংলা ডাবড", "টলিউড", "ভারত"),
         ("bengali dubbed full movie 2024", "movie", "বাংলা ডাবড", "বলিউড", "ভারত"),
         ("bangla dubbed turkish full movie", "movie", "বাংলা ডাবড", "তুর্কি", "তুরস্ক"),
@@ -4358,7 +4358,7 @@ SEARCH_QUERY_POOLS = [
         ("hindi comedy full movie 2022 bollywood", "movie", "হিন্দি", "বলিউড", "ভারত"),
         ("hindi thriller full movie 2024", "movie", "হিন্দি", "বলিউড", "ভারত"),
     ]),
-    ("natok", 1, [
+    ("natok", 2, [
         ("bangla natok 2025 full natok", "natok", "বাংলা", "ঢালিউড", "বাংলাদেশ"),
         ("new bangla natok 2026 full", "natok", "বাংলা", "ঢালিউড", "বাংলাদেশ"),
         ("bangla natok apurba full natok 2025", "natok", "বাংলা", "ঢালিউড", "বাংলাদেশ"),
@@ -4366,7 +4366,7 @@ SEARCH_QUERY_POOLS = [
         ("eid natok bangla full 2025", "natok", "বাংলা", "ঢালিউড", "বাংলাদেশ"),
         ("bangla telefilm full", "natok", "বাংলা", "ঢালিউড", "বাংলাদেশ"),
     ]),
-    ("series", 1, [
+    ("series", 2, [
         ("pakistani drama episode 1 urdu", "series", "উর্দু", "ললিউড", "পাকিস্তান"),
         ("new pakistani drama episode 01 2025", "series", "উর্দু", "ললিউড", "পাকিস্তান"),
         ("turkish drama urdu dubbed episode 1", "series", "উর্দু ডাবড", "তুর্কি", "তুরস্ক"),
@@ -4389,8 +4389,18 @@ def _search_queries_for_run(seed=None):
         seed = _search_seed()
     picked = []
     for cat_i, (cat, take, pool) in enumerate(SEARCH_QUERY_POOLS):
+        # Natok/series pools lead with a proven generic query that
+        # runs EVERY time (new natoks / new drama EP1s surface
+        # there first); the remaining picks rotate. Run #20
+        # (2026-12-11) added nothing with rotating-only picks, so
+        # proven ground is never skipped again.
+        fixed = 1 if cat in ("natok", "series") else 0
         for j in range(take):
-            q = pool[(seed + cat_i * 3 + j) % len(pool)]
+            if j < fixed:
+                q = pool[0]
+            else:
+                rest = pool[fixed:]
+                q = rest[(seed + cat_i * 3 + j) % len(rest)]
             picked.append((cat,) + q)
     return picked
 
@@ -4618,7 +4628,7 @@ def run_search_phase(feed, existing_ids, existing_titles, api_key,
         cat_checks = 0
         for row in rows:
             if len(summaries) >= SEARCH_MAX_ADDS or \
-                    checks >= SEARCH_MAX_CHECKS or cat_checks >= 10 or \
+                    checks >= SEARCH_MAX_CHECKS or cat_checks >= 8 or \
                     time.time() - started > SEARCH_TIME_BUDGET_S:
                 break
             vid, title = row["id"], row["title"]
