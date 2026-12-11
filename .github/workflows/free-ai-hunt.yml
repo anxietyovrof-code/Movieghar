@@ -57,6 +57,8 @@ jobs:
     steps:
       - name: Check out repo
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
@@ -142,7 +144,13 @@ jobs:
           fi
           git diff --cached --quiet && echo "No new movies/natoks/series episodes — nothing to push." && exit 0
           git commit -m "Free AI hunt: add verified movies, natoks and series episodes"
-          git push
+          pushed=0
+          for i in 1 2 3; do
+            if git push; then pushed=1; break; fi
+            echo "Push rejected (main moved) - rebasing onto latest main, attempt $i"
+            git pull --rebase origin main || { git rebase --abort; break; }
+          done
+          [ "$pushed" = 1 ] || { echo "ERROR: could not push after retries"; exit 1; }
       - name: Fail loudly if any free AI mode failed
         if: always() && (steps.self-repair.outcome == 'failure' || steps.movie.outcome == 'failure' || steps.natok.outcome == 'failure' || steps.series.outcome == 'failure' || steps.replace-dead.outcome == 'failure' || steps.livetv-replace.outcome == 'failure' || steps.cast-fill.outcome == 'failure' || steps.genre-fill.outcome == 'failure' || steps.poster-upgrade.outcome == 'failure' || steps.dup-check.outcome == 'failure' || steps.weekly-report.outcome == 'failure' || steps.backup.outcome == 'failure' || steps.health-check.outcome == 'failure')
         run: |
