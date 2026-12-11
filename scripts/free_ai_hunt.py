@@ -416,6 +416,26 @@ SERIES_CHANNELS = [
      "url": "https://www.youtube.com/channel/UC4JCksJF76g_MdzPVBJoC3Q/videos",
      "expect": "ARY Digital", "channel_id": "UC4JCksJF76g_MdzPVBJoC3Q",
      "language": "উর্দু", "industry": "ললিউড", "country": "পাকিস্তান"},
+    # Pakistani drama channels added 2026-12-11 (user asked for Pakistani
+    # dramas to keep coming automatically). Har Pal Geo's ID was read off
+    # a live feed episode's own metadata (Tere Bin EP1 wykbxHM2Ch4 ->
+    # channel "HAR PAL GEO"); Green TV Entertainment's handle
+    # @GreenEntertainmentTV resolves to the official channel and its
+    # full episodes verify (channel_id read off Madaar EP56 metadata).
+    # Urdu1 / TV One were NOT added: @Urdu1 is an unrelated channel,
+    # @Urdu1TV and @TVOnePakistan have no videos tab, @TVOnePK is 404 —
+    # no official ID could be verified, so they stay out rather than
+    # guessed. Tags follow the feed's Pakistani-drama convention
+    # (উর্দু / ললিউড / পাকিস্তান, providerName "X (Official)").
+    {"key": "har-pal-geo", "label": "Har Pal Geo",
+     "url": "https://www.youtube.com/channel/UCe9JSDmyqNgA_l2BzGHq1Ug/videos",
+     "expect": "Har Pal Geo", "channel_id": "UCe9JSDmyqNgA_l2BzGHq1Ug",
+     "language": "উর্দু", "industry": "ললিউড", "country": "পাকিস্তান"},
+    {"key": "green-entertainment", "label": "Green TV Entertainment",
+     "url": "https://www.youtube.com/channel/UCF2ltLX1dnPa6-L1paPaMzw/videos",
+     "expect": "Green TV Entertainment",
+     "channel_id": "UCF2ltLX1dnPa6-L1paPaMzw",
+     "language": "উর্দু", "industry": "ললিউড", "country": "পাকিস্তান"},
     {"key": "kbs-world-tv", "label": "KBS WORLD TV",
      "url": "https://www.youtube.com/channel/UC5BMQOsAB8hKUyHu9KI6yig/videos",
      "expect": "KBS WORLD TV", "channel_id": "UC5BMQOsAB8hKUyHu9KI6yig",
@@ -454,7 +474,7 @@ SERIES_SKIP_WORDS = [
     "vlog", "prank", "jukebox", "all songs", "full movie", "full film",
     "full natok", "web film", "youtube film", "live",
     "movie", "film", "মুভি", "ফিল্ম",
-    "highlight", "special", "বিশেষ",
+    "highlight", "special", "বিশেষ", "recap", "best moment",
     "recipe", "cooking", "রেসিপি", "রান্না",
     "ট্রেলার", "টিজার", "গান", "ক্লিপ", "প্রোমো", "দৃশ্য", "শর্ট",
 ]
@@ -597,8 +617,15 @@ def best_poster(vid):
     return None
 
 
+def _fold_title(title):
+    """Lower-cased title with fancy unicode folded to ASCII, so a clip
+    titled '𝐁𝐞𝐬𝐭 𝐒𝐜𝐞𝐧𝐞' (mathematical bold, common on Har Pal
+    Geo) still hits the plain 'scene' skip word."""
+    return unicodedata.normalize("NFKC", title or "").lower()
+
+
 def looks_like_clip(title):
-    t = (title or "").lower()
+    t = _fold_title(title)
     if any(w in t for w in SKIP_WORDS):
         return True
     if PART_RE.search(t):
@@ -610,7 +637,7 @@ def looks_like_natok_clip(title):
     """Natok version: SKIP_WORDS + natok extras + EP numbers."""
     if looks_like_clip(title):
         return True
-    t = (title or "").lower()
+    t = _fold_title(title)
     if any(w in t for w in NATOK_SKIP_WORDS):
         return True
     if EP_RE.search(t):
@@ -905,7 +932,7 @@ def verify_and_build(vid, title, ch, meta, existing_ids, existing_titles,
         return None, "already in feed (id)"
     if norm_title(title) in existing_titles:
         return None, "already in feed (title)"
-    low = (title or "").lower()
+    low = _fold_title(title)
     if any(b in low for b in BLOCKED_TITLES):
         return None, "blocked title (Dohon/Kistimaat)"
     if looks_like_clip(title):
@@ -1046,7 +1073,7 @@ def verify_and_build_natok(vid, title, ch, meta, existing_ids,
         return None, "already in feed (id)"
     if norm_title(title) in existing_titles:
         return None, "already in feed (title)"
-    low = (title or "").lower()
+    low = _fold_title(title)
     if any(b in low for b in BLOCKED_TITLES):
         return None, "blocked title (Dohon/Kistimaat)"
     if looks_like_natok_clip(title):
@@ -1205,7 +1232,7 @@ GENERIC_PROVIDER_SUFFIX = (
     "tv", "natok", "drama", "dramas", "serial", "series", "films",
     "movies", "channel", "dub", "bd", "digital", "entertainment",
     "television", "official", "bangladesh", "india", "cinema",
-    "station", "video", "prime", "network", "studio", "studios",
+    "station", "video", "prime", "network", "studio", "studios", "geo",
 )
 
 
@@ -1217,7 +1244,11 @@ def _provider_keys(provider_name):
     'X by Y' brand qualifies — so 'Endless Love – Kara Sevda' yields
     'endless love' and 'endless love kara sevda', while 'HUM TV',
     'ARY Digital', 'Bongo Dub' and 'MX Player by Prime Video' yield
-    nothing (their names are channel brands, not series titles)."""
+    nothing (their names are channel brands, not series titles).
+    'geo' is in the generic suffix list for the same reason: 'Har Pal
+    Geo' is a channel brand, and as a key it made EVERY Har Pal Geo
+    upload match Tere Bin via the channel tag in its title (caught in
+    the 2026-12-11 dry test before the channel went live)."""
     p = (provider_name or "").replace(" (Official)", "").strip()
     keys = set()
     candidates = re.split(r"\s*[–—-]\s*", p)
@@ -1313,7 +1344,7 @@ def _match_series(title, series_meta):
 def looks_like_series_clip(title):
     """Series version: clips/trailers/promos/songs/compilations/live.
     Episode/serial/season/part/পর্ব are deliberately NOT in here."""
-    t = (title or "").lower()
+    t = _fold_title(title)
     if any(w in t for w in SERIES_SKIP_WORDS):
         return True
     if re.search(r"\blive\b", t):
@@ -1381,7 +1412,7 @@ def verify_and_build_series(vid, title, ch, meta, existing_ids, series_meta):
     duration/quality gates. Rule-based; no Gemini/Wikipedia needed."""
     if vid in existing_ids:
         return None, "already in feed (id)"
-    low = (title or "").lower()
+    low = _fold_title(title)
     if any(b in low for b in BLOCKED_TITLES):
         return None, "blocked title (Dohon/Kistimaat)"
     if any(b in low for b in SERIES_BLOCKED):
@@ -2431,11 +2462,11 @@ def main():
                 skipped.append((title, "clip/trailer/song/scene/episode"))
                 log(f"  - skip {title[:70]} — clip/trailer/song/scene/episode")
                 continue
-            if any(b in title.lower() for b in BLOCKED_TITLES):
+            if any(b in _fold_title(title) for b in BLOCKED_TITLES):
                 skipped.append((title, "blocked title"))
                 log(f"  - skip {title[:70]} — blocked title")
                 continue
-            if is_series and any(b in title.lower()
+            if is_series and any(b in _fold_title(title)
                                  for b in SERIES_BLOCKED):
                 skipped.append((title, "blocked title (Mehmed)"))
                 log(f"  - skip {title[:70]} — blocked title (Mehmed)")
