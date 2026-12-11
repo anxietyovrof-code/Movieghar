@@ -1922,7 +1922,11 @@ const LIVE_CHANNELS = [
   // started 2026-12-09T11:55:39Z, "LIVE: NBC News NOW - Dec. 9".
   // v217: ID refreshed 2026-12-10 22:05 sweep — old RP4vFAkGZTU ended; new 60WXsWIw0xI verified live, 1080p, oEmbed 200.
   // v224: ID refreshed 2026-12-11 10:30 sweep — D2Dur_SJJfE ended (Dec-10 stream, is_live False); new unq2Ru7QiPw verified live, oEmbed author "NBC News", watch-page isLiveContent:true/isLive:true, started 2026-12-10T22:59:03Z, "LIVE: NBC News NOW".
-  { name: 'NBC News NOW', nameBn: 'এনবিসি নিউজ নাউ', cat: 'intl', youtubeId: 'unq2Ru7QiPw', liveChannel: 'UCeY0bbntWzzVIaj2z3QigXg' },
+  // v226: ID refreshed 2026-12-11 18:15 sweep — unq2Ru7QiPw ended
+  // (is_live False); new j5pD7l8uHC8 verified live, oEmbed author
+  // "NBC News", channelId matches, playable_in_embed, 1080p,
+  // "LIVE: NBC News NOW - Dec. 11".
+  { name: 'NBC News NOW', nameBn: 'এনবিসি নিউজ নাউ', cat: 'intl', youtubeId: 'j5pD7l8uHC8', liveChannel: 'UCeY0bbntWzzVIaj2z3QigXg' },
   // v53: CBC News + Fox Weather + CBS News 24/7 — verified 2026-12-05
   // 22:00 sweep (re-verified from 21:45 queue): CBC oEmbed "CBC News",
   // isLiveNow:true, 1080p, unbroken since 2025-04-10; Fox Weather
