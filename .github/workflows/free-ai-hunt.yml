@@ -63,6 +63,10 @@ jobs:
       - name: Install yt-dlp + requests
         run: pip install --quiet yt-dlp requests
 
+      - name: Self repair (restore damaged feed, fix broken posters)
+        id: self-repair
+        continue-on-error: true
+        run: python3 scripts/free_ai_hunt.py --kind self-repair --apply
       - name: Run the free AI movie hunt
         id: movie
         continue-on-error: true
@@ -137,7 +141,7 @@ jobs:
           git commit -m "Free AI hunt: add verified movies, natoks and series episodes"
           git push
       - name: Fail loudly if any free AI mode failed
-        if: always() && (steps.movie.outcome == 'failure' || steps.natok.outcome == 'failure' || steps.series.outcome == 'failure' || steps.replace-dead.outcome == 'failure' || steps.livetv-replace.outcome == 'failure' || steps.cast-fill.outcome == 'failure' || steps.genre-fill.outcome == 'failure' || steps.poster-upgrade.outcome == 'failure' || steps.dup-check.outcome == 'failure' || steps.weekly-report.outcome == 'failure' || steps.backup.outcome == 'failure' || steps.health-check.outcome == 'failure')
+        if: always() && (steps.self-repair.outcome == 'failure' || steps.movie.outcome == 'failure' || steps.natok.outcome == 'failure' || steps.series.outcome == 'failure' || steps.replace-dead.outcome == 'failure' || steps.livetv-replace.outcome == 'failure' || steps.cast-fill.outcome == 'failure' || steps.genre-fill.outcome == 'failure' || steps.poster-upgrade.outcome == 'failure' || steps.dup-check.outcome == 'failure' || steps.weekly-report.outcome == 'failure' || steps.backup.outcome == 'failure' || steps.health-check.outcome == 'failure')
         run: |
           echo "::error::One or more free AI modes failed; valid changes were still committed. Check the red step above."
           exit 1
