@@ -1667,7 +1667,8 @@ const LIVE_CHANNELS = [
   // oEmbed author "Asian Television" + watch-page "18 watching now" /
   // isLive:true, channelId UClVZ6GRSWj2oEUQQCW_xdaw matches, "Live:
   // সংলাপহীনতায় দীর্ঘায়িত হচ্ছে রাজনৈতিক সঙ্কট? | Table Talk | 08.12.2026".
-  { name: 'Asian TV', nameBn: 'এশিয়ান টিভি', cat: 'bd', youtubeId: 'YLHzkuW7R2k', liveChannel: 'UClVZ6GRSWj2oEUQQCW_xdaw' },
+  // v230: 2026-12-11 20:45 sweep — Asian TV, NDTV, ABP, Neo stored IDs ended (is_live False); new IDs are each channel's /live top, verified is_live True, channelId matches, playable_in_embed, age 0, oEmbed 200 official author (Asian 1080p, others 720p).
+  { name: 'Asian TV', nameBn: 'এশিয়ান টিভি', cat: 'bd', youtubeId: '2kxRMQ_T03E', liveChannel: 'UClVZ6GRSWj2oEUQQCW_xdaw' },
   // v188: 2026-12-08 20:45 sweep — stored hxEFuUX6oHw (7th Embassy
   // Football Fest Day 2, an event stream) ended; /live shows no live
   // player (no dominant ID, no live markers — control Channel i shows
@@ -2117,7 +2118,7 @@ const LIVE_CHANNELS = [
   // 2026-12-09T11:17:01Z, "LIVE: EAM S Jaishankar Addresses Second
   // Aravalli Summit at JNU".
   // v217: ID refreshed 2026-12-10 22:05 sweep — old zVQyjBOtOEM ended; new ISxk0PsaYOE verified live, 1080p, oEmbed 200.
-  { name: 'NDTV 24x7', nameBn: 'এনডিটিভি ২৪x৭', cat: 'in', youtubeId: 'ISxk0PsaYOE', liveChannel: 'UCZFMm1mMw0F81Z37aaEzTUA' },
+  { name: 'NDTV 24x7', nameBn: 'এনডিটিভি ২৪x৭', cat: 'in', youtubeId: 'OenGDpOiIbs', liveChannel: 'UCZFMm1mMw0F81Z37aaEzTUA' },
   // v62: ID refreshed 2026-12-06 12:15 sweep — old N8Rw749J99Y ended
   // 2026-12-04T03:40Z; new giTvfpbaWm8 verified: oEmbed author
   // "Republic World", isLive:true, play OK, started 2026-12-06T05:22:45Z,
@@ -2169,7 +2170,7 @@ const LIVE_CHANNELS = [
   // author "ABP NEWS" + watch-page isLiveNow:true, channelId matches,
   // started 2026-12-09T12:30:55Z, "BIG BREAKING on UP Elections LIVE".
   // v217: ID refreshed 2026-12-10 22:05 sweep — old _mih9AxCq78 ended; new _RM2nC4M3VA verified live, 720p, oEmbed 200.
-  { name: 'ABP News', nameBn: 'এবিপি নিউজ', cat: 'in', youtubeId: '_RM2nC4M3VA', liveChannel: 'UCRWFSbif-RFENbBrSiez1DA' },
+  { name: 'ABP News', nameBn: 'এবিপি নিউজ', cat: 'in', youtubeId: 'cjHiN2kdy5s', liveChannel: 'UCRWFSbif-RFENbBrSiez1DA' },
   // v39: +4 Indian 24/7 news channels (verified 2026-12-05 00:19 sweep:
   // oEmbed official author + isLive:true + play OK + embedding allowed).
   // DD News: one unbroken run since 2026-04-17, "24x7 News Channel",
@@ -2391,7 +2392,7 @@ const LIVE_CHANNELS = [
   // channelId matches, started 2026-12-10T14:24:17Z, max 720p,
   // playableInEmbed:true, same title "NEO NEWS LIVE | Latest Pakistan
   // News 24/7".
-  { name: 'Neo News', nameBn: 'নিও নিউজ', cat: 'pk', youtubeId: '_f37Vn2Y74o', liveChannel: 'UCVFRuO5SJ45-pu8PMLKzS2Q' },
+  { name: 'Neo News', nameBn: 'নিও নিউজ', cat: 'pk', youtubeId: 'v-uYxPs485Y', liveChannel: 'UCVFRuO5SJ45-pu8PMLKzS2Q' },
   // v33: Express Entertainment, Zee TV + Sony SAB DELETED — no live
   // stream in months (Express last live 2026-04-13, Zee TV 2024-08-26,
   // Sony SAB 2025-02-24 — a 2.5-minute test). The channel-embed only
