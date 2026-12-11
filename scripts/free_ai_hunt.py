@@ -37,7 +37,7 @@ default), full natoks (--kind natok), or full series episodes
 Usage:
     python3 scripts/free_ai_hunt.py [--root DIR] [--dry-run]
                                    [--limit-per-channel N]
-                                   [--kind {movie,natok,series,replace-dead,livetv-detect,livetv-replace,cast-fill,genre-fill,poster-upgrade}]
+                                   [--kind {movie,natok,series,replace-dead,livetv-detect,livetv-replace,cast-fill,genre-fill,poster-upgrade,dup-check}]
                                    [--apply] [--report-out PATH]
 - Replace-dead (--kind replace-dead, movies only): BACKUP for the 15-minute
   Live TV sweep, for when Muse tokens run out. Full oEmbed audit of every
@@ -2994,6 +2994,60 @@ def run_poster_upgrade(args):
     return 0
 
 
+# ------------------------------------------------------------ dup check
+# --kind dup-check, added 2026-12-11 (complete-AI build item 5).
+# REPORT ONLY — never deletes or modifies anything, --apply is
+# ignored. Flags TRUE duplicates: the same YouTube ID on 2+ entries,
+# and exact title+year+provider repeats. Same title+year from
+# DIFFERENT providers is legitimate (e.g. two studios' uploads) and
+# listed as info only. Findings go to the run log; the weekly report
+# (item 6) includes the counts.
+
+def _dup_check(feed):
+    by_id, by_tyt, by_ty = {}, {}, {}
+    for e in feed:
+        vid = (e.get("youtubeId") or "").strip()
+        if vid:
+            by_id.setdefault(vid, []).append(e)
+        key_ty = (norm_title(e.get("name")), str(e.get("year")))
+        by_ty.setdefault(key_ty, []).append(e)
+        key_tyt = key_ty + ((e.get("providerName") or "").strip(),)
+        by_tyt.setdefault(key_tyt, []).append(e)
+    id_dupes = {k: v for k, v in by_id.items() if len(v) > 1}
+    title_dupes = {k: v for k, v in by_tyt.items() if len(v) > 1}
+    info_pairs = {}
+    for k, v in by_ty.items():
+        providers = {(e.get("providerName") or "").strip() for e in v}
+        if len(v) > 1 and len(providers) > 1:
+            info_pairs[k] = v
+    return {"id_dupes": id_dupes, "title_dupes": title_dupes,
+            "info_pairs": info_pairs}
+
+
+def run_dup_check(args):
+    feed, _ids, _titles = load_feed(args.root)
+    r = _dup_check(feed)
+    log(f"Free AI dup-check — {len(feed)} entries scanned "
+        "(report only, nothing is ever deleted)")
+    for vid, entries in sorted(r["id_dupes"].items()):
+        names = "; ".join(f"{e.get('name')} ({e.get('kind')}, "
+                          f"{e.get('year')})" for e in entries)
+        log(f"  DUPLICATE ID {vid}: {names}")
+    for (title, year, provider), entries in sorted(
+            r["title_dupes"].items()):
+        log(f"  DUPLICATE title+year+provider: {title} ({year}) "
+            f"[{provider}] x{len(entries)}")
+    for (title, year), entries in sorted(r["info_pairs"].items()):
+        providers = ", ".join(sorted(
+            {(e.get("providerName") or "?") for e in entries}))
+        log(f"  info: same title+year, different providers: "
+            f"{title} ({year}) — {providers}")
+    log(f"==== dup-check SUMMARY: {len(r['id_dupes'])} duplicate IDs, "
+        f"{len(r['title_dupes'])} title+year+provider duplicates, "
+        f"{len(r['info_pairs'])} same-name info pairs ====")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(
         description="Free AI movie/natok/series hunt for সিনেমা ঝুলি")
@@ -3004,7 +3058,8 @@ def main():
     ap.add_argument("--kind", choices=["movie", "natok", "series",
                                        "replace-dead", "livetv-detect",
                                        "livetv-replace", "cast-fill",
-                                       "genre-fill", "poster-upgrade"],
+                                       "genre-fill", "poster-upgrade",
+                                       "dup-check"],
                     default="movie",
                     help="hunt full movies (default), full natoks, "
                          "or full series episodes; replace-dead audits "
@@ -3040,6 +3095,8 @@ def main():
         return run_genre_fill(args)
     if args.kind == "poster-upgrade":
         return run_poster_upgrade(args)
+    if args.kind == "dup-check":
+        return run_dup_check(args)
 
     if requests is None:
         log("ERROR: the 'requests' package is required (pip install requests)")
