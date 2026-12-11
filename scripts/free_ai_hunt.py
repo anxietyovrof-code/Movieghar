@@ -37,7 +37,7 @@ default), full natoks (--kind natok), or full series episodes
 Usage:
     python3 scripts/free_ai_hunt.py [--root DIR] [--dry-run]
                                    [--limit-per-channel N]
-                                   [--kind {movie,natok,series,replace-dead,livetv-detect,livetv-replace}]
+                                   [--kind {movie,natok,series,replace-dead,livetv-detect,livetv-replace,cast-fill,genre-fill}]
                                    [--apply] [--report-out PATH]
 - Replace-dead (--kind replace-dead, movies only): BACKUP for the 15-minute
   Live TV sweep, for when Muse tokens run out. Full oEmbed audit of every
@@ -75,6 +75,17 @@ Usage:
   (and --dry-run always wins over --apply). Writes ONLY js/app.js (that
   one entry's youtubeId) + sw.js (cache version +1, read at runtime).
   Never touches data/feed.json or player code.
+- Cast fill (--kind cast-fill) / genre fill (--kind genre-fill), added
+  2026-12-11 (complete-AI build): movies with a BLANK cast / genre get
+  the field filled from Wikipedia (primary) or IMDb suggestion +
+  Cinemeta (second), only when title+year gates BOTH verify identity —
+  unverified stays blank, never guessed, existing values never
+  overwritten. Cast = lead hero's name only (user rule 2026-12-11).
+  Genre free text is mapped to the site vocabulary by keyword; no
+  keyword hit = stays blank. Newest first, capped at 50 fills / 100
+  attempts per run. Movie mode also stamps the verified hero name on
+  newly added movies. REPORT-ONLY by default (--apply to write,
+  --dry-run wins). Writes ONLY data/feed.json.
 """
 
 import argparse
@@ -84,6 +95,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 import unicodedata
 import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
@@ -96,6 +108,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 import unicodedata
 import urllib.parse
 from datetime import datetime, timedelta, timezone
@@ -1060,6 +1073,18 @@ def verify_and_build(vid, title, ch, meta, existing_ids, existing_titles,
     }
     if a_rated and kind == "movie":
         entry["aRated"] = True
+    if kind == "movie":
+        # Stamp the lead hero's name when it verifies (same title+year
+        # gates as cast-fill). Best-effort: a lookup failure or no
+        # verified name never blocks the add — cast-fill retries later.
+        try:
+            r = _enrich_lookup(entry)
+            if r["cast"]:
+                entry["cast"] = [r["cast"][0]]
+                log(f"  [cast] {name}: hero {r['cast'][0]} "
+                    f"via {r['source']}")
+        except Exception as e:  # noqa: BLE001
+            log(f"  [cast] hero lookup failed for {name}: {e}")
     return entry, f"OK (year {year} via {year_src})"
 
 
@@ -2350,6 +2375,548 @@ def run_livetv_replace(args):
     return 0
 
 
+# ---------------------------------------------------------------- enrich
+# Cast / genre auto-fill (--kind cast-fill, --kind genre-fill), added
+# 2026-12-11 as part of the complete-AI build. The lookup logic is the
+# same verified engine Muse's cast backfill slices used (Wikipedia
+# PRIMARY, IMDb suggestion + Cinemeta SECOND), ported with its gates
+# intact: title gate + year gate must BOTH pass, else the field stays
+# blank — never guessed. Cast fills ONLY the lead hero's name (user
+# rule 2026-12-11: "শুধু নায়কের নাম"); existing cast/genre is NEVER
+# overwritten. Caps per run keep free-tier/rate limits respected.
+# REPORT-ONLY by default: nothing is written unless --apply is passed
+# (and --dry-run always wins over --apply). Writes ONLY data/feed.json,
+# in the repo's current format (indent=1, sort_keys, no trailing
+# newline) so automated diffs stay minimal.
+
+ENRICH_MAX_FILLS = 50       # fields filled per run
+ENRICH_MAX_ATTEMPTS = 100   # titles looked up per run
+_WIKI_API = "https://en.wikipedia.org/w/api.php"
+_BN_WIKI_API = "https://bn.wikipedia.org/w/api.php"
+_WD_API = "https://www.wikidata.org/w/api.php"
+_BN_RE = re.compile(r"[\u0980-\u09ff]")
+
+
+def _enrich_json(url):
+    r = http_get(url, timeout=30)
+    if r is None or r.status_code != 200:
+        return None
+    try:
+        return r.json()
+    except ValueError:
+        return None
+
+
+def _wiki_api(params, base=_WIKI_API):
+    return _enrich_json(f"{base}?{urllib.parse.urlencode(params)}")
+
+
+def _enrich_search_titles(query, limit=4):
+    d = _wiki_api({"action": "query", "format": "json", "list": "search",
+                   "srsearch": query, "srnamespace": "0",
+                   "srlimit": str(limit)})
+    if not d:
+        return []
+    return [r["title"] for r in d.get("query", {}).get("search", [])]
+
+
+def _enrich_parse_wikitext(title, base=_WIKI_API):
+    d = _wiki_api({"action": "parse", "format": "json", "page": title,
+                   "prop": "wikitext", "redirects": "1"}, base=base)
+    if not d or "parse" not in d:
+        return None, None, title
+    red = None
+    for r in d["parse"].get("redirects", []):
+        red = r.get("from")
+    return (d["parse"]["wikitext"]["*"], red,
+            d["parse"].get("title", title))
+
+
+def _enrich_norm(s):
+    s = re.sub(r"\([^)]*\)", "", (s or "").lower())
+    return re.sub(r"[^a-z0-9]+", "", s)
+
+
+def _enrich_split_parens(name):
+    """(base, [english qualifiers]); Bengali parens are translation
+    notes, stripped and ignored."""
+    quals = [p.strip() for p in re.findall(r"\(([^)]*)\)", name)
+             if not _BN_RE.search(p)]
+    base = re.sub(r"\([^)]*\)", "", name).strip()
+    return base, quals
+
+
+def _enrich_title_gate(feed_name, page_title, redirected_from):
+    base, quals = _enrich_split_parens(feed_name)
+    if _enrich_norm(base) == _enrich_norm(page_title):
+        ok = True
+    elif (redirected_from
+          and _enrich_norm(redirected_from) == _enrich_norm(base)):
+        ok = True
+    else:
+        return False
+    return all(_enrich_norm(q) in _enrich_norm(page_title) for q in quals)
+
+
+def _strip_templates(s):
+    while True:
+        ns = re.sub(r"\{\{[^{}]*\}\}", "", s)
+        if ns == s:
+            return s
+        s = ns
+
+
+def _enrich_clean_names(raw):
+    s = raw or ""
+    s = re.sub(r"<ref[^>]*>.*?</ref>", "", s, flags=re.S)
+    s = re.sub(r"<ref[^>]*/>", "", s)
+    s = re.sub(r"<!--.*?-->", "", s, flags=re.S)
+    s = re.sub(r"<br\s*/?>", "\n", s, flags=re.I)
+    s = re.sub(r"<[^>]+>", "", s)
+    s = re.sub(r"\{\{\s*(plainlist|flatlist|hlist|ubl|unbulleted list|"
+               r"cast list|cast listing|"
+               r"[A-Za-z][A-Za-z \-]*list[A-Za-z \-]*|plain\s+list)\s*\|",
+               "", s, flags=re.I)
+    s = re.sub(r"\{\{\s*[^\}\|]*তালিকা\s*\|", "", s)
+    s = _strip_templates(s).replace("{{", "").replace("}}", "")
+    s = re.sub(r"\[\[[^|\]]*\|([^\]]+)\]\]", r"\1", s)
+    s = re.sub(r"\[\[([^\]]+)\]\]", r"\1", s)
+    out = []
+    for p in re.split(r"[\n,;•\*\|]+", s):
+        p = re.split(r"\s+as\s+", p.strip(), flags=re.I)[0].strip()
+        p = re.sub(r"\s*\([^)]*\)", "", p).strip().strip(" \"'")
+        if not p or "{" in p or "}" in p:
+            continue
+        if p.lower() in ("and", "&", "et al"):
+            continue
+        if re.search(r"see\s+(below|cast|also)", p, flags=re.I):
+            continue
+        if re.fullmatch(r"(plain\s*)?list", p, flags=re.I):
+            continue
+        if p.lower() in ("ubl", "plainlist", "flatlist", "hlist",
+                         "unbulleted list", "cast list"):
+            continue
+        if len(p) > 60 or re.search(r"\d", p):
+            continue
+        out.append(p)
+    seen, res = set(), []
+    for n in out:
+        if n.lower() not in seen:
+            seen.add(n.lower())
+            res.append(n)
+    return res[:6]
+
+
+def _extract_infobox_field(wikitext, infobox_names, field_names):
+    if not wikitext:
+        return None
+    for ib in infobox_names:
+        m = re.search(r"\{\{" + re.escape(ib) + r"\b", wikitext,
+                      flags=re.I)
+        if not m:
+            continue
+        depth, i, end = 0, m.start(), None
+        while i < len(wikitext) - 1:
+            if wikitext[i:i + 2] == "{{":
+                depth += 1
+                i += 2
+            elif wikitext[i:i + 2] == "}}":
+                depth -= 1
+                i += 2
+                if depth == 0:
+                    end = i
+                    break
+            else:
+                i += 1
+        if end is None:
+            continue
+        block = wikitext[m.start():end]
+        for f in field_names:
+            fm = re.search(r"\|\s*" + re.escape(f) + r"\s*=",
+                           block, flags=re.I)
+            if not fm:
+                continue
+            # Value runs to the next field line at brace depth 0 —
+            # list templates put each item on its own "| item" line,
+            # so a plain regex would capture only "{{Ubl".
+            i, depth, start = fm.end(), 0, fm.end()
+            while i < len(block):
+                two = block[i:i + 2]
+                if two == "{{":
+                    depth += 1
+                    i += 2
+                elif two == "}}":
+                    if depth == 0:
+                        break
+                    depth -= 1
+                    i += 2
+                elif block[i] == "\n" and depth == 0:
+                    rest = block[i + 1:i + 40]
+                    if re.match(r"\s*\|", rest):
+                        break
+                    i += 1
+                else:
+                    i += 1
+            value = block[start:i]
+            if value.strip():
+                return value
+        return None
+    return None
+
+
+def _enrich_year_ok_film(wikitext, title, year):
+    if not year:
+        return True
+    if re.search(r"\(\s*" + str(year) + r"\s+film\s*\)", title):
+        return True
+    rel = _extract_infobox_field(wikitext, ["Infobox film"],
+                                 ["released", "release_date"])
+    return bool(rel and str(year) in rel)
+
+
+def _is_bengali_original(entry):
+    return (entry.get("industry") in ("ঢালিউড", "টালিগঞ্জ")
+            or entry.get("language") == "বাংলা")
+
+
+def _enrich_bn_cast(en_title):
+    """Wikidata sitelink en->bn, then bn infobox starring params."""
+    d = _wiki_api({"action": "wbgetentities", "format": "json",
+                   "sites": "enwiki", "titles": en_title,
+                   "props": "sitelinks"}, base=_WD_API)
+    if not d:
+        return None, None
+    for ent in d.get("entities", {}).values():
+        bn_title = ent.get("sitelinks", {}).get("bnwiki", {}).get("title")
+        if not bn_title:
+            return None, None
+        wt, _, _ = _enrich_parse_wikitext(bn_title, base=_BN_WIKI_API)
+        if not wt:
+            return None, None
+        raw = _extract_infobox_field(
+            wt, ["Infobox film", "তথ্যছক চলচ্চিত্র"],
+            ["শ্রেষ্ঠাংশে", "অভিনয়ে", "starring"])
+        if raw:
+            return _enrich_clean_names(raw), bn_title
+        return None, bn_title
+    return None, None
+
+
+# Site genre vocabulary (feed values). Wikipedia/Cinemeta free text is
+# mapped by keyword, compound genres first; no keyword hit = blank,
+# never a guess.
+_GENRE_RULES = [
+    ("romantic comedy", "Romantic Comedy"),
+    ("action comedy", "Action Comedy"),
+    ("horror comedy", "Horror Comedy"),
+    ("crime comedy", "Crime Comedy"),
+    ("action thriller", "Action Thriller"),
+    ("science fiction", "Sci-Fi"), ("sci-fi", "Sci-Fi"),
+    ("documentary", "Documentary"),
+    ("animation", "Animation"), ("animated", "Animation"),
+    ("horror", "Horror"),
+    ("thriller", "Thriller"),
+    ("mystery", "Mystery"),
+    ("crime", "Crime"),
+    ("war", "War"),
+    ("western", "Western"),
+    ("fantasy", "Fantasy"),
+    ("adventure", "Adventure"),
+    ("family", "Family"),
+    ("romance", "Romance"), ("romantic", "Romance"),
+    ("comedy", "Comedy"),
+    # Drama before Action: "action drama" (and IMDb's alphabetical
+    # "Action, Biography, Drama" for e.g. Dangal) is a drama first;
+    # pure "Action" still maps to Action.
+    ("drama", "Drama"),
+    ("action", "Action"),
+]
+
+
+def _map_genre(raw):
+    """Canonical site genre from free text / list, or None."""
+    if isinstance(raw, (list, tuple)):
+        raw = " ".join(str(x) for x in raw)
+    t = re.sub(r"\s+", " ", (raw or "").lower())
+    if not t.strip():
+        return None
+    for kw, canon in _GENRE_RULES:
+        if re.search(rf"\b{re.escape(kw)}\b", t):
+            return canon
+    return None
+
+
+def _enrich_wiki(entry):
+    """Wikipedia lookup for one movie entry. Identity is verified by
+    title+year gates before anything is taken from the page."""
+    name = entry.get("name") or ""
+    year = entry.get("year")
+    base, _quals = _enrich_split_parens(name)
+    # Direct titles first (the common case resolves in 1-2 parses);
+    # search only when neither direct title passes the gates, and cap
+    # total parsed candidates so obscure titles stay cheap.
+    direct = [base] + ([f"{base} ({year} film)"] if year else [])
+    seen = set()
+
+    def try_titles(titles):
+        for t in titles:
+            if t in seen:
+                continue
+            seen.add(t)
+            time.sleep(0.1)
+            wt, red, final_title = _enrich_parse_wikitext(t)
+            if not wt:
+                continue
+            if not re.search(r"\{\{Infobox film", wt, flags=re.I):
+                continue
+            if not _enrich_title_gate(name, final_title, red):
+                continue
+            if not _enrich_year_ok_film(wt, final_title, year):
+                continue
+            if (_is_bengali_original(entry)
+                    and entry.get("language") == "বাংলা"):
+                country = _extract_infobox_field(wt, ["Infobox film"],
+                                                 ["country"])
+                if country and not re.search(r"bangladesh|বাংলাদেশ",
+                                             country, flags=re.I):
+                    continue
+            return wt, final_title
+        return None
+
+    hit = try_titles(direct)
+    if hit is None:
+        q = f"{base} {year} film" if year else f"{base} film"
+        cand = _enrich_search_titles(q, 5)
+        time.sleep(0.1)
+        hit = try_titles(cand)
+    if hit is None:
+        return {"cast": None, "genre": None, "url": None,
+                "note": "no wikipedia page passing title+year gates"}
+    wt, final_title = hit
+    url = ("https://en.wikipedia.org/wiki/" +
+           urllib.parse.quote(final_title.replace(" ", "_")))
+    genre_raw = _extract_infobox_field(wt, ["Infobox film"], ["genre"])
+    genre_text = re.sub(
+        r"\[\[[^|\]]*\|([^\]]+)\]\]", r"\1",
+        re.sub(r"\[\[([^\]]+)\]\]", r"\1",
+               _strip_templates(genre_raw or "")))
+    genre = _map_genre(genre_text)
+    raw_cast = _extract_infobox_field(wt, ["Infobox film"],
+                                      ["starring"])
+    cast = _enrich_clean_names(raw_cast) if raw_cast else None
+    if cast and _is_bengali_original(entry):
+        bn_cast, bn_title = _enrich_bn_cast(final_title)
+        if bn_cast:
+            def fold(n):
+                return n.lower().replace("ı", "i")
+            merged = [n for n in bn_cast if _BN_RE.search(n)]
+            have = {fold(n) for n in merged}
+            for n in list(cast) + [n for n in bn_cast
+                                   if not _BN_RE.search(n)]:
+                if fold(n) not in have:
+                    merged.append(n)
+                    have.add(fold(n))
+            cast = merged[:6]
+            url += " + bn:" + bn_title
+    return {"cast": cast or None, "genre": genre, "url": url,
+            "note": "wikipedia"}
+
+
+def _enrich_imdb(entry):
+    """IMDb suggestion + Cinemeta lookup for one movie entry. tt-only
+    candidates (a person nm... match once put crew junk in cast);
+    role-words rejected in the suggestion stars fallback."""
+    name = entry.get("name") or ""
+    year = entry.get("year")
+    base, _quals = _enrich_split_parens(name)
+    q = base.strip().lower()
+    cands = []
+    if q:
+        url = ("https://v2.sg.media-imdb.com/suggestion/x/"
+               f"{urllib.parse.quote(q[0])}/{urllib.parse.quote(q)}.json")
+        d = _enrich_json(url)
+        cands = (d or {}).get("d", [])
+    time.sleep(0.15)
+    matches = []
+    for c in cands:
+        if not (c.get("id") or "").startswith("tt"):
+            continue
+        if _enrich_norm(c.get("l", "")) != _enrich_norm(base):
+            continue
+        qq = (c.get("q") or "").lower()
+        if any(w in qq for w in ("series", "episode", "game",
+                                 "podcast", "music video")):
+            continue
+        cy = c.get("y")
+        if year and cy and cy != int(year):
+            continue
+        matches.append(c)
+    if not matches:
+        return {"cast": None, "genre": None, "url": None,
+                "note": "no IMDb suggestion passing title+year gates"}
+    c = matches[0]
+    tt = c.get("id")
+    url = f"https://www.imdb.com/title/{tt}/" if tt else None
+    meta = None
+    if tt:
+        d = _enrich_json(
+            f"https://v3-cinemeta.strem.io/meta/movie/{tt}.json")
+        meta = (d or {}).get("meta")
+    if meta:
+        # Cinemeta must agree on name/year (wrong-id catch).
+        name_ok = _enrich_norm(meta.get("name", "")) == _enrich_norm(base)
+        myear = meta.get("year")
+        year_ok = (myear is None or year is None
+                   or int(myear) == int(year))
+        if name_ok and year_ok:
+            if (_is_bengali_original(entry)
+                    and entry.get("language") == "বাংলা"):
+                mc = meta.get("country") or ""
+                if "bangladesh" not in mc.lower():
+                    return {"cast": None, "genre": None, "url": url,
+                            "note": "IMDb/Cinemeta country mismatch "
+                                    f"({mc!r})"}
+            cast = list(meta["cast"])[:6] if meta.get("cast") else None
+            return {"cast": cast, "genre": _map_genre(meta.get("genre")),
+                    "url": url, "note": "imdb+cinemeta"}
+    if _is_bengali_original(entry) and entry.get("language") == "বাংলা":
+        return {"cast": None, "genre": None, "url": url,
+                "note": "IMDb match but no Cinemeta country to verify "
+                        "Bangladeshi identity"}
+    stars = c.get("s")
+    if stars:
+        role_junk = re.compile(
+            r"director|producer|writer|editor|music|camera|"
+            r"cinematograph|unit|assistant|stunt|choreograph|playback|"
+            r"lyric|screenplay", re.I)
+        names = [s.strip() for s in stars.split(",")
+                 if s.strip() and not role_junk.search(s)
+                 and not re.search(r"\b(19|20)\d{2}\b", s)]
+        if names:
+            return {"cast": names[:6], "genre": None, "url": url,
+                    "note": "imdb suggestion stars"}
+    return {"cast": None, "genre": None, "url": url,
+            "note": "IMDb match but no cast available"}
+
+
+def _enrich_lookup(entry):
+    """Verified cast/genre for one movie: Wikipedia first, IMDb
+    second. A source that verifies identity but lacks one field still
+    supplies the other; the second source fills whatever is missing."""
+    year = entry.get("year")
+    if not isinstance(year, int) or not (2000 <= year <= 2026):
+        # No trustworthy year = identity cannot be verified (a
+        # same-name film from another year would pass the title gate).
+        return {"cast": None, "genre": None, "source": "none",
+                "url": None}
+    w = _enrich_wiki(entry)
+    cast, genre = w["cast"], w["genre"]
+    source, url = "wikipedia", w["url"]
+    if not cast or not genre:
+        i = _enrich_imdb(entry)
+        if not cast and i["cast"]:
+            cast, source, url = i["cast"], "imdb", i["url"]
+        if not genre and i["genre"]:
+            genre = i["genre"]
+            if not cast:
+                source, url = "imdb", i["url"]
+    if cast:
+        # Defense in depth (both sources): a crew role word is never a
+        # hero's name — the 2026-12-11 Indrani/Baasha junk came in as
+        # ['Director'] / ['Second Unit or Assistant Director'].
+        role_junk = re.compile(
+            r"^(second unit|assistant|unit|executive|associate|co-)?"
+            r"\s*(director|producer|writer|editor|music|camera|"
+            r"cinematograph\w*|choreograph\w*|playback singer|lyricist|"
+            r"screenplay|stunt\w*)$", re.I)
+        cast = [n for n in cast if not role_junk.match(n.strip())]
+        if not cast:
+            cast = None
+    return {"cast": cast, "genre": genre, "source": source, "url": url}
+
+
+def _write_feed(root, feed):
+    """Write data/feed.json in the repo's current format (indent=1,
+    sort_keys, ensure_ascii=False, no trailing newline) so automated
+    diffs stay minimal."""
+    path = os.path.join(root, FEED_PATH)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(json.dumps(feed, ensure_ascii=False, indent=1,
+                           sort_keys=True))
+
+
+def _run_enrich(args, field):
+    """Shared cast-fill / genre-fill runner. field is 'cast' or
+    'genre'. Movies only, blank field only, newest first, capped."""
+    if requests is None:
+        log("ERROR: the 'requests' package is required "
+            "(pip install requests)")
+        return 2
+    feed, _ids, _titles = load_feed(args.root)
+    if field == "cast":
+        todo = [e for e in feed if e.get("kind") == "movie"
+                and not e.get("cast")]
+    else:
+        todo = [e for e in feed if e.get("kind") == "movie"
+                and not (e.get("genre") or "").strip()]
+    todo.sort(key=lambda e: (e.get("addedDate") or "",
+                             e.get("name") or ""), reverse=True)
+    # Rotating window: each 2-hourly run starts at a different offset
+    # so the whole backlog cycles — a fixed head of unverifiable
+    # titles can never block progress forever.
+    if len(todo) > ENRICH_MAX_ATTEMPTS:
+        slot = int(time.time() // 7200)
+        start = (slot * ENRICH_MAX_ATTEMPTS) % len(todo)
+        todo = todo[start:] + todo[:start]
+    log(f"Free AI {field}-fill — {len(todo)} movies with blank {field}; "
+        f"cap {ENRICH_MAX_FILLS} fills / {ENRICH_MAX_ATTEMPTS} attempts")
+    filled, attempts = [], 0
+    for e in todo:
+        if (len(filled) >= ENRICH_MAX_FILLS
+                or attempts >= ENRICH_MAX_ATTEMPTS):
+            break
+        attempts += 1
+        try:
+            r = _enrich_lookup(e)
+        except Exception as ex:  # noqa: BLE001 - never crash the run
+            log(f"  - {e.get('name')} ({e.get('year')}): ERROR {ex}")
+            continue
+        if field == "cast" and r["cast"]:
+            lead = r["cast"][0]
+            e["cast"] = [lead]
+            filled.append(e)
+            log(f"  + {e.get('name')} ({e.get('year')}): cast=[{lead}] "
+                f"via {r['source']}")
+        elif field == "genre" and r["genre"]:
+            e["genre"] = r["genre"]
+            filled.append(e)
+            log(f"  + {e.get('name')} ({e.get('year')}): "
+                f"genre={r['genre']} via {r['source']}")
+        else:
+            log(f"  - {e.get('name')} ({e.get('year')}): no verified "
+                f"{field} (stays blank)")
+    log(f"==== {field}-fill SUMMARY: {len(filled)} filled of "
+        f"{attempts} attempted ====")
+    if args.dry_run or not args.apply:
+        log("REPORT-ONLY — data/feed.json was NOT modified "
+            "(pass --apply to write; --dry-run always wins).")
+        return 0
+    if not filled:
+        log("Nothing filled — feed unchanged.")
+        return 0
+    _write_feed(args.root, feed)
+    log(f"Wrote {len(filled)} {field} fills to data/feed.json.")
+    return 0
+
+
+def run_cast_fill(args):
+    return _run_enrich(args, "cast")
+
+
+def run_genre_fill(args):
+    return _run_enrich(args, "genre")
+
+
 def main():
     ap = argparse.ArgumentParser(
         description="Free AI movie/natok/series hunt for সিনেমা ঝুলি")
@@ -2359,7 +2926,8 @@ def main():
     ap.add_argument("--limit-per-channel", type=int, default=9)
     ap.add_argument("--kind", choices=["movie", "natok", "series",
                                        "replace-dead", "livetv-detect",
-                                       "livetv-replace"],
+                                       "livetv-replace", "cast-fill",
+                                       "genre-fill"],
                     default="movie",
                     help="hunt full movies (default), full natoks, "
                          "or full series episodes; replace-dead audits "
@@ -2368,10 +2936,14 @@ def main():
                          "Live TV channels, never writes anything; "
                          "livetv-replace auto-replaces dead Live TV "
                          "stored IDs (same channel's verified /live top "
-                         "only, never removes a channel)")
+                         "only, never removes a channel); cast-fill / "
+                         "genre-fill fill blank movie cast (lead hero "
+                         "only) / genre from Wikipedia/IMDb, verified "
+                         "title+year gates, never overwrite")
     ap.add_argument("--apply", action="store_true",
-                    help="replace-dead / livetv-replace only: actually "
-                         "write. Without this the mode is report-only. "
+                    help="replace-dead / livetv-replace / cast-fill / "
+                         "genre-fill only: actually write. Without "
+                         "this the mode is report-only. "
                          "--dry-run always wins over --apply.")
     ap.add_argument("--report-out", default="",
                     help="livetv-detect / livetv-replace only: write the "
@@ -2385,6 +2957,10 @@ def main():
         return run_livetv_detect(args)
     if args.kind == "livetv-replace":
         return run_livetv_replace(args)
+    if args.kind == "cast-fill":
+        return run_cast_fill(args)
+    if args.kind == "genre-fill":
+        return run_genre_fill(args)
 
     if requests is None:
         log("ERROR: the 'requests' package is required (pip install requests)")
