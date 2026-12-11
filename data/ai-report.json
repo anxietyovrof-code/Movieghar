@@ -17,7 +17,7 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 0.0,
+   "ageHours": 0.4,
    "entries": 3325,
    "present": true
   },
@@ -48,7 +48,7 @@
   "verdict": "ok"
  },
  "moviesTotal": 1646,
- "moviesWithCast": 893,
+ "moviesWithCast": 895,
  "moviesWithGenre": 1591,
  "newestTitles": [
   {
