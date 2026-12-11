@@ -1,14 +1,14 @@
 {
  "addedLast7Days": {
-  "movie": 1262,
-  "natok": 1390,
-  "series": 282
+  "movie": 1265,
+  "natok": 1419,
+  "series": 285
  },
- "addedLast7DaysTotal": 2934,
+ "addedLast7DaysTotal": 2969,
  "byKind": {
-  "movie": 1656,
-  "natok": 1390,
-  "series": 289
+  "movie": 1659,
+  "natok": 1419,
+  "series": 292
  },
  "duplicateIds": 0,
  "duplicateTitleYearProvider": 5,
@@ -17,22 +17,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 0.9,
-   "entries": 3325,
+   "ageHours": 0.0,
+   "entries": 3370,
    "present": true
   },
   "checkedDate": "2026-12-11",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 3335,
+  "feedEntries": 3370,
   "hosts": [
    {
-    "feedEntries": 3367,
+    "feedEntries": 3370,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 3367,
+    "feedEntries": 3370,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -47,9 +47,9 @@
   "swVersion": 230,
   "verdict": "ok"
  },
- "moviesTotal": 1656,
- "moviesWithCast": 921,
- "moviesWithGenre": 1601,
+ "moviesTotal": 1659,
+ "moviesWithCast": 924,
+ "moviesWithGenre": 1604,
  "newestTitles": [
   {
    "addedDate": "2026-12-11",
@@ -98,6 +98,11 @@
   },
   {
    "addedDate": "2026-12-11",
+   "kind": "natok",
+   "name": "Vul Korey Mistake (ভুল করে মিসটেক)"
+  },
+  {
+   "addedDate": "2026-12-11",
    "kind": "movie",
    "name": "Vivekanandan Viralanu"
   },
@@ -123,8 +128,18 @@
   },
   {
    "addedDate": "2026-12-11",
+   "kind": "natok",
+   "name": "Vanishing Man Returns (ভ্যানিশিং ম্যান রিটার্নস)"
+  },
+  {
+   "addedDate": "2026-12-11",
    "kind": "movie",
    "name": "Uru The Trap"
+  },
+  {
+   "addedDate": "2026-12-11",
+   "kind": "natok",
+   "name": "Uposhongshar (উপসংসার)"
   },
   {
    "addedDate": "2026-12-11",
@@ -135,23 +150,8 @@
    "addedDate": "2026-12-11",
    "kind": "natok",
    "name": "Tumi Ami O Se"
-  },
-  {
-   "addedDate": "2026-12-11",
-   "kind": "movie",
-   "name": "Tum Bin 2"
-  },
-  {
-   "addedDate": "2026-12-11",
-   "kind": "movie",
-   "name": "Truman"
-  },
-  {
-   "addedDate": "2026-12-11",
-   "kind": "series",
-   "name": "Tikka Returns (টিক্কা রিটার্নস)"
   }
  ],
- "totalTitles": 3335,
+ "totalTitles": 3370,
  "windowDays": 7
 }
