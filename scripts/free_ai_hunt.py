@@ -112,6 +112,7 @@ except ImportError:  # pragma: no cover
 
 FEED_PATH = os.path.join("data", "feed.json")
 FEED_BACKUP_PATH = os.path.join("data", "feed-backup.json")
+FEED_BACKUP_META_PATH = os.path.join("data", "feed-backup.meta.json")
 UA = {"User-Agent": "CinemaJhuliFreeHunt/1.0 (github.com/anxietyovrof-code/Movieghar)"}
 
 # ---------------------------------------------------------------- channels
@@ -3179,6 +3180,125 @@ def run_dup_check(args):
     return 0
 
 
+# ------------------------------------------------------------- feed backup
+# --kind backup, added 2026-12-11 (hardening item 2). Copies the
+# current feed to data/feed-backup.json ONLY when it passes strict
+# sanity checks, giving the repo a known-good restore point. A tiny
+# sidecar metadata file records when the backup was made (checkout
+# mtimes are useless for age), its count and SHA-256. Refresh only
+# when missing/invalid, at least ~24h old, or the feed changed
+# materially (count moved by >=1% / >=10), so normal 2-hourly hunts
+# do not force a 4MB backup commit every run. REPORT-ONLY by
+# default; --apply writes, --dry-run wins. Never touches feed.json.
+
+BACKUP_MAX_AGE_S = 24 * 3600
+
+
+def _strict_feed_problems(feed):
+    problems = []
+    try:
+        _validate_feed_candidate(feed, feed)
+    except FeedGuardError as e:
+        problems.append(str(e))
+    dupes = {vid: n for vid, n in _feed_id_counts(feed).items() if n > 1}
+    if dupes:
+        problems.append(f"duplicate top-level YouTube IDs: {sorted(dupes)}")
+    return problems
+
+
+def run_backup(args):
+    feed, _ids, _titles = load_feed(args.root)
+    problems = _strict_feed_problems(feed)
+    feed_path = os.path.join(args.root, FEED_PATH)
+    backup_path = os.path.join(args.root, FEED_BACKUP_PATH)
+    meta_path = os.path.join(args.root, FEED_BACKUP_META_PATH)
+    with open(feed_path, "rb") as f:
+        feed_raw = f.read()
+    feed_sha = hashlib.sha256(feed_raw).hexdigest()
+    now = datetime.now(timezone.utc)
+    meta = None
+    if os.path.exists(meta_path):
+        try:
+            with open(meta_path, encoding="utf-8") as f:
+                meta = json.load(f)
+            if not isinstance(meta, dict):
+                meta = None
+        except (OSError, ValueError):
+            meta = None
+    backup_feed = None
+    backup_problem = None
+    if os.path.exists(backup_path):
+        try:
+            backup_feed, _raw = _read_feed_file(backup_path)
+            probs = _strict_feed_problems(backup_feed)
+            if probs:
+                backup_problem = "; ".join(probs)
+        except FeedGuardError as e:
+            backup_problem = str(e)
+    if problems:
+        log("ERROR: BACKUP REFUSED — current feed failed sanity: "
+            + "; ".join(problems))
+        return 2
+    if backup_feed is not None and not backup_problem:
+        drop = len(backup_feed) - len(feed)
+        allowed = max(1, min(20, math.ceil(len(backup_feed) * 0.02)))
+        if drop > allowed:
+            log(f"ERROR: BACKUP REFUSED — feed has {len(feed)} entries, "
+                f"backup has {len(backup_feed)}; refusing to overwrite a "
+                "known-good backup with a much smaller feed.")
+            return 2
+    reasons = []
+    if backup_feed is None:
+        reasons.append("backup missing")
+    elif backup_problem:
+        reasons.append(f"backup invalid ({backup_problem})")
+    age_s = None
+    if meta and meta.get("generatedAt"):
+        try:
+            made = datetime.fromisoformat(
+                str(meta["generatedAt"]).replace("Z", "+00:00"))
+            if made.tzinfo is None:
+                made = made.replace(tzinfo=timezone.utc)
+            age_s = (now - made).total_seconds()
+        except ValueError:
+            age_s = None
+    if backup_feed is not None and not backup_problem:
+        if age_s is None:
+            reasons.append("backup age unknown")
+        elif age_s >= BACKUP_MAX_AGE_S:
+            reasons.append(f"backup is {age_s / 3600:.1f}h old")
+        material = max(10, math.ceil(len(backup_feed) * 0.01))
+        if abs(len(feed) - len(backup_feed)) >= material:
+            reasons.append(
+                f"material count change {len(backup_feed)} -> {len(feed)}")
+        if meta and meta.get("sha256") == feed_sha and not reasons:
+            reasons = []
+    action = "UPDATE" if reasons else "SKIP"
+    log(f"Free AI backup — feed {len(feed)} entries, sha256 {feed_sha[:12]}; "
+        f"{action}" + (f" ({'; '.join(reasons)})" if reasons else
+                       " (backup fresh and feed not materially changed)"))
+    if args.dry_run or not args.apply:
+        log("REPORT-ONLY — data/feed-backup.json was NOT written "
+            "(pass --apply to write; --dry-run always wins).")
+        return 0
+    if not reasons:
+        return 0
+    # Exact byte copy of the validated feed, atomically; metadata second
+    # so a crash between writes simply retries on the next run.
+    _atomic_write_text(backup_path, feed_raw.decode("utf-8"))
+    new_meta = {
+        "generatedAt": now.isoformat().replace("+00:00", "Z"),
+        "entries": len(feed),
+        "sha256": feed_sha,
+        "source": FEED_PATH,
+    }
+    _atomic_write_text(meta_path, json.dumps(
+        new_meta, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
+    log(f"Wrote {FEED_BACKUP_PATH} ({len(feed)} entries) + "
+        f"{FEED_BACKUP_META_PATH}.")
+    return 0
+
+
 # ---------------------------------------------------------- weekly report
 # --kind weekly-report, added 2026-12-11 (complete-AI build item 6).
 # Summarizes the last 7 days into a tiny data/ai-report.json: counts
@@ -3259,7 +3379,8 @@ def _main():
                                        "replace-dead", "livetv-detect",
                                        "livetv-replace", "cast-fill",
                                        "genre-fill", "poster-upgrade",
-                                       "dup-check", "weekly-report"],
+                                       "dup-check", "weekly-report",
+                                       "backup"],
                     default="movie",
                     help="hunt full movies (default), full natoks, "
                          "or full series episodes; replace-dead audits "
@@ -3299,6 +3420,8 @@ def _main():
         return run_dup_check(args)
     if args.kind == "weekly-report":
         return run_weekly_report(args)
+    if args.kind == "backup":
+        return run_backup(args)
 
     if requests is None:
         log("ERROR: the 'requests' package is required (pip install requests)")
