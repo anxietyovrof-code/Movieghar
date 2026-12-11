@@ -889,10 +889,51 @@ def wiki_lookup(title):
 
 
 # ---------------------------------------------------------------- Gemini
+# Circuit breaker: auth/quota failure disables Gemini for the rest of
+# this process; repeated transient failures do the same after 3. The
+# hunt then uses deterministic gates + Wikipedia/release_year and
+# skips unverifiable titles — it never writes unverified content.
+_GEMINI_STATE = {"disabled": None, "failures": 0}
+
+
+def _gemini_disable(reason):
+    if not _GEMINI_STATE["disabled"]:
+        _GEMINI_STATE["disabled"] = reason
+        log(f"  [gemini] DISABLED for this run ({reason}); "
+            "deterministic/Wikipedia fallback continues")
+
+
+def _gemini_failure(reason, permanent=False):
+    _GEMINI_STATE["failures"] += 1
+    if permanent or _GEMINI_STATE["failures"] >= 3:
+        _gemini_disable(reason)
+
+
+def _normalize_gemini_judge(data):
+    if not isinstance(data, dict) or not isinstance(
+            data.get("full_movie"), bool):
+        return None
+    year = data.get("original_year")
+    if isinstance(year, bool) or not isinstance(year, int):
+        year = None
+    dubbed = data.get("dubbed_language")
+    if dubbed not in ("hindi", "bengali", "urdu", None):
+        dubbed = None
+    return {
+        "full_movie": data["full_movie"],
+        "original_year": year,
+        "genre": _text(data.get("genre")),
+        "clean_title": _text(data.get("clean_title")),
+        "dubbed_language": dubbed,
+        "a_rated": data.get("a_rated") is True,
+        "is_telefilm": data.get("is_telefilm") is True,
+    }
+
+
 def gemini_judge(api_key, title, channel_label, description):
     """Ask Gemini to judge one candidate. Returns a dict or None on any
     failure (the caller then falls back to rule-based checks)."""
-    if requests is None or not api_key:
+    if requests is None or not api_key or _GEMINI_STATE["disabled"]:
         return None
     prompt = (
         "You check a YouTube upload for a movie site. Reply with JSON only, "
@@ -919,22 +960,36 @@ def gemini_judge(api_key, title, channel_label, description):
         url = ("https://generativelanguage.googleapis.com/v1beta/models/"
                f"{model}:generateContent")
         try:
-            r = requests.post(url, headers=headers, json=body, timeout=60)
+            r = requests.post(url, headers=headers, json=body, timeout=30)
         except Exception as e:  # noqa: BLE001
             log(f"  [gemini] {model} request failed: {e}")
+            _gemini_failure(f"request failure: {e}")
+            if _GEMINI_STATE["disabled"]:
+                return None
             continue
         if r.status_code != 200:
             log(f"  [gemini] {model} HTTP {r.status_code}")
+            _gemini_failure(
+                f"HTTP {r.status_code}",
+                permanent=r.status_code in (401, 403, 429))
+            if _GEMINI_STATE["disabled"]:
+                return None
             continue
         try:
             text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
             text = re.sub(r"^```(?:json)?", "", text.strip())
             text = re.sub(r"```$", "", text.strip())
-            data = json.loads(text)
-            if isinstance(data, dict) and "full_movie" in data:
+            data = _normalize_gemini_judge(json.loads(text))
+            if data is not None:
+                _GEMINI_STATE["failures"] = 0
                 return data
-        except (ValueError, KeyError, IndexError, TypeError) as e:
+            raise ValueError("judge JSON failed type validation")
+        except (ValueError, KeyError, IndexError, TypeError,
+                AttributeError) as e:
             log(f"  [gemini] {model} bad reply: {e}")
+            _gemini_failure(f"bad reply: {e}")
+            if _GEMINI_STATE["disabled"]:
+                return None
             continue
     return None
 
@@ -1164,9 +1219,9 @@ def verify_and_build(vid, title, ch, meta, existing_ids, existing_titles,
         if judge.get("full_movie") is False:
             return None, "Gemini: not a full movie"
         y = judge.get("original_year")
-        if isinstance(y, int) and MIN_YEAR <= y <= 2026:
+        if isinstance(y, int) and not isinstance(y, bool) and MIN_YEAR <= y <= 2026:
             year, year_src = y, "gemini"
-        g = (judge.get("genre") or "").strip()
+        g = _text(judge.get("genre"))
         if g:
             genre = g
         dl = judge.get("dubbed_language")
@@ -1180,7 +1235,7 @@ def verify_and_build(vid, title, ch, meta, existing_ids, existing_titles,
             a_rated = True
         if judge.get("is_telefilm") is True:
             is_telefilm = True
-        ct = (judge.get("clean_title") or "").strip()
+        ct = _text(judge.get("clean_title"))
         if ct:
             name = ct
     if year is None:
