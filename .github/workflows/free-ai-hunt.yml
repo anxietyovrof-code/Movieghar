@@ -78,8 +78,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python3 scripts/free_ai_hunt.py --kind series
 
-      - name: Run the free AI dead-VOD check (report-only)
-        run: python3 scripts/free_ai_hunt.py --kind replace-dead
+      - name: Run the free AI dead-VOD replacement (auto-apply)
+        run: python3 scripts/free_ai_hunt.py --kind replace-dead --apply
         - name: Run the free AI Live TV dead check (detect-only)
           run: python3 scripts/free_ai_hunt.py --kind livetv-detect
           
