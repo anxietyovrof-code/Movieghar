@@ -342,6 +342,11 @@ NATOK_CHANNELS = [
     {"key": "cinemawala", "label": "CINEMAWALA",
      "url": "https://www.youtube.com/channel/UCzUpRdOwrILcg6c6dKxPr0g/videos",
      "expect": "CINEMAWALA"},
+    # Club 11 Entertainment — verified 2026-12-11 by channel ID from its
+    # own videos (yt-dlp channel_id + oEmbed author), user-approved.
+    {"key": "club-11-entertainment", "label": "Club 11 Entertainment",
+     "url": "https://www.youtube.com/channel/UC9jsDC5iXnPBrRXAIGmbIQQ/videos",
+     "expect": "Club 11 Entertainment"},
 ]
 
 # Extra reject words for natoks, on top of SKIP_WORDS (which already covers
