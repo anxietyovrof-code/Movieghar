@@ -37,7 +37,7 @@ default), full natoks (--kind natok), or full series episodes
 Usage:
     python3 scripts/free_ai_hunt.py [--root DIR] [--dry-run]
                                    [--limit-per-channel N]
-                                   [--kind {movie,natok,series,replace-dead,livetv-detect}]
+                                   [--kind {movie,natok,series,replace-dead,livetv-detect,livetv-replace}]
                                    [--apply] [--report-out PATH]
 - Replace-dead (--kind replace-dead, movies only): BACKUP for the 15-minute
   Live TV sweep, for when Muse tokens run out. Full oEmbed audit of every
@@ -61,6 +61,20 @@ Usage:
   stays the only applier of Live TV changes. Report goes to stdout as
   JSON, or to --report-out (never committed — the workflow must upload it
   as an artifact, not git-add it).
+- Live TV replace (--kind livetv-replace): AUTO-REPLACEMENT for dead
+  stored Live TV IDs, USER-APPROVED 2026-12-11 after an explicit warning
+  that the detector can be wrong (it flagged 6 LIVE channels as
+  suspect-dead on 2026-12-11 morning). Deliberately conservative: a
+  suspect-dead stored ID is replaced ONLY by the SAME channel's own
+  current /live top, verified on its watch page (isLiveContent true,
+  channelId == liveChannel, oEmbed 200, started >= 30 min ago, topic
+  gate: no bulletin/lesson/premiere/clip markers, and either a LIVE
+  marker in the title or an unbroken run of >= 24h). A channel is NEVER
+  removed; a suspect with no verified replacement is KEPT and reported.
+  REPORT-ONLY by default: nothing is written unless --apply is passed
+  (and --dry-run always wins over --apply). Writes ONLY js/app.js (that
+  one entry's youtubeId) + sw.js (cache version +1, read at runtime).
+  Never touches data/feed.json or player code.
 """
 
 import argparse
@@ -1843,21 +1857,40 @@ def live_top_id(live_channel_id):
     return None
 
 
+def watch_page_full(vid):
+    """(is_live, end_ts, title, channel_id, start) from a watch page.
+    start is a timezone-aware datetime or None. All None when the page
+    is unreadable (consent gate / bot-check — UNKNOWN, never evidence
+    of anything)."""
+    r = http_get(f"https://www.youtube.com/watch?v={vid}", timeout=30)
+    if r is None or r.status_code != 200:
+        return None, None, None, None, None
+    html = r.text
+    m = re.search(r'"isLiveContent":(true|false)', html)
+    e = re.search(r'"endTimestamp":"([^"]+)"', html)
+    t = re.search(r"<title>(.*?)</title>", html, re.S)
+    c = re.search(r'"channelId":"(UC[^"]+)"', html)
+    s = re.search(r'"startTimestamp":"([^"]+)"', html)
+    start = None
+    if s:
+        try:
+            start = datetime.fromisoformat(s.group(1).replace("Z", "+00:00"))
+        except ValueError:
+            start = None
+    return ((m.group(1) == "true") if m else None,
+            e.group(1) if e else None,
+            t.group(1).strip()[:90] if t else None,
+            c.group(1) if c else None,
+            start)
+
+
 def watch_page_status(vid):
     """(is_live_content, end_timestamp, title) from a watch page, or
     (None, None, None) when the page is unreadable (consent gate /
     bot-check — the sweep records the same extractor noise; an
     unreadable page is UNKNOWN, never evidence of death)."""
-    r = http_get(f"https://www.youtube.com/watch?v={vid}", timeout=30)
-    if r is None or r.status_code != 200:
-        return None, None, None
-    html = r.text
-    m = re.search(r'"isLiveContent":(true|false)', html)
-    e = re.search(r'"endTimestamp":"([^"]+)"', html)
-    t = re.search(r"<title>(.*?)</title>", html, re.S)
-    return ((m.group(1) == "true") if m else None,
-            e.group(1) if e else None,
-            t.group(1).strip()[:90] if t else None)
+    is_live, end_ts, title, _cid, _start = watch_page_full(vid)
+    return is_live, end_ts, title
 
 
 def verdict_stored_id(vid):
@@ -2001,6 +2034,291 @@ def run_livetv_detect(args):
     return 0
 
 
+# ---------------------------------------------------------------- livetv-replace
+# Auto-replacement for dead Live TV stored IDs. USER-APPROVED 2026-12-11
+# after an explicit warning that the detector can be wrong (it flagged 6
+# LIVE channels as suspect-dead on 2026-12-11 morning). The gates below
+# are therefore deliberately conservative: when in doubt, the stored ID
+# is KEPT and reported. A channel is NEVER removed, and a replacement
+# comes ONLY from the SAME channel's own current /live top, verified on
+# its watch page. REPORT-ONLY by default; --apply writes js/app.js
+# (that one entry only) + sw.js (version +1). --dry-run always wins
+# over --apply. Never touches data/feed.json or player code.
+
+# Titles that prove a /live top is a one-off video, not the channel's
+# continuous live: a lesson, a bulletin, a premiere/trailer/promo, a
+# clip, an episode of something else. Short markers use word matching
+# ("song" must NOT false-positive "Kids Songs"); multi-word markers
+# use substring matching.
+_LIVETV_TOPIC_BLOCK_SUBSTR = (
+    "khan sir", "bulletin", "premier", "trailer", "promo", "teaser",
+    "highlight", "best of", "episode", "পর্ব", "natok", "নাটক",
+    "lecture", "mock test", "tutorial", "unboxing", "review",
+    "live class", "music video", "lyrical", "audio song",
+    "official video", "full movie", "web series", "documentary",
+    "vlog", "prank", "gameplay", "shorts", "reels",
+)
+_LIVETV_TOPIC_BLOCK_WORDS = ("clip", "scene", "song", "drama", "comedy")
+
+
+def _candidate_topic_ok(title, start):
+    """(ok, reason): does a /live-top title look like the channel's own
+    continuous live? Hard-reject one-off topics (above). Then require
+    EITHER a live marker in the title ('live' / 'লাইভ') OR an unbroken
+    run of >= 24h (a 24/7 loop started days ago). A bulletin that just
+    started, a Khan Sir lesson, a premiere — none of those pass."""
+    t = (title or "").lower()
+    if any(b in t for b in _LIVETV_TOPIC_BLOCK_SUBSTR):
+        return False, "topic marker in title"
+    words = set(re.findall(r"[a-z0-9]+", t))
+    if words & set(_LIVETV_TOPIC_BLOCK_WORDS):
+        return False, "topic word in title"
+    if "live" in t or "লাইভ" in t:
+        return True, "title carries LIVE"
+    if start is not None:
+        age_h = (datetime.now(timezone.utc) - start).total_seconds() / 3600
+        if age_h >= 24:
+            return True, f"unbroken run {age_h:.0f}h"
+        return False, f"started only {age_h:.1f}h ago, no LIVE marker"
+    return False, "no LIVE marker and no start time"
+
+
+def verify_livetv_candidate(candidate, live_channel, stored_ids):
+    """(ok, evidence) for a /live-top candidate. EVERY check must pass:
+    - not any other channel's stored ID
+    - watch page: isLiveContent true, channelId == liveChannel
+    - oEmbed 200 (embeddable, exists)
+    - started >= 30 min ago when a start time is known (a premiere
+      that literally just flipped live is not a proven 24/7 run)
+    - topic gate (above). Anything failing -> keep the stored ID."""
+    if not candidate:
+        return False, {"reason": "no /live top"}
+    if candidate in stored_ids:
+        return False, {"reason": "candidate is another channel's stored ID"}
+    is_live, _end, title, cid, start = watch_page_full(candidate)
+    if is_live is not True:
+        return False, {"reason": "watch page isLiveContent not true",
+                       "isLiveContent": is_live, "title": title}
+    if cid is None:
+        return False, {"reason": "watch page channelId unreadable",
+                       "title": title}
+    if live_channel and cid != live_channel:
+        return False, {"reason": "candidate belongs to another channel",
+                       "channelId": cid, "expected": live_channel,
+                       "title": title}
+    status, author = oembed_author(candidate)
+    if status != 200:
+        return False, {"reason": f"oEmbed {status}", "title": title}
+    if start is not None:
+        age_min = (datetime.now(timezone.utc) - start).total_seconds() / 60
+        if age_min < 30:
+            return False, {"reason": f"started only {age_min:.0f}m ago",
+                           "title": title}
+    ok, why = _candidate_topic_ok(title, start)
+    if not ok:
+        return False, {"reason": f"topic gate: {why}", "title": title}
+    return True, {"title": title, "channelId": cid,
+                  "oembed_author": author,
+                  "started": start.isoformat() if start else None,
+                  "topic": why}
+
+
+def _replace_stored_id(app_src, name, old_id, new_id):
+    """Replace youtubeId inside ONE entry (matched by exact name) of the
+    LIVE_CHANNELS block. Returns (new_src, changed) — changed False when
+    the entry is missing, ambiguous, or does not hold old_id. Never
+    touches any other entry."""
+    m = re.search(r"(const LIVE_CHANNELS = \[.*?\n\];)", app_src, re.S)
+    if not m:
+        return app_src, False
+    text = m.group(1)
+    pat = re.compile(r"\{[^{}]*name:\s*'" + re.escape(name) + r"'[^{}]*\}",
+                     re.S)
+    hits = pat.findall(text)
+    if len(hits) != 1:
+        return app_src, False
+    entry = hits[0]
+    if f"youtubeId: '{old_id}'" not in entry:
+        return app_src, False
+    new_entry = entry.replace(f"youtubeId: '{old_id}'",
+                              f"youtubeId: '{new_id}'", 1)
+    if new_entry == entry:
+        return app_src, False
+    new_text = text.replace(entry, new_entry, 1)
+    return (app_src[:m.start(1)] + new_text + app_src[m.end(1):], True)
+
+
+def _insert_replace_comment(src, name, old_id, new_id, title):
+    """Insert a short audit comment above the entry's line. Returns new
+    src unchanged when the entry is not on a single line."""
+    lines = src.split("\n")
+    for i, line in enumerate(lines):
+        if f"name: '{name}'" in line and "youtubeId:" in line:
+            comment = (f"  // livetv-replace (free AI, {today_dhaka()}): "
+                       f"old {old_id} ended; new {new_id} verified live: "
+                       f"isLiveContent, channelId match, {title[:60]!r}.")
+            lines.insert(i, comment)
+            return "\n".join(lines)
+    return src
+
+
+def _bump_sw_version(root):
+    """Bump cinemaghar-vNNN by one in sw.js (version read at runtime).
+    Returns (old, new) or (None, None) when the version line is missing."""
+    path = os.path.join(root, "sw.js")
+    try:
+        with open(path, encoding="utf-8") as f:
+            src = f.read()
+    except OSError as e:
+        log(f"ERROR: cannot read {path}: {e}")
+        return None, None
+    m = re.search(r"const CACHE = 'cinemaghar-v(\d+)';", src)
+    if not m:
+        log("ERROR: CACHE version line not found in sw.js")
+        return None, None
+    old, new = int(m.group(1)), int(m.group(1)) + 1
+    src = src.replace(m.group(0), f"const CACHE = 'cinemaghar-v{new}';", 1)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(src)
+    return old, new
+
+
+def run_livetv_replace(args):
+    """Auto-replacement for dead Live TV stored IDs. Report-only unless
+    --apply (and --dry-run always wins). Writes ONLY js/app.js (one
+    entry per replacement) + sw.js (version +1). NEVER removes a
+    channel: a suspect-dead stored ID with no verified replacement is
+    KEPT and reported."""
+    if requests is None:
+        log("ERROR: the 'requests' package is required (pip install requests)")
+        return 2
+    if not find_ytdlp():
+        log("ERROR: yt-dlp is required (pip install yt-dlp)")
+        return 2
+    channels = parse_live_channels(args.root)
+    if channels is None:
+        return 2
+    applying = bool(args.apply) and not args.dry_run
+    log(f"Free AI livetv-replace — {'APPLY' if applying else 'REPORT-ONLY'} "
+        f"({len(channels)} channels; a channel is NEVER removed)")
+    stored_ids = {c["youtubeId"] for c in channels if c.get("youtubeId")}
+    report = {"checked": len(channels), "alive": [], "suspect_dead": [],
+              "unknown": [], "replaced": [], "kept": [], "skipped": []}
+    replacements = []
+    for c in channels:
+        name, vid, lc = c["name"], c["youtubeId"], c["liveChannel"]
+        if not vid:
+            # Channel-embed only: the player follows /live itself —
+            # nothing to replace, ever.
+            report["skipped"].append(
+                {"channel": name, "reason": "channel-embed only"})
+            log(f"  {name}: channel-embed only -> skip")
+            continue
+        verdict, ev = verdict_stored_id(vid)
+        log(f"  {name}: stored {vid} -> {verdict}")
+        if verdict == "alive":
+            report["alive"].append(name)
+            continue
+        if verdict == "unknown":
+            report["unknown"].append(
+                {"channel": name, "stored": vid, "evidence": ev})
+            report["kept"].append(
+                {"channel": name, "stored": vid,
+                 "reason": "stored ID status UNKNOWN — kept"})
+            continue
+        # suspect-dead: replacement ONLY from the SAME channel's /live top
+        report["suspect_dead"].append(
+            {"channel": name, "stored": vid, "evidence": ev})
+        top = live_top_id(lc) if lc else None
+        if not top:
+            report["kept"].append(
+                {"channel": name, "stored": vid,
+                 "reason": "no /live top right now — kept"})
+            log(f"    no /live top -> keep {vid}")
+            continue
+        if top == vid:
+            report["kept"].append(
+                {"channel": name, "stored": vid,
+                 "reason": "/live top is the stored ID itself — kept"})
+            continue
+        ok, cev = verify_livetv_candidate(top, lc, stored_ids)
+        if not ok:
+            report["kept"].append(
+                {"channel": name, "stored": vid, "candidate": top,
+                 "reason": cev.get("reason"), "evidence": cev})
+            log(f"    candidate {top} rejected: {cev.get('reason')} -> keep")
+            continue
+        replacements.append({"channel": name, "stored": vid,
+                             "candidate": top, "evidence": cev})
+        report["replaced"].append(
+            {"channel": name, "stored": vid, "candidate": top,
+             "evidence": cev})
+        log(f"    REPLACE {name}: {vid} -> {top} ({cev.get('title')})")
+
+    log("\n==== LIVETV-REPLACE REPORT (JSON) ====")
+    log(json.dumps(report, ensure_ascii=False, indent=1))
+    if args.report_out:
+        with open(args.report_out, "w", encoding="utf-8") as f:
+            f.write(json.dumps(report, ensure_ascii=False, indent=1) + "\n")
+        log(f"Report written to {args.report_out} (do NOT commit it — "
+            f"upload as a workflow artifact, never git-add).")
+    if not applying:
+        log("REPORT-ONLY — js/app.js and sw.js were NOT modified.")
+        return 0
+    if not replacements:
+        log("Nothing verified for replacement — js/app.js and sw.js "
+            "unchanged.")
+        return 0
+    # --- apply: one entry per replacement, then sw.js +1
+    app_path = os.path.join(args.root, "js", "app.js")
+    try:
+        with open(app_path, encoding="utf-8") as f:
+            src = f.read()
+    except OSError as e:
+        log(f"ERROR: cannot read {app_path}: {e}")
+        return 2
+    applied = []
+    for r in replacements:
+        new_src, changed = _replace_stored_id(
+            src, r["channel"], r["stored"], r["candidate"])
+        if not changed:
+            log(f"  WARNING: could not apply {r['channel']} "
+                f"{r['stored']} -> {r['candidate']} in js/app.js — skipped")
+            continue
+        src = _insert_replace_comment(
+            new_src, r["channel"], r["stored"], r["candidate"],
+            r["evidence"].get("title") or "")
+        applied.append(r)
+        log(f"  APPLIED {r['channel']}: {r['stored']} -> {r['candidate']}")
+    if not applied:
+        log("No replacement could be applied — files unchanged.")
+        return 0
+    with open(app_path, "w", encoding="utf-8") as f:
+        f.write(src)
+    old_v, new_v = _bump_sw_version(args.root)
+    if old_v is None:
+        log("WARNING: js/app.js was written but sw.js could not be bumped")
+    else:
+        log(f"sw.js cache version v{old_v} -> v{new_v}")
+    # --- verify the write by re-parsing
+    after = parse_live_channels(args.root)
+    if after is None:
+        log("ERROR: js/app.js no longer parses after the write")
+        return 2
+    after_map = {c["name"]: c["youtubeId"] for c in after}
+    bad = [r for r in applied
+           if after_map.get(r["channel"]) != r["candidate"]]
+    if bad:
+        log(f"ERROR: verification failed for {[b['channel'] for b in bad]}")
+        return 2
+    if len(after) != len(channels):
+        log("ERROR: channel count changed after the write")
+        return 2
+    log(f"Wrote {len(applied)} replacement(s) to js/app.js "
+        f"(channel count unchanged at {len(after)}).")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(
         description="Free AI movie/natok/series hunt for সিনেমা ঝুলি")
@@ -2009,26 +2327,33 @@ def main():
                     help="check everything but do not write data/feed.json")
     ap.add_argument("--limit-per-channel", type=int, default=9)
     ap.add_argument("--kind", choices=["movie", "natok", "series",
-                                       "replace-dead", "livetv-detect"],
+                                       "replace-dead", "livetv-detect",
+                                       "livetv-replace"],
                     default="movie",
                     help="hunt full movies (default), full natoks, "
                          "or full series episodes; replace-dead audits "
                          "movies and replaces confirmed-dead ones; "
                          "livetv-detect only reports suspected-dead "
-                         "Live TV channels, never writes anything")
+                         "Live TV channels, never writes anything; "
+                         "livetv-replace auto-replaces dead Live TV "
+                         "stored IDs (same channel's verified /live top "
+                         "only, never removes a channel)")
     ap.add_argument("--apply", action="store_true",
-                    help="replace-dead only: actually write data/feed.json. "
-                         "Without this the mode is report-only. --dry-run "
-                         "always wins over --apply.")
+                    help="replace-dead / livetv-replace only: actually "
+                         "write. Without this the mode is report-only. "
+                         "--dry-run always wins over --apply.")
     ap.add_argument("--report-out", default="",
-                    help="livetv-detect only: write the JSON report to this "
-                         "file instead of printing it to stdout")
+                    help="livetv-detect / livetv-replace only: write the "
+                         "JSON report to this file instead of printing it "
+                         "to stdout")
     args = ap.parse_args()
 
     if args.kind == "replace-dead":
         return run_replace_dead(args)
     if args.kind == "livetv-detect":
         return run_livetv_detect(args)
+    if args.kind == "livetv-replace":
+        return run_livetv_replace(args)
 
     if requests is None:
         log("ERROR: the 'requests' package is required (pip install requests)")
