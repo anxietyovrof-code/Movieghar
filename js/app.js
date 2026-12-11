@@ -1444,7 +1444,13 @@ const LIVE_CHANNELS = [
   // and no verified 24/7 sports replacement found (PTV Sports, A Sports,
   // Geo Super, Red Bull TV all have no YouTube live right now). Re-add
   // automatically when a 24/7 live appears.
-  { name: 'Gaan Bangla TV', nameBn: 'গান বাংলা টিভি', cat: 'music', youtubeId: '_YoxPipzNkc', liveChannel: 'UCQE1lrNtxcz0Na4F0afHrPw' },
+  // v221: ID removed 2026-12-11 08:30 sweep — stored _YoxPipzNkc is an
+  // upcoming stream ("will begin in a few moments", live offline since
+  // ~2026-12-10 11:19); /live resolves to the same upcoming ID, no live
+  // right now. /live-top candidates were NOT Gaan Bangla (aG4w38fOpc4 =
+  // "Nightfall Drama" storytime video, isLiveContent:false). Channel-embed
+  // so the player follows the next live automatically when it starts.
+  { name: 'Gaan Bangla TV', nameBn: 'গান বাংলা টিভি', cat: 'music', liveChannel: 'UCQE1lrNtxcz0Na4F0afHrPw' },
   // v39: +3 Bengali news channels Bangladeshi audiences watch (verified
   // 2026-12-05 00:19 sweep: oEmbed official author + isLive:true +
   // play OK + embedding allowed). Kolkata Bengali channels filed under
@@ -1670,7 +1676,18 @@ const LIVE_CHANNELS = [
   // verified: oEmbed author "Global Folk", watch-page isLiveContent:true,
   // isLive:true, channelId UCvmFHb_tbHx59TvXMldoRQQ (= stored liveChannel),
   // started 2026-12-10T16:30:15Z, max 720p, "মনির বাউলা ও লাবনী আক্তার".
-  { name: 'Global TV', nameBn: 'গ্লোবাল টিভি', cat: 'bd', youtubeId: 'XRPg-IDX4Z8', liveChannel: 'UCvmFHb_tbHx59TvXMldoRQQ' },
+  // v220: RENAMED 2026-12-11 00:45 sweep — UCvmFHb_tbHx59TvXMldoRQQ is
+  // Global Folk's OWN channel (@globaltvfolk, channel page title
+  // "Global Folk"), NOT Global TV's; the stored stream is Global Folk's
+  // live folk-music show, so the "Global TV" label was wrong since v140.
+  // Real Global TV has no YouTube live right now (3 candidate channels
+  // checked 2026-12-11: Global TV Online UCCzlwMi5I8ievuVCikUoQIA,
+  // Global TV News UCUxdUUZZNXrZprkqTja0Ltg, Global TV Online
+  // UCqle5cwtPckB2N8sSQoynwg — /live resolves to channel page on all).
+  // Entry renamed to Global Folk, cat music (same as Gaan Bangla TV);
+  // stream re-verified live: /live + watch-page isLiveContent:true,
+  // isLive:true, max 720p.
+  { name: 'Global Folk', nameBn: 'গ্লোবাল ফোক', cat: 'music', youtubeId: 'XRPg-IDX4Z8', liveChannel: 'UCvmFHb_tbHx59TvXMldoRQQ' },
   { name: 'Sangsad TV', nameBn: 'সংসদ টিভি', cat: 'bd', youtubeId: 'uLZ7JpykJGo', liveChannel: 'UCyJPTg0QP6FqUkvOocf2Gtg' },
   // v178: 2026-12-08 18:30 sweep — old c6jHwHsWhXE ENDED 2026-12-03;
   // /live top 6i3ZbBVCYXQ ENDED 2026-02-18 (other channel). ALSO FIXED:
