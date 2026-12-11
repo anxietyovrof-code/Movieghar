@@ -3549,6 +3549,122 @@ def _write_ai_report(root, report):
         report, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
 
 
+# Item 6 (user 2026-12-11: "সে নিজেই ঠিক করবে এটাও চেষ্টা করুন"):
+# crash self-diagnosis + PROPOSED fix, report-only. When a mode
+# crashes, the traceback/mode/category are recorded in
+# data/ai-report.json (selfDiagnosis) and Gemini (if available)
+# writes a proposed fix as TEXT. It is NEVER applied: the AI does
+# not edit its own code unsupervised — a human/Muse reviews the
+# proposal, tests it, and only then ships it. No new workflow step
+# is needed: the crash is recorded in-process, the commit step
+# already stages data/ai-report.json, and health-check surfaces it.
+
+_RUN_CONTEXT = {"mode": "unknown", "root": ".", "dry_run": False}
+
+
+def _classify_error(exc):
+    name = type(exc).__name__
+    if isinstance(exc, FeedGuardError):
+        return "data-guard"
+    if requests is not None and isinstance(
+            exc, requests.exceptions.RequestException):
+        return "network"
+    if isinstance(exc, (json.JSONDecodeError, UnicodeDecodeError,
+                        KeyError, ValueError, TypeError)):
+        return "data"
+    if isinstance(exc, (AttributeError, NameError, IndexError,
+                        ImportError, RecursionError)):
+        return "code"
+    if isinstance(exc, OSError):
+        return "filesystem"
+    return f"unknown ({name})"
+
+
+def _gemini_propose_fix(diagnosis):
+    """Ask Gemini for a PROPOSED fix as plain text. None on any
+    failure/unavailability. The proposal is stored, never applied."""
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if requests is None or not api_key or _GEMINI_STATE["disabled"]:
+        return None
+    prompt = (
+        "A Python automation script for a movie site crashed. "
+        "Explain in plain language the most likely cause, then "
+        "suggest a concrete code fix as text (a short diff or code "
+        "snippet). Be brief (under 300 words). This is a proposal "
+        "for human review only.\n"
+        f"Mode: {diagnosis['mode']}\n"
+        f"Error: {diagnosis['errorType']}: {diagnosis['error']}\n"
+        f"Category: {diagnosis['category']}\n"
+        f"Traceback tail:\n{diagnosis['tracebackTail']}")
+    body = {"contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": 0}}
+    headers = {"x-goog-api-key": api_key,
+               "Content-Type": "application/json"}
+    for model in GEMINI_MODELS:
+        url = ("https://generativelanguage.googleapis.com/v1beta/models/"
+               f"{model}:generateContent")
+        try:
+            r = requests.post(url, headers=headers, json=body, timeout=30)
+        except Exception as e:  # noqa: BLE001 - proposal is optional
+            log(f"  [gemini] proposal request failed: {e}")
+            _gemini_failure(f"proposal request failure: {e}")
+            if _GEMINI_STATE["disabled"]:
+                return None
+            continue
+        if r.status_code != 200:
+            log(f"  [gemini] proposal HTTP {r.status_code}")
+            _gemini_failure(
+                f"proposal HTTP {r.status_code}",
+                permanent=r.status_code in (401, 403, 429))
+            if _GEMINI_STATE["disabled"]:
+                return None
+            continue
+        try:
+            text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
+            text = _text(text)[:2000]
+            if text:
+                return text
+        except (ValueError, KeyError, IndexError, TypeError,
+                AttributeError) as e:
+            log(f"  [gemini] proposal bad reply: {e}")
+            _gemini_failure(f"proposal bad reply: {e}")
+            if _GEMINI_STATE["disabled"]:
+                return None
+    return None
+
+
+def _record_self_diagnosis(exc):
+    """Record a crash diagnosis (+ Gemini proposal) in ai-report.
+    Never raises, never touches feed.json or any code."""
+    try:
+        tb = traceback.format_exc()
+        tail = "\n".join(tb.strip().splitlines()[-12:])[:1500]
+        diagnosis = {
+            "date": today_dhaka(),
+            "mode": _RUN_CONTEXT["mode"],
+            "errorType": type(exc).__name__,
+            "error": str(exc)[:300],
+            "category": _classify_error(exc),
+            "tracebackTail": tail,
+            "status": ("PROPOSED — not applied; needs human/Muse "
+                       "review and testing before any code change"),
+            "proposal": None,
+        }
+        diagnosis["proposal"] = _gemini_propose_fix(diagnosis)
+        report, _problem = _load_ai_report(_RUN_CONTEXT["root"])
+        if report is None:
+            report = {"generatedDate": today_dhaka()}
+        report["selfDiagnosis"] = diagnosis
+        _write_ai_report(_RUN_CONTEXT["root"], report)
+        log("SELF-DIAGNOSIS recorded in data/ai-report.json "
+            f"(mode={diagnosis['mode']}, {diagnosis['errorType']}, "
+            f"category={diagnosis['category']}, proposal="
+            f"{'yes' if diagnosis['proposal'] else 'none'}). "
+            "Proposal is NOT applied.")
+    except Exception as e:  # noqa: BLE001 - never mask the real crash
+        log(f"ERROR: could not record self-diagnosis: {e}")
+
+
 def _feed_damage(root):
     """(feed_or_None, [damage reasons]). Empty reasons = healthy.
     Duplicate IDs alone are NOT damage (report-only rule)."""
@@ -3815,6 +3931,8 @@ def _main():
                          "JSON report to this file instead of printing it "
                          "to stdout")
     args = ap.parse_args()
+    _RUN_CONTEXT.update({"mode": args.kind, "root": args.root,
+                         "dry_run": args.dry_run})
 
     if args.kind == "replace-dead":
         return run_replace_dead(args)
@@ -4171,6 +4289,17 @@ def run_health_check(args):
         hosts.append({"url": host, "http": status,
                       "feedHttp": feed_status,
                       "feedEntries": remote_count})
+    diag = (ai_report.get("selfDiagnosis")
+            if isinstance(ai_report, dict) else None)
+    diag_summary = None
+    if isinstance(diag, dict):
+        diag_summary = {k: diag.get(k) for k in
+                        ("date", "mode", "errorType", "category")}
+        if diag.get("date") == today_dhaka():
+            problems.append(
+                f"mode '{diag.get('mode')}' crashed today "
+                f"({diag.get('errorType')}); see selfDiagnosis in "
+                "data/ai-report.json — proposed fix needs review")
     health = {
         "checkedDate": today_dhaka(),
         "status": "problem" if problems else "ok",
@@ -4187,6 +4316,7 @@ def run_health_check(args):
         "aiReportValid": ai_report_valid,
         "lastRestore": (ai_report.get("lastRestore")
                         if isinstance(ai_report, dict) else None),
+        "selfDiagnosis": diag_summary,
         "hosts": hosts,
     }
     log("Free AI health-check — " + ("OK" if not problems else
@@ -4227,10 +4357,14 @@ def main():
         return _main()
     except FeedGuardError as e:
         log(f"ERROR: {e}")
+        if not _RUN_CONTEXT["dry_run"]:
+            _record_self_diagnosis(e)
         return 2
     except Exception as e:  # noqa: BLE001 - fail loud, never half-write
         log(f"ERROR: free AI mode failed safely ({type(e).__name__}: {e})")
         traceback.print_exc()
+        if not _RUN_CONTEXT["dry_run"]:
+            _record_self_diagnosis(e)
         return 2
 
 
