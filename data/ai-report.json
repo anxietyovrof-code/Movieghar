@@ -1,12 +1,12 @@
 {
  "addedLast7Days": {
-  "movie": 1270,
+  "movie": 1274,
   "natok": 1419,
   "series": 286
  },
- "addedLast7DaysTotal": 2975,
+ "addedLast7DaysTotal": 2979,
  "byKind": {
-  "movie": 1664,
+  "movie": 1668,
   "natok": 1419,
   "series": 293
  },
@@ -17,22 +17,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 5.4,
+   "ageHours": 6.2,
    "entries": 3370,
    "present": true
   },
   "checkedDate": "2026-12-12",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 3376,
+  "feedEntries": 3380,
   "hosts": [
    {
-    "feedEntries": 3380,
+    "feedEntries": 3382,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 3380,
+    "feedEntries": 3382,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -44,12 +44,12 @@
   "reasons": [],
   "selfDiagnosis": null,
   "status": "ok",
-  "swVersion": 231,
+  "swVersion": 232,
   "verdict": "ok"
  },
- "moviesTotal": 1664,
- "moviesWithCast": 967,
- "moviesWithGenre": 1609,
+ "moviesTotal": 1668,
+ "moviesWithCast": 995,
+ "moviesWithGenre": 1613,
  "newestTitles": [
   {
    "addedDate": "2026-12-12",
@@ -68,6 +68,21 @@
   },
   {
    "addedDate": "2026-12-12",
+   "kind": "movie",
+   "name": "Indru Netru Naalai"
+  },
+  {
+   "addedDate": "2026-12-12",
+   "kind": "movie",
+   "name": "Dongata"
+  },
+  {
+   "addedDate": "2026-12-12",
+   "kind": "movie",
+   "name": "Bill Gates"
+  },
+  {
+   "addedDate": "2026-12-12",
    "kind": "series",
    "name": "Bano (বানো)"
   },
@@ -75,6 +90,11 @@
    "addedDate": "2026-12-12",
    "kind": "movie",
    "name": "Ardh"
+  },
+  {
+   "addedDate": "2026-12-12",
+   "kind": "movie",
+   "name": "Anarkali"
   },
   {
    "addedDate": "2026-12-12",
@@ -130,28 +150,8 @@
    "addedDate": "2026-12-11",
    "kind": "natok",
    "name": "Vul Korey Mistake (ভুল করে মিসটেক)"
-  },
-  {
-   "addedDate": "2026-12-11",
-   "kind": "movie",
-   "name": "Vivekanandan Viralanu"
-  },
-  {
-   "addedDate": "2026-12-11",
-   "kind": "movie",
-   "name": "Viraat"
-  },
-  {
-   "addedDate": "2026-12-11",
-   "kind": "movie",
-   "name": "Vikrant Rona"
-  },
-  {
-   "addedDate": "2026-12-11",
-   "kind": "movie",
-   "name": "Vijetha"
   }
  ],
- "totalTitles": 3376,
+ "totalTitles": 3380,
  "windowDays": 7
 }
