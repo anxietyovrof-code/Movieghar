@@ -62,6 +62,18 @@
 #    (OPENROUTER_API_KEY) — only if that secret exists; otherwise the
 #    rule-based path continues unchanged. Backup output passes the
 #    identical gates; unverified output is never written.
+# 6) পুরো ইউটিউব সার্চ / WHOLE-YOUTUBE SEARCH (মালিকের নির্দেশ
+#    2026-12-11 রাত: "সব কিছু খুঁজে আনতে হবে নির্দিষ্ট চ্যানেল হলে তো
+#    শুধু হবে না"): নির্দিষ্ট চ্যানেলের বাইরে পুরো YouTube সার্চ করে
+#    ডাবড-আগে ঘূর্ণায়মান কোয়েরি দিয়ে মুভি/নাটক/সিরিজ খুঁজবে;
+#    অফিসিয়াল আপলোডার যাচাই ছাড়া কিছুই যোগ হবে না (পরিচিত
+#    অফিসিয়াল/বিশ্বস্ত পরিবার, নইলে ১০ লাখ+ ফলোয়ার + AI বিচারকের
+#    official_uploader=true); বাকি সব গেট হুবহু আগের মতো। /
+#    Beyond the fixed channels, search ALL of YouTube with rotating
+#    dubbed-first queries for movies/natoks/series; nothing is
+#    added without official-uploader verification (known official /
+#    trusted family, else >=1M followers + AI judge
+#    official_uploader=true); every other gate unchanged.
 # =====================================================================
 """Free AI movie + natok + series hunt for সিনেমা ঝুলি (public movie site).
 
@@ -108,7 +120,7 @@ default), full natoks (--kind natok), or full series episodes
 Usage:
     python3 scripts/free_ai_hunt.py [--root DIR] [--dry-run]
                                    [--limit-per-channel N]
-                                   [--kind {movie,natok,series,replace-dead,livetv-detect,livetv-replace,cast-fill,genre-fill,poster-upgrade,dup-check,weekly-report}]
+                                   [--kind {movie,natok,series,search-hunt,replace-dead,livetv-detect,livetv-replace,cast-fill,genre-fill,poster-upgrade,dup-check,weekly-report}]
                                    [--apply] [--report-out PATH]
 - Replace-dead (--kind replace-dead, movies only): BACKUP for the 15-minute
   Live TV sweep, for when Muse tokens run out. Full oEmbed audit of every
@@ -1163,6 +1175,7 @@ def _normalize_gemini_judge(data):
                             else None),
         "warner_bros": data.get("warner_bros") is True,
         "songs_only_cut": data.get("songs_only_cut") is True,
+        "official_uploader": data.get("official_uploader") is True,
         "_source": "gemini",
     }
 
@@ -1178,7 +1191,7 @@ def _judge_prompt(title, channel_label, description):
         '"dubbed_language": "hindi"/"bengali"/"urdu"/null, '
         '"a_rated": true/false, "is_telefilm": true/false, '
         '"runtime_minutes": int or null, "warner_bros": true/false, '
-        '"songs_only_cut": true/false}. '
+        '"songs_only_cut": true/false, "official_uploader": true/false}. '
         "full_movie is true ONLY if this is one complete feature film "
         "(not a trailer, clip, song, scene, compilation or serial episode). "
         "original_year is the year the film itself was first released, "
@@ -1188,6 +1201,10 @@ def _judge_prompt(title, channel_label, description):
         "if unsure — never guess. warner_bros is true only if Warner "
         "Bros. produced/distributed the film. songs_only_cut is true "
         "only if this upload's missing runtime is just removed songs. "
+        "official_uploader is true ONLY if the channel is the film's "
+        "official studio / distributor / TV network channel itself — "
+        "false for fan, re-upload, aggregator or 'dubbed movies' "
+        "channels, and false if unsure. "
         f"Title: {title!r}. Channel: {channel_label}. "
         f"Description (first 400 chars): {(description or '')[:400]!r}."
     )
@@ -1458,7 +1475,7 @@ def load_feed(root):
 
 
 def verify_and_build(vid, title, ch, meta, existing_ids, existing_titles,
-                     api_key, gemini_on):
+                     api_key, gemini_on, search_tier=None):
     """Strict verification. Returns (entry or None, reason string)."""
     if vid in existing_ids:
         return None, "already in feed (id)"
@@ -1514,6 +1531,13 @@ def verify_and_build(vid, title, ch, meta, existing_ids, existing_titles,
     judge = None
     if gemini_on:
         judge = gemini_judge(api_key, title, ch["label"], desc)
+    if search_tier == "B":
+        # Search-found unknown channel: the AI judge must ALSO
+        # confirm this is the official studio/distributor channel.
+        # No judge (no key / provider down) = reject, never guess.
+        if not judge or not judge.get("official_uploader"):
+            return None, ("unknown search channel not confirmed "
+                          "official by AI judge")
     year, year_src = None, None
     wiki_lang = None
     genre = ""
@@ -4216,6 +4240,566 @@ def _self_repair_sweep(args):
     return 0
 
 
+# ---------------------------------------------------------- search hunt
+# Whole-YouTube search discovery, added 2026-12-11 (owner's order:
+# "সব কিছু খুঁজে আনতে হবে নির্দিষ্ট চ্যানেল হলে তো শুধু হবে না" /
+# "পুরো ইউটিউব পড়ে আছে কি হুদাই?" — search everything, fixed
+# channels alone are not enough). The channel hunts above only see
+# each watched channel's most recent uploads; this phase searches
+# ALL of YouTube with rotating queries (dubbed first, per standing
+# priority) so older official uploads and official channels nobody
+# listed yet can still be found. It runs inside the movie step
+# (after the channel phase, same commit, Gemini key already in that
+# step's env — no workflow edit needed) and standalone as
+# --kind search-hunt for testing.
+#
+# SAME strict gates, nothing weakened: every candidate still goes
+# through verify_and_build / verify_and_build_natok /
+# verify_and_build_series unchanged (official-channel match, 720p+,
+# embeddable, oEmbed 200, year rules incl. Warner exception, 85%
+# runtime guard, dedupe by ID + title, blocked titles, poster).
+# The only new question search must answer is "is this uploader
+# official?", because search results are full of fan re-uploads and
+# fake "2026 new movie" channels. Two tiers:
+#   Tier A (known official): channel_id matches a watched channel,
+#     or the channel name matches a watched channel / a provider
+#     already trusted on the site ("X (Official)" in the feed), or
+#     it is a sibling channel of a trusted family (same distinctive
+#     first name token, e.g. CMV Screen / Rtv Classic / Bongo Boom)
+#     — with a follower floor so a small impersonator cannot pass.
+#   Tier B (unknown channel): only with >= 1M followers, no
+#     fan/re-upload markers in the name, and — for movies — the AI
+#     judge must ALSO say official_uploader=true. No judge available
+#     (no key) = tier-B movies are rejected, never guessed. Natok /
+#     series tier B additionally needs an institutional name token
+#     (TV / Drama / Entertainment / Films / Studio / ...).
+# Fan/re-upload name markers reject outright at any tier.
+# Caps keep runtime bounded: <= 10 queries, <= 40 results each,
+# <= 70 metadata checks, <= 25 adds, ~13 min phase budget.
+
+SEARCH_MAX_ADDS = 25
+SEARCH_MAX_CHECKS = 80
+SEARCH_TIME_BUDGET_S = 780
+SEARCH_RESULTS_PER_QUERY = 40
+SEARCH_TIER_A_MIN_FOLLOWERS = 100_000
+SEARCH_TIER_B_MIN_FOLLOWERS = 1_000_000
+
+# Name fragments that mark a fan / re-upload / aggregator channel.
+# Checked before any tier; a legit studio channel never calls itself
+# these. ("movies" alone is fine — Pen Movies is official.)
+SEARCH_FAN_MARKERS = (
+    "fan", "unofficial", "reupload", "re-upload", "movie hub",
+    "movies hub", "cinema hub", "film hub", "dubbed movies",
+    "dub movies", "movie world", "movies world", "hd movies",
+    "full movies", "movie zone", "cinema zone", "film zone",
+    "4k movies", "movie station", "cinema station", "box movies",
+    "movie planet", "film planet", "movieadda", "moviesadda",
+)
+
+# Institutional tokens required in an unknown (tier B) natok/series
+# channel name — a TV network / production house names itself so.
+SEARCH_INSTITUTION_TOKENS = (
+    "tv", "drama", "natok", "entertainment", "films", "film",
+    "studio", "studios", "cinema", "media", "production",
+    "productions", "bangla", "bongo", "official", "channel",
+    "network", "telefilms", "vision", "prime", "digital",
+)
+
+# Rotating query pools: (query, kind, language, industry, country).
+# Category order = standing priority: dubbed movies first, then
+# Bangladeshi, then Hindi, then natok/telefilm, then series. Each
+# run picks from every pool by a date+2h-slot seed, so consecutive
+# 2-hourly runs search different ground and the whole pool cycles
+# over days. Tags are defaults only — dubbed detection and the
+# Wikipedia language refine them inside verify_and_build.
+SEARCH_QUERY_POOLS = [
+    ("hindi-dubbed", 2, [
+        ("south indian hindi dubbed full movie action 2024", "movie", "হিন্দি ডাবড", "বলিউড", "ভারত"),
+        ("hindi dubbed full movie thriller 2023", "movie", "হিন্দি ডাবড", "বলিউড", "ভারত"),
+        ("new hindi dubbed full movie 2025 south", "movie", "হিন্দি ডাবড", "বলিউড", "ভারত"),
+        ("hindi dubbed full movie comedy 2022", "movie", "হিন্দি ডাবড", "বলিউড", "ভারত"),
+        ("telugu hindi dubbed full movie 2024", "movie", "হিন্দি ডাবড", "টলিউড", "ভারত"),
+        ("tamil hindi dubbed full movie 2023", "movie", "হিন্দি ডাবড", "কলিউড", "ভারত"),
+        ("malayalam hindi dubbed full movie 2024", "movie", "হিন্দি ডাবড", "মলিউড", "ভারত"),
+        ("kannada hindi dubbed full movie 2023", "movie", "হিন্দি ডাবড", "কন্নড়", "ভারত"),
+        ("hollywood hindi dubbed full movie action", "movie", "হিন্দি ডাবড", "হলিউড", "আমেরিকা"),
+        ("korean hindi dubbed full movie", "movie", "হিন্দি ডাবড", "কোরিয়ান", "দক্ষিণ কোরিয়া"),
+        ("chinese hindi dubbed full movie action", "movie", "হিন্দি ডাবড", "চীনা", "চীন"),
+        ("hindi dubbed horror full movie 2023", "movie", "হিন্দি ডাবড", "বলিউড", "ভারত"),
+    ]),
+    ("bengali-dubbed", 1, [
+        ("bangla dubbed full movie south indian", "movie", "বাংলা ডাবড", "টলিউড", "ভারত"),
+        ("bengali dubbed full movie 2024", "movie", "বাংলা ডাবড", "বলিউড", "ভারত"),
+        ("bangla dubbed turkish full movie", "movie", "বাংলা ডাবড", "তুর্কি", "তুরস্ক"),
+        ("bangla dubbed korean full movie", "movie", "বাংলা ডাবড", "কোরিয়ান", "দক্ষিণ কোরিয়া"),
+        ("bangla dubbed chinese full movie", "movie", "বাংলা ডাবড", "চীনা", "চীন"),
+        ("hindi movie bangla dubbed full", "movie", "বাংলা ডাবড", "বলিউড", "ভারত"),
+    ]),
+    ("urdu-dubbed", 1, [
+        ("urdu dubbed full movie turkish", "movie", "উর্দু ডাবড", "তুর্কি", "তুরস্ক"),
+        ("chinese movie urdu dubbed full", "movie", "উর্দু ডাবড", "চীনা", "চীন"),
+        ("korean movie urdu dubbed full", "movie", "উর্দু ডাবড", "কোরিয়ান", "দক্ষিণ কোরিয়া"),
+        ("hollywood urdu dubbed full movie", "movie", "উর্দু ডাবড", "হলিউড", "আমেরিকা"),
+    ]),
+    ("bangladeshi-movie", 1, [
+        ("bangla full movie bangladeshi cinema 2024", "movie", "বাংলা", "ঢালিউড", "বাংলাদেশ"),
+        ("new bangla movie full 2025 shakib khan", "movie", "বাংলা", "ঢালিউড", "বাংলাদেশ"),
+        ("bangladeshi full movie 2023", "movie", "বাংলা", "ঢালিউড", "বাংলাদেশ"),
+        ("bangla cinema full movie mosharraf karim", "movie", "বাংলা", "ঢালিউড", "বাংলাদেশ"),
+    ]),
+    ("hindi-movie", 1, [
+        ("hindi full movie bollywood 2023", "movie", "হিন্দি", "বলিউড", "ভারত"),
+        ("bollywood full movie 2024 hindi", "movie", "হিন্দি", "বলিউড", "ভারত"),
+        ("hindi comedy full movie 2022 bollywood", "movie", "হিন্দি", "বলিউড", "ভারত"),
+        ("hindi thriller full movie 2024", "movie", "হিন্দি", "বলিউড", "ভারত"),
+    ]),
+    ("natok", 1, [
+        ("bangla natok 2025 full natok", "natok", "বাংলা", "ঢালিউড", "বাংলাদেশ"),
+        ("new bangla natok 2026 full", "natok", "বাংলা", "ঢালিউড", "বাংলাদেশ"),
+        ("bangla natok apurba full natok 2025", "natok", "বাংলা", "ঢালিউড", "বাংলাদেশ"),
+        ("bangla natok tawsif mahbub 2025", "natok", "বাংলা", "ঢালিউড", "বাংলাদেশ"),
+        ("eid natok bangla full 2025", "natok", "বাংলা", "ঢালিউড", "বাংলাদেশ"),
+        ("bangla telefilm full", "natok", "বাংলা", "ঢালিউড", "বাংলাদেশ"),
+    ]),
+    ("series", 1, [
+        ("pakistani drama episode 1 urdu", "series", "উর্দু", "ললিউড", "পাকিস্তান"),
+        ("new pakistani drama episode 01 2025", "series", "উর্দু", "ললিউড", "পাকিস্তান"),
+        ("turkish drama urdu dubbed episode 1", "series", "উর্দু ডাবড", "তুর্কি", "তুরস্ক"),
+        ("bangla dubbed turkish series episode", "series", "বাংলা ডাবড", "তুর্কি", "তুরস্ক"),
+        ("bangla drama serial episode ntv", "series", "বাংলা", "ঢালিউড", "বাংলাদেশ"),
+        ("korean drama hindi dubbed episode 1", "series", "হিন্দি ডাবড", "কোরিয়ান", "দক্ষিণ কোরিয়া"),
+    ]),
+]
+
+
+def _search_seed():
+    """Rotation seed: Dhaka date + 2-hour slot, so each scheduled
+    run searches different queries and pools cycle over days."""
+    now = datetime.now(timezone.utc) + timedelta(hours=6)
+    return now.toordinal() * 12 + now.hour // 2
+
+
+def _search_queries_for_run(seed=None):
+    if seed is None:
+        seed = _search_seed()
+    picked = []
+    for cat_i, (cat, take, pool) in enumerate(SEARCH_QUERY_POOLS):
+        for j in range(take):
+            q = pool[(seed + cat_i * 3 + j) % len(pool)]
+            picked.append((cat,) + q)
+    return picked
+
+
+def yt_search(query, limit=SEARCH_RESULTS_PER_QUERY):
+    """Flat YouTube search. Returns [{id, title, duration, channel,
+    channel_id}] or None if search cannot be read at all."""
+    fmt = "%(id)s|%(duration)s|%(channel)s|%(channel_id)s|%(title)s"
+    for extra in ([], ["--extractor-args",
+                       "youtube:player_client=android"]):
+        args = (["--quiet", "--no-warnings", "--flat-playlist",
+                 "--playlist-end", str(limit)] + extra +
+                ["--print", fmt, f"ytsearch{limit}:{query}"])
+        rc, out, err = run_ytdlp(args, timeout=120)
+        if rc == 0 and out.strip():
+            rows = []
+            for line in out.strip().splitlines():
+                parts = line.split("|", 4)
+                if len(parts) < 5:
+                    continue
+                vid, dur, channel, cid, title = (p.strip()
+                                                  for p in parts)
+                try:
+                    dur = int(float(dur))
+                except (TypeError, ValueError):
+                    dur = 0
+                rows.append({"id": vid, "duration": dur,
+                             "channel": channel, "channel_id": cid,
+                             "title": title})
+            if rows:
+                return rows
+    log(f"  [search] cannot search {query!r}")
+    return None
+
+
+def _known_channel_ids():
+    ids = set()
+    for ch in CHANNELS + NATOK_CHANNELS + SERIES_CHANNELS:
+        if ch.get("channel_id"):
+            ids.add(ch["channel_id"])
+        m = re.search(r"/channel/(UC[\w-]+)", ch.get("url") or "")
+        if m:
+            ids.add(m.group(1))
+    return ids
+
+
+def _trusted_channel_names(feed):
+    """Names already trusted as official: every watched channel plus
+    every provider already on the site as 'X (Official)'."""
+    names = []
+    for ch in CHANNELS + NATOK_CHANNELS + SERIES_CHANNELS:
+        for key in ("expect", "label"):
+            if ch.get(key):
+                names.append(ch[key])
+    for e in feed:
+        p = _text(e.get("providerName"))
+        if p.endswith("(Official)"):
+            names.append(p[: -len("(Official)")].strip())
+    return names
+
+
+_GENERIC_FIRST_TOKENS = {
+    "the", "channel", "my", "cd", "tv", "new", "bangla", "bengali",
+    "hindi", "urdu", "drama", "movie", "movies", "cinema", "film",
+    "films", "official", "entertainment", "media", "digital",
+}
+
+
+def _first_token(name):
+    parts = re.findall(r"[a-z0-9]+", _fold_title(name))
+    return parts[0] if parts else ""
+
+
+def _search_name_exact(canon, trusted):
+    """Strict trusted-name match for search. The channel hunts'
+    name_match is substring-based, which is fine when the expected
+    name is known, but in search a short channel name like 'SBE'
+    substring-matches inside 'GoldminesBengali' — so here require
+    equality or a >=5-char prefix relationship either way
+    ('Shemaroo' ~ 'Shemaroo Movies', 'ARY Digital HD' ~
+    'ARY Digital')."""
+    norm = lambda x: re.sub(r"\s+", "", (x or "").lower())
+    nc, nt = norm(canon), norm(trusted)
+    if not nc or not nt:
+        return False
+    if nc == nt:
+        return True
+    if len(nc) >= 5 and nt.startswith(nc):
+        return True
+    if len(nt) >= 5 and nc.startswith(nt):
+        return True
+    return False
+
+
+def _search_official_tier(meta, trusted_names, known_ids):
+    """(tier, reason): 'A' known official, 'B' unknown-but-plausible
+    (extra gates apply in the caller), or (None, reason) reject."""
+    canon = meta.get("channel") or meta.get("uploader") or ""
+    if not canon:
+        return None, "no channel name in metadata"
+    low = _fold_title(canon)
+    for marker in SEARCH_FAN_MARKERS:
+        if marker in low:
+            return None, f"fan/re-upload channel name ({canon!r})"
+    followers = meta.get("channel_follower_count")
+    if not isinstance(followers, int) or isinstance(followers, bool):
+        followers = None
+    cid = meta.get("channel_id")
+    if cid and cid in known_ids:
+        return "A", f"watched official channel ({canon})"
+    exact = any(_search_name_exact(canon, t) for t in trusted_names)
+    family = False
+    if not exact:
+        tok = _first_token(canon)
+        if len(tok) >= 3 and tok not in _GENERIC_FIRST_TOKENS:
+            family = any(_first_token(t) == tok for t in trusted_names)
+    if exact or family:
+        if followers is not None and \
+                followers < SEARCH_TIER_A_MIN_FOLLOWERS:
+            return None, (f"trusted name but only {followers} "
+                          f"followers — possible impersonator "
+                          f"({canon!r})")
+        return "A", (f"{'trusted' if exact else 'sibling of trusted'} "
+                     f"official channel ({canon}, "
+                     f"{followers} followers)")
+    if followers is not None and \
+            followers >= SEARCH_TIER_B_MIN_FOLLOWERS:
+        return "B", (f"unknown channel, {followers} followers "
+                     f"({canon}) — extra official gates apply")
+    return None, (f"unknown channel, followers={followers} "
+                  f"({canon!r}) — official status unverifiable")
+
+
+def _search_channel_dict(meta, hint, trusted_entry):
+    """Synthesized channel dict for the verify_and_build_* gates.
+    Label/expect are the REAL channel name (providerName and the
+    oEmbed author check must see the actual uploader); tags come
+    from the matched watched channel when there is one, else from
+    the query hint."""
+    canon = meta.get("channel") or meta.get("uploader") or ""
+    lang, industry, country = hint
+    if trusted_entry is not None:
+        lang = trusted_entry.get("language") or lang
+        industry = trusted_entry.get("industry", industry)
+        country = trusted_entry.get("country", country)
+    return {"key": "search", "label": canon, "expect": canon,
+            "channel_id": meta.get("channel_id"),
+            "language": lang, "industry": industry,
+            "country": country, "url": ""}
+
+
+def _matched_watched_channel(meta):
+    cid = meta.get("channel_id")
+    canon = meta.get("channel") or meta.get("uploader") or ""
+    for ch in CHANNELS + NATOK_CHANNELS + SERIES_CHANNELS:
+        if cid and ch.get("channel_id") == cid:
+            return ch
+        m = re.search(r"/channel/(UC[\w-]+)", ch.get("url") or "")
+        if cid and m and m.group(1) == cid:
+            return ch
+    for ch in CHANNELS + NATOK_CHANNELS + SERIES_CHANNELS:
+        if _search_name_exact(canon, ch.get("expect") or "") or \
+                _search_name_exact(canon, ch.get("label") or ""):
+            return ch
+    return None
+
+
+def _search_name_priority(channel, trusted_names):
+    """Pre-metadata triage from the flat search row's channel name:
+    None = fan/re-upload marker (reject without spending a metadata
+    fetch), 0 = trusted/family name (check first), 1 = unknown
+    (check after, full tier gate still applies on metadata)."""
+    low = _fold_title(channel or "")
+    if any(marker in low for marker in SEARCH_FAN_MARKERS):
+        return None
+    if any(_search_name_exact(channel, t) for t in trusted_names):
+        return 0
+    tok = _first_token(channel)
+    if len(tok) >= 3 and tok not in _GENERIC_FIRST_TOKENS and \
+            any(_first_token(t) == tok for t in trusted_names):
+        return 0
+    return 1
+
+
+def run_search_phase(feed, existing_ids, existing_titles, api_key,
+                     gemini_on):
+    """Search all of YouTube with rotating queries and verify every
+    candidate through the SAME gates as the channel hunts.
+    Mutates existing_ids/existing_titles (dedupe) and, for series
+    episode appends, the matching feed entry in place. Returns
+    (new_entries, summaries, skipped_count); new_entries are NOT
+    yet in the feed — the caller extends and writes."""
+    started = time.time()
+    episode_ids, series_meta = _series_index(feed)
+    existing_ids |= episode_ids
+    trusted_names = _trusted_channel_names(feed)
+    known_ids = _known_channel_ids()
+    queries = _search_queries_for_run()
+    log(f"\n== SEARCH HUNT (whole YouTube, {len(queries)} rotating "
+        f"queries, dubbed first)")
+    new_entries, summaries = [], []
+    checks = 0
+    skipped = 0
+    seen = set()
+    for cat, query, kind, lang, industry, country in queries:
+        if len(summaries) >= SEARCH_MAX_ADDS or \
+                checks >= SEARCH_MAX_CHECKS or \
+                time.time() - started > SEARCH_TIME_BUDGET_S:
+            log("  [search] cap reached — stopping search phase")
+            break
+        log(f"  [search:{cat}] {query!r} ({kind})")
+        ok, rows = _safe_call(f"search {query}", yt_search, query)
+        if not ok or not rows:
+            continue
+        rows = sorted(
+            rows,
+            key=lambda r: (
+                _search_name_priority(r["channel"], trusted_names)
+                if _search_name_priority(r["channel"],
+                                         trusted_names) is not None
+                else 2))
+        min_dur = {"movie": MIN_DURATION_S,
+                   "natok": MIN_NATOK_DURATION_S,
+                   "series": MIN_SERIES_DURATION_S}[kind]
+        cat_checks = 0
+        for row in rows:
+            if len(summaries) >= SEARCH_MAX_ADDS or \
+                    checks >= SEARCH_MAX_CHECKS or cat_checks >= 10 or \
+                    time.time() - started > SEARCH_TIME_BUDGET_S:
+                break
+            vid, title = row["id"], row["title"]
+            if not vid or vid in seen:
+                continue
+            seen.add(vid)
+            # Cheap pre-filters before any metadata fetch.
+            if vid in existing_ids:
+                skipped += 1
+                continue
+            if row["duration"] and row["duration"] < min_dur:
+                skipped += 1
+                continue
+            if kind == "series" and row["duration"] > \
+                    MAX_SERIES_DURATION_S:
+                skipped += 1
+                continue
+            if any(b in _fold_title(title) for b in BLOCKED_TITLES):
+                skipped += 1
+                continue
+            if kind == "series" and any(
+                    b in _fold_title(title) for b in SERIES_BLOCKED):
+                skipped += 1
+                continue
+            if _search_name_priority(row["channel"],
+                                     trusted_names) is None:
+                skipped += 1
+                continue
+            clip = {"movie": looks_like_clip,
+                    "natok": looks_like_natok_clip,
+                    "series": looks_like_series_clip}[kind]
+            if clip(title):
+                skipped += 1
+                continue
+            checks += 1
+            cat_checks += 1
+            ok, meta = _safe_call(f"search metadata {vid}",
+                                  video_metadata, vid)
+            if not ok or not meta:
+                skipped += 1
+                log(f"  - skip {title[:70]} — metadata failed")
+                continue
+            tier, why = _search_official_tier(meta, trusted_names,
+                                              known_ids)
+            if tier is None:
+                skipped += 1
+                log(f"  - skip {title[:70]} — {why}")
+                continue
+            canon = meta.get("channel") or meta.get("uploader") or ""
+            if tier == "B" and kind in ("natok", "series"):
+                toks = set(re.findall(r"[a-z]+", _fold_title(canon)))
+                if not toks.intersection(SEARCH_INSTITUTION_TOKENS):
+                    skipped += 1
+                    log(f"  - skip {title[:70]} — unknown channel "
+                        f"without institutional name ({canon!r})")
+                    continue
+            ch = _search_channel_dict(
+                meta, (lang, industry, country),
+                _matched_watched_channel(meta))
+            if kind == "movie":
+                ok, verified = _safe_call(
+                    f"search movie verify {vid}", verify_and_build,
+                    vid, title, ch, meta, existing_ids,
+                    existing_titles, api_key, gemini_on,
+                    search_tier=tier)
+                if not ok:
+                    skipped += 1
+                    continue
+                entry, reason = verified
+                if entry:
+                    new_entries.append(entry)
+                    summaries.append(entry)
+                    existing_ids.add(vid)
+                    existing_titles.add(norm_title(entry["name"]))
+                    log(f"  + ADD [search:{cat}/tier{tier}] "
+                        f"{entry['name']} ({entry['year']}) "
+                        f"[{entry['language']}] {canon} — {reason}")
+                else:
+                    skipped += 1
+                    log(f"  - skip {title[:70]} — {reason}")
+            elif kind == "natok":
+                ok, verified = _safe_call(
+                    f"search natok verify {vid}",
+                    verify_and_build_natok, vid, title, ch, meta,
+                    existing_ids, existing_titles)
+                if not ok:
+                    skipped += 1
+                    continue
+                entry, reason = verified
+                if entry:
+                    new_entries.append(entry)
+                    summaries.append(entry)
+                    existing_ids.add(vid)
+                    existing_titles.add(norm_title(entry["name"]))
+                    log(f"  + ADD [search:{cat}/tier{tier}] "
+                        f"{entry['name']} ({entry['year']}) "
+                        f"[{entry['language']}] {canon} — {reason}")
+                else:
+                    skipped += 1
+                    log(f"  - skip {title[:70]} — {reason}")
+            else:
+                ok, verified = _safe_call(
+                    f"search series verify {vid}",
+                    verify_and_build_series, vid, title, ch, meta,
+                    existing_ids, series_meta)
+                if not ok:
+                    skipped += 1
+                    continue
+                action, reason = verified
+                if action and action.get("type") == "append":
+                    se = action["series"]
+                    se.setdefault("episodes", []).append(
+                        action["episode"])
+                    if "totalEpisodes" in se:
+                        se["totalEpisodes"] = max(
+                            se["totalEpisodes"], len(se["episodes"]))
+                    else:
+                        se["totalEpisodes"] = len(se["episodes"])
+                    summary = {
+                        "name": (f"{se.get('name')} — "
+                                 f"{action['episode']['title']}"),
+                        "year": se.get("year"),
+                        "language": se.get("language"),
+                        "providerName": se.get("providerName"),
+                        "youtubeId": vid}
+                    summaries.append(summary)
+                    existing_ids.add(vid)
+                    log(f"  + ADD [search:{cat}/tier{tier}] "
+                        f"{summary['name']} {canon} — {reason}")
+                elif action and action.get("type") == "new":
+                    entry = action["entry"]
+                    new_entries.append(entry)
+                    summaries.append(entry)
+                    series_meta.append(_series_meta_for(entry))
+                    existing_ids.add(vid)
+                    existing_titles.add(norm_title(entry["name"]))
+                    log(f"  + ADD [search:{cat}/tier{tier}] "
+                        f"{entry['name']} ({entry['year']}) "
+                        f"[{entry['language']}] {canon} — {reason}")
+                else:
+                    skipped += 1
+                    log(f"  - skip {title[:70]} — {reason}")
+    log(f"==== SEARCH SUMMARY: {len(summaries)} new, {checks} "
+        f"candidates checked, {skipped} skipped ====")
+    return new_entries, summaries, skipped
+
+
+def run_search_hunt(args):
+    """Standalone --kind search-hunt (testing / manual). The
+    scheduled workflow reaches the same phase inside the movie
+    step, so no workflow edit is needed for it to run every 2h."""
+    if requests is None:
+        log("ERROR: the 'requests' package is required "
+            "(pip install requests)")
+        return 2
+    if not find_ytdlp():
+        log("ERROR: yt-dlp is required (pip install yt-dlp)")
+        return 2
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    backup = _ai_backup_names()
+    gemini_on = bool(api_key) or bool(backup)
+    log(f"Free AI search hunt — Gemini "
+        f"{'ON' if api_key else 'OFF (Wikipedia fallback)'}"
+        f"{' + backup ' + '/'.join(backup) if backup else ''}")
+    feed, existing_ids, existing_titles = load_feed(args.root)
+    log(f"Feed loaded: {len(feed)} entries, "
+        f"{len(existing_ids)} YouTube IDs")
+    new_entries, summaries, _skipped = run_search_phase(
+        feed, existing_ids, existing_titles, api_key, gemini_on)
+    for e in summaries:
+        log(f"  ADD: {e['name']} ({e.get('year')}) "
+            f"{e.get('language')} {e.get('providerName')} "
+            f"{e.get('youtubeId')}")
+    if args.dry_run:
+        log("DRY RUN — data/feed.json was NOT modified.")
+        return 0
+    if not summaries:
+        log("Nothing new verified — feed unchanged.")
+        return 0
+    feed.extend(new_entries)
+    _write_feed(args.root, feed, style="pretty")
+    log(f"Wrote search-hunt changes to data/feed.json "
+        f"(total now {len(feed)}).")
+    return 0
+
+
 def _main():
     ap = argparse.ArgumentParser(
         description="Free AI movie/natok/series hunt for সিনেমা ঝুলি")
@@ -4224,6 +4808,7 @@ def _main():
                     help="check everything but do not write data/feed.json")
     ap.add_argument("--limit-per-channel", type=int, default=9)
     ap.add_argument("--kind", choices=["movie", "natok", "series",
+                                       "search-hunt",
                                        "replace-dead", "livetv-detect",
                                        "livetv-replace", "cast-fill",
                                        "genre-fill", "poster-upgrade",
@@ -4255,6 +4840,8 @@ def _main():
     _RUN_CONTEXT.update({"mode": args.kind, "root": args.root,
                          "dry_run": args.dry_run})
 
+    if args.kind == "search-hunt":
+        return run_search_hunt(args)
     if args.kind == "replace-dead":
         return run_replace_dead(args)
     if args.kind == "livetv-detect":
@@ -4464,14 +5051,34 @@ def _main():
                 skipped.append((title, reason))
                 log(f"  - skip {title[:70]} — {reason}")
 
-    log(f"\n==== SUMMARY: {len(added)} new, {len(skipped)} skipped ====")
-    for e in added:
+    extra_summaries = []
+    if args.kind == "movie":
+        # Whole-YouTube search phase (owner's order 2026-12-11):
+        # fixed channels alone are not enough. Runs in this step so
+        # it shares the Gemini key + single commit; contained so a
+        # search failure can never lose the channel phase's adds.
+        ok, phase = _safe_call(
+            "search phase", run_search_phase, feed, existing_ids,
+            existing_titles, api_key, gemini_on)
+        if ok and phase:
+            s_entries, s_summaries, s_skipped = phase
+            added.extend(s_entries)
+            # Series-episode appends already mutated the feed in
+            # place; their summaries count in the total but must
+            # NOT be extended into the feed as entries.
+            extra_summaries = [e for e in s_summaries
+                               if e not in s_entries]
+            skipped.extend([("search", "skipped")] * s_skipped)
+
+    log(f"\n==== SUMMARY: {len(added) + len(extra_summaries)} new, "
+        f"{len(skipped)} skipped ====")
+    for e in added + extra_summaries:
         log(f"  ADD: {e['name']} ({e['year']}) {e['language']} "
             f"{e['providerName']} {e['youtubeId']}")
     if args.dry_run:
         log("DRY RUN — data/feed.json was NOT modified.")
         return 0
-    if not added:
+    if not added and not extra_summaries:
         log("Nothing new verified — feed unchanged.")
         return 0
     if not is_series:
@@ -4479,8 +5086,8 @@ def _main():
         # in-memory feed above; movie/natok modes append new entries.
         feed.extend(added)
     _write_feed(args.root, feed, style="pretty")
-    log(f"Wrote {len(added)} new entries to data/feed.json "
-        f"(total now {len(feed)}).")
+    log(f"Wrote {len(added) + len(extra_summaries)} new entries "
+        f"to data/feed.json (total now {len(feed)}).")
     return 0
 
 
