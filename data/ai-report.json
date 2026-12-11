@@ -1,0 +1,157 @@
+{
+ "addedLast7Days": {
+  "movie": 1252,
+  "natok": 1390,
+  "series": 282
+ },
+ "addedLast7DaysTotal": 2924,
+ "byKind": {
+  "movie": 1646,
+  "natok": 1390,
+  "series": 289
+ },
+ "duplicateIds": 0,
+ "duplicateTitleYearProvider": 5,
+ "generatedDate": "2026-12-11",
+ "health": {
+  "aiReportPresent": true,
+  "aiReportValid": true,
+  "backup": {
+   "ageHours": 0.0,
+   "entries": 3325,
+   "present": true
+  },
+  "checkedDate": "2026-12-11",
+  "daysSinceNewestAddition": 0,
+  "feedEntries": 3325,
+  "hosts": [
+   {
+    "feedEntries": 3325,
+    "feedHttp": 200,
+    "http": 200,
+    "url": "https://anxietyovrof-code.github.io/Movieghar/"
+   },
+   {
+    "feedEntries": 3325,
+    "feedHttp": 200,
+    "http": 200,
+    "url": "https://movieghar-32l.pages.dev/"
+   }
+  ],
+  "lastRestore": null,
+  "newestAddedDate": "2026-12-11",
+  "problems": [],
+  "reasons": [],
+  "selfDiagnosis": null,
+  "status": "ok",
+  "swVersion": 230,
+  "verdict": "ok"
+ },
+ "moviesTotal": 1646,
+ "moviesWithCast": 893,
+ "moviesWithGenre": 1591,
+ "newestTitles": [
+  {
+   "addedDate": "2026-12-11",
+   "kind": "natok",
+   "name": "সেকশন ৩০২"
+  },
+  {
+   "addedDate": "2026-12-11",
+   "kind": "natok",
+   "name": "সাদা প্রাইভেট"
+  },
+  {
+   "addedDate": "2026-12-11",
+   "kind": "natok",
+   "name": "লাবণী"
+  },
+  {
+   "addedDate": "2026-12-11",
+   "kind": "natok",
+   "name": "ভোটের নাটক"
+  },
+  {
+   "addedDate": "2026-12-11",
+   "kind": "natok",
+   "name": "গ্যাংস্টার ব্রোস"
+  },
+  {
+   "addedDate": "2026-12-11",
+   "kind": "natok",
+   "name": "এই শহরে"
+  },
+  {
+   "addedDate": "2026-12-11",
+   "kind": "natok",
+   "name": "আমাদের সমাজ বিজ্ঞান"
+  },
+  {
+   "addedDate": "2026-12-11",
+   "kind": "series",
+   "name": "Yunus Emre (ইউনুস এমরে)"
+  },
+  {
+   "addedDate": "2026-12-11",
+   "kind": "series",
+   "name": "Vuslat (ভুসলাত)"
+  },
+  {
+   "addedDate": "2026-12-11",
+   "kind": "movie",
+   "name": "Vivekanandan Viralanu"
+  },
+  {
+   "addedDate": "2026-12-11",
+   "kind": "movie",
+   "name": "Viraat"
+  },
+  {
+   "addedDate": "2026-12-11",
+   "kind": "movie",
+   "name": "Vikrant Rona"
+  },
+  {
+   "addedDate": "2026-12-11",
+   "kind": "movie",
+   "name": "Vijetha"
+  },
+  {
+   "addedDate": "2026-12-11",
+   "kind": "movie",
+   "name": "Vijay Meri Hai"
+  },
+  {
+   "addedDate": "2026-12-11",
+   "kind": "movie",
+   "name": "Uru The Trap"
+  },
+  {
+   "addedDate": "2026-12-11",
+   "kind": "series",
+   "name": "Udaari (উড়ারি)"
+  },
+  {
+   "addedDate": "2026-12-11",
+   "kind": "natok",
+   "name": "Tumi Ami O Se"
+  },
+  {
+   "addedDate": "2026-12-11",
+   "kind": "movie",
+   "name": "Tum Bin 2"
+  },
+  {
+   "addedDate": "2026-12-11",
+   "kind": "movie",
+   "name": "Truman"
+  },
+  {
+   "addedDate": "2026-12-11",
+   "kind": "series",
+   "name": "Tikka Returns (টিক্কা রিটার্নস)"
+  }
+ ],
+ "totalTitles": 3325,
+ "windowDays": 7
+}
