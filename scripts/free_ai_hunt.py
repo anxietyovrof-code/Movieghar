@@ -3380,7 +3380,7 @@ def _main():
                                        "livetv-replace", "cast-fill",
                                        "genre-fill", "poster-upgrade",
                                        "dup-check", "weekly-report",
-                                       "backup"],
+                                       "backup", "health-check"],
                     default="movie",
                     help="hunt full movies (default), full natoks, "
                          "or full series episodes; replace-dead audits "
@@ -3422,6 +3422,8 @@ def _main():
         return run_weekly_report(args)
     if args.kind == "backup":
         return run_backup(args)
+    if args.kind == "health-check":
+        return run_health_check(args)
 
     if requests is None:
         log("ERROR: the 'requests' package is required (pip install requests)")
@@ -3581,6 +3583,133 @@ def _main():
     log(f"Wrote {len(added)} new entries to data/feed.json "
         f"(total now {len(feed)}).")
     return 0
+
+
+# ---------------------------------------------------------- health check
+# --kind health-check, added 2026-12-11 (hardening item 3). Verifies
+# both public hosts respond, their feed.json parses, the local feed
+# is sane, sw.js version is readable and data/ai-report.json exists.
+# REPORT-ONLY by default; --apply merges a tiny date-stamped health
+# section into data/ai-report.json (written only when it changes, so
+# at most about once a day when healthy). Returns 2 when a problem
+# is found so the workflow step is visibly red; the workflow should
+# run it with continue-on-error so the commit step still runs.
+
+HEALTH_HOSTS = (
+    "https://anxietyovrof-code.github.io/Movieghar/",
+    "https://movieghar-32l.pages.dev/",
+)
+
+
+def _health_http_status(url):
+    r = http_get(url, timeout=25)
+    return None if r is None else r.status_code, r
+
+
+def run_health_check(args):
+    problems = []
+    feed = []
+    try:
+        feed, _ids, _titles = load_feed(args.root)
+        problems.extend(_strict_feed_problems(feed))
+        if not feed:
+            problems.append("local feed is empty")
+    except FeedGuardError as e:
+        problems.append(f"local feed invalid: {e}")
+    backup_path = os.path.join(args.root, FEED_BACKUP_PATH)
+    if feed and os.path.exists(backup_path):
+        try:
+            backup_feed, _raw = _read_feed_file(backup_path)
+            allowed = max(1, min(20, math.ceil(len(backup_feed) * 0.02)))
+            if len(backup_feed) - len(feed) > allowed:
+                problems.append(
+                    f"local feed {len(feed)} is much smaller than backup "
+                    f"{len(backup_feed)}")
+        except FeedGuardError as e:
+            problems.append(f"feed backup invalid: {e}")
+    sw_version = None
+    try:
+        with open(os.path.join(args.root, "sw.js"), encoding="utf-8") as f:
+            m = re.search(r"cinemaghar-v(\d+)", f.read())
+        sw_version = int(m.group(1)) if m else None
+    except OSError as e:
+        problems.append(f"sw.js unreadable: {e}")
+    if sw_version is None:
+        problems.append("sw.js CACHE version not readable")
+    report_path = os.path.join(args.root, AI_REPORT_PATH)
+    ai_report = None
+    ai_report_present = os.path.exists(report_path)
+    if not ai_report_present:
+        problems.append("data/ai-report.json missing")
+    else:
+        try:
+            with open(report_path, encoding="utf-8") as f:
+                ai_report = json.load(f)
+            if not isinstance(ai_report, dict):
+                problems.append("data/ai-report.json is not an object")
+                ai_report = None
+        except (OSError, ValueError) as e:
+            problems.append(f"data/ai-report.json invalid: {e}")
+    hosts = []
+    for host in HEALTH_HOSTS:
+        status, _r = _health_http_status(host)
+        feed_status, feed_r = _health_http_status(host + "data/feed.json")
+        remote_count = None
+        if status != 200:
+            problems.append(f"{host} HTTP {status}")
+        if feed_status != 200 or feed_r is None:
+            problems.append(f"{host}data/feed.json HTTP {feed_status}")
+        else:
+            try:
+                remote = feed_r.json()
+                _validate_feed_structure(remote, f"{host}data/feed.json")
+                remote_count = len(remote)
+                if feed:
+                    lag_allowed = max(100, math.ceil(len(feed) * 0.05))
+                    if len(feed) - remote_count > lag_allowed:
+                        problems.append(
+                            f"{host} feed count {remote_count} lags local "
+                            f"{len(feed)} by more than {lag_allowed}")
+            except Exception as e:  # noqa: BLE001 - report, never crash
+                problems.append(f"{host}data/feed.json invalid: {e}")
+        hosts.append({"url": host, "http": status,
+                      "feedHttp": feed_status,
+                      "feedEntries": remote_count})
+    health = {
+        "checkedDate": today_dhaka(),
+        "status": "problem" if problems else "ok",
+        "problems": problems,
+        "feedEntries": len(feed),
+        "swVersion": sw_version,
+        "aiReportPresent": ai_report_present,
+        "hosts": hosts,
+    }
+    log("Free AI health-check — " + ("OK" if not problems else
+        "PROBLEM: " + "; ".join(problems)))
+    log(json.dumps(health, ensure_ascii=False, indent=1, sort_keys=True))
+    if args.dry_run or not args.apply:
+        log("REPORT-ONLY — data/ai-report.json health section NOT written "
+            "(pass --apply to write; --dry-run always wins).")
+        return 2 if problems else 0
+    report = ai_report if isinstance(ai_report, dict) else {
+        "generatedDate": today_dhaka()}
+    old_health = report.get("health") if isinstance(report, dict) else None
+    comparable_old = dict(old_health) if isinstance(old_health, dict) else None
+    comparable_new = dict(health)
+    if comparable_old is not None:
+        comparable_old.pop("checkedDate", None)
+    comparable_new.pop("checkedDate", None)
+    if old_health == health or (
+            comparable_old == comparable_new
+            and isinstance(old_health, dict)
+            and old_health.get("checkedDate") == health["checkedDate"]):
+        log("Health section unchanged — ai-report.json not rewritten.")
+        return 2 if problems else 0
+    report["health"] = health
+    _atomic_write_text(report_path, json.dumps(
+        report, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
+    log("Wrote health section to data/ai-report.json.")
+    return 2 if problems else 0
 
 
 def main():
