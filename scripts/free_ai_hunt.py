@@ -89,28 +89,20 @@ Usage:
 """
 
 import argparse
+import hashlib
 import json
+import math
 import os
 import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import unicodedata
 import urllib.parse
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timedelta, timezone
-
-import argparse
-import json
-import os
-import re
-import shutil
-import subprocess
-import sys
-import time
-import unicodedata
-import urllib.parse
 from datetime import datetime, timedelta, timezone
 
 try:
@@ -119,6 +111,7 @@ except ImportError:  # pragma: no cover
     requests = None
 
 FEED_PATH = os.path.join("data", "feed.json")
+FEED_BACKUP_PATH = os.path.join("data", "feed-backup.json")
 UA = {"User-Agent": "CinemaJhuliFreeHunt/1.0 (github.com/anxietyovrof-code/Movieghar)"}
 
 # ---------------------------------------------------------------- channels
@@ -928,11 +921,162 @@ def gemini_judge(api_key, title, channel_label, description):
     return None
 
 
+# ---------------------------------------------------------------- feed safety
+class FeedGuardError(RuntimeError):
+    """A feed read/write was refused to avoid corrupting data/feed.json."""
+
+
+_FEED_BASELINES = {}
+
+
+def _feed_id_counts(feed):
+    return Counter(
+        e.get("youtubeId").strip() for e in feed
+        if isinstance(e, dict) and isinstance(e.get("youtubeId"), str)
+        and e.get("youtubeId").strip())
+
+
+def _validate_feed_structure(feed, label):
+    if not isinstance(feed, list):
+        raise FeedGuardError(f"{label} is not a JSON list")
+    for i, entry in enumerate(feed):
+        if not isinstance(entry, dict):
+            raise FeedGuardError(f"{label}[{i}] is not an object")
+
+
+def _validate_feed_candidate(feed, baseline):
+    """Refuse a candidate feed that looks like a bug, not an update.
+
+    Hunts only add, replacements keep the count, and confirmed-dead
+    removals are expected to be rare. A drop over 2% (capped at 20)
+    therefore aborts instead of publishing a mass deletion. Existing
+    duplicate IDs are not made worse; newly introduced duplicates,
+    missing name/kind and non-object entries always abort.
+    """
+    _validate_feed_structure(feed, "candidate feed")
+    _validate_feed_structure(baseline, "baseline feed")
+    for i, entry in enumerate(feed):
+        if not isinstance(entry.get("name"), str) or not entry["name"].strip():
+            raise FeedGuardError(f"candidate feed[{i}] has no name")
+        if not isinstance(entry.get("kind"), str) or not entry["kind"].strip():
+            raise FeedGuardError(f"candidate feed[{i}] has no kind")
+        yid = entry.get("youtubeId")
+        if yid not in (None, "") and not isinstance(yid, str):
+            raise FeedGuardError(f"candidate feed[{i}] youtubeId is not text")
+    drop = len(baseline) - len(feed)
+    allowed_drop = 0
+    if baseline:
+        allowed_drop = max(1, min(20, math.ceil(len(baseline) * 0.02)))
+    if drop > allowed_drop:
+        raise FeedGuardError(
+            f"entry count would drop {len(baseline)} -> {len(feed)} "
+            f"({drop} lost; guard allows at most {allowed_drop})")
+    base_counts = _feed_id_counts(baseline)
+    for vid, count in _feed_id_counts(feed).items():
+        if count > max(1, base_counts.get(vid, 0)):
+            raise FeedGuardError(
+                f"duplicate top-level YouTube ID would be introduced: {vid} "
+                f"x{count}")
+
+
+def _read_feed_file(path):
+    try:
+        with open(path, "rb") as f:
+            raw = f.read()
+    except OSError as e:
+        raise FeedGuardError(f"cannot read {path}: {e}") from e
+    try:
+        data = json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as e:
+        raise FeedGuardError(f"{path} is not valid UTF-8 JSON: {e}") from e
+    _validate_feed_structure(data, path)
+    return data, raw
+
+
+def _atomic_write_text(path, text):
+    """Write via a same-directory temp file + fsync + os.replace.
+    A crash can leave the temp file, never a half-written target."""
+    directory = os.path.dirname(os.path.abspath(path))
+    os.makedirs(directory, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(prefix=".free-ai-", suffix=".tmp",
+                               dir=directory)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
+            f.write(text)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, path)
+        tmp = None
+        try:
+            dfd = os.open(directory, os.O_RDONLY)
+            try:
+                os.fsync(dfd)
+            finally:
+                os.close(dfd)
+        except OSError:
+            pass
+    finally:
+        if tmp and os.path.exists(tmp):
+            os.unlink(tmp)
+
+
+def _write_feed(root, feed, style="repo"):
+    """Guarded, atomic shared write path for every feed-writing mode.
+
+    style='repo' preserves indent=1/sort_keys/no trailing newline;
+    style='pretty' preserves the hunt/replace indent=2 + newline.
+    Raises FeedGuardError and leaves the original untouched on any
+    sanity failure or if feed.json changed since this process loaded it.
+    """
+    path = os.path.join(root, FEED_PATH)
+    key = os.path.abspath(root)
+    baseline_info = _FEED_BASELINES.get(key)
+    try:
+        if baseline_info is None:
+            baseline, raw = _read_feed_file(path)
+            baseline_info = {
+                "feed": baseline,
+                "sha256": hashlib.sha256(raw).hexdigest(),
+            }
+        else:
+            _current, raw = _read_feed_file(path)
+            if hashlib.sha256(raw).hexdigest() != baseline_info["sha256"]:
+                raise FeedGuardError(
+                    "data/feed.json changed since this run loaded it; "
+                    "refusing to overwrite another writer's update")
+        _validate_feed_candidate(feed, baseline_info["feed"])
+        if style == "pretty":
+            text = json.dumps(feed, ensure_ascii=False, indent=2) + "\n"
+        elif style == "repo":
+            text = json.dumps(feed, ensure_ascii=False, indent=1,
+                              sort_keys=True)
+        else:
+            raise FeedGuardError(f"unknown feed write style: {style}")
+        reparsed = json.loads(text)
+        _validate_feed_candidate(reparsed, baseline_info["feed"])
+        _atomic_write_text(path, text)
+    except FeedGuardError as e:
+        log(f"ERROR: FEED GUARD REFUSED WRITE — {e}. "
+            "Original data/feed.json left untouched.")
+        raise
+    except (TypeError, ValueError, OSError) as e:
+        log(f"ERROR: FEED WRITE FAILED SAFELY — {e}. "
+            "Original data/feed.json left untouched if replace had not run.")
+        raise FeedGuardError(str(e)) from e
+    _FEED_BASELINES[key] = {
+        "feed": reparsed,
+        "sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
+    }
+
+
 # ---------------------------------------------------------------- main hunt
 def load_feed(root):
     path = os.path.join(root, FEED_PATH)
-    with open(path, encoding="utf-8") as f:
-        data = json.load(f)
+    data, raw = _read_feed_file(path)
+    _FEED_BASELINES[os.path.abspath(root)] = {
+        "feed": json.loads(raw.decode("utf-8")),
+        "sha256": hashlib.sha256(raw).hexdigest(),
+    }
     ids = {e.get("youtubeId") for e in data if e.get("youtubeId")}
     titles = {norm_title(e.get("name") or e.get("title") or "") for e in data}
     return data, ids, titles
@@ -1848,12 +1992,9 @@ def run_replace_dead(args):
     if not report["replaced"] and not report["removed"]:
         log("Nothing to replace or remove — feed unchanged.")
         return 0
-    path = os.path.join(args.root, FEED_PATH)
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(feed, f, ensure_ascii=False, indent=2)
-        f.write("\n")
+    _write_feed(args.root, feed, style="pretty")
     log(f"Wrote {len(report['replaced'])} replacements + "
-        f"{len(report['removed'])} removals to {path} "
+        f"{len(report['removed'])} removals to data/feed.json "
         f"(total now {len(feed)}).")
     return 0
 
@@ -2835,16 +2976,6 @@ def _enrich_lookup(entry):
     return {"cast": cast, "genre": genre, "source": source, "url": url}
 
 
-def _write_feed(root, feed):
-    """Write data/feed.json in the repo's current format (indent=1,
-    sort_keys, ensure_ascii=False, no trailing newline) so automated
-    diffs stay minimal."""
-    path = os.path.join(root, FEED_PATH)
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(json.dumps(feed, ensure_ascii=False, indent=1,
-                           sort_keys=True))
-
-
 def _run_enrich(args, field):
     """Shared cast-fill / genre-fill runner. field is 'cast' or
     'genre'. Movies only, blank field only, newest first, capped."""
@@ -3117,7 +3248,7 @@ def run_weekly_report(args):
     return 0
 
 
-def main():
+def _main():
     ap = argparse.ArgumentParser(
         description="Free AI movie/natok/series hunt for সিনেমা ঝুলি")
     ap.add_argument("--root", default=".", help="repo checkout root (default: .)")
@@ -3319,17 +3450,22 @@ def main():
     if not added:
         log("Nothing new verified — feed unchanged.")
         return 0
-    path = os.path.join(args.root, FEED_PATH)
     if not is_series:
         # Series mode already applied its appends/new entries to the
         # in-memory feed above; movie/natok modes append new entries.
         feed.extend(added)
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(feed, f, ensure_ascii=False, indent=2)
-        f.write("\n")
-    log(f"Wrote {len(added)} new entries to {path} "
+    _write_feed(args.root, feed, style="pretty")
+    log(f"Wrote {len(added)} new entries to data/feed.json "
         f"(total now {len(feed)}).")
     return 0
+
+
+def main():
+    try:
+        return _main()
+    except FeedGuardError as e:
+        log(f"ERROR: {e}")
+        return 2
 
 
 if __name__ == "__main__":
