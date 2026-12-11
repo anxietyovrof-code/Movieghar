@@ -1,56 +1,86 @@
 {
  "addedLast7Days": {
-  "movie": 1265,
+  "movie": 1270,
   "natok": 1419,
-  "series": 285
+  "series": 286
  },
- "addedLast7DaysTotal": 2969,
+ "addedLast7DaysTotal": 2975,
  "byKind": {
-  "movie": 1659,
+  "movie": 1664,
   "natok": 1419,
-  "series": 292
+  "series": 293
  },
  "duplicateIds": 0,
  "duplicateTitleYearProvider": 5,
- "generatedDate": "2026-12-11",
+ "generatedDate": "2026-12-12",
  "health": {
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 0.0,
+   "ageHours": 5.4,
    "entries": 3370,
    "present": true
   },
-  "checkedDate": "2026-12-11",
+  "checkedDate": "2026-12-12",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 3370,
+  "feedEntries": 3376,
   "hosts": [
    {
-    "feedEntries": 3370,
+    "feedEntries": 3380,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 3370,
+    "feedEntries": 3380,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
    }
   ],
   "lastRestore": null,
-  "newestAddedDate": "2026-12-11",
+  "newestAddedDate": "2026-12-12",
   "problems": [],
   "reasons": [],
   "selfDiagnosis": null,
   "status": "ok",
-  "swVersion": 230,
+  "swVersion": 231,
   "verdict": "ok"
  },
- "moviesTotal": 1659,
- "moviesWithCast": 924,
- "moviesWithGenre": 1604,
+ "moviesTotal": 1664,
+ "moviesWithCast": 967,
+ "moviesWithGenre": 1609,
  "newestTitles": [
+  {
+   "addedDate": "2026-12-12",
+   "kind": "movie",
+   "name": "Sabhaapathy"
+  },
+  {
+   "addedDate": "2026-12-12",
+   "kind": "movie",
+   "name": "Raja Raja Chora"
+  },
+  {
+   "addedDate": "2026-12-12",
+   "kind": "movie",
+   "name": "Jungbaaz Khiladi"
+  },
+  {
+   "addedDate": "2026-12-12",
+   "kind": "series",
+   "name": "Bano (বানো)"
+  },
+  {
+   "addedDate": "2026-12-12",
+   "kind": "movie",
+   "name": "Ardh"
+  },
+  {
+   "addedDate": "2026-12-12",
+   "kind": "movie",
+   "name": "90 ML"
+  },
   {
    "addedDate": "2026-12-11",
    "kind": "natok",
@@ -120,38 +150,8 @@
    "addedDate": "2026-12-11",
    "kind": "movie",
    "name": "Vijetha"
-  },
-  {
-   "addedDate": "2026-12-11",
-   "kind": "movie",
-   "name": "Vijay Meri Hai"
-  },
-  {
-   "addedDate": "2026-12-11",
-   "kind": "natok",
-   "name": "Vanishing Man Returns (ভ্যানিশিং ম্যান রিটার্নস)"
-  },
-  {
-   "addedDate": "2026-12-11",
-   "kind": "movie",
-   "name": "Uru The Trap"
-  },
-  {
-   "addedDate": "2026-12-11",
-   "kind": "natok",
-   "name": "Uposhongshar (উপসংসার)"
-  },
-  {
-   "addedDate": "2026-12-11",
-   "kind": "series",
-   "name": "Udaari (উড়ারি)"
-  },
-  {
-   "addedDate": "2026-12-11",
-   "kind": "natok",
-   "name": "Tumi Ami O Se"
   }
  ],
- "totalTitles": 3370,
+ "totalTitles": 3376,
  "windowDays": 7
 }
