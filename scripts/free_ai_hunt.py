@@ -37,7 +37,7 @@ default), full natoks (--kind natok), or full series episodes
 Usage:
     python3 scripts/free_ai_hunt.py [--root DIR] [--dry-run]
                                    [--limit-per-channel N]
-                                   [--kind {movie,natok,series,replace-dead,livetv-detect,livetv-replace,cast-fill,genre-fill,poster-upgrade,dup-check}]
+                                   [--kind {movie,natok,series,replace-dead,livetv-detect,livetv-replace,cast-fill,genre-fill,poster-upgrade,dup-check,weekly-report}]
                                    [--apply] [--report-out PATH]
 - Replace-dead (--kind replace-dead, movies only): BACKUP for the 15-minute
   Live TV sweep, for when Muse tokens run out. Full oEmbed audit of every
@@ -3048,6 +3048,75 @@ def run_dup_check(args):
     return 0
 
 
+# ---------------------------------------------------------- weekly report
+# --kind weekly-report, added 2026-12-11 (complete-AI build item 6).
+# Summarizes the last 7 days into a tiny data/ai-report.json: counts
+# added by kind (addedDate within 7 days, Asia/Dhaka), total titles,
+# cast/genre coverage, duplicate-check counts, newest titles (capped
+# at 20). Date-only stamp (no time of day) so the file changes at
+# most once a day and never forces a noisy commit. REPORT-ONLY by
+# default (prints the JSON); --apply writes data/ai-report.json,
+# --dry-run wins. Never touches data/feed.json.
+
+AI_REPORT_PATH = "data/ai-report.json"
+
+
+def run_weekly_report(args):
+    feed, _ids, _titles = load_feed(args.root)
+    today = datetime.now(timezone(timedelta(hours=6))).date()
+    since = today - timedelta(days=6)
+    added = {"movie": 0, "natok": 0, "series": 0}
+    newest = []
+    for e in feed:
+        d = e.get("addedDate") or ""
+        try:
+            day = datetime.strptime(d, "%Y-%m-%d").date()
+        except ValueError:
+            continue
+        if since <= day <= today:
+            if e.get("kind") in added:
+                added[e["kind"]] += 1
+            newest.append((d, e.get("name") or "", e.get("kind") or ""))
+    newest.sort(reverse=True)
+    movies = [e for e in feed if e.get("kind") == "movie"]
+    dup = _dup_check(feed)
+    report = {
+        "generatedDate": today.isoformat(),
+        "windowDays": 7,
+        "totalTitles": len(feed),
+        "byKind": {k: sum(1 for e in feed if e.get("kind") == k)
+                   for k in ("movie", "natok", "series")},
+        "addedLast7Days": added,
+        "addedLast7DaysTotal": sum(added.values()),
+        "moviesWithCast": sum(1 for e in movies if e.get("cast")),
+        "moviesTotal": len(movies),
+        "moviesWithGenre": sum(
+            1 for e in movies if (e.get("genre") or "").strip()),
+        "duplicateIds": len(dup["id_dupes"]),
+        "duplicateTitleYearProvider": len(dup["title_dupes"]),
+        "newestTitles": [{"name": n, "kind": k, "addedDate": d}
+                         for d, n, k in newest[:20]],
+    }
+    text = json.dumps(report, ensure_ascii=False, indent=1,
+                      sort_keys=True)
+    log(f"Free AI weekly-report — {report['addedLast7DaysTotal']} "
+        f"added in last 7 days ({added}), {len(feed)} total titles, "
+        f"cast {report['moviesWithCast']}/{len(movies)}, genre "
+        f"{report['moviesWithGenre']}/{len(movies)}, duplicate IDs "
+        f"{report['duplicateIds']}")
+    if args.dry_run or not args.apply:
+        log("REPORT-ONLY — data/ai-report.json was NOT written "
+            "(pass --apply to write; --dry-run always wins).")
+        print(text)
+        return 0
+    path = os.path.join(args.root, AI_REPORT_PATH)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text + "\n")
+    log(f"Wrote {AI_REPORT_PATH} ({len(text)} bytes).")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(
         description="Free AI movie/natok/series hunt for সিনেমা ঝুলি")
@@ -3059,7 +3128,7 @@ def main():
                                        "replace-dead", "livetv-detect",
                                        "livetv-replace", "cast-fill",
                                        "genre-fill", "poster-upgrade",
-                                       "dup-check"],
+                                       "dup-check", "weekly-report"],
                     default="movie",
                     help="hunt full movies (default), full natoks, "
                          "or full series episodes; replace-dead audits "
@@ -3097,6 +3166,8 @@ def main():
         return run_poster_upgrade(args)
     if args.kind == "dup-check":
         return run_dup_check(args)
+    if args.kind == "weekly-report":
+        return run_weekly_report(args)
 
     if requests is None:
         log("ERROR: the 'requests' package is required (pip install requests)")
