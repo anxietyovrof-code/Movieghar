@@ -133047,12 +133047,6 @@
     "poster": "https://i.ytimg.com/vi/4AHGBntw59I/maxresdefault.jpg",
     "title": "Episode 81-82",
     "youtubeId": "4AHGBntw59I"
-   },
-   {
-    "addedDate": "2026-12-11",
-    "poster": "https://i.ytimg.com/vi/U_CrxJTnWAc/maxresdefault.jpg",
-    "title": "Episode 83-84",
-    "youtubeId": "U_CrxJTnWAc"
    }
   ],
   "genre": "Drama",
@@ -133062,7 +133056,7 @@
   "name": "Family Crisis",
   "poster": "https://i.ytimg.com/vi/3upAUCm7aRE/maxresdefault.jpg",
   "providerName": "NTV Natok (Official)",
-  "totalEpisodes": 84,
+  "totalEpisodes": 82,
   "videoUrl": "",
   "year": 2026,
   "youtubeId": "3upAUCm7aRE"
@@ -138807,6 +138801,21 @@
   "youtubeId": "8O8O0BNExDc"
  },
  {
+  "addedDate": "2026-12-11",
+  "country": "বাংলাদেশ",
+  "description": "Deepto Natok-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল নাটক — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Drama",
+  "industry": "ঢালিউড",
+  "kind": "natok",
+  "language": "বাংলা",
+  "name": "Ondhokar Shohor (অন্ধকার শহর)",
+  "poster": "https://i.ytimg.com/vi/mOMkgo3y4qM/maxresdefault.jpg",
+  "providerName": "Deepto Natok (Official)",
+  "videoUrl": "",
+  "year": 2026,
+  "youtubeId": "mOMkgo3y4qM"
+ },
+ {
   "aRated": true,
   "addedDate": "2026-12-11",
   "cast": [
@@ -138824,20 +138833,5 @@
   "videoUrl": "",
   "year": 2023,
   "youtubeId": "cn0dLikBpBs"
- },
- {
-  "addedDate": "2026-12-11",
-  "country": "বাংলাদেশ",
-  "description": "Deepto Natok-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল নাটক — সরাসরি YouTube প্লেয়ারেই চলবে।",
-  "genre": "Drama",
-  "industry": "ঢালিউড",
-  "kind": "natok",
-  "language": "বাংলা",
-  "name": "Ondhokar Shohor (অন্ধকার শহর)",
-  "poster": "https://i.ytimg.com/vi/mOMkgo3y4qM/maxresdefault.jpg",
-  "providerName": "Deepto Natok (Official)",
-  "videoUrl": "",
-  "year": 2026,
-  "youtubeId": "mOMkgo3y4qM"
  }
 ]
