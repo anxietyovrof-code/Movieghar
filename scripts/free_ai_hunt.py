@@ -3475,9 +3475,14 @@ def run_weekly_report(args):
         print(text)
         return 0
     path = os.path.join(args.root, AI_REPORT_PATH)
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(text + "\n")
+    # Merge into the existing report so health / lastRestore /
+    # selfDiagnosis sections written by other modes survive.
+    existing, _problem = _load_ai_report(args.root)
+    merged = dict(existing) if isinstance(existing, dict) else {}
+    merged.update(report)
+    text = json.dumps(merged, ensure_ascii=False, indent=1,
+                      sort_keys=True)
+    _atomic_write_text(path, text + "\n")
     log(f"Wrote {AI_REPORT_PATH} ({len(text)} bytes).")
     return 0
 
@@ -4039,16 +4044,42 @@ def run_health_check(args):
     except FeedGuardError as e:
         problems.append(f"local feed invalid: {e}")
     backup_path = os.path.join(args.root, FEED_BACKUP_PATH)
-    if feed and os.path.exists(backup_path):
+    backup_info = {"present": os.path.exists(backup_path),
+                   "entries": None, "ageHours": None}
+    if not backup_info["present"]:
+        problems.append("data/feed-backup.json missing "
+                        "(no restore point)")
+    else:
         try:
             backup_feed, _raw = _read_feed_file(backup_path)
-            allowed = max(1, min(20, math.ceil(len(backup_feed) * 0.02)))
-            if len(backup_feed) - len(feed) > allowed:
-                problems.append(
-                    f"local feed {len(feed)} is much smaller than backup "
-                    f"{len(backup_feed)}")
+            backup_info["entries"] = len(backup_feed)
+            probs = _strict_feed_problems(backup_feed)
+            if probs:
+                problems.append("feed backup invalid: " + "; ".join(probs))
+            elif feed:
+                allowed = max(1, min(20, math.ceil(len(backup_feed) * 0.02)))
+                if len(backup_feed) - len(feed) > allowed:
+                    problems.append(
+                        f"local feed {len(feed)} is much smaller than "
+                        f"backup {len(backup_feed)}")
         except FeedGuardError as e:
             problems.append(f"feed backup invalid: {e}")
+        meta_path = os.path.join(args.root, FEED_BACKUP_META_PATH)
+        try:
+            with open(meta_path, encoding="utf-8") as f:
+                meta = json.load(f)
+            made = datetime.fromisoformat(
+                str(meta["generatedAt"]).replace("Z", "+00:00"))
+            if made.tzinfo is None:
+                made = made.replace(tzinfo=timezone.utc)
+            age_h = (datetime.now(timezone.utc) - made).total_seconds() / 3600
+            backup_info["ageHours"] = round(age_h, 1)
+            if age_h > 48:
+                problems.append(f"feed backup is {age_h:.0f}h old "
+                                "(refresh overdue)")
+        except Exception:  # noqa: BLE001 - age unknown is a finding
+            problems.append("feed backup age unknown "
+                            "(meta missing/invalid)")
     sw_version = None
     try:
         with open(os.path.join(args.root, "sw.js"), encoding="utf-8") as f:
@@ -4061,6 +4092,7 @@ def run_health_check(args):
     report_path = os.path.join(args.root, AI_REPORT_PATH)
     ai_report = None
     ai_report_present = os.path.exists(report_path)
+    ai_report_valid = False
     if not ai_report_present:
         problems.append("data/ai-report.json missing")
     else:
@@ -4070,8 +4102,29 @@ def run_health_check(args):
             if not isinstance(ai_report, dict):
                 problems.append("data/ai-report.json is not an object")
                 ai_report = None
+            else:
+                ai_report_valid = True
         except (OSError, ValueError) as e:
             problems.append(f"data/ai-report.json invalid: {e}")
+    # Staleness: newest addedDate in the feed. No addition in 7 days
+    # means hunts are silently failing or sources dried up — flag it.
+    newest_added = None
+    for e in feed:
+        d = e.get("addedDate") or ""
+        try:
+            day = datetime.strptime(d, "%Y-%m-%d").date()
+        except ValueError:
+            continue
+        if newest_added is None or day > newest_added:
+            newest_added = day
+    today = datetime.now(timezone(timedelta(hours=6))).date()
+    days_since_newest = ((today - newest_added).days
+                         if newest_added else None)
+    if feed and (days_since_newest is None or days_since_newest > 7):
+        problems.append(
+            "feed stale: no addition in "
+            + (f"{days_since_newest} days" if days_since_newest is not None
+               else "any recorded addedDate"))
     hosts = []
     for host in HEALTH_HOSTS:
         status, _r = _health_http_status(host)
@@ -4100,10 +4153,19 @@ def run_health_check(args):
     health = {
         "checkedDate": today_dhaka(),
         "status": "problem" if problems else "ok",
+        "verdict": "problem" if problems else "ok",
+        "reasons": problems,
         "problems": problems,
         "feedEntries": len(feed),
+        "newestAddedDate": (newest_added.isoformat()
+                            if newest_added else None),
+        "daysSinceNewestAddition": days_since_newest,
+        "backup": backup_info,
         "swVersion": sw_version,
         "aiReportPresent": ai_report_present,
+        "aiReportValid": ai_report_valid,
+        "lastRestore": (ai_report.get("lastRestore")
+                        if isinstance(ai_report, dict) else None),
         "hosts": hosts,
     }
     log("Free AI health-check — " + ("OK" if not problems else
@@ -4113,6 +4175,11 @@ def run_health_check(args):
         log("REPORT-ONLY — data/ai-report.json health section NOT written "
             "(pass --apply to write; --dry-run always wins).")
         return 2 if problems else 0
+    # ai-report.json is derived data: if it is missing/corrupt,
+    # regenerate it from scratch (weekly-report refills its section).
+    if not isinstance(ai_report, dict):
+        log("data/ai-report.json missing/corrupt — regenerating it "
+            "from scratch (derived data, safe to rebuild).")
     report = ai_report if isinstance(ai_report, dict) else {
         "generatedDate": today_dhaka()}
     old_health = report.get("health") if isinstance(report, dict) else None
