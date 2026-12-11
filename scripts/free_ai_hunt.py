@@ -37,7 +37,7 @@ default), full natoks (--kind natok), or full series episodes
 Usage:
     python3 scripts/free_ai_hunt.py [--root DIR] [--dry-run]
                                    [--limit-per-channel N]
-                                   [--kind {movie,natok,series,replace-dead,livetv-detect,livetv-replace,cast-fill,genre-fill}]
+                                   [--kind {movie,natok,series,replace-dead,livetv-detect,livetv-replace,cast-fill,genre-fill,poster-upgrade}]
                                    [--apply] [--report-out PATH]
 - Replace-dead (--kind replace-dead, movies only): BACKUP for the 15-minute
   Live TV sweep, for when Muse tokens run out. Full oEmbed audit of every
@@ -2917,6 +2917,83 @@ def run_genre_fill(args):
     return _run_enrich(args, "genre")
 
 
+# ---------------------------------------------------------- poster upgrade
+# --kind poster-upgrade, added 2026-12-11 (complete-AI build item 4).
+# Entries whose stored poster is a YouTube thumbnail below
+# maxresdefault (sddefault/hqdefault) get upgraded ONLY when the
+# maxresdefault URL HEAD-checks 200 with a real image size (YouTube
+# 404s missing maxres; a tiny placeholder body is also rejected).
+# Never downgrades, never stores a 404, never touches non-YouTube
+# posters. Cap 100 checks/run, rotating window like enrich modes.
+# REPORT-ONLY by default (--apply to write, --dry-run wins).
+# Writes ONLY data/feed.json.
+
+POSTER_MAX_CHECKS = 100
+_YTIMG_RE = re.compile(r"^https://i\.ytimg\.com/vi/([\w-]+)/(\w+)\.jpg$")
+
+
+def run_poster_upgrade(args):
+    if requests is None:
+        log("ERROR: the 'requests' package is required "
+            "(pip install requests)")
+        return 2
+    feed, _ids, _titles = load_feed(args.root)
+    todo = []
+    for e in feed:
+        m = _YTIMG_RE.match(e.get("poster") or "")
+        if (m and m.group(2) != "maxresdefault"
+                and m.group(1) == e.get("youtubeId")):
+            todo.append(e)
+    todo.sort(key=lambda e: (e.get("addedDate") or "",
+                             e.get("name") or ""), reverse=True)
+    if len(todo) > POSTER_MAX_CHECKS:
+        slot = int(time.time() // 7200)
+        start = (slot * POSTER_MAX_CHECKS) % len(todo)
+        todo = todo[start:] + todo[:start]
+    log(f"Free AI poster-upgrade — {len(todo)} entries below "
+        f"maxresdefault; cap {POSTER_MAX_CHECKS} checks")
+    upgraded, checks = [], 0
+    for e in todo:
+        if checks >= POSTER_MAX_CHECKS:
+            break
+        checks += 1
+        url = (f"https://i.ytimg.com/vi/{e['youtubeId']}/"
+               "maxresdefault.jpg")
+        try:
+            r = requests.head(url, timeout=20, allow_redirects=True,
+                              headers=UA)
+        except requests.RequestException:
+            r = None
+        size = 0
+        if r is not None:
+            try:
+                size = int(r.headers.get("Content-Length") or 0)
+            except ValueError:
+                size = 0
+        if r is not None and r.status_code == 200 and size > 8000:
+            e["poster"] = url
+            upgraded.append(e)
+            log(f"  + {e.get('name')} ({e.get('year')}): poster -> "
+                f"maxresdefault ({size} bytes)")
+        else:
+            log(f"  - {e.get('name')} ({e.get('year')}): maxres "
+                f"unavailable (HTTP "
+                f"{r.status_code if r is not None else 'error'}, "
+                f"{size} bytes) — poster kept")
+    log(f"==== poster-upgrade SUMMARY: {len(upgraded)} upgraded of "
+        f"{checks} checked ====")
+    if args.dry_run or not args.apply:
+        log("REPORT-ONLY — data/feed.json was NOT modified "
+            "(pass --apply to write; --dry-run always wins).")
+        return 0
+    if not upgraded:
+        log("Nothing upgraded — feed unchanged.")
+        return 0
+    _write_feed(args.root, feed)
+    log(f"Wrote {len(upgraded)} poster upgrades to data/feed.json.")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(
         description="Free AI movie/natok/series hunt for সিনেমা ঝুলি")
@@ -2927,7 +3004,7 @@ def main():
     ap.add_argument("--kind", choices=["movie", "natok", "series",
                                        "replace-dead", "livetv-detect",
                                        "livetv-replace", "cast-fill",
-                                       "genre-fill"],
+                                       "genre-fill", "poster-upgrade"],
                     default="movie",
                     help="hunt full movies (default), full natoks, "
                          "or full series episodes; replace-dead audits "
@@ -2961,6 +3038,8 @@ def main():
         return run_cast_fill(args)
     if args.kind == "genre-fill":
         return run_genre_fill(args)
+    if args.kind == "poster-upgrade":
+        return run_poster_upgrade(args)
 
     if requests is None:
         log("ERROR: the 'requests' package is required (pip install requests)")
