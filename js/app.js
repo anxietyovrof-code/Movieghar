@@ -2723,6 +2723,25 @@ function openDetail(item) {
   if (poster) { img.style.display = ''; setPosterSrc(img, poster, () => { img.style.display = 'none'; }); } else { img.style.display = 'none'; }
   $('#detailMeta').textContent = [item.year || '', item.genre || '', labelEn(item.language || ''), item.kind === 'series' ? t('series') : item.kind === 'natok' ? t('natok') : item.kind === 'other' ? t('other') : t('movies'), item.episodes && item.episodes.length ? (item.totalEpisodes ? item.episodes.length + ' of ' + item.totalEpisodes + ' ' : item.episodes.length + ' ') + t('episodes') : '', item.rating ? '★ ' + item.rating.toFixed(1) : '', item.providerName || ''].filter(Boolean).join(' · '); /* v135: episode count at the top of the detail view */
   $('#detailDesc').textContent = item.description || '';
+  // v223: actor page — tappable cast chips. Tapping a name runs the
+  // existing actor search (filteredItems already matches it.cast since
+  // v146); no search rebuild, no player code touched.
+  const descEl = $('#detailDesc');
+  let castRow = $('#detailCast');
+  if (!castRow) { castRow = h('div', { id: 'detailCast' }); descEl.after(castRow); }
+  castRow.textContent = '';
+  const castNames = Array.isArray(item.cast) ? item.cast.filter(Boolean) : (item.cast ? [item.cast] : []);
+  if (castNames.length) {
+    castRow.hidden = false;
+    castRow.append(h('div', { text: t('cast'), style: 'color:var(--muted);font-size:.85rem;margin-bottom:.35rem' }));
+    const chips = h('div', { style: 'display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.6rem' });
+    castNames.forEach(nm => {
+      const chip = h('button', { class: 'cast-chip', type: 'button', text: nm, style: 'border:1px solid var(--gold-line-strong,#d4af37);color:var(--accent,#d4af37);background:transparent;border-radius:999px;padding:.35rem .8rem;font-size:.85rem;cursor:pointer' });
+      chip.addEventListener('click', () => searchByActor(nm));
+      chips.append(chip);
+    });
+    castRow.append(chips);
+  } else castRow.hidden = true;
   $('#detailPlay').onclick = () => { closeModal('detailModal'); openPlayer(item); };
   // v206: big gold Play on the poster — Episode 1, or resume the last-watched episode.
   const heroPlay = $('#detailHeroPlay');
@@ -2758,6 +2777,18 @@ function openDetail(item) {
   m.hidden = false;
   document.body.style.overflow = 'hidden';
   if (S.tmdbKey && (item.tmdbId || item.name)) loadWatchProviders(item);
+}
+// v223: actor search from a cast chip — closes the detail view, puts the
+// actor's name in the search box and runs the existing search. On the
+// Archive/18+ tabs the main grid is not shown, so switch to Home first.
+function searchByActor(name) {
+  closeModal('detailModal');
+  if (S.tab === 'archive' || S.tab === 'adult') setTab('home');
+  const si = $('#searchInput');
+  if (si) si.value = name;
+  S.query = name; S.gridShown = 24;
+  renderGrid();
+  window.scrollTo({ top: 0 });
 }
 async function loadWatchProviders(item) {
   if (!item.tmdbId) return;
