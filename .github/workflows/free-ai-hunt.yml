@@ -50,6 +50,9 @@ concurrency:
 jobs:
   hunt:
     runs-on: ubuntu-latest
+    env:
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
     timeout-minutes: 90
     steps:
       - name: Check out repo
