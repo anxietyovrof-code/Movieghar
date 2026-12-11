@@ -304,9 +304,25 @@ function refreshLibrary() {
 /* ---------------- Mega Repo & providers ---------------- */
 const BAKED_REPO_URL = 'data/mega-repo/repo.json';
 const LIVE_REPO_URL = ''; // live mega-repo sync disabled by the owner — only the owner's own repos are used.
+// v227 (Item 8): dedupe identical sync-log lines within 30s — a momentary
+// network drop used to spam the log with 7 identical warnings in 2s.
+// Repeats bump a (×N) counter on the one existing line instead.
+const syncLogSeen = new Map();
 function logSync(msg, kind) {
+  const now = Date.now();
+  const key = (kind || 'info') + '|' + msg;
+  const seen = syncLogSeen.get(key);
+  if (seen && now - seen.ts < 30000 && S.syncLog.includes(seen.entry)) {
+    seen.ts = now; seen.count += 1;
+    seen.entry.time = new Date().toLocaleTimeString();
+    seen.entry.msg = msg + ' (\u00d7' + seen.count + ')';
+    renderSyncLog();
+    return;
+  }
   const entry = { time: new Date().toLocaleTimeString(), msg, kind: kind || 'info' };
   S.syncLog.unshift(entry); if (S.syncLog.length > 60) S.syncLog.pop();
+  syncLogSeen.set(key, { ts: now, count: 1, entry });
+  if (syncLogSeen.size > 80) { for (const [k, v] of syncLogSeen) { if (now - v.ts >= 30000) syncLogSeen.delete(k); } }
   renderSyncLog();
 }
 function renderSyncLog() {
@@ -561,8 +577,10 @@ function feedAdultItems(query) {
 // a search typed while a page was loading never ran, and the grid kept
 // showing the PREVIOUS title's cards (the v69 tap-test's stale Tayuu
 // card right after closing Tayuu). Aborting also frees the connection.
-let adultGen = 0; let adultCtl = null;
-async function loadAdultPage(page, query) {
+let adultGen = 0; let adultCtl = null; let adultRetryTimer = null;
+async function loadAdultPage(page, query, isRetry) {
+  // v227 (Item 8): any fresh load cancels a pending auto-retry.
+  if (adultRetryTimer) { clearTimeout(adultRetryTimer); adultRetryTimer = null; }
   if (S.adultDone && page !== 1) return; // nothing more to load
   if (S.adultLoading && adultCtl) adultCtl.abort(); // supersede the stale load
   const gen = ++adultGen;
@@ -617,6 +635,15 @@ async function loadAdultPage(page, query) {
     // be findable by name even when the IA search itself is unreachable.
     if (page === 1 && !query) { S.adultItems = [...feedAdultItems(''), ...adultSeedItems()]; S.adultPage = 1; if (S.tab === 'adult') renderAdultGrid(); }
     else if (page === 1 && query) { const nq = norm(query); S.adultItems = [...adultSeedItems().filter(s => norm(s.name).includes(nq) || norm(s.iaId).includes(nq)), ...feedAdultItems(query)]; S.adultPage = 1; if (S.tab === 'adult') renderAdultGrid(); }
+    // v227 (Item 8): ONE automatic retry after ~15s — only if the user is
+    // still on the 18+ tab and no newer load superseded this one. A failed
+    // retry does not schedule another (isRetry), so it can never loop.
+    if (!isRetry) {
+      adultRetryTimer = setTimeout(() => {
+        adultRetryTimer = null;
+        if (S.tab === 'adult' && gen === adultGen && !S.adultLoading) loadAdultPage(page, query, true);
+      }, 15000);
+    }
   } finally { if (gen === adultGen) S.adultLoading = false; } // a superseding load owns the flag now
 }
 /* v55: free adult tube sites as LINK cards inside the age-gated 18+ folder
