@@ -1363,7 +1363,7 @@ const LIVE_CHANNELS = [
   // max 720p, embedding allowed, title "LIVE: EKATTOR TV LIVE".
   // v217: ID refreshed 2026-12-10 22:05 sweep — old _6Xi56ZKYks ended; new we-X2YVtiSk verified live, 1080p, oEmbed 200.
   { name: 'Ekattor TV', nameBn: 'একাত্তর টিভি', cat: 'bd', youtubeId: 'we-X2YVtiSk', liveChannel: 'UCtqvtAVmad5zywaziN6CbfA' },
-  { name: 'Channel 24', nameBn: 'চ্যানেল ২৪', cat: 'bd', youtubeId: 'WMlDSbd6uB0', liveChannel: 'UCHLqIOMPk20w-6cFgkA90jw' },
+  { name: 'Channel 24', nameBn: 'চ্যানেল ২৪', cat: 'bd', youtubeId: '69li7Ocvx5A', liveChannel: 'UCHLqIOMPk20w-6cFgkA90jw' },
   { name: 'Independent TV', nameBn: 'ইনডিপেনডেন্ট টিভি', cat: 'bd', youtubeId: '-GpTbaAbX5w', liveChannel: 'UCATUkaOHwO9EP_W87zCiPbA' },
   // v42: ID refreshed 2026-12-05 16:19 sweep — old 5dAD8uAyqdE dead since
   // 2026-11-27 ("This live stream recording is not available"); new
