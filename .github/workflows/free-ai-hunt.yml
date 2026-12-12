@@ -37,11 +37,14 @@ name: Free AI movie hunt
 on:
   schedule:
     # Every 2 hours, at :15 UTC (offset from the Muse jobs, which run at :45).
-    - cron: "17 */2 * * *"
+    - cron: "7 */2 * * *"
+    - cron: "27 */2 * * *"
+    - cron: "47 */2 * * *"
   workflow_dispatch:  # manual run from the Actions tab (for testing)
 
 permissions:
   contents: write  # needed to commit data/feed.json with GITHUB_TOKEN
+  actions: read
 
 concurrency:
   group: free-ai-hunt
@@ -54,6 +57,7 @@ jobs:
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
       YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+      GH_TOKEN: ${{ github.token }}
     timeout-minutes: 90
     steps:
       - name: Check out repo
