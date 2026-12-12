@@ -159,6 +159,7 @@
 <footer class="footer">
   <p><strong>সিনেমা ঝুলি</strong> · <span data-i18n="footerNote">Only free, public-domain and authorized content — no pirated sources.</span></p>
   <p class="fine" data-i18n="footerFine">Library and settings are stored in this device’s browser.</p>
+  <p><button id="complaintBtnFooter" class="complaint-footer-link" type="button">📩 <span data-i18n="complaintBtn">অভিযোগ / অনুরোধ</span></button></p>
 </footer>
 
 <!-- Detail modal -->
@@ -649,12 +650,40 @@
     <h3 class="guide-sub" data-i18n="statusTitle">সাইটের অবস্থা</h3>
     <div id="guideStatusBox" class="guide-status" aria-live="polite"></div>
     <button id="installBtnGuide" class="btn primary install-guide-btn" type="button" hidden>⬇ <span data-i18n="installApp">Install app</span></button>
+    <button id="complaintBtnGuide" class="btn complaint-guide-btn" type="button">📩 <span data-i18n="complaintBtn">অভিযোগ / অনুরোধ</span></button>
     <h3 class="guide-sub" data-i18n="guideTopics">গাইড</h3>
     <div id="guideTopics" class="guide-topics"></div>
     <div id="guideStepsWrap" class="guide-steps-wrap" hidden>
       <h3 id="guideStepsTitle" class="guide-steps-title"></h3>
       <ol id="guideSteps" class="guide-steps"></ol>
     </div>
+  </div>
+</div>
+
+
+<!-- Complaint box (v237): visitors report a problem / request a movie;
+     instant auto-reply with real fix steps + the message is emailed to
+     the owner (FormSubmit) and kept on this device. -->
+<div class="modal" id="complaintModal" hidden role="dialog" aria-modal="true" aria-labelledby="complaintTitle">
+  <div class="modal-backdrop" data-close="complaintModal"></div>
+  <div class="modal-card complaint-card">
+    <button class="icon-btn close-x" type="button" data-close="complaintModal" aria-label="Close">✕</button>
+    <h2 id="complaintTitle">📩 <span data-i18n="complaintTitle">অভিযোগ / অনুরোধ</span></h2>
+    <p class="complaint-intro" data-i18n="complaintIntro">সমস্যা হলে বা কোনো মুভি চাইলে এখানে লিখুন — সাথে সাথে সমাধান জানিয়ে দেওয়া হবে, আর আপনার বার্তা আমাদের কাছে পৌঁছে যাবে।</p>
+    <label class="complaint-label" for="complaintCat" data-i18n="complaintCatLabel">কোন ধরনের সমস্যা?</label>
+    <select id="complaintCat" class="complaint-input">
+      <option value="notPlaying" data-i18n="catNotPlaying">ভিডিও চলছে না</option>
+      <option value="movieRequest" data-i18n="catMovieRequest">মুভি / নাটক চাই</option>
+      <option value="liveTv" data-i18n="catLiveTv">Live TV সমস্যা</option>
+      <option value="soundQuality" data-i18n="catSoundQuality">সাউন্ড / কোয়ালিটি সমস্যা</option>
+      <option value="other" data-i18n="catOther">অন্য সমস্যা</option>
+    </select>
+    <label class="complaint-label" for="complaintMsg" data-i18n="complaintMsgLabel">আপনার কথা লিখুন</label>
+    <textarea id="complaintMsg" class="complaint-input complaint-msg" rows="4" maxlength="1000" data-i18n-ph="complaintMsgPh" placeholder="যেমন: অমুক মুভিটা চলছে না / এই মুভিটা যোগ করুন…"></textarea>
+    <label class="complaint-label" for="complaintName" data-i18n="complaintNameLabel">নাম / যোগাযোগ (ঐচ্ছিক)</label>
+    <input id="complaintName" class="complaint-input" type="text" maxlength="120" autocomplete="name" data-i18n-ph="complaintNamePh" placeholder="নাম বা মোবাইল / ইমেইল">
+    <button id="complaintSend" class="btn primary complaint-send" type="button">📩 <span data-i18n="complaintSend">পাঠান</span></button>
+    <div id="complaintReply" class="complaint-reply" hidden aria-live="polite"></div>
   </div>
 </div>
 

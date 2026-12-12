@@ -607,3 +607,21 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .install-btn{font-family:inherit}
 .install-guide-btn{display:flex;align-items:center;justify-content:center;gap:.45rem;width:100%;margin:.7rem 0 .2rem;padding:.8rem 1rem;border-radius:999px;background:var(--gradient);color:var(--on-accent);border:1px solid transparent;font-weight:750;box-shadow:0 6px 16px rgba(212,175,55,.32)}
 .install-guide-btn:active{transform:scale(.98)}
+
+/* v237: complaint box — Gilt Frame gold modal + form */
+.complaint-guide-btn{display:flex;align-items:center;justify-content:center;gap:.45rem;width:100%;margin:.55rem 0 .2rem;padding:.8rem 1rem;border-radius:999px;background:var(--surface-2);color:var(--accent-2,var(--accent));border:1px solid var(--gold-line-strong);font-weight:750}
+.complaint-guide-btn:active{transform:scale(.98)}
+.complaint-footer-link{background:none;border:1px solid var(--gold-line);color:var(--accent-2,var(--accent));border-radius:999px;padding:.5rem 1.1rem;font-weight:700;font-size:.88rem;margin-top:.4rem}
+.complaint-card h2{font-family:var(--font-display)}
+.complaint-intro{color:var(--muted);line-height:1.6;margin:.2rem 0 1rem}
+.complaint-label{display:block;font-weight:700;margin:.85rem 0 .4rem}
+.complaint-input{width:100%;box-sizing:border-box;padding:.8rem .9rem;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit}
+.complaint-input:focus{outline:none;border-color:var(--gold-line-strong)}
+.complaint-msg{resize:vertical;min-height:6rem;line-height:1.55}
+.complaint-send{display:flex;align-items:center;justify-content:center;gap:.45rem;width:100%;margin-top:1.1rem;padding:.85rem 1rem;border-radius:999px;font-weight:800}
+.complaint-send:disabled{opacity:.55}
+.complaint-reply{margin-top:1rem;border:1px solid var(--gold-line);border-radius:var(--radius-sm);padding:.9rem 1rem;background:var(--surface-2);line-height:1.65}
+.complaint-reply h3{font-family:var(--font-display);margin:.1rem 0 .5rem;font-size:1.02rem}
+.complaint-reply ol{margin:.3rem 0;padding-left:1.25rem}
+.complaint-reply li{margin:.3rem 0}
+.complaint-reply .complaint-sent{color:var(--accent-2,var(--accent));font-weight:700;margin:.6rem 0 0}

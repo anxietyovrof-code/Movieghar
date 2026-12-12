@@ -4079,6 +4079,40 @@ def _dup_check(feed):
             "info_pairs": info_pairs}
 
 
+def _entry_richness(e):
+    """How complete an entry's metadata is (for merge proposals)."""
+    score = 0
+    for field in ("poster", "description", "cast", "genre",
+                  "language", "industry", "country", "addedDate"):
+        if _text(e.get(field)) or e.get(field):
+            score += 1
+    if isinstance(e.get("episodes"), list):
+        score += min(len(e["episodes"]), 10)
+    return score
+
+
+def _merge_proposals(dup):
+    """PROPOSE-ONLY duplicate merges: for each true duplicate group,
+    suggest keeping the richest-metadata entry. Nothing is deleted
+    or merged automatically — a human/Muse reviews and applies."""
+    proposals = []
+    groups = [(f"same YouTube ID {vid}", entries)
+              for vid, entries in sorted(dup["id_dupes"].items())]
+    groups += [(f"same title+year+provider {title} ({year})", entries)
+               for (title, year, _prov), entries
+               in sorted(dup["title_dupes"].items())]
+    for reason, entries in groups:
+        ranked = sorted(entries, key=_entry_richness, reverse=True)
+        proposals.append({
+            "reason": reason,
+            "keep": ranked[0].get("name"),
+            "keepYoutubeId": ranked[0].get("youtubeId"),
+            "drop": [e.get("name") for e in ranked[1:]],
+            "dropYoutubeIds": [e.get("youtubeId") for e in ranked[1:]],
+        })
+    return proposals
+
+
 def run_dup_check(args):
     feed, _ids, _titles = load_feed(args.root)
     r = _dup_check(feed)
@@ -4100,6 +4134,23 @@ def run_dup_check(args):
     log(f"==== dup-check SUMMARY: {len(r['id_dupes'])} duplicate IDs, "
         f"{len(r['title_dupes'])} title+year+provider duplicates, "
         f"{len(r['info_pairs'])} same-name info pairs ====")
+    proposals = _merge_proposals(r)
+    if proposals:
+        log(f"  merge PROPOSALS (never auto-applied): {len(proposals)}")
+        for prop in proposals[:10]:
+            log(f"    propose keep {prop['keep']!r}, merge/drop "
+                f"{prop['drop']} ({prop['reason']})")
+    if not args.dry_run:
+        try:
+            existing, _problem = _load_ai_report(args.root)
+            report = dict(existing) if isinstance(existing, dict) else {}
+            report["mergeProposals"] = proposals
+            report["mergeProposalsDate"] = today_dhaka()
+            _write_ai_report(args.root, report)
+            log("  merge proposals written to data/ai-report.json "
+                "(human/Muse reviews; AI never deletes)")
+        except Exception as ex:  # noqa: BLE001
+            log(f"  merge proposal write failed ({ex}) — log only")
     return 0
 
 
@@ -4596,6 +4647,48 @@ def _best_thumbnail(vid):
     return None
 
 
+def _repair_metadata(feed):
+    """Deterministic metadata completion. Returns count changed.
+    Description text is built ONLY from fields already on the entry
+    (provider, language, kind) — no invented plot/cast/year."""
+    kind_bn = {"movie": "মুভি", "natok": "নাটক", "series": "সিরিজ"}
+    changed = 0
+    for e in feed:
+        name = e.get("name")
+        if isinstance(name, str) and name != name.strip() and name.strip():
+            e["name"] = name.strip()
+            changed += 1
+        year = e.get("year")
+        if isinstance(year, str):
+            ys = year.strip()
+            if ys.isdigit() and 1900 <= int(ys) <= 2100:
+                e["year"] = int(ys)
+                changed += 1
+            elif ys and ys.lower() not in ("none", "null", "unknown"):
+                pass  # leave unusual-but-present values alone
+            elif ys:
+                e["year"] = ""
+                changed += 1
+        desc = _text(e.get("description"))
+        if not desc or desc.lower() in ("none", "null", "n/a", "-"):
+            provider = _text(e.get("providerName"))
+            language = _text(e.get("language"))
+            kind = kind_bn.get(_text(e.get("kind")), "ভিডিও")
+            bits = []
+            if provider:
+                bits.append(f"{provider}-এর অফিসিয়াল চ্যানেলের ফ্রি ফুল {kind}")
+            else:
+                bits.append(f"অফিসিয়াল ফ্রি ফুল {kind}")
+            if language:
+                bits.append(f"ভাষা: {language}")
+            e["description"] = " — ".join(bits) + "। সরাসরি সাইটের প্লেয়ারেই চলবে।"
+            changed += 1
+    if changed:
+        log(f"  metadata repair: {changed} deterministic fixes "
+            "(description/name/year)")
+    return changed
+
+
 def _self_repair_sweep(args):
     if requests is None:
         log("ERROR: the 'requests' package is required "
@@ -4665,10 +4758,15 @@ def _self_repair_sweep(args):
         except Exception as ex:  # noqa: BLE001 - one entry never aborts
             log(f"  ERROR: self-repair {e.get('name')} failed "
                 f"({type(ex).__name__}: {ex}) — skipped")
-    changed = len(repaired) + len(filled) + len(cleared)
+    # v237 metadata repair (deterministic, never guesses facts):
+    # blank/placeholder descriptions get a provider/language line,
+    # name whitespace is trimmed, junk years ('None', text) are
+    # cleared and numeric-string years normalized to int.
+    meta_fixed = _repair_metadata(feed)
+    changed = len(repaired) + len(filled) + len(cleared) + meta_fixed
     log(f"==== self-repair SUMMARY: {checks} checked, "
         f"{len(repaired)} posters repaired, {len(filled)} filled, "
-        f"{len(cleared)} cleared ====")
+        f"{len(cleared)} cleared, {meta_fixed} metadata repairs ====")
     if args.dry_run or not args.apply:
         log("REPORT-ONLY — data/feed.json was NOT modified "
             "(pass --apply to write; --dry-run always wins).")
@@ -5027,6 +5125,65 @@ def _search_name_priority(channel, trusted_names):
     return 1
 
 
+REQUESTS_PATH = os.path.join("data", "requests.json")
+REQUEST_MAX_PER_RUN = 5
+
+
+def _load_requests(root):
+    """Complaint-box / owner movie requests from data/requests.json.
+
+    Format: a JSON list of strings or objects
+    {"title": ..., "kind": "movie|natok|series", "language": ...,
+     "status": "pending|done"}. Missing/invalid file = no requests
+    (never an error: the hunt must not break on a bad requests file).
+    Done/blank entries are skipped; at most REQUEST_MAX_PER_RUN are
+    hunted per run so requests never starve the rotating pools."""
+    path = os.path.join(root or ".", REQUESTS_PATH)
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+    except (OSError, ValueError):
+        return []
+    if not isinstance(data, list):
+        return []
+    out = []
+    for item in data:
+        if isinstance(item, str):
+            item = {"title": item}
+        if not isinstance(item, dict):
+            continue
+        title = _text(item.get("title") or item.get("name"))
+        if not title or _text(item.get("status")).lower() == "done":
+            continue
+        kind = _text(item.get("kind")).lower()
+        if kind not in ("movie", "natok", "series"):
+            kind = "movie"
+        out.append({"title": title, "kind": kind,
+                    "language": _text(item.get("language"))})
+        if len(out) >= REQUEST_MAX_PER_RUN:
+            break
+    return out
+
+
+def _request_queries(root, existing_titles):
+    """Search-phase query tuples for pending requests, top priority.
+    A request already on the site is logged and skipped."""
+    queries = []
+    for req in _load_requests(root):
+        title = req["title"]
+        if norm_title(title) in existing_titles or \
+                norm_title(clean_name(title)) in existing_titles:
+            log(f"  [request] {title!r} — already on the site, skipped")
+            continue
+        suffix = {"movie": "full movie", "natok": "full natok",
+                  "series": "episode 1"}[req["kind"]]
+        lang = req["language"] or "বাংলা"
+        queries.append(("request", f"{title} {suffix}", req["kind"],
+                        lang, "", ""))
+        log(f"  [request] hunting requested {req['kind']}: {title!r}")
+    return queries
+
+
 def run_search_phase(feed, existing_ids, existing_titles, api_key,
                      gemini_on):
     """Search all of YouTube with rotating queries and verify every
@@ -5040,7 +5197,9 @@ def run_search_phase(feed, existing_ids, existing_titles, api_key,
     existing_ids |= episode_ids
     trusted_names = _trusted_channel_names(feed)
     known_ids = _known_channel_ids()
-    queries = _search_queries_for_run()
+    queries = (_request_queries(_RUN_CONTEXT.get("root", "."),
+                                existing_titles)
+               + _search_queries_for_run())
     log(f"\n== SEARCH HUNT (whole YouTube, {len(queries)} rotating "
         f"queries, dubbed first)")
     new_entries, summaries = [], []
@@ -5103,6 +5262,14 @@ def run_search_phase(feed, existing_ids, existing_titles, api_key,
                                      trusted_names) is None:
                 skipped += 1
                 continue
+            if cat == "request":
+                want = [w for w in norm_title(query).split()
+                        if len(w) > 2 and w not in
+                        ("full", "movie", "natok", "episode")]
+                have = norm_title(title)
+                if want and not any(w in have for w in want):
+                    skipped += 1
+                    continue
             clip = {"movie": looks_like_clip,
                     "natok": looks_like_natok_clip,
                     "series": looks_like_series_clip}[kind]
@@ -5402,7 +5569,8 @@ def _main():
                                        "genre-fill", "poster-upgrade",
                                        "dup-check", "weekly-report",
                                        "backup", "health-check",
-                                       "self-repair"],
+                                       "self-repair", "requests",
+                                       "repair-meta"],
                     default="movie",
                     help="hunt full movies (default), full natoks, "
                          "or full series episodes; replace-dead audits "
@@ -5431,8 +5599,10 @@ def _main():
     if _schedule_retry_guard():
         return 0
 
-    if args.kind == "search-hunt":
+    if args.kind in ("search-hunt", "requests"):
         return run_search_hunt(args)
+    if args.kind == "repair-meta":
+        return run_self_repair(args)
     if args.kind == "replace-dead":
         return run_replace_dead(args)
     if args.kind == "livetv-detect":
