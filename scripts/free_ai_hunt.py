@@ -4904,7 +4904,10 @@ SEARCH_QUERY_POOLS = [
         ("hindi comedy full movie 2022 bollywood", "movie", "হিন্দি", "বলিউড", "ভারত"),
         ("hindi thriller full movie 2024", "movie", "হিন্দি", "বলিউড", "ভারত"),
     ]),
-    ("islamic-priority", 3, [
+    ("islamic-priority", 4, [
+        ("islamic cartoon bangla dubbed full episode official", "series", "বাংলা ডাবড", "ঢালিউড", "বাংলাদেশ"),
+        ("golam rasool kaniz fatima bangla cartoon madani", "series", "বাংলা ডাবড", "ঢালিউড", "বাংলাদেশ"),
+        ("islamic animated movie bangla dubbed full", "movie", "বাংলা ডাবড", "ঢালিউড", "বাংলাদেশ"),
         ("islamic cartoon urdu dubbed full episode", "series", "উর্দু ডাবড", "ললিউড", "পাকিস্তান"),
         ("islamic cartoon bangla dubbed episode", "series", "বাংলা ডাবড", "ঢালিউড", "বাংলাদেশ"),
         ("islamic animated movie urdu dubbed full", "movie", "উর্দু ডাবড", "ললিউড", "পাকিস্তান"),
@@ -4914,7 +4917,10 @@ SEARCH_QUERY_POOLS = [
         ("islamic series urdu dubbed episode 1 official", "series", "উর্দু ডাবড", "তুর্কি", "তুরস্ক"),
         ("anime hindi dubbed full episode official", "series", "হিন্দি ডাবড", "জাপানি", "জাপান"),
     ]),
-    ("cartoon-animation", 2, [
+    ("cartoon-animation", 3, [
+        ("bangla dubbed cartoon full movie motu patlu sonic gang bangla", "movie", "বাংলা ডাবড", "বলিউড", "ভারত"),
+        ("bangla cartoon series episode sony aath gopal bhar nut boltu", "series", "বাংলা", "ঢালিউড", "বাংলাদেশ"),
+        ("anime bangla dubbed full episode pokemon bengali official", "series", "বাংলা ডাবড", "জাপানি", "জাপান"),
         ("hindi dubbed animated full movie cartoon", "movie", "হিন্দি ডাবড", "হলিউড", "আমেরিকা"),
         ("bangla dubbed cartoon full movie animation", "movie", "বাংলা ডাবড", "হলিউড", "আমেরিকা"),
         ("urdu dubbed animated cartoon full movie", "movie", "উর্দু ডাবড", "হলিউড", "আমেরিকা"),
