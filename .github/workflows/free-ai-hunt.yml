@@ -45,7 +45,7 @@ permissions:
 
 concurrency:
   group: free-ai-hunt
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   hunt:
