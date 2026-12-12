@@ -1,12 +1,12 @@
 {
  "addedLast7Days": {
-  "movie": 1274,
+  "movie": 1276,
   "natok": 1419,
   "series": 286
  },
- "addedLast7DaysTotal": 2979,
+ "addedLast7DaysTotal": 2981,
  "byKind": {
-  "movie": 1668,
+  "movie": 1670,
   "natok": 1419,
   "series": 293
  },
@@ -17,13 +17,13 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 6.2,
+   "ageHours": 6.7,
    "entries": 3370,
    "present": true
   },
   "checkedDate": "2026-12-12",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 3380,
+  "feedEntries": 3382,
   "hosts": [
    {
     "feedEntries": 3382,
@@ -44,13 +44,18 @@
   "reasons": [],
   "selfDiagnosis": null,
   "status": "ok",
-  "swVersion": 232,
+  "swVersion": 233,
   "verdict": "ok"
  },
- "moviesTotal": 1668,
- "moviesWithCast": 995,
- "moviesWithGenre": 1613,
+ "moviesTotal": 1670,
+ "moviesWithCast": 1001,
+ "moviesWithGenre": 1615,
  "newestTitles": [
+  {
+   "addedDate": "2026-12-12",
+   "kind": "movie",
+   "name": "Valladesam"
+  },
   {
    "addedDate": "2026-12-12",
    "kind": "movie",
@@ -60,6 +65,11 @@
    "addedDate": "2026-12-12",
    "kind": "movie",
    "name": "Raja Raja Chora"
+  },
+  {
+   "addedDate": "2026-12-12",
+   "kind": "movie",
+   "name": "Pencil"
   },
   {
    "addedDate": "2026-12-12",
@@ -140,18 +150,8 @@
    "addedDate": "2026-12-11",
    "kind": "series",
    "name": "Yunus Emre (ইউনুস এমরে)"
-  },
-  {
-   "addedDate": "2026-12-11",
-   "kind": "series",
-   "name": "Vuslat (ভুসলাত)"
-  },
-  {
-   "addedDate": "2026-12-11",
-   "kind": "natok",
-   "name": "Vul Korey Mistake (ভুল করে মিসটেক)"
   }
  ],
- "totalTitles": 3380,
+ "totalTitles": 3382,
  "windowDays": 7
 }
