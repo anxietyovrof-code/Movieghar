@@ -1380,7 +1380,7 @@ const LIVE_CHANNELS = [
   // isLiveNow:true + isLiveContent:true, play OK, started
   // 2026-12-07T09:14:06Z, max 1080p, embedding allowed,
   // title "Live🔴 | ATN News Live Stream".
-  { name: 'ATN News', nameBn: 'এটিএন নিউজ', cat: 'bd', youtubeId: 'n6IyJ5RNt9I', liveChannel: 'UC9Rgo0CrNyd7OWliLekqqGA' },
+  { name: 'ATN News', nameBn: 'এটিএন নিউজ', cat: 'bd', youtubeId: 'KLWkM6RMTak', liveChannel: 'UC9Rgo0CrNyd7OWliLekqqGA' },
   // v114: ID refreshed 2026-12-07 17:45 sweep — old Cd9UTKYlTjY ended
   // 2026-12-07T08:58:21Z; new l5jkgXKKFns verified strict (x3 checks
   // 17:15/17:30/17:45): oEmbed author "NEWS24 LIVE", isLive:true, play
@@ -2119,7 +2119,7 @@ const LIVE_CHANNELS = [
   // 2026-12-09T11:17:01Z, "LIVE: EAM S Jaishankar Addresses Second
   // Aravalli Summit at JNU".
   // v217: ID refreshed 2026-12-10 22:05 sweep — old zVQyjBOtOEM ended; new ISxk0PsaYOE verified live, 1080p, oEmbed 200.
-  { name: 'NDTV 24x7', nameBn: 'এনডিটিভি ২৪x৭', cat: 'in', youtubeId: 'qx4UQ89njdM', liveChannel: 'UCZFMm1mMw0F81Z37aaEzTUA' },
+  { name: 'NDTV 24x7', nameBn: 'এনডিটিভি ২৪x৭', cat: 'in', youtubeId: '1xV1HTTNFX8', liveChannel: 'UCZFMm1mMw0F81Z37aaEzTUA' },
   // v62: ID refreshed 2026-12-06 12:15 sweep — old N8Rw749J99Y ended
   // 2026-12-04T03:40Z; new giTvfpbaWm8 verified: oEmbed author
   // "Republic World", isLive:true, play OK, started 2026-12-06T05:22:45Z,
@@ -2416,7 +2416,7 @@ const LIVE_CHANNELS = [
   // unbroken since 2026-11-26, 1080p, oEmbed author "JOJO", /live serves
   // the same video. Gujarati-language, movies-led but mixed (movies +
   // shows + web series + natak) — niche for a Bangladesh audience.
-  { name: 'JOJO TV', nameBn: 'জোজো টিভি', cat: 'in', youtubeId: 'bnO1FvSxRQs', liveChannel: 'UC8k4-igSOZ5Q2NPvgwKIfCw' }
+  { name: 'JOJO TV', nameBn: 'জোজো টিভি', cat: 'in', youtubeId: '3IsSt6nTymM', liveChannel: 'UC8k4-igSOZ5Q2NPvgwKIfCw' }
 ];
 /* v27: Bangladeshi channels with an official YouTube channel but NO 24/7
    live stream — link-outs only. Tapping opens the channel's YouTube page
