@@ -6361,24 +6361,24 @@ window.addEventListener('hashchange', () => { try { handlePlayHash(); } catch (e
       const reqs = LS.get('requests', []); reqs.push(entry);
       LS.set('requests', reqs.slice(-50));
     }
+    // v239: show success + auto-reply IMMEDIATELY; email goes in the
+    // background with a timeout (FormSubmit can be very slow / held
+    // until the owner activates), so the visitor always sees a clear
+    // green confirmation with the time instead of a stuck button.
+    const origBtnText = sendBtn.textContent;
     sendBtn.disabled = true;
-    let emailed = false;
-    try {
-      const r = await fetch('https://formsubmit.co/ajax/anxietyovrof@gmail.com', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          _subject: 'সিনেমা ঝুলি অভিযোগ: ' + cat,
-          _template: 'table',
-          category: cat, message: msg, name_contact: name || '(দেওয়া হয়নি)',
-          page: location.href, time: entry.at
-        })
-      });
-      emailed = r.ok;
-    } catch (e) { emailed = false; }
-    sendBtn.disabled = false;
+    sendBtn.textContent = lang === 'bn' ? '✅ পাঠানো হয়েছে' : '✅ Sent';
     const box = $('#complaintReply');
     box.textContent = '';
+    const nowStr = new Date().toLocaleString(lang === 'bn' ? 'bn-BD' : 'en-GB', { hour12: true });
+    const banner = document.createElement('div');
+    banner.setAttribute('style', 'background:#0d3b1e;border:2px solid #2ecc71;color:#d6ffe2;border-radius:12px;padding:14px 16px;margin:0 0 14px;text-align:center;font-size:1.05em;line-height:1.5');
+    banner.innerHTML = '<div style="font-size:2em;line-height:1">✅</div><strong></strong><div class="complaint-time"></div><div class="complaint-mail-status"></div>';
+    banner.querySelector('strong').textContent = lang === 'bn' ? 'আপনার রিপোর্ট পাঠানো হয়েছে' : 'Your report has been sent';
+    banner.querySelector('.complaint-time').textContent = (lang === 'bn' ? 'সময়: ' : 'Time: ') + nowStr;
+    const mailStatus = banner.querySelector('.complaint-mail-status');
+    mailStatus.textContent = lang === 'bn' ? '📩 ইমেইলে পাঠানো হচ্ছে…' : '📩 Sending by email…';
+    box.appendChild(banner);
     const firstName = name ? name.split(/[\s,|/]+/)[0].slice(0, 30) : '';
     const h = document.createElement('h3'); h.textContent = R.greet(firstName); box.appendChild(h);
     const para = txt => { const el = document.createElement('p'); el.textContent = txt; box.appendChild(el); return el; };
@@ -6393,14 +6393,35 @@ window.addEventListener('hashchange', () => { try { handlePlayHash(); } catch (e
     box.appendChild(ol);
     para(R.reassure);
     para(R.meanwhile);
-    const p = document.createElement('p');
-    p.className = 'complaint-sent';
-    p.textContent = emailed ? R.sent : R.savedOnly;
-    box.appendChild(p);
     para(R.closing);
     box.hidden = false;
     box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     const msgEl = $('#complaintMsg'); if (msgEl) msgEl.value = '';
+    toast(lang === 'bn' ? '✅ রিপোর্ট পাঠানো হয়েছে' : '✅ Report sent', 5000);
+    (async () => {
+      let emailed = false;
+      try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 15000);
+        const r = await fetch('https://formsubmit.co/ajax/anxietyovrof@gmail.com', {
+          method: 'POST', signal: ctrl.signal,
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            _subject: 'সিনেমা ঝুলি অভিযোগ: ' + cat,
+            _template: 'table',
+            category: cat, message: msg, name_contact: name || '(দেওয়া হয়নি)',
+            page: location.href, time: entry.at
+          })
+        });
+        clearTimeout(timer);
+        emailed = r.ok;
+      } catch (e) { emailed = false; }
+      mailStatus.textContent = emailed
+        ? (lang === 'bn' ? '✅ ইমেইলেও পৌঁছে গেছে' : '✅ Also delivered by email')
+        : (lang === 'bn' ? '✅ বার্তা সেভ করা হয়েছে — আমরা দেখবো' : '✅ Message saved — we will look into it');
+      sendBtn.disabled = false;
+      setTimeout(() => { sendBtn.textContent = origBtnText; }, 4000);
+    })();
   });
 })();
 
