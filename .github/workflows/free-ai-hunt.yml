@@ -37,9 +37,9 @@ name: Free AI movie hunt
 on:
   schedule:
     # Every 2 hours, at :15 UTC (offset from the Muse jobs, which run at :45).
-    - cron: "7 */2 * * *"
-    - cron: "27 */2 * * *"
-    - cron: "47 */2 * * *"
+    - cron: "7 * * * *"
+    - cron: "27 * * * *"
+    - cron: "47 * * * *"
   workflow_dispatch:  # manual run from the Actions tab (for testing)
 
 permissions:
