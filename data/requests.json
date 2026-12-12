@@ -16,5 +16,29 @@
   "kind": "series",
   "language": "বাংলা ডাবড",
   "note": "Sadman request"
+ },
+ {
+  "title": "Islamic cartoon movie Urdu dubbed",
+  "kind": "movie",
+  "language": "উর্দু ডাবড",
+  "note": "Owner priority 2026-12-12: lots of Muslim/Islamic content"
+ },
+ {
+  "title": "Islamic cartoon series Bengali dubbed",
+  "kind": "series",
+  "language": "বাংলা ডাবড",
+  "note": "Owner priority: Islamic cartoons"
+ },
+ {
+  "title": "anime Hindi dubbed full episode official",
+  "kind": "series",
+  "language": "হিন্দি ডাবড",
+  "note": "Owner request: anime"
+ },
+ {
+  "title": "Bal Ganesh / Krishna Aur Kans / Chaar Sahibzaade",
+  "kind": "movie",
+  "language": "",
+  "note": "REMOVED-BY-OWNER 2026-12-12: no Hindu mythology/religious cartoon additions; re-add only if a visitor explicitly requests"
  }
 ]
