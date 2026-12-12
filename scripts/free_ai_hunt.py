@@ -5577,7 +5577,7 @@ def _main():
                                        "genre-fill", "poster-upgrade",
                                        "dup-check", "weekly-report",
                                        "backup", "health-check",
-                                       "self-repair", "requests",
+                                       "self-repair", "requests", "bug-scan",
                                        "repair-meta"],
                     default="movie",
                     help="hunt full movies (default), full natoks, "
@@ -5629,8 +5629,15 @@ def _main():
         return run_weekly_report(args)
     if args.kind == "backup":
         return run_backup(args)
+    if args.kind == "bug-scan":
+        return run_bug_scan(args)
     if args.kind == "health-check":
-        return run_health_check(args)
+        rc = run_health_check(args)
+        try:
+            run_bug_scan(args)  # hourly bug scan rides health-check
+        except Exception as e:  # noqa: BLE001
+            log(f"[bug-scan] skipped safely: {e}")
+        return rc
     if args.kind == "self-repair":
         return run_self_repair(args)
 
@@ -5861,6 +5868,114 @@ def _main():
 
 
 # ---------------------------------------------------------- health check
+
+# --kind bug-scan, added 2026-12-12 (Ovro: teach the free AI bug-fixing).
+# Hourly (rides the health-check step, no workflow edit needed) scan for
+# data bugs: duplicate YouTube IDs, missing poster/year/genre/cast,
+# blank name/kind, bad addedDate, adult leakage fields, series with no
+# episodes, status.json freshness, dead-oEmbed sample. SAFE data fixes
+# stay in self-repair/repair-meta + cast/genre/poster modes (already
+# hourly). Code/player bugs are NEVER auto-edited: findings + proposed
+# fixes go to data/ai-report.json "bugScan" for Muse/Ovro review.
+
+def _bug_scan(feed, root):
+    bugs, proposals = [], []
+    from collections import Counter
+    ids = [i.get("youtubeId") for i in feed if i.get("youtubeId")]
+    dup = [k for k, v in Counter(ids).items() if v > 1]
+    if dup:
+        bugs.append(f"{len(dup)} duplicate YouTube IDs")
+        proposals.append("dup-check merge proposals: review in ai-report")
+    checks = [
+        ("missing poster", lambda i: not i.get("poster")),
+        ("missing year", lambda i: not i.get("year")),
+        ("missing genre", lambda i: not i.get("genre")),
+        ("missing cast", lambda i: i.get("kind") == "movie" and not i.get("cast")),
+        ("blank name", lambda i: not i.get("name")),
+        ("blank kind", lambda i: not i.get("kind")),
+        ("bad addedDate", lambda i: bool(i.get("addedDate")) and len(str(i["addedDate"])) != 10),
+        ("series no episodes", lambda i: i.get("kind") == "series" and not i.get("episodes")),
+    ]
+    counts = {}
+    for label, fn in checks:
+        n = sum(1 for i in feed if fn(i))
+        counts[label] = n
+        if n and label in ("blank name", "blank kind", "bad addedDate",
+                           "series no episodes"):
+            bugs.append(f"{n} entries: {label}")
+    if counts["missing genre"]:
+        proposals.append("genre-fill mode fills verified genres hourly")
+    if counts["missing cast"]:
+        proposals.append("cast-fill mode fills hero names hourly")
+    if counts["missing poster"]:
+        proposals.append("poster-upgrade mode repairs posters hourly")
+    # status.json freshness
+    try:
+        with open(os.path.join(root, "data/status.json"), encoding="utf-8") as f:
+            st = json.load(f)
+        checked = str(st.get("checkedAt", ""))
+        if checked:
+            made = datetime.fromisoformat(checked.replace("Z", "+00:00"))
+            if made.tzinfo is None:
+                made = made.replace(tzinfo=timezone.utc)
+            age_h = (datetime.now(timezone.utc) - made).total_seconds() / 3600
+            counts["statusAgeHours"] = round(age_h, 1)
+            if age_h > 2:
+                bugs.append(f"data/status.json is {age_h:.0f}h old")
+    except Exception:  # noqa: BLE001
+        bugs.append("data/status.json missing/invalid")
+    # dead-oEmbed sample (rotating by hour, max 10, light)
+    dead = []
+    sample = [i for i in feed if i.get("youtubeId")]
+    if sample:
+        start = (datetime.now(timezone.utc).hour * 10) % len(sample)
+        for it in sample[start:start + 10]:
+            try:
+                r = http_get("https://www.youtube.com/oembed?url="
+                             "https://www.youtube.com/watch?v="
+                             + it["youtubeId"] + "&format=json", timeout=10)
+                if r is not None and r.status_code in (401, 403, 404):
+                    dead.append(it.get("name", "?"))
+            except Exception:  # noqa: BLE001
+                pass
+    counts["oembedSampleDead"] = dead
+    if dead:
+        bugs.append(f"oEmbed-dead in sample: {', '.join(dead[:5])}")
+        proposals.append("replace-dead mode replaces confirmed-dead hourly")
+    return {"checkedAt": datetime.now(timezone.utc).isoformat(),
+            "entries": len(feed), "counts": counts, "bugs": bugs,
+            "proposedFixes": proposals,
+            "note": "code/player never auto-edited; proposals need review"}
+
+
+def run_bug_scan(args):
+    feed, _ids, _titles = load_feed(args.root)
+    report = _bug_scan(feed, args.root)
+    log(f"[bug-scan] {report['entries']} entries, "
+        f"{len(report['bugs'])} bug groups: {report['bugs']}")
+    log(f"[bug-scan] counts: {report['counts']}")
+    if args.dry_run or not args.apply:
+        log("[bug-scan] REPORT-ONLY — ai-report.json not written "
+            "(use --apply)")
+        return 0
+    path = os.path.join(args.root, AI_REPORT_PATH)
+    data = {}
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        if not isinstance(data, dict):
+            data = {}
+    except Exception:  # noqa: BLE001
+        data = {}
+    data["bugScan"] = report
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, path)
+    log("[bug-scan] wrote bugScan section to data/ai-report.json")
+    return 0
+
+
 # --kind health-check, added 2026-12-11 (hardening item 3). Verifies
 # both public hosts respond, their feed.json parses, the local feed
 # is sane, sw.js version is readable and data/ai-report.json exists.

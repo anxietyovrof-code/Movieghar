@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v169';
+const APP_VERSION = 'v242';
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -30,7 +30,7 @@ function h(tag, attrs, ...kids) {
   }
   return el;
 }
-const norm = s => String(s || '').trim().toLowerCase().replace(/[^a-z0-9\u0980-\u09ff]+/g, ' ').trim();
+const norm = s => String(s || '').normalize('NFKC').trim().toLowerCase().replace(/[^a-z0-9\u0980-\u09ff]+/g, ' ').trim();
 const fmtTime = s => { if (!isFinite(s) || s == null) return '0:00'; s = Math.max(0, Math.floor(s)); const m = Math.floor(s / 60), ss = String(s % 60).padStart(2, '0'); const hh = Math.floor(m / 60); return hh ? hh + ':' + String(m % 60).padStart(2, '0') + ':' + ss : m + ':' + ss; };
 const fmtMB = b => b == null ? '' : (b / 1048576).toFixed(0) + ' MB';
 const esc = s => String(s == null ? '' : s);
@@ -167,12 +167,12 @@ function isAllowedImageUrl(u) {
     return true; // posters: any https image host is fine for <img>
   } catch (e) { return false; }
 }
-const DEMO_RE = /sample|trailer|demo|test\s*clip|teaser/i;
+const DEMO_RE = /\b(sample|trailer|demo|teaser)\b|test\s*clip/i; /* v242: \b so 'Demonte Colony 2' is not hidden as 'demo' */
 function isRealFilm(item) { return item && item.name && !DEMO_RE.test(item.name); }
 function dedupe(items) {
   const seen = new Set(); const out = [];
   for (const it of items) {
-    const k = norm(it.name) + '|' + (it.year || '');
+    const k = (norm(it.name) || String(it.name || '').toLowerCase()) + '|' + (it.year || '') + '|' + (it.kind || '') + '|' + (it.language || ''); /* v242: unicode-bold names norm to '' and collided; language variants (Bengali/Hindi dub of same film) were hidden */
     if (seen.has(k)) continue; seen.add(k); out.push(it);
   }
   return out;
@@ -239,6 +239,7 @@ function feedItemToTitle(m, i, providerId) {
     videoUrl: m.videoUrl || '', poster: m.poster || null,
     youtubeId: m.youtubeId || '',
     episodes: (m.episodes || []).map(ep => ({ title: ep.title || '', youtubeId: ep.youtubeId || '', video: ep.video || '', videoUrl: ep.videoUrl || '', poster: ep.poster || '', note: ep.note || '' })),
+    cast: Array.isArray(m.cast) ? m.cast : [], aRated: !!m.aRated, totalEpisodes: m.totalEpisodes || null, /* v242: were dropped — actor search/chips, A-rated badge, episode counts never worked */
     provider: providerId, providerName: m.providerName || providerName(providerId),
     iaId: iaIdFromUrl(m.videoUrl)
   };
@@ -427,7 +428,7 @@ async function syncMegaRepo(live) {
 }
 function renderSyncPill() {
   const pill = $('#syncPill'); if (!pill) return;
-  if (S.syncState === 'live') { pill.textContent = '● ' + t('liveSync') + ' · ' + S.library.length + ' ' + t('allTitles').toLowerCase(); pill.className = 'sync-pill ok'; }
+  if (S.syncState === 'live' || (S.catalog && S.catalog.length)) { pill.textContent = '● ' + t('liveSync') + ' · ' + S.library.length + ' ' + t('allTitles').toLowerCase(); pill.className = 'sync-pill ok'; }
   else { pill.textContent = '● ' + t('savedCatalog') + ' · ' + S.library.length + ' ' + t('allTitles').toLowerCase(); pill.className = 'sync-pill warn'; }
 }
 /* v52: providers are capped at 30 rendered cards + a search box — the old
@@ -987,7 +988,7 @@ function filteredItems() {
        record whose YouTube video is already a feed title is dropped, so the
        same video never shows twice. */
     S.history = LS.get('history', []); S.played = LS.get('played', []);
-    const ids = S.history.slice().reverse();
+    const ids = S.history.slice(); /* v242: history stored newest-first */
     const playedById = new Map(S.played.map(r => [r.id, r]));
     const feedItems = ids.map(id => items.find(x => x.id === id)).filter(Boolean);
     const feedYt = new Set(feedItems.filter(x => x.youtubeId).map(x => x.youtubeId));
@@ -997,6 +998,7 @@ function filteredItems() {
   }
   const s = f.sort;
   items = items.slice();
+  if (S.tab === 'history') return items; /* v242: keep watched order */
   if (s === 'rating') items.sort((a, b) => (b.rating || 0) - (a.rating || 0));
   else if (s === 'year') items.sort((a, b) => (b.year || 0) - (a.year || 0));
   else if (s === 'name') items.sort((a, b) => a.name.localeCompare(b.name));
@@ -1172,7 +1174,7 @@ function renderTrending() {
   let items = lib.filter(it => it.kind === 'movie' && (it.addedDate === todayStr || it.addedDate === yestStr))
     .sort((a, b) => (b.addedDate || '').localeCompare(a.addedDate || '') || (idx.get(b) - idx.get(a)));
   if (!items.length) items = lib.filter(it => it.kind === 'movie').slice(-20).reverse();
-  for (const it of items) row.append(cardEl(it));
+  for (const it of items.slice(0, 24)) row.append(cardEl(it)); /* v242: cap — was 189 cards */
 }
 /* v110 (2026-12-07, user): Collections — themed text-led rows derived from
    the live feed (emoji + English industry/language name + live count).
@@ -1253,7 +1255,8 @@ const DATA_LABEL_EN = {
   'বাংলা': 'Bengali', 'বাংলা ডাবড': 'Bengali Dubbed',
   'হিন্দি': 'Hindi', 'হিন্দি ডাবড': 'Hindi Dubbed',
   'ইংরেজি': 'English', 'উর্দু': 'Urdu', 'জাপানি': 'Japanese',
-  'পোলিশ': 'Polish', 'ফিনিশ': 'Finnish', 'ডাচ': 'Dutch', 'ফরাসি': 'French' /* v135 */
+  'পোলিশ': 'Polish', 'ফিনিশ': 'Finnish', 'ডাচ': 'Dutch', 'ফরাসি': 'French', /* v135 */
+  'উর্দু ডাবড': 'Urdu Dubbed', 'নেপালি': 'Nepali', 'মালায়ালাম': 'Malayalam', 'মালয়ালম': 'Malayalam', 'স্প্যানিশ': 'Spanish', 'ইতালীয়': 'Italian', 'ভোজপুরি ডাবড': 'Bhojpuri Dubbed', 'চেক': 'Czech', 'আইসল্যান্ডীয়': 'Icelandic', 'তেলুগু': 'Telugu', 'চীন': 'China', 'ইতালি': 'Italy', 'হংকং': 'Hong Kong', 'স্যান্ডালউড': 'Sandalwood', 'মেক্সিকো': 'Mexico', 'কানাডা': 'Canada', 'চেক প্রজাতন্ত্র': 'Czech Republic', 'আইসল্যান্ড': 'Iceland' /* v242 */
 };
 const labelEn = v => DATA_LABEL_EN[v] || v;
 function buildFilterOptions() {
@@ -1267,7 +1270,7 @@ function buildFilterOptions() {
     el.textContent = '';
     el.append(h('option', { value: '', text: allLabel }));
     for (const v of list) el.append(h('option', { value: String(v), text: labelFn ? labelFn(String(v)) : String(v) }));
-    el.value = list.includes(cur) || cur === '' ? cur : '';
+    el.value = list.map(String).includes(cur) || cur === '' ? cur : ''; /* v242: years are numbers, el.value is string */
   };
   // v123 (user): filter labels are clean words — the "— X —" dashes looked
   // cheap and the user hated them. Same six selects, same options/handlers.
@@ -2843,7 +2846,7 @@ function openDetail(item) {
       eps.append(b);
     });
   } else eps.hidden = true;
-  m.hidden = false;
+  showModal('detailModal'); /* v242: scroll reset */
   document.body.style.overflow = 'hidden';
   if (S.tmdbKey && (item.tmdbId || item.name)) loadWatchProviders(item);
 }
@@ -2886,6 +2889,7 @@ function toggleFavorite(item) {
 }
 function recordHistory(item) {
   if (item.adult) return; // 18+ titles never enter the history tab.
+  if (/^(live|ia)-/.test(item.id || '')) return; /* v242: live/IA ids polluted history cap */
   S.history = [item.id, ...S.history.filter(x => x !== item.id)].slice(0, 100);
   LS.set('history', S.history);
 }
@@ -2905,7 +2909,7 @@ function progressKey(item) {
   return yid ? 'yt:' + yid : item.id;
 }
 function saveProgress(item, time, dur) {
-  if (!dur || dur <= 0) return;
+  if (!dur || !isFinite(dur) || dur <= 0) return; /* v242: HLS live Infinity */
   const rec = { t: Math.floor(time), d: Math.floor(dur), frac: time / dur };
   const k = progressKey(item);
   if (k) S.progress[k] = rec;
@@ -3178,6 +3182,7 @@ function setTab(tab) {
   LS.set('tab', tab);
   const as = $('#adultSites'); if (as) as.hidden = tab !== 'adult';
   const lc = $('#liveCats'); if (lc) lc.hidden = tab !== 'livetv';
+  const flt = $('#filters'); if (flt) flt.style.display = (tab === 'adult' || tab === 'livetv') ? 'none' : ''; /* v242: genre/lang filters do nothing on 18+/Live TV */
   const ll = $('#liveLinkouts'); if (ll) ll.hidden = tab !== 'livetv';
   $$('#tabs .tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
   // v116: discoverSec removed from index.html — no Discover section to show/hide.
