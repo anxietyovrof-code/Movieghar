@@ -984,11 +984,169 @@ def _fallback_metadata(vid):
 
 
 
+
+# --- YouTube Data API v3 metadata (2026-12-12) ---
+# Owner creates a FREE API key (Google Cloud console, no card) and
+# saves it as repo secret YOUTUBE_API_KEY. When the env var is
+# present, video_metadata() FIRST asks the official API
+# (videos.list = 1 quota unit): duration, channel, definition
+# (hd = at least 720p, sd = below), embeddable, privacy, age
+# rating, publishedAt. This path is immune to the runner bot-wall
+# that kills yt-dlp. On quota/key errors it disables itself for
+# the run and falls back to yt-dlp rotation + embed/innertube.
+# Gates identical: sd rejects at the 720p gate like any SD video.
+_YT_API_CALLS = [0]
+_YT_API_CAP = 400  # units/run; free quota is 10,000/day
+_YT_API_DISABLED = [False]
+_YT_CHAN_CACHE = {}
+
+
+def _yt_api_key():
+    return os.environ.get("YOUTUBE_API_KEY", "").strip()
+
+
+def _iso8601_duration_s(text):
+    m = re.fullmatch(
+        r"P(?:(\d+)D)?T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?",
+        text or "")
+    if not m:
+        return None
+    d, h, mi, s = (int(x or 0) for x in m.groups())
+    return d * 86400 + h * 3600 + mi * 60 + s
+
+
+def _yt_api_get(path, params):
+    """GET youtube/v3/<path>; dict or None (quota/key errors
+    disable the API path for the rest of the run)."""
+    if requests is None or _YT_API_DISABLED[0]:
+        return None
+    if _YT_API_CALLS[0] >= _YT_API_CAP:
+        log(f"  [meta] youtube-api cap reached ({_YT_API_CAP}/run)")
+        _YT_API_DISABLED[0] = True
+        return None
+    _YT_API_CALLS[0] += 1
+    time.sleep(0.2)  # courtesy spacing
+    try:
+        r = requests.get(
+            f"https://www.googleapis.com/youtube/v3/{path}",
+            params={**params, "key": _yt_api_key()}, timeout=20)
+        data = r.json()
+    except Exception as e:
+        log(f"  [meta] youtube-api {path} request failed: {e}")
+        return None
+    if r.status_code != 200 or "error" in data:
+        err = (data.get("error") or {})
+        reasons = [e.get("reason") for e in err.get("errors") or []]
+        log(f"  [meta] youtube-api {path} error "
+            f"{r.status_code} {reasons} — falling back")
+        if any(x in reasons for x in
+               ("quotaExceeded", "dailyLimitExceeded",
+                "keyInvalid", "ipRefererBlocked",
+                "accessNotConfigured")):
+            _YT_API_DISABLED[0] = True
+            log("  [meta] youtube-api disabled for this run")
+        return None
+    return data
+
+
+def _yt_api_followers(channel_id):
+    if not channel_id:
+        return None
+    if channel_id in _YT_CHAN_CACHE:
+        return _YT_CHAN_CACHE[channel_id]
+    followers = None
+    data = _yt_api_get("channels", {
+        "part": "statistics", "id": channel_id,
+        "fields": "items/statistics/subscriberCount,"
+                  "items/statistics/hiddenSubscriberCount"})
+    items = (data or {}).get("items") or []
+    if items:
+        stats = items[0].get("statistics") or {}
+        if not stats.get("hiddenSubscriberCount"):
+            try:
+                followers = int(stats.get("subscriberCount"))
+            except (TypeError, ValueError):
+                followers = None
+    _YT_CHAN_CACHE[channel_id] = followers
+    return followers
+
+
+def _yt_api_metadata(vid):
+    """Meta dict via official API, 'DEAD' for private/deleted,
+    or None to fall back to yt-dlp/embed paths."""
+    if not _yt_api_key() or _YT_API_DISABLED[0]:
+        return None
+    data = _yt_api_get("videos", {
+        "part": "snippet,contentDetails,status", "id": vid,
+        "fields": "items(id,snippet(title,channelId,channelTitle,"
+                  "publishedAt,liveBroadcastContent,description),"
+                  "contentDetails(duration,definition,"
+                  "contentRating/ytRating),"
+                  "status(embeddable,privacyStatus))"})
+    if data is None:
+        return None
+    items = data.get("items") or []
+    if not items:
+        log(f"  [meta] {vid} source=youtube-api: not found "
+            f"(private/deleted)")
+        return "DEAD"
+    it = items[0]
+    sn = it.get("snippet") or {}
+    cd = it.get("contentDetails") or {}
+    st = it.get("status") or {}
+    if st.get("privacyStatus") not in (None, "public", "unlisted"):
+        log(f"  [meta] {vid} source=youtube-api: "
+            f"privacy={st.get('privacyStatus')}")
+        return "DEAD"
+    duration = _iso8601_duration_s(cd.get("duration"))
+    if not duration:
+        return None  # live/upcoming with no duration: fall back
+    definition = cd.get("definition")
+    height = 720 if definition == "hd" else 360
+    channel = sn.get("channelTitle")
+    if not channel:
+        return None
+    rating = ((cd.get("contentRating") or {}).get("ytRating"))
+    meta = {
+        "id": vid,
+        "title": sn.get("title"),
+        "duration": duration,
+        "channel": channel,
+        "uploader": channel,
+        "channel_id": sn.get("channelId"),
+        "channel_follower_count":
+            _yt_api_followers(sn.get("channelId")),
+        "playable_in_embed": st.get("embeddable") is not False,
+        "is_live": sn.get("liveBroadcastContent") not in
+                   (None, "none"),
+        "age_limit": 18 if rating == "ytAgeRestricted" else 0,
+        "availability": "public",
+        "description": sn.get("description") or "",
+        "upload_date": (sn.get("publishedAt") or "")
+                       .replace("-", "")[:8] or None,
+        "formats": [{"height": height}],
+        "_meta_source": "youtube-api",
+    }
+    log(f"  [meta] {vid} source=youtube-api "
+        f"definition={definition} duration={duration}s "
+        f"channel={channel!r} "
+        f"followers={meta['channel_follower_count']}")
+    return meta
+
+
 def video_metadata(vid):
     """Full metadata for one video via yt-dlp --dump-json. None on
     failure (reason via last_metadata_error(vid), also logged)."""
     if vid in _META_CACHE:
         return _META_CACHE[vid]
+    api_meta = _yt_api_metadata(vid)
+    if api_meta == "DEAD":
+        _META_LAST_ERROR[vid] = "youtube-api: private/deleted"
+        return None
+    if api_meta:
+        _META_CACHE[vid] = api_meta
+        _META_LAST_ERROR.pop(vid, None)
+        return api_meta
     url = f"https://www.youtube.com/watch?v={vid}"
     last_err = ""
     clients = _meta_client_order()
