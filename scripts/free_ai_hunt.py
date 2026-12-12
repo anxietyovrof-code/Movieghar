@@ -4897,6 +4897,14 @@ SEARCH_QUERY_POOLS = [
         ("hindi comedy full movie 2022 bollywood", "movie", "হিন্দি", "বলিউড", "ভারত"),
         ("hindi thriller full movie 2024", "movie", "হিন্দি", "বলিউড", "ভারত"),
     ]),
+    ("cartoon-animation", 2, [
+        ("hindi dubbed animated full movie cartoon", "movie", "হিন্দি ডাবড", "হলিউড", "আমেরিকা"),
+        ("bangla dubbed cartoon full movie animation", "movie", "বাংলা ডাবড", "হলিউড", "আমেরিকা"),
+        ("urdu dubbed animated cartoon full movie", "movie", "উর্দু ডাবড", "হলিউড", "আমেরিকা"),
+        ("animated movie hindi dubbed full film", "movie", "হিন্দি ডাবড", "হলিউড", "আমেরিকা"),
+        ("cartoon web series hindi dubbed episode 1", "series", "হিন্দি ডাবড", "হলিউড", "আমেরিকা"),
+        ("bangla cartoon series episode animation", "series", "বাংলা", "ঢালিউড", "বাংলাদেশ"),
+    ]),
     ("natok", 2, [
         ("bangla natok 2025 full natok", "natok", "বাংলা", "ঢালিউড", "বাংলাদেশ"),
         ("new bangla natok 2026 full", "natok", "বাংলা", "ঢালিউড", "বাংলাদেশ"),
