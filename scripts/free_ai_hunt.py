@@ -996,7 +996,9 @@ def _fallback_metadata(vid):
 # the run and falls back to yt-dlp rotation + embed/innertube.
 # Gates identical: sd rejects at the 720p gate like any SD video.
 _YT_API_CALLS = [0]
-_YT_API_CAP = 400  # units/run; free quota is 10,000/day
+_YT_API_CAP = 160  # units per mode process; ~5 metadata modes x 160
+# = 800/run worst case, 12 runs/day = 9,600 < 10,000 free quota/day.
+# search.list (100 units) is never used; search stays yt-dlp flat.
 _YT_API_DISABLED = [False]
 _YT_CHAN_CACHE = {}
 
@@ -5758,7 +5760,11 @@ def run_health_check(args):
 
 def main():
     try:
-        return _main()
+        rc = _main()
+        if _YT_API_CALLS[0]:
+            log(f"[meta] youtube-api units used this mode: "
+                f"{_YT_API_CALLS[0]}/{_YT_API_CAP}")
+        return rc
     except FeedGuardError as e:
         log(f"ERROR: {e}")
         if not _RUN_CONTEXT["dry_run"]:
