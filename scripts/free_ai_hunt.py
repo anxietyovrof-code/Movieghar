@@ -185,6 +185,7 @@ import traceback
 import time
 import unicodedata
 import urllib.parse
+import urllib.request
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
@@ -5266,6 +5267,127 @@ def run_search_hunt(args):
     return 0
 
 
+def _parse_github_time(value):
+    try:
+        parsed = datetime.fromisoformat(
+            str(value).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed.astimezone(timezone.utc)
+
+
+def _schedule_window_start(now):
+    """Start of the current 2-hour retry window (attempts at :07/:27/:47
+    UTC on even hours). A scheduled attempt that GitHub delays into the
+    next window still counts as that window's hunt via the duration rule
+    in _previous_run_blocks()."""
+    candidate = now.replace(hour=(now.hour // 2) * 2, minute=7,
+                            second=0, microsecond=0)
+    if candidate > now:
+        candidate -= timedelta(hours=2)
+    return candidate
+
+
+def _previous_run_blocks(now, runs, current_run_id):
+    """Return a reason to skip this scheduled retry, or None to run.
+
+    The workflow schedules three attempts per 2-hour window because
+    GitHub's schedule trigger is best-effort and can delay/drop a slot.
+    Only the first successful attempt in a window should do the full
+    hunt; later attempts in the same window skip so YouTube/Gemini
+    quota is not spent three times. A recent successful manual run
+    also satisfies the window. Guard-skipped runs are short and belong
+    to the same window, so they cannot chain-skip the next window.
+    """
+    window_start = _schedule_window_start(now)
+    for run in runs or []:
+        if not isinstance(run, dict):
+            continue
+        if str(run.get("id")) == str(current_run_id):
+            continue
+        if run.get("conclusion") != "success":
+            continue
+        started = _parse_github_time(run.get("run_started_at"))
+        updated = _parse_github_time(run.get("updated_at"))
+        if started is None or updated is None:
+            continue
+        event = run.get("event")
+        if event == "workflow_dispatch" and \
+                updated >= now - timedelta(minutes=100):
+            return (f"manual run #{run.get('run_number')} already "
+                    f"succeeded at {updated.isoformat()}")
+        if event != "schedule":
+            continue
+        if started >= window_start:
+            return (f"scheduled run #{run.get('run_number')} already "
+                    f"succeeded in this 2-hour window")
+        duration_s = (updated - started).total_seconds()
+        if duration_s >= 240 and \
+                updated >= now - timedelta(minutes=45):
+            return (f"delayed scheduled run #{run.get('run_number')} "
+                    f"finished recently at {updated.isoformat()}")
+    return None
+
+
+def _schedule_retry_guard():
+    """True when this scheduled attempt should skip the full hunt.
+
+    Runs once per workflow job: the decision is cached in /tmp keyed by
+    the GitHub run id, so all 13 mode steps share it and no marker file
+    ever lands in the repo. Any API problem fails OPEN (the hunt runs)
+    — a guard must never become a new way for auto-run to stop.
+    """
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return False
+    if os.environ.get("GITHUB_EVENT_NAME") != "schedule":
+        return False
+    run_id = os.environ.get("GITHUB_RUN_ID", "unknown")
+    marker = os.path.join(
+        tempfile.gettempdir(), f"free-ai-guard-{run_id}.json")
+    try:
+        with open(marker, encoding="utf-8") as f:
+            return bool(json.load(f).get("skip"))
+    except (OSError, ValueError):
+        pass
+    skip = False
+    reason = ""
+    try:
+        repo = os.environ.get("GITHUB_REPOSITORY", "")
+        ref = os.environ.get("GITHUB_WORKFLOW_REF", "")
+        match = re.search(r"/(\.github/workflows/[^@]+)@", ref)
+        workflow = os.path.basename(match.group(1)) if match \
+            else "free-ai-hunt.yml"
+        url = (f"https://api.github.com/repos/{repo}/actions/workflows/"
+               f"{urllib.parse.quote(workflow)}/runs?per_page=30")
+        headers = {"Accept": "application/vnd.github+json",
+                   "User-Agent": UA["User-Agent"]}
+        token = (os.environ.get("GH_TOKEN")
+                 or os.environ.get("GITHUB_TOKEN") or "").strip()
+        if token:
+            headers["Authorization"] = f"Bearer {token}"
+        request = urllib.request.Request(url, headers=headers)
+        with urllib.request.urlopen(request, timeout=15) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+        reason = _previous_run_blocks(
+            datetime.now(timezone.utc),
+            payload.get("workflow_runs"), run_id) or ""
+        skip = bool(reason)
+    except Exception as e:  # noqa: BLE001 - fail open, never block the hunt
+        log(f"[guard] previous-run check unavailable "
+            f"({type(e).__name__}); running the hunt anyway.")
+    try:
+        with open(marker, "w", encoding="utf-8") as f:
+            json.dump({"skip": skip, "reason": reason}, f)
+    except OSError:
+        pass
+    if skip:
+        log(f"[guard] Skipping this scheduled retry — {reason}. "
+            f"Quota saved; next window runs normally.")
+    return skip
+
+
 def _main():
     ap = argparse.ArgumentParser(
         description="Free AI movie/natok/series hunt for সিনেমা ঝুলি")
@@ -5305,6 +5427,9 @@ def _main():
     args = ap.parse_args()
     _RUN_CONTEXT.update({"mode": args.kind, "root": args.root,
                          "dry_run": args.dry_run})
+
+    if _schedule_retry_guard():
+        return 0
 
     if args.kind == "search-hunt":
         return run_search_hunt(args)
