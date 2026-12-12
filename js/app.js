@@ -6265,7 +6265,7 @@ window.addEventListener('hashchange', () => { try { handlePlayHash(); } catch (e
 })();
 
 
-// v237: complaint box — visitors report a problem / request a title.
+// v238: complaint box — visitors report a problem / request a title.
 // Instant auto-reply with real fix steps per category, the message is
 // kept on this device (cg_complaints) and emailed to the owner via
 // FormSubmit's free AJAX endpoint (no secret in the page; the owner
@@ -6276,50 +6276,68 @@ window.addEventListener('hashchange', () => { try { handlePlayHash(); } catch (e
 (function () {
   const REPLIES = {
     bn: {
-      head: 'ধন্যবাদ! আপনার বার্তা পেয়েছি 🙏',
-      sent: '✅ আপনার অভিযোগ আমাদের কাছে পাঠানো হয়েছে।',
-      savedOnly: '✅ আপনার অভিযোগ সেভ করা হয়েছে — আমরা দেখবো।',
-      notPlaying: ['প্রথমে ট্যাবটা বন্ধ করে সাইট আবার খুলুন — বেশিরভাগ সময় এতেই ঠিক হয়ে যায়।',
+      greet: n => n ? `প্রিয় ${n}, মন থেকে ধন্যবাদ জানাচ্ছি 🙏` : 'মন থেকে ধন্যবাদ জানাচ্ছি 🙏',
+      echo: m => `আপনি লিখেছেন: “${m}” — কথাটা আমরা মন দিয়ে পড়েছি।`,
+      empathy: {
+        notPlaying: 'সিনেমা দেখতে বসে ভিডিও না চললে কতটা বিরক্ত লাগে, সেটা আমরা বুঝি — দুঃখিত আপনাকে এই ঝামেলায় পড়তে হলো। চিন্তা করবেন না, বেশিরভাগ সময় নিচের ধাপগুলোতেই ঠিক হয়ে যায়।',
+        movieRequest: 'আপনার পছন্দের মুভিটা খুঁজে না পেলে মন খারাপ হওয়াটাই স্বাভাবিক। আপনি চেয়েছেন বলেই আমরা খুশি — আপনার অনুরোধটা আমাদের কাছে সত্যিই মূল্যবান।',
+        liveTv: 'লাইভ চ্যানেল আটকে গেলে মুহূর্তটাই নষ্ট হয়ে যায় — দুঃখিত। চিন্তা নেই, নিচের ধাপগুলো চেষ্টা করলেই সাধারণত আবার চলতে শুরু করে।',
+        soundQuality: 'ছবি ঝাপসা বা সাউন্ড কম হলে সিনেমার মজাটাই থাকে না — দুঃখিত। নিচের ধাপগুলোতে সহজেই ঠিক হয়ে যাওয়ার কথা।',
+        other: 'সমস্যায় পড়ে আমাদের জানিয়েছেন বলে ধন্যবাদ — দুঃখিত ঝামেলাটার জন্য। আপনার কথাটা আমরা গুরুত্ব দিয়ে দেখবো।'
+      },
+      stepsHead: 'এখনই এই ধাপগুলো চেষ্টা করে দেখুন:',
+      notPlaying: ['ট্যাবটা বন্ধ করে সাইট আবার খুলুন — বেশিরভাগ সময় এতেই ঠিক হয়ে যায়।',
         'Chrome-এ Restricted Mode চালু থাকলে কিছু ভিডিও আটকে যায়: Chrome ⋮ → Settings → Privacy and security → “Use Restricted Mode” বন্ধ করুন।',
         'নেট ধীর হলে প্লেয়ারে Quality 720p করে দেখুন, অথবা Wi-Fi / অন্য নেটে চেষ্টা করুন।',
-        'তবু না চললে অন্য লিংকে খুলুন: anxietyovrof-code.github.io/Movieghar অথবা movieghar-32l.pages.dev — একটা না চললে অন্যটা চলবে।',
-        'আমাদের অটো-চেকার প্রতি ঘণ্টায় মরা লিংক খুঁজে বদলে দেয়, তাই কিছুক্ষণ পর আবার চেষ্টা করলেও চলতে পারে।'],
-      movieRequest: ['আপনার অনুরোধ লাইনে রাখা হয়েছে 🎬',
-        'আমাদের এআই প্রতি ঘণ্টায় অফিসিয়াল ফ্রি ভার্সন খোঁজে — পেলেই সাইটে যোগ হয়ে যাবে, Home-এর নতুন তালিকায় দেখতে পাবেন।',
-        'একটা কথা: শুধু অফিসিয়াল ফ্রি ভার্সন থাকলেই যোগ করা যায় — পেইড/প্রিমিয়াম মুভির ফ্রি অফিসিয়াল কপি না থাকলে যোগ করা সম্ভব হয় না।'],
-      liveTv: ['Live TV-তে একটা চ্যানেল না চললে একটু অপেক্ষা করুন — সিস্টেম নিজে পরের চলমান চ্যানেলে চলে যায়।',
+        'তবু না চললে অন্য লিংকে খুলুন: anxietyovrof-code.github.io/Movieghar অথবা movieghar-32l.pages.dev — একটা না চললে অন্যটা চলবে।'],
+      movieRequest: ['আপনার অনুরোধটা লাইনে রাখা হয়েছে 🎬',
+        'আমাদের এআই প্রতি ঘণ্টায় অফিসিয়াল ফ্রি ভার্সন খোঁজে — পেলেই সাইটে যোগ হয়ে যাবে, Home-এর নতুন তালিকায় সবার আগে দেখতে পাবেন।',
+        'একটা সৎ কথা: শুধু অফিসিয়াল ফ্রি ভার্সন থাকলেই যোগ করা যায় — পেইড মুভির ফ্রি অফিসিয়াল কপি না থাকলে যোগ করা সম্ভব হয় না। তবু আমরা চেষ্টা চালিয়ে যাবো।'],
+      liveTv: ['একটু অপেক্ষা করুন — চ্যানেল না চললে সিস্টেম নিজে পরের চলমান চ্যানেলে চলে যায়।',
         'ট্যাব বন্ধ করে সাইট আবার খুলুন, তারপর Live TV-তে চ্যানেলটায় আবার চাপ দিন।',
-        'কিছু চ্যানেল শুধু নির্দিষ্ট সময়ে লাইভ থাকে (খেলা/অনুষ্ঠান) — তখন অন্য চ্যানেল দেখুন, পরে আবার আসুন।',
-        'মরা লাইভ আমাদের অটো-সিস্টেম প্রতি ঘণ্টায় নতুন লাইভ দিয়ে বদলে দেয়।'],
+        'কিছু চ্যানেল শুধু নির্দিষ্ট সময়ে লাইভ থাকে (খেলা/অনুষ্ঠান) — তখন অন্য চ্যানেল দেখুন, একটু পরে আবার আসুন।'],
       soundQuality: ['প্লেয়ারে Quality বাটনে 1080p বেছে নিন — নেট ধীর হলে 720p-তে সবচেয়ে মসৃণ চলবে।',
         'সাউন্ড কম হলে প্লেয়ারের সাউন্ড বুস্টার চালু করুন, আর ফোনের মিডিয়া ভলিউম বাড়ান।',
-        'ট্যাব বন্ধ করে আবার খুললে অনেক সময় কোয়ালিটি ঠিক হয়ে যায়।'],
-      other: ['আপনার সমস্যাটা আমরা দেখবো।',
-        'এর মধ্যে ট্যাব বন্ধ করে সাইট আবার খুলে দেখুন — বেশিরভাগ সমস্যা এতেই মিটে যায়।',
-        'উপরে ডানদিকে “?” বাটনে সাইটের অবস্থা আর গাইডও দেখতে পাবেন।']
+        'ট্যাব বন্ধ করে আবার খুললে অনেক সময় কোয়ালিটি নিজে ঠিক হয়ে যায়।'],
+      other: ['ট্যাব বন্ধ করে সাইট আবার খুলে দেখুন — বেশিরভাগ সমস্যা এতেই মিটে যায়।',
+        'উপরে “?” বাটনে সাইটের অবস্থা আর গাইডও দেখতে পাবেন।'],
+      reassure: 'আর নিশ্চিন্ত থাকুন — আমাদের অটো-সিস্টেম প্রতি ঘণ্টায় মরা লিংক খুঁজে বদলে দেয় আর নতুন মুভি-নাটক যোগ করে, তাই সাইটটা প্রতিদিনই ভালো হচ্ছে। আপনার মতো দর্শকের জন্যই এই পরিশ্রম। ❤️',
+      meanwhile: 'এর মধ্যে মন ভালো করতে Home-এর Trending থেকে আজকের নতুন মুভি দেখুন, অথবা Live TV-তে পছন্দের চ্যানেল চালিয়ে দিন — সিনেমা ঝুলি আপনারই ঘর। 🍿',
+      sent: '✅ আপনার বার্তা আমাদের কাছে পৌঁছে গেছে।',
+      savedOnly: '✅ আপনার বার্তা সেভ করা হয়েছে — আমরা দেখবো।',
+      closing: 'আবার আসবেন কিন্তু! ভালো থাকুন, সিনেমা উপভোগ করুন। 🎬'
     },
     en: {
-      head: 'Thank you! We got your message 🙏',
-      sent: '✅ Your report has been sent to us.',
-      savedOnly: '✅ Your report is saved — we will look into it.',
+      greet: n => n ? `Dear ${n}, thank you from the heart 🙏` : 'Thank you from the heart 🙏',
+      echo: m => `You wrote: “${m}” — we have read it carefully.`,
+      empathy: {
+        notPlaying: 'We know how frustrating it is when a video will not play just as you sit down to watch — sorry for the trouble. Do not worry, the steps below fix it most of the time.',
+        movieRequest: 'It is only natural to feel disappointed when you cannot find the movie you want. We are glad you asked — your request truly matters to us.',
+        liveTv: 'A stuck live channel spoils the moment — sorry about that. The steps below usually get it playing again.',
+        soundQuality: 'Blurry picture or low sound takes the joy out of a film — sorry. These steps should sort it out easily.',
+        other: 'Thank you for telling us — sorry for the trouble. We will look into it with care.'
+      },
+      stepsHead: 'Please try these steps now:',
       notPlaying: ['Close the tab and reopen the site — this fixes it most of the time.',
         'Chrome Restricted Mode blocks some videos: Chrome ⋮ → Settings → Privacy and security → turn off “Use Restricted Mode”.',
         'On slow internet set Quality to 720p in the player, or try Wi-Fi / another network.',
-        'Still stuck? Open the other address: anxietyovrof-code.github.io/Movieghar or movieghar-32l.pages.dev.',
-        'Our auto-checker replaces dead links every hour, so it may work a little later.'],
+        'Still stuck? Open the other address: anxietyovrof-code.github.io/Movieghar or movieghar-32l.pages.dev.'],
       movieRequest: ['Your request is in the queue 🎬',
-        'Our AI hunts for an official free version every hour — once found it appears on the site.',
-        'Note: we can only add titles with an official free version; paid/premium titles without one cannot be added.'],
-      liveTv: ['If a channel does not play, wait a moment — the system auto-shifts to the next working channel.',
+        'Our AI hunts for an official free version every hour — once found it appears on the site, first in the new list on Home.',
+        'Honestly: we can only add titles with an official free version; paid titles without one cannot be added. We will keep trying.'],
+      liveTv: ['Wait a moment — if a channel does not play, the system auto-shifts to the next working channel.',
         'Close the tab, reopen the site, then tap the channel again.',
-        'Some channels are live only at certain times (matches/shows) — try another channel and come back later.',
-        'Dead live streams are auto-replaced with fresh ones every hour.'],
+        'Some channels are live only at certain times (matches/shows) — try another channel and come back a little later.'],
       soundQuality: ['Pick 1080p from the Quality button — on slow internet 720p plays smoothest.',
         'For low sound, turn on the player sound booster and raise the phone media volume.',
-        'Closing and reopening the tab often fixes quality.'],
-      other: ['We will look into your problem.',
-        'Meanwhile, close the tab and reopen the site — most problems clear that way.',
-        'The “?” button (bottom right) shows site status and guides.']
+        'Closing and reopening the tab often fixes quality by itself.'],
+      other: ['Close the tab and reopen the site — most problems clear that way.',
+        'The “?” button shows site status and guides.'],
+      reassure: 'And rest assured — our auto-system replaces dead links and adds new movies and natoks every hour, so the site gets better every day. This effort is for viewers like you. ❤️',
+      meanwhile: 'Meanwhile, lift your mood with today\u2019s new movies in Trending on Home, or put on a favourite Live TV channel — Cinema Jhuli is your home. 🍿',
+      sent: '✅ Your message has reached us.',
+      savedOnly: '✅ Your message is saved — we will look into it.',
+      closing: 'Please come back again! Take care and enjoy the movies. 🎬'
     }
   };
   const open = () => { const r = $('#complaintReply'); if (r) r.hidden = true; showModal('complaintModal'); };
@@ -6361,16 +6379,25 @@ window.addEventListener('hashchange', () => { try { handlePlayHash(); } catch (e
     sendBtn.disabled = false;
     const box = $('#complaintReply');
     box.textContent = '';
-    const h = document.createElement('h3'); h.textContent = R.head; box.appendChild(h);
+    const firstName = name ? name.split(/[\s,|/]+/)[0].slice(0, 30) : '';
+    const h = document.createElement('h3'); h.textContent = R.greet(firstName); box.appendChild(h);
+    const para = txt => { const el = document.createElement('p'); el.textContent = txt; box.appendChild(el); return el; };
+    para(R.echo(msg.length > 140 ? msg.slice(0, 140) + '…' : msg));
+    para(R.empathy[cat] || R.empathy.other);
+    const sh = document.createElement('p'); sh.innerHTML = '<strong></strong>';
+    sh.querySelector('strong').textContent = R.stepsHead; box.appendChild(sh);
     const ol = document.createElement('ol');
     (R[cat] || R.other).forEach(step => {
       const li = document.createElement('li'); li.textContent = step; ol.appendChild(li);
     });
     box.appendChild(ol);
+    para(R.reassure);
+    para(R.meanwhile);
     const p = document.createElement('p');
     p.className = 'complaint-sent';
     p.textContent = emailed ? R.sent : R.savedOnly;
     box.appendChild(p);
+    para(R.closing);
     box.hidden = false;
     box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     const msgEl = $('#complaintMsg'); if (msgEl) msgEl.value = '';
