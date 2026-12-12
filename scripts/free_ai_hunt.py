@@ -269,7 +269,14 @@ CHANNELS = [
      "industry": "বলিউড", "country": "ভারত"},
 ]
 
-BLOCKED_TITLES = ("dohon", "kistimaat", "দোহন", "কিস্তিমাত")
+# Owner rule 2026-12-12: NO Hindu mythology/religious cartoon additions
+# (Bal Ganesh, Krishna Aur Kans, Chaar Sahibzaade removed by owner).
+# Islamic/Muslim content is the priority instead. Re-add removed
+# titles only if a visitor explicitly requests them.
+BLOCKED_TITLES = ("dohon", "kistimaat", "দোহন", "কিস্তিমাত",
+                  "bal ganesh", "ganesha", "krishna aur kans",
+                  "chaar sahibzaade", "ramayana", "mahabharata",
+                  "hanuman", "hindu mythology")
 
 # Words that mark a video as NOT a full movie. Checked against the
 # lower-cased title (Bengali + English).
@@ -1931,7 +1938,7 @@ def verify_and_build(vid, title, ch, meta, existing_ids, existing_titles,
         return None, "already in feed (cleaned title)"
     low = _fold_title(title)
     if any(b in low for b in BLOCKED_TITLES):
-        return None, "blocked title (Dohon/Kistimaat)"
+        return None, "blocked title (owner rule)"
     if looks_like_clip(title):
         return None, "looks like clip/trailer/song/scene/episode"
     if not meta:
@@ -2120,7 +2127,7 @@ def verify_and_build_natok(vid, title, ch, meta, existing_ids,
         return None, "already in feed (cleaned title)"
     low = _fold_title(title)
     if any(b in low for b in BLOCKED_TITLES):
-        return None, "blocked title (Dohon/Kistimaat)"
+        return None, "blocked title (owner rule)"
     if looks_like_natok_clip(title):
         return None, "looks like clip/trailer/song/serial episode/compilation/web film"
     if not meta:
@@ -2465,7 +2472,7 @@ def verify_and_build_series(vid, title, ch, meta, existing_ids, series_meta):
         return None, "already in feed (id)"
     low = _fold_title(title)
     if any(b in low for b in BLOCKED_TITLES):
-        return None, "blocked title (Dohon/Kistimaat)"
+        return None, "blocked title (owner rule)"
     if any(b in low for b in SERIES_BLOCKED):
         return None, "blocked title (Mehmed / Meray Paas Tum Ho)"
     if looks_like_series_clip(title):
@@ -4896,6 +4903,16 @@ SEARCH_QUERY_POOLS = [
         ("bollywood full movie 2024 hindi", "movie", "হিন্দি", "বলিউড", "ভারত"),
         ("hindi comedy full movie 2022 bollywood", "movie", "হিন্দি", "বলিউড", "ভারত"),
         ("hindi thriller full movie 2024", "movie", "হিন্দি", "বলিউড", "ভারত"),
+    ]),
+    ("islamic-priority", 3, [
+        ("islamic cartoon urdu dubbed full episode", "series", "উর্দু ডাবড", "ললিউড", "পাকিস্তান"),
+        ("islamic cartoon bangla dubbed episode", "series", "বাংলা ডাবড", "ঢালিউড", "বাংলাদেশ"),
+        ("islamic animated movie urdu dubbed full", "movie", "উর্দু ডাবড", "ললিউড", "পাকিস্তান"),
+        ("muslim cartoon movie hindi dubbed full", "movie", "হিন্দি ডাবড", "বলিউড", "ভারত"),
+        ("omar and hana urdu islamic cartoon episode", "series", "উর্দু ডাবড", "ললিউড", "পাকিস্তান"),
+        ("ghulam rasool cartoon islamic episode urdu", "series", "উর্দু", "ললিউড", "পাকিস্তান"),
+        ("islamic series urdu dubbed episode 1 official", "series", "উর্দু ডাবড", "তুর্কি", "তুরস্ক"),
+        ("anime hindi dubbed full episode official", "series", "হিন্দি ডাবড", "জাপানি", "জাপান"),
     ]),
     ("cartoon-animation", 2, [
         ("hindi dubbed animated full movie cartoon", "movie", "হিন্দি ডাবড", "হলিউড", "আমেরিকা"),
