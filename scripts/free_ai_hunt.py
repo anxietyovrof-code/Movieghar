@@ -997,8 +997,8 @@ def _fallback_metadata(vid):
 # the run and falls back to yt-dlp rotation + embed/innertube.
 # Gates identical: sd rejects at the 720p gate like any SD video.
 _YT_API_CALLS = [0]
-_YT_API_CAP = 160  # units per mode process; ~5 metadata modes x 160
-# = 800/run worst case, 12 runs/day = 9,600 < 10,000 free quota/day.
+_YT_API_CAP = 80  # units per mode process; ~5 metadata modes x 80
+# = 400/run worst case, 24 runs/day = 9,600 < 10,000 free quota/day.
 # search.list (100 units) is never used; search stays yt-dlp flat.
 _YT_API_DISABLED = [False]
 _YT_CHAN_CACHE = {}
@@ -3920,11 +3920,11 @@ def _run_enrich(args, field):
                 and not _text(e.get("genre"))]
     todo.sort(key=lambda e: (e.get("addedDate") or "",
                              e.get("name") or ""), reverse=True)
-    # Rotating window: each 2-hourly run starts at a different offset
+    # Rotating window: each hourly run starts at a different offset
     # so the whole backlog cycles — a fixed head of unverifiable
     # titles can never block progress forever.
     if len(todo) > ENRICH_MAX_ATTEMPTS:
-        slot = int(time.time() // 7200)
+        slot = int(time.time() // 3600)
         start = (slot * ENRICH_MAX_ATTEMPTS) % len(todo)
         todo = todo[start:] + todo[:start]
     log(f"Free AI {field}-fill — {len(todo)} movies with blank {field}; "
@@ -4819,10 +4819,10 @@ SEARCH_QUERY_POOLS = [
 
 
 def _search_seed():
-    """Rotation seed: Dhaka date + 2-hour slot, so each scheduled
+    """Rotation seed: Dhaka date + 1-hour slot, so each scheduled
     run searches different queries and pools cycle over days."""
     now = datetime.now(timezone.utc) + timedelta(hours=6)
-    return now.toordinal() * 12 + now.hour // 2
+    return now.toordinal() * 24 + now.hour
 
 
 def _search_queries_for_run(seed=None):
@@ -5279,21 +5279,21 @@ def _parse_github_time(value):
 
 
 def _schedule_window_start(now):
-    """Start of the current 2-hour retry window (attempts at :07/:27/:47
-    UTC on even hours). A scheduled attempt that GitHub delays into the
+    """Start of the current 1-hour retry window (attempts at :07/:27/:47
+    UTC every hour). A scheduled attempt that GitHub delays into the
     next window still counts as that window's hunt via the duration rule
     in _previous_run_blocks()."""
-    candidate = now.replace(hour=(now.hour // 2) * 2, minute=7,
+    candidate = now.replace(minute=7,
                             second=0, microsecond=0)
     if candidate > now:
-        candidate -= timedelta(hours=2)
+        candidate -= timedelta(hours=1)
     return candidate
 
 
 def _previous_run_blocks(now, runs, current_run_id):
     """Return a reason to skip this scheduled retry, or None to run.
 
-    The workflow schedules three attempts per 2-hour window because
+    The workflow schedules three attempts per 1-hour window because
     GitHub's schedule trigger is best-effort and can delay/drop a slot.
     Only the first successful attempt in a window should do the full
     hunt; later attempts in the same window skip so YouTube/Gemini
@@ -5315,17 +5315,17 @@ def _previous_run_blocks(now, runs, current_run_id):
             continue
         event = run.get("event")
         if event == "workflow_dispatch" and \
-                updated >= now - timedelta(minutes=100):
+                updated >= now - timedelta(minutes=45):
             return (f"manual run #{run.get('run_number')} already "
                     f"succeeded at {updated.isoformat()}")
         if event != "schedule":
             continue
         if started >= window_start:
             return (f"scheduled run #{run.get('run_number')} already "
-                    f"succeeded in this 2-hour window")
+                    f"succeeded in this 1-hour window")
         duration_s = (updated - started).total_seconds()
         if duration_s >= 240 and \
-                updated >= now - timedelta(minutes=45):
+                updated >= now - timedelta(minutes=30):
             return (f"delayed scheduled run #{run.get('run_number')} "
                     f"finished recently at {updated.isoformat()}")
     return None
