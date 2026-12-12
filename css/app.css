@@ -602,3 +602,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .guide-steps{margin:0;padding-left:1.3rem;line-height:1.65}
 .guide-steps li{margin:.35rem 0}
 .status-strip{margin:0;padding:.2rem 0;font-size:.85rem;color:var(--muted);text-align:center}
+
+/* v236: install-app button (header pill + Guide panel) — gold premium */
+.install-btn{font-family:inherit}
+.install-guide-btn{display:flex;align-items:center;justify-content:center;gap:.45rem;width:100%;margin:.7rem 0 .2rem;padding:.8rem 1rem;border-radius:999px;background:var(--gradient);color:var(--on-accent);border:1px solid transparent;font-weight:750;box-shadow:0 6px 16px rgba(212,175,55,.32)}
+.install-guide-btn:active{transform:scale(.98)}
