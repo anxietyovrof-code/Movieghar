@@ -1,14 +1,14 @@
 {
  "addedLast7Days": {
-  "movie": 1276,
-  "natok": 1419,
-  "series": 286
+  "movie": 1277,
+  "natok": 1431,
+  "series": 297
  },
- "addedLast7DaysTotal": 2981,
+ "addedLast7DaysTotal": 3005,
  "byKind": {
-  "movie": 1670,
-  "natok": 1419,
-  "series": 293
+  "movie": 1671,
+  "natok": 1431,
+  "series": 304
  },
  "duplicateIds": 0,
  "duplicateTitleYearProvider": 5,
@@ -17,13 +17,13 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 6.7,
-   "entries": 3370,
+   "ageHours": 0.0,
+   "entries": 3406,
    "present": true
   },
   "checkedDate": "2026-12-12",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 3382,
+  "feedEntries": 3406,
   "hosts": [
    {
     "feedEntries": 3382,
@@ -47,10 +47,45 @@
   "swVersion": 233,
   "verdict": "ok"
  },
- "moviesTotal": 1670,
- "moviesWithCast": 1001,
+ "moviesTotal": 1671,
+ "moviesWithCast": 1002,
  "moviesWithGenre": 1615,
  "newestTitles": [
+  {
+   "addedDate": "2026-12-12",
+   "kind": "natok",
+   "name": "মিষ্টি মেয়ে"
+  },
+  {
+   "addedDate": "2026-12-12",
+   "kind": "natok",
+   "name": "বউয়ের বিয়ে"
+  },
+  {
+   "addedDate": "2026-12-12",
+   "kind": "natok",
+   "name": "দ্যা চেয়ারম্যান"
+  },
+  {
+   "addedDate": "2026-12-12",
+   "kind": "natok",
+   "name": "ঝগড়াটে বউ JOGRATE BOU"
+  },
+  {
+   "addedDate": "2026-12-12",
+   "kind": "natok",
+   "name": "চটপটি"
+  },
+  {
+   "addedDate": "2026-12-12",
+   "kind": "natok",
+   "name": "ঘাউরা জামাই বউ"
+  },
+  {
+   "addedDate": "2026-12-12",
+   "kind": "series",
+   "name": "Zanjeerain Eng Sub 29th Apr 2026"
+  },
   {
    "addedDate": "2026-12-12",
    "kind": "movie",
@@ -58,8 +93,33 @@
   },
   {
    "addedDate": "2026-12-12",
+   "kind": "series",
+   "name": "Tere Mere Darmiyan - Eng Sub 30th Nov 2026 Mirza Zain Baig Hira Khan HUM TV"
+  },
+  {
+   "addedDate": "2026-12-12",
+   "kind": "natok",
+   "name": "Sukher Golpo"
+  },
+  {
+   "addedDate": "2026-12-12",
+   "kind": "natok",
+   "name": "Stay Well"
+  },
+  {
+   "addedDate": "2026-12-12",
+   "kind": "natok",
+   "name": "Shoshur Barite Eid"
+  },
+  {
+   "addedDate": "2026-12-12",
    "kind": "movie",
    "name": "Sabhaapathy"
+  },
+  {
+   "addedDate": "2026-12-12",
+   "kind": "series",
+   "name": "Rutba"
   },
   {
    "addedDate": "2026-12-12",
@@ -69,89 +129,29 @@
   {
    "addedDate": "2026-12-12",
    "kind": "movie",
+   "name": "Psycho New Released Movie"
+  },
+  {
+   "addedDate": "2026-12-12",
+   "kind": "movie",
    "name": "Pencil"
   },
   {
    "addedDate": "2026-12-12",
-   "kind": "movie",
-   "name": "Jungbaaz Khiladi"
-  },
-  {
-   "addedDate": "2026-12-12",
-   "kind": "movie",
-   "name": "Indru Netru Naalai"
-  },
-  {
-   "addedDate": "2026-12-12",
-   "kind": "movie",
-   "name": "Dongata"
-  },
-  {
-   "addedDate": "2026-12-12",
-   "kind": "movie",
-   "name": "Bill Gates"
+   "kind": "natok",
+   "name": "Mon Duari"
   },
   {
    "addedDate": "2026-12-12",
    "kind": "series",
-   "name": "Bano (বানো)"
+   "name": "Mohabbat Eng Sub Feroze Khan - Nawal Saeed"
   },
   {
    "addedDate": "2026-12-12",
-   "kind": "movie",
-   "name": "Ardh"
-  },
-  {
-   "addedDate": "2026-12-12",
-   "kind": "movie",
-   "name": "Anarkali"
-  },
-  {
-   "addedDate": "2026-12-12",
-   "kind": "movie",
-   "name": "90 ML"
-  },
-  {
-   "addedDate": "2026-12-11",
-   "kind": "natok",
-   "name": "সেকশন ৩০২"
-  },
-  {
-   "addedDate": "2026-12-11",
-   "kind": "natok",
-   "name": "সাদা প্রাইভেট"
-  },
-  {
-   "addedDate": "2026-12-11",
-   "kind": "natok",
-   "name": "লাবণী"
-  },
-  {
-   "addedDate": "2026-12-11",
-   "kind": "natok",
-   "name": "ভোটের নাটক"
-  },
-  {
-   "addedDate": "2026-12-11",
-   "kind": "natok",
-   "name": "গ্যাংস্টার ব্রোস"
-  },
-  {
-   "addedDate": "2026-12-11",
-   "kind": "natok",
-   "name": "এই শহরে"
-  },
-  {
-   "addedDate": "2026-12-11",
-   "kind": "natok",
-   "name": "আমাদের সমাজ বিজ্ঞান"
-  },
-  {
-   "addedDate": "2026-12-11",
    "kind": "series",
-   "name": "Yunus Emre (ইউনুস এমরে)"
+   "name": "Mitti De Baway 23 Sep 26"
   }
  ],
- "totalTitles": 3382,
+ "totalTitles": 3406,
  "windowDays": 7
 }
