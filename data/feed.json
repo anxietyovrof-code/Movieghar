@@ -53825,6 +53825,12 @@
     "poster": "https://i.ytimg.com/vi/tGvJyG2abeg/maxresdefault.jpg",
     "title": "Episode 275",
     "youtubeId": "tGvJyG2abeg"
+   },
+   {
+    "addedDate": "2026-12-12",
+    "poster": "https://i.ytimg.com/vi/0UM6zKqGUbk/maxresdefault.jpg",
+    "title": "Episode 276",
+    "youtubeId": "0UM6zKqGUbk"
    }
   ],
   "genre": "Drama",
@@ -53834,7 +53840,7 @@
   "name": "Mostofa (মোস্তফা)",
   "poster": "https://i.ytimg.com/vi/OnxNnCp_ygc/maxresdefault.jpg",
   "providerName": "Rtv Drama (Official)",
-  "totalEpisodes": 275,
+  "totalEpisodes": 276,
   "videoUrl": "",
   "year": 2015,
   "youtubeId": "OnxNnCp_ygc"
@@ -102721,6 +102727,12 @@
     "poster": "https://i.ytimg.com/vi/aGk7tKmEyIs/maxresdefault.jpg",
     "title": "Episodes 35-36",
     "youtubeId": "aGk7tKmEyIs"
+   },
+   {
+    "addedDate": "2026-12-12",
+    "poster": "https://i.ytimg.com/vi/GLIHeO9Dk1c/maxresdefault.jpg",
+    "title": "Episodes 39-40",
+    "youtubeId": "GLIHeO9Dk1c"
    }
   ],
   "genre": "Drama",
@@ -102730,7 +102742,7 @@
   "name": "ভালোবাসার অলিগলি (Valobashar Oligoli)",
   "poster": "https://i.ytimg.com/vi/J01t7l6OLfs/maxresdefault.jpg",
   "providerName": "NTV Natok (Official)",
-  "totalEpisodes": 19,
+  "totalEpisodes": 20,
   "videoUrl": "",
   "year": 2026,
   "youtubeId": "J01t7l6OLfs"
@@ -142300,5 +142312,20 @@
   "videoUrl": "",
   "year": 2017,
   "youtubeId": "IoF6d3fm7qk"
+ },
+ {
+  "addedDate": "2026-12-12",
+  "country": "বাংলাদেশ",
+  "description": "Banglavision DRAMA-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল নাটক — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Drama",
+  "industry": "ঢালিউড",
+  "kind": "natok",
+  "language": "বাংলা",
+  "name": "Norosundori",
+  "poster": "https://i.ytimg.com/vi/0n9snffRtXs/maxresdefault.jpg",
+  "providerName": "Banglavision DRAMA (Official)",
+  "videoUrl": "",
+  "year": 2026,
+  "youtubeId": "0n9snffRtXs"
  }
 ]
