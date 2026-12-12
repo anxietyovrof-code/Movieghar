@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://anxietyovrof-code.github.io/Movieghar/sitemap.xml
+Sitemap: https://movieghar-32l.pages.dev/sitemap.xml
