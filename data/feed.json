@@ -142312,5 +142312,78 @@
   "videoUrl": "",
   "year": 2017,
   "youtubeId": "IoF6d3fm7qk"
+ },
+ {
+  "addedDate": "2026-12-12",
+  "country": "বাংলাদেশ",
+  "description": "Banglavision DRAMA-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল নাটক — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Drama",
+  "industry": "ঢালিউড",
+  "kind": "natok",
+  "language": "বাংলা",
+  "name": "Norosundori",
+  "poster": "https://i.ytimg.com/vi/0n9snffRtXs/maxresdefault.jpg",
+  "providerName": "Banglavision DRAMA (Official)",
+  "videoUrl": "",
+  "year": 2026,
+  "youtubeId": "0n9snffRtXs"
+ },
+ {
+  "addedDate": "2026-12-12",
+  "cast": [
+   "Akshay Kumar",
+   "Sonakshi Sinha"
+  ],
+  "country": "ভারত",
+  "description": "Star Studios Premiere-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি সাইটের প্লেয়ারেই চলবে। Akshay Kumar ও Sonakshi Sinha অভিনীত অ্যাকশন কমেডি।",
+  "genre": "Action",
+  "industry": "বলিউড",
+  "kind": "movie",
+  "language": "হিন্দি",
+  "name": "Rowdy Rathore",
+  "poster": "https://i.ytimg.com/vi/ey-B7T1yDoA/maxresdefault.jpg",
+  "providerName": "Star Studios Premiere (Official)",
+  "videoUrl": "",
+  "year": 2012,
+  "youtubeId": "ey-B7T1yDoA"
+ },
+ {
+  "addedDate": "2026-12-12",
+  "cast": [
+   "Zara Noor Abbas",
+   "Asad Siddiqui",
+   "Agha Ali"
+  ],
+  "country": "পাকিস্তান",
+  "description": "Geo Films-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল টেলিফিল্ম — সরাসরি সাইটের প্লেয়ারেই চলবে। Zara Noor Abbas ও Asad Siddiqui অভিনীত রোমান্টিক কমেডি।",
+  "genre": "Telefilm",
+  "industry": "ললিউড",
+  "kind": "natok",
+  "language": "উর্দু",
+  "name": "Love Life Ka Law",
+  "poster": "https://i.ytimg.com/vi/dQrZeriA2PM/maxresdefault.jpg",
+  "providerName": "Geo Films (Official)",
+  "videoUrl": "",
+  "year": 2022,
+  "youtubeId": "dQrZeriA2PM"
+ },
+ {
+  "addedDate": "2026-12-12",
+  "cast": [
+   "Khan Chittenden",
+   "Mo Tzu-yi"
+  ],
+  "country": "অস্ট্রেলিয়া",
+  "description": "Popcornflix-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি সাইটের প্লেয়ারেই চলবে। দ্বিতীয় বিশ্বযুদ্ধের সারভাইভাল ওয়ার ড্রামা।",
+  "genre": "War",
+  "industry": "হলিউড",
+  "kind": "movie",
+  "language": "ইংরেজি",
+  "name": "Canopy",
+  "poster": "https://i.ytimg.com/vi/cYFSdMa_aCY/maxresdefault.jpg",
+  "providerName": "Popcornflix (Official)",
+  "videoUrl": "",
+  "year": 2013,
+  "youtubeId": "cYFSdMa_aCY"
  }
 ]
