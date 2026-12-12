@@ -2778,6 +2778,7 @@ function resumeEpisodeIndex(item) {
 }
 function openDetail(item) {
   S.detailItem = item;
+  if (window.__cgCountView) __cgCountView(item); /* v246 view count */
   const m = $('#detailModal');
   $('#detailTitle').textContent = item.name;
   const poster = posterFor(item);
@@ -6521,3 +6522,85 @@ if ('serviceWorker' in navigator) {
   });
 }
 
+
+/* v246: view counting (owner request 2026-12-13) — privacy-friendly,
+   no cookies, no personal data. Counters live on the free Abacus API
+   (abacus.jasoncameron.dev, no key needed): one site-total counter,
+   one per-day counter, one per-title counter. Guards: site total once
+   per session, day + title once per device per day (localStorage), so
+   refresh spam does not inflate numbers. Admin stats live in the ?
+   guide panel. Player code untouched. */
+(function () {
+  const NS = 'cinemajhuli-ovro-2026';
+  const API = 'https://abacus.jasoncameron.dev';
+  const bn = () => (document.documentElement.lang || '').startsWith('bn') || (typeof S !== 'undefined' && S.lang === 'bn');
+  const today = (off) => { const d = new Date(Date.now() - (off || 0) * 864e5); const p = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); };
+  const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  async function hit(key) { try { const r = await fetch(API + '/hit/' + NS + '/' + key); const j = await r.json(); return j && typeof j.value === 'number' ? j.value : null; } catch (e) { return null; } }
+  async function get(key) { try { const r = await fetch(API + '/get/' + NS + '/' + key); if (!r.ok) return 0; const j = await r.json(); return j && typeof j.value === 'number' ? j.value : 0; } catch (e) { return null; } }
+  const titleKey = (item) => {
+    if (item && item.youtubeId && /^[A-Za-z0-9_-]{6,20}$/.test(item.youtubeId)) return 't-' + item.youtubeId;
+    const base = ((item && item.name) || '') + '|' + ((item && item.year) || '');
+    let h = 0; for (let i = 0; i < base.length; i++) h = ((h << 5) - h + base.charCodeAt(i)) | 0;
+    return 't-h' + Math.abs(h).toString(36);
+  };
+  // Site + day counters
+  try {
+    if (!sessionStorage.getItem('cg_vc_site')) { sessionStorage.setItem('cg_vc_site', '1'); hit('site-total'); }
+  } catch (e) { hit('site-total'); }
+  if (lsGet('cg_vc_day', '') !== today()) { lsSet('cg_vc_day', today()); hit('day-' + today()); }
+  // Per-title counter, called from openDetail
+  window.__cgCountView = function (item) {
+    if (!item || item.adult) return;
+    const key = titleKey(item);
+    const seen = lsGet('cg_vc_seen', {});
+    if (!seen[key]) { seen[key] = item.name || key; const ks = Object.keys(seen); if (ks.length > 200) delete seen[ks[0]]; lsSet('cg_vc_seen', seen); }
+    const counted = lsGet('cg_vc_titles', {});
+    const show = (v) => {
+      if (v == null) return;
+      const meta = document.getElementById('detailMeta');
+      if (meta && S.detailItem === item && !meta.textContent.includes('👁')) meta.textContent += ' · 👁 ' + v.toLocaleString() + (bn() ? ' ভিউ' : ' views');
+    };
+    if (counted[key] === today()) { get(key).then(show); return; }
+    counted[key] = today();
+    const ks = Object.keys(counted); if (ks.length > 300) delete counted[ks[0]];
+    lsSet('cg_vc_titles', counted);
+    hit(key).then(show);
+  };
+  // Admin stats in the ? guide panel
+  async function renderStats() {
+    const box = document.getElementById('viewStatsBox'); if (!box) return;
+    box.hidden = false;
+    box.textContent = bn() ? '⏳ হিসাব আনা হচ্ছে…' : '⏳ Loading stats…';
+    const [total, t0, t1, d2, d3, d4, d5, d6] = await Promise.all([
+      get('site-total'), get('day-' + today()), get('day-' + today(1)),
+      get('day-' + today(2)), get('day-' + today(3)), get('day-' + today(4)), get('day-' + today(5)), get('day-' + today(6))
+    ]);
+    const week = [t0, t1, d2, d3, d4, d5, d6].reduce((a, b) => a + (b || 0), 0);
+    // Top titles: locally seen registry + newest 60 catalog titles
+    const cand = new Map();
+    const seen = lsGet('cg_vc_seen', {});
+    Object.keys(seen).forEach(k => cand.set(k, seen[k]));
+    try {
+      const lib = (typeof S !== 'undefined' && S.library) || [];
+      lib.filter(it => it && !it.adult).slice(-60).forEach(it => { const k = titleKey(it); if (!cand.has(k)) cand.set(k, it.name); });
+    } catch (e) {}
+    const entries = [...cand.entries()].slice(0, 80);
+    const counts = await Promise.all(entries.map(([k]) => get(k)));
+    const top = entries.map(([k, name], i) => ({ name, v: counts[i] || 0 })).filter(x => x.v > 0).sort((a, b) => b.v - a.v).slice(0, 10);
+    const fmt = v => v == null ? '—' : v.toLocaleString();
+    box.textContent = '';
+    const lines = bn()
+      ? ['👁 মোট ভিউ: ' + fmt(total), '📅 আজ: ' + fmt(t0) + ' · গতকাল: ' + fmt(t1) + ' · শেষ ৭ দিন: ' + fmt(week)]
+      : ['👁 Total views: ' + fmt(total), '📅 Today: ' + fmt(t0) + ' · Yesterday: ' + fmt(t1) + ' · Last 7 days: ' + fmt(week)];
+    lines.forEach(l => { const p = document.createElement('p'); p.textContent = l; p.style.margin = '4px 0'; box.append(p); });
+    const head = document.createElement('p');
+    head.textContent = bn() ? '🏆 সবচেয়ে বেশি দেখা:' : '🏆 Most viewed:';
+    head.style.margin = '8px 0 4px'; box.append(head);
+    if (!top.length) { const p = document.createElement('p'); p.textContent = bn() ? 'এখনো কোনো টাইটেলের ভিউ জমেনি — মানুষ দেখা শুরু করলেই এখানে আসবে।' : 'No title views yet.'; box.append(p); }
+    top.forEach((x, i) => { const p = document.createElement('p'); p.textContent = (i + 1) + '. ' + x.name + ' — ' + x.v.toLocaleString(); p.style.margin = '2px 0'; box.append(p); });
+  }
+  const btn = document.getElementById('viewStatsBtn');
+  if (btn) btn.addEventListener('click', renderStats);
+})();
