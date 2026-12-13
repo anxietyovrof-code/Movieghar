@@ -613,6 +613,14 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 
 /* v236: install-app button (header pill + Guide panel) — gold premium */
 .install-btn{font-family:inherit}
+/* v266: on phones the pill labels are icon-only, which hid the words
+   "Install app" — the owner could not find the option. Keep this one
+   label always visible and let the top actions wrap instead of clipping. */
+@media (max-width:640px){
+  .top-actions{flex-wrap:wrap;justify-content:flex-end}
+  .pill-btn.install-btn span{display:inline}
+  .pill-btn.install-btn{padding:.5rem .8rem}
+}
 .install-guide-btn{display:flex;align-items:center;justify-content:center;gap:.45rem;width:100%;margin:.7rem 0 .2rem;padding:.8rem 1rem;border-radius:999px;background:var(--gradient);color:var(--on-accent);border:1px solid transparent;font-weight:750;box-shadow:0 6px 16px rgba(212,175,55,.32)}
 .install-guide-btn:active{transform:scale(.98)}
 

@@ -6715,7 +6715,12 @@ window.addEventListener('hashchange', () => { try { handlePlayHash(); } catch (e
   const isStandalone = () =>
     (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
     window.navigator.standalone === true;
-  const refresh = () => { const show = !isStandalone(); btns().forEach(b => { b.hidden = !show; }); };
+  // Header pill hides only inside the installed app; the Guide button
+  // always stays so the install option is always findable (v266).
+  const refresh = () => {
+    const h = $('#installBtn'); if (h) h.hidden = isStandalone();
+    const g = $('#installBtnGuide'); if (g) g.hidden = false;
+  };
   window.addEventListener('beforeinstallprompt', e => {
     e.preventDefault();
     deferredPrompt = e;
@@ -6723,16 +6728,17 @@ window.addEventListener('hashchange', () => { try { handlePlayHash(); } catch (e
   });
   window.addEventListener('appinstalled', () => {
     deferredPrompt = null;
-    btns().forEach(b => { b.hidden = true; });
+    const h = $('#installBtn'); if (h) h.hidden = true;
     toast(t('installDone'));
   });
   const onTap = async () => {
+    if (isStandalone()) { toast(t('installDone')); return; }
     if (deferredPrompt) {
       const p = deferredPrompt; deferredPrompt = null;
       try {
         p.prompt();
         const choice = await p.userChoice;
-        if (choice && choice.outcome === 'accepted') btns().forEach(b => { b.hidden = true; });
+        if (choice && choice.outcome === 'accepted') { const h = $('#installBtn'); if (h) h.hidden = true; }
       } catch (e) { toast(t('installHint'), 7000); }
     } else {
       toast(t('installHint'), 7000);
@@ -6740,6 +6746,7 @@ window.addEventListener('hashchange', () => { try { handlePlayHash(); } catch (e
   };
   btns().forEach(b => b.addEventListener('click', onTap));
   refresh();
+  window.addEventListener('load', refresh);
 })();
 
 
