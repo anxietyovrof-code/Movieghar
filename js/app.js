@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v279';
+const APP_VERSION = 'v280';
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -976,6 +976,15 @@ function visibleLibrary() {
    Now ANY active search/filter hides every unfiltered section; only the
    filtered grid remains. Discovery rows are Home-only. */
 const DUB_LANGS = ['বাংলা ডাবড', 'হিন্দি ডাবড', 'উর্দু ডাবড'];
+/* v280 (user 2026-12-13 23:05): Pakistani dramas ALSO live in the Urdu
+   Dubbed section ("উর্দুডাব এর ঐখানে পাকিস্তানী ড্রামাও এড করে দিও").
+   Their tags stay CORRECT — original Urdu (language 'উর্দু', industry
+   'ললিউড', country 'পাকিস্তান'), never relabelled 'উর্দু ডাবড' — the
+   section/filter includes them by this predicate. Bengali/Hindi dub
+   purity (v277) is unchanged; Urdu section = Urdu-dubbed titles +
+   Pakistani drama series, nothing else. */
+function isPakistaniDrama(it) { return it.kind === 'series' && it.industry === 'ললিউড' && it.language === 'উর্দু'; }
+function langMatches(it, lang) { return it.language === lang || (lang === 'উর্দু ডাবড' && isPakistaniDrama(it)); }
 function anyFilterActive() { const f = S.filters; return !!(S.query || f.genre || f.lang || f.industry || f.year || f.provider); }
 function syncSectionVisibility() {
   const filtering = anyFilterActive();
@@ -1010,7 +1019,7 @@ function filteredItems() {
   }
   const f = S.filters;
   if (f.genre) items = items.filter(it => it.genre === f.genre);
-  if (f.lang) items = items.filter(it => it.language === f.lang);
+  if (f.lang) items = items.filter(it => langMatches(it, f.lang)); /* v280 */
   if (f.industry) items = items.filter(it => it.industry === f.industry);
   if (f.year) items = items.filter(it => String(it.year) === f.year);
   if (f.provider) items = items.filter(it => it.provider === f.provider);
@@ -1165,7 +1174,7 @@ function renderGrid() {
   empty.hidden = items.length > 0 || iaShown.length > 0;
   $('#loadMore').textContent = t('loadMore');
   $('#loadMore').style.display = items.length > S.gridShown ? '' : 'none';
-  $('#gridTitle').textContent = (S.filters.lang && S.tab !== 'watchlist' && S.tab !== 'history') ? labelEn(S.filters.lang) + ' · ' + items.length : S.tab === 'watchlist' ? t('watchlist') : S.tab === 'history' ? t('history') : S.tab === 'movies' ? t('movies') : S.tab === 'series' ? t('series') : S.tab === 'natok' ? t('natok') : S.tab === 'cartoon' ? t('cartoon') : t('allTitles'); /* v277 dub page named + true count */
+  $('#gridTitle').textContent = (S.filters.lang && S.tab !== 'watchlist' && S.tab !== 'history') ? (S.filters.lang === 'উর্দু ডাবড' ? 'Urdu Dubbed + Pakistani Drama' : labelEn(S.filters.lang)) + ' · ' + items.length : /* v280 */ S.tab === 'watchlist' ? t('watchlist') : S.tab === 'history' ? t('history') : S.tab === 'movies' ? t('movies') : S.tab === 'series' ? t('series') : S.tab === 'natok' ? t('natok') : S.tab === 'cartoon' ? t('cartoon') : t('allTitles'); /* v277 dub page named + true count */
   // v148: while searching, hide the Home-only sections (Trending, Continue,
   // Collections) — they render unfiltered content, so during a search the
   // page looked like search did nothing. The filtered grid below is the
@@ -1233,7 +1242,7 @@ const COLLECTIONS = [
      its own option (29 of 30 are series, Movies-only tile hid them). */
   { emoji: '🎥', key: 'lang', value: 'হিন্দি ডাবড', kind: 'all' },
   { emoji: '🎭', key: 'lang', value: 'বাংলা ডাবড', kind: 'all' },
-  { emoji: '🌙', key: 'lang', value: 'উর্দু ডাবড', kind: 'all' },
+  { emoji: '🌙', key: 'lang', value: 'উর্দু ডাবড', kind: 'all', name: 'Urdu Dubbed + Pakistani Drama', nameBn: 'উর্দু ডাব + পাকিস্তানি ড্রামা' }, /* v280 */
   /* v132 (user): Turkish Series — Turkish Bengali-dubbed series, industry
      'তুর্কি'. Opens the Series tab (kind 'series'), not Movies. The option
      hides itself until Turkish series exist in the feed (zero-count rule). */
@@ -1246,7 +1255,7 @@ function renderCollections() {
   let shown = 0;
   for (const c of COLLECTIONS) {
     const kind = c.kind || 'movie';
-    const n = lib.filter(it => (kind === 'all' || it.kind === kind) && (c.key === 'lang' ? it.language === c.value : it.industry === c.value)).length; /* v277 */
+    const n = lib.filter(it => (kind === 'all' || it.kind === kind) && (c.key === 'lang' ? langMatches(it, c.value) : it.industry === c.value)).length; /* v277+v280 */
     if (!n) continue;
     shown++;
     const b = h('button', { type: 'button', class: 'collection' + (c.kind === 'series' ? ' collection-series' : '') }); /* v134: series collections get the full-width marquee tile */

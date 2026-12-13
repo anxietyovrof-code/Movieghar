@@ -261,3 +261,16 @@ update it fast — tell the AI everything.)
 - Muse-এর দৈনিক cron `recheck-103-daily` একই তালিকা ধরে দুই
   হোস্ট আলাদা টেস্ট করে ফাঁক ঠিক করবে। দুই সাইট আলাদা থাকবে —
   delete/merge/redirect কখনো নয়।
+
+## v280 উর্দু ডাব সেকশনে পাকিস্তানি ড্রামা (মালিকের নিয়ম 2026-12-13 23:05)
+- "উর্দুডাব এর ঐখানে পাকিস্তানী ড্রামাও এড করে দিও" — Urdu Dubbed
+  সেকশন/ফিল্টারে উর্দু-ডাবড টাইটেলের সাথে পাকিস্তানি ড্রামা সিরিজও
+  থাকবে (`isPakistaniDrama`: kind series + industry `ললিউড` +
+  language `উর্দু`)। Collection-এর নাম "Urdu Dubbed + Pakistani Drama",
+  count-ও একই নিয়মে গুনতে হবে (`langMatches`)।
+- ট্যাগ সঠিক রাখতে হবে: পাকিস্তানি ড্রামা আসল উর্দু — language `উর্দু`,
+  industry `ললিউড`, country `পাকিস্তান`; কখনো `উর্দু ডাবড` লিখে ভুয়া
+  ট্যাগ নয়। বাংলা/হিন্দি ডাব বিশুদ্ধতা (v277) অপরিবর্তিত।
+- নতুন পাকিস্তানি ড্রামা শুধু অফিসিয়াল চ্যানেল (HUM TV / ARY Digital /
+  Har Pal Geo / Green TV) থেকে, ফুল এপিসোড সবগুলো একসাথে (আনলে সব),
+  720p+, embeddable, BD-playable; marker `isPakistaniDrama` হারালে বাগ।
