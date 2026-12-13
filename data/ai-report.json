@@ -1,28 +1,28 @@
 {
  "addedLast7Days": {
-  "movie": 1400,
-  "natok": 1805,
-  "series": 386
+  "movie": 1402,
+  "natok": 1827,
+  "series": 384
  },
- "addedLast7DaysTotal": 3591,
+ "addedLast7DaysTotal": 3613,
  "bugScan": {
-  "checkedAt": "2026-12-13T15:24:41.650732+00:00",
-  "entries": 3989,
+  "checkedAt": "2026-12-13T16:40:46.257982+00:00",
+  "entries": 4011,
   "counts": {
    "missing poster": 0,
    "missing year": 69,
-   "missing genre": 66,
-   "missing cast": 682,
+   "missing genre": 68,
+   "missing cast": 688,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
    "series no episodes": 0,
-   "statusAgeHours": 0.3,
+   "statusAgeHours": 0.9,
    "swPrefix": "movieghar",
-   "swVersion": "v265",
+   "swVersion": "v268",
    "brandMovieghar": 27,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 64,
+   "singleEpisodeSeries": 63,
    "singleEpisodeSample": [
     "BnG — Season 2 (বিএনজি সিজন ২)",
     "Takar Kache Bikri (টাকার কাছে বিক্রি)",
@@ -35,25 +35,500 @@
     "Meri Zindagi Hai Tu",
     "Hurmat"
    ],
+   "episodeWatch": {
+    "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
+    "series": 391,
+    "episodes": 17463,
+    "singleEpisodeSeries": 63,
+    "gappedSeries": 82,
+    "reminderQueue": [
+     {
+      "name": "BnG — Season 2 (বিএনজি সিজন ২)",
+      "providerName": "Bongo India (Official)",
+      "episodes": 1,
+      "maxEpisode": 4,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-13",
+      "reasons": [
+       "single-episode",
+       "totalEpisodes>present",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Tikka Returns (টিক্কা রিটার্নস)",
+      "providerName": "Maasranga TV (Official)",
+      "episodes": 1,
+      "maxEpisode": 7,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-11",
+      "reasons": [
+       "single-episode",
+       "totalEpisodes>present",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Habs th May 2022 ARY Digital Drama",
+      "providerName": "ARY Digital HD (Official)",
+      "episodes": 1,
+      "maxEpisode": 10,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-13",
+      "reasons": [
+       "single-episode",
+       "totalEpisodes>present",
+       "recently active (running?)"
+      ]
+     },
+     {
+      "name": "Sonar Kacha",
+      "providerName": "NTV Natok (Official)",
+      "episodes": 1,
+      "maxEpisode": 5,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-13",
+      "reasons": [
+       "single-episode",
+       "totalEpisodes>present",
+       "recently active (running?)"
+      ]
+     },
+     {
+      "name": "9 April",
+      "providerName": "Binge (Official)",
+      "episodes": 1,
+      "maxEpisode": 0,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-12",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Aangan - Eng Sub - 2nd Oct 2026 Sajal Ali Ahad Raza Mir Ahsan Khan Mawra Hussain",
+      "providerName": "HUM TV (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-13",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Aashiq Mizaj",
+      "providerName": "Urdu 1 Official (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-13",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Agochora",
+      "providerName": "Binge (Official)",
+      "episodes": 1,
+      "maxEpisode": 0,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-12",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Anime Times Friends circle - - Sejal Gupta MP anime club",
+      "providerName": "Anime Times India (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-13",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Ararat",
+      "providerName": "Binge (Official)",
+      "episodes": 1,
+      "maxEpisode": 0,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-12",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "August 14",
+      "providerName": "Binge (Official)",
+      "episodes": 1,
+      "maxEpisode": 0,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-12",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "BLACKMAIL",
+      "providerName": "Binge (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-13",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Betrothed to my Sisters Ex Anime Times",
+      "providerName": "Anime Times India (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-13",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Case 45",
+      "providerName": "Binge (Official)",
+      "episodes": 1,
+      "maxEpisode": 0,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-12",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Dekin no Mogura: The Earthbound Mole (Hindi Dubbed)",
+      "providerName": "Anime Times India (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-12",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Dharavi Bank Full",
+      "providerName": "MX Player by Prime Video (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-13",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Dil Ke Ansoo",
+      "providerName": "Urdu 1 Official (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-12",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Dil-E-Arzoo",
+      "providerName": "Urdu 1 Official (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-12",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Faad",
+      "providerName": "Binge (Official)",
+      "episodes": 1,
+      "maxEpisode": 0,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-12",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Family Crisis",
+      "providerName": "NTV Natok (Official)",
+      "episodes": 5,
+      "maxEpisode": 86,
+      "missingCount": 76,
+      "missingSample": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ],
+      "lastAdded": "2026-12-13",
+      "reasons": [
+       "76 missing episode(s)",
+       "totalEpisodes>present",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Hurmat",
+      "providerName": "HUM TV (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-12",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Infinity",
+      "providerName": "Binge (Official)",
+      "episodes": 1,
+      "maxEpisode": 0,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-12",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Jugnoo",
+      "providerName": "HUM Comedy (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-13",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Lagan Lagi (লগন লাগি)",
+      "providerName": "ARY Digital (Official)",
+      "episodes": 3,
+      "maxEpisode": 85,
+      "missingCount": 82,
+      "missingSample": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ],
+      "lastAdded": "2026-12-13",
+      "reasons": [
+       "82 missing episode(s)",
+       "totalEpisodes>present",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Madaar 23rd September 2026",
+      "providerName": "Green TV Entertainment (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-13",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "May I Ask For One Final Thing Full SUBDUB",
+      "providerName": "Crunchyroll (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-13",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Meray Dard Ko Jo Zuban Miley",
+      "providerName": "HUM Classics (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-13",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Meri Zindagi Hai Tu",
+      "providerName": "ARY Digital HD (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-12",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Muhafiz Eng Sub Junaid Khan - Momina Iqbal",
+      "providerName": "HAR PAL GEO (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-13",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Nizaam 16 Sep 26",
+      "providerName": "Green TV Entertainment (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-13",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     }
+    ]
+   },
+   "newsProviderEntries": 0,
+   "freshness": {
+    "rule": "কোড/ডেটা পুরনো হলেই দ্রুত আপডেট; সবকিছু সবসময় নতুন রাখতে হবে (guide rules 11-13)",
+    "bugs": [],
+    "proposals": [],
+    "autoFixable": [],
+    "swPrefix": "movieghar",
+    "swVersion": "v268",
+    "statusAgeHours": 0.9,
+    "statusTitles": 3989,
+    "sitemapLastmod": "2026-12-13",
+    "backupAgeHours": 2.3,
+    "aiReportAgeHours": 0.0,
+    "newestAddedDate": "2026-12-13",
+    "daysSinceNewest": 0,
+    "fresh": true
+   },
    "oembedSampleDead": []
   },
-  "bugs": [
-   "status version v264 != sw v265"
-  ],
+  "bugs": [],
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
-   "64 single-episode series need full episode completion from official YouTube"
+   "63 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 63 single-episode + 82 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review"
  },
  "byKind": {
-  "movie": 1791,
-  "natok": 1805,
-  "series": 393
+  "movie": 1793,
+  "natok": 1827,
+  "series": 391
  },
  "complaints": {
-  "checkedAt": "2026-12-13T15:24:40.872914+00:00",
+  "checkedAt": "2026-12-13T16:40:45.366586+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -129,22 +604,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 1.0,
+   "ageHours": 2.3,
    "entries": 4078,
    "present": true
   },
   "checkedDate": "2026-12-13",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 3989,
+  "feedEntries": 4011,
   "hosts": [
    {
-    "feedEntries": 3980,
+    "feedEntries": 3989,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 3980,
+    "feedEntries": 3989,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -153,26 +628,26 @@
   "lastRestore": {
    "date": "2026-12-13",
    "entries": 3978,
-   "reason": "feed count 3980 implausibly low vs backup 4078"
+   "reason": "feed count 3989 implausibly low vs backup 4078"
   },
   "newestAddedDate": "2026-12-13",
   "problems": [
-   "local feed 3989 is much smaller than backup 4078"
+   "local feed 4011 is much smaller than backup 4078"
   ],
   "reasons": [
-   "local feed 3989 is much smaller than backup 4078"
+   "local feed 4011 is much smaller than backup 4078"
   ],
   "selfDiagnosis": null,
   "site": "Movieghar",
   "status": "problem",
   "swPrefix": "movieghar",
-  "swVersion": 265,
+  "swVersion": 268,
   "verdict": "problem"
  },
  "lastRestore": {
   "date": "2026-12-13",
   "entries": 3978,
-  "reason": "feed count 3980 implausibly low vs backup 4078"
+  "reason": "feed count 3989 implausibly low vs backup 4078"
  },
  "mergeProposals": [
   {
@@ -232,15 +707,10 @@
   }
  ],
  "mergeProposalsDate": "2026-12-13",
- "moviesTotal": 1791,
- "moviesWithCast": 1109,
+ "moviesTotal": 1793,
+ "moviesWithCast": 1105,
  "moviesWithGenre": 1726,
  "newestTitles": [
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "হাউকাউ"
-  },
   {
    "addedDate": "2026-12-13",
    "kind": "natok",
@@ -250,6 +720,11 @@
    "addedDate": "2026-12-13",
    "kind": "natok",
    "name": "সেলুন ২"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "সুপারস্টার"
   },
   {
    "addedDate": "2026-12-13",
@@ -294,11 +769,6 @@
   {
    "addedDate": "2026-12-13",
    "kind": "natok",
-   "name": "লাইজু"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
    "name": "মায়াবতী তুমি কেন আমার হলে না"
   },
   {
@@ -329,6 +799,11 @@
   {
    "addedDate": "2026-12-13",
    "kind": "natok",
+   "name": "বড় ভাই"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
    "name": "ব্রেকিং নিউজ"
   },
   {
@@ -337,6 +812,6 @@
    "name": "বেশি বলে বুলবুলি ২"
   }
  ],
- "totalTitles": 3989,
+ "totalTitles": 4011,
  "windowDays": 7
 }
