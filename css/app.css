@@ -648,3 +648,11 @@ img{max-width:100%}
 .slow-net *{animation:none!important;transition:none!important;box-shadow:none!important}
 @media (max-width:380px){.grid{gap:.5rem}.grid .card-name{font-size:.8rem}.tabs{gap:.35rem}}
 @media (max-width:640px){.tabs{overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}button{min-height:40px}}
+
+/* v271: skeleton loading + AMOLED pure black + smooth rows */
+body{background:#000}
+.row{scroll-behavior:smooth}
+.card-poster{background:linear-gradient(100deg,#111 40%,#1c1c1c 50%,#111 60%);background-size:200% 100%;animation:mgShimmer 1.4s infinite}
+@keyframes mgShimmer{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.card-poster{animation:none}.row{scroll-behavior:auto}}
+.detail-similar .row{display:flex;gap:10px;overflow-x:auto;padding:8px 0}

@@ -178,3 +178,18 @@ update it fast — tell the AI everything.)
   `--dry-run` writes nothing.
 - Live files: audit runs, brand/markers present, no legacy brand.
 - `python3 -m py_compile scripts/free_ai_hunt.py` passes.
+
+## v271+ তালিকা (১–৭৩) — এআই-এর চেক নিয়ম
+- প্রতি ঘণ্টার bug-scan-এ যাচাই করবে: Recently Added / Hidden Gems /
+  For You / Recently Viewed / Random / Similar সেকশন ও skeleton
+  marker (`renderDiscovery`, `mgShimmer`, `detailSimilar`) আছে কিনা;
+  হারালে রিপোর্টে জোরে বাগ দেবে, নিজে কোড বদলাবে না।
+- Discovery সেকশনে 18+ কখনো নয় (visibleLibrary guard); নতুন সিরিজে
+  সব এপিসোড, রানিং ড্রামার নতুন পর্ব পরের রানেই।
+- SEO: brand মুভিঘর/Movieghar, canonical দুই হোস্টে আলাদা (merge/
+  redirect নয়), sitemap/robots সতেজ, পুরনো নাম ফিরলে বাগ।
+- Duplicate/broken/news-junk ০ রাখা; feed/status/version sync;
+  দুই হোস্ট (GitHub + Cloudflare) আলাদা টেস্টের কথা রিপোর্টে থাকবে।
+- Player freeze: subtitle/speed/resume/auto-next আছে; চেহারা বদল নয়।
+- Admin/security/privacy: PIN, input validation, secure external
+  link (noopener), backup যাচাই — দুর্বলতা পেলে রিপোর্ট, গোপন তথ্য নয়।

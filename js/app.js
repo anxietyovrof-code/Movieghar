@@ -2838,7 +2838,7 @@ function resumeEpisodeIndex(item) {
   return 0;
 }
 function openDetail(item) {
-  S.detailItem = item;
+  S.detailItem = item; renderSimilar(item);
   if (window.__cgCountView) __cgCountView(item); /* v246 view count */
   const m = $('#detailModal');
   $('#detailTitle').textContent = item.name;
@@ -3261,7 +3261,44 @@ function cycleBoost() {
   applyBoost(((P.boostLevel || 0) + 1) % BOOST_LEVELS.length);
 }
 
-function renderAll() {
+
+/* v271 Phase1 (9-28): Recently Added, Hidden Gems, Random, For You,
+   Recently Viewed, Similar. Additive only; 18+ excluded via visibleLibrary. */
+function mgRow(secId,rowId,items){const sec=document.getElementById(secId),row=document.getElementById(rowId);if(!sec||!row)return;row.textContent='';items.slice(0,24).forEach(it=>row.append(cardEl(it)));sec.hidden=!items.length;sec.style.display=items.length?'':'none';}
+function renderDiscovery(){
+  try{
+    const lib=visibleLibrary().filter(it=>it.kind!=='natok');
+    const byDate=[...lib].sort((a,b)=>(b.addedDate||'').localeCompare(a.addedDate||''));
+    mgRow('recentSec','recentRow',byDate.slice(0,24));
+    /* Hidden gems: older, less-recent titles, deterministic daily rotation */
+    const day=Math.floor(Date.now()/86400000);
+    const older=lib.filter(it=>it.year&&it.year<=2022);
+    const gems=[];for(let i=0;i<older.length&&gems.length<24;i++){gems.push(older[(day*37+i*101)%older.length]);}
+    mgRow('gemsSec','gemsRow',[...new Set(gems)]);
+    const hist=LS.get('history',[]);const byId=new Map(lib.map(x=>[x.id,x]));const byKey=new Map(lib.map(x=>[stableKey(x),x]));
+    const viewed=hist.map(id=>byId.get(id)||byKey.get(id)).filter(Boolean);
+    mgRow('viewedSec','viewedRow',viewed.slice(0,24));
+    if(viewed.length){
+      const genres=new Set(viewed.map(x=>x.genre).filter(Boolean));
+      const seen=new Set(viewed.map(x=>x.id));
+      mgRow('forYouSec','forYouRow',lib.filter(x=>genres.has(x.genre)&&!seen.has(x.id)).slice(0,24));
+    }
+  }catch(e){}
+}
+function renderSimilar(item){
+  const box=document.getElementById('detailSimilar');if(!box)return;box.textContent='';
+  try{
+    const sim=visibleLibrary().filter(x=>x.id!==item.id&&x.kind===item.kind&&((item.genre&&x.genre===item.genre)||(item.language&&x.language===item.language))).slice(0,12);
+    if(!sim.length)return;
+    const t=document.createElement('h3');t.textContent='🎬 Similar';box.append(t);
+    const row=document.createElement('div');row.className='row';sim.forEach(it=>row.append(cardEl(it)));box.append(row);
+  }catch(e){}
+}
+document.addEventListener('click',e=>{
+  if(e.target&&e.target.id==='randomBtn'){const lib=visibleLibrary().filter(it=>it.kind==='movie');if(lib.length)openDetail(lib[Math.floor(Math.random()*lib.length)]);}
+});
+
+function renderAll() { renderDiscovery();
   renderHero(); renderContinue(); renderTrending(); renderCollections();
   // v53: the adult tab has its own grid — renderGrid() would wipe it with
   // the library (this clobbered the 18+ folder whenever anything refreshed).
