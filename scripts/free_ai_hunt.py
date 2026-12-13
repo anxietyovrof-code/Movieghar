@@ -3571,7 +3571,10 @@ def _insert_replace_comment(src, name, old_id, new_id, title):
 
 
 def _bump_sw_version(root):
-    """Bump cinemaghar-vNNN by one in sw.js (version read at runtime).
+    """Bump movieghar-vNNN by one in sw.js (version read at runtime).
+    Accepts the pre-rename cinemaghar-vNNN prefix too (2026-12-13 rename
+    to মুভিঘর changed CACHE to movieghar-v259; the old regex made
+    health-check fail every run and livetv-replace unable to bump).
     Returns (old, new) or (None, None) when the version line is missing."""
     path = os.path.join(root, "sw.js")
     try:
@@ -3580,12 +3583,13 @@ def _bump_sw_version(root):
     except OSError as e:
         log(f"ERROR: cannot read {path}: {e}")
         return None, None
-    m = re.search(r"const CACHE = 'cinemaghar-v(\d+)';", src)
+    m = re.search(r"const CACHE = '(movieghar|cinemaghar)-v(\d+)';", src)
     if not m:
         log("ERROR: CACHE version line not found in sw.js")
         return None, None
-    old, new = int(m.group(1)), int(m.group(1)) + 1
-    src = src.replace(m.group(0), f"const CACHE = 'cinemaghar-v{new}';", 1)
+    old, new = int(m.group(2)), int(m.group(2)) + 1
+    src = src.replace(
+        m.group(0), f"const CACHE = '{m.group(1)}-v{new}';", 1)
     _atomic_write_text(path, src)
     return old, new
 
@@ -6577,7 +6581,7 @@ def _bug_scan(feed, root):
             bugs.append(f"status titles {_tot} != feed {len(feed)}")
         try:
             _sw=open(os.path.join(root,"sw.js"),encoding="utf-8").read()
-            _m=re.search(r"cinemaghar-(v\d+)",_sw)
+            _m=re.search(r"(?:movieghar|cinemaghar)-(v\d+)",_sw)
             if _m and st.get("version") and st["version"]!=_m.group(1):
                 bugs.append(f"status version {st['version']} != sw {_m.group(1)}")
         except OSError:
@@ -6786,7 +6790,7 @@ def run_az_maintain(args):
     for k,kk in (("movie","movies"),("series","series"),("natok","natoks")): counts[kk]=sum(1 for e in feed if e.get("kind")==k)
     ver=""; live=0
     try:
-        m=re.search(r"cinemaghar-(v\d+)",open(os.path.join(args.root,"sw.js"),encoding="utf-8").read()); ver=m.group(1) if m else ""
+        m=re.search(r"(?:movieghar|cinemaghar)-(v\d+)",open(os.path.join(args.root,"sw.js"),encoding="utf-8").read()); ver=m.group(1) if m else ""
     except OSError: pass
     try: live=len(parse_live_channels(args.root) or [])
     except Exception: live=0
@@ -6910,7 +6914,7 @@ def run_health_check(args):
     sw_version = None
     try:
         with open(os.path.join(args.root, "sw.js"), encoding="utf-8") as f:
-            m = re.search(r"cinemaghar-v(\d+)", f.read())
+            m = re.search(r"(?:movieghar|cinemaghar)-v(\d+)", f.read())
         sw_version = int(m.group(1)) if m else None
     except OSError as e:
         problems.append(f"sw.js unreadable: {e}")
