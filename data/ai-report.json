@@ -1,28 +1,27 @@
 {
  "addedLast7Days": {
-  "movie": 1395,
-  "natok": 1856,
-  "series": 382
+  "movie": 1400,
+  "natok": 1896,
+  "series": 384
  },
- "addedLast7DaysTotal": 3633,
+ "addedLast7DaysTotal": 3680,
  "bugScan": {
-  "checkedAt": "2026-12-13T13:24:06.207384+00:00",
-  "entries": 4031,
+  "checkedAt": "2026-12-13T14:21:47.022665+00:00",
+  "entries": 4078,
   "counts": {
    "missing poster": 0,
    "missing year": 69,
-   "missing genre": 64,
-   "missing cast": 692,
+   "missing genre": 66,
+   "missing cast": 686,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
    "series no episodes": 0,
-   "statusAgeHours": 0.9,
+   "statusAgeHours": 1.0,
    "oembedSampleDead": []
   },
   "bugs": [
-   "status titles 3871 != feed 4031",
-   "status version v255 != sw v257",
+   "status titles 3874 != feed 4078",
    "100 news-provider natoks (junk flood?)"
   ],
   "proposedFixes": [
@@ -33,12 +32,12 @@
   "note": "code/player never auto-edited; proposals need review"
  },
  "byKind": {
-  "movie": 1786,
-  "natok": 1856,
-  "series": 389
+  "movie": 1791,
+  "natok": 1896,
+  "series": 391
  },
  "complaints": {
-  "checkedAt": "2026-12-13T13:24:05.425263+00:00",
+  "checkedAt": "2026-12-13T14:21:46.439050+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -115,21 +114,21 @@
   "aiReportValid": true,
   "backup": {
    "ageHours": 0.0,
-   "entries": 4031,
+   "entries": 4078,
    "present": true
   },
   "checkedDate": "2026-12-13",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4031,
+  "feedEntries": 4078,
   "hosts": [
    {
-    "feedEntries": 3874,
+    "feedEntries": 4034,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 3874,
+    "feedEntries": 4034,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -141,12 +140,16 @@
    "reason": "feed count 3871 implausibly low vs backup 3960"
   },
   "newestAddedDate": "2026-12-13",
-  "problems": [],
-  "reasons": [],
+  "problems": [
+   "sw.js CACHE version not readable"
+  ],
+  "reasons": [
+   "sw.js CACHE version not readable"
+  ],
   "selfDiagnosis": null,
-  "status": "ok",
-  "swVersion": 257,
-  "verdict": "ok"
+  "status": "problem",
+  "swVersion": null,
+  "verdict": "problem"
  },
  "lastRestore": {
   "date": "2026-12-13",
@@ -211,9 +214,9 @@
   }
  ],
  "mergeProposalsDate": "2026-12-13",
- "moviesTotal": 1786,
- "moviesWithCast": 1094,
- "moviesWithGenre": 1723,
+ "moviesTotal": 1791,
+ "moviesWithCast": 1105,
+ "moviesWithGenre": 1726,
  "newestTitles": [
   {
    "addedDate": "2026-12-13",
@@ -229,6 +232,11 @@
    "addedDate": "2026-12-13",
    "kind": "natok",
    "name": "সুন্দর দিন গুলো কেন স্বপ্নের মতোই ক্ষণস্থায়ী"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "সুইট প্রেমিকা"
   },
   {
    "addedDate": "2026-12-13",
@@ -258,12 +266,27 @@
   {
    "addedDate": "2026-12-13",
    "kind": "natok",
+   "name": "লাভ লাইন"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
    "name": "মায়াবতী তুমি কেন আমার হলে না"
   },
   {
    "addedDate": "2026-12-13",
    "kind": "natok",
    "name": "মায়াপাখি"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "মরতে মরতে বেঁচে গেলাম"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "মনের রঙে রাঙিয়ে"
   },
   {
    "addedDate": "2026-12-13",
@@ -283,39 +306,19 @@
   {
    "addedDate": "2026-12-13",
    "kind": "natok",
+   "name": "বেশি বলে বুলবুলি ২"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
    "name": "বেঈমান বয়ফ্রেন্ড"
   },
   {
    "addedDate": "2026-12-13",
    "kind": "natok",
-   "name": "বাটপার জামাই"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "বাংলাদেশ নিয়ে দুই জাপানির জানা-অজানা গল্প"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "বলদের প্রেম"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "বয়ফ্রেন্ডের মুখ খারাপ"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "বন্ধুর বউ"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "ফিরে এসো অনিন্দিতা"
+   "name": "বিয়ের সেঞ্চুরি"
   }
  ],
- "totalTitles": 4031,
+ "totalTitles": 4078,
  "windowDays": 7
 }
