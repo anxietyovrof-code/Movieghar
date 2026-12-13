@@ -148,6 +148,26 @@ jobs:
             exit 1
           fi
           git diff --cached --quiet && echo "No new movies/natoks/series episodes — nothing to push." && exit 0
+          
+          # Rebase onto latest main before committing, so a concurrent push
+          # during the hunt does not reject this push. Stash the staged
+          # changes first: pull --rebase refuses a dirty working tree.
+          git stash push -m "free-ai-hunt pre-commit rebase"
+          rebased=0
+          for i in 1 2 3; do
+            if git pull --rebase origin main; then rebased=1; break; fi
+            echo "Pull --rebase failed, attempt $i of 3"
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          if [ "$rebased" != 1 ]; then
+            echo "ERROR: could not rebase onto latest main after retries"
+            git stash pop || true
+            exit 1
+          fi
+          git stash pop
+          git add data/feed.json js/app.js sw.js data/ai-report.json data/feed-backup.json data/feed-backup.meta.json
+          git diff --cached --quiet && echo "Nothing to push after rebase." && exit 0
           git commit -m "Free AI hunt: add verified movies, natoks and series episodes"
           pushed=0
           for i in 1 2 3; do
