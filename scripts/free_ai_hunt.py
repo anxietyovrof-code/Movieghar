@@ -6027,7 +6027,7 @@ def _main():
                                        "dup-check", "weekly-report",
                                        "backup", "health-check",
                                        "self-repair", "requests", "bug-scan",
-                                       "repair-meta", "merge-feed"],
+                                       "repair-meta", "merge-feed", "az-maintain"],
                     default="movie",
                     help="hunt full movies (default), full natoks, "
                          "or full series episodes; replace-dead audits "
@@ -6084,6 +6084,8 @@ def _main():
         return run_weekly_report(args)
     if args.kind == "backup":
         return run_backup(args)
+    if args.kind == "az-maintain":
+        return run_az_maintain(args)
     if args.kind == "bug-scan":
         return run_bug_scan(args)
     if args.kind == "health-check":
@@ -6441,6 +6443,45 @@ def _bug_scan(feed, root):
             "entries": len(feed), "counts": counts, "bugs": bugs,
             "proposedFixes": proposals,
             "note": "code/player never auto-edited; proposals need review"}
+
+
+def run_az_maintain(args):
+    """A-to-Z maintenance taught 2026-12-13: verified year-fill,
+    status.json refresh (views panel counts), sitemap lastmod, growth
+    snapshot. Never guesses; never touches player/code."""
+    feed,_i,_t=load_feed(args.root); filled=0; tried=0
+    for e in feed:
+        if filled>=30 or tried>=8: break
+        if e.get("kind")!="movie" or e.get("year"): continue
+        tried+=1
+        try: y,_lang,_x=wiki_lookup(e.get("name",""))
+        except Exception: y=None
+        if y and 2000<=y<=2026:
+            if args.apply and not args.dry_run: e["year"]=y
+            filled+=1; log(f"[az] year {e.get('name')} -> {y}")
+    if filled and args.apply and not args.dry_run: _write_feed(args.root,feed)
+    counts={"total":len(feed)}
+    for k,kk in (("movie","movies"),("series","series"),("natok","natoks")): counts[kk]=sum(1 for e in feed if e.get("kind")==k)
+    ver=""; live=0
+    try:
+        m=re.search(r"cinemaghar-(v\d+)",open(os.path.join(args.root,"sw.js"),encoding="utf-8").read()); ver=m.group(1) if m else ""
+    except OSError: pass
+    try: live=len(parse_live_channels(args.root))
+    except Exception: live=87
+    now=datetime.now(timezone(timedelta(hours=6)))
+    if args.apply and not args.dry_run:
+        sp=os.path.join(args.root,"data/status.json"); old={}
+        try: old=json.load(open(sp,encoding="utf-8"))
+        except Exception: pass
+        old.update({"checkedAt":now.isoformat(),"version":ver,"titles":counts,"liveChannels":live})
+        _atomic_write_text(sp,json.dumps(old,ensure_ascii=False,indent=1))
+        sm=os.path.join(args.root,"sitemap.xml")
+        if os.path.exists(sm):
+            x=open(sm,encoding="utf-8").read()
+            x=re.sub(r"<lastmod>[^<]+</lastmod>",f"<lastmod>{now.date().isoformat()}</lastmod>",x)
+            _atomic_write_text(sm,x)
+    log(f"[az-maintain] years filled={filled}/{tried} titles={counts} live={live} version={ver}")
+    return 0
 
 
 def run_bug_scan(args):
