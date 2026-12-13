@@ -1,43 +1,59 @@
 {
  "addedLast7Days": {
   "movie": 1400,
-  "natok": 1896,
-  "series": 384
+  "natok": 1805,
+  "series": 386
  },
- "addedLast7DaysTotal": 3680,
+ "addedLast7DaysTotal": 3591,
  "bugScan": {
-  "checkedAt": "2026-12-13T14:21:47.022665+00:00",
-  "entries": 4078,
+  "checkedAt": "2026-12-13T15:24:41.650732+00:00",
+  "entries": 3989,
   "counts": {
    "missing poster": 0,
    "missing year": 69,
    "missing genre": 66,
-   "missing cast": 686,
+   "missing cast": 682,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
    "series no episodes": 0,
-   "statusAgeHours": 1.0,
+   "statusAgeHours": 0.3,
+   "swPrefix": "movieghar",
+   "swVersion": "v265",
+   "brandMovieghar": 27,
+   "brandLegacy": 0,
+   "singleEpisodeSeries": 64,
+   "singleEpisodeSample": [
+    "BnG — Season 2 (বিএনজি সিজন ২)",
+    "Takar Kache Bikri (টাকার কাছে বিক্রি)",
+    "Nokkhotrer Jalana (নক্ষত্রের জানালা)",
+    "Mach Konna",
+    "Bisaat — Season 1",
+    "Tikka Returns (টিক্কা রিটার্নস)",
+    "Rutba",
+    "Tere Mere Darmiyan",
+    "Meri Zindagi Hai Tu",
+    "Hurmat"
+   ],
    "oembedSampleDead": []
   },
   "bugs": [
-   "status titles 3874 != feed 4078",
-   "100 news-provider natoks (junk flood?)"
+   "status version v264 != sw v265"
   ],
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
-   "remove news-provider natoks; feed-derived gate fixed 2026-12-13"
+   "64 single-episode series need full episode completion from official YouTube"
   ],
   "note": "code/player never auto-edited; proposals need review"
  },
  "byKind": {
   "movie": 1791,
-  "natok": 1896,
-  "series": 391
+  "natok": 1805,
+  "series": 393
  },
  "complaints": {
-  "checkedAt": "2026-12-13T14:21:46.439050+00:00",
+  "checkedAt": "2026-12-13T15:24:40.872914+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -46,7 +62,7 @@
     "at": "",
     "status": "solved",
     "action": "already-on-site",
-    "reply": "ধন্যবাদ! আপনার চাওয়া ‘bangla dubbed cartoon movie’ এখন সাইটেই আছে — সার্চে নামটা লিখলেই পাবেন। ভালো লাগলে বন্ধুদেরও জানাবেন ❤️"
+    "reply": "ধন্যবাদ! মুভিঘরে আপনার চাওয়া ‘bangla dubbed cartoon movie’ এখন সাইটেই আছে — সার্চে নামটা লিখলেই পাবেন। ভালো লাগলে বন্ধুদেরও জানাবেন ❤️"
    }
   ],
   "pending": [
@@ -113,22 +129,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 0.0,
+   "ageHours": 1.0,
    "entries": 4078,
    "present": true
   },
   "checkedDate": "2026-12-13",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4078,
+  "feedEntries": 3989,
   "hosts": [
    {
-    "feedEntries": 4034,
+    "feedEntries": 3980,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4034,
+    "feedEntries": 3980,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -136,25 +152,27 @@
   ],
   "lastRestore": {
    "date": "2026-12-13",
-   "entries": 3960,
-   "reason": "feed count 3871 implausibly low vs backup 3960"
+   "entries": 3978,
+   "reason": "feed count 3980 implausibly low vs backup 4078"
   },
   "newestAddedDate": "2026-12-13",
   "problems": [
-   "sw.js CACHE version not readable"
+   "local feed 3989 is much smaller than backup 4078"
   ],
   "reasons": [
-   "sw.js CACHE version not readable"
+   "local feed 3989 is much smaller than backup 4078"
   ],
   "selfDiagnosis": null,
+  "site": "Movieghar",
   "status": "problem",
-  "swVersion": null,
+  "swPrefix": "movieghar",
+  "swVersion": 265,
   "verdict": "problem"
  },
  "lastRestore": {
   "date": "2026-12-13",
-  "entries": 3960,
-  "reason": "feed count 3871 implausibly low vs backup 3960"
+  "entries": 3978,
+  "reason": "feed count 3980 implausibly low vs backup 4078"
  },
  "mergeProposals": [
   {
@@ -215,9 +233,14 @@
  ],
  "mergeProposalsDate": "2026-12-13",
  "moviesTotal": 1791,
- "moviesWithCast": 1105,
+ "moviesWithCast": 1109,
  "moviesWithGenre": 1726,
  "newestTitles": [
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "হাউকাউ"
+  },
   {
    "addedDate": "2026-12-13",
    "kind": "natok",
@@ -271,6 +294,11 @@
   {
    "addedDate": "2026-12-13",
    "kind": "natok",
+   "name": "লাইজু"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
    "name": "মায়াবতী তুমি কেন আমার হলে না"
   },
   {
@@ -307,18 +335,8 @@
    "addedDate": "2026-12-13",
    "kind": "natok",
    "name": "বেশি বলে বুলবুলি ২"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "বেঈমান বয়ফ্রেন্ড"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "বিয়ের সেঞ্চুরি"
   }
  ],
- "totalTitles": 4078,
+ "totalTitles": 3989,
  "windowDays": 7
 }
