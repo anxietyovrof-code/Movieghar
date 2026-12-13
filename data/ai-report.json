@@ -1,23 +1,23 @@
 {
  "addedLast7Days": {
-  "movie": 1394,
-  "natok": 1750,
-  "series": 375
+  "movie": 1396,
+  "natok": 1788,
+  "series": 380
  },
- "addedLast7DaysTotal": 3519,
+ "addedLast7DaysTotal": 3564,
  "bugScan": {
-  "checkedAt": "2026-12-13T11:36:58.974352+00:00",
-  "entries": 3917,
+  "checkedAt": "2026-12-13T12:17:23.823195+00:00",
+  "entries": 3962,
   "counts": {
    "missing poster": 0,
    "missing year": 69,
-   "missing genre": 63,
-   "missing cast": 692,
+   "missing genre": 65,
+   "missing cast": 693,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
    "series no episodes": 0,
-   "statusAgeHours": 1.8,
+   "statusAgeHours": 0.6,
    "oembedSampleDead": []
   },
   "bugs": [],
@@ -28,9 +28,9 @@
   "note": "code/player never auto-edited; proposals need review"
  },
  "byKind": {
-  "movie": 1785,
-  "natok": 1750,
-  "series": 382
+  "movie": 1787,
+  "natok": 1788,
+  "series": 387
  },
  "duplicateIds": 0,
  "duplicateTitleYearProvider": 5,
@@ -40,21 +40,21 @@
   "aiReportValid": true,
   "backup": {
    "ageHours": 0.0,
-   "entries": 3917,
+   "entries": 3962,
    "present": true
   },
   "checkedDate": "2026-12-13",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 3917,
+  "feedEntries": 3962,
   "hosts": [
    {
-    "feedEntries": 3838,
+    "feedEntries": 3917,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 3838,
+    "feedEntries": 3917,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -66,7 +66,7 @@
   "reasons": [],
   "selfDiagnosis": null,
   "status": "ok",
-  "swVersion": 253,
+  "swVersion": 254,
   "verdict": "ok"
  },
  "mergeProposals": [
@@ -127,8 +127,8 @@
   }
  ],
  "mergeProposalsDate": "2026-12-13",
- "moviesTotal": 1785,
- "moviesWithCast": 1093,
+ "moviesTotal": 1787,
+ "moviesWithCast": 1094,
  "moviesWithGenre": 1723,
  "newestTitles": [
   {
@@ -155,6 +155,11 @@
    "addedDate": "2026-12-13",
    "kind": "natok",
    "name": "মায়াপাখি"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "মন পাগল"
   },
   {
    "addedDate": "2026-12-13",
@@ -225,13 +230,78 @@
    "addedDate": "2026-12-13",
    "kind": "natok",
    "name": "চাপাবাজ বউ"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "কেস ৩০৪০"
   }
  ],
- "totalTitles": 3917,
- "windowDays": 7
+ "totalTitles": 3962,
+ "windowDays": 7,
+ "complaints": {
+  "checkedAt": "2026-12-13T12:17:23.150637+00:00",
+  "solved": [
+   {
+    "class": "movieRequest",
+    "title": "bangla dubbed cartoon movie",
+    "message": "",
+    "at": "",
+    "status": "solved",
+    "action": "already-on-site",
+    "reply": "ধন্যবাদ! আপনার চাওয়া ‘bangla dubbed cartoon movie’ এখন সাইটেই আছে — সার্চে নামটা লিখলেই পাবেন। ভালো লাগলে বন্ধুদেরও জানাবেন ❤️"
+   }
+  ],
+  "pending": [
+   {
+    "class": "movieRequest",
+    "title": "cartoon animated movie hindi dubbed",
+    "message": "",
+    "at": "",
+    "status": "hunting",
+    "action": "request-hunt-queued",
+    "reply": "ধন্যবাদ! ‘cartoon animated movie hindi dubbed’-এর অফিসিয়াল ফ্রি সংস্করণ খোঁজা শুরু হয়েছে — পেলেই নিজে থেকে সাইটে যোগ হয়ে যাবে। একটু অপেক্ষা করুন, আমরা আছি আপনার পাশে।"
+   },
+   {
+    "class": "movieRequest",
+    "title": "cartoon web series bengali dubbed",
+    "message": "",
+    "at": "",
+    "status": "hunting",
+    "action": "request-hunt-queued",
+    "reply": "ধন্যবাদ! ‘cartoon web series bengali dubbed’-এর অফিসিয়াল ফ্রি সংস্করণ খোঁজা শুরু হয়েছে — পেলেই নিজে থেকে সাইটে যোগ হয়ে যাবে। একটু অপেক্ষা করুন, আমরা আছি আপনার পাশে।"
+   },
+   {
+    "class": "movieRequest",
+    "title": "Islamic cartoon movie Urdu dubbed",
+    "message": "",
+    "at": "",
+    "status": "hunting",
+    "action": "request-hunt-queued",
+    "reply": "ধন্যবাদ! ‘Islamic cartoon movie Urdu dubbed’-এর অফিসিয়াল ফ্রি সংস্করণ খোঁজা শুরু হয়েছে — পেলেই নিজে থেকে সাইটে যোগ হয়ে যাবে। একটু অপেক্ষা করুন, আমরা আছি আপনার পাশে।"
+   },
+   {
+    "class": "movieRequest",
+    "title": "Islamic cartoon series Bengali dubbed",
+    "message": "",
+    "at": "",
+    "status": "hunting",
+    "action": "request-hunt-queued",
+    "reply": "ধন্যবাদ! ‘Islamic cartoon series Bengali dubbed’-এর অফিসিয়াল ফ্রি সংস্করণ খোঁজা শুরু হয়েছে — পেলেই নিজে থেকে সাইটে যোগ হয়ে যাবে। একটু অপেক্ষা করুন, আমরা আছি আপনার পাশে।"
+   },
+   {
+    "class": "movieRequest",
+    "title": "anime Hindi dubbed full episode official",
+    "message": "",
+    "at": "",
+    "status": "hunting",
+    "action": "request-hunt-queued",
+    "reply": "ধন্যবাদ! ‘anime Hindi dubbed full episode official’-এর অফিসিয়াল ফ্রি সংস্করণ খোঁজা শুরু হয়েছে — পেলেই নিজে থেকে সাইটে যোগ হয়ে যাবে। একটু অপেক্ষা করুন, আমরা আছি আপনার পাশে।"
+   },
+   {
+    "class": "movieRequest",
+    "title": "Bal Ganesh / Krishna Aur Kans / Chaar Sahibzaade",
+    "message": "",
+    "at": "",
+    "status": "hunting",
+    "action": "request-hunt-queued",
+    "reply": "ধন্যবাদ! ‘Bal Ganesh / Krishna Aur Kans / Chaar Sahibzaade’-এর অফিসিয়াল ফ্রি সংস্করণ খোঁজা শুরু হয়েছে — পেলেই নিজে থেকে সাইটে যোগ হয়ে যাবে। একটু অপেক্ষা করুন, আমরা আছি আপনার পাশে।"
+   }
+  ]
+ }
 }
