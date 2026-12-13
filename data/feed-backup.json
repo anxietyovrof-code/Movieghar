@@ -146763,12 +146763,6 @@
         "poster": "https://i.ytimg.com/vi/va7kW-FWTNg/sddefault.jpg",
         "title": "Episode 204",
         "youtubeId": "va7kW-FWTNg"
-      },
-      {
-        "addedDate": "2026-12-13",
-        "poster": "https://i.ytimg.com/vi/MvifyodSnYg/maxresdefault.jpg",
-        "title": "Episode 81",
-        "youtubeId": "MvifyodSnYg"
       }
     ],
     "genre": "Animation",
@@ -146778,7 +146772,7 @@
     "name": "Rudra (Bengali)",
     "poster": "https://i.ytimg.com/vi/k0cnBRepdPs/maxresdefault.jpg",
     "providerName": "Sonic Gang Bangla (Official)",
-    "totalEpisodes": 4,
+    "totalEpisodes": 3,
     "videoUrl": "",
     "year": 2018,
     "youtubeId": "k0cnBRepdPs"
@@ -152027,57 +152021,66 @@
   },
   {
     "addedDate": "2026-12-13",
-    "country": "বাংলাদেশ",
-    "description": "Bluebell Films-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল নাটক — সরাসরি YouTube প্লেয়ারেই চলবে।",
-    "genre": "Drama",
-    "industry": "ঢালিউড",
-    "kind": "natok",
-    "language": "বাংলা",
-    "name": "Jamai Beshi Buje",
-    "poster": "https://i.ytimg.com/vi/yfs83Pppguw/maxresdefault.jpg",
-    "providerName": "Bluebell Films (Official)",
-    "videoUrl": "",
-    "year": 2025,
-    "youtubeId": "yfs83Pppguw"
-  },
-  {
-    "addedDate": "2026-12-13",
     "country": "পাকিস্তান",
-    "description": "HUM TV-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে।",
+    "description": "HAR PAL GEO-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে।",
     "episodes": [
       {
         "addedDate": "2026-12-13",
-        "poster": "https://i.ytimg.com/vi/R-3IfGlggNw/sddefault.jpg",
+        "poster": "https://i.ytimg.com/vi/v94Gz57T0UY/maxresdefault.jpg",
         "title": "Episode 1",
-        "youtubeId": "R-3IfGlggNw"
+        "youtubeId": "v94Gz57T0UY"
       }
     ],
     "genre": "Drama",
     "industry": "ললিউড",
     "kind": "series",
     "language": "উর্দু",
-    "name": "Sabaat - Digitally Presented by Master Paints",
-    "poster": "https://i.ytimg.com/vi/R-3IfGlggNw/sddefault.jpg",
-    "providerName": "HUM TV (Official)",
+    "name": "Uswah Eng Sub Omer Shahzad - Saniya Shamshad - Haroon Shahid",
+    "poster": "https://i.ytimg.com/vi/v94Gz57T0UY/maxresdefault.jpg",
+    "providerName": "HAR PAL GEO (Official)",
     "totalEpisodes": 1,
     "videoUrl": "",
-    "year": 2020,
-    "youtubeId": "R-3IfGlggNw"
+    "year": 2026,
+    "youtubeId": "v94Gz57T0UY"
+  },
+  {
+    "addedDate": "2026-12-13",
+    "country": "পাকিস্তান",
+    "description": "Green TV Entertainment-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে।",
+    "episodes": [
+      {
+        "addedDate": "2026-12-13",
+        "poster": "https://i.ytimg.com/vi/lWyspJk5FWc/maxresdefault.jpg",
+        "title": "Episode 1",
+        "youtubeId": "lWyspJk5FWc"
+      }
+    ],
+    "genre": "Drama",
+    "industry": "ললিউড",
+    "kind": "series",
+    "language": "উর্দু",
+    "name": "Madaar 23rd September 2026",
+    "poster": "https://i.ytimg.com/vi/lWyspJk5FWc/maxresdefault.jpg",
+    "providerName": "Green TV Entertainment (Official)",
+    "totalEpisodes": 1,
+    "videoUrl": "",
+    "year": 2026,
+    "youtubeId": "lWyspJk5FWc"
   },
   {
     "addedDate": "2026-12-13",
     "country": "ভারত",
-    "description": "Zee Movies Hindi-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+    "description": "Shemaroo Comedy-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
     "genre": "",
-    "industry": "মলিউড",
+    "industry": "বলিউড",
     "kind": "movie",
-    "language": "হিন্দি ডাবড",
-    "name": "Odiyan",
-    "poster": "https://i.ytimg.com/vi/VoFApR8FwXs/maxresdefault.jpg",
-    "providerName": "Zee Movies Hindi (Official)",
+    "language": "হিন্দি",
+    "name": "NO PROBLEM - Full Comedy Movie",
+    "poster": "https://i.ytimg.com/vi/wZy8BHzdS7I/maxresdefault.jpg",
+    "providerName": "Shemaroo Comedy (Official)",
     "videoUrl": "",
-    "year": 2018,
-    "youtubeId": "VoFApR8FwXs"
+    "year": 2010,
+    "youtubeId": "wZy8BHzdS7I"
   },
   {
     "addedDate": "2026-12-13",
@@ -152121,107 +152124,56 @@
   {
     "addedDate": "2026-12-13",
     "country": "বাংলাদেশ",
-    "description": "Bluebell Films-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল নাটক — সরাসরি YouTube প্লেয়ারেই চলবে।",
+    "description": "Sultan Entertainment-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল নাটক — সরাসরি YouTube প্লেয়ারেই চলবে।",
     "genre": "Drama",
     "industry": "ঢালিউড",
     "kind": "natok",
     "language": "বাংলা",
-    "name": "Chiriya Ghar- চিড়িয়া ঘর",
-    "poster": "https://i.ytimg.com/vi/shb1tjPShJs/maxresdefault.jpg",
-    "providerName": "Bluebell Films (Official)",
-    "videoUrl": "",
-    "year": 2025,
-    "youtubeId": "shb1tjPShJs"
-  },
-  {
-    "addedDate": "2026-12-13",
-    "country": "পাকিস্তান",
-    "description": "ARY Digital HD-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে।",
-    "episodes": [
-      {
-        "addedDate": "2026-12-13",
-        "poster": "https://i.ytimg.com/vi/_qbTrZ0lsgU/maxresdefault.jpg",
-        "title": "Episode 1",
-        "youtubeId": "_qbTrZ0lsgU"
-      }
-    ],
-    "genre": "Drama",
-    "industry": "ললিউড",
-    "kind": "series",
-    "language": "উর্দু",
-    "name": "Doctor Bahu",
-    "poster": "https://i.ytimg.com/vi/_qbTrZ0lsgU/maxresdefault.jpg",
-    "providerName": "ARY Digital HD (Official)",
-    "totalEpisodes": 1,
-    "videoUrl": "",
-    "year": 2026,
-    "youtubeId": "_qbTrZ0lsgU"
-  },
-  {
-    "addedDate": "2026-12-13",
-    "country": "পাকিস্তান",
-    "description": "HUM TV-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে।",
-    "episodes": [
-      {
-        "addedDate": "2026-12-13",
-        "poster": "https://i.ytimg.com/vi/KedVHRm3xxo/maxresdefault.jpg",
-        "title": "Episode 1",
-        "youtubeId": "KedVHRm3xxo"
-      }
-    ],
-    "genre": "Drama",
-    "industry": "ললিউড",
-    "kind": "series",
-    "language": "উর্দু",
-    "name": "Jama Taqseem CC - 10 September 2025 Mawra Hocane Talha Chahour - HUM TV",
-    "poster": "https://i.ytimg.com/vi/KedVHRm3xxo/maxresdefault.jpg",
-    "providerName": "HUM TV (Official)",
-    "totalEpisodes": 1,
-    "videoUrl": "",
-    "year": 2025,
-    "youtubeId": "KedVHRm3xxo"
-  },
-  {
-    "addedDate": "2026-12-13",
-    "country": "পাকিস্তান",
-    "description": "HUM TV-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে।",
-    "episodes": [
-      {
-        "addedDate": "2026-12-13",
-        "poster": "https://i.ytimg.com/vi/uCBJymYg8Fk/maxresdefault.jpg",
-        "title": "Episode 1",
-        "youtubeId": "uCBJymYg8Fk"
-      }
-    ],
-    "genre": "Drama",
-    "industry": "ললিউড",
-    "kind": "series",
-    "language": "উর্দু",
-    "name": "Gulbahar - Eng Sub - 16 Sep 2026 Sanam Saeed Emmad Irfani Komal Meer - HUM TV",
-    "poster": "https://i.ytimg.com/vi/uCBJymYg8Fk/maxresdefault.jpg",
-    "providerName": "HUM TV (Official)",
-    "totalEpisodes": 1,
-    "videoUrl": "",
-    "year": 2026,
-    "youtubeId": "uCBJymYg8Fk"
-  },
-  {
-    "addedDate": "2026-12-13",
-    "country": "ভারত",
-    "description": "RKD Studios-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
-    "genre": "",
-    "industry": "কন্নড়",
-    "kind": "movie",
-    "language": "হিন্দি ডাবড",
-    "name": "Bhairathi Ranagal",
-    "poster": "https://i.ytimg.com/vi/gARhtL_BnrQ/maxresdefault.jpg",
-    "providerName": "RKD Studios (Official)",
+    "name": "Happy Man",
+    "poster": "https://i.ytimg.com/vi/MOwrcWLZYks/maxresdefault.jpg",
+    "providerName": "Sultan Entertainment (Official)",
     "videoUrl": "",
     "year": 2024,
-    "youtubeId": "gARhtL_BnrQ",
-    "cast": [
-      "Shiva Rajkumar"
-    ]
+    "youtubeId": "MOwrcWLZYks"
+  },
+  {
+    "addedDate": "2026-12-13",
+    "country": "বাংলাদেশ",
+    "description": "Boom Films-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল নাটক — সরাসরি YouTube প্লেয়ারেই চলবে।",
+    "genre": "Drama",
+    "industry": "ঢালিউড",
+    "kind": "natok",
+    "language": "বাংলা",
+    "name": "My Bad Boy",
+    "poster": "https://i.ytimg.com/vi/8VgJJ9dYtQ4/maxresdefault.jpg",
+    "providerName": "Boom Films (Official)",
+    "videoUrl": "",
+    "year": 2026,
+    "youtubeId": "8VgJJ9dYtQ4"
+  },
+  {
+    "addedDate": "2026-12-13",
+    "country": "পাকিস্তান",
+    "description": "Green TV Entertainment-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে।",
+    "episodes": [
+      {
+        "addedDate": "2026-12-13",
+        "poster": "https://i.ytimg.com/vi/hIxoxwFztIU/maxresdefault.jpg",
+        "title": "Episode 1",
+        "youtubeId": "hIxoxwFztIU"
+      }
+    ],
+    "genre": "Drama",
+    "industry": "ললিউড",
+    "kind": "series",
+    "language": "উর্দু",
+    "name": "Raqaas 7 Sep 26",
+    "poster": "https://i.ytimg.com/vi/hIxoxwFztIU/maxresdefault.jpg",
+    "providerName": "Green TV Entertainment (Official)",
+    "totalEpisodes": 1,
+    "videoUrl": "",
+    "year": 2026,
+    "youtubeId": "hIxoxwFztIU"
   },
   {
     "addedDate": "2026-12-13",

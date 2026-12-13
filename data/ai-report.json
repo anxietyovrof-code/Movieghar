@@ -1,23 +1,23 @@
 {
  "addedLast7Days": {
-  "movie": 1396,
+  "movie": 1395,
   "natok": 1788,
-  "series": 380
+  "series": 379
  },
- "addedLast7DaysTotal": 3564,
+ "addedLast7DaysTotal": 3562,
  "bugScan": {
-  "checkedAt": "2026-12-13T12:17:23.823195+00:00",
-  "entries": 3962,
+  "checkedAt": "2026-12-13T12:26:59.759235+00:00",
+  "entries": 3960,
   "counts": {
    "missing poster": 0,
    "missing year": 69,
-   "missing genre": 65,
+   "missing genre": 64,
    "missing cast": 693,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
    "series no episodes": 0,
-   "statusAgeHours": 0.6,
+   "statusAgeHours": 0.3,
    "oembedSampleDead": []
   },
   "bugs": [],
@@ -28,9 +28,9 @@
   "note": "code/player never auto-edited; proposals need review"
  },
  "byKind": {
-  "movie": 1787,
+  "movie": 1786,
   "natok": 1788,
-  "series": 387
+  "series": 386
  },
  "duplicateIds": 0,
  "duplicateTitleYearProvider": 5,
@@ -40,21 +40,21 @@
   "aiReportValid": true,
   "backup": {
    "ageHours": 0.0,
-   "entries": 3962,
+   "entries": 3960,
    "present": true
   },
   "checkedDate": "2026-12-13",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 3962,
+  "feedEntries": 3960,
   "hosts": [
    {
-    "feedEntries": 3917,
+    "feedEntries": 3962,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 3917,
+    "feedEntries": 3962,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -127,8 +127,8 @@
   }
  ],
  "mergeProposalsDate": "2026-12-13",
- "moviesTotal": 1787,
- "moviesWithCast": 1094,
+ "moviesTotal": 1786,
+ "moviesWithCast": 1093,
  "moviesWithGenre": 1723,
  "newestTitles": [
   {
@@ -232,10 +232,10 @@
    "name": "চাপাবাজ বউ"
   }
  ],
- "totalTitles": 3962,
+ "totalTitles": 3960,
  "windowDays": 7,
  "complaints": {
-  "checkedAt": "2026-12-13T12:17:23.150637+00:00",
+  "checkedAt": "2026-12-13T12:26:59.104661+00:00",
   "solved": [
    {
     "class": "movieRequest",
