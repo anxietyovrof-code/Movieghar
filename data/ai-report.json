@@ -1,23 +1,23 @@
 {
  "addedLast7Days": {
   "movie": 1382,
-  "natok": 1632,
-  "series": 353
+  "natok": 1651,
+  "series": 357
  },
- "addedLast7DaysTotal": 3367,
+ "addedLast7DaysTotal": 3390,
  "bugScan": {
-  "checkedAt": "2026-12-13T07:24:12.421515+00:00",
-  "entries": 3765,
+  "checkedAt": "2026-12-13T08:25:35.604977+00:00",
+  "entries": 3788,
   "counts": {
    "missing poster": 0,
-   "missing year": 139,
+   "missing year": 69,
    "missing genre": 60,
    "missing cast": 691,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
    "series no episodes": 0,
-   "statusAgeHours": 0.2,
+   "statusAgeHours": 0.9,
    "oembedSampleDead": []
   },
   "bugs": [],
@@ -29,8 +29,8 @@
  },
  "byKind": {
   "movie": 1773,
-  "natok": 1632,
-  "series": 360
+  "natok": 1651,
+  "series": 364
  },
  "duplicateIds": 0,
  "duplicateTitleYearProvider": 5,
@@ -39,22 +39,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 0.0,
+   "ageHours": 1.0,
    "entries": 3765,
    "present": true
   },
   "checkedDate": "2026-12-13",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 3765,
+  "feedEntries": 3788,
   "hosts": [
    {
-    "feedEntries": 3711,
+    "feedEntries": 3765,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 3711,
+    "feedEntries": 3765,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -66,7 +66,7 @@
   "reasons": [],
   "selfDiagnosis": null,
   "status": "ok",
-  "swVersion": 250,
+  "swVersion": 251,
   "verdict": "ok"
  },
  "mergeProposals": [
@@ -164,6 +164,11 @@
   {
    "addedDate": "2026-12-13",
    "kind": "natok",
+   "name": "পরিবার"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
    "name": "দে দৌড়"
   },
   {
@@ -204,6 +209,11 @@
   {
    "addedDate": "2026-12-13",
    "kind": "natok",
+   "name": "একান্নবর্তী"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
    "name": "একটি গল্প"
   },
   {
@@ -219,19 +229,9 @@
   {
    "addedDate": "2026-12-13",
    "kind": "natok",
-   "name": "Villain The Real Hero"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "Valobashar Ditio Potro"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "Ura Dhura Gold Cup"
+   "name": "Wrong Number"
   }
  ],
- "totalTitles": 3765,
+ "totalTitles": 3788,
  "windowDays": 7
 }
