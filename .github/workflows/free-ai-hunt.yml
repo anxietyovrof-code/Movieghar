@@ -280,65 +280,7 @@ jobs:
         timeout-minutes: 10
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -- data/feed.json js/app.js sw.js data/ai-report.json data/feed-backup.json data/feed-backup.meta.json data/status.json sitemap.xml
-          unexpected="$(git status --porcelain --untracked-files=all | cut -c4- | grep -Ev '^(data/feed\.json|js/app\.js|sw\.js|data/ai-report\.json|data/feed-backup\.json|data/feed-backup\.meta\.json|data/status\.json|sitemap\.xml)$' || true)"
-          if [ -n "$unexpected" ]; then
-            echo "ERROR: unexpected files changed, refusing to commit:"
-            echo "$unexpected"
-            exit 1
-          fi
-          if git diff --cached --quiet; then
-            echo "No feed changes to commit."
-            exit 0
-          fi
-          auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
-          # Rebase safeguard (preserved): stash the staged feed changes,
-          # pull --rebase onto the latest main with retries, then restore
-          # them, so a concurrent push cannot lose or clobber this hunt.
-          git stash push -m "free-ai-hunt pre-commit rebase"
-          rebased=0
-          for i in 1 2 3; do
-            if git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" pull --rebase origin main; then
-              rebased=1
-              break
-            fi
-            echo "Pull --rebase failed, attempt $i of 3"
-            git rebase --abort 2>/dev/null || true
-            sleep 5
-          done
-          if [ "$rebased" != "1" ]; then
-            echo "ERROR: could not rebase onto latest main."
-            git stash pop || true
-            exit 1
-          fi
-          git stash pop
-          git add -- data/feed.json js/app.js sw.js data/ai-report.json data/feed-backup.json data/feed-backup.meta.json data/status.json sitemap.xml
-          if git diff --cached --quiet; then
-            echo "Nothing left to commit after rebase."
-            exit 0
-          fi
-          if [ -f data/feed.json ]; then
-            python3 -m json.tool data/feed.json > /dev/null
-          fi
-          git commit -m "Free AI hunt: add verified movies, natoks and series episodes"
-          pushed=0
-          for i in 1 2 3; do
-            if git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push origin HEAD:main; then
-              pushed=1
-              break
-            fi
-            echo "Push rejected, rebasing on latest main, attempt $i of 3"
-            git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" pull --rebase origin main || { git rebase --abort; break; }
-            sleep 5
-          done
-          if [ "$pushed" != "1" ]; then
-            echo "ERROR: push failed after retries."
-            exit 1
-          fi
+        run: bash scripts/free_ai_commit.sh
 
       - name: Fail loudly if any free AI mode failed
         if: ${{ always() && (steps.self-repair.outcome == 'failure' || steps.movie.outcome == 'failure' || steps.natok.outcome == 'failure' || steps.series.outcome == 'failure' || steps.replace-dead.outcome == 'failure' || steps.livetv-replace.outcome == 'failure' || steps.cast-fill.outcome == 'failure' || steps.genre-fill.outcome == 'failure' || steps.poster-upgrade.outcome == 'failure' || steps.dup-check.outcome == 'failure' || steps.weekly-report.outcome == 'failure' || steps.backup.outcome == 'failure' || steps.health-check.outcome == 'failure' || steps.az-maintain.outcome == 'failure' || steps.gate.outcome == 'failure') }}
