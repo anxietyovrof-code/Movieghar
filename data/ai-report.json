@@ -1,56 +1,149 @@
 {
  "addedLast7Days": {
-  "movie": 1302,
-  "natok": 1437,
-  "series": 297
+  "movie": 1372,
+  "natok": 1538,
+  "series": 339
  },
- "addedLast7DaysTotal": 3036,
+ "addedLast7DaysTotal": 3249,
  "byKind": {
-  "movie": 1696,
-  "natok": 1437,
-  "series": 304
+  "movie": 1766,
+  "natok": 1538,
+  "series": 346
  },
  "duplicateIds": 0,
  "duplicateTitleYearProvider": 5,
- "generatedDate": "2026-12-12",
+ "generatedDate": "2026-12-13",
  "health": {
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 13.7,
-   "entries": 3406,
+   "ageHours": 0.0,
+   "entries": 3650,
    "present": true
   },
-  "checkedDate": "2026-12-12",
+  "checkedDate": "2026-12-13",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 3437,
+  "feedEntries": 3650,
   "hosts": [
    {
-    "feedEntries": 3436,
+    "feedEntries": 3650,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 3436,
+    "feedEntries": 3650,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
    }
   ],
   "lastRestore": null,
-  "newestAddedDate": "2026-12-12",
+  "newestAddedDate": "2026-12-13",
   "problems": [],
   "reasons": [],
   "selfDiagnosis": null,
   "status": "ok",
-  "swVersion": 236,
+  "swVersion": 247,
   "verdict": "ok"
  },
- "moviesTotal": 1696,
- "moviesWithCast": 1047,
- "moviesWithGenre": 1640,
+ "mergeProposals": [
+  {
+   "drop": [
+    "Ami Tomar Jonno Pagol"
+   ],
+   "dropYoutubeIds": [
+    "nwvE35QPMq0"
+   ],
+   "keep": "Ami Tomar Jonno Pagol",
+   "keepYoutubeId": "ezFtyn2Ne3Y",
+   "reason": "same title+year+provider ami tomar jonno pagol (2022)"
+  },
+  {
+   "drop": [
+    "Family Crisis Reloaded"
+   ],
+   "dropYoutubeIds": [
+    "Ag3hg135RUA"
+   ],
+   "keep": "Family Crisis Reloaded",
+   "keepYoutubeId": "bPBKQcz7MqA",
+   "reason": "same title+year+provider family crisis reloaded (2022)"
+  },
+  {
+   "drop": [
+    "ft Ziaul Faruq Apurba"
+   ],
+   "dropYoutubeIds": [
+    "X3-PacPBlY4"
+   ],
+   "keep": "ft. Ziaul Faruq Apurba",
+   "keepYoutubeId": "SvpSTM6xMQs",
+   "reason": "same title+year+provider ft ziaul faruq apurba (2017)"
+  },
+  {
+   "drop": [
+    "Mr Bangladesh"
+   ],
+   "dropYoutubeIds": [
+    "hlZpXl0ICrg"
+   ],
+   "keep": "Mr Bangladesh",
+   "keepYoutubeId": "aPwCtowIS74",
+   "reason": "same title+year+provider mr bangladesh (2018)"
+  },
+  {
+   "drop": [
+    "Tikka"
+   ],
+   "dropYoutubeIds": [
+    "bfwuISvxl_I"
+   ],
+   "keep": "Tikka",
+   "keepYoutubeId": "USzS08jM4Hs",
+   "reason": "same title+year+provider tikka (2022)"
+  }
+ ],
+ "mergeProposalsDate": "2026-12-13",
+ "moviesTotal": 1766,
+ "moviesWithCast": 1060,
+ "moviesWithGenre": 1710,
  "newestTitles": [
+  {
+   "addedDate": "2026-12-13",
+   "kind": "movie",
+   "name": "Kuasha Jakhon"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "movie",
+   "name": "Khaleja"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "movie",
+   "name": "Kaya: The Mystery Unfolds"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "movie",
+   "name": "Jojo"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "movie",
+   "name": "Guha Manab"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "movie",
+   "name": "Dotara"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "movie",
+   "name": "Amar Prem"
+  },
   {
    "addedDate": "2026-12-12",
    "kind": "natok",
@@ -89,69 +182,56 @@
   {
    "addedDate": "2026-12-12",
    "kind": "movie",
-   "name": "Vardi Ka Dum (Adanga Maru)"
+   "name": "Zaky's Ramadan Movie"
   },
   {
    "addedDate": "2026-12-12",
    "kind": "movie",
-   "name": "Valladesam"
+   "name": "Zaky's Adventures: The Earth Has a Fever"
   },
   {
    "addedDate": "2026-12-12",
    "kind": "movie",
-   "name": "The Assassin"
+   "name": "YouTumor"
   },
   {
    "addedDate": "2026-12-12",
    "kind": "series",
-   "name": "Tere Mere Darmiyan - Eng Sub 30th Nov 2026 Mirza Zain Baig Hira Khan HUM TV"
+   "name": "Wistoria: Wand and Sword (Hindi Dubbed)"
   },
   {
    "addedDate": "2026-12-12",
    "kind": "natok",
-   "name": "Sukher Golpo"
+   "name": "Win or Lose"
   },
   {
    "addedDate": "2026-12-12",
-   "kind": "natok",
-   "name": "Stay Well"
-  },
-  {
-   "addedDate": "2026-12-12",
-   "kind": "movie",
-   "name": "Sonar Killa"
-  },
-  {
-   "addedDate": "2026-12-12",
-   "kind": "natok",
-   "name": "Somporko (সম্পর্ক)"
-  },
-  {
-   "addedDate": "2026-12-12",
-   "kind": "movie",
-   "name": "Shunnota"
-  },
-  {
-   "addedDate": "2026-12-12",
-   "kind": "natok",
-   "name": "Shoshur Barite Eid"
-  },
-  {
-   "addedDate": "2026-12-12",
-   "kind": "movie",
-   "name": "Sher Ka Shikaar (Pulimurugan)"
-  },
-  {
-   "addedDate": "2026-12-12",
-   "kind": "movie",
-   "name": "Sarfira"
-  },
-  {
-   "addedDate": "2026-12-12",
-   "kind": "movie",
-   "name": "Sabhaapathy"
+   "kind": "series",
+   "name": "Vir: The Robot Boy (Bengali)"
   }
  ],
- "totalTitles": 3437,
- "windowDays": 7
+ "totalTitles": 3650,
+ "windowDays": 7,
+ "bugScan": {
+  "checkedAt": "2026-12-13T04:13:33.880989+00:00",
+  "entries": 3650,
+  "counts": {
+   "missing poster": 0,
+   "missing year": 139,
+   "missing genre": 57,
+   "missing cast": 706,
+   "blank name": 0,
+   "blank kind": 0,
+   "bad addedDate": 0,
+   "series no episodes": 0,
+   "statusAgeHours": 0.4,
+   "oembedSampleDead": []
+  },
+  "bugs": [],
+  "proposedFixes": [
+   "genre-fill mode fills verified genres hourly",
+   "cast-fill mode fills hero names hourly"
+  ],
+  "note": "code/player never auto-edited; proposals need review"
+ }
 }
