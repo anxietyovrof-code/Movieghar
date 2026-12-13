@@ -239,3 +239,13 @@ update it fast — tell the AI everything.)
   `syncSectionVisibility` marker হারালে বাগ।
 - তিন ডাবেরই Collection থাকতে হবে (`উর্দু ডাবড`, kind 'all');
   নতুন ডাব টাইটেলে language ঠিক `বাংলা ডাবড`/`হিন্দি ডাবড`/`উর্দু ডাবড`।
+
+## v278 সাউন্ড বুস্টার (মালিকের প্রশ্ন 2026-12-13 22:58)
+- Sound boost Audio মেনুতে থাকে (♪ বোতাম): Off / Clear / 1.5× / 2×।
+  YouTube ভিডিওতে বুস্ট সম্ভব নয় (iframe অডিও প্রসেস করা যায় না,
+  Audio বোতামই লুকানো থাকে) — ভুয়া দাবি নয়।
+- cross-origin no-CORS MP4 (IA datanode)-এ Web Audio graph বানালে
+  শব্দ SILENCE হয়ে যায় — `boostSafeSource` guard ছাড়া graph কখনো
+  নয়; শুধু blob/MSE (hls.js Live TV), local file, same-origin।
+- marker হারালে বাগ: `BOOST_LEVELS`, `boostSafeSource`, Audio মেনুর
+  'Sound boost'। চার ভার্শন একসাথে বাম্প (v275 নিয়ম)।

@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v277';
+const APP_VERSION = 'v278';
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -3253,7 +3253,22 @@ function ensureBoostGraph() {
     return P.boostNodes;
   } catch (e) { return null; }
 }
-function applyBoost(level) {
+// v278 (user 2026-12-13 22:58): NEVER build the Web Audio graph on a
+// cross-origin no-CORS source (IA datanode MP4s serve no ACAO — v57):
+// createMediaElementSource then outputs SILENCE, and once built even
+// Off passes through it. Boost is only safe on blob:/data:/same-origin
+// (hls.js MSE live, local files). Unsafe source: keep the saved level,
+// skip the graph, say so honestly — audio must never disappear.
+function boostSafeSource() {
+  try {
+    if (P.hlsJsActive) return true;
+    const src = video().currentSrc || '';
+    if (!src) return false;
+    if (src.startsWith('blob:') || src.startsWith('data:')) return true;
+    return new URL(src, location.href).origin === location.origin;
+  } catch (e) { return false; }
+}
+function applyBoost(level, opts) {
   P.boostLevel = level;
   LS.set('boost', level);
   const btn = $('#ctrlBoost');
@@ -3263,6 +3278,11 @@ function applyBoost(level) {
     if (P.boostNodes) { try { P.boostNodes.eq.gain.value = 0; P.boostNodes.comp.threshold.value = 0; P.boostNodes.comp.ratio.value = 1; P.boostNodes.gain.gain.value = 1; } catch (e) {} }
     return;
   }
+  if (!P.boostNodes && !boostSafeSource()) {
+    if (!(opts && opts.quiet)) toast('🔊 এই ভিডিওতে সাউন্ড বুস্ট হয় না (সার্ভার অনুমতি দেয় না) — Live TV / HLS-এ চলবে');
+    return;
+  }
+  if (P.boostNodes && !boostSafeSource() && !(opts && opts.quiet)) toast('🔊 শব্দ না এলে পেজটা রিলোড করুন');
   const nodes = ensureBoostGraph();
   if (!nodes) { P.boostLevel = 0; LS.set('boost', 0); if (btn) { btn.textContent = BOOST_LEVELS[0].label; btn.classList.remove('active'); } toast('Sound boost is not supported on this device'); return; }
   try { if (P.boostCtx && P.boostCtx.state === 'suspended') P.boostCtx.resume(); } catch (e) {}
@@ -3678,7 +3698,7 @@ async function openPlayer(item, opts) {
   setQualityLabel('Auto');
   // v119: sound boost — restore the saved level for MP4/HLS (the graph
   // is built lazily on first enable; level 0 just syncs the button).
-  try { applyBoost(LS.get('boost', 0) || 0); } catch (e) {}
+  try { applyBoost(LS.get('boost', 0) || 0, { quiet: true }); } catch (e) {}
   try {
     // v63: the resolve must never spin for ever — 20s, then the notice
     // (with a real Retry) instead of an endless "Loading…". A late
@@ -4737,6 +4757,7 @@ function openPlayerMenu(kind) {
     if (!P.ytFrame) {
       menu.append(h('div', { text: 'Sound boost', style: 'padding:.4rem .7rem;font-weight:700;color:var(--muted);font-size:.8rem' }));
       BOOST_LEVELS.forEach((L, i) => add(i === 0 ? '🔊 Off' : L.label, (P.boostLevel || 0) === i, () => applyBoost(i)));
+      if (!boostSafeSource()) menu.append(h('div', { text: 'এই ভিডিওতে বুস্ট হয় না (সার্ভার অনুমতি দেয় না) — Live TV-তে চলবে', style: 'padding:.4rem .7rem;color:var(--muted);font-size:.8rem;line-height:1.4' }));
     }
   } else if (kind === 'episodes') {
     menu.append(h('div', { text: t('episodes'), style: 'padding:.4rem .7rem;font-weight:700;color:var(--muted);font-size:.8rem' }));
@@ -4989,7 +5010,7 @@ function bindPlayer() {
   v.addEventListener('waiting', () => { if (!P.stallStart) P.stallStart = Date.now(); if (!$('#playerModal').hidden && !P.ytFrame) $('#playerLoading').style.display = ''; });
   v.addEventListener('stalled', () => { if (!P.stallStart) P.stallStart = Date.now(); });
   v.addEventListener('canplay', () => { $('#playerLoading').style.display = 'none'; hideNotice(); }); // v69: a late-loading video clears a stale stuck notice
-  v.addEventListener('playing', () => { $('#playerLoading').style.display = 'none'; hideNotice(); $('#ctrlPlay').textContent = '❚❚'; P.stallStart = null; try { if (P.boostCtx && P.boostCtx.state === 'suspended') P.boostCtx.resume(); } catch (e) {} armAutoHide(); }); // v119: boost context resumes on the play gesture if it started suspended
+  v.addEventListener('playing', () => { $('#playerLoading').style.display = 'none'; hideNotice(); $('#ctrlPlay').textContent = '❚❚'; P.stallStart = null; try { if (P.boostCtx && P.boostCtx.state === 'suspended') P.boostCtx.resume(); if ((P.boostLevel || 0) > 0 && !P.boostNodes && boostSafeSource()) applyBoost(P.boostLevel, { quiet: true }); } catch (e) {} armAutoHide(); }); // v119: boost context resumes on the play gesture if it started suspended
   v.addEventListener('pause', () => { $('#ctrlPlay').textContent = '▶'; if (P.openAt && Date.now() - P.openAt < 2000) return; showControls(); }); // v206: a stale pause from resetVideoElement() during a re-open must not re-show the UI the player just opened hidden with
   v.addEventListener('error', () => {
     if (P.resetting) return; // v61: the src-less load() in resetVideoElement fires an async error event — not a failure
