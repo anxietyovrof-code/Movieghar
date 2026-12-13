@@ -1,23 +1,23 @@
 {
  "addedLast7Days": {
-  "movie": 1377,
-  "natok": 1590,
-  "series": 343
+  "movie": 1382,
+  "natok": 1632,
+  "series": 353
  },
- "addedLast7DaysTotal": 3310,
+ "addedLast7DaysTotal": 3367,
  "bugScan": {
-  "checkedAt": "2026-12-13T06:21:21.177193+00:00",
-  "entries": 3711,
+  "checkedAt": "2026-12-13T07:24:12.421515+00:00",
+  "entries": 3765,
   "counts": {
    "missing poster": 0,
    "missing year": 139,
-   "missing genre": 57,
-   "missing cast": 692,
+   "missing genre": 60,
+   "missing cast": 691,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
    "series no episodes": 0,
-   "statusAgeHours": 0.3,
+   "statusAgeHours": 0.2,
    "oembedSampleDead": []
   },
   "bugs": [],
@@ -28,9 +28,9 @@
   "note": "code/player never auto-edited; proposals need review"
  },
  "byKind": {
-  "movie": 1771,
-  "natok": 1590,
-  "series": 350
+  "movie": 1773,
+  "natok": 1632,
+  "series": 360
  },
  "duplicateIds": 0,
  "duplicateTitleYearProvider": 5,
@@ -40,21 +40,21 @@
   "aiReportValid": true,
   "backup": {
    "ageHours": 0.0,
-   "entries": 3711,
+   "entries": 3765,
    "present": true
   },
   "checkedDate": "2026-12-13",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 3711,
+  "feedEntries": 3765,
   "hosts": [
    {
-    "feedEntries": 3654,
+    "feedEntries": 3711,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 3654,
+    "feedEntries": 3711,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -66,7 +66,7 @@
   "reasons": [],
   "selfDiagnosis": null,
   "status": "ok",
-  "swVersion": 248,
+  "swVersion": 250,
   "verdict": "ok"
  },
  "mergeProposals": [
@@ -127,14 +127,24 @@
   }
  ],
  "mergeProposalsDate": "2026-12-13",
- "moviesTotal": 1771,
- "moviesWithCast": 1079,
- "moviesWithGenre": 1715,
+ "moviesTotal": 1773,
+ "moviesWithCast": 1082,
+ "moviesWithGenre": 1714,
  "newestTitles": [
   {
    "addedDate": "2026-12-13",
    "kind": "natok",
+   "name": "স্লোমো সোলায়মান"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
    "name": "মায়াপাখি"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "ব্রেকিং নিউজ"
   },
   {
    "addedDate": "2026-12-13",
@@ -149,7 +159,27 @@
   {
    "addedDate": "2026-12-13",
    "kind": "natok",
+   "name": "প্রায়শ্চিত্ত"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
    "name": "দে দৌড়"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "দাদার বাড়ি"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "ড্যাডি কুল"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "ডানপিটে"
   },
   {
    "addedDate": "2026-12-13",
@@ -168,70 +198,40 @@
   },
   {
    "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "এতিমের ভালোবাসা"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "একটি গল্প"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "ঈদ - Jiboner Proyojone"
+  },
+  {
+   "addedDate": "2026-12-13",
    "kind": "series",
-   "name": "Zara Si Mohabbat - ENG SUB 08 Dec 2026 - Nazeeha Zainab Hashir Muhammad - HUM TV"
+   "name": "Zara Si Mohabbat"
   },
   {
    "addedDate": "2026-12-13",
    "kind": "natok",
-   "name": "Tumi Ki Amay Sondeho Koro"
+   "name": "Villain The Real Hero"
   },
   {
    "addedDate": "2026-12-13",
    "kind": "natok",
-   "name": "Tomar Kheyale"
+   "name": "Valobashar Ditio Potro"
   },
   {
    "addedDate": "2026-12-13",
    "kind": "natok",
-   "name": "Tin Chakar Shongsar"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "Suru Theke Suru"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "She Rate Brishty Chilo"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "Shala Sumundi"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "Protiddhoni"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "movie",
-   "name": "Priyo Komola"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "Oporichita"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "Office Politics"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "Nil RainCoat"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "Network Pacchi Na"
+   "name": "Ura Dhura Gold Cup"
   }
  ],
- "totalTitles": 3711,
+ "totalTitles": 3765,
  "windowDays": 7
 }
