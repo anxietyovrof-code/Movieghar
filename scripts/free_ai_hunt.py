@@ -200,6 +200,31 @@ FEED_BACKUP_PATH = os.path.join("data", "feed-backup.json")
 FEED_BACKUP_META_PATH = os.path.join("data", "feed-backup.meta.json")
 UA = {"User-Agent": "MoviegharFreeHunt/1.0 (github.com/anxietyovrof-code/Movieghar)"}
 
+# Site identity (renamed 2026-12-13: সিনেমা ঝুলি -> মুভিঘর / Movieghar,
+# spelling is Ghar, not Ghor). ONE place for the brand so a future
+# rename cannot leave stale names/regexes behind -- the old hardcoded
+# legacy cache regex made health-check fail every run after the
+# rename (Run #49) even though titles were added fine.
+SITE_NAME_BN = "মুভিঘর"
+SITE_NAME_EN = "Movieghar"
+SITE_HOSTS = ("https://anxietyovrof-code.github.io/Movieghar/",
+              "https://movieghar-32l.pages.dev/")
+LEGACY_BRAND_BN = "সিনেমা ঝুলি"  # pre-rename name; must not reappear
+SW_CACHE_RE = re.compile(r"(movieghar|cinemaghar)-v(\d+)")
+
+
+def _sw_cache(src):
+    """(prefix, version-int) from sw.js text, or (None, None).
+    Accepts the legacy prefix so old copies still parse; new writes
+    always use the movieghar- prefix."""
+    m = SW_CACHE_RE.search(src or "")
+    return (m.group(1), int(m.group(2))) if m else (None, None)
+
+
+def _sw_version_str(src):
+    _prefix, ver = _sw_cache(src)
+    return f"v{ver}" if ver is not None else ""
+
 # ---------------------------------------------------------------- channels
 # Every URL below was verified (2026-12-10) to resolve to the real official
 # channel. Bongo Movies' handle is @BongoBDMovies, so its channel-ID URL is
@@ -3572,9 +3597,7 @@ def _insert_replace_comment(src, name, old_id, new_id, title):
 
 def _bump_sw_version(root):
     """Bump movieghar-vNNN by one in sw.js (version read at runtime).
-    Accepts the pre-rename cinemaghar-vNNN prefix too (2026-12-13 rename
-    to মুভিঘর changed CACHE to movieghar-v259; the old regex made
-    health-check fail every run and livetv-replace unable to bump).
+    A legacy-prefix line is normalised to movieghar- on bump.
     Returns (old, new) or (None, None) when the version line is missing."""
     path = os.path.join(root, "sw.js")
     try:
@@ -3583,13 +3606,12 @@ def _bump_sw_version(root):
     except OSError as e:
         log(f"ERROR: cannot read {path}: {e}")
         return None, None
-    m = re.search(r"const CACHE = '(movieghar|cinemaghar)-v(\d+)';", src)
+    m = re.search(r"const CACHE = '(?:movieghar|cinemaghar)-v(\d+)';", src)
     if not m:
         log("ERROR: CACHE version line not found in sw.js")
         return None, None
-    old, new = int(m.group(2)), int(m.group(2)) + 1
-    src = src.replace(
-        m.group(0), f"const CACHE = '{m.group(1)}-v{new}';", 1)
+    old, new = int(m.group(1)), int(m.group(1)) + 1
+    src = src.replace(m.group(0), f"const CACHE = 'movieghar-v{new}';", 1)
     _atomic_write_text(path, src)
     return old, new
 
@@ -6581,9 +6603,39 @@ def _bug_scan(feed, root):
             bugs.append(f"status titles {_tot} != feed {len(feed)}")
         try:
             _sw=open(os.path.join(root,"sw.js"),encoding="utf-8").read()
-            _m=re.search(r"(?:movieghar|cinemaghar)-(v\d+)",_sw)
-            if _m and st.get("version") and st["version"]!=_m.group(1):
-                bugs.append(f"status version {st['version']} != sw {_m.group(1)}")
+            _prefix,_ver=_sw_cache(_sw); _sv=_sw_version_str(_sw)
+            counts["swPrefix"]=_prefix; counts["swVersion"]=_sv
+            if _prefix=="cinemaghar":
+                bugs.append("sw.js still uses legacy cache prefix")
+                proposals.append("next sw bump normalises prefix to movieghar-")
+            if _sv and st.get("version") and st["version"]!=_sv:
+                bugs.append(f"status version {st['version']} != sw {_sv}")
+            # Brand guard (2026-12-13 rename): মুভিঘর must be present and
+            # the old brand must not creep back into the shell.
+            try:
+                _idx=open(os.path.join(root,"index.html"),encoding="utf-8").read()
+                counts["brandMovieghar"]=(_idx.count(SITE_NAME_BN)
+                                          +_idx.count(SITE_NAME_EN))
+                counts["brandLegacy"]=_idx.count(LEGACY_BRAND_BN)
+                if not counts["brandMovieghar"]:
+                    bugs.append("index.html missing মুভিঘর/Movieghar brand")
+                if counts["brandLegacy"]:
+                    bugs.append(f"index.html still shows old brand "
+                                f"{LEGACY_BRAND_BN} x{counts['brandLegacy']}")
+            except OSError:
+                bugs.append("index.html unreadable for brand check")
+            # Single-episode series (owner 2026-12-13: many drama/web
+            # series show 1 episode though full series are on YouTube):
+            # count them hourly so completion work stays visible.
+            _single=[i.get("name","?") for i in feed
+                     if i.get("kind")=="series"
+                     and len(i.get("episodes") or [])==1]
+            counts["singleEpisodeSeries"]=len(_single)
+            counts["singleEpisodeSample"]=_single[:10]
+            if _single:
+                proposals.append(
+                    f"{len(_single)} single-episode series need full "
+                    "episode completion from official YouTube")
         except OSError:
             pass
         _junk=[i for i in feed if i.get("kind")=="natok" and any(
@@ -6632,13 +6684,13 @@ def _bug_scan(feed, root):
 # stored-ID checked: dead = queued for livetv-replace, alive = guide.
 # Never guesses a title/channel; unmatched -> needs-owner log entry.
 COMPLAINT_REPLIES = {
-    "solved_on_site": "ধন্যবাদ! আপনার চাওয়া \u2018{t}\u2019 এখন সাইটেই আছে \u2014 সার্চে নামটা লিখলেই পাবেন। ভালো লাগলে বন্ধুদেরও জানাবেন \u2764\ufe0f",
+    "solved_on_site": "ধন্যবাদ! মুভিঘরে আপনার চাওয়া \u2018{t}\u2019 এখন সাইটেই আছে \u2014 সার্চে নামটা লিখলেই পাবেন। ভালো লাগলে বন্ধুদেরও জানাবেন \u2764\ufe0f",
     "hunting": "ধন্যবাদ! \u2018{t}\u2019-এর অফিসিয়াল ফ্রি সংস্করণ খোঁজা শুরু হয়েছে \u2014 পেলেই নিজে থেকে সাইটে যোগ হয়ে যাবে। একটু অপেক্ষা করুন, আমরা আছি আপনার পাশে।",
     "dead_queued": "দুঃখিত, \u2018{t}\u2019 সত্যিই চলছে না \u2014 যাচাই করে দেখেছি। একই অফিসিয়াল চ্যানেলের চলনসই বিকল্প বসানো হচ্ছে, শীঘ্রই আবার চলবে ইনশাআল্লাহ।",
     "alive_151": "ভিডিওটা ঠিক আছে, আপনার ফোনের Restricted Mode আটকাচ্ছে (Error 151)। YouTube অ্যাপ \u2192 প্রোফাইল ছবি \u2192 Settings \u2192 General \u2192 Restricted Mode Off করুন, তারপর ট্যাব বন্ধ করে সাইট আবার খুলুন \u2014 চলবে ইনশাআল্লাহ।",
     "live_dead": "দুঃখিত, \u2018{t}\u2019 চ্যানেলের লাইভটা সত্যিই বন্ধ \u2014 যাচাই করেছি। চ্যানেলের নতুন লাইভ নিজে থেকে বসে যাবে, একটু পর আবার চেষ্টা করুন।",
     "live_alive": "\u2018{t}\u2019 এখন লাইভ আছে \u2014 ট্যাব বন্ধ করে সাইট আবার খুলুন, নেট ধীর হলে একটু অপেক্ষা করুন। তবু আটকালে পরের চ্যানেলে নিজে থেকে সরে যাবে।",
-    "other": "ধন্যবাদ, আপনার বার্তা পেয়েছি এবং যত্ন করে দেখছি। সাইটটা আপনাদের জন্যই \u2014 সমস্যাটা ঠিক করতে যা লাগে করবো ইনশাআল্লাহ।",
+    "other": "ধন্যবাদ, আপনার বার্তা পেয়েছি এবং যত্ন করে দেখছি। মুভিঘর আপনাদের জন্যই \u2014 সমস্যাটা ঠিক করতে যা লাগে করবো ইনশাআল্লাহ।",
 }
 
 def _complaint_classify(item):
@@ -6790,7 +6842,7 @@ def run_az_maintain(args):
     for k,kk in (("movie","movies"),("series","series"),("natok","natoks")): counts[kk]=sum(1 for e in feed if e.get("kind")==k)
     ver=""; live=0
     try:
-        m=re.search(r"(?:movieghar|cinemaghar)-(v\d+)",open(os.path.join(args.root,"sw.js"),encoding="utf-8").read()); ver=m.group(1) if m else ""
+        ver=_sw_version_str(open(os.path.join(args.root,"sw.js"),encoding="utf-8").read())
     except OSError: pass
     try: live=len(parse_live_channels(args.root) or [])
     except Exception: live=0
@@ -6805,6 +6857,7 @@ def run_az_maintain(args):
         sp=os.path.join(args.root,"data/status.json"); old={}
         try: old=json.load(open(sp,encoding="utf-8"))
         except Exception: pass
+        if not ver: ver=old.get("version") or ""  # never blank a known version
         old.update({"checkedAt":now.isoformat(),"version":ver,"titles":counts,"liveChannels":live})
         _atomic_write_text(sp,json.dumps(old,ensure_ascii=False,indent=1))
         sm=os.path.join(args.root,"sitemap.xml")
@@ -6853,10 +6906,7 @@ def run_bug_scan(args):
 # is found so the workflow step is visibly red; the workflow should
 # run it with continue-on-error so the commit step still runs.
 
-HEALTH_HOSTS = (
-    "https://anxietyovrof-code.github.io/Movieghar/",
-    "https://movieghar-32l.pages.dev/",
-)
+HEALTH_HOSTS = SITE_HOSTS
 
 
 def _health_http_status(url):
@@ -6912,10 +6962,10 @@ def run_health_check(args):
             problems.append("feed backup age unknown "
                             "(meta missing/invalid)")
     sw_version = None
+    sw_prefix = None
     try:
         with open(os.path.join(args.root, "sw.js"), encoding="utf-8") as f:
-            m = re.search(r"(?:movieghar|cinemaghar)-v(\d+)", f.read())
-        sw_version = int(m.group(1)) if m else None
+            sw_prefix, sw_version = _sw_cache(f.read())
     except OSError as e:
         problems.append(f"sw.js unreadable: {e}")
     if sw_version is None:
@@ -6961,6 +7011,10 @@ def run_health_check(args):
     try:
         _idx = open(os.path.join(args.root, "index.html"), encoding="utf-8").read()
         _app = open(os.path.join(args.root, "js", "app.js"), encoding="utf-8").read()
+        if SITE_NAME_BN not in _idx and SITE_NAME_EN not in _idx:
+            problems.append("brand marker missing: মুভিঘর/Movieghar")
+        if LEGACY_BRAND_BN in _idx:
+            problems.append(f"old brand still in index.html: {LEGACY_BRAND_BN}")
         for _m in ("Home", "Movies", "Series", "Natok", "Live TV", "18+"):
             if _m not in _idx and _m not in _app:
                 problems.append(f"UI marker missing: {_m}")
@@ -7029,6 +7083,8 @@ def run_health_check(args):
         "daysSinceNewestAddition": days_since_newest,
         "backup": backup_info,
         "swVersion": sw_version,
+        "swPrefix": sw_prefix,
+        "site": SITE_NAME_EN,
         "aiReportPresent": ai_report_present,
         "aiReportValid": ai_report_valid,
         "lastRestore": (ai_report.get("lastRestore")
