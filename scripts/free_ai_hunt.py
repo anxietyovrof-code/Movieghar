@@ -3612,6 +3612,7 @@ def run_livetv_replace(args):
     report = {"checked": len(channels), "alive": [], "suspect_dead": [],
               "unknown": [], "replaced": [], "kept": [], "skipped": []}
     replacements = []
+    strips = []  # cron-takeover: dead private/deleted ID -> channel-embed
     for c in channels:
         name, vid, lc = c["name"], c["youtubeId"], c["liveChannel"]
         if not vid:
@@ -3652,6 +3653,19 @@ def run_livetv_replace(args):
             if not ok:
                 top = None
         if not top:
+            # Muse sweep precedent (Jamuna/ATN 2026-12-13): stored ID
+            # definitively private/deleted (oEmbed 401/403/404 twice)
+            # + liveChannel present -> strip fixed ID, player follows
+            # /live itself. Ended-but-public IDs are KEPT (may return).
+            _st = _oembed_status(vid) if lc else None
+            if lc and _st in (401, 403, 404):
+                strips.append({"channel": name, "stored": vid,
+                               "candidate": "",
+                               "evidence": {"title": f"dead ID stripped (oEmbed {_st}), channel-embed follows /live"}})
+                report.setdefault("stripped", []).append(
+                    {"channel": name, "stored": vid, "oembed": _st})
+                log(f"    STRIP dead {name}: {vid} oEmbed {_st} -> channel-embed")
+                continue
             report["kept"].append(
                 {"channel": name, "stored": vid,
                  "reason": "no /live top right now — kept"})
@@ -3689,6 +3703,7 @@ def run_livetv_replace(args):
     if not applying:
         log("REPORT-ONLY — js/app.js and sw.js were NOT modified.")
         return 0
+    replacements = replacements + strips
     if not replacements:
         log("Nothing verified for replacement — js/app.js and sw.js "
             "unchanged.")
@@ -6012,6 +6027,47 @@ def run_merge_feed(args):
     return 0
 
 
+
+def _feed_derived_channels(feed, kind, known):
+    """Cron-takeover (series/natok sync jobs): poll provider channels
+    already on the site even if not in the fixed lists. Channel ID is
+    resolved from a feed video's own metadata (never guessed); capped
+    at 12 new channels/run. Returns channel dicts like SERIES_CHANNELS."""
+    known_ids = {c.get("channel_id") for c in known}
+    known_labels = {(c.get("label") or "").lower() for c in known}
+    by_provider = {}
+    for e in feed:
+        if e.get("kind") != kind:
+            continue
+        prov = (e.get("providerName") or "").replace(" (Official)", "").strip()
+        vid = e.get("youtubeId")
+        if prov and vid and prov.lower() not in known_labels:
+            by_provider.setdefault(prov, e)
+    out = []
+    for prov, e in list(by_provider.items())[:24]:
+        if len(out) >= 12:
+            break
+        try:
+            meta = video_metadata(e["youtubeId"])
+        except Exception:  # noqa: BLE001
+            meta = None
+        cid = (meta or {}).get("channel_id")
+        author = (meta or {}).get("channel") or prov
+        if not cid or cid in known_ids:
+            continue
+        if author.lower() not in prov.lower() and prov.lower() not in author.lower():
+            continue  # provider label must match real uploader
+        known_ids.add(cid)
+        out.append({"key": "feed-" + cid[-8:].lower(), "label": author,
+                    "url": f"https://www.youtube.com/channel/{cid}/videos",
+                    "expect": author, "channel_id": cid,
+                    "language": e.get("language") or "বাংলা",
+                    "industry": e.get("industry") or "",
+                    "country": e.get("country") or ""})
+        log(f"  [cron-takeover] feed-derived {kind} channel: {author} ({cid})")
+    return out
+
+
 def _main():
     ap = argparse.ArgumentParser(
         description="Free AI movie/natok/series hunt for সিনেমা ঝুলি")
@@ -6139,9 +6195,16 @@ def _main():
     added, skipped = [], []
     seen_this_run = set()
     if is_series:
-        ordered = SERIES_CHANNELS
+        ordered = SERIES_CHANNELS + _safe_call(
+            "feed-derived series channels", _feed_derived_channels,
+            feed, "series", SERIES_CHANNELS)[1] or SERIES_CHANNELS
+        if not isinstance(ordered, list):
+            ordered = SERIES_CHANNELS
     elif is_natok:
-        ordered = NATOK_CHANNELS
+        _extra = _safe_call("feed-derived natok channels",
+                            _feed_derived_channels, feed, "natok",
+                            NATOK_CHANNELS)[1]
+        ordered = NATOK_CHANNELS + (_extra if isinstance(_extra, list) else [])
     else:
         # Priority (user rule): dubbed first (Hindi/Urdu/Bengali-dubbed
         # incl. Hindi-dubbed Hollywood), then Bangladeshi films, then
@@ -6624,6 +6687,31 @@ def run_health_check(args):
             "feed stale: no addition in "
             + (f"{days_since_newest} days" if days_since_newest is not None
                else "any recorded addedDate"))
+    # Cron-takeover (health-watch job): UI/player markers + rotating
+    # VOD oEmbed sample (10/run, never bulk) + HLS playlist validity.
+    try:
+        _idx = open(os.path.join(args.root, "index.html"), encoding="utf-8").read()
+        _app = open(os.path.join(args.root, "js", "app.js"), encoding="utf-8").read()
+        for _m in ("Home", "Movies", "Series", "Natok", "Live TV", "18+"):
+            if _m not in _idx and _m not in _app:
+                problems.append(f"UI marker missing: {_m}")
+        for _m in ("LIVE_CHANNELS", "addedDate"):
+            if _m not in _app:
+                problems.append(f"app.js marker missing: {_m}")
+        _hls = sorted(set(re.findall(r"https://[^'\" ]+\.m3u8[^'\" ]*", _app)))[:8]
+        for _u in _hls:
+            _r = http_get(_u, timeout=15)
+            if _r is None or _r.status_code != 200 or "#EXTM3U" not in (_r.text or "")[:200]:
+                log(f"[health] HLS suspect (report only): {_u[:80]}")
+        _vids = [e["youtubeId"] for e in feed if e.get("youtubeId")]
+        if _vids:
+            _seed = datetime.now(timezone(timedelta(hours=6))).toordinal()
+            _sample = [_vids[(_seed * 10 + i) % len(_vids)] for i in range(min(10, len(_vids)))]
+            _bad = [v for v in _sample if _oembed_status(v) != 200]
+            if _bad:
+                log(f"[health] VOD sample non-200 (replace-dead handles): {_bad}")
+    except Exception as _e:  # noqa: BLE001 - health must not crash
+        log(f"[health] marker/sample check skipped safely: {_e}")
     hosts = []
     for host in HEALTH_HOSTS:
         status, _r = _health_http_status(host)
