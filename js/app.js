@@ -1914,7 +1914,10 @@ const LIVE_CHANNELS = [
   { name: 'Express News', nameBn: 'এক্সপ্রেস নিউজ', cat: 'pk', youtubeId: 'KNvaWHgOBMw', liveChannel: 'UCTur7oM6mLL0rM2k0znuZpQ' },
   // v30: PTV News — verified 2026-12-03: oEmbed author "PTV News",
   // isLive:true, started 2026-11-15, one unbroken run (~438h), max 720p.
-  { name: 'PTV News', nameBn: 'পিটিভি নিউজ', cat: 'pk', youtubeId: '1VoA0qpXwTM', liveChannel: 'UC5RvV_LtR1dxPCVFGw6dxXA' },
+  // 2026-12-13 19:15 sweep: stored live 1VoA0qpXwTM ended (recording
+  // unavailable), channel not currently live — dead ID removed,
+  // liveChannel embed follows the channel's next live (NDTV precedent).
+  { name: 'PTV News', nameBn: 'পিটিভি নিউজ', cat: 'pk', liveChannel: 'UC5RvV_LtR1dxPCVFGw6dxXA' },
   // v89: Pakistan Cricket (PCB) — official Pakistan Cricket Board channel
   // (@pakistancricket). Streams domestic cricket (Quaid-e-Azam Trophy)
   // full and live free on YouTube outside Pakistan (blocked in India
