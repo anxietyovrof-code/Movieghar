@@ -1,28 +1,28 @@
 {
  "addedLast7Days": {
   "movie": 1402,
-  "natok": 1827,
-  "series": 384
+  "natok": 1808,
+  "series": 388
  },
- "addedLast7DaysTotal": 3613,
+ "addedLast7DaysTotal": 3598,
  "bugScan": {
-  "checkedAt": "2026-12-13T16:40:46.257982+00:00",
-  "entries": 4011,
+  "checkedAt": "2026-12-13T17:40:58.532285+00:00",
+  "entries": 3996,
   "counts": {
    "missing poster": 0,
    "missing year": 69,
    "missing genre": 68,
-   "missing cast": 688,
+   "missing cast": 687,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
    "series no episodes": 0,
-   "statusAgeHours": 0.9,
+   "statusAgeHours": 0.6,
    "swPrefix": "movieghar",
-   "swVersion": "v268",
-   "brandMovieghar": 27,
+   "swVersion": "v279",
+   "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 63,
+   "singleEpisodeSeries": 67,
    "singleEpisodeSample": [
     "BnG — Season 2 (বিএনজি সিজন ২)",
     "Takar Kache Bikri (টাকার কাছে বিক্রি)",
@@ -37,9 +37,9 @@
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 391,
-    "episodes": 17463,
-    "singleEpisodeSeries": 63,
+    "series": 395,
+    "episodes": 17467,
+    "singleEpisodeSeries": 67,
     "gappedSeries": 82,
     "reminderQueue": [
      {
@@ -157,6 +157,20 @@
       ]
      },
      {
+      "name": "Aik Aur Pakeezah - Eng Sub - Digitally Presented by Happilac Paints - 14th January 2026",
+      "providerName": "HAR PAL GEO (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-13",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
       "name": "Anime Times Friends circle - - Sejal Gupta MP anime club",
       "providerName": "Anime Times India (Official)",
       "episodes": 1,
@@ -201,6 +215,20 @@
      {
       "name": "BLACKMAIL",
       "providerName": "Binge (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-13",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Beti Ka Ghar Konsa Eng Sub Humayoun Ashraf - Momal Sheikh - Ali Abbas",
+      "providerName": "HAR PAL GEO (Official)",
       "episodes": 1,
       "maxEpisode": 1,
       "missingCount": 0,
@@ -297,6 +325,20 @@
       ]
      },
      {
+      "name": "Doctor Bahu",
+      "providerName": "ARY Digital HD (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-13",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
       "name": "Faad",
       "providerName": "Binge (Official)",
       "episodes": 1,
@@ -360,6 +402,20 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-12",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Jama Taqseem CC - 10 September 2025 Mawra Hocane Talha Chahour - HUM TV",
+      "providerName": "HUM TV (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-13",
       "reasons": [
        "single-episode",
        "recently active (running?)",
@@ -435,62 +491,6 @@
        "recently active (running?)",
        "new series"
       ]
-     },
-     {
-      "name": "Meray Dard Ko Jo Zuban Miley",
-      "providerName": "HUM Classics (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-13",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "Meri Zindagi Hai Tu",
-      "providerName": "ARY Digital HD (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-12",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "Muhafiz Eng Sub Junaid Khan - Momina Iqbal",
-      "providerName": "HAR PAL GEO (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-13",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "Nizaam 16 Sep 26",
-      "providerName": "Green TV Entertainment (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-13",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
      }
     ]
    },
@@ -501,11 +501,13 @@
     "proposals": [],
     "autoFixable": [],
     "swPrefix": "movieghar",
-    "swVersion": "v268",
-    "statusAgeHours": 0.9,
-    "statusTitles": 3989,
+    "swVersion": "v279",
+    "statusAgeHours": 0.6,
+    "statusTitles": 4014,
+    "appVersion": "v279",
+    "manifestVersion": "v279",
     "sitemapLastmod": "2026-12-13",
-    "backupAgeHours": 2.3,
+    "backupAgeHours": 3.3,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-13",
     "daysSinceNewest": 0,
@@ -517,18 +519,18 @@
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
-   "63 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 63 single-episode + 82 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "67 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 67 single-episode + 82 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review"
  },
  "byKind": {
   "movie": 1793,
-  "natok": 1827,
-  "series": 391
+  "natok": 1808,
+  "series": 395
  },
  "complaints": {
-  "checkedAt": "2026-12-13T16:40:45.366586+00:00",
+  "checkedAt": "2026-12-13T17:40:57.535924+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -604,22 +606,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 2.3,
+   "ageHours": 3.3,
    "entries": 4078,
    "present": true
   },
   "checkedDate": "2026-12-13",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4011,
+  "feedEntries": 3996,
   "hosts": [
    {
-    "feedEntries": 3989,
+    "feedEntries": 4018,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 3989,
+    "feedEntries": 4024,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -628,26 +630,26 @@
   "lastRestore": {
    "date": "2026-12-13",
    "entries": 3978,
-   "reason": "feed count 3989 implausibly low vs backup 4078"
+   "reason": "feed count 4016 implausibly low vs backup 4078"
   },
   "newestAddedDate": "2026-12-13",
   "problems": [
-   "local feed 4011 is much smaller than backup 4078"
+   "local feed 3996 is much smaller than backup 4078"
   ],
   "reasons": [
-   "local feed 4011 is much smaller than backup 4078"
+   "local feed 3996 is much smaller than backup 4078"
   ],
   "selfDiagnosis": null,
   "site": "Movieghar",
   "status": "problem",
   "swPrefix": "movieghar",
-  "swVersion": 268,
+  "swVersion": 279,
   "verdict": "problem"
  },
  "lastRestore": {
   "date": "2026-12-13",
   "entries": 3978,
-  "reason": "feed count 3989 implausibly low vs backup 4078"
+  "reason": "feed count 4016 implausibly low vs backup 4078"
  },
  "mergeProposals": [
   {
@@ -708,9 +710,14 @@
  ],
  "mergeProposalsDate": "2026-12-13",
  "moviesTotal": 1793,
- "moviesWithCast": 1105,
+ "moviesWithCast": 1106,
  "moviesWithGenre": 1726,
  "newestTitles": [
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "হাউকাউ"
+  },
   {
    "addedDate": "2026-12-13",
    "kind": "natok",
@@ -720,11 +727,6 @@
    "addedDate": "2026-12-13",
    "kind": "natok",
    "name": "সেলুন ২"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "সুপারস্টার"
   },
   {
    "addedDate": "2026-12-13",
@@ -769,6 +771,11 @@
   {
    "addedDate": "2026-12-13",
    "kind": "natok",
+   "name": "লাইজু"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
    "name": "মায়াবতী তুমি কেন আমার হলে না"
   },
   {
@@ -799,11 +806,6 @@
   {
    "addedDate": "2026-12-13",
    "kind": "natok",
-   "name": "বড় ভাই"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
    "name": "ব্রেকিং নিউজ"
   },
   {
@@ -812,6 +814,6 @@
    "name": "বেশি বলে বুলবুলি ২"
   }
  ],
- "totalTitles": 4011,
+ "totalTitles": 3996,
  "windowDays": 7
 }
