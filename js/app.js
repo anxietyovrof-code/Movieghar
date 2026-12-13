@@ -1694,7 +1694,8 @@ const LIVE_CHANNELS = [
   // সংলাপহীনতায় দীর্ঘায়িত হচ্ছে রাজনৈতিক সঙ্কট? | Table Talk | 08.12.2026".
   // v230: 2026-12-11 20:45 sweep — Asian TV, NDTV, ABP, Neo stored IDs ended (is_live False); new IDs are each channel's /live top, verified is_live True, channelId matches, playable_in_embed, age 0, oEmbed 200 official author (Asian 1080p, others 720p).
   // v263: 2026-12-13 20:30 sweep — Asian TV 2kxRMQ_T03E ended -> I4O1o1-yQ2U (live, oEmbed Asian Television); ABP News QlhN3AJyrxk ended -> O2X71l8idqI (live, oEmbed ABP NEWS); Global Folk/Sangsad TV/BanglaVision/Boishakhi TV/Madinah Live stored IDs ended, not live now — dead fixed IDs removed, liveChannel embed follows next live.
-  { name: 'Asian TV', nameBn: 'এশিয়ান টিভি', cat: 'bd', youtubeId: 'I4O1o1-yQ2U', liveChannel: 'UClVZ6GRSWj2oEUQQCW_xdaw' },
+  // v264: 2026-12-13 20:45 sweep — Asian TV I4O1o1-yQ2U (dated Table Talk) ended, channel not live now — dead fixed ID removed, liveChannel embed follows next live.
+  { name: 'Asian TV', nameBn: 'এশিয়ান টিভি', cat: 'bd', liveChannel: 'UClVZ6GRSWj2oEUQQCW_xdaw' },
   // v188: 2026-12-08 20:45 sweep — stored hxEFuUX6oHw (7th Embassy
   // Football Fest Day 2, an event stream) ended; /live shows no live
   // player (no dominant ID, no live markers — control Channel i shows
