@@ -1,183 +1,337 @@
-# Free AI movie + natok + series hunt for সিনেমা ঝুলি (public movie site)
+# Free AI movie + natok + series hunt (hardened)
 #
-# WHAT IT DOES: every 2 hours this scans the recent uploads of small lists
-# of VERIFIED official studio YouTube channels, strictly verifies each
-# candidate and appends new items to data/feed.json — full movies
-# (official channel, full movie, 720p+, film year >= 2010, oEmbed 200,
-# embeddable), full natoks (--kind natok: official channel, full natok,
-# 720p+, upload year >= 2020, at least 15 min, oEmbed 200, embeddable)
-# and full series episodes (--kind series: official channel, full
-# episode 8 min–3 h, 720p+, episode number required, matched to exactly
-# one series already in the feed — a genuinely new series is created
-# only from Episode 1 — oEmbed 200, embeddable).
-# All three hunts run as sequential steps in ONE job so they share a
-# single commit + push (no race on data/feed.json).
-# A free Gemini API key (secret GEMINI_API_KEY) is used only for judgement
-# calls in movie mode (film year / genre / dubbed language / A-rated);
-# without it the script falls back to Wikipedia year lookup and skips
-# unverifiable titles. Natok and series modes are rule-based (upload year
-# / structural matching) and need no Gemini calls.
+# Hourly attempts at :07/:27/:47 UTC (one full hunt per hour via the
+# script's retry guard), plus manual dispatch. All hunts run as sequential
+# steps in ONE job so they share a single commit + push (no race on
+# data/feed.json). Self repair runs first (restores the known-good backup
+# if the live feed is damaged and clears broken poster URLs), then the
+# movie, natok and series hunts, then the enrichment/replacement modes,
+# backup and health check.
 #
-# HOW TO INSTALL (from your phone, on github.com — the Muse GitHub App
-# cannot push workflow files, so create this file yourself):
-#   1. Repo -> Settings -> Secrets and variables -> Actions -> New secret:
-#      name GEMINI_API_KEY, value = your free key from aistudio.google.com
-#      (never share the key in chat).
-#   2. Repo -> Add file -> Create new file, path:
-#      .github/workflows/free-ai-hunt.yml — paste this whole file.
-#   3. Same way, create scripts/free_ai_hunt.py (paste that file).
-#   4. Actions tab -> run it once manually ("Run workflow") to test.
-#
-# COST: GitHub Actions is free + unlimited minutes for public repos on
-# standard runners. Gemini free tier is ~1,500 requests/day (Flash models),
-# no credit card. This workflow makes only a handful of Gemini calls per run.
-
+# Hardening: actions pinned to full commit SHAs, pip packages pinned to
+# exact versions, secrets exposed only to the steps that use them (Gemini
+# only to the movie judgement step, as its natok/series judgement needs no
+# Gemini), least-privilege permissions, per-step + job timeouts,
+# concurrency guard, and an integrity + secret-scan gate that must pass
+# before any commit. Triggers, hunt commands, commit paths and the
+# stash/rebase safeguard are preserved from the previous workflow.
 name: Free AI movie hunt
 
-on:
+"on":
   schedule:
-    # Hourly attempts at :07/:27/:47 UTC, one full hunt per hour via retry guard (offset from the Muse jobs, which run at :45).
     - cron: "7 * * * *"
     - cron: "27 * * * *"
     - cron: "47 * * * *"
-  workflow_dispatch:  # manual run from the Actions tab (for testing)
+  workflow_dispatch:
 
-permissions:
-  contents: write  # needed to commit data/feed.json with GITHUB_TOKEN
-  actions: read
+# Least privilege: nothing by default; the job below opts in to only what
+# it needs (push the feed commit, read Actions runs for the retry guard).
+permissions: {}
 
 concurrency:
-  group: free-ai-hunt
+  group: free-ai-hunt-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   hunt:
-    runs-on: ubuntu-latest
-    env:
-      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-      YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
-      GH_TOKEN: ${{ github.token }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 90
+    permissions:
+      contents: write
+      actions: read
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    defaults:
+      run:
+        shell: bash
     steps:
       - name: Check out repo
-        uses: actions/checkout@v4
+        timeout-minutes: 5
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
+          # Do not leave the token in .git/config for the hunt steps;
+          # the commit step authenticates explicitly, only there.
+          persist-credentials: false
 
       - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+        timeout-minutes: 5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
 
-      - name: Install yt-dlp + requests
-        run: pip install --quiet yt-dlp requests
+      - name: Install yt-dlp + requests (pinned)
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          python -m pip install --no-cache-dir "yt-dlp==2026.12.12" "requests==2.34.2"
+          python -m pip check
 
       - name: Self repair (restore damaged feed, fix broken posters)
         id: self-repair
-        continue-on-error: true
-        run: python3 scripts/free_ai_hunt.py --kind self-repair --apply
-      - name: Run the free AI movie hunt
-        id: movie
+        timeout-minutes: 10
         continue-on-error: true
         env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/free_ai_hunt.py --kind self-repair --apply
+
+      - name: Run the free AI movie hunt
+        id: movie
+        timeout-minutes: 20
+        continue-on-error: true
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python3 scripts/free_ai_hunt.py
 
       - name: Run the free AI natok hunt
         id: natok
+        timeout-minutes: 20
         continue-on-error: true
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
         run: python3 scripts/free_ai_hunt.py --kind natok
 
       - name: Run the free AI series hunt
         id: series
+        timeout-minutes: 20
         continue-on-error: true
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
         run: python3 scripts/free_ai_hunt.py --kind series
 
       - name: Run the free AI dead-VOD replacement (auto-apply)
         id: replace-dead
+        timeout-minutes: 10
         continue-on-error: true
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
         run: python3 scripts/free_ai_hunt.py --kind replace-dead --apply
+
       - name: Run the free AI Live TV auto-replace
         id: livetv-replace
+        timeout-minutes: 10
         continue-on-error: true
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
         run: python3 scripts/free_ai_hunt.py --kind livetv-replace --apply
+
       - name: Cast fill (lead hero)
         id: cast-fill
+        timeout-minutes: 10
         continue-on-error: true
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
         run: python3 scripts/free_ai_hunt.py --kind cast-fill --apply
+
       - name: Genre fill
         id: genre-fill
+        timeout-minutes: 10
         continue-on-error: true
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
         run: python3 scripts/free_ai_hunt.py --kind genre-fill --apply
+
       - name: Poster upgrade
         id: poster-upgrade
+        timeout-minutes: 10
         continue-on-error: true
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
         run: python3 scripts/free_ai_hunt.py --kind poster-upgrade --apply
+
       - name: Duplicate check (report only)
         id: dup-check
+        timeout-minutes: 10
         continue-on-error: true
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
         run: python3 scripts/free_ai_hunt.py --kind dup-check
+
       - name: Weekly report
         id: weekly-report
+        timeout-minutes: 10
         continue-on-error: true
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
         run: python3 scripts/free_ai_hunt.py --kind weekly-report --apply
+
       - name: Feed backup (known-good restore point)
         id: backup
+        timeout-minutes: 10
         continue-on-error: true
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
         run: python3 scripts/free_ai_hunt.py --kind backup --apply
+
       - name: Health check
         id: health-check
+        timeout-minutes: 10
         continue-on-error: true
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
         run: python3 scripts/free_ai_hunt.py --kind health-check --apply
-          
-      - name: Commit + push if the feed changed
-        if: always()
+
+      # Gate: no commit unless only allowlisted paths changed, the JSON
+      # files parse (and the feed is not empty), no symlinks/oversized
+      # files are staged, and the staged diff contains no secret-shaped
+      # strings. This step intentionally receives no secrets.
+      - name: Integrity and secret scan gate
+        id: gate
+        timeout-minutes: 5
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/feed.json js/app.js sw.js data/ai-report.json data/feed-backup.json data/feed-backup.meta.json
-          # Only data/feed.json, js/app.js and sw.js may change; anything else aborts the push.
-          if [ -n "$(git status --porcelain -- ':!data/feed.json' ':!js/app.js' ':!sw.js' ':!data/ai-report.json' ':!data/feed-backup.json' ':!data/feed-backup.meta.json')" ]; then
-            echo "ERROR: files outside data/feed.json, js/app.js, sw.js, data/ai-report.json, data/feed-backup.json and data/feed-backup.meta.json changed — refusing to push"
-            git status --porcelain
+          set -euo pipefail
+          allowed='^(data/feed\.json|js/app\.js|sw\.js|data/ai-report\.json|data/feed-backup\.json|data/feed-backup\.meta\.json)$'
+          unexpected="$(git status --porcelain --untracked-files=all | cut -c4- | grep -Ev "$allowed" || true)"
+          if [ -n "$unexpected" ]; then
+            echo "::error::Unexpected files changed; refusing to commit:"
+            echo "$unexpected"
             exit 1
           fi
-          git diff --cached --quiet && echo "No new movies/natoks/series episodes — nothing to push." && exit 0
-          
-          # Rebase onto latest main before committing, so a concurrent push
-          # during the hunt does not reject this push. Stash the staged
-          # changes first: pull --rebase refuses a dirty working tree.
+          git add -- data/feed.json js/app.js sw.js data/ai-report.json data/feed-backup.json data/feed-backup.meta.json
+          git diff --cached --name-only --diff-filter=ACM | while IFS= read -r f; do
+            if [ -L "$f" ]; then
+              echo "::error::Refusing to commit symlink: $f"
+              exit 1
+            fi
+            size="$(wc -c < "$f")"
+            if [ "$size" -gt 52428800 ]; then
+              echo "::error::Refusing to commit oversized file ($size bytes): $f"
+              exit 1
+            fi
+          done
+          python3 - <<'PY'
+          import json, pathlib, sys
+          for name in ("data/feed.json", "data/ai-report.json",
+                       "data/feed-backup.json", "data/feed-backup.meta.json"):
+              p = pathlib.Path(name)
+              if not p.exists():
+                  continue
+              try:
+                  data = json.loads(p.read_text(encoding="utf-8"))
+              except Exception as exc:
+                  print(f"::error::{name} is not valid JSON: {exc}")
+                  sys.exit(1)
+              if name == "data/feed.json" and not data:
+                  print("::error::data/feed.json is empty; refusing to commit")
+                  sys.exit(1)
+          print("JSON integrity OK")
+          PY
+          pattern='(AIza[0-9A-Za-z_-]{20,}|gsk_[0-9A-Za-z_-]{20,}|sk-or-v1-[0-9A-Za-z_-]{20,}|gh[pousr]_[0-9A-Za-z]{20,}|github_pat_[0-9A-Za-z_]{20,}|xox[baprs]-[0-9A-Za-z-]{10,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----)'
+          if git diff --cached -U0 | grep -E '^\+' | grep -Ev '^\+\+\+' | grep -Eq "$pattern"; then
+            echo "::error::Possible secret found in staged changes; refusing to commit"
+            exit 1
+          fi
+          echo "Integrity and secret scan gate passed"
+
+      - name: Commit + push if the feed changed
+        if: ${{ always() && steps.gate.outcome == 'success' }}
+        timeout-minutes: 10
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -- data/feed.json js/app.js sw.js data/ai-report.json data/feed-backup.json data/feed-backup.meta.json
+          unexpected="$(git status --porcelain --untracked-files=all | cut -c4- | grep -Ev '^(data/feed\.json|js/app\.js|sw\.js|data/ai-report\.json|data/feed-backup\.json|data/feed-backup\.meta\.json)$' || true)"
+          if [ -n "$unexpected" ]; then
+            echo "ERROR: unexpected files changed, refusing to commit:"
+            echo "$unexpected"
+            exit 1
+          fi
+          if git diff --cached --quiet; then
+            echo "No feed changes to commit."
+            exit 0
+          fi
+          auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          # Rebase safeguard (preserved): stash the staged feed changes,
+          # pull --rebase onto the latest main with retries, then restore
+          # them, so a concurrent push cannot lose or clobber this hunt.
           git stash push -m "free-ai-hunt pre-commit rebase"
           rebased=0
           for i in 1 2 3; do
-            if git pull --rebase origin main; then rebased=1; break; fi
+            if git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" pull --rebase origin main; then
+              rebased=1
+              break
+            fi
             echo "Pull --rebase failed, attempt $i of 3"
             git rebase --abort 2>/dev/null || true
             sleep 5
           done
-          if [ "$rebased" != 1 ]; then
-            echo "ERROR: could not rebase onto latest main after retries"
+          if [ "$rebased" != "1" ]; then
+            echo "ERROR: could not rebase onto latest main."
             git stash pop || true
             exit 1
           fi
           git stash pop
-          git add data/feed.json js/app.js sw.js data/ai-report.json data/feed-backup.json data/feed-backup.meta.json
-          git diff --cached --quiet && echo "Nothing to push after rebase." && exit 0
+          git add -- data/feed.json js/app.js sw.js data/ai-report.json data/feed-backup.json data/feed-backup.meta.json
+          if git diff --cached --quiet; then
+            echo "Nothing left to commit after rebase."
+            exit 0
+          fi
+          if [ -f data/feed.json ]; then
+            python3 -m json.tool data/feed.json > /dev/null
+          fi
           git commit -m "Free AI hunt: add verified movies, natoks and series episodes"
           pushed=0
           for i in 1 2 3; do
-            if git push; then pushed=1; break; fi
-            echo "Push rejected (main moved) - rebasing onto latest main, attempt $i"
-            git pull --rebase origin main || { git rebase --abort; break; }
+            if git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push origin HEAD:main; then
+              pushed=1
+              break
+            fi
+            echo "Push rejected, rebasing on latest main, attempt $i of 3"
+            git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" pull --rebase origin main || { git rebase --abort; break; }
+            sleep 5
           done
-          [ "$pushed" = 1 ] || { echo "ERROR: could not push after retries"; exit 1; }
+          if [ "$pushed" != "1" ]; then
+            echo "ERROR: push failed after retries."
+            exit 1
+          fi
+
       - name: Fail loudly if any free AI mode failed
-        if: always() && (steps.self-repair.outcome == 'failure' || steps.movie.outcome == 'failure' || steps.natok.outcome == 'failure' || steps.series.outcome == 'failure' || steps.replace-dead.outcome == 'failure' || steps.livetv-replace.outcome == 'failure' || steps.cast-fill.outcome == 'failure' || steps.genre-fill.outcome == 'failure' || steps.poster-upgrade.outcome == 'failure' || steps.dup-check.outcome == 'failure' || steps.weekly-report.outcome == 'failure' || steps.backup.outcome == 'failure' || steps.health-check.outcome == 'failure')
+        if: ${{ always() && (steps.self-repair.outcome == 'failure' || steps.movie.outcome == 'failure' || steps.natok.outcome == 'failure' || steps.series.outcome == 'failure' || steps.replace-dead.outcome == 'failure' || steps.livetv-replace.outcome == 'failure' || steps.cast-fill.outcome == 'failure' || steps.genre-fill.outcome == 'failure' || steps.poster-upgrade.outcome == 'failure' || steps.dup-check.outcome == 'failure' || steps.weekly-report.outcome == 'failure' || steps.backup.outcome == 'failure' || steps.health-check.outcome == 'failure' || steps.gate.outcome == 'failure') }}
+        timeout-minutes: 5
         run: |
-          echo "::error::One or more free AI modes failed; valid changes were still committed. Check the red step above."
+          echo "::error::One or more free AI modes failed (see step outcomes above)"
           exit 1
