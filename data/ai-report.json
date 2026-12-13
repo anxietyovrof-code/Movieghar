@@ -6,7 +6,7 @@
  },
  "addedLast7DaysTotal": 3249,
  "bugScan": {
-  "checkedAt": "2026-12-13T04:54:15.828680+00:00",
+  "checkedAt": "2026-12-13T05:31:29.204623+00:00",
   "entries": 3650,
   "counts": {
    "missing poster": 0,
@@ -17,7 +17,7 @@
    "blank kind": 0,
    "bad addedDate": 0,
    "series no episodes": 0,
-   "statusAgeHours": 0.6,
+   "statusAgeHours": 1.2,
    "oembedSampleDead": []
   },
   "bugs": [],
@@ -39,7 +39,7 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 0.7,
+   "ageHours": 1.3,
    "entries": 3650,
    "present": true
   },
