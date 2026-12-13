@@ -3083,6 +3083,47 @@ def channel_for_provider(provider_name):
     return max(cands, key=lambda c: len(c["label"]))
 
 
+def _restricted_scan(ids):
+    """Error-151 gate (2026-12-13): age-restricted / BD-blocked /
+    embed-blocked videos pass oEmbed 200 yet show 'Video
+    unavailable / restricted' (151) in the player. Batch-scan via
+    videos.list (50 IDs = 1 quota unit) and return
+    {vid: reason}. No key / API down = {} (oEmbed audit still
+    runs; never guess). New adds already reject these via
+    age_limit + _bd_blocked + embeddable gates; this scan catches
+    titles that BECAME restricted after being added, so
+    replace-dead swaps them for a BD-playable official
+    alternative (same-title re-upload first, else same-channel
+    verified movie, else remove)."""
+    found = {}
+    if not _yt_api_key() or _YT_API_DISABLED[0] or requests is None:
+        return found
+    for i in range(0, len(ids), 50):
+        chunk = ids[i:i + 50]
+        data = _yt_api_get("videos", {
+            "part": "contentDetails,status",
+            "id": ",".join(chunk),
+            "fields": "items(id,contentDetails(contentRating/"
+                      "ytRating,regionRestriction),"
+                      "status(embeddable,privacyStatus))"})
+        if data is None:
+            break
+        for it in data.get("items") or []:
+            cd = it.get("contentDetails") or {}
+            st = it.get("status") or {}
+            rating = ((cd.get("contentRating") or {})
+                      .get("ytRating"))
+            if rating == "ytAgeRestricted":
+                found[it["id"]] = "age-restricted (error 151)"
+            elif _bd_blocked(cd):
+                found[it["id"]] = "BD geo-blocked (regionRestriction)"
+            elif st.get("embeddable") is False:
+                found[it["id"]] = "embed blocked (101/150)"
+    if found:
+        log(f"  restricted scan: {len(found)} restricted/blocked "
+            f"title(s) to replace")
+    return found
+
 def run_replace_dead(args):
     """Movies-only dead-VOD audit + replacement. Report-only unless
     --apply (and --dry-run always wins). Writes ONLY data/feed.json."""
@@ -3111,6 +3152,11 @@ def run_replace_dead(args):
         statuses = dict(zip(ids, ex.map(_oembed_status, ids)))
     suspects = [v for v in ids if statuses[v] != 200]
     log(f"oEmbed audit: {len(ids)} checked, {len(suspects)} non-200")
+    # Error-151 titles pass oEmbed — scan for restricted/blocked too.
+    restricted = _restricted_scan(ids)
+    for v in restricted:
+        if v not in suspects:
+            suspects.append(v)
     for v in suspects:
         log(f"  suspect {v} oEmbed {statuses[v]}")
 
@@ -3123,7 +3169,15 @@ def run_replace_dead(args):
         by_id.setdefault(e["youtubeId"], e)
     for vid in suspects:
         entry = by_id[vid]
-        ok, confirmed = _safe_call(f"confirm-dead {vid}", confirm_dead, vid)
+        if vid in restricted:
+            # API-proven restricted/blocked: dead for BD viewers,
+            # replace with a BD-playable official alternative.
+            status, ev = "dead", {"restricted": restricted[vid]}
+            ok = True
+            confirmed = (status, ev)
+        else:
+            ok, confirmed = _safe_call(
+                f"confirm-dead {vid}", confirm_dead, vid)
         if not ok:
             report["unknown"].append(
                 {"youtubeId": vid, "name": entry.get("name"),
