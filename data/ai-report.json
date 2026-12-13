@@ -1,13 +1,13 @@
 {
  "addedLast7Days": {
-  "movie": 1385,
-  "natok": 1674,
-  "series": 364
+  "movie": 1388,
+  "natok": 1678,
+  "series": 367
  },
- "addedLast7DaysTotal": 3423,
+ "addedLast7DaysTotal": 3433,
  "bugScan": {
-  "checkedAt": "2026-12-13T10:20:08.676572+00:00",
-  "entries": 3821,
+  "checkedAt": "2026-12-13T10:42:34.238072+00:00",
+  "entries": 3831,
   "counts": {
    "missing poster": 0,
    "missing year": 69,
@@ -17,7 +17,7 @@
    "blank kind": 0,
    "bad addedDate": 0,
    "series no episodes": 0,
-   "statusAgeHours": 1.6,
+   "statusAgeHours": 0.9,
    "oembedSampleDead": []
   },
   "bugs": [],
@@ -28,9 +28,9 @@
   "note": "code/player never auto-edited; proposals need review"
  },
  "byKind": {
-  "movie": 1776,
-  "natok": 1674,
-  "series": 371
+  "movie": 1779,
+  "natok": 1678,
+  "series": 374
  },
  "duplicateIds": 0,
  "duplicateTitleYearProvider": 5,
@@ -39,22 +39,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 0.0,
+   "ageHours": 0.4,
    "entries": 3821,
    "present": true
   },
   "checkedDate": "2026-12-13",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 3821,
+  "feedEntries": 3831,
   "hosts": [
    {
-    "feedEntries": 3797,
+    "feedEntries": 3824,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 3797,
+    "feedEntries": 3824,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -66,7 +66,7 @@
   "reasons": [],
   "selfDiagnosis": null,
   "status": "ok",
-  "swVersion": 251,
+  "swVersion": 252,
   "verdict": "ok"
  },
  "mergeProposals": [
@@ -127,9 +127,9 @@
   }
  ],
  "mergeProposalsDate": "2026-12-13",
- "moviesTotal": 1776,
- "moviesWithCast": 1084,
- "moviesWithGenre": 1714,
+ "moviesTotal": 1779,
+ "moviesWithCast": 1087,
+ "moviesWithGenre": 1717,
  "newestTitles": [
   {
    "addedDate": "2026-12-13",
@@ -140,6 +140,16 @@
    "addedDate": "2026-12-13",
    "kind": "natok",
    "name": "সেলুন ২"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "সরল জামাই"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "শিক্ষিত বউ"
   },
   {
    "addedDate": "2026-12-13",
@@ -194,6 +204,11 @@
   {
    "addedDate": "2026-12-13",
    "kind": "natok",
+   "name": "ডুবে আছি তোরি মাঝে"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
    "name": "ডানপিটে"
   },
   {
@@ -215,23 +230,8 @@
    "addedDate": "2026-12-13",
    "kind": "natok",
    "name": "কেস ৩০৪০"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "ওয়াদা"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "এতিমের ভালোবাসা"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "একান্নবর্তী"
   }
  ],
- "totalTitles": 3821,
+ "totalTitles": 3831,
  "windowDays": 7
 }
