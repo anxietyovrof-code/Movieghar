@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v282';
+const APP_VERSION = 'v283';
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -3411,7 +3411,7 @@ function setTab(tab) {
    all: the only failure UI is #playerNotice, a small bar in normal
    flow BELOW the video area (it can never cover the video), shown only
    after a genuine playback failure. */
-const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, candFor: null, resetting: false, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0, openFallbackTimer: null, openAt: null, stuckNotified: false, stuckWatch: null, loadError: false, ytWatchdog: null, ytDeadline: 0, ytPlaylistGraceUntil: 0, ytConfirmed: false, ytOnError: null, ytShiftMsg: false, ytRetried: false, ytFrameReady: false, ytApiSeen: false, ytBlindRearms: 0, ytLastPlayhead: -1, ytLastPlayheadAt: 0, noticeAutoTimer: null, noticeAutoForOpen: 0, noticeAutoCount: 0, ytResumeDone: false, ytProgressTimer: null, ytStallTimer: null, ytQuality: '', ytQualityManual: false, ytSubOffFor: '', ytSubAutoFor: '', ytUiTimer: null, uiTapHideAt: 0, boostCtx: null, boostNodes: null, boostLevel: 0, playerHistory: false, locked: false, fitMode: 'fit', bright: 1, ctrlTimer: null, ytWasPlaying: false, zoom: 1, panX: 0, panY: 0 };
+const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, candFor: null, resetting: false, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0, openFallbackTimer: null, openAt: null, stuckNotified: false, stuckWatch: null, loadError: false, ytWatchdog: null, ytDeadline: 0, ytPlaylistGraceUntil: 0, ytConfirmed: false, ytOnError: null, ytShiftMsg: false, ytRetried: false, ytFrameReady: false, ytApiSeen: false, ytBlindRearms: 0, ytLastPlayhead: -1, ytLastPlayheadAt: 0, noticeAutoTimer: null, noticeAutoForOpen: 0, noticeAutoCount: 0, ytResumeDone: false, ytProgressTimer: null, ytStallTimer: null, ytQuality: '', ytQualityManual: false, ytSubOffFor: '', ytSubAutoFor: '', ytSubAutoFrame: null, ytSubManualFor: '', ytUiTimer: null, uiTapHideAt: 0, boostCtx: null, boostNodes: null, boostLevel: 0, playerHistory: false, locked: false, fitMode: 'fit', bright: 1, ctrlTimer: null, ytWasPlaying: false, zoom: 1, panX: 0, panY: 0 };
 const video = () => $('#playerVideo');
 function destroyHls() { if (P.hls) { try { P.hls.destroy(); } catch (e) {} P.hls = null; } }
 /* v23: hls.js (624KB) is no longer parsed on every visit — it loads on
@@ -4612,7 +4612,7 @@ function ytSetCaption(lang) {
   try { P.ytPlayer.setOption('captions', 'fontSize', 1); } catch (e) {}
   try {
     if (lang === 'bn') {
-      const bn = find('bn'), en = find('en');
+      const bn = find('bn'), en = find('en') || (tracks && tracks[0]) || null;
       if (bn) { P.ytPlayer.setOption('captions', 'track', bn); }
       else {
         // v282 correct order: FIRST switch the English/ASR track ON
@@ -4638,8 +4638,12 @@ function ytSetCaption(lang) {
 function ytEnableSubtitles(auto) {
   if (!auto || !mgIsEnglishMovie() || !ytActive()) return;
   const id = (P.item && P.item.youtubeId) || '';
-  if (!id || P.ytSubOffFor === id || P.ytSubAutoFor === id) return;
-  P.ytSubAutoFor = id;
+  // v283 play-test bug: guard is per FRAME, not per title — the same
+  // movie auto-retrying/reopening in a new frame must auto-enable
+  // Bengali again (per-title guard left it with no subtitles).
+  if (!id || P.ytSubOffFor === id || P.ytSubManualFor === id) return;
+  if (P.ytSubAutoFor === id && P.ytSubAutoFrame === P.ytFrame) return;
+  P.ytSubAutoFor = id; P.ytSubAutoFrame = P.ytFrame;
   ytSetCaption('bn');
   // v282: keep retrying while playing until YouTube confirms a
   // Bengali (or Bengali-translated) track — captions module/tracklist
@@ -4649,7 +4653,12 @@ function ytEnableSubtitles(auto) {
     tries++;
     const cur = ytActive() ? ytCaptionTrack() : null;
     const ok = cur && (String(cur.languageCode || '').startsWith('bn') || (cur.translationLanguage && cur.translationLanguage.languageCode === 'bn'));
-    if (ok || tries >= 15 || !mgIsEnglishMovie() || !ytActive() || P.ytSubOffFor === id || ((P.item && P.item.youtubeId) || '') !== id) { clearInterval(iv); return; }
+    if (ok || tries >= 15 || !mgIsEnglishMovie() || !ytActive() || P.ytSubOffFor === id || P.ytSubManualFor === id || ((P.item && P.item.youtubeId) || '') !== id) {
+      clearInterval(iv);
+      // v283: honest label — no caption track at all must not claim বাংলা
+      if (!ok && tries >= 15 && mgIsEnglishMovie() && ((P.item && P.item.youtubeId) || '') === id) { let tl = null; try { tl = P.ytPlayer.getOption('captions', 'tracklist'); } catch (e) {} setSubsLabel(tl && tl.length && cur && cur.languageCode ? (cur.translationLanguage && cur.translationLanguage.languageCode === 'bn' ? 'বাংলা' : cur.languageCode) : t('noSubs')); }
+      return;
+    }
     ytSetCaption('bn');
   }, 2000);
 }
@@ -4664,7 +4673,7 @@ function updatePlayerLabels() {
       setQualityLabel(P.ytQuality === 'hd2160' ? '4K' : P.ytQuality === 'hd1440' ? '2K' : P.ytQuality === 'hd1080' ? '1080p' : P.ytQuality === 'hd720' ? '720p' : 'Auto');
       let cur = null; try { cur = P.ytPlayer.getOption('captions', 'track'); } catch (e) {}
       let tracks = null; try { tracks = P.ytPlayer.getOption('captions', 'tracklist'); } catch (e) {}
-      if (cur && cur.languageCode) { const tr = (tracks || []).find(x => x.languageCode === cur.languageCode); setSubsLabel(tr ? (tr.languageName || tr.languageCode) : cur.languageCode); }
+      if (cur && cur.languageCode) { const tr = (tracks || []).find(x => x.languageCode === cur.languageCode); setSubsLabel(cur.translationLanguage && cur.translationLanguage.languageCode === 'bn' ? 'বাংলা' : String(cur.languageCode).startsWith('bn') ? 'বাংলা' : (tr ? (tr.languageName || tr.languageCode) : cur.languageCode)); }
       else setSubsLabel(t('noSubs'));
     } else {
       setSubsLabel(P.subTrack ? (P.subTrack.label || t('subs')) : t('noSubs'));
@@ -4819,11 +4828,11 @@ function openPlayerMenu(kind) {
       // v281: always offer Bengali (direct or YouTube auto-translate)
       // + English for English movies, even before tracklist arrives.
       if (P.item && P.item.kind === 'movie' && /ইংরেজি|english/i.test(P.item.language || '')) {
-        add('বাংলা সাবটাইটেল', curLang === 'bn', () => ytSetCaption('bn'));
-        add('English subtitle', curLang === 'en', () => ytSetCaption('en'));
+        add('বাংলা সাবটাইটেল', curLang === 'bn' || (curTrack && curTrack.translationLanguage && curTrack.translationLanguage.languageCode === 'bn'), () => { P.ytSubManualFor = (P.item && P.item.youtubeId) || ''; ytSetCaption('bn'); });
+        add('English subtitle', curLang === 'en' && !(curTrack && curTrack.translationLanguage), () => { P.ytSubManualFor = (P.item && P.item.youtubeId) || ''; ytSetCaption('en'); });
       }
       let tracks = null; try { tracks = P.ytPlayer.getOption('captions', 'tracklist'); } catch (e) {}
-      if (tracks && tracks.length) tracks.forEach(tr => add(tr.languageName || tr.languageCode, curLang === tr.languageCode, () => { try { P.ytPlayer.setOption('captions', 'track', { languageCode: tr.languageCode }); } catch (e) {} setSubsLabel(tr.languageName || tr.languageCode); }));
+      if (tracks && tracks.length) tracks.forEach(tr => add(tr.languageName || tr.languageCode, curLang === tr.languageCode && !(curTrack && curTrack.translationLanguage), () => { P.ytSubManualFor = (P.item && P.item.youtubeId) || ''; try { P.ytPlayer.setOption('captions', 'track', { languageCode: tr.languageCode }); } catch (e) {} setSubsLabel(tr.languageName || tr.languageCode); }));
       else add('English', curLang === 'en', () => { try { P.ytPlayer.setOption('captions', 'track', { languageCode: 'en' }); } catch (e) {} setSubsLabel('English'); });
     } else {
       add(t('noSubs'), !P.subTrack, () => { if (P.subTrack) { P.subTrack.remove(); P.subTrack = null; } setSubsLabel(t('noSubs')); });

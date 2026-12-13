@@ -1,7 +1,7 @@
 /* Movieghar service worker — makes the app installable (PWA) and fast on repeat visits.
    Caches only same-origin app files (the app shell + local data). Videos, Archive.org
    and TMDb traffic always go to the network. Safe to delete: the site works without it. */
-const CACHE = 'movieghar-v282';
+const CACHE = 'movieghar-v283';
 const CORE = [
   './',
   'index.html',

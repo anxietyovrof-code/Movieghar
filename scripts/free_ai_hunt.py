@@ -7025,7 +7025,7 @@ FRESH_CODE_MARKERS = {
                   "renderDiscovery", "detailSimilar", "mgBulkBox",
                   "mgFeedback", "mgRate", "BOOST_LEVELS",
                   "boostSafeSource", "isPakistaniDrama", "cc_load_policy",
-                  "ytEnableSubtitles", "mg-sub-safe", "line:84%",
+                  "ytEnableSubtitles", "ytSubAutoFrame", "mg-sub-safe", "line:84%",
                   "translationLanguage", "loadModule"),  # v282 auto Bengali subs
     "css/app.css": ("mgShimmer", "mg-sub-safe", "::cue"),
     "player.html": ("og:title", "canonical", "মুভিঘর"),

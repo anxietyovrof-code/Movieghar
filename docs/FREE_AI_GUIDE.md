@@ -300,3 +300,12 @@ update it fast — tell the AI everything.)
   `translationLanguage`, `ytEnableSubtitles` হারালে বাগ।
 - সৎ সীমা: যে ভিডিওতে YouTube-এর কোনো caption/ASR track-ই নেই
   (যেমন Oggy movie) সেখানে সাব আসবে না; scraped/re-hosted সাব নয়।
+
+## v283 সাবটাইটেল প্লে-টেস্ট ফিক্স (মালিক 2026-12-13 23:18)
+- অটো-সাব গার্ড প্রতি frame-এ, প্রতি টাইটেলে নয়: একই মুভি
+  auto-retry/reopen হলে নতুন frame-এ আবার বাংলা সাব চালু হবে।
+  Marker: `ytSubAutoFrame` হারালে বাগ।
+- ব্যবহারকারী নিজে English/অন্য track বাছলে (`ytSubManualFor`)
+  অটো-retry তার পছন্দ বদলাবে না; Off-ও আগের মতো সম্মানিত।
+- কোনো caption track-ই না থাকলে label সৎভাবে No subtitles,
+  ভুয়া বাংলা নয়। Translated track-এর label বাংলা।
