@@ -1693,7 +1693,8 @@ const LIVE_CHANNELS = [
   // isLive:true, channelId UClVZ6GRSWj2oEUQQCW_xdaw matches, "Live:
   // সংলাপহীনতায় দীর্ঘায়িত হচ্ছে রাজনৈতিক সঙ্কট? | Table Talk | 08.12.2026".
   // v230: 2026-12-11 20:45 sweep — Asian TV, NDTV, ABP, Neo stored IDs ended (is_live False); new IDs are each channel's /live top, verified is_live True, channelId matches, playable_in_embed, age 0, oEmbed 200 official author (Asian 1080p, others 720p).
-  { name: 'Asian TV', nameBn: 'এশিয়ান টিভি', cat: 'bd', youtubeId: '2kxRMQ_T03E', liveChannel: 'UClVZ6GRSWj2oEUQQCW_xdaw' },
+  // v263: 2026-12-13 20:30 sweep — Asian TV 2kxRMQ_T03E ended -> I4O1o1-yQ2U (live, oEmbed Asian Television); ABP News QlhN3AJyrxk ended -> O2X71l8idqI (live, oEmbed ABP NEWS); Global Folk/Sangsad TV/BanglaVision/Boishakhi TV/Madinah Live stored IDs ended, not live now — dead fixed IDs removed, liveChannel embed follows next live.
+  { name: 'Asian TV', nameBn: 'এশিয়ান টিভি', cat: 'bd', youtubeId: 'I4O1o1-yQ2U', liveChannel: 'UClVZ6GRSWj2oEUQQCW_xdaw' },
   // v188: 2026-12-08 20:45 sweep — stored hxEFuUX6oHw (7th Embassy
   // Football Fest Day 2, an event stream) ended; /live shows no live
   // player (no dominant ID, no live markers — control Channel i shows
@@ -1740,8 +1741,8 @@ const LIVE_CHANNELS = [
   // Entry renamed to Global Folk, cat music (same as Gaan Bangla TV);
   // stream re-verified live: /live + watch-page isLiveContent:true,
   // isLive:true, max 720p.
-  { name: 'Global Folk', nameBn: 'গ্লোবাল ফোক', cat: 'music', youtubeId: 'XRPg-IDX4Z8', liveChannel: 'UCvmFHb_tbHx59TvXMldoRQQ' },
-  { name: 'Sangsad TV', nameBn: 'সংসদ টিভি', cat: 'bd', youtubeId: 'uLZ7JpykJGo', liveChannel: 'UCyJPTg0QP6FqUkvOocf2Gtg' },
+  { name: 'Global Folk', nameBn: 'গ্লোবাল ফোক', cat: 'music', liveChannel: 'UCvmFHb_tbHx59TvXMldoRQQ' },
+  { name: 'Sangsad TV', nameBn: 'সংসদ টিভি', cat: 'bd', liveChannel: 'UCyJPTg0QP6FqUkvOocf2Gtg' },
   // v178: 2026-12-08 18:30 sweep — old c6jHwHsWhXE ENDED 2026-12-03;
   // /live top 6i3ZbBVCYXQ ENDED 2026-02-18 (other channel). ALSO FIXED:
   // liveChannel was UCjar4HMbjkbSu1vN1jtKiyQ (Bangla TV News) — now
@@ -1783,7 +1784,7 @@ const LIVE_CHANNELS = [
   // 2026-12-09T12:33:17Z, "সরাসরি | টকশো 'ফ্রন্ট লাইন' | 09 December
   // 2026". (Talk-show live — next sweep converts back to channel-embed
   // when it ends, per the v180 pattern.)
-  { name: 'BanglaVision', nameBn: 'বাংলাভিশন', cat: 'bd', youtubeId: 'iHAi-Rkfc58', liveChannel: 'UCAIEufoszs1J38-pKECORRg' },
+  { name: 'BanglaVision', nameBn: 'বাংলাভিশন', cat: 'bd', liveChannel: 'UCAIEufoszs1J38-pKECORRg' },
   { name: 'Ekushey TV', nameBn: 'একুশে টিভি', cat: 'bd', hlsUrl: 'https://ekusheyserver.com/etvlivesn.m3u8' },
   // v180: NEW 2026-12-08 18:45 sweep — Green TV (BD satellite channel).
   // Official @GreenTelevisionNews (UCF6ow6hHAHL2yTAVqR_sbow), daily live
@@ -1804,7 +1805,7 @@ const LIVE_CHANNELS = [
   // watch-page isLiveContent:true, play OK, started 2026-11-26T11:00:04Z
   // (unbroken run), embedding allowed. Main channel @boishakhitvbd has
   // no live — the news channel carries the live broadcast.
-  { name: 'Boishakhi TV', nameBn: 'বৈশাখী টিভি', cat: 'bd', youtubeId: 'uZgFND44GoY', liveChannel: 'UCTSvHZkOStz5Ak2J_q6YRlA' },
+  { name: 'Boishakhi TV', nameBn: 'বৈশাখী টিভি', cat: 'bd', liveChannel: 'UCTSvHZkOStz5Ak2J_q6YRlA' },
   // v87: T Sports — added at the user's request ("টি-স্পোর্টস থেকে শুরু
   // করে সব"). Verified 2026-12-06 20:45: oEmbed author "T Sports",
   // isLiveContent:true, live now (ILT20 match sQCHL0FNb68). The match
@@ -2066,7 +2067,7 @@ const LIVE_CHANNELS = [
   // author "قناة السنة النبوية" + standing live title "بث مباشر ||
   // قناة السنة النبوية Madinah Live HD"; watch page shows no ended /
   // upcoming markers (bot-check hides live flags — see v187 notes).
-  { name: 'Madinah Live', nameBn: 'মদিনা লাইভ', cat: 'rel', youtubeId: '27cln-IxOGo', liveChannel: 'UCROKYPep-UuODNwyipe6JMw' },
+  { name: 'Madinah Live', nameBn: 'মদিনা লাইভ', cat: 'rel', liveChannel: 'UCROKYPep-UuODNwyipe6JMw' },
   { name: 'Madani Channel Bangla', nameBn: 'মাদানী চ্যানেল বাংলা', cat: 'rel', hlsUrl: 'https://streaming.madanichannel.tv/static/streaming-playlists/hls/d3e49b76-ac06-4689-a641-9200445b647f/master.m3u8' },
   { name: 'Al Jazeera Arabic', nameBn: 'আল জাজিরা আরবি', cat: 'intl', youtubeId: 'FelGGahCbS8', liveChannel: 'UCfiwzLy-8yKzIbsmZTzxDgw' },
   // v33: Al Jazeera Mubasher DELETED — no live stream since 2026-01-31
@@ -2229,7 +2230,7 @@ const LIVE_CHANNELS = [
   // 2026-12-13T01:11:54Z (UNPLAYABLE); new QlhN3AJyrxk verified: /live top +
   // oEmbed author "ABP NEWS" + watch-page isLive:true, play OK, channelId
   // matches, started 2026-12-13T05:55:32Z, "100 News LIVE".
-  { name: 'ABP News', nameBn: 'এবিপি নিউজ', cat: 'in', youtubeId: 'QlhN3AJyrxk', liveChannel: 'UCRWFSbif-RFENbBrSiez1DA' },
+  { name: 'ABP News', nameBn: 'এবিপি নিউজ', cat: 'in', youtubeId: 'O2X71l8idqI', liveChannel: 'UCRWFSbif-RFENbBrSiez1DA' },
   // v39: +4 Indian 24/7 news channels (verified 2026-12-05 00:19 sweep:
   // oEmbed official author + isLive:true + play OK + embedding allowed).
   // DD News: one unbroken run since 2026-04-17, "24x7 News Channel",
