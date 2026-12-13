@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v242';
+const APP_VERSION = 'v250';
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -6595,7 +6595,7 @@ if ('serviceWorker' in navigator) {
     Object.keys(seen).forEach(k => cand.set(k, seen[k]));
     try {
       const lib = (typeof S !== 'undefined' && S.library) || [];
-      lib.filter(it => it && !it.adult).slice(-60).forEach(it => { const k = titleKey(it); if (!cand.has(k)) cand.set(k, it.name); });
+      lib.filter(it => it && !it.adult).slice(0,60).forEach(it => { const k = titleKey(it); if (!cand.has(k)) cand.set(k, it.name); });
     } catch (e) {}
     const entries = [...cand.entries()].slice(0, 80);
     const counts = await Promise.all(entries.map(([k]) => get(k)));
