@@ -27,7 +27,8 @@
 #    yt-dlp-যাচাই করা ID দিয়ে, কখনো অনুমান নয়। / Only verified
 #    official channels; add a channel only with a yt-dlp-verified ID,
 #    never guess.
-# 3) নিয়ম / RULES: শুধু অফিসিয়াল আপলোডার; 720p+; embeddable + oEmbed
+# 3) নিয়ম / RULES: শুধু অফিসিয়াল আপলোডার; 720p+ (1080p পছন্দ); ভালো মুভি ছাড়া যোগ নয় — যাচাইযোগ্য
+#    IMDb রেটিং 6.5-এর নিচে হলে মুভি বাতিল (v284); embeddable + oEmbed
 #    200; মুভি 2010+ (Warner Bros. 2007-2008 ব্যতিক্রম, স্টুডিও যাচাই
 #    হলেই); নাটক 2020+; 85% রানটাইম গার্ড (শুধু গান কাটা হলে চলবে,
 #    সিন কাটা হলে নয়); A-rated হলে aRated:true (Home-এ ব্যাজসহ);
@@ -35,7 +36,9 @@
 #    পোস্টার; cast-এ শুধু নায়কের নাম; সঠিক genre (অনুমান নয়, না জানলে
 #    ফাঁকা); শুধু বাংলাদেশ থেকে চলবে এমন কনটেন্ট; Dohon / Kistimaat /
 #    Mehmed / Meray Paas Tum Ho কখনো নয়; পাইরেসি/আনঅফিসিয়াল কখনো নয়।
-#    / Official uploader only; 720p+; embeddable + oEmbed 200; movies
+#    / Official uploader only; 720p+ (1080p preferred); GOOD MOVIES ONLY —
+#    a verifiable IMDb rating below 6.5 rejects the movie (v284);
+#    embeddable + oEmbed 200; movies
 #    2010+ (Warner Bros. 2007-2008 exception only when the studio
 #    verifies); natoks 2020+; 85% runtime guard (songs-only cut OK,
 #    scene cuts fail); A-rated -> aRated:true on Home; dedupe by
@@ -106,7 +109,8 @@ default), full natoks (--kind natok), or full series episodes
 (--kind series) to data/feed.json. No Muse tokens are used.
 
 - Official channels only. Never aggregators / re-uploads.
-- Movies: full movies only, 720p+, year >= 2010 (original film year, not
+- Movies: full GOOD movies only, 720p+ (1080p preferred), verifiable
+  IMDb rating >= 6.5 (below = reject, v284), year >= 2010 (original film year, not
   upload date).
 - Natoks: full natoks only, 720p+, upload year >= 2020, at least 15 min
   (full natoks run ~20-60+ min; anything shorter is a clip). No serial
@@ -2328,6 +2332,33 @@ def _quality_block(meta):
     return None
 
 
+# v284 owner rule 2026-12-13 23:23: "আর ভালো কোয়ালিটির এবং ভালো
+# মুভি ছাড়া এড কইরো না" — only good quality AND good movies.
+# Quality: verified 720p+ (1080p preferred; unknown quality rejects,
+# never assumed). Good movie: a VERIFIABLE IMDb rating below 6.5
+# rejects the movie outright (dubbed/A-rated included — no exception
+# was given). Unknown rating is never guessed or faked: the title
+# must still pass every other gate (official studio, full movie,
+# year, poster, BD-playable) and the rating is stamped when known.
+GOOD_MOVIE_MIN_RATING = 6.5
+
+
+def _good_movie_block(meta, rating=None):
+    """Good-quality + good-movie gate for NEW movies (v284)."""
+    q = _quality_block(meta)
+    if q:
+        return q
+    if rating is not None:
+        try:
+            r = float(rating)
+        except (TypeError, ValueError):
+            r = None
+        if r is not None and r < GOOD_MOVIE_MIN_RATING:
+            return (f"not a good movie: IMDb rating {r} < "
+                    f"{GOOD_MOVIE_MIN_RATING} (owner rule v284)")
+    return None
+
+
 # ---------------------------------------------------------------- main hunt
 def load_feed(root):
     path = os.path.join(root, FEED_PATH)
@@ -2535,14 +2566,25 @@ def verify_and_build(vid, title, ch, meta, existing_ids, existing_titles,
         # Stamp the lead hero's name when it verifies (same title+year
         # gates as cast-fill). Best-effort: a lookup failure or no
         # verified name never blocks the add — cast-fill retries later.
+        # v284: the same lookup also fetches the verifiable IMDb
+        # rating for the good-movie gate below.
+        rating = None
         try:
-            r = _enrich_lookup(entry)
+            r = _enrich_lookup(entry, want_rating=True)
+            rating = r.get("rating")
             if r["cast"]:
                 entry["cast"] = [r["cast"][0]]
                 log(f"  [cast] {name}: hero {r['cast'][0]} "
                     f"via {r['source']}")
         except Exception as e:  # noqa: BLE001
             log(f"  [cast] hero lookup failed for {name}: {e}")
+        _g = _good_movie_block(meta, rating)
+        if _g:
+            return None, _g
+        if rating is not None:
+            entry["rating"] = rating
+            log(f"  [good-movie] {name}: IMDb {rating} >= "
+                f"{GOOD_MOVIE_MIN_RATING} OK")
     return entry, f"OK (year {year} via {year_src})"
 
 
@@ -4627,7 +4669,7 @@ def _enrich_imdb(entry):
             continue
         matches.append(c)
     if not matches:
-        return {"cast": None, "genre": None, "url": None,
+        return {"cast": None, "genre": None, "url": None, "rating": None,
                 "note": "no IMDb suggestion passing title+year gates"}
     c = matches[0]
     tt = c.get("id")
@@ -4649,13 +4691,20 @@ def _enrich_imdb(entry):
                 mc = meta.get("country") or ""
                 if "bangladesh" not in mc.lower():
                     return {"cast": None, "genre": None, "url": url,
+                            "rating": None,
                             "note": "IMDb/Cinemeta country mismatch "
                                     f"({mc!r})"}
             cast = list(meta["cast"])[:6] if meta.get("cast") else None
+            _rating = None
+            try:
+                _rating = float(meta.get("imdbRating"))
+            except (TypeError, ValueError):
+                _rating = None
             return {"cast": cast, "genre": _map_genre(meta.get("genre")),
-                    "url": url, "note": "imdb+cinemeta"}
+                    "url": url, "rating": _rating,
+                    "note": "imdb+cinemeta"}
     if _is_bengali_original(entry) and entry.get("language") == "বাংলা":
-        return {"cast": None, "genre": None, "url": url,
+        return {"cast": None, "genre": None, "url": url, "rating": None,
                 "note": "IMDb match but no Cinemeta country to verify "
                         "Bangladeshi identity"}
     stars = c.get("s")
@@ -4669,12 +4718,12 @@ def _enrich_imdb(entry):
                  and not re.search(r"\b(19|20)\d{2}\b", s)]
         if names:
             return {"cast": names[:6], "genre": None, "url": url,
-                    "note": "imdb suggestion stars"}
-    return {"cast": None, "genre": None, "url": url,
+                    "rating": None, "note": "imdb suggestion stars"}
+    return {"cast": None, "genre": None, "url": url, "rating": None,
             "note": "IMDb match but no cast available"}
 
 
-def _enrich_lookup(entry):
+def _enrich_lookup(entry, want_rating=False):
     """Verified cast/genre for one movie: Wikipedia first, IMDb
     second. A source that verifies identity but lacks one field still
     supplies the other; the second source fills whatever is missing."""
@@ -4683,12 +4732,14 @@ def _enrich_lookup(entry):
         # No trustworthy year = identity cannot be verified (a
         # same-name film from another year would pass the title gate).
         return {"cast": None, "genre": None, "source": "none",
-                "url": None}
+                "url": None, "rating": None}
     w = _enrich_wiki(entry)
     cast, genre = w["cast"], w["genre"]
     source, url = "wikipedia", w["url"]
-    if not cast or not genre:
+    rating = None
+    if not cast or not genre or want_rating:
         i = _enrich_imdb(entry)
+        rating = i.get("rating")
         if not cast and i["cast"]:
             cast, source, url = i["cast"], "imdb", i["url"]
         if not genre and i["genre"]:
@@ -4707,7 +4758,8 @@ def _enrich_lookup(entry):
         cast = [n for n in cast if not role_junk.match(n.strip())]
         if not cast:
             cast = None
-    return {"cast": cast, "genre": genre, "source": source, "url": url}
+    return {"cast": cast, "genre": genre, "source": source, "url": url,
+            "rating": rating}
 
 
 def _run_enrich(args, field):
@@ -7030,6 +7082,8 @@ FRESH_CODE_MARKERS = {
     "css/app.css": ("mgShimmer", "mg-sub-safe", "::cue"),
     "player.html": ("og:title", "canonical", "মুভিঘর"),
     "robots.txt": ("Sitemap:",),
+    "scripts/free_ai_hunt.py": ("GOOD_MOVIE_MIN_RATING",
+                                "_good_movie_block"),  # v284 good-movie gate
 }
 
 def _age_hours(iso, now):
