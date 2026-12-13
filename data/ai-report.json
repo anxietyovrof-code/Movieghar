@@ -1,18 +1,18 @@
 {
  "addedLast7Days": {
   "movie": 1187,
-  "natok": 1782,
+  "natok": 1783,
   "series": 331
  },
- "addedLast7DaysTotal": 3300,
+ "addedLast7DaysTotal": 3301,
  "bugScan": {
-  "checkedAt": "2026-12-13T20:26:38.046751+00:00",
-  "entries": 4091,
+  "checkedAt": "2026-12-13T20:58:56.868948+00:00",
+  "entries": 4092,
   "counts": {
    "missing poster": 0,
    "missing year": 69,
-   "missing genre": 68,
-   "missing cast": 675,
+   "missing genre": 69,
+   "missing cast": 687,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
@@ -22,7 +22,7 @@
    "swVersion": "v294",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 23,
+   "singleEpisodeSeries": 29,
    "singleEpisodeSample": [
     "BnG — Season 2 (বিএনজি সিজন ২)",
     "Takar Kache Bikri (টাকার কাছে বিক্রি)",
@@ -32,15 +32,15 @@
     "Faad",
     "Twin Returns (Adol Bodol)",
     "Case 45",
-    "The Silence",
-    "Infinity"
+    "Agochora",
+    "August 14"
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 402,
-    "episodes": 20083,
-    "singleEpisodeSeries": 23,
-    "gappedSeries": 73,
+    "episodes": 19988,
+    "singleEpisodeSeries": 29,
+    "gappedSeries": 72,
     "reminderQueue": [
      {
       "name": "BnG — Season 2 (বিএনজি সিজন ২)",
@@ -73,6 +73,48 @@
       ]
      },
      {
+      "name": "Porer Meye",
+      "providerName": "NTV Natok (Official)",
+      "episodes": 1,
+      "maxEpisode": 5,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-14",
+      "reasons": [
+       "single-episode",
+       "totalEpisodes>present",
+       "recently active (running?)"
+      ]
+     },
+     {
+      "name": "9 April",
+      "providerName": "Binge (Official)",
+      "episodes": 1,
+      "maxEpisode": 0,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-12",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Agochora",
+      "providerName": "Binge (Official)",
+      "episodes": 1,
+      "maxEpisode": 0,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-12",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
       "name": "Aik Aur Pakeezah - Eng Sub - Digitally Presented by Happilac Paints - 14th January 2026",
       "providerName": "HAR PAL GEO (Official)",
       "episodes": 1,
@@ -87,13 +129,27 @@
       ]
      },
      {
-      "name": "Anime Times Friends circle - - Sejal Gupta MP anime club",
-      "providerName": "Anime Times India (Official)",
+      "name": "Ararat",
+      "providerName": "Binge (Official)",
       "episodes": 1,
-      "maxEpisode": 1,
+      "maxEpisode": 0,
       "missingCount": 0,
       "missingSample": [],
-      "lastAdded": "2026-12-14",
+      "lastAdded": "2026-12-12",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "August 14",
+      "providerName": "Binge (Official)",
+      "episodes": 1,
+      "maxEpisode": 0,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-12",
       "reasons": [
        "single-episode",
        "recently active (running?)",
@@ -157,6 +213,20 @@
       ]
      },
      {
+      "name": "Doctor Bahu",
+      "providerName": "ARY Digital HD (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-13",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
       "name": "Faad",
       "providerName": "Binge (Official)",
       "episodes": 1,
@@ -208,34 +278,6 @@
       "lastAdded": "2026-12-10",
       "reasons": [
        "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "Sukhi Mirganj (সুখী মিরগঞ্জ)",
-      "providerName": "Channel Nine BD (Official)",
-      "episodes": 26,
-      "maxEpisode": 48,
-      "missingCount": 22,
-      "missingSample": [
-       18,
-       19,
-       20,
-       21,
-       22,
-       23,
-       24,
-       25,
-       26,
-       27,
-       28,
-       29
-      ],
-      "lastAdded": "2026-12-14",
-      "reasons": [
-       "22 missing episode(s)",
-       "totalEpisodes>present",
        "recently active (running?)",
        "new series"
       ]
@@ -469,93 +511,17 @@
        "single-episode",
        "recently active (running?)"
       ]
-     },
-     {
-      "name": "Rumi",
-      "providerName": "tabii watch (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-13",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)"
-      ]
-     },
-     {
-      "name": "Wistoria: Wand and Sword (Hindi Dubbed)",
-      "providerName": "Crunchyroll India (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-12",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)"
-      ]
-     },
-     {
-      "name": "Khairuddin Barbaros: Sultani Farman (খায়রুদ্দিন বারবারোস: সুলতানি ফরমান)",
-      "providerName": "tabii Urdu (Official)",
-      "episodes": 7,
-      "maxEpisode": 20,
-      "missingCount": 6,
-      "missingSample": [
-       3,
-       6,
-       9,
-       12,
-       15,
-       18
-      ],
-      "lastAdded": "2026-12-09",
-      "reasons": [
-       "6 missing episode(s)",
-       "totalEpisodes>present",
-       "recently active (running?)"
-      ]
-     },
-     {
-      "name": "Ghulam Rasool Cartoon Series",
-      "providerName": "Kids Land (Official)",
-      "episodes": 21,
-      "maxEpisode": 206,
-      "missingCount": 205,
-      "missingSample": [
-       1,
-       2,
-       3,
-       4,
-       5,
-       6,
-       7,
-       8,
-       9,
-       10,
-       11,
-       12
-      ],
-      "lastAdded": "2026-12-13",
-      "reasons": [
-       "205 missing episode(s)",
-       "recently active (running?)",
-       "new series"
-      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 20083,
+   "totalEpisodes": 19988,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
    "blankIndustry": 66,
    "totalEpisodesUndercount": 0,
-   "junkNameEntries": [
-    "Anime Times Friends circle - - Sejal Gupta MP anime club"
-   ],
+   "junkNameEntries": [],
    "freshness": {
     "rule": "কোড/ডেটা পুরনো হলেই দ্রুত আপডেট; সবকিছু সবসময় নতুন রাখতে হবে (guide rules 11-13)",
     "bugs": [],
@@ -564,11 +530,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v294",
     "statusAgeHours": 0.0,
-    "statusTitles": 4091,
+    "statusTitles": 4092,
     "appVersion": "v294",
     "manifestVersion": "v294",
     "sitemapLastmod": "2026-12-14",
-    "backupAgeHours": 6.1,
+    "backupAgeHours": 6.6,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-14",
     "daysSinceNewest": 0,
@@ -576,37 +542,32 @@
    },
    "oembedSampleDead": []
   },
-  "bugs": [
-   "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club"
-  ],
+  "bugs": [],
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
-   "23 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 23 single-episode + 73 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "29 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 29 single-episode + 72 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
    "rule": "অনবরত বাগ ফিক্স: প্রতি ঘণ্টায় স্ক্যান→নিরাপদ ফিক্স→আবার স্ক্যান, বলতে হবে না; কোড/প্লেয়ার বাগ জোরে রিপোর্টে থাকবে যতক্ষণ না ঠিক হয় (v286)",
-   "rounds": 2,
+   "rounds": 1,
    "fixed": [
-    "az-maintain: status/sitemap/version refreshed",
     "az-maintain: status/sitemap/version refreshed"
    ],
-   "fixedCount": 2,
-   "remainingBugs": [
-    "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club"
-   ],
-   "converged": false
+   "fixedCount": 1,
+   "remainingBugs": [],
+   "converged": true
   }
  },
  "byKind": {
   "movie": 1831,
-  "natok": 1858,
+  "natok": 1859,
   "series": 402
  },
  "complaints": {
-  "checkedAt": "2026-12-13T20:26:31.666621+00:00",
+  "checkedAt": "2026-12-13T20:58:52.226509+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -682,22 +643,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 6.1,
+   "ageHours": 6.6,
    "entries": 4078,
    "present": true
   },
   "checkedDate": "2026-12-14",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4091,
+  "feedEntries": 4092,
   "hosts": [
    {
-    "feedEntries": 4079,
+    "feedEntries": 4091,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4079,
+    "feedEntries": 4091,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -791,8 +752,8 @@
  ],
  "mergeProposalsDate": "2026-12-14",
  "moviesTotal": 1831,
- "moviesWithCast": 1156,
- "moviesWithGenre": 1764,
+ "moviesWithCast": 1144,
+ "moviesWithGenre": 1763,
  "newestTitles": [
   {
    "addedDate": "2026-12-14",
@@ -841,6 +802,11 @@
   },
   {
    "addedDate": "2026-12-14",
+   "kind": "series",
+   "name": "Taqdeer"
+  },
+  {
+   "addedDate": "2026-12-14",
    "kind": "natok",
    "name": "Stuck in a Jam"
   },
@@ -861,6 +827,11 @@
   },
   {
    "addedDate": "2026-12-14",
+   "kind": "series",
+   "name": "Porer Meye"
+  },
+  {
+   "addedDate": "2026-12-14",
    "kind": "natok",
    "name": "Obujh Pakhi"
   },
@@ -871,8 +842,8 @@
   },
   {
    "addedDate": "2026-12-14",
-   "kind": "movie",
-   "name": "Non-Stop"
+   "kind": "natok",
+   "name": "Mon Duniya"
   },
   {
    "addedDate": "2026-12-14",
@@ -883,16 +854,6 @@
    "addedDate": "2026-12-14",
    "kind": "natok",
    "name": "Ektai Tumi"
-  },
-  {
-   "addedDate": "2026-12-14",
-   "kind": "natok",
-   "name": "Ekbar Bolo Bhalobashi"
-  },
-  {
-   "addedDate": "2026-12-14",
-   "kind": "natok",
-   "name": "Durer Manush"
   }
  ],
  "selfDiagnosis": {
@@ -905,6 +866,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4091,
+ "totalTitles": 4092,
  "windowDays": 7
 }
