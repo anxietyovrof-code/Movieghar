@@ -393,3 +393,27 @@ update it fast — tell the AI everything.)
   October 7.6, Kota Factory S1 9.0 (৫ পর্ব), Aspirants S1 9.2
   (৫ পর্ব), Bang Baaja Baaraat 7.9 (৫ পর্ব) — সব অফিসিয়াল,
   সাবটাইটেল ট্র্যাক যাচাই করা।
+
+## v288 YouTube/Archive ছাড়া অন্য বৈধ ফ্রি সোর্স (মালিক 2026-12-13 23:41)
+- "ইউটিউব ব্যাতিত আর আর্কাইউভ ব্যাতিত অন্য কোন সোর্স থাকলে
+  সেগুলো ও এড করে আনো" — YouTube + Internet Archive-এর বাইরে
+  বৈধ ফ্রি সোর্স থেকেও আনবে, তবে শুধু যাচাই করা লাইসেন্স/
+  অফিসিয়াল সোর্স: Wikimedia Commons (CC-BY/CC0 ওপেন মুভি,
+  `upload.wikimedia.org` transcoded 1080p VP9 WebM + 1280px
+  poster), Blender Studio ওপেন মুভি (CC-BY), NASA Image
+  Library (`images-assets.nasa.gov`, public domain ডকুমেন্টারি)।
+- নিয়ম আগের সবই: 2010+, 720p+ (1080p পছন্দ), ফুল টাইটেল,
+  BD-playable, ভালো মুভি (যাচাইযোগ্য IMDb <6.5 হলে বাতিল),
+  poster HEAD-200 যাচাই, duplicate নয়। Entry-তে `youtubeId:""`,
+  `videoUrl` সরাসরি ফাইল, providerName-এ সোর্স+লাইসেন্স স্পষ্ট।
+- প্লেয়ার allowlist-এ শুধু এই হোস্ট: `upload.wikimedia.org`,
+  `*.wikimedia.org`, `images-assets.nasa.gov`, `*.nasa.gov`,
+  `*.blender.org` — অজানা হোস্টের সরাসরি ফাইল কখনো নয়।
+- নিষেধ: Tubi/Pluto/Plex/MX Player-জাতীয় geo-blocked বা
+  embed-বন্ধ সার্ভিস, Vimeo/Dailymotion-এর অননুমোদিত আপলোড,
+  iptv/restream — অফিসিয়াল+BD-playable প্রমাণ ছাড়া নয়।
+- v288 প্রমাণ: Sintel (2010), Tears of Steel (2012), Cosmos
+  Laundromat (2015), Spring (2019), Coffee Run (2020), Sprite
+  Fright (2021), Charge (2022), Wing It! (2023) — সব Blender
+  Studio CC-BY, Wikimedia Commons 1080p, ভিডিও+পোস্টার যাচাই করা।
+  Marker `upload.wikimedia.org` / `LEGAL_FREE_SOURCES` হারালে বাগ।

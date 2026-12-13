@@ -7096,6 +7096,14 @@ FRESH_FEED_WARN_DAYS = 2    # no new title in 2 days = hunt drying up
 # v279 recurring recheck: screenshot points 1-30 + video 73 points.
 # Every hourly bug-scan re-verifies these markers; a missing one is a
 # loud bug (proposal only, code edits need Muse/Ovro review).
+# v288: legal free sources beyond YouTube/Archive (owner 2026-12-13).
+# Only verified-license/official direct files: Wikimedia Commons
+# (CC-BY/CC0, upload.wikimedia.org 1080p VP9), Blender Studio open
+# movies (CC-BY), NASA Image Library (public domain). Geo-blocked /
+# embed-closed services (Tubi/Pluto/Plex/MX) and unauthorized
+# Vimeo/Dailymotion uploads are never sources. Guide v288.
+LEGAL_FREE_SOURCES = ("upload.wikimedia.org", "images-assets.nasa.gov",
+                      "download.blender.org")
 FRESH_CODE_MARKERS = {
     "index.html": ("Install app", "google-site-verification", "hreflang",
                    "rel=\"canonical\"", "og:title", 'lang="bn"'),
@@ -7105,14 +7113,14 @@ FRESH_CODE_MARKERS = {
                   "mgFeedback", "mgRate", "BOOST_LEVELS",
                   "boostSafeSource", "isPakistaniDrama", "cc_load_policy",
                   "ytEnableSubtitles", "ytSubAutoFrame", "mgSubCurrentId", "mg-sub-safe", "line:84%",  # v287 any-language Bengali sub auto
-                  "translationLanguage", "loadModule"),  # v282 auto Bengali subs
+                  "translationLanguage", "loadModule", "upload.wikimedia.org"),  # v288 legal free sources
     "css/app.css": ("mgShimmer", "mg-sub-safe", "::cue"),
     "player.html": ("og:title", "canonical", "মুভিঘর"),
     "robots.txt": ("Sitemap:",),
     "scripts/free_ai_hunt.py": ("GOOD_MOVIE_MIN_RATING",
                                 "_good_movie_block",  # v284 good-movie gate
                                 "BUG_FIX_LOOP_MAX",
-                                "_bug_fix_once"),  # v286 continuous loop
+                                "_bug_fix_once", "LEGAL_FREE_SOURCES"),  # v286 loop + v288 sources
 }
 
 def _age_hours(iso, now):
