@@ -3119,6 +3119,11 @@ function ytSetQuality(q) {
   try {
     if (!P.ytPlayer || !P.ytFrame || $('#playerModal').hidden) return false;
     if (P.ytQuality === q) return true; // already requested
+    // v267: already PLAYING at the requested quality (YouTube auto often
+    // starts at 1080p on a good net) — a redundant setPlaybackQuality
+    // reloads the stream and the video visibly stops ~1s after starting,
+    // then resumes. Only call the setter when a real switch is needed.
+    try { if (q !== 'default' && P.ytPlayer.getPlaybackQuality && P.ytPlayer.getPlaybackQuality() === q) { P.ytQuality = q; return true; } } catch (e) {}
     if (q === 'default') { P.ytPlayer.setPlaybackQuality('default'); P.ytQuality = 'default'; return true; } // v208: Auto — YouTube picks; 'default' is not a level, so no levels check
     const levels = P.ytPlayer.getAvailableQualityLevels ? P.ytPlayer.getAvailableQualityLevels() : null;
     if (levels && levels.length && levels.indexOf(q) === -1) return false; // video offers no such level
@@ -3127,28 +3132,16 @@ function ytSetQuality(q) {
     return true;
   } catch (e) { return false; }
 }
-// v160 — pre-buffer on slow connections: when a VOD first starts, if
-// almost nothing is buffered yet the stream will stall seconds later.
-// Pause briefly (max 4s) until a small buffer is ready, then resume.
-// On a good network the loaded fraction is already above the bar at
-// confirmation, so this costs nothing — no delay at all. Live has no
-// finite buffer to wait for, so it is skipped there.
+// v160 pre-buffer REMOVED in v267 — see below.
 function ytPrebufferIfSlow() {
-  if (P.liveList) return;
-  try {
-    const pl = P.ytPlayer; if (!pl || !pl.getVideoLoadedFraction) return;
-    if ((pl.getVideoLoadedFraction() || 0) >= 0.08) return; // buffer already there — start at once
-    if (typeof pl.pauseVideo !== 'function' || typeof pl.playVideo !== 'function') return;
-    pl.pauseVideo();
-    const t0 = Date.now();
-    clearTimeout(P.ytPrebufTimer);
-    P.ytPrebufTimer = setTimeout(function checkBuf() {
-      if ($('#playerModal').hidden || !P.ytPlayer) { P.ytPrebufTimer = null; return; }
-      let lf = 0; try { lf = P.ytPlayer.getVideoLoadedFraction() || 0; } catch (e) {}
-      if (lf >= 0.08 || Date.now() - t0 >= 4000) { P.ytPrebufTimer = null; try { P.ytPlayer.playVideo(); } catch (e) {} return; }
-      P.ytPrebufTimer = setTimeout(checkBuf, 500);
-    }, 500);
-  } catch (e) { /* pre-buffer is best-effort — never block playback */ }
+  // v267: NEVER pause a video that has already started playing. The old
+  // v160 pre-buffer paused on the first PLAYING confirmation whenever
+  // under 8% was loaded — for a 2-hour movie 8% is ~10 minutes of video,
+  // so the bar was unreachable and nearly every start visibly played,
+  // stopped for a second or more, then resumed (user report 2026-12-13).
+  // YouTube buffers ahead on its own while playing; the stall watcher
+  // still steps down to 720p on a sustained bad network (never below).
+  clearTimeout(P.ytPrebufTimer); P.ytPrebufTimer = null;
 }
 function tryYtResumeSeek() {
   try {
@@ -3954,7 +3947,7 @@ function playYoutube(epItem) {
             // (seekTo is the fallback for the &start= URL param, e.g.
             // when a pre-roll ad runs first) and start the position
             // poller so a stall, error or close resumes, not restarts.
-            if (!P.liveList && mode === 'video') { tryYtResumeSeek(); startYtProgressTimer(); ytPrebufferIfSlow(); } // v160: hold briefly for buffer on slow nets
+            if (!P.liveList && mode === 'video') { tryYtResumeSeek(); startYtProgressTimer(); ytPrebufferIfSlow(); } // v267: no start-pause (see ytPrebufferIfSlow)
             startYtStallWatcher(fr, mode); // v126: keep watching after confirmation — a stall after a pre-roll ad used to spin for ever
             clearInterval(P.ytWatchdog); P.ytWatchdog = null; return;
           }
