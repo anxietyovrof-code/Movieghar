@@ -7118,3 +7118,105 @@ if ('serviceWorker' in navigator) {
   window.__mgLog('v272 loaded');
  }catch(e){}
 })();
+
+/* v273: remaining video-list items 67,68,73,49-51,55,58 — static/free
+   alternatives. Honest limits: no server, so auth = client PIN session
+   guard + auto-lock; rate-limit = per-device throttle; rollback = git
+   history + backup export + docs/ROLLBACK.md. Player untouched. */
+(function(){
+ try{
+  const $=id=>document.getElementById(id);
+  const ls=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+  const set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+  const log=a=>{try{window.__mgLog&&window.__mgLog(a)}catch(e){}};
+
+  /* 68: per-device rate limit — complaint max 1/60s and 5/day;
+     PIN unlock attempts get a growing delay. Stops accidental spam and
+     slows guessing on this device (server limit impossible on static). */
+  const cs=$('complaintSend');
+  if(cs)cs.addEventListener('click',e=>{
+    const now=Date.now(),day=new Date().toISOString().slice(0,10);
+    const r=ls('mgRate',{day,count:0,last:0}); if(r.day!==day){r.day=day;r.count=0}
+    if(now-r.last<60000||r.count>=5){e.stopImmediatePropagation();e.preventDefault();
+      const rep=$('complaintReply'); if(rep){rep.hidden=false;rep.textContent='⏳ একটু অপেক্ষা করুন — অল্প সময়ে অনেক বার পাঠানো হয়েছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।';}
+      log('rate-limit: complaint blocked'); return;}
+    r.last=now;r.count++;set('mgRate',r);
+    /* 55: keep a local feedback copy for the admin inbox */
+    const msg=($('complaintMsg')||{}).value||''; if(msg.trim()){
+      const fb=ls('mgFeedback',[]);fb.unshift({t:new Date().toISOString(),cat:($('complaintCat')||{}).value||'',msg:msg.slice(0,1000),done:false});
+      set('mgFeedback',fb.slice(0,50));}
+  },true);
+  const pu=$('pinUnlockBtn');
+  if(pu)pu.addEventListener('click',()=>{
+    const n=(ls('mgPinTry',0)||0)+1;set('mgPinTry',n);
+    if(n>3){pu.disabled=true;setTimeout(()=>{pu.disabled=false},Math.min(30000,2000*(n-3)));log('rate-limit: PIN delay '+n);}
+  },true);
+
+  /* 67: admin session guard — auto-lock after 5 min idle or when the
+     tab is hidden for 2 min; activity resets the timer. */
+  let idleT=null,hidT=null;
+  const lockNow=why=>{const p=$('adminPanel');if(p&&!p.hidden){const b=$('adminLockBtn');if(b)b.click();log('admin auto-lock: '+why);}};
+  const arm=()=>{clearTimeout(idleT);idleT=setTimeout(()=>lockNow('5min idle'),5*60000);};
+  ['click','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{const p=$('adminPanel');if(p&&!p.hidden)arm();},{passive:true}));
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){hidT=setTimeout(()=>lockNow('tab hidden'),2*60000);}
+    else clearTimeout(hidT);});
+
+  /* 49-51 bulk tools + 55 feedback inbox + 58 update history +
+     73 backup/rollback — injected into the existing admin panel. */
+  const build=()=>{
+    const panel=$('adminPanel'); if(!panel||$('mgBulkBox'))return;
+    const box=document.createElement('div');box.id='mgBulkBox';
+    box.style.cssText='margin-top:1rem;border-top:1px solid #444;padding-top:1rem';
+    box.innerHTML='<h3>🛠 Bulk / Feedback / Backup (v273)</h3>'
+      +'<p class="hint">Static সাইট: server auth/rate-limit নেই — PIN session auto-lock (৫ মিনিট), অভিযোগে rate-limit, rollback = git history + backup। গাইড: docs/ROLLBACK.md</p>'
+      +'<input id="mgBulkQ" placeholder="টাইটেল খুঁজুন (bulk বাছাই)" style="width:100%;margin:.4rem 0">'
+      +'<div id="mgBulkList" style="max-height:180px;overflow:auto"></div>'
+      +'<div style="display:flex;gap:.4rem;flex-wrap:wrap;margin:.5rem 0">'
+      +'<button class="btn" id="mgBulkExport" type="button">⬇ বাছাই export (JSON)</button>'
+      +'<button class="btn" id="mgBulkReport" type="button">🐞 বাছাই broken-report কপি</button>'
+      +'<button class="btn" id="mgBackupBtn" type="button">💾 Backup download</button></div>'
+      +'<textarea id="mgBulkImport" placeholder="Bulk import: JSON array পেস্ট করুন [{name,youtubeId,kind}] — যাচাই করে local titles-এ যোগ হবে" style="width:100%;min-height:60px"></textarea>'
+      +'<button class="btn" id="mgBulkImportBtn" type="button">Bulk import যাচাই+যোগ</button> <span id="mgBulkMsg" class="hint"></span>'
+      +'<h4>📩 Feedback inbox (এই ডিভাইস)</h4><div id="mgFbList"></div>'
+      +'<h4>🕘 Update history</h4><div id="mgHistList" class="hint">লোড হচ্ছে…</div>';
+    panel.append(box);
+    const lib=()=>((typeof S!=='undefined'&&S.library)||[]).filter(x=>x&&!x.adult);
+    const renderList=()=>{
+      const q=($('mgBulkQ').value||'').toLowerCase();
+      const items=lib().filter(x=>!q||(x.name||'').toLowerCase().includes(q)).slice(0,50);
+      $('mgBulkList').innerHTML=items.map((x,i)=>'<label style="display:block"><input type="checkbox" class="mgBulkChk" data-id="'+(x.youtubeId||'')+'" data-name="'+String(x.name||'').replace(/"/g,'&quot;')+'"> '+String(x.name||'').replace(/</g,'&lt;')+' <small>('+(x.kind||'')+')</small></label>').join('')||'<p class="hint">কিছু পাওয়া যায়নি</p>';
+    };
+    $('mgBulkQ').addEventListener('input',renderList);renderList();
+    const picked=()=>[...box.querySelectorAll('.mgBulkChk:checked')].map(c=>({name:c.dataset.name,youtubeId:c.dataset.id}));
+    const dl=(name,text)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);};
+    $('mgBulkExport').onclick=()=>{const p=picked();dl('movieghar-bulk.json',JSON.stringify(p,null,1));log('bulk export '+p.length);};
+    $('mgBulkReport').onclick=async()=>{const p=picked();const txt='Broken/check report:\n'+p.map(x=>'- '+x.name+' ('+x.youtubeId+')').join('\n');
+      try{await navigator.clipboard.writeText(txt);$('mgBulkMsg').textContent='✅ কপি হয়েছে ('+p.length+')';}catch(e){$('mgBulkMsg').textContent=txt;}};
+    $('mgBackupBtn').onclick=()=>{const data={t:new Date().toISOString(),version:'v273',settings:{}};
+      Object.keys(localStorage).filter(k=>/^(cg_|mg)/.test(k)&&!/pin|hash|secret/i.test(k)).forEach(k=>data.settings[k]=localStorage.getItem(k));
+      dl('movieghar-backup.json',JSON.stringify(data,null,1));log('backup downloaded');};
+    $('mgBulkImportBtn').onclick=()=>{
+      let arr;try{arr=JSON.parse($('mgBulkImport').value)}catch(e){$('mgBulkMsg').textContent='❌ JSON ঠিক নেই';return}
+      if(!Array.isArray(arr)){$('mgBulkMsg').textContent='❌ JSON array লাগবে';return}
+      const have=new Set(lib().map(x=>x.youtubeId));let ok=0,skip=0;const add=[];
+      arr.slice(0,200).forEach(x=>{if(x&&x.name&&/^[A-Za-z0-9_-]{11}$/.test(x.youtubeId||'')&&!have.has(x.youtubeId)){add.push({name:String(x.name).slice(0,200),youtubeId:x.youtubeId,kind:['movie','series','natok'].includes(x.kind)?x.kind:'movie'});ok++;}else skip++;});
+      const cur=ls('mgBulkImported',[]);set('mgBulkImported',cur.concat(add).slice(-500));
+      $('mgBulkMsg').textContent='✅ যাচাই পাস '+ok+', বাদ '+skip+' (local-এ সংরক্ষিত; সাইটে তুলতে feed-এ যোগ লাগবে)';
+      log('bulk import ok='+ok+' skip='+skip);};
+    const renderFb=()=>{const fb=ls('mgFeedback',[]);
+      $('mgFbList').innerHTML=fb.length?fb.map((f,i)=>'<p>'+(f.done?'✅':'🆕')+' '+String(f.msg).replace(/</g,'&lt;').slice(0,140)+' <button class="btn" data-fb="'+i+'" type="button">'+(f.done?'আবার খুলুন':'সমাধান হয়েছে')+'</button></p>').join(''):'<p class="hint">এই ডিভাইসে কোনো feedback নেই। আসল অভিযোগ email-এ যায়।</p>';
+      box.querySelectorAll('[data-fb]').forEach(b=>b.onclick=()=>{const fb2=ls('mgFeedback',[]);fb2[+b.dataset.fb].done=!fb2[+b.dataset.fb].done;set('mgFeedback',fb2);renderFb();});};
+    renderFb();
+    fetch('data/status.json',{cache:'no-store'}).then(r=>r.json()).then(s=>{
+      const logArr=ls('mgAdminLog',[]).slice(0,8);
+      $('mgHistList').innerHTML='Version '+(s.version||'')+' · '+(s.titles?s.titles.total+' titles':'')+' · checked '+(s.checkedAt||'')
+        +'<br>'+(s.recentFixes||[]).map(x=>'• '+String(x).replace(/</g,'&lt;')).join('<br>')
+        +'<br>'+logArr.map(x=>'• '+x.t.slice(0,16).replace('T',' ')+' '+String(x.a).replace(/</g,'&lt;')).join('<br>');
+    }).catch(()=>{$('mgHistList').textContent='status আনা যায়নি';});
+  };
+  const iv=setInterval(()=>{const p=$('adminPanel');if(p&&!p.hidden){build();arm();}},1000);
+  setTimeout(()=>clearInterval(iv),10*60000);
+  log('v273 guards loaded');
+ }catch(e){}
+})();

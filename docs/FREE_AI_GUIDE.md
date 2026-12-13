@@ -199,3 +199,14 @@ update it fast — tell the AI everything.)
 - Discovery section (Recently Added/Hidden Gems/Random/For You/Similar/Skeleton) ও subtitle prefs হারালে বাগ।
 - 18+ কখনো discovery/deep-link/share-এ আসবে না। দুই হোস্ট আলাদা টেস্ট, কোনো feature নষ্ট নয়।
 - Server-side auth/rate-limit/rollback static সাইটে নেই — client PIN+lockout, git history-ই rollback; ভুয়া দাবি নয়।
+
+## v273 বাকি পয়েন্টের static বিকল্প (67,68,73,49-51,55,58)
+- 67 auth: server নেই — client PIN (PBKDF2) + ৫মিন idle/২মিন hidden auto-lock
+  (`mgBulkBox`, adminLockBtn) হারালে বাগ; নিজে কোড বদলাবে না।
+- 68 rate-limit: per-device অভিযোগ ১/মিনিট ও দিনে ৫ (`mgRate`), PIN চেষ্টায়
+  delay — server limit বলে দাবি নয়।
+- 49-51 admin bulk: বাছাই export/broken-report, যাচাইসহ bulk import (local);
+  55 feedback inbox (`mgFeedback`, আসল অভিযোগ email-এ); 58 update history
+  (status.json + mgAdminLog) — marker হারালে রিপোর্টে বাগ।
+- 73 rollback: git history + `docs/ROLLBACK.md` + backup export; দুই হোস্ট
+  আলাদা, delete/merge/redirect নয়। Backup/feed-backup সতেজ রাখবে।
