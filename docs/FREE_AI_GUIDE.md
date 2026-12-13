@@ -327,3 +327,26 @@ update it fast — tell the AI everything.)
 - প্রতি ঘণ্টার bug-scan-এ marker যাচাই: `GOOD_MOVIE_MIN_RATING`,
   `_good_movie_block` হারালে বাগ। পুরনো টাইটেল সরানো হয়নি — নিয়ম
   শুধু নতুন যোগের জন্য।
+
+## v285 ইস্যু অডিট — এপিসোড হারানো + ট্যাগ/robots (মালিক 2026-12-13 23:24)
+- "অনেক ইস্যু আছে সাইটে সেইগুলা খুঁজে খুঁজে ফিক্স করেন লগে এআই কে
+  শিখান" — অডিটে ধরা পড়েছিল: stale snapshot পুশে ২,৪২৭ এপিসোড
+  (19,887→17,525) + ৩ মুভি (Housefull, Ek Aur Balwan, Jeena Hai
+  Toh Thok Daal) হারিয়ে গিয়েছিল, জাঙ্ক "Anime Times Friends
+  circle" ফিরে এসেছিল। সব ফিরিয়ে/সরিয়ে v285-এ ঠিক করা হয়েছে
+  (এখন 4,018 টাইটেল, 19,951 এপিসোড, 1-এপিসোড সিরিজ 23)।
+- EPISODE-REGRESSION GUARD (`_validate_feed_candidate`): entry
+  count ঠিক থাকলেও এপিসোড হারালে লেখা আটকে যাবে — মোট >20
+  এপিসোড কমলে বা এক সিরিজ থেকে >5 পর্ব কমলে FeedGuardError।
+  ছোট confirmed-dead পর্ব সরানো চলবে। Marker হারালে বাগ।
+- প্রতি ঘণ্টার bug-scan এখন গুনবে: totalEpisodes, posterIdMismatch,
+  industrySynonym (চীন→চীনা, তামিল→কলিউড, ইতালি→ইতালীয়),
+  blankLanguage/blankIndustry, totalEpisodesUndercount,
+  junkNameEntries (friends circle / tabiiWatchParty)। একটাও
+  থাকলে বাগ, চুপ নয়।
+- ট্যাগ নিয়ম: industry synonym কখনো নয়; language থেকে নিশ্চিত
+  industry (জাপানি/চীনা/কোরিয়ান/নেপালি) ফাঁকা থাকলে বসবে,
+  অনুমান নয়। totalEpisodes কখনো আসল পর্বসংখ্যার কম নয়।
+- robots.txt-এ দুই হোস্টেরই sitemap থাকবে (GitHub + Cloudflare)।
+- পুশের আগে সবসময় live feed-এর episode total মিলিয়ে দেখবে —
+  কমে গেলে পুশ নয়, আগে union-merge করে ফিরিয়ে আনবে।

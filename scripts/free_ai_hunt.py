@@ -2196,6 +2196,33 @@ def _validate_feed_candidate(feed, baseline):
         raise FeedGuardError(
             f"entry count would drop {len(baseline)} -> {len(feed)} "
             f"({drop} lost; guard allows at most {allowed_drop})")
+    # v285 EPISODE-REGRESSION GUARD (owner 2026-12-13 23:24, many
+    # issues): a stale snapshot once clobbered 2,427 restored
+    # episodes (19,887 -> 17,525) while the entry count barely
+    # moved, so the entry-drop guard above never fired. Episodes
+    # are content too: refuse a write that loses >20 episodes in
+    # total, or >5 episodes from any single series. Small
+    # confirmed-dead episode removals still pass.
+    def _ep_total(f):
+        return sum(len(e.get("episodes") or []) for e in f
+                   if isinstance(e, dict))
+    _ep_drop = _ep_total(baseline) - _ep_total(feed)
+    if _ep_drop > 20:
+        raise FeedGuardError(
+            f"episode count would drop {_ep_total(baseline)} -> "
+            f"{_ep_total(feed)} ({_ep_drop} episodes lost; guard "
+            "allows at most 20) — stale snapshot clobber refused")
+    _base_eps = {e.get("youtubeId"): len(e.get("episodes") or [])
+                 for e in baseline
+                 if isinstance(e, dict) and e.get("youtubeId")}
+    for e in feed:
+        _yid = e.get("youtubeId") if isinstance(e, dict) else None
+        if _yid in _base_eps:
+            _shrink = _base_eps[_yid] - len(e.get("episodes") or [])
+            if _shrink > 5:
+                raise FeedGuardError(
+                    f"series {e.get('name')!r} would lose {_shrink} "
+                    "episodes in one write — refused")
     base_counts = _feed_id_counts(baseline)
     for vid, count in _feed_id_counts(feed).items():
         if count > max(1, base_counts.get(vid, 0)):
@@ -7373,6 +7400,37 @@ def _bug_scan(feed, root):
                              "see docs/FREE_AI_GUIDE.md rule 1")
     except Exception:  # noqa: BLE001
         bugs.append("data/status.json missing/invalid")
+    # v285 issue audit counts (owner: find issues, fix, teach):
+    # episode total (regression visibility), poster/id mismatch,
+    # industry synonym/blank, totalEpisodes undercount, junk names.
+    counts["totalEpisodes"] = sum(
+        len(i.get("episodes") or []) for i in feed)
+    counts["posterIdMismatch"] = sum(
+        1 for i in feed if i.get("youtubeId")
+        and "ytimg" in (i.get("poster") or "")
+        and i["youtubeId"] not in i["poster"])
+    if counts["posterIdMismatch"]:
+        bugs.append(f"{counts['posterIdMismatch']} poster/ID mismatches")
+    counts["industrySynonym"] = sum(
+        1 for i in feed if i.get("industry") in ("চীন", "তামিল", "ইতালি"))
+    if counts["industrySynonym"]:
+        bugs.append(f"{counts['industrySynonym']} industry synonyms "
+                    "(চীন/তামিল/ইতালি) — normalise tags")
+    counts["blankLanguage"] = sum(1 for i in feed if not i.get("language"))
+    counts["blankIndustry"] = sum(1 for i in feed if not i.get("industry"))
+    counts["totalEpisodesUndercount"] = sum(
+        1 for i in feed if isinstance(i.get("totalEpisodes"), int)
+        and i.get("episodes")
+        and i["totalEpisodes"] < len(i["episodes"]))
+    if counts["totalEpisodesUndercount"]:
+        bugs.append(f"{counts['totalEpisodesUndercount']} series "
+                    "totalEpisodes undercounts actual episodes")
+    _junk_names = [i.get("name", "?") for i in feed
+                   if "friends circle" in (i.get("name") or "").lower()
+                   or "tabiiwatchparty" in (i.get("name") or "").lower()]
+    counts["junkNameEntries"] = _junk_names
+    if _junk_names:
+        bugs.append(f"junk-name entries: {', '.join(_junk_names[:5])}")
     # Freshness guard (guide rules 11-13): stale derived files are
     # auto-refreshed by az-maintain later this same run; stale code
     # markers become loud bugs/proposals, never silent.
