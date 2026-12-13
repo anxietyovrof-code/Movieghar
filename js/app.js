@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v251';
+const APP_VERSION = 'v275';
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -7194,7 +7194,7 @@ if ('serviceWorker' in navigator) {
     $('mgBulkDelete').onclick=()=>{const p=picked();if(!p.length)return;const hid=new Set(JSON.parse(localStorage.getItem('mgHiddenTitles')||'[]'));p.forEach(x=>hid.add(x.youtubeId||x.name));localStorage.setItem('mgHiddenTitles',JSON.stringify([...hid]));dl('movieghar-delete-list.json',JSON.stringify(p,null,1));log('bulk delete/hide '+p.length);$('mgBulkMsg').textContent='✅ '+p.length+'টা এই ডিভাইসে hide + delete-list ডাউনলোড হয়েছে';};
     $('mgBulkReport').onclick=async()=>{const p=picked();const txt='Broken/check report:\n'+p.map(x=>'- '+x.name+' ('+x.youtubeId+')').join('\n');
       try{await navigator.clipboard.writeText(txt);$('mgBulkMsg').textContent='✅ কপি হয়েছে ('+p.length+')';}catch(e){$('mgBulkMsg').textContent=txt;}};
-    $('mgBackupBtn').onclick=()=>{const data={t:new Date().toISOString(),version:'v273',settings:{}};
+    $('mgBackupBtn').onclick=()=>{const data={t:new Date().toISOString(),version:APP_VERSION,settings:{}};
       Object.keys(localStorage).filter(k=>/^(cg_|mg)/.test(k)&&!/pin|hash|secret/i.test(k)).forEach(k=>data.settings[k]=localStorage.getItem(k));
       dl('movieghar-backup.json',JSON.stringify(data,null,1));log('backup downloaded');};
     $('mgBulkImportBtn').onclick=()=>{

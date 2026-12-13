@@ -1,10 +1,10 @@
 {
- "checkedAt": "2026-12-13T22:40:48.930418+06:00",
+ "checkedAt": "2026-12-13T22:43:03.632968+06:00",
  "liveChannels": 100,
  "recentFixes": [
-  "প্রাইভেসি নোটিশ, ফিড অপ্টিমাইজ ও অ্যাডমিন সিকিউরিটি (v268)",
-  "প্লেয়ারে ভিডিও থেমে-থেমে চলার সমস্যা ঠিক করা হয়েছে (v267)",
-  "Install app অপশন ফোনে সহজে খুঁজে পাওয়া যাবে (v266)"
+  "সব ভার্শন এক করা হয়েছে — sw/status/app/manifest (v275)",
+  "মুভিঘর নাম, hreflang ও bulk delete/hide (v274)",
+  "Admin auto-lock, rate-limit, bulk/feedback/backup (v273)"
  ],
  "titles": {
   "total": 4011,
@@ -12,5 +12,5 @@
   "series": 391,
   "natoks": 1827
  },
- "version": "v268"
+ "version": "v275"
 }

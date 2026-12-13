@@ -7075,6 +7075,24 @@ def _freshness_audit(root, feed, now=None):
         if tot is not None and abs(int(tot) - len(feed)) > 30:
             out["bugs"].append(f"stale: status titles {tot} != feed {len(feed)}")
             out["autoFixable"].append("data/status.json")
+    # ALL versions must match sw: status (above), APP_VERSION, manifest
+    if out["swVersion"]:
+        _app = read("js/app.js") or ""
+        _m = re.search(r"APP_VERSION\s*=\s*'(v\d+)'", _app)
+        out["appVersion"] = _m.group(1) if _m else None
+        if out["appVersion"] != out["swVersion"]:
+            out["bugs"].append(
+                f"stale: APP_VERSION {out['appVersion']} != sw {out['swVersion']}")
+            out["autoFixable"].append("js/app.js APP_VERSION")
+        try:
+            _mf = json.loads(read("manifest.webmanifest") or "{}")
+        except ValueError:
+            _mf = {}
+        out["manifestVersion"] = _mf.get("version")
+        if out["manifestVersion"] != out["swVersion"]:
+            out["bugs"].append(
+                f"stale: manifest version {out['manifestVersion']} != sw {out['swVersion']}")
+            out["autoFixable"].append("manifest.webmanifest version")
     # sitemap lastmod must be today (Dhaka); az-maintain refreshes it
     sm = read("sitemap.xml")
     lastmods = re.findall(r"<lastmod>([^<]+)</lastmod>", sm or "")
@@ -7520,6 +7538,24 @@ def run_az_maintain(args):
         if not ver: ver=old.get("version") or ""  # never blank a known version
         old.update({"checkedAt":now.isoformat(),"version":ver,"titles":counts,"liveChannels":live})
         _atomic_write_text(sp,json.dumps(old,ensure_ascii=False,indent=1))
+        # version sync (v275): APP_VERSION + manifest version = sw version,
+        # derived strings only -- never other code/player changes.
+        if ver:
+            _ap=os.path.join(args.root,"js/app.js")
+            try:
+                _at=open(_ap,encoding="utf-8").read()
+                _at2=re.sub(r"(APP_VERSION\s*=\s*')v\d+(')",
+                            r"\g<1>"+ver+r"\g<2>",_at,count=1)
+                if _at2!=_at: _atomic_write_text(_ap,_at2)
+            except OSError: pass
+            _mp=os.path.join(args.root,"manifest.webmanifest")
+            try:
+                _mf=json.load(open(_mp,encoding="utf-8"))
+                if _mf.get("version")!=ver:
+                    _mf["version"]=ver
+                    _atomic_write_text(_mp,json.dumps(
+                        _mf,ensure_ascii=False,separators=(",",":")))
+            except Exception: pass
         sm=os.path.join(args.root,"sitemap.xml")
         if os.path.exists(sm):
             x=open(sm,encoding="utf-8").read()
