@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v275';
+const APP_VERSION = 'v276';
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -968,6 +968,26 @@ function visibleLibrary() {
      (S.adultItems, see feedAdultItems). */
   const _hid=new Set(JSON.parse(localStorage.getItem('mgHiddenTitles')||'[]'));return S.library.filter(it => providerEnabled(it.provider) && !it.adult && !_hid.has(it.youtubeId) && !_hid.has(it.name));
 }
+/* v276 (user 2026-12-13 22:46): dub purity — tapping Bengali/Hindi/Urdu
+   Dubbed must show ONLY that dub, nothing else. The grid already filtered
+   exactly, but Trending / Recently Added / Hidden Gems / For You /
+   Recently Viewed / Continue / Collections / Hero kept showing unfiltered
+   titles above/below it, so the page still looked full of other content.
+   Now ANY active search/filter hides every unfiltered section; only the
+   filtered grid remains. Discovery rows are Home-only. */
+const DUB_LANGS = ['বাংলা ডাবড', 'হিন্দি ডাবড', 'উর্দু ডাবড'];
+function anyFilterActive() { const f = S.filters; return !!(S.query || f.genre || f.lang || f.industry || f.year || f.provider); }
+function syncSectionVisibility() {
+  const filtering = anyFilterActive();
+  const show = (sel, on) => { const el = $(sel); if (el) el.style.display = on ? '' : 'none'; };
+  show('#trendingSec', !filtering && (S.tab === 'home' || S.tab === 'movies' || S.tab === 'series' || S.tab === 'cartoon'));
+  show('#continueSec', !filtering && S.tab === 'home');
+  show('#collectionsSec', !filtering && S.tab === 'home');
+  show('#statusStripSec', !filtering && S.tab === 'home');
+  for (const id of ['#recentSec', '#gemsSec', '#forYouSec', '#viewedSec']) show(id, !filtering && S.tab === 'home');
+  if (filtering) { const hero = $('#hero'); if (hero) hero.style.display = 'none'; clearInterval(S.heroTimer); }
+  else renderHero(); /* restore hero (Movies tab only) when filter clears */
+}
 function filteredItems() {
   let items = visibleLibrary();
   const q = norm(S.query);
@@ -1145,16 +1165,12 @@ function renderGrid() {
   empty.hidden = items.length > 0 || iaShown.length > 0;
   $('#loadMore').textContent = t('loadMore');
   $('#loadMore').style.display = items.length > S.gridShown ? '' : 'none';
-  $('#gridTitle').textContent = S.tab === 'watchlist' ? t('watchlist') : S.tab === 'history' ? t('history') : S.tab === 'movies' ? t('movies') : S.tab === 'series' ? t('series') : S.tab === 'natok' ? t('natok') : S.tab === 'cartoon' ? t('cartoon') : t('allTitles');
+  $('#gridTitle').textContent = (S.filters.lang && S.tab !== 'watchlist' && S.tab !== 'history') ? labelEn(S.filters.lang) + ' · ' + items.length : S.tab === 'watchlist' ? t('watchlist') : S.tab === 'history' ? t('history') : S.tab === 'movies' ? t('movies') : S.tab === 'series' ? t('series') : S.tab === 'natok' ? t('natok') : S.tab === 'cartoon' ? t('cartoon') : t('allTitles'); /* v276: dub/lang page is named, with its true count */
   // v148: while searching, hide the Home-only sections (Trending, Continue,
   // Collections) — they render unfiltered content, so during a search the
   // page looked like search did nothing. The filtered grid below is the
   // search result; clearing the query brings the sections back.
-  const searching = !!S.query;
-  $('#trendingSec').style.display = (!searching && (S.tab === 'home' || S.tab === 'movies' || S.tab === 'series' || S.tab === 'cartoon')) ? '' : 'none';
-  $('#continueSec').style.display = (!searching && S.tab === 'home') ? '' : 'none';
-  $('#collectionsSec').style.display = (!searching && S.tab === 'home') ? '' : 'none';
-  $('#statusStripSec').style.display = (!searching && S.tab === 'home') ? '' : 'none'; // v155
+  syncSectionVisibility(); /* v276: search OR any filter hides unfiltered sections (dub purity) */
   const gs = $('#gridShowAll'); if (gs) gs.style.display = ''; // v110: grid has a Show All pill
   const ch = $('#clearHistoryBtn'); if (ch) ch.style.display = (S.tab === 'history' && S.history.length) ? '' : 'none'; // v139: Clear History only on the History tab, only when history is non-empty
 }
@@ -1213,8 +1229,12 @@ const COLLECTIONS = [
      and Kolkata films. 'টলিউড' is Telugu, NOT Kolkata (all 149 titles are
      Telugu films dubbed into Hindi/Bengali), so it is NOT included. */
   { emoji: '🎬', key: 'industry', value: 'টালিগঞ্জ', name: 'Bengali', nameBn: 'বাংলা' },
-  { emoji: '🎥', key: 'lang', value: 'হিন্দি ডাবড' },
-  { emoji: '🎭', key: 'lang', value: 'বাংলা ডাবড' },
+  /* v276 (user): dub collections cover ALL kinds (movie+series+natok) of
+     that dub only, and Urdu Dubbed gets its own option (it had none;
+     29 of its 30 titles are series, so a Movies-only tile hid them). */
+  { emoji: '🎥', key: 'lang', value: 'হিন্দি ডাবড', kind: 'all' },
+  { emoji: '🎭', key: 'lang', value: 'বাংলা ডাবড', kind: 'all' },
+  { emoji: '🌙', key: 'lang', value: 'উর্দু ডাবড', kind: 'all' },
   /* v132 (user): Turkish Series — Turkish Bengali-dubbed series, industry
      'তুর্কি'. Opens the Series tab (kind 'series'), not Movies. The option
      hides itself until Turkish series exist in the feed (zero-count rule). */
@@ -1227,7 +1247,7 @@ function renderCollections() {
   let shown = 0;
   for (const c of COLLECTIONS) {
     const kind = c.kind || 'movie';
-    const n = lib.filter(it => it.kind === kind && (c.key === 'lang' ? it.language === c.value : it.industry === c.value)).length;
+    const n = lib.filter(it => (kind === 'all' || it.kind === kind) && (c.key === 'lang' ? it.language === c.value : it.industry === c.value)).length; /* v276 */
     if (!n) continue;
     shown++;
     const b = h('button', { type: 'button', class: 'collection' + (c.kind === 'series' ? ' collection-series' : '') }); /* v134: series collections get the full-width marquee tile */
@@ -1247,7 +1267,7 @@ function renderCollections() {
       for (const [sel, k] of [['#filterGenre', 'genre'], ['#filterLang', 'lang'], ['#filterIndustry', 'industry'], ['#filterYear', 'year'], ['#filterProvider', 'provider'], ['#filterSort', 'sort']]) {
         const el = $(sel); if (el) el.value = S.filters[k] || '';
       }
-      setTab(c.kind === 'series' ? 'series' : 'movies'); /* v132: series collections open the Series tab */
+      setTab(c.kind === 'series' ? 'series' : c.kind === 'all' ? 'home' : 'movies'); /* v132 series tab; v276 dub = all kinds on Home grid, sections hidden by filter */
     });
     list.append(b);
   }
@@ -1321,7 +1341,7 @@ function renderHero() {
   const items = heroItems();
   const hero = $('#hero');
   // v67 (hero rule, user 2026-12-06 13:07): the featured hero carousel shows ONLY on the Movies tab — never on Home or any other tab.
-  if (!items.length || !S.settings.hero || S.tab !== 'movies') { hero.style.display = 'none'; return; }
+  if (!items.length || !S.settings.hero || S.tab !== 'movies' || anyFilterActive()) { hero.style.display = 'none'; return; } /* v276: no unfiltered hero over a filtered grid */
   hero.style.display = '';
   const it = items[S.heroIdx % items.length];
   const img = $('#heroImg');
@@ -1344,7 +1364,7 @@ function renderHero() {
 }
 function restartHeroTimer() {
   clearInterval(S.heroTimer);
-  if (!S.settings.hero || S.tab !== 'movies' || document.hidden) return; // v67: carousel runs only on the Movies tab
+  if (!S.settings.hero || S.tab !== 'movies' || document.hidden || anyFilterActive()) return; // v67 Movies tab only; v276 not while filtering
   // v52: 12s (was 6s) and paused while the tab is hidden — the old timer
   // re-rendered the hero forever, even in a background tab.
   S.heroTimer = setInterval(() => { S.heroIdx++; renderHero(); }, 12000);
@@ -3284,6 +3304,7 @@ function renderDiscovery(){
       mgRow('forYouSec','forYouRow',lib.filter(x=>genres.has(x.genre)&&!seen.has(x.id)).slice(0,24));
     }
   }catch(e){}
+  syncSectionVisibility(); /* v276: discovery rows never leak over a filter/other tab */
 }
 function renderSimilar(item){
   const box=document.getElementById('detailSimilar');if(!box)return;box.textContent='';
@@ -3333,6 +3354,7 @@ function setTab(tab) {
   $('#continueSec').style.display = tab === 'home' ? '' : 'none';
   $('#collectionsSec').style.display = tab === 'home' ? '' : 'none'; // v110: Collections on Home only
   $('#statusStripSec').style.display = tab === 'home' ? '' : 'none'; // v155: status strip on Home only
+  syncSectionVisibility(); /* v276: discovery/trending/etc. follow tab+filter on every tab */
   renderHero(); restartHeroTimer(); // v67: hero only on the Movies tab
   if (tab === 'archive') {
     if (!S.iaItems.length) loadIaPage(1, '');

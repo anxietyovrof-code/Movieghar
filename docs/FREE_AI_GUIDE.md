@@ -219,3 +219,14 @@ update it fast — tell the AI everything.)
 
 ## v275 সব ভার্শন এক
 - sw.js CACHE, data/status.json version, js/app.js APP_VERSION, manifest.webmanifest version — চারটাই একই vNNN হতে হবে দুই হোস্টে। অমিল = বাগ; az-maintain APP_VERSION/status sync করবে; manifest অমিল অডিটে বাগ (commit allowlist-এ নেই, Muse sync করবে)।
+
+## v276 ডাব ফিল্টার বিশুদ্ধতা (মালিকের নিয়ম 2026-12-13 22:46)
+- বাংলা ডাব / হিন্দি ডাব / উর্দু ডাব অপশনে ট্যাপ দিলে শুধু ওই ডাবের
+  টাইটেলই থাকবে, বাদ বাকি নয় — movie+series+natok সব kind, কিন্তু
+  অন্য ভাষা/ডাব একটাও নয়।
+- ফিল্টার/সার্চ চালু থাকলে unfiltered সেকশন (Trending, Recently
+  Added, Hidden Gems, For You, Recently Viewed, Continue, Collections,
+  Hero) দেখানো যাবে না; `syncSectionVisibility` marker হারালে বাগ।
+- তিন ডাবেরই Collection অপশন থাকতে হবে (`উর্দু ডাবড`, kind 'all');
+  নতুন ডাব টাইটেল যোগের সময় language ঠিকঠাক `বাংলা ডাবড` /
+  `হিন্দি ডাবড` / `উর্দু ডাবড` লিখতে হবে, অন্য বানান নয়।

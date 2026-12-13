@@ -7014,7 +7014,8 @@ FRESH_FEED_WARN_DAYS = 2    # no new title in 2 days = hunt drying up
 # fast (proposal only -- the free AI never edits site code/player).
 FRESH_CODE_MARKERS = {
     "index.html": ("Install app",),
-    "js/app.js": ("Install app", "LIVE_CHANNELS", "SpeechRecognition"),
+    "js/app.js": ("Install app", "LIVE_CHANNELS", "SpeechRecognition",
+                  "syncSectionVisibility", "উর্দু ডাবড"),  # v276 dub purity
 }
 
 def _age_hours(iso, now):
@@ -7723,7 +7724,7 @@ def run_health_check(args):
         for _m in ("Home", "Movies", "Series", "Natok", "Live TV", "18+"):
             if _m not in _idx and _m not in _app:
                 problems.append(f"UI marker missing: {_m}")
-        for _m in ("LIVE_CHANNELS", "addedDate"):
+        for _m in ("LIVE_CHANNELS", "addedDate", "syncSectionVisibility"):  # v276 dub purity
             if _m not in _app:
                 problems.append(f"app.js marker missing: {_m}")
         _hls = sorted(set(re.findall(r"https://[^'\" ]+\.m3u8[^'\" ]*", _app)))[:8]
