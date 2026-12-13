@@ -291,7 +291,23 @@ SKIP_WORDS = [
     "all movies", "movie collection", "best movies", "superhit movies",
     "action movies", "comedy movies",
     "ট্রেলার", "টিজার", "গান", "ক্লিপ", "প্রোমো", "দৃশ্য", "শর্ট", "পর্ব",
+    # Hindi / Urdu / Bengali scene-clip titles (2026-12-13: Hindi
+    # scene clips were burning the metadata budget — a full movie
+    # is never titled just a scene). "मजेदार" alone is weak (see
+    # _WEAK_SKIP_WORDS): a stated full movie still passes.
+    "सीन", "कॉमेडी सीन", "एक्शन सीन", "फनी सीन", "मजेदार सीन",
+    "मजेदार", "दृश्य", "क्लिप", "ट्रेलर", "टीज़र", "प्रोमो",
+    "हाइलाइट", "गाना", "मज़ेदार",
+    "মজার দৃশ্য", "কমেডি দৃশ্য", "হাসির দৃশ্য", "অ্যাকশন দৃশ্য",
+    "গানের দৃশ্য", "ছোট ক্লিপ", "মজার ক্লিপ",
+    "منظر", "مزاحیہ منظر", "کلپ", "ٹریلر",
+    "best scene", "movie scene", "film scene", "deleted scene",
+    "funny clip", "comedy clip", "action clip", "viral scene",
 ]
+# Weak markers: skipped UNLESS the title plainly says full movie.
+_WEAK_SKIP_WORDS = ("मजेदार", "मज़ेदार")
+_FULL_MOVIE_MARKERS = ("full movie", "पूरी फिल्म", "पूरी मूवी",
+                       "সম্পূর্ণ সিনেমা", "সম্পূর্ণ ছবি", "full film")
 PART_RE = re.compile(r"\bpart\s*\d+\b", re.I)
 
 DUBBED_PATTERNS = [
@@ -599,6 +615,12 @@ SERIES_SKIP_WORDS = [
     "highlight", "special", "বিশেষ", "recap", "best moment",
     "recipe", "cooking", "রেসিপি", "রান্না",
     "ট্রেলার", "টিজার", "গান", "ক্লিপ", "প্রোমো", "দৃশ্য", "শর্ট",
+    "सीन", "कॉमेडी सीन", "एक्शन सीन", "फनी सीन", "मजेदार",
+    "दृश्य", "क्लिप", "ट्रेलर", "टीज़र", "प्रोमो", "हाइलाइट",
+    "মজার দৃশ্য", "কমেডি দৃশ্য", "হাসির দৃশ্য", "অ্যাকশন দৃশ্য",
+    "منظر", "کلپ", "ٹریلر",
+    "best scene", "movie scene", "deleted scene", "funny clip",
+    "comedy clip", "action clip", "viral scene",
 ]
 # Mehmed is never added in any form (user's choice, 2026-12-09).
 # Mehmed: user choice. Meray Paas Tum Ho: episodes unavailable /
@@ -723,29 +745,56 @@ def http_head_ok(url, timeout=15):
 
 # ---------------------------------------------------------------- YouTube
 def channel_recent_videos(ch, limit):
-    """Flat list of a channel's recent uploads. Returns list of dicts
-    {id, title} or None if the channel cannot be read at all."""
-    args = ["--quiet", "--no-warnings", "--flat-playlist",
-            "--playlist-end", str(limit),
-            "--print", "%(id)s\t%(title)s", ch["url"]]
-    rc, out, err = run_ytdlp(args)
+    """Flat list of a channel's recent uploads: [{id, title,
+    duration}] or None if unreadable. duration (seconds, 0=unknown)
+    lets the caller drop scene clips / shorts BEFORE any metadata
+    fetch. When limit >= 30 (the hunt default) one flat call reads
+    3x the limit and returns the newest `limit` PLUS a rotating
+    back-catalog slice of the next 2x (hour-seeded), so channels
+    whose recent uploads are all already in the feed (natok 0
+    candidates, 2026-12-13) still surface older unseen titles.
+    Newest are always included; rotation only picks the slice."""
+    fetch_end = limit * 3 if limit >= 30 else limit
+    fmt = "%(id)s\t%(duration)s\t%(title)s"
+    def _read(extra):
+        args = (["--quiet", "--no-warnings", "--flat-playlist",
+                 "--playlist-end", str(fetch_end)] + extra +
+                ["--print", fmt, ch["url"]])
+        return run_ytdlp(args)
+    rc, out, err = _read([])
     if rc != 0 or not out.strip():
         # Retry once with the Android player client (often bypasses blocks).
-        args2 = ["--quiet", "--no-warnings", "--flat-playlist",
-                 "--playlist-end", str(limit),
-                 "--extractor-args", "youtube:player_client=android",
-                 "--print", "%(id)s\t%(title)s", ch["url"]]
-        rc, out, err = run_ytdlp(args2)
+        rc, out, err = _read(["--extractor-args",
+                              "youtube:player_client=android"])
     if rc != 0 or not out.strip():
         log(f"  [warn] cannot read {ch['label']}: {(err or '').strip()[:160]}")
         return None
     videos = []
     for line in out.strip().splitlines():
-        if "\t" not in line:
+        parts = line.split("\t", 2)
+        if len(parts) < 3:
             continue
-        vid, title = line.split("\t", 1)
-        videos.append({"id": vid.strip(), "title": title.strip()})
-    return videos
+        vid, dur, title = (x.strip() for x in parts)
+        try:
+            dur = int(float(dur))
+        except (TypeError, ValueError):
+            dur = 0
+        videos.append({"id": vid, "title": title, "duration": dur})
+    if len(videos) <= limit:
+        return videos
+    head, rest = videos[:limit], videos[limit:]
+    now = datetime.now(timezone.utc) + timedelta(hours=6)
+    seed = now.toordinal() * 24 + now.hour
+    start = (seed % max(1, len(rest) // limit + 1)) * limit
+    back = rest[start:start + limit] or rest[:limit]
+    seen, merged = set(), []
+    for v in head + back:
+        if v["id"] not in seen:
+            seen.add(v["id"])
+            merged.append(v)
+    log(f"  recent {len(head)} + rotating back-catalog "
+        f"{len(merged) - len(head)} (offset {start})")
+    return merged
 
 
 # --- Resilient metadata fetch (2026-12-11, Run #21 diagnosis) ---
@@ -1004,9 +1053,18 @@ def _fallback_metadata(vid):
 # the run and falls back to yt-dlp rotation + embed/innertube.
 # Gates identical: sd rejects at the 720p gate like any SD video.
 _YT_API_CALLS = [0]
-_YT_API_CAP = 80  # units per mode process; ~5 metadata modes x 80
-# = 400/run worst case, 24 runs/day = 9,600 < 10,000 free quota/day.
+# 2026-12-13: metadata is BATCHED (videos.list/channels.list take
+# 50 IDs per 1-unit call, see prefetch_metadata), so a whole mode
+# costs tens of units, not one per candidate. Cap 200/mode is a
+# safety guard only; actual batched use is far below it, and the
+# daily 10,000-unit free quota stays safe at 24 runs/day.
 # search.list (100 units) is never used; search stays yt-dlp flat.
+_YT_API_CAP = 200
+# Reserve: in movie mode the channel phase may not spend the last
+# 60 units — they belong to the whole-YouTube search phase, which
+# used to starve after junk channel candidates burned the cap.
+_YT_API_SEARCH_RESERVE = 60
+_YT_API_IN_SEARCH = [False]
 _YT_API_DISABLED = [False]
 _YT_CHAN_CACHE = {}
 
@@ -1034,6 +1092,14 @@ def _yt_api_get(path, params):
         log(f"  [meta] youtube-api cap reached ({_YT_API_CAP}/run)")
         _YT_API_DISABLED[0] = True
         return None
+    if (not _YT_API_IN_SEARCH[0]
+            and _RUN_CONTEXT.get("mode") == "movie"
+            and _YT_API_CALLS[0] >= _YT_API_CAP - _YT_API_SEARCH_RESERVE):
+        # Channel phase budget spent; keep the reserve for search.
+        # Not a disable: search phase may still spend it.
+        log("  [meta] youtube-api channel-phase budget spent — "
+            "reserving the rest for the search phase")
+        return None
     _YT_API_CALLS[0] += 1
     time.sleep(0.2)  # courtesy spacing
     try:
@@ -1059,54 +1125,78 @@ def _yt_api_get(path, params):
     return data
 
 
+def _yt_api_followers_batch(channel_ids):
+    """Fill _YT_CHAN_CACHE for many channels: channels.list takes
+    50 IDs per 1-unit call (was 1 unit per channel)."""
+    todo = [c for c in dict.fromkeys(channel_ids)
+            if c and c not in _YT_CHAN_CACHE]
+    for i in range(0, len(todo), 50):
+        chunk = todo[i:i + 50]
+        data = _yt_api_get("channels", {
+            "part": "statistics", "id": ",".join(chunk),
+            "fields": "items(id,statistics/subscriberCount,"
+                      "statistics/hiddenSubscriberCount)"})
+        found = {}
+        for it in (data or {}).get("items") or []:
+            stats = it.get("statistics") or {}
+            followers = None
+            if not stats.get("hiddenSubscriberCount"):
+                try:
+                    followers = int(stats.get("subscriberCount"))
+                except (TypeError, ValueError):
+                    followers = None
+            found[it.get("id")] = followers
+        for cid in chunk:
+            _YT_CHAN_CACHE[cid] = found.get(cid)
+
+
 def _yt_api_followers(channel_id):
     if not channel_id:
         return None
-    if channel_id in _YT_CHAN_CACHE:
-        return _YT_CHAN_CACHE[channel_id]
-    followers = None
-    data = _yt_api_get("channels", {
-        "part": "statistics", "id": channel_id,
-        "fields": "items/statistics/subscriberCount,"
-                  "items/statistics/hiddenSubscriberCount"})
-    items = (data or {}).get("items") or []
-    if items:
-        stats = items[0].get("statistics") or {}
-        if not stats.get("hiddenSubscriberCount"):
-            try:
-                followers = int(stats.get("subscriberCount"))
-            except (TypeError, ValueError):
-                followers = None
-    _YT_CHAN_CACHE[channel_id] = followers
-    return followers
+    if channel_id not in _YT_CHAN_CACHE:
+        _yt_api_followers_batch([channel_id])
+    return _YT_CHAN_CACHE.get(channel_id)
 
 
-def _yt_api_metadata(vid):
-    """Meta dict via official API, 'DEAD' for private/deleted,
-    or None to fall back to yt-dlp/embed paths."""
-    if not _yt_api_key() or _YT_API_DISABLED[0]:
-        return None
-    data = _yt_api_get("videos", {
-        "part": "snippet,contentDetails,status", "id": vid,
-        "fields": "items(id,snippet(title,channelId,channelTitle,"
-                  "publishedAt,liveBroadcastContent,description),"
-                  "contentDetails(duration,definition,"
-                  "contentRating/ytRating),"
-                  "status(embeddable,privacyStatus))"})
-    if data is None:
-        return None
-    items = data.get("items") or []
-    if not items:
-        log(f"  [meta] {vid} source=youtube-api: not found "
-            f"(private/deleted)")
-        return "DEAD"
-    it = items[0]
+_YT_VIDEO_FIELDS = (
+    "items(id,snippet(title,channelId,channelTitle,"
+    "publishedAt,liveBroadcastContent,description),"
+    "contentDetails(duration,definition,contentRating/ytRating,"
+    "regionRestriction),"
+    "status(embeddable,privacyStatus))")
+
+
+def _bd_blocked(cd):
+    """BD-playability gate from regionRestriction: blocked list
+    containing BD, or an allowed list without BD, means viewers
+    in Bangladesh cannot watch it — never addable (owner rule)."""
+    rr = (cd or {}).get("regionRestriction") or {}
+    blocked = rr.get("blocked") or []
+    allowed = rr.get("allowed")
+    if "BD" in blocked:
+        return True
+    if allowed is not None and "BD" not in allowed:
+        return True
+    return False
+
+
+def _yt_api_meta_from_item(it, quiet=False):
+    """Meta dict from one videos.list item, 'DEAD' for
+    private/BD-blocked, or None to fall back. Followers are
+    filled from _YT_CHAN_CACHE (batch-prefetched by caller;
+    single lookup only when not cached)."""
+    vid = it.get("id")
     sn = it.get("snippet") or {}
     cd = it.get("contentDetails") or {}
     st = it.get("status") or {}
     if st.get("privacyStatus") not in (None, "public", "unlisted"):
         log(f"  [meta] {vid} source=youtube-api: "
             f"privacy={st.get('privacyStatus')}")
+        return "DEAD"
+    if _bd_blocked(cd):
+        log(f"  [meta] {vid} source=youtube-api: "
+            f"BD geo-blocked (regionRestriction) — rejected")
+        _META_LAST_ERROR[vid] = "BD geo-blocked (regionRestriction)"
         return "DEAD"
     duration = _iso8601_duration_s(cd.get("duration"))
     if not duration:
@@ -1117,15 +1207,17 @@ def _yt_api_metadata(vid):
     if not channel:
         return None
     rating = ((cd.get("contentRating") or {}).get("ytRating"))
+    cid = sn.get("channelId")
     meta = {
         "id": vid,
         "title": sn.get("title"),
         "duration": duration,
         "channel": channel,
         "uploader": channel,
-        "channel_id": sn.get("channelId"),
-        "channel_follower_count":
-            _yt_api_followers(sn.get("channelId")),
+        "channel_id": cid,
+        "channel_follower_count": (
+            _YT_CHAN_CACHE[cid] if cid in _YT_CHAN_CACHE
+            else _yt_api_followers(cid)),
         "playable_in_embed": st.get("embeddable") is not False,
         "is_live": sn.get("liveBroadcastContent") not in
                    (None, "none"),
@@ -1137,11 +1229,82 @@ def _yt_api_metadata(vid):
         "formats": [{"height": height}],
         "_meta_source": "youtube-api",
     }
-    log(f"  [meta] {vid} source=youtube-api "
-        f"definition={definition} duration={duration}s "
-        f"channel={channel!r} "
-        f"followers={meta['channel_follower_count']}")
+    if not quiet:
+        log(f"  [meta] {vid} source=youtube-api "
+            f"definition={definition} duration={duration}s "
+            f"channel={channel!r} "
+            f"followers={meta['channel_follower_count']}")
     return meta
+
+
+def prefetch_metadata(vids):
+    """Batch-fill _META_CACHE via videos.list (50 IDs = 1 quota
+    unit) + channels.list (50 IDs = 1 unit). 2026-12-13 fix:
+    one-by-one metadata burned the 80-unit cap on ~40 junk
+    candidates before the search phase ever ran; batched, a
+    whole channel/search page costs 1-2 units. Only IDs the
+    caller already cheap-filtered (dedupe/clip/duration) should
+    be passed. Missing IDs = private/deleted/BD-blocked: cached
+    as None with the reason, so no fallback is wasted on them.
+    No key / API disabled = no-op (per-video fallback unchanged)."""
+    if not _yt_api_key() or _YT_API_DISABLED[0] or requests is None:
+        return 0
+    todo = [v for v in dict.fromkeys(vids)
+            if v and v not in _META_CACHE]
+    if not todo:
+        return 0
+    items = {}
+    for i in range(0, len(todo), 50):
+        chunk = todo[i:i + 50]
+        data = _yt_api_get("videos", {
+            "part": "snippet,contentDetails,status",
+            "id": ",".join(chunk), "fields": _YT_VIDEO_FIELDS})
+        if data is None:
+            continue  # leave uncached: per-video fallback decides
+        for it in data.get("items") or []:
+            items[it.get("id")] = it
+        for vid in chunk:
+            if vid not in items:
+                _META_CACHE[vid] = None
+                _META_LAST_ERROR[vid] = \
+                    "youtube-api: private/deleted (batch)"
+    _yt_api_followers_batch(
+        [(it.get("snippet") or {}).get("channelId")
+         for it in items.values()])
+    done = 0
+    for vid, it in items.items():
+        meta = _yt_api_meta_from_item(it, quiet=True)
+        if meta == "DEAD":
+            _META_CACHE[vid] = None
+            _META_LAST_ERROR.setdefault(
+                vid, "youtube-api: private/deleted/BD-blocked")
+        elif meta:
+            _META_CACHE[vid] = meta
+            _META_LAST_ERROR.pop(vid, None)
+            done += 1
+        # meta None (no duration/channel): leave uncached so the
+        # yt-dlp/embed fallback can still decide.
+    log(f"  [meta] batch prefetch: {done}/{len(todo)} cached "
+        f"(api units used {_YT_API_CALLS[0]}/{_YT_API_CAP})")
+    return done
+
+
+def _yt_api_metadata(vid):
+    """Meta dict via official API, 'DEAD' for private/deleted,
+    or None to fall back to yt-dlp/embed paths."""
+    if not _yt_api_key() or _YT_API_DISABLED[0]:
+        return None
+    data = _yt_api_get("videos", {
+        "part": "snippet,contentDetails,status", "id": vid,
+        "fields": _YT_VIDEO_FIELDS})
+    if data is None:
+        return None
+    items = data.get("items") or []
+    if not items:
+        log(f"  [meta] {vid} source=youtube-api: not found "
+            f"(private/deleted)")
+        return "DEAD"
+    return _yt_api_meta_from_item(items[0])
 
 
 def video_metadata(vid):
@@ -1240,7 +1403,9 @@ def _fold_title(title):
 
 def looks_like_clip(title):
     t = _fold_title(title)
-    if any(w in t for w in SKIP_WORDS):
+    full = any(m in t for m in _FULL_MOVIE_MARKERS)
+    if any(w in t for w in SKIP_WORDS
+           if not (full and w in _WEAK_SKIP_WORDS)):
         return True
     if PART_RE.search(t):
         return True
@@ -4954,6 +5119,15 @@ def _search_seed():
     return now.toordinal() * 24 + now.hour
 
 
+# Search category priority (owner: Islamic + Bengali-dub first,
+# then natok/series so they are never starved by movie pools).
+_SEARCH_CAT_PRIORITY = ("request", "islamic-priority",
+                        "bengali-dubbed", "natok", "series",
+                        "cartoon-animation", "hindi-dubbed",
+                        "urdu-dubbed", "bangladeshi-movie",
+                        "hindi-movie")
+
+
 def _search_queries_for_run(seed=None):
     if seed is None:
         seed = _search_seed()
@@ -4972,7 +5146,21 @@ def _search_queries_for_run(seed=None):
                 rest = pool[fixed:]
                 q = rest[(seed + cat_i * 3 + j) % len(rest)]
             picked.append((cat,) + q)
-    return picked
+    # Round-robin across categories in priority order (2026-12-13:
+    # sequential pools starved natok/series — the check cap was
+    # spent before their queries ever ran). First round = one
+    # query per category, Islamic/Bengali-dub first.
+    by_cat = {}
+    for item in picked:
+        by_cat.setdefault(item[0], []).append(item)
+    ordered_cats = [c for c in _SEARCH_CAT_PRIORITY if c in by_cat]
+    ordered_cats += [c for c in by_cat if c not in ordered_cats]
+    interleaved = []
+    while any(by_cat[c] for c in ordered_cats):
+        for c in ordered_cats:
+            if by_cat[c]:
+                interleaved.append(by_cat[c].pop(0))
+    return interleaved
 
 
 def yt_search(query, limit=SEARCH_RESULTS_PER_QUERY):
@@ -5224,6 +5412,7 @@ def run_search_phase(feed, existing_ids, existing_titles, api_key,
     (new_entries, summaries, skipped_count); new_entries are NOT
     yet in the feed — the caller extends and writes."""
     started = time.time()
+    _YT_API_IN_SEARCH[0] = True  # may spend the reserved units
     episode_ids, series_meta = _series_index(feed)
     existing_ids |= episode_ids
     trusted_names = _trusted_channel_names(feed)
@@ -5257,10 +5446,26 @@ def run_search_phase(feed, existing_ids, existing_titles, api_key,
         min_dur = {"movie": MIN_DURATION_S,
                    "natok": MIN_NATOK_DURATION_S,
                    "series": MIN_SERIES_DURATION_S}[kind]
-        cat_checks = 0
+        # Batch-prefetch this query's plausible rows (1 unit for
+        # up to 50) after the same cheap filters the loop applies.
+        _clip_fn = {"movie": looks_like_clip,
+                    "natok": looks_like_natok_clip,
+                    "series": looks_like_series_clip}[kind]
+        _safe_call(f"search batch prefetch {cat}", prefetch_metadata, [
+            r["id"] for r in rows
+            if r["id"] not in existing_ids and r["id"] not in seen
+            and not (r["duration"] and r["duration"] < min_dur)
+            and not (kind == "series" and r["duration"]
+                     > MAX_SERIES_DURATION_S)
+            and not _clip_fn(r["title"])
+            and not any(b in _fold_title(r["title"])
+                        for b in BLOCKED_TITLES)
+            and _search_name_priority(r["channel"],
+                                      trusted_names) is not None])
+        cat_checks = 0  # reserved share/query (was 8): every category gets checks
         for row in rows:
             if len(summaries) >= SEARCH_MAX_ADDS or \
-                    checks >= SEARCH_MAX_CHECKS or cat_checks >= 8 or \
+                    checks >= SEARCH_MAX_CHECKS or cat_checks >= 4 or \
                     time.time() - started > SEARCH_TIME_BUDGET_S:
                 break
             vid, title = row["id"], row["title"]
@@ -5586,13 +5791,98 @@ def _schedule_retry_guard():
     return skip
 
 
+# ---------------------------------------------------------- merge-feed
+# Push-conflict union merge (2026-12-13: runs #30/#32 died at
+# `git pull --rebase` when main moved during the long hunt).
+# A plain git union merge of pretty JSON is INVALID (missing
+# commas), so the workflow commit step instead: saves this run's
+# feed, fetches latest main, resets onto it, then calls
+#   --kind merge-feed --merge-ours <this run feed>
+#                     --merge-theirs <latest main feed>
+# which writes the union to data/feed.json: every entry from
+# BOTH sides, deduped by youtubeId (name+kind when no ID),
+# episodes unioned by episode ID, blank fields filled from the
+# other side, latest-main order first then this run's new adds.
+# Nothing from either side is dropped; count >= max(both).
+
+def _feed_entry_key(e):
+    if e.get("youtubeId"):
+        return ("id", e["youtubeId"])
+    return ("name", norm_title(e.get("name") or ""), e.get("kind") or "")
+
+
+def _merge_feed_entries(ours, theirs):
+    merged, index = [], {}
+    for side in (theirs, ours):  # latest main first, then our adds
+        for e in side:
+            if not isinstance(e, dict):
+                continue
+            key = _feed_entry_key(e)
+            if key not in index:
+                index[key] = len(merged)
+                merged.append(dict(e))
+                continue
+            cur = merged[index[key]]
+            for k, v in e.items():
+                if k == "episodes":
+                    continue
+                if not cur.get(k) and v:
+                    cur[k] = v
+            eps, seen_eps = [], set()
+            for ep in (cur.get("episodes") or []) + \
+                    (e.get("episodes") or []):
+                if not isinstance(ep, dict):
+                    continue
+                ek = ep.get("youtubeId") or ep.get("id") or \
+                    ep.get("title") or ""
+                if ek and ek in seen_eps:
+                    continue
+                seen_eps.add(ek)
+                eps.append(ep)
+            if eps:
+                cur["episodes"] = eps
+                if isinstance(cur.get("totalEpisodes"), int):
+                    cur["totalEpisodes"] = max(
+                        cur["totalEpisodes"], len(eps))
+    return merged
+
+
+def run_merge_feed(args):
+    try:
+        with open(args.merge_ours, encoding="utf-8") as f:
+            ours = json.load(f)
+        with open(args.merge_theirs, encoding="utf-8") as f:
+            theirs = json.load(f)
+    except (OSError, ValueError) as e:
+        log(f"ERROR: merge-feed cannot read inputs: {e}")
+        return 2
+    if not isinstance(ours, list) or not isinstance(theirs, list):
+        log("ERROR: merge-feed inputs must be JSON lists")
+        return 2
+    merged = _merge_feed_entries(ours, theirs)
+    if len(merged) < max(len(ours), len(theirs)):
+        log("ERROR: merge-feed would drop entries — refusing")
+        return 2
+    ids = [e.get("youtubeId") for e in merged if e.get("youtubeId")]
+    if len(ids) != len(set(ids)):
+        log("ERROR: merge-feed produced duplicate youtubeIds")
+        return 2
+    out = os.path.join(args.root, FEED_PATH)
+    text = json.dumps(merged, ensure_ascii=False, indent=2) + "\n"
+    json.loads(text)  # validity proof before writing
+    _atomic_write_text(out, text)
+    log(f"merge-feed: ours={len(ours)} theirs={len(theirs)} "
+        f"union={len(merged)} -> {out}")
+    return 0
+
+
 def _main():
     ap = argparse.ArgumentParser(
         description="Free AI movie/natok/series hunt for সিনেমা ঝুলি")
     ap.add_argument("--root", default=".", help="repo checkout root (default: .)")
     ap.add_argument("--dry-run", action="store_true",
                     help="check everything but do not write data/feed.json")
-    ap.add_argument("--limit-per-channel", type=int, default=9)
+    ap.add_argument("--limit-per-channel", type=int, default=30)  # was 9: recent-9 exhausted, natok 0 candidates (2026-12-13)
     ap.add_argument("--kind", choices=["movie", "natok", "series",
                                        "search-hunt",
                                        "replace-dead", "livetv-detect",
@@ -5601,7 +5891,7 @@ def _main():
                                        "dup-check", "weekly-report",
                                        "backup", "health-check",
                                        "self-repair", "requests", "bug-scan",
-                                       "repair-meta"],
+                                       "repair-meta", "merge-feed"],
                     default="movie",
                     help="hunt full movies (default), full natoks, "
                          "or full series episodes; replace-dead audits "
@@ -5619,6 +5909,10 @@ def _main():
                          "genre-fill only: actually write. Without "
                          "this the mode is report-only. "
                          "--dry-run always wins over --apply.")
+    ap.add_argument("--merge-ours", default="",
+                    help="merge-feed only: this run's feed.json copy")
+    ap.add_argument("--merge-theirs", default="",
+                    help="merge-feed only: latest main feed.json copy")
     ap.add_argument("--report-out", default="",
                     help="livetv-detect / livetv-replace only: write the "
                          "JSON report to this file instead of printing it "
@@ -5627,6 +5921,8 @@ def _main():
     _RUN_CONTEXT.update({"mode": args.kind, "root": args.root,
                          "dry_run": args.dry_run})
 
+    if args.kind == "merge-feed":
+        return run_merge_feed(args)
     if _schedule_retry_guard():
         return 0
 
@@ -5737,6 +6033,31 @@ def _main():
             skipped.append((ch["label"], "channel unreadable"))
             continue
         log(f"  recent uploads: {len(videos)}")
+        # Cheap prefilter (dedupe/clip/blocked/duration) BEFORE any
+        # metadata spend, then ONE batched videos.list for the
+        # survivors (50 IDs = 1 unit). Scene clips and shorts die
+        # here on flat duration, never reaching the API.
+        _clip0 = (looks_like_series_clip if is_series else
+                  looks_like_natok_clip if is_natok else looks_like_clip)
+        _min_d = (MIN_SERIES_DURATION_S if is_series else
+                  MIN_NATOK_DURATION_S if is_natok else MIN_DURATION_S)
+        _prefetch_ids = [
+            v["id"] for v in videos
+            if v["id"] not in existing_ids
+            and v["id"] not in seen_this_run
+            and not _clip0(v["title"])
+            and not any(b in _fold_title(v["title"])
+                        for b in BLOCKED_TITLES)
+            and not (v.get("duration") and v["duration"] < _min_d)
+            and not (is_series and v.get("duration")
+                     and v["duration"] > MAX_SERIES_DURATION_S)]
+        _safe_call(f"batch prefetch {ch.get('label')}",
+                   prefetch_metadata, _prefetch_ids)
+        # Per-channel metadata-check cap: one junk-heavy channel
+        # must not eat the whole mode (batched metadata is cheap,
+        # but oEmbed/Wikipedia/Gemini verify per candidate is not).
+        _chan_checks = 0
+        _chan_check_cap = 25 if is_series else 15
         for v in videos:
             vid, title = v["id"], v["title"]
             if vid in seen_this_run:
@@ -5765,6 +6086,21 @@ def _main():
                 skipped.append((title, "blocked title (Mehmed/Meray Paas Tum Ho)"))
                 log(f"  - skip {title[:70]} — blocked title (Mehmed/Meray Paas Tum Ho)")
                 continue
+            _dur = v.get("duration") or 0
+            if _dur and _dur < _min_d:
+                skipped.append((title, f"too short ({_dur // 60} min, flat)"))
+                log(f"  - skip {title[:70]} — too short "
+                    f"({_dur // 60} min, flat duration)")
+                continue
+            if is_series and _dur > MAX_SERIES_DURATION_S:
+                skipped.append((title, "too long (livestream archive)"))
+                continue
+            if _chan_checks >= _chan_check_cap:
+                log(f"  - per-channel check cap "
+                    f"({_chan_check_cap}) reached for {ch['label']} "
+                    f"— rest next run")
+                break
+            _chan_checks += 1
             ok, meta = _safe_call(f"metadata {vid}", video_metadata, vid)
             if not ok:
                 skipped.append((title, "metadata crashed"))
