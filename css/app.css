@@ -87,6 +87,14 @@ a{color:var(--accent-2)}
 .icon-btn{display:inline-flex;align-items:center;justify-content:center;min-width:2.3rem;height:2.3rem;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid transparent;transition:transform .15s,background-color .15s,border-color .15s,opacity .15s} /* v137: was transition:.15s (all properties) */
 .icon-btn:hover{background:rgba(255,255,255,.14)}
 #searchClear{position:absolute;right:.3rem;background:transparent}
+/* v256: voice search mic — premium gold, pulsing while listening */
+.search-wrap input{padding-right:4.9rem}
+#voiceSearchBtn{position:absolute;right:2.55rem;background:transparent;color:var(--accent)}
+#voiceSearchBtn svg{width:1.15rem;height:1.15rem}
+#voiceSearchBtn:hover{background:rgba(212,175,55,.14)}
+#voiceSearchBtn.listening{background:rgba(212,175,55,.22);color:var(--accent);animation:voicePulse 1.1s ease-in-out infinite}
+#voiceSearchBtn.voice-unsupported{opacity:.45}
+@keyframes voicePulse{0%,100%{box-shadow:0 0 0 0 rgba(212,175,55,.45)}50%{box-shadow:0 0 0 7px rgba(212,175,55,0)}}
 .top-actions{display:flex;gap:.55rem;flex:0 0 auto}
 .pill-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.55rem .95rem;min-height:2.6rem;border-radius:999px;background:var(--surface-2);border:1px solid rgba(255,255,255,.1);font-weight:650;white-space:nowrap}
 .pill-btn:hover{border-color:var(--gold-line-strong)}

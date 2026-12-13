@@ -5973,6 +5973,204 @@ function renderSearchIa() {
   S.iaQuery = S.query;
   loadIaPage(1, S.query);
 }
+  /* v256: Voice search — mic button in the search bar (any language).
+     Web Speech API with interim results + up to 5 alternatives. Even if the
+     recogniser hears a title wrong, the transcript is auto-corrected against
+     the real catalog: Bengali/Devanagari are transliterated to Latin sounds,
+     then fuzzy + phonetic (skeleton) matching picks the closest real title.
+     Unsupported browsers get an honest toast; typing search is untouched. */
+  const VOICE_LANGS = { bn: 'bn-BD', en: 'en-US', hi: 'hi-IN', es: 'es-ES', ar: 'ar-SA', pt: 'pt-PT', fr: 'fr-FR', de: 'de-DE', tr: 'tr-TR', ru: 'ru-RU' };
+  const BN_MAP = { 'অ':'o','আ':'a','ই':'i','ঈ':'i','উ':'u','ঊ':'u','ঋ':'ri','এ':'e','ঐ':'oi','ও':'o','ঔ':'ou',
+    'ক':'k','খ':'kh','গ':'g','ঘ':'gh','ঙ':'ng','চ':'ch','ছ':'chh','জ':'j','ঝ':'jh','ঞ':'n','ট':'t','ঠ':'th','ড':'d','ঢ':'dh','ণ':'n',
+    'ত':'t','থ':'th','দ':'d','ধ':'dh','ন':'n','প':'p','ফ':'f','ব':'b','ভ':'bh','ম':'m','য':'j','র':'r','ল':'l','শ':'sh','ষ':'sh','স':'s','হ':'h','য়':'y','ড়':'r','ঢ়':'rh','ৎ':'t','ং':'ng','ঃ':'h' };
+  const BN_MATRA = { 'া':'a','ি':'i','ী':'i','ু':'u','ূ':'u','ৃ':'ri','ে':'e','ৈ':'oi','ো':'o','ৌ':'ou' };
+  const HI_MAP = { 'अ':'a','आ':'aa','इ':'i','ई':'i','उ':'u','ऊ':'u','ऋ':'ri','ए':'e','ऐ':'ai','ओ':'o','औ':'au',
+    'क':'k','ख':'kh','ग':'g','घ':'gh','ङ':'ng','च':'ch','छ':'chh','ज':'j','झ':'jh','ञ':'n','ट':'t','ठ':'th','ड':'d','ढ':'dh','ण':'n',
+    'त':'t','थ':'th','द':'d','ध':'dh','न':'n','प':'p','फ':'f','ब':'b','भ':'bh','म':'m','य':'y','र':'r','ल':'l','व':'v','श':'sh','ष':'sh','स':'s','ह':'h','ड़':'r','ढ़':'rh','ं':'ng','ः':'h' };
+  const HI_MATRA = { 'ा':'aa','ि':'i','ी':'i','ु':'u','ू':'u','ृ':'ri','े':'e','ै':'ai','ो':'o','ौ':'au' };
+  const BN_DIGITS = '০১২৩৪৫৬৭৮৯', HI_DIGITS = '०१२३४५६७८९';
+  function translitIndic(s) {
+    s = String(s || '');
+    let out = '';
+    for (let i = 0; i < s.length; i++) {
+      const ch = s[i], next = s[i + 1] || '';
+      const bi = BN_DIGITS.indexOf(ch), hi = HI_DIGITS.indexOf(ch);
+      if (bi >= 0) { out += bi; continue; }
+      if (hi >= 0) { out += hi; continue; }
+      const cons = BN_MAP[ch] !== undefined && !'অআইঈউঊঋএঐওঔ'.includes(ch) ? BN_MAP[ch]
+        : (HI_MAP[ch] !== undefined && !'अआइईउऊऋएऐओऔ'.includes(ch) ? HI_MAP[ch] : null);
+      if (cons !== null) {
+        out += cons;
+        const matra = BN_MATRA[next] !== undefined ? BN_MATRA[next] : HI_MATRA[next];
+        if (matra !== undefined) { out += matra; i++; }
+        else if (next === '্' || next === '्') { i++; } /* virama: no inherent vowel */
+        else if (next && !/[\s\-—–:,.!?()[\]'"]/.test(next)) out += 'o'; /* inherent vowel mid-word */
+        continue;
+      }
+      if (BN_MAP[ch] !== undefined) { out += BN_MAP[ch]; continue; }
+      if (HI_MAP[ch] !== undefined) { out += HI_MAP[ch]; continue; }
+      if (BN_MATRA[ch] !== undefined) { out += BN_MATRA[ch]; continue; }
+      if (HI_MATRA[ch] !== undefined) { out += HI_MATRA[ch]; continue; }
+      if (ch === 'ঁ' || ch === 'ँ' || ch === '্' || ch === '्' || ch === '়' || ch === '़') continue;
+      out += ch;
+    }
+    return out;
+  }
+  const VOICE_FILLER = new Set(['movie','movies','film','natok','series','drama','cartoon','anime','the','a','an','please','play','search','show','watch','chalao','dekhao','mujhe','chahiye','mubi','sinema','natokta','mubita']);
+  const VOICE_NUMBERS = { one:'1', oyan:'1', wan:'1', ek:'1', two:'2', tu:'2', dui:'2', three:'3', tin:'3', four:'4', char:'4', five:'5', panch:'5', pach:'5', six:'6', chhoy:'6', seven:'7', sat:'7', eight:'8', aat:'8', nine:'9', noy:'9', ten:'10', dosh:'10', number:'no', nambar:'no', numbar:'no' };
+  function voiceTokens(s) {
+    return translitIndic(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .replace(/[^a-z0-9]+/g, ' ').trim().split(' ')
+      .map(w => VOICE_NUMBERS[w] || w)
+      .filter(w => w && !VOICE_FILLER.has(w));
+  }
+  function phonKey(w) {
+    return w.replace(/ph/g, 'f').replace(/chh/g, 'ch').replace(/sh/g, 's').replace(/zh/g, 'j')
+      .replace(/kh/g, 'k').replace(/gh/g, 'g').replace(/th/g, 't').replace(/dh/g, 'd')
+      .replace(/bh/g, 'b').replace(/jh/g, 'j').replace(/ch/g, 'c').replace(/w/g, 'v')
+      .replace(/z/g, 'j').replace(/q/g, 'k').replace(/x/g, 'ks').replace(/y/g, 'i')
+      .replace(/([bcdfgklmnpqrstv])j(?=[aeiou])/g, '$1').replace(/ow/g, 'au').replace(/ou/g, 'au').replace(/([bcdfgjklmnpqrstv])y(?=[aeiou])/g, '$1').replace(/ee/g, 'i').replace(/oo/g, 'u').replace(/aa/g, 'a').replace(/ai/g, 'oi')
+      .replace(/au/g, 'ou').replace(/(.)\1+/g, '$1').replace(/h(?=[bcdfgjklmnpqrstv])/g, '');
+  }
+  function skeleton(w) { const p = phonKey(w); return p.length <= 2 ? p : p[0] + p.slice(1).replace(/[aeiou]/g, ''); }
+  function levRatio(a, b) {
+    if (a === b) return 1;
+    if (!a.length || !b.length) return 0;
+    const dp = Array.from({ length: b.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= a.length; i++) {
+      let prev = dp[0]; dp[0] = i;
+      for (let j = 1; j <= b.length; j++) {
+        const cur = dp[j];
+        dp[j] = Math.min(dp[j] + 1, dp[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+        prev = cur;
+      }
+    }
+    return 1 - dp[b.length] / Math.max(a.length, b.length);
+  }
+  function tokenSim(a, b) {
+    if (a === b) return 1;
+    const pa = phonKey(a), pb = phonKey(b);
+    if (pa === pb) return 0.97;
+    let s = Math.max(levRatio(a, b), levRatio(pa, pb));
+    const skA = skeleton(a).replace(/j/g, 'g'), skB = skeleton(b).replace(/j/g, 'g');
+    if (skA === skB && skA.length >= 2 && Math.min(a.length, b.length) <= 4) s = Math.max(s, 0.9); /* কেজিএফ -> kjf == KGF */
+    if ((a.length >= 3 && b.startsWith(a)) || (b.length >= 3 && a.startsWith(b))) s = Math.max(s, 0.85);
+    if (a.length >= 4 && b.includes(a)) s = Math.max(s, 0.82);
+    return s;
+  }
+  function titleScore(queryTokens, titleTokens) {
+    if (!queryTokens.length || !titleTokens.length) return 0;
+    let sum = 0;
+    for (const q of queryTokens) {
+      let best = 0;
+      for (const t of titleTokens) best = Math.max(best, tokenSim(q, t));
+      sum += best;
+    }
+    let score = sum / queryTokens.length;
+    /* Prefer titles the query covers fully (short exact title > long partial). */
+    const covered = queryTokens.filter(q => titleTokens.some(t => tokenSim(q, t) >= 0.8)).length;
+    score = score * 0.85 + (covered / Math.max(queryTokens.length, titleTokens.length)) * 0.15;
+    const joined = queryTokens.join(''), tJoined = titleTokens.join('');
+    if (joined.length >= 4 && tJoined.includes(joined)) score = Math.max(score, 0.95);
+    else if (joined.length >= 4) score = Math.max(score, levRatio(phonKey(joined), phonKey(tJoined)) * 0.92);
+    return score;
+  }
+  const voiceTokenCache = new Map();
+  function cachedTokens(name) {
+    let t = voiceTokenCache.get(name);
+    if (!t) { t = voiceTokens(name); if (voiceTokenCache.size > 8000) voiceTokenCache.clear(); voiceTokenCache.set(name, t); }
+    return t;
+  }
+  function bestVoiceMatch(transcripts, catalog) {
+    let best = null;
+    for (const tr of transcripts) {
+      const qt = voiceTokens(tr.text);
+      if (!qt.length) continue;
+      for (const item of catalog || []) {
+        if (!item || !item.name || item.adult) continue;
+        const tt = cachedTokens(item.name);
+        let score = titleScore(qt, tt);
+        if (item.cast && item.cast.length) score = Math.max(score, titleScore(qt, cachedTokens(item.cast.join(' '))) * 0.9);
+        score *= 0.92 + 0.08 * (tr.confidence == null ? 0.7 : Math.min(1, tr.confidence));
+        if (!best || score > best.score) best = { item, score, heard: tr.text };
+      }
+    }
+    return best;
+  }
+  if (typeof module !== 'undefined' && module.exports) module.exports = { translitIndic, voiceTokens, phonKey, skeleton, tokenSim, titleScore, bestVoiceMatch };
+  function setupVoiceSearch() {
+    const btn = $('#voiceSearchBtn'), input = $('#searchInput');
+    if (!btn || !input) return;
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      btn.classList.add('voice-unsupported');
+      btn.addEventListener('click', () => toast(S.settings.lang === 'bn'
+        ? 'এই ব্রাউজারে ভয়েস সার্চ নেই — Chrome-এ খুলুন, অথবা টাইপ করে খুঁজুন।'
+        : 'Voice search is not supported in this browser — open in Chrome, or type to search.'));
+      return;
+    }
+    let rec = null, listening = false;
+    const setListening = on => {
+      listening = on;
+      btn.classList.toggle('listening', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.setAttribute('aria-label', on ? 'Stop voice search' : 'Voice search');
+    };
+    btn.addEventListener('click', () => {
+      if (listening && rec) { try { rec.stop(); } catch (e) { /* already stopped */ } return; }
+      rec = new SR();
+      /* Site language first; browser language otherwise — bn/en/hi all work. */
+      rec.lang = VOICE_LANGS[S.settings.lang] || navigator.language || 'bn-BD';
+      rec.interimResults = true;
+      rec.maxAlternatives = 5;
+      rec.continuous = false;
+      const prevValue = input.value;
+      let finals = [];
+      rec.onstart = () => {
+        setListening(true);
+        toast(S.settings.lang === 'bn' ? '🎤 বলুন… মুভি/নাটকের নাম বলুন' : '🎤 Listening… say a movie or natok name');
+      };
+      rec.onresult = ev => {
+        let interim = '';
+        finals = [];
+        for (let i = 0; i < ev.results.length; i++) {
+          const res = ev.results[i];
+          if (res.isFinal) {
+            for (let j = 0; j < res.length; j++) finals.push({ text: res[j].transcript, confidence: res[j].confidence });
+          } else interim += res[0].transcript;
+        }
+        if (interim) input.value = interim; /* live interim text in the bar */
+        if (finals.length) {
+          const heard = finals[0].text.trim();
+          const match = bestVoiceMatch(finals, S.catalog);
+          if (match && match.score >= 0.58) {
+            input.value = match.item.name;
+            const corrected = voiceTokens(heard).join(' ') !== voiceTokens(match.item.name).join(' ');
+            toast(corrected
+              ? '🎤 শুনলাম: “' + heard + '” → ' + match.item.name
+              : '🎤 ' + match.item.name);
+          } else {
+            input.value = heard; /* no confident title — search exactly what was said */
+            toast('🎤 “' + heard + '”');
+          }
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      };
+      rec.onerror = ev => {
+        setListening(false);
+        if (!finals.length) input.value = prevValue;
+        const bn = S.settings.lang === 'bn';
+        if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed')
+          toast(bn ? '🎤 মাইক্রোফোনের অনুমতি দিন — ব্রাউজার চাইলে Allow চাপুন।' : '🎤 Please allow microphone permission.');
+        else if (ev.error === 'no-speech')
+          toast(bn ? '🎤 কিছু শোনা যায়নি — আবার চাপ দিয়ে বলুন।' : '🎤 Nothing heard — tap and try again.');
+        else if (ev.error !== 'aborted')
+          toast(bn ? '🎤 ভয়েস সার্চ হয়নি — আবার চেষ্টা করুন বা টাইপ করুন।' : '🎤 Voice search failed — try again or type.');
+      };
+      rec.onend = () => setListening(false);
+      try { rec.start(); } catch (e) { setListening(false); }
+    });
+  }
 function bindEvents() {
   $$('#tabs .tab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
   $$('.admin-tabs .tab').forEach(b => b.addEventListener('click', () => {
@@ -5998,6 +6196,7 @@ function bindEvents() {
     else { renderGrid(); if (S.query.length >= 2) renderSearchIa(); }
   }, 350));
   $('#searchClear').addEventListener('click', () => { $('#searchInput').value = ''; S.query = ''; if (S.tab === 'adult') { S.adultItems = []; S.adultPage = 0; S.adultDone = false; S.adultQuery = ''; const g = $('#grid'); if (g) g.textContent = ''; loadAdultPage(1, ''); } else renderGrid(); });
+  setupVoiceSearch(); /* v256 */
   // v172: infinite scroll — one loader for every tab. #loadMore is now a
   // hidden sentinel (kept in layout so the observer can see it): scrolling
   // near it loads the next batch, no tap needed. A tap still works as a
