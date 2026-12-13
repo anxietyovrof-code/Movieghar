@@ -7110,7 +7110,9 @@ FRESH_CODE_MARKERS = {
     "player.html": ("og:title", "canonical", "মুভিঘর"),
     "robots.txt": ("Sitemap:",),
     "scripts/free_ai_hunt.py": ("GOOD_MOVIE_MIN_RATING",
-                                "_good_movie_block"),  # v284 good-movie gate
+                                "_good_movie_block",  # v284 good-movie gate
+                                "BUG_FIX_LOOP_MAX",
+                                "_bug_fix_once"),  # v286 continuous loop
 }
 
 def _age_hours(iso, now):
@@ -7718,15 +7720,100 @@ def run_az_maintain(args):
     return 0
 
 
+# -- continuous bug-fix loop, v286 (owner 2026-12-13 23:30:
+# "অনবরত বাগ ফিক্স ও করবেন বুঝতে পারছেন বলতে জানি না হয়" --
+# keep fixing bugs continuously, without being told each time).
+# Hourly (rides health-check) AND daily (Muse recheck-103 cron):
+# scan -> SAFE deterministic fix -> rescan, up to BUG_FIX_LOOP_MAX
+# rounds, until no auto-fixable bug remains or the bug set stops
+# changing. Safe = derived files (az-maintain), industry synonyms,
+# totalEpisodes undercount, junk name suffix, poster/ID mismatch
+# (HEAD-verified thumbnail only). Code/player/brand-marker bugs are
+# NEVER auto-edited: they stay loud in ai-report.json every hour
+# until Muse/Ovro fixes them -- the loop never goes silent on them.
+BUG_FIX_LOOP_MAX = 3
+_INDUSTRY_SYNONYMS = {"চীন": "চীনা", "তামিল": "কলিউড",
+                      "ইতালি": "ইতালীয়"}
+
+def _bug_fix_once(args, feed):
+    """One round of safe deterministic fixes. Returns (feed, fixed[]).
+    Writes feed only through the guarded _write_feed; derived files
+    through az-maintain. Never guesses, never deletes titles."""
+    fixed, changed = [], False
+    for e in feed:
+        ind = e.get("industry")
+        if ind in _INDUSTRY_SYNONYMS:
+            e["industry"] = _INDUSTRY_SYNONYMS[ind]; changed = True
+            fixed.append(f"industry {ind}->{e['industry']}: {e.get('name')}")
+        eps = e.get("episodes") or []
+        if eps and isinstance(e.get("totalEpisodes"), int) \
+                and e["totalEpisodes"] < len(eps):
+            e["totalEpisodes"] = len(eps); changed = True
+            fixed.append(f"totalEpisodes->{len(eps)}: {e.get('name')}")
+        name = e.get("name") or ""
+        if "tabiiwatchparty" in name.lower():
+            e["name"] = re.sub(r"\s*tabiiWatchParty\s*$", "", name,
+                               flags=re.I).strip() or name
+            if e["name"] != name:
+                changed = True
+                fixed.append(f"junk name cleaned: {name}->{e['name']}")
+    # poster/ID mismatch: HEAD-verified best thumbnail only, cap 20
+    n_poster = 0
+    for e in feed:
+        if n_poster >= 20:
+            break
+        vid, poster = e.get("youtubeId"), e.get("poster") or ""
+        if vid and "ytimg" in poster and vid not in poster:
+            best = _best_thumbnail(vid)
+            if best and best != poster:
+                e["poster"] = best; changed = True; n_poster += 1
+                fixed.append(f"poster/ID fixed: {e.get('name')}")
+    if changed:
+        _write_feed(args.root, feed)
+        feed, _i, _t = load_feed(args.root)
+    # derived files (status/sitemap/APP_VERSION) refreshed same run
+    try:
+        run_az_maintain(args)
+        fixed.append("az-maintain: status/sitemap/version refreshed")
+    except Exception as exc:  # noqa: BLE001 - loop must not crash
+        log(f"[bug-loop] az-maintain skipped safely: {exc}")
+    return feed, fixed
+
+
 def run_bug_scan(args):
+    # v286: APPLIES by default (like az-maintain). The hourly
+    # workflow calls health-check without --apply; report-only made
+    # the loop a no-op and bugs waited to be told. --dry-run wins.
+    if not args.dry_run:
+        args.apply = True
     feed, _ids, _titles = load_feed(args.root)
     report = _bug_scan(feed, args.root)
+    loop_fixed, rounds, seen = [], 0, None
+    while args.apply and not args.dry_run and rounds < BUG_FIX_LOOP_MAX:
+        rounds += 1
+        feed, fixed = _bug_fix_once(args, feed)
+        loop_fixed.extend(fixed)
+        report = _bug_scan(feed, args.root)
+        key = tuple(sorted(report["bugs"]))
+        log(f"[bug-loop] round {rounds}: fixed={len(fixed)} "
+            f"remaining bug groups={len(report['bugs'])}")
+        if not report["bugs"] or key == seen:
+            break
+        seen = key
+    report["loop"] = {
+        "rule": "অনবরত বাগ ফিক্স: প্রতি ঘণ্টায় স্ক্যান→নিরাপদ ফিক্স→"
+                "আবার স্ক্যান, বলতে হবে না; কোড/প্লেয়ার বাগ জোরে "
+                "রিপোর্টে থাকবে যতক্ষণ না ঠিক হয় (v286)",
+        "rounds": rounds, "fixed": loop_fixed[:50],
+        "fixedCount": len(loop_fixed),
+        "remainingBugs": report["bugs"],
+        "converged": not report["bugs"],
+    }
     log(f"[bug-scan] {report['entries']} entries, "
         f"{len(report['bugs'])} bug groups: {report['bugs']}")
     log(f"[bug-scan] counts: {report['counts']}")
     if args.dry_run or not args.apply:
-        log("[bug-scan] REPORT-ONLY — ai-report.json not written "
-            "(use --apply)")
+        log("[bug-scan] REPORT-ONLY (dry-run) — nothing written")
         return 0
     path = os.path.join(args.root, AI_REPORT_PATH)
     data = {}

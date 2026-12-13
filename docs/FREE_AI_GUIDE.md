@@ -350,3 +350,23 @@ update it fast — tell the AI everything.)
 - robots.txt-এ দুই হোস্টেরই sitemap থাকবে (GitHub + Cloudflare)।
 - পুশের আগে সবসময় live feed-এর episode total মিলিয়ে দেখবে —
   কমে গেলে পুশ নয়, আগে union-merge করে ফিরিয়ে আনবে।
+
+## v286 অনবরত বাগ-ফিক্স লুপ (মালিক 2026-12-13 23:30)
+- "অনবরত বাগ ফিক্স ও করবেন বুঝতে পারছেন বলতে জানি না হয়" — বাগ
+  ফিক্সের জন্য মালিকের বলার অপেক্ষা নয়; লুপ নিজে চলবে সবসময়।
+- প্রতি ঘণ্টায় (health-check-এর সাথে bug-scan) + প্রতিদিন Muse
+  recheck-103: স্ক্যান → নিরাপদ ফিক্স → আবার স্ক্যান, সর্বোচ্চ
+  `BUG_FIX_LOOP_MAX=3` রাউন্ড, যতক্ষণ না auto-fixable বাগ শেষ হয়
+  বা বাগের সেট বদলানো বন্ধ হয় (`_bug_fix_once`, `run_bug_scan`)।
+- bug-scan এখন default-এই apply করে (az-maintain-এর মতো);
+  `--dry-run` ছাড়া report-only নয়। আগে report-only থাকায় বাগ
+  জমে থাকতো, ফিক্স হতো না — এটাই ছিল ফাঁক।
+- নিরাপদ ফিক্স নিজে হবে: derived ফাইল (status/sitemap/version,
+  az-maintain), industry synonym (চীন→চীনা, তামিল→কলিউড,
+  ইতালি→ইতালীয়), totalEpisodes undercount, junk name suffix,
+  poster/ID mismatch (HEAD-verified thumbnail-ই শুধু)।
+- কোড/প্লেয়ার/brand-marker বাগ কখনো auto-edit নয় — কিন্তু চুপও
+  নয়: প্রতি ঘণ্টায় ai-report.json `bugScan.loop.remainingBugs`-এ
+  জোরে থাকবে যতক্ষণ না Muse/মালিক ঠিক করে। লুপের হিসাব
+  `bugScan.loop` (rounds/fixed/remaining/converged)।
+- Marker: `BUG_FIX_LOOP_MAX`, `_bug_fix_once` হারালে বাগ।
