@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v291';
+const APP_VERSION = 'v293';
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -193,7 +193,7 @@ function ytThumbVariants(url) {
 }
 const SLOW_NET = !!(navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType||'')));
 if (SLOW_NET) document.documentElement.classList.add('slow-net');
-function posterFor(item) {
+function posterFor(item, grid) { // v293: grid cards use hq thumb (fast), hero/detail keep maxres HD
   if (item.poster && isAllowedImageUrl(item.poster)) {
     /* only the unverified default (mq) is upgraded — sd/hq/maxres URLs are
        already the verified best for that title, never re-upgraded. */
@@ -201,7 +201,7 @@ function posterFor(item) {
       const v = ytThumbVariants(item.poster);
       if (v) return v[0];
     }
-    return SLOW_NET ? item.poster.replace('/maxresdefault.jpg','/hqdefault.jpg') : item.poster;
+    return (SLOW_NET || grid) ? item.poster.replace('/maxresdefault.jpg','/hqdefault.jpg').replace('/sddefault.jpg','/hqdefault.jpg') : item.poster;
   }
   const id = item.iaId || iaIdFromUrl(item.videoUrl);
   if (id) return 'https://archive.org/services/img/' + encodeURIComponent(id);
@@ -1088,7 +1088,7 @@ function cardEl(item, opts) {
   const card = h('div', { class: 'card', role: 'button', tabindex: '0', onclick: () => openDetail(item) });
   card.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openDetail(item); } });
   const poster = h('div', { class: 'card-poster' });
-  const p = posterFor(item);
+  const p = posterFor(item, true); // v293 fast grid thumb
   if (p) {
     const img = h('img', { alt: '', loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer' });
     setPosterSrc(img, p, () => { poster.textContent = ''; poster.append(h('span', { class: 'ph-title', text: item.name })); });
@@ -3164,6 +3164,16 @@ function ytSetQuality(q) {
   } catch (e) { return false; }
 }
 // v160 pre-buffer REMOVED in v267 — see below.
+function ytFastStartQuality() { // v293 fast start, 720p floor, 1080p after smooth play
+  if (P.ytQualityManual) return;
+  try {
+    const cur = P.ytPlayer && P.ytPlayer.getPlaybackQuality ? P.ytPlayer.getPlaybackQuality() : '';
+    if (cur === 'hd1080' || cur === 'hd1440' || cur === 'hd2160') { P.ytQuality = cur; return; }
+    const c = navigator.connection || {};
+    if ((c.downlink || 0) >= 8 && c.effectiveType === '4g') { ytSetQuality('hd1080'); return; }
+  } catch (e) {}
+  ytSetQuality('hd720'); // stall watcher steps up to hd1080 after smooth play
+}
 function ytPrebufferIfSlow() {
   // v267: NEVER pause a video that has already started playing. The old
   // v160 pre-buffer paused on the first PLAYING confirmation whenever
@@ -3210,7 +3220,7 @@ function startYtProgressTimer() {
       // the watchdog may have missed it (late API attach). Hide any
       // false failure bar at once; the watchdog stands down on its own
       // next tick once it reads the same state.
-      if (st === 1) { P.ytApiSeen = true; hideNotice(); if (!P.ytQualityManual) ytSetQuality('hd1080'); } // v160: second confirmation path — request 1080p here too (watchdog may have missed it); v208: never overrides a manual pick
+      if (st === 1) { P.ytApiSeen = true; hideNotice(); ytFastStartQuality(); } // v293 fast start path — request 1080p here too (watchdog may have missed it); v208: never overrides a manual pick
       // v119: resume-seek retry — the first PLAYING poll can be a
       // pre-roll ad (seekTo is ignored during ads), so keep trying
       // while the playhead is still near the start.
@@ -3973,7 +3983,7 @@ function playYoutube(epItem) {
           if (P.ytBufferMsgShown) { P.ytBufferMsgShown = false; $('#playerLoading').style.display = 'none'; $('#playerLoadingText').textContent = t('loading'); }
           if (!P.ytQualityManual && P.ytQuality === 'hd720') {
             if (!P.ytGoodSince) P.ytGoodSince = Date.now();
-            if (Date.now() - P.ytGoodSince >= 20000) { P.ytGoodSince = 0; ytSetQuality('hd1080'); }
+            if (Date.now() - P.ytGoodSince >= 8000) { P.ytGoodSince = 0; ytSetQuality('hd1080'); } // v293 step up sooner
           } else P.ytGoodSince = 0;
           return;
         }
@@ -4039,7 +4049,7 @@ function playYoutube(epItem) {
               try { const d = player.getDuration ? player.getDuration() : -1; if (d === 0 || d === Infinity) { clearNotLive(epItem.liveChannel); markLiveAgain(epItem.liveChannel); } } catch (e) {}
             }
             ytEnableSubtitles(true); // v281: English movie captions auto-on
-            if (!P.ytQualityManual) ytSetQuality('hd1080'); // v160: request 1080p on every confirmed start — the floor is 720p, never lower; v208: never overrides a manual pick
+            ytFastStartQuality(); // v293 fast start (720p floor -> 1080p smooth) — the floor is 720p, never lower; v208: never overrides a manual pick
             // v119: resume — VOD only. Seek to the saved position
             // (seekTo is the fallback for the &start= URL param, e.g.
             // when a pre-roll ad runs first) and start the position

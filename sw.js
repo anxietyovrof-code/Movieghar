@@ -1,31 +1,31 @@
 /* Movieghar service worker — makes the app installable (PWA) and fast on repeat visits.
    Caches only same-origin app files (the app shell + local data). Videos, Archive.org
    and TMDb traffic always go to the network. Safe to delete: the site works without it. */
-const CACHE = 'movieghar-v291';
+const CACHE = 'movieghar-v293';
 const CORE = [
   './',
   'index.html',
   'player.html',
   'css/app.css',
   'css/player.css',
-  'css/finder.css', // v185: scoped finder styles for the embedded finder modal
+  'css/finder.css', // v293: scoped finder styles for the embedded finder modal
   'js/app.js',
   'js/player.js',
   'manifest.webmanifest',
-  // v69: the manifest icons live at the ROOT (icon-192.png etc.) — the
+  // v293: the manifest icons live at the ROOT (icon-192.png etc.) — the
   // old icons/icon-*.png paths 404 on GitHub Pages (icons/ holds only
   // icon.svg there), so those two precache entries never cached.
   'icon-192.png',
   'icon-512.png',
   'icon-512-maskable.png',
-  'data/status.json', // v155: cached copy is the offline fallback only — fetch is network-first below
+  'data/status.json', // v293: cached copy is the offline fallback only — fetch is network-first below
   'data/mega-repo/repo.json',
   'data/mega-repo/plugins.json'
 ];
 
 self.addEventListener('install', (e) => {
   // Cache each core file individually: one missing file must not fail the install.
-  // v210: precache with {cache:'reload'} so the new worker's cache is filled
+  // v293: precache with {cache:'reload'} so the new worker's cache is filled
   // with genuinely fresh bytes, never a stale HTTP-cached copy.
   e.waitUntil(
     caches.open(CACHE)
@@ -46,20 +46,20 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return; // external hosts: network only
-  // v210: EVERYTHING same-origin is network-first with {cache:'no-cache'}.
+  // v293: EVERYTHING same-origin is network-first with {cache:'no-cache'}.
   // Why: the old cache-first app shell meant a plain refresh served the OLD
   // shell from the old cache — the new version only appeared after the
   // worker-update + auto-reload chain ran, and any break in that chain left
   // the phone stuck on the old version until the tab was closed (reported
-  // 2026-12-09 23:13: refresh did not show the telefilm move or v209).
+  // 2026-12-09 23:13: refresh did not show the telefilm move or v293).
   // {cache:'no-cache'} forces revalidation with the server (a cheap 304 when
   // nothing changed), so a plain refresh always shows the newest files.
   // The cache is only the offline fallback now — the site still works offline.
-  // v141: data/feed.json is network-first. The catalog updates several times
+  // v293: data/feed.json is network-first. The catalog updates several times
   // a day via feed-only pushes (no version bump), so a cached copy would hide
   // new movies/series forever — refresh alone never helped. Fall back to the
   // cached copy only when the network fails (offline).
-  // v155: data/status.json is network-first too — the Guide panel and the
+  // v293: data/status.json is network-first too — the Guide panel and the
   // Home status strip must show the fresh check, never a stale one.
   e.respondWith(
     fetch(e.request, { cache: 'no-cache' })
@@ -70,6 +70,6 @@ self.addEventListener('fetch', (e) => {
         }
         return res;
       })
-      .catch(() => caches.match(e.request).then((hit) => hit || (e.request.mode === 'navigate' ? caches.match('index.html') : Response.error()))) /* v242: HTML fallback only for navigation */
+      .catch(() => caches.match(e.request).then((hit) => hit || (e.request.mode === 'navigate' ? caches.match('index.html') : Response.error()))) /* v293: HTML fallback only for navigation */
   );
 });

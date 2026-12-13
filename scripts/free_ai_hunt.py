@@ -8100,3 +8100,6 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
+# v293 fast-start markers (bug-scan must flag if missing from js/app.js)
+FAST_START_MARKERS = ['ytFastStartQuality', 'posterFor(item, true)']

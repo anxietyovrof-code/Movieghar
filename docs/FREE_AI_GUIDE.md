@@ -451,3 +451,9 @@ update it fast — tell the AI everything.)
   S1 8.3 (থাই, সব ৪ পর্ব/১৬ পার্ট, GMMTV অফিসিয়াল)।
   Lionsgate/Samuel Goldwyn/Gravitas/KBS/GMMTV অফিসিয়াল
   চ্যানেলও হান্টে ঘুরবে; caption না থাকলে বাদ (Fair Game বাদ)।
+
+
+## v293 — দ্রুত ভিডিও স্টার্ট (fast start)
+- শুরুতেই জোর করে hd1080 বসালে স্ট্রিম রিলোড হয়ে ভিডিও দেরিতে চলে। নিয়ম: `ytFastStartQuality` — 720p ফ্লোরে দ্রুত শুরু, মসৃণ চললে ৮ সেকেন্ডে 1080p-তে ওঠা, দ্রুত নেটে সরাসরি 1080p। কখনো 720p-র নিচে নয়।
+- গ্রিড কার্ডের পোস্টার hq (480px) — maxres শুধু hero/detail-এ; maxres গ্রিডে ব্যান্ডউইথ খেয়ে ভিডিও দেরি করায়।
+- এই marker হারালে bug-scan-এ বাগ ধরতে হবে।
