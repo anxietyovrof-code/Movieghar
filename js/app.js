@@ -1366,7 +1366,10 @@ function renderArchiveGrid() {
    below: no src-less v.load(), 45s live-startup watchdog with one iframe
    rebuild, Retry rebuilds the iframe, Open Source opens the YouTube page. */
 const LIVE_CHANNELS = [
-  { name: 'Jamuna TV', nameBn: 'যমুনা টিভি', cat: 'bd', youtubeId: '0-rwSA4wMp4', liveChannel: 'UCN6sm8iHiPd0cnoUardDAnw' },
+  // v252: stored ID 0-rwSA4wMp4 went PRIVATE (oEmbed 403, 2026-12-13
+  // 15:45 sweep) and the channel is not live right now — dead fixed ID
+  // REMOVED; liveChannel embed stays and follows the next live.
+  { name: 'Jamuna TV', nameBn: 'যমুনা টিভি', cat: 'bd', liveChannel: 'UCN6sm8iHiPd0cnoUardDAnw' },
   { name: 'Somoy TV', nameBn: 'সময় টিভি', cat: 'bd', youtubeId: 'bqRBvWSkWsA', liveChannel: 'UCxHoBXkY88Tb8z1Ssj6CWsQ' },
   // v107: ID refreshed 2026-12-07 13:00 sweep — old 61AzOPSbhJg ended
   // 2026-12-07T03:09:09Z; new _6Xi56ZKYks verified: oEmbed author
