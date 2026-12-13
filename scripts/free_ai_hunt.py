@@ -3590,6 +3590,50 @@ def _bump_sw_version(root):
     return old, new
 
 
+# Sports live hunt (user 2026-12-13: football/cricket live TV links).
+# Official match-live channels only; added ONLY when currently live and
+# verified (isLiveContent + channelId match + oEmbed 200). Channel-embed
+# follows future matches; auto-shift covers off-match times. Never
+# piracy/restream/IPTV. BD-playability: official free only.
+SPORTS_LIVE_WATCH = [
+    ("ICC Cricket", "আইসিসি ক্রিকেট", "UCt2JXOLNxqry7B_4rRZME3Q"),
+    ("Sri Lanka Cricket", "শ্রীলঙ্কা ক্রিকেট", "UCJA-NQ4MtcRIog66wziD8fA"),
+    ("Windies Cricket", "ওয়েস্ট ইন্ডিজ ক্রিকেট", "UC2MHTOXktfTK26aDKyQs3cQ"),
+    ("Cricket Nepal", "নেপাল ক্রিকেট", "UC5py7qz_RG5ts9oWC-_iLMQ"),
+    ("FIFA", "ফিফা ফুটবল", "UCpcTrCXblq78GZrTUTLWeBw"),
+    ("AFC Hub", "এএফসি ফুটবল", "UCJD_ajImG_lpeuK6WTvYI0A"),
+    ("UEFA", "উয়েফা ফুটবল", "UCyGa1YEx9ST66rYrJTGIKOw"),
+    ("LaLiga", "লা লিগা", "UCTv-XvfzLX3i4IGWAm4sbmA"),
+    ("Premier League", "প্রিমিয়ার লিগ", "UCpryVRk_VDudG8SHXgWcG0w"),
+    ("Bundesliga", "বুন্দেসলিগা", "UC6UL29enLNe4mqwTfAyeNuw"),
+    ("Serie A", "সেরি আ", "UCxfPjORdISQSn2fV8tcVmgA"),
+    ("Ligue 1", "লিগ ১", "UCQsH5XtIc9hONE1BQjucM0g"),
+    ("Olympics", "অলিম্পিক", "UC_kdjhHnkUbSImMrezjRyDQ"),
+]
+
+def _sports_hunt(channels):
+    """Missing official sports channels that are live RIGHT NOW."""
+    have = {c.get("liveChannel") for c in channels}
+    have_names = {c["name"] for c in channels}
+    adds = []
+    for name, name_bn, cid in SPORTS_LIVE_WATCH:
+        if cid in have or name in have_names:
+            continue
+        ok, top = _safe_call(f"Sports hunt {name}", live_top_id, cid)
+        if not ok or not top:
+            continue
+        is_live, _e, title, got_cid, _st = watch_page_full(top)
+        if is_live is not True or got_cid != cid:
+            continue
+        status, _a = oembed_author(top)
+        if status != 200:
+            continue
+        adds.append({"name": name, "nameBn": name_bn, "liveChannel": cid,
+                     "evidence": {"title": title, "live_id": top}})
+        log(f"  SPORTS ADD {name}: live verified {top} {title!r}")
+    return adds
+
+
 def run_livetv_replace(args):
     """Auto-replacement for dead Live TV stored IDs. Report-only unless
     --apply (and --dry-run always wins). Writes ONLY js/app.js (one
@@ -3693,6 +3737,8 @@ def run_livetv_replace(args):
              "evidence": cev})
         log(f"    REPLACE {name}: {vid} -> {top} ({cev.get('title')})")
 
+    sports_adds = _sports_hunt(channels)
+    report["sports_added"] = sports_adds
     log("\n==== LIVETV-REPLACE REPORT (JSON) ====")
     log(json.dumps(report, ensure_ascii=False, indent=1))
     if args.report_out:
@@ -3704,7 +3750,7 @@ def run_livetv_replace(args):
         log("REPORT-ONLY — js/app.js and sw.js were NOT modified.")
         return 0
     replacements = replacements + strips
-    if not replacements:
+    if not replacements and not sports_adds:
         log("Nothing verified for replacement — js/app.js and sw.js "
             "unchanged.")
         return 0
@@ -3730,6 +3776,15 @@ def run_livetv_replace(args):
             r["evidence"].get("title") or "")
         applied.append(r)
         log(f"  APPLIED {r['channel']}: {r['stored']} -> {r['candidate']}")
+    for a in sports_adds:
+        entry = (f"  {{ name: '{a['name']}', nameBn: '{a['nameBn']}', "
+                 f"cat: 'sports', liveChannel: '{a['liveChannel']}' }},\n")
+        m2 = re.search(r"(const LIVE_CHANNELS = \[.*?)(\n\];)", src, re.S)
+        if m2 and a["liveChannel"] not in src:
+            src = src[:m2.start(2)] + "\n" + entry.rstrip("\n") + src[m2.start(2):]
+            applied.append({"channel": a["name"], "candidate": None,
+                            "sports_add": True})
+            log(f"  APPLIED SPORTS {a['name']}")
     if not applied:
         log("No replacement could be applied — files unchanged.")
         return 0
@@ -3747,12 +3802,12 @@ def run_livetv_replace(args):
         log("ERROR: js/app.js no longer parses after the write")
         return 2
     after_map = {c["name"]: c["youtubeId"] for c in after}
-    bad = [r for r in applied
-           if after_map.get(r["channel"]) != r["candidate"]]
+    bad = [r for r in applied if not r.get("sports_add")
+           and after_map.get(r["channel"]) != r["candidate"]]
     if bad:
         log(f"ERROR: verification failed for {[b['channel'] for b in bad]}")
         return 2
-    if len(after) != len(channels):
+    if len(after) != len(channels) + len(sports_adds):
         log("ERROR: channel count changed after the write")
         return 2
     log(f"Wrote {len(applied)} replacement(s) to js/app.js "
