@@ -5240,6 +5240,24 @@ SEARCH_QUERY_POOLS = [
         ("cartoon web series hindi dubbed episode 1", "series", "হিন্দি ডাবড", "হলিউড", "আমেরিকা"),
         ("bangla cartoon series episode animation", "series", "বাংলা", "ঢালিউড", "বাংলাদেশ"),
     ]),
+    # Owner 2026-12-13: EVERYTHING must come — dedicated anime
+    # pool (Bengali dub first, then Hindi, then Urdu; official
+    # channels only, same tier gates). Fixed first query runs
+    # every run so anime is never starved.
+    ("anime", 3, [
+        ("anime bangla dubbed full episode official pokemon bengali", "series", "বাংলা ডাবড", "জাপানি", "জাপান"),
+        ("bangla dubbed anime full movie official", "movie", "বাংলা ডাবড", "জাপানি", "জাপান"),
+        ("anime hindi dubbed full episode official crunchyroll", "series", "হিন্দি ডাবড", "জাপানি", "জাপান"),
+        ("hindi dubbed anime full movie official", "movie", "হিন্দি ডাবড", "জাপানি", "জাপান"),
+        ("pokemon hindi dubbed full episode official", "series", "হিন্দি ডাবড", "জাপানি", "জাপান"),
+        ("naruto hindi dubbed episode official", "series", "হিন্দি ডাবড", "জাপানি", "জাপান"),
+        ("demon slayer hindi dubbed episode official", "series", "হিন্দি ডাবড", "জাপানি", "জাপান"),
+        ("spy x family hindi dubbed episode official", "series", "হিন্দি ডাবড", "জাপানি", "জাপান"),
+        ("dragon ball hindi dubbed episode official", "series", "হিন্দি ডাবড", "জাপানি", "জাপান"),
+        ("beyblade hindi dubbed episode official", "series", "হিন্দি ডাবড", "জাপানি", "জাপান"),
+        ("anime urdu dubbed full episode official", "series", "উর্দু ডাবড", "জাপানি", "জাপান"),
+        ("urdu dubbed anime full movie official", "movie", "উর্দু ডাবড", "জাপানি", "জাপান"),
+    ]),
     ("natok", 2, [
         ("bangla natok 2025 full natok", "natok", "বাংলা", "ঢালিউড", "বাংলাদেশ"),
         ("new bangla natok 2026 full", "natok", "বাংলা", "ঢালিউড", "বাংলাদেশ"),
@@ -5270,7 +5288,8 @@ def _search_seed():
 # then natok/series so they are never starved by movie pools).
 _SEARCH_CAT_PRIORITY = ("request", "islamic-priority",
                         "bengali-dubbed", "natok", "series",
-                        "cartoon-animation", "hindi-dubbed",
+                        "cartoon-animation", "anime",
+                        "hindi-dubbed",
                         "urdu-dubbed", "bangladeshi-movie",
                         "hindi-movie")
 
@@ -5285,7 +5304,7 @@ def _search_queries_for_run(seed=None):
         # there first); the remaining picks rotate. Run #20
         # (2026-12-11) added nothing with rotating-only picks, so
         # proven ground is never skipped again.
-        fixed = 1 if cat in ("natok", "series") else 0
+        fixed = 1 if cat in ("natok", "series", "anime") else 0
         for j in range(take):
             if j < fixed:
                 q = pool[0]
