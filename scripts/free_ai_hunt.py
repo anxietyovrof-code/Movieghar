@@ -2368,6 +2368,13 @@ def _quality_block(meta):
 # must still pass every other gate (official studio, full movie,
 # year, poster, BD-playable) and the rating is stamped when known.
 GOOD_MOVIE_MIN_RATING = 6.5
+# v290 hunt: official providers to rotate every hunt (all genres/
+# countries/languages); caption track required for Bengali sub
+# auto-translate, embed-closed/no-caption titles are rejected.
+GOOD_MOVIE_HUNT_PROVIDERS = ("T-Series", "NH Studioz", "Zee Studios",
+    "Star Studios", "Eros Universe", "Goldmines", "Shemaroo",
+    "Pen Movies", "Rajshri", "SVF Movies", "Bongo Movies",
+    "Jaaz Multimedia", "Channel i Movies")
 
 
 def _good_movie_block(meta, rating=None):
@@ -7121,7 +7128,8 @@ FRESH_CODE_MARKERS = {
     "scripts/free_ai_hunt.py": ("GOOD_MOVIE_MIN_RATING",
                                 "_good_movie_block",  # v284 good-movie gate
                                 "BUG_FIX_LOOP_MAX",
-                                "_bug_fix_once", "LEGAL_FREE_SOURCES"),  # v286 loop + v288 sources
+                                "_bug_fix_once", "LEGAL_FREE_SOURCES",
+                                "GOOD_MOVIE_HUNT_PROVIDERS")  # v290 hunt,  # v286 loop + v288 sources
 }
 
 def _age_hours(iso, now):
