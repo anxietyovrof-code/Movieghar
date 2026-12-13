@@ -699,8 +699,10 @@ _YT_ID_RE = re.compile(r"^[A-Za-z0-9_-]{11}$")
 _ALLOWED_HOSTS = {
     "www.youtube.com", "youtube.com", "www.youtube-nocookie.com",
     "i.ytimg.com", "en.wikipedia.org", "bn.wikipedia.org",
-    "www.wikidata.org", "www.imdb.com", "v3-cinemeta.strem.io",
-    "archive.org", "api.github.com",
+    "www.wikidata.org", "www.imdb.com", "v2.sg.media-imdb.com",
+    "v3-cinemeta.strem.io",  # v292 IMDb rating verify/fill
+    "archive.org", "api.github.com", "thumb.wikimedia.org",
+    "upload.wikimedia.org", "images-assets.nasa.gov",  # v288/v292 legal sources
     "anxietyovrof-code.github.io", "movieghar-32l.pages.dev",
 }
 _MAX_HTTP_BYTES = 8 * 1024 * 1024
@@ -4673,13 +4675,17 @@ def _enrich_wiki(entry):
             "note": "wikipedia"}
 
 
-def _enrich_imdb(entry):
+def _enrich_imdb(entry, allow_series=False):
     """IMDb suggestion + Cinemeta lookup for one movie entry. tt-only
     candidates (a person nm... match once put crew junk in cast);
     role-words rejected in the suggestion stars fallback."""
     name = entry.get("name") or ""
-    year = entry.get("year")
+    _ym = re.search(r"(19|20)\d{2}", str(entry.get("year") or ""))
+    year = int(_ym.group(0)) if _ym else None
     base, _quals = _enrich_split_parens(name)
+    if allow_series:
+        base = re.sub(r"\s*[\u2014\-]\s*(season|s)\s*\d+\s*$", "",
+                      base, flags=re.I).strip()
     q = base.strip().lower()
     cands = []
     if q:
@@ -4695,12 +4701,21 @@ def _enrich_imdb(entry):
         if _enrich_norm(c.get("l", "")) != _enrich_norm(base):
             continue
         qq = (c.get("q") or "").lower()
-        if any(w in qq for w in ("series", "episode", "game",
-                                 "podcast", "music video")):
+        if any(w in qq for w in ("episode", "game", "podcast",
+                                 "music video")):
+            continue
+        if allow_series:
+            if "series" not in qq and "tv" not in qq:
+                continue
+        elif "series" in qq:
             continue
         cy = c.get("y")
-        if year and cy and cy != int(year):
-            continue
+        if year and cy:
+            if allow_series:
+                if not (cy <= int(year) <= cy + 15):
+                    continue
+            elif cy != int(year):
+                continue
         matches.append(c)
     if not matches:
         return {"cast": None, "genre": None, "url": None, "rating": None,
@@ -4710,15 +4725,18 @@ def _enrich_imdb(entry):
     url = f"https://www.imdb.com/title/{tt}/" if tt else None
     meta = None
     if tt:
+        _mtype = "series" if allow_series else "movie"
         d = _enrich_json(
-            f"https://v3-cinemeta.strem.io/meta/movie/{tt}.json")
+            f"https://v3-cinemeta.strem.io/meta/{_mtype}/{tt}.json")
         meta = (d or {}).get("meta")
     if meta:
         # Cinemeta must agree on name/year (wrong-id catch).
         name_ok = _enrich_norm(meta.get("name", "")) == _enrich_norm(base)
         myear = meta.get("year")
         year_ok = (myear is None or year is None
-                   or int(myear) == int(year))
+                   or int(myear) == int(year)
+                   or (allow_series
+                       and int(myear) <= int(year) <= int(myear) + 15))
         if name_ok and year_ok:
             if (_is_bengali_original(entry)
                     and entry.get("language") == "বাংলা"):
@@ -4757,7 +4775,7 @@ def _enrich_imdb(entry):
             "note": "IMDb match but no cast available"}
 
 
-def _enrich_lookup(entry, want_rating=False):
+def _enrich_lookup(entry, want_rating=False, allow_series=False):
     """Verified cast/genre for one movie: Wikipedia first, IMDb
     second. A source that verifies identity but lacks one field still
     supplies the other; the second source fills whatever is missing."""
@@ -4772,7 +4790,7 @@ def _enrich_lookup(entry, want_rating=False):
     source, url = "wikipedia", w["url"]
     rating = None
     if not cast or not genre or want_rating:
-        i = _enrich_imdb(entry)
+        i = _enrich_imdb(entry, allow_series=allow_series)
         rating = i.get("rating")
         if not cast and i["cast"]:
             cast, source, url = i["cast"], "imdb", i["url"]
@@ -4866,6 +4884,79 @@ def run_cast_fill(args):
 
 def run_genre_fill(args):
     return _run_enrich(args, "genre")
+
+
+# v292 correct IMDb ratings (owner 2026-12-14: "আইএমডিবি সঠিক
+# রেটিং এড করতে হবে"). Every stamped rating is re-verified against
+# IMDb suggestion + Cinemeta with strict title+year identity gates
+# (series: exact title, TV-series type, season year within series
+# run); a verified different value CORRECTS the stamp. Blank movie/
+# series ratings are filled rotating hourly. Never guessed: no
+# verified match = no badge. Rides health-check hourly.
+RATING_FILL_MAX_FILLS = 40
+RATING_FILL_MAX_ATTEMPTS = 120
+
+def run_rating_fill(args):
+    if requests is None:
+        log("ERROR: the 'requests' package is required")
+        return 2
+    feed, _ids, _titles = load_feed(args.root)
+    changed = []
+    rated = [e for e in feed if e.get("kind") in ("movie", "series")
+             and isinstance(e.get("rating"), (int, float))]
+    for e in rated:
+        try:
+            r = _enrich_imdb(e, allow_series=e.get("kind") == "series")
+        except Exception as ex:  # noqa: BLE001
+            log(f"  [rating-verify] {e.get('name')}: ERROR {ex}")
+            continue
+        v = r.get("rating")
+        if v is None:
+            log(f"  [rating-verify] {e.get('name')} ({e.get('year')}): "
+                f"kept {e['rating']} (no verified match this run)")
+        elif abs(float(v) - float(e["rating"])) > 0.05:
+            log(f"  [rating-fix] {e.get('name')} ({e.get('year')}): "
+                f"{e['rating']} -> {v} via {r.get('url')}")
+            e["rating"] = round(float(v), 1)
+            changed.append(e)
+        else:
+            log(f"  [rating-ok] {e.get('name')} ({e.get('year')}): {v}")
+    todo = [e for e in feed if e.get("kind") in ("movie", "series")
+            and not isinstance(e.get("rating"), (int, float))
+            and isinstance(e.get("year"), int)]
+    todo.sort(key=lambda e: (e.get("addedDate") or "",
+                             e.get("name") or ""), reverse=True)
+    if len(todo) > RATING_FILL_MAX_ATTEMPTS:
+        slot = int(time.time() // 3600)
+        start = (slot * RATING_FILL_MAX_ATTEMPTS) % len(todo)
+        todo = todo[start:] + todo[:start]
+    filled, attempts = [], 0
+    for e in todo:
+        if (len(filled) >= RATING_FILL_MAX_FILLS
+                or attempts >= RATING_FILL_MAX_ATTEMPTS):
+            break
+        attempts += 1
+        try:
+            r = _enrich_imdb(e, allow_series=e.get("kind") == "series")
+        except Exception as ex:  # noqa: BLE001
+            log(f"  [rating-fill] {e.get('name')}: ERROR {ex}")
+            continue
+        v = r.get("rating")
+        if v is not None and 0 < float(v) <= 10:
+            e["rating"] = round(float(v), 1)
+            filled.append(e)
+            log(f"  [rating-fill] + {e.get('name')} ({e.get('year')}): "
+                f"IMDb {e['rating']} via {r.get('url')}")
+    log(f"==== rating-fill SUMMARY: {len(changed)} corrected, "
+        f"{len(filled)} filled of {attempts} attempted, "
+        f"{len(rated)} pre-rated verified ====")
+    if args.dry_run or not args.apply:
+        log("REPORT-ONLY — feed NOT modified (pass --apply).")
+        return 0
+    if changed or filled:
+        _write_feed(args.root, feed)
+        log(f"Wrote {len(changed) + len(filled)} rating updates.")
+    return 0
 
 
 # ---------------------------------------------------------- poster upgrade
@@ -6712,7 +6803,7 @@ def _main():
                                        "search-hunt",
                                        "replace-dead", "livetv-detect",
                                        "livetv-replace", "cast-fill",
-                                       "genre-fill", "poster-upgrade",
+                                       "genre-fill", "rating-fill", "poster-upgrade",
                                        "dup-check", "weekly-report",
                                        "backup", "health-check",
                                        "self-repair", "requests", "bug-scan",
@@ -6765,6 +6856,8 @@ def _main():
         return run_cast_fill(args)
     if args.kind == "genre-fill":
         return run_genre_fill(args)
+    if args.kind == "rating-fill":
+        return run_rating_fill(args)
     if args.kind == "poster-upgrade":
         return run_poster_upgrade(args)
     if args.kind == "dup-check":
@@ -6789,6 +6882,12 @@ def _main():
             run_bug_scan(args)  # hourly bug scan rides health-check
         except Exception as e:  # noqa: BLE001
             log(f"[bug-scan] skipped safely: {e}")
+        try:
+            _ra = argparse.Namespace(**vars(args))
+            _ra.apply = not args.dry_run
+            run_rating_fill(_ra)  # v292 correct IMDb ratings hourly
+        except Exception as e:  # noqa: BLE001
+            log(f"[rating-fill] skipped safely: {e}")
         return rc
     if args.kind == "self-repair":
         return run_self_repair(args)
@@ -7129,7 +7228,8 @@ FRESH_CODE_MARKERS = {
                                 "_good_movie_block",  # v284 good-movie gate
                                 "BUG_FIX_LOOP_MAX",
                                 "_bug_fix_once", "LEGAL_FREE_SOURCES",
-                                "GOOD_MOVIE_HUNT_PROVIDERS")  # v290 hunt,  # v286 loop + v288 sources
+                                "GOOD_MOVIE_HUNT_PROVIDERS", "run_rating_fill",
+                                "RATING_FILL_MAX_FILLS")  # v292,  # v286 loop + v288 sources
 }
 
 def _age_hours(iso, now):
