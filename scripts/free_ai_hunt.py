@@ -226,6 +226,38 @@ def _sw_version_str(src):
     _prefix, ver = _sw_cache(src)
     return f"v{ver}" if ver is not None else ""
 
+# ---------------------------------------------------------- AI guide
+# Owner order 2026-12-13: "এগুলো যাতে ভুল না হয় সেই গাইড তৈরি করে দাও"
+# Full guide: docs/FREE_AI_GUIDE.md. The 2026-12-13 junk flood: one
+# Oscar short made Guardian/New Yorker/LA Times/NYT Opinion look like
+# natok providers and 94 news/opinion videos flooded the Natok tab;
+# after removal a stale snapshot union-merged 100 junk back in.
+# HARD RULE: news/opinion/newspaper/wire channels are NEVER VOD
+# (movie/natok/series) providers -- Live TV only. Enforced at every
+# entry point: feed-derived provider gate, candidate-write gate,
+# load_feed purge, and hourly bug-scan (even 1 entry is a bug).
+NEWS_PROVIDER_RE = re.compile(
+    r"guardian|new yorker|new york times|times opinion|"
+    r"los angeles times|washington post|wall street journal|"
+    r"\bbbc\b|\bcnn\b|al jazeera|reuters|associated press|"
+    r"bloomberg|\bnews\b|\bopinion\b|\bpress\b|\bjournal\b|"
+    r"\bherald\b|\btribune\b|\bgazette\b|\bchronicle\b|"
+    r"\bpost\b.*\bnews\b|daily mail|the telegraph|"
+    r"huffpost|buzzfeed news|sky news|fox news|nbc news|"
+    r"abc news|cbs news|euronews|france 24|dw news|"
+    r"সংবাদ|খবর", re.I)
+
+
+def _is_news_provider(name):
+    """True if a provider/channel name is news/opinion/institutional.
+    Such channels must never supply feed.json VOD entries."""
+    return bool(name and NEWS_PROVIDER_RE.search(str(name)))
+
+
+def _news_junk_entries(feed):
+    return [e for e in feed if isinstance(e, dict)
+            and _is_news_provider(e.get("providerName"))]
+
 # ---------------------------------------------------------------- channels
 # Every URL below was verified (2026-12-10) to resolve to the real official
 # channel. Bongo Movies' handle is @BongoBDMovies, so its channel-ID URL is
@@ -2117,6 +2149,10 @@ def _validate_feed_candidate(feed, baseline):
         if entry.get("kind") not in ("movie", "natok", "series"):
             raise FeedGuardError(
                 f"unknown kind refused: {entry.get('kind')!r}")
+        if _is_news_provider(entry.get("providerName")):
+            raise FeedGuardError(
+                "news/opinion provider refused (FREE_AI_GUIDE rule 1): "
+                f"{entry.get('providerName')!r} is never a VOD provider")
         for field, cap in (("name", 200), ("description", 1000),
                            ("cast", 300), ("providerName", 120)):
             v = entry.get(field)
@@ -2294,6 +2330,14 @@ def load_feed(root):
     path = os.path.join(root, FEED_PATH)
     data, raw = _read_feed_file(path)
     blocked = load_blocked_ids(root)
+    # Guide rule 4: news-provider junk never stays in the feed.
+    _junk = _news_junk_entries(data)
+    if _junk:
+        blocked |= {e["youtubeId"] for e in _junk if e.get("youtubeId")}
+        log(f"  guide: {len(_junk)} news-provider junk entr"
+            f"{'y' if len(_junk) == 1 else 'ies'} in feed.json "
+            "(FREE_AI_GUIDE rule 1) — filtered out; the next feed "
+            "write purges them for good")
     data, purged = _strip_blocked(data, blocked)
     if purged:
         log(f"  tombstones: {purged} blocked entr"
@@ -6217,10 +6261,7 @@ def _feed_derived_channels(feed, kind, known):
     # Require >=3 entries of this kind, a matching language majority
     # (natoks are Bangla; series Bangla/Hindi/Urdu/dubbed), and never
     # derive from news/opinion/institutional non-drama channels.
-    _NEWS_WORDS = ("guardian", "new yorker", "times opinion",
-                   "los angeles times", "new york times", "news",
-                   "opinion", "bbc", "cnn", "al jazeera", "reuters",
-                   "associated press", "washington post", "bloomberg")
+    # Guide rule 1+2: central news-provider gate (docs/FREE_AI_GUIDE.md)
     _OK_LANG = {"natok": {"বাংলা"},
                 "series": {"বাংলা", "হিন্দি", "উর্দু", "বাংলা ডাবড",
                            "হিন্দি ডাবড", "উর্দু ডাবড"}}.get(kind, set())
@@ -6236,7 +6277,7 @@ def _feed_derived_channels(feed, kind, known):
     for prov, entries in _prov_entries.items():
         if prov.lower() in known_labels or len(entries) < 3:
             continue
-        if any(w in prov.lower() for w in _NEWS_WORDS):
+        if _is_news_provider(prov):
             continue
         langs = _Counter(e.get("language") or "" for e in entries)
         if _OK_LANG and langs.most_common(1)[0][0] not in _OK_LANG:
@@ -6733,12 +6774,13 @@ def _bug_scan(feed, root):
                     "episode completion from official YouTube")
         except OSError:
             pass
-        _junk=[i for i in feed if i.get("kind")=="natok" and any(
-            w in (i.get("providerName") or "").lower() for w in
-            ("guardian","new yorker","times opinion","los angeles times"))]
-        if len(_junk)>6:
-            bugs.append(f"{len(_junk)} news-provider natoks (junk flood?)")
-            proposals.append("remove news-provider natoks; feed-derived gate fixed 2026-12-13")
+        _junk=_news_junk_entries(feed)
+        counts["newsProviderJunk"]=len(_junk)
+        if _junk:
+            bugs.append(f"{len(_junk)} news-provider junk entries "
+                        "(FREE_AI_GUIDE rule 1 violated)")
+            proposals.append("load_feed purges news-provider junk on "
+                             "next write; see docs/FREE_AI_GUIDE.md")
     except Exception:  # noqa: BLE001
         bugs.append("data/status.json missing/invalid")
     # dead-oEmbed sample (rotating by hour, max 10, light)
