@@ -1,13 +1,13 @@
 {
  "addedLast7Days": {
-  "movie": 1388,
-  "natok": 1678,
-  "series": 367
+  "movie": 1394,
+  "natok": 1750,
+  "series": 375
  },
- "addedLast7DaysTotal": 3433,
+ "addedLast7DaysTotal": 3519,
  "bugScan": {
-  "checkedAt": "2026-12-13T10:42:34.238072+00:00",
-  "entries": 3831,
+  "checkedAt": "2026-12-13T11:36:58.974352+00:00",
+  "entries": 3917,
   "counts": {
    "missing poster": 0,
    "missing year": 69,
@@ -17,7 +17,7 @@
    "blank kind": 0,
    "bad addedDate": 0,
    "series no episodes": 0,
-   "statusAgeHours": 0.9,
+   "statusAgeHours": 1.8,
    "oembedSampleDead": []
   },
   "bugs": [],
@@ -28,9 +28,9 @@
   "note": "code/player never auto-edited; proposals need review"
  },
  "byKind": {
-  "movie": 1779,
-  "natok": 1678,
-  "series": 374
+  "movie": 1785,
+  "natok": 1750,
+  "series": 382
  },
  "duplicateIds": 0,
  "duplicateTitleYearProvider": 5,
@@ -39,22 +39,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 0.4,
-   "entries": 3821,
+   "ageHours": 0.0,
+   "entries": 3917,
    "present": true
   },
   "checkedDate": "2026-12-13",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 3831,
+  "feedEntries": 3917,
   "hosts": [
    {
-    "feedEntries": 3824,
+    "feedEntries": 3838,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 3824,
+    "feedEntries": 3838,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -66,7 +66,7 @@
   "reasons": [],
   "selfDiagnosis": null,
   "status": "ok",
-  "swVersion": 252,
+  "swVersion": 253,
   "verdict": "ok"
  },
  "mergeProposals": [
@@ -127,9 +127,9 @@
   }
  ],
  "mergeProposalsDate": "2026-12-13",
- "moviesTotal": 1779,
- "moviesWithCast": 1087,
- "moviesWithGenre": 1717,
+ "moviesTotal": 1785,
+ "moviesWithCast": 1093,
+ "moviesWithGenre": 1723,
  "newestTitles": [
   {
    "addedDate": "2026-12-13",
@@ -232,6 +232,6 @@
    "name": "কেস ৩০৪০"
   }
  ],
- "totalTitles": 3831,
+ "totalTitles": 3917,
  "windowDays": 7
 }
