@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v250';
+const APP_VERSION = 'v251';
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -6429,6 +6429,22 @@ window.addEventListener('hashchange', () => { try { handlePlayHash(); } catch (e
     const b = document.getElementById(id);
     if (b) b.addEventListener('click', () => { closeModal('guideModal'); open(); });
   });
+  // v251: retry queued complaints whose email failed last time.
+  (async () => {
+    const pend = LS.get('pendingComplaints', []);
+    if (!pend.length) return;
+    const left = [];
+    for (const e of pend.slice(-20)) {
+      try {
+        const r = await fetch('https://formsubmit.co/ajax/anxietyovrof@gmail.com', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ _subject: 'সিনেমা ঝুলি অভিযোগ (আবার পাঠানো): ' + e.cat, _template: 'table', category: e.cat, message: e.msg, name_contact: e.name || '(দেওয়া হয়নি)', page: location.href, time: e.at })
+        });
+        if (!r.ok) left.push(e);
+      } catch (err) { left.push(e); }
+    }
+    LS.set('pendingComplaints', left);
+  })();
   const sendBtn = $('#complaintSend');
   if (!sendBtn) return;
   sendBtn.addEventListener('click', async () => {
@@ -6500,9 +6516,17 @@ window.addEventListener('hashchange', () => { try { handlePlayHash(); } catch (e
         clearTimeout(timer);
         emailed = r.ok;
       } catch (e) { emailed = false; }
+      if (!emailed) {
+        // v251 honest failure: email did NOT reach us. Keep it queued on
+        // this device and retry automatically next visit; tell the truth.
+        const pend = LS.get('pendingComplaints', []); pend.push(entry);
+        LS.set('pendingComplaints', pend.slice(-20));
+        banner.style.background = '#3b2a0d'; banner.style.borderColor = '#e6a817'; banner.style.color = '#ffe9b8';
+        banner.querySelector('strong').textContent = lang === 'bn' ? 'বার্তা এই ফোনে সেভ হয়েছে' : 'Saved on this phone';
+      }
       mailStatus.textContent = emailed
         ? (lang === 'bn' ? '✅ ইমেইলেও পৌঁছে গেছে' : '✅ Also delivered by email')
-        : (lang === 'bn' ? '✅ বার্তা সেভ করা হয়েছে — আমরা দেখবো' : '✅ Message saved — we will look into it');
+        : (lang === 'bn' ? '⚠️ দুঃখিত, ইমেইল পাঠানো যায়নি (নেট/সার্ভার সমস্যা)। বার্তাটি এই ফোনে সেভ আছে — পরেরবার সাইট খুললেই আবার পাঠানোর চেষ্টা হবে। চাইলে এখন আবার পাঠান।' : '⚠️ Sorry, the email could not be sent (network/server issue). Your message is saved on this phone and will be retried next visit. You can also send again now.');
       sendBtn.disabled = false;
       setTimeout(() => { sendBtn.textContent = origBtnText; }, 4000);
     })();
