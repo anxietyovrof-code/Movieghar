@@ -424,3 +424,23 @@ update it fast — tell the AI everything.)
 - ব্যাজ শুধু তখনই, যখন feed-এ যাচাই করা `rating` সংখ্যা স্ট্যাম্প আছে। রেটিং না থাকলে ব্যাজ নয় — কখনো অনুমান/ভুয়া রেটিং বসানো যাবে না।
 - নতুন মুভি/ওয়েব সিরিজ যোগের সময় যাচাই করা IMDb রেটিং (6.5+) `rating` ফিল্ডে স্ট্যাম্প করতে হবে, যাতে ব্যাজ নিজে থেকে আসে।
 - Marker `imdb-rating-badge` / `IMDb ★` app.js বা css-এ হারালে প্রতি ঘণ্টার bug-scan-এ বাগ ধরতে হবে।
+
+## v290 মুভি হান্ট শুরু — IMDb 6.5+ প্রমাণসহ (মালিক 2026-12-13 23:40)
+- "মুভি খুঁজে খুঁজে এড করা শুরু করে দেন": প্রতি হান্টে অফিসিয়াল
+  চ্যানেল (T-Series, NH Studioz, Zee Studios, Star Studios,
+  Eros Universe, Goldmines, Shemaroo, Pen, Rajshri, SVF, Bongo,
+  Jaaz, Channel i) থেকে সব জনরা/দেশ/ভাষার ফুল মুভি খুঁজবে।
+- যোগের আগে প্রতিটা যাচাই: IMDb রেটিং **6.5+** (সোর্সসহ,
+  নিচে হলে বাতিল — Chef 5.7, Thaanaa 6.3 বাদ), বছর 2010+,
+  duration মূল runtime-এর 85%+, 720p+ (1080p পছন্দ),
+  `playable_in_embed=True` + oEmbed 200 (Andhadhun embed বন্ধ
+  বলে বাদ), maxres poster HEAD 200, dedupe id+নাম।
+- বাংলা সাব গেট: caption track থাকতেই হবে (manual en/hi বা
+  ASR auto, যেখান থেকে auto-translate বাংলা হয়); caption
+  একদম না থাকলে এই হান্টে বাদ (Queen, Mary Kom বাদ)।
+  Scraped সাব কখনো নয়।
+- v290 প্রমাণ (১০টা, সব অফিসিয়াল, সাব যাচাই): Baby 7.9,
+  Pink 8.0, Aandavan Kattalai 8.0, Tumhari Sulu 7.0,
+  Omerta 7.1, Manmarziyaan 6.8, Kabir Singh 7.0,
+  Doctor 7.4, Sarbjit 7.4, NH10 7.2।
+- Marker: `GOOD_MOVIE_HUNT_PROVIDERS` হারালে বাগ।

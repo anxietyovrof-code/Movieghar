@@ -1,16 +1,16 @@
 {
- "checkedAt": "2026-12-13T23:52:00+06:00",
+ "checkedAt": "2026-12-13T23:54:00+06:00",
  "liveChannels": 100,
  "recentFixes": [
+  "IMDb 6.5+ ভালো মুভি হান্ট: Baby, Pink, Doctor-সহ ১০টা + বাংলা সাব (v290)",
   "মুভির পোস্টারে স্পষ্ট IMDb ★ রেটিং ব্যাজ (v289)",
-  "YouTube/Archive ছাড়া অন্য বৈধ ফ্রি সোর্স: Wikimedia Commons থেকে Blender ওপেন মুভি ৮টা (v288)",
-  "IMDb 6.5+ সব জনরা মুভি/ওয়েব সিরিজ + সব ভাষায় অটো বাংলা সাব (v287)"
+  "YouTube/Archive ছাড়া অন্য বৈধ ফ্রি সোর্স: Wikimedia Commons থেকে Blender ওপেন মুভি ৮টা (v288)"
  ],
  "titles": {
-  "total": 4049,
-  "movies": 1812,
+  "total": 4059,
+  "movies": 1822,
   "series": 399,
   "natoks": 1838
  },
- "version": "v289"
+ "version": "v290"
 }
