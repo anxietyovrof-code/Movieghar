@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v290';
+const APP_VERSION = 'v291';
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -1100,7 +1100,7 @@ function cardEl(item, opts) {
   const kindLabel = item.kind === 'series' ? t('series') : item.kind === 'natok' ? t('natok') : item.kind === 'other' ? t('other') : t('movies');
   if (!item.adult && item.year) poster.append(h('span', { class: 'card-badge', text: String(item.year) }));
   if (item.adult) poster.append(h('span', { class: 'adult-badge', text: '18+' }));
-  if (item.rating) poster.append(h('span', { class: 'card-rating imdb-rating-badge', title: 'IMDb rating', 'aria-label': 'IMDb rating ' + item.rating.toFixed(1), text: 'IMDb ★ ' + item.rating.toFixed(1) })); /* v290: poster IMDb badge — rating only when verified/stamped, never guessed */
+  if (item.rating) poster.append(h('span', { class: 'card-rating imdb-rating-badge', title: 'IMDb rating', 'aria-label': 'IMDb rating ' + item.rating.toFixed(1), text: 'IMDb ★ ' + item.rating.toFixed(1) })); /* v291: poster IMDb badge — rating only when verified/stamped, never guessed */
   if (item.aRated) poster.append(h('span', { class: 'arated-badge' + (item.rating ? ' arated-below' : ''), text: 'A rated' }));
   if (!item.adult) {
     const stripText = [labelEn(item.language || ''), kindLabel].filter(Boolean).join(' · ');
