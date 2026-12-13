@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v287';
+const APP_VERSION = 'v288';
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -147,7 +147,7 @@ const IDB = {
 };
 
 /* ---------------- URL allowlist & validation ---------------- */
-const VIDEO_HOSTS = ['archive.org', 'media.w3.org', 'vjs.zencdn.net', 'interactive-examples.mdn.mozilla.net', 'download.blender.org', 'streaming.madanichannel.tv', 'ekusheyserver.com', 'live.alarabiya.net'];
+const VIDEO_HOSTS = ['archive.org', 'media.w3.org', 'vjs.zencdn.net', 'interactive-examples.mdn.mozilla.net', 'download.blender.org', 'upload.wikimedia.org', 'images-assets.nasa.gov', 'streaming.madanichannel.tv' /* v288 legal free sources beyond YouTube/Archive: Wikimedia Commons CC + NASA public domain */, 'ekusheyserver.com', 'live.alarabiya.net'];
 function isAllowedVideoUrl(u) {
   try {
     const url = new URL(u, location.href);
@@ -156,7 +156,7 @@ function isAllowedVideoUrl(u) {
     if (url.hostname === location.hostname) return true; // same-origin relative assets
     const host = url.hostname.toLowerCase();
     if (VIDEO_HOSTS.includes(host)) return true;
-    if (host.endsWith('.archive.org') || host.endsWith('.w3.org') || host.endsWith('.blender.org')) return true;
+    if (host.endsWith('.archive.org') || host.endsWith('.w3.org') || host.endsWith('.blender.org') || host.endsWith('.wikimedia.org') || host.endsWith('.nasa.gov')) return true;
     return false;
   } catch (e) { return false; }
 }
