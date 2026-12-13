@@ -2231,7 +2231,8 @@ const LIVE_CHANNELS = [
   // 2026-12-13T01:11:54Z (UNPLAYABLE); new QlhN3AJyrxk verified: /live top +
   // oEmbed author "ABP NEWS" + watch-page isLive:true, play OK, channelId
   // matches, started 2026-12-13T05:55:32Z, "100 News LIVE".
-  { name: 'ABP News', nameBn: 'এবিপি নিউজ', cat: 'in', youtubeId: 'O2X71l8idqI', liveChannel: 'UCRWFSbif-RFENbBrSiez1DA' },
+  // v265: 2026-12-13 21:00 sweep — ABP News O2X71l8idqI ended; channel runs rotating topic lives (current fylSY_vwa7E), no genuine 24/7 ID — dead fixed ID removed, liveChannel embed follows current live.
+  { name: 'ABP News', nameBn: 'এবিপি নিউজ', cat: 'in', liveChannel: 'UCRWFSbif-RFENbBrSiez1DA' },
   // v39: +4 Indian 24/7 news channels (verified 2026-12-05 00:19 sweep:
   // oEmbed official author + isLive:true + play OK + embedding allowed).
   // DD News: one unbroken run since 2026-04-17, "24x7 News Channel",
