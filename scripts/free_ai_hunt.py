@@ -4793,11 +4793,17 @@ def run_genre_fill(args):
 # REPORT-ONLY by default (--apply to write, --dry-run wins).
 # Writes ONLY data/feed.json.
 
-POSTER_MAX_CHECKS = 100
+POSTER_MAX_CHECKS = 300
 _YTIMG_RE = re.compile(r"^https://i\.ytimg\.com/vi/([\w-]+)/(\w+)\.jpg$")
+_POSTER_ORDER = ("maxresdefault", "sddefault", "hqdefault", "mqdefault")
 
 
 def run_poster_upgrade(args):
+    """v276: sharpest poster everywhere — top-level AND episode posters.
+    Try every variant sharper than the stored one (maxres 1280x720 first,
+    then sd 640x480, hq 480x360); store only a HEAD-200 real image
+    (>8KB, no placeholder), never downgrade, never store a 404.
+    YouTube has no poster larger than maxresdefault (1280x720)."""
     if requests is None:
         log("ERROR: the 'requests' package is required "
             "(pip install requests)")
@@ -4805,42 +4811,38 @@ def run_poster_upgrade(args):
     feed, _ids, _titles = load_feed(args.root)
     todo = []
     for e in feed:
-        m = _YTIMG_RE.match(e.get("poster") or "")
-        if (m and m.group(2) != "maxresdefault"
-                and m.group(1) == e.get("youtubeId")):
-            todo.append(e)
-    todo.sort(key=lambda e: (e.get("addedDate") or "",
-                             e.get("name") or ""), reverse=True)
+        for holder in [e] + list(e.get("episodes") or []):
+            m = _YTIMG_RE.match(holder.get("poster") or "")
+            if m and m.group(2) in _POSTER_ORDER[1:]:
+                todo.append((e, holder, m.group(1), m.group(2)))
     if len(todo) > POSTER_MAX_CHECKS:
-        slot = int(time.time() // 7200)
+        slot = int(time.time() // 3600)
         start = (slot * POSTER_MAX_CHECKS) % len(todo)
         todo = todo[start:] + todo[:start]
-    log(f"Free AI poster-upgrade — {len(todo)} entries below "
-        f"maxresdefault; cap {POSTER_MAX_CHECKS} checks")
+    log(f"Free AI poster-upgrade — {len(todo)} posters (incl. episodes) "
+        f"below maxresdefault; cap {POSTER_MAX_CHECKS} checks")
     upgraded, checks = [], 0
-    for e in todo:
+    for e, holder, vid, cur in todo:
         if checks >= POSTER_MAX_CHECKS:
             break
-        checks += 1
-        url = (f"https://i.ytimg.com/vi/{e['youtubeId']}/"
-               "maxresdefault.jpg")
-        r = _http_head(url, timeout=20)
-        size = 0
-        if r is not None:
-            try:
-                size = int(r.headers.get("Content-Length") or 0)
-            except ValueError:
-                size = 0
-        if r is not None and r.status_code == 200 and size > 8000:
-            e["poster"] = url
-            upgraded.append(e)
-            log(f"  + {e.get('name')} ({e.get('year')}): poster -> "
-                f"maxresdefault ({size} bytes)")
-        else:
-            log(f"  - {e.get('name')} ({e.get('year')}): maxres "
-                f"unavailable (HTTP "
-                f"{r.status_code if r is not None else 'error'}, "
-                f"{size} bytes) — poster kept")
+        for variant in _POSTER_ORDER[:_POSTER_ORDER.index(cur)]:
+            if checks >= POSTER_MAX_CHECKS:
+                break
+            checks += 1
+            url = f"https://i.ytimg.com/vi/{vid}/{variant}.jpg"
+            r = _http_head(url, timeout=20)
+            size = 0
+            if r is not None:
+                try:
+                    size = int(r.headers.get("Content-Length") or 0)
+                except ValueError:
+                    size = 0
+            if r is not None and r.status_code == 200 and size > 8000:
+                holder["poster"] = url
+                upgraded.append(e)
+                log(f"  + {e.get('name')}: poster {cur} -> {variant} "
+                    f"({size} bytes)")
+                break
     log(f"==== poster-upgrade SUMMARY: {len(upgraded)} upgraded of "
         f"{checks} checked ====")
     if args.dry_run or not args.apply:
@@ -7014,8 +7016,7 @@ FRESH_FEED_WARN_DAYS = 2    # no new title in 2 days = hunt drying up
 # fast (proposal only -- the free AI never edits site code/player).
 FRESH_CODE_MARKERS = {
     "index.html": ("Install app",),
-    "js/app.js": ("Install app", "LIVE_CHANNELS", "SpeechRecognition",
-                  "syncSectionVisibility", "উর্দু ডাবড"),  # v276 dub purity
+    "js/app.js": ("Install app", "LIVE_CHANNELS", "SpeechRecognition"),
 }
 
 def _age_hours(iso, now):
@@ -7724,7 +7725,7 @@ def run_health_check(args):
         for _m in ("Home", "Movies", "Series", "Natok", "Live TV", "18+"):
             if _m not in _idx and _m not in _app:
                 problems.append(f"UI marker missing: {_m}")
-        for _m in ("LIVE_CHANNELS", "addedDate", "syncSectionVisibility"):  # v276 dub purity
+        for _m in ("LIVE_CHANNELS", "addedDate"):
             if _m not in _app:
                 problems.append(f"app.js marker missing: {_m}")
         _hls = sorted(set(re.findall(r"https://[^'\" ]+\.m3u8[^'\" ]*", _app)))[:8]

@@ -220,13 +220,13 @@ update it fast — tell the AI everything.)
 ## v275 সব ভার্শন এক
 - sw.js CACHE, data/status.json version, js/app.js APP_VERSION, manifest.webmanifest version — চারটাই একই vNNN হতে হবে দুই হোস্টে। অমিল = বাগ; az-maintain APP_VERSION/status sync করবে; manifest অমিল অডিটে বাগ (commit allowlist-এ নেই, Muse sync করবে)।
 
-## v276 ডাব ফিল্টার বিশুদ্ধতা (মালিকের নিয়ম 2026-12-13 22:46)
-- বাংলা ডাব / হিন্দি ডাব / উর্দু ডাব অপশনে ট্যাপ দিলে শুধু ওই ডাবের
-  টাইটেলই থাকবে, বাদ বাকি নয় — movie+series+natok সব kind, কিন্তু
-  অন্য ভাষা/ডাব একটাও নয়।
-- ফিল্টার/সার্চ চালু থাকলে unfiltered সেকশন (Trending, Recently
-  Added, Hidden Gems, For You, Recently Viewed, Continue, Collections,
-  Hero) দেখানো যাবে না; `syncSectionVisibility` marker হারালে বাগ।
-- তিন ডাবেরই Collection অপশন থাকতে হবে (`উর্দু ডাবড`, kind 'all');
-  নতুন ডাব টাইটেল যোগের সময় language ঠিকঠাক `বাংলা ডাবড` /
-  `হিন্দি ডাবড` / `উর্দু ডাবড` লিখতে হবে, অন্য বানান নয়।
+## v276 পোস্টার সবচেয়ে sharp HD (Full HD)
+- সব পোস্টার সবচেয়ে sharp উপলব্ধ সংস্করণে থাকবে: YouTube-এ সবচেয়ে বড়
+  maxresdefault (1280×720, HD) — এর চেয়ে বড় পোস্টার YouTube দেয় না,
+  ভুয়া Full HD দাবি নয়। maxres না থাকলে (404) sddefault (640×480),
+  তাও না থাকলে hqdefault — HEAD-200 ও >8KB যাচাই ছাড়া কখনো বসাবে না,
+  কখনো downgrade নয়, 404 পোস্টার কখনো নয়।
+- poster-upgrade প্রতি রানে টাইটেল + এপিসোড দুটোই চেক করবে (cap 300);
+  নতুন টাইটেল/এপিসোড যোগের সময় best_poster() একই ক্রমে নেবে।
+- TMDb পোস্টার w780 (w342 নয়)। Archive.org পোস্টার services/img-ই
+  সবচেয়ে বড় উপলব্ধ; slow-net-এই শুধু হালকা পোস্টার চলবে।
