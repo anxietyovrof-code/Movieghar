@@ -1,6 +1,6 @@
-# সিনেমা ঝুলি — CinemaJhuli (Standalone)
+# মুভিঘর — Movieghar (Standalone)
 
-A complete, standalone সিনেমা ঝুলি website that runs on **any static hosting** —
+A complete, standalone মুভিঘর website that runs on **any static hosting** —
 GitHub Pages (free), Netlify, Vercel, or any plain web server. No build step, no
 server, no `npm install`. Just upload this folder and open `index.html`.
 

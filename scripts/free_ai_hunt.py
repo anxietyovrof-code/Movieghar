@@ -75,7 +75,7 @@
 #    trusted family, else >=1M followers + AI judge
 #    official_uploader=true); every other gate unchanged.
 # =====================================================================
-"""Free AI movie + natok + series hunt for সিনেমা ঝুলি (public movie site).
+"""Free AI movie + natok + series hunt for মুভিঘর (public movie site).
 
 Runs on GitHub Actions (free, public repo) on a schedule. It scans the
 recent uploads of small lists of VERIFIED official studio YouTube channels,
@@ -198,7 +198,7 @@ except ImportError:  # pragma: no cover
 FEED_PATH = os.path.join("data", "feed.json")
 FEED_BACKUP_PATH = os.path.join("data", "feed-backup.json")
 FEED_BACKUP_META_PATH = os.path.join("data", "feed-backup.meta.json")
-UA = {"User-Agent": "CinemaJhuliFreeHunt/1.0 (github.com/anxietyovrof-code/Movieghar)"}
+UA = {"User-Agent": "MoviegharFreeHunt/1.0 (github.com/anxietyovrof-code/Movieghar)"}
 
 # ---------------------------------------------------------------- channels
 # Every URL below was verified (2026-12-10) to resolve to the real official
@@ -6152,7 +6152,7 @@ def _feed_derived_channels(feed, kind, known):
 
 def _main():
     ap = argparse.ArgumentParser(
-        description="Free AI movie/natok/series hunt for সিনেমা ঝুলি")
+        description="Free AI movie/natok/series hunt for মুভিঘর")
     ap.add_argument("--root", default=".", help="repo checkout root (default: .)")
     ap.add_argument("--dry-run", action="store_true",
                     help="check everything but do not write data/feed.json")
