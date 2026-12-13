@@ -6090,16 +6090,43 @@ def _feed_derived_channels(feed, kind, known):
     at 12 new channels/run. Returns channel dicts like SERIES_CHANNELS."""
     known_ids = {c.get("channel_id") for c in known}
     known_labels = {(c.get("label") or "").lower() for c in known}
-    by_provider = {}
+    # Bug fix 2026-12-13: a single mis-filed entry (e.g. an Oscar short
+    # from a news channel) must NOT turn that channel into a natok/series
+    # provider — that flooded the Natok tab with 94 news/opinion videos.
+    # Require >=3 entries of this kind, a matching language majority
+    # (natoks are Bangla; series Bangla/Hindi/Urdu/dubbed), and never
+    # derive from news/opinion/institutional non-drama channels.
+    _NEWS_WORDS = ("guardian", "new yorker", "times opinion",
+                   "los angeles times", "new york times", "news",
+                   "opinion", "bbc", "cnn", "al jazeera", "reuters",
+                   "associated press", "washington post", "bloomberg")
+    _OK_LANG = {"natok": {"বাংলা"},
+                "series": {"বাংলা", "হিন্দি", "উর্দু", "বাংলা ডাবড",
+                           "হিন্দি ডাবড", "উর্দু ডাবড"}}.get(kind, set())
+    from collections import Counter as _Counter
+    _prov_entries = {}
     for e in feed:
         if e.get("kind") != kind:
             continue
         prov = (e.get("providerName") or "").replace(" (Official)", "").strip()
-        vid = e.get("youtubeId")
-        if prov and vid and prov.lower() not in known_labels:
-            by_provider.setdefault(prov, e)
+        if prov and e.get("youtubeId"):
+            _prov_entries.setdefault(prov, []).append(e)
+    by_provider = {}
+    for prov, entries in _prov_entries.items():
+        if prov.lower() in known_labels or len(entries) < 3:
+            continue
+        if any(w in prov.lower() for w in _NEWS_WORDS):
+            continue
+        langs = _Counter(e.get("language") or "" for e in entries)
+        if _OK_LANG and langs.most_common(1)[0][0] not in _OK_LANG:
+            continue
+        by_provider[prov] = entries[0]
+    # Most-proven providers first (was: first 24 in feed order, starving
+    # real drama channels behind one-off providers).
+    _ordered = sorted(by_provider.items(),
+                      key=lambda kv: -len(_prov_entries[kv[0]]))
     out = []
-    for prov, e in list(by_provider.items())[:24]:
+    for prov, e in _ordered[:24]:
         if len(out) >= 12:
             break
         try:
@@ -6543,6 +6570,24 @@ def _bug_scan(feed, root):
             counts["statusAgeHours"] = round(age_h, 1)
             if age_h > 2:
                 bugs.append(f"data/status.json is {age_h:.0f}h old")
+        # status must agree with the live feed + sw.js (2026-12-13:
+        # status said v254/3917/87 while site was v255/3968/100)
+        _tot=(st.get("titles") or {}).get("total")
+        if _tot is not None and abs(int(_tot)-len(feed))>30:
+            bugs.append(f"status titles {_tot} != feed {len(feed)}")
+        try:
+            _sw=open(os.path.join(root,"sw.js"),encoding="utf-8").read()
+            _m=re.search(r"cinemaghar-(v\d+)",_sw)
+            if _m and st.get("version") and st["version"]!=_m.group(1):
+                bugs.append(f"status version {st['version']} != sw {_m.group(1)}")
+        except OSError:
+            pass
+        _junk=[i for i in feed if i.get("kind")=="natok" and any(
+            w in (i.get("providerName") or "").lower() for w in
+            ("guardian","new yorker","times opinion","los angeles times"))]
+        if len(_junk)>6:
+            bugs.append(f"{len(_junk)} news-provider natoks (junk flood?)")
+            proposals.append("remove news-provider natoks; feed-derived gate fixed 2026-12-13")
     except Exception:  # noqa: BLE001
         bugs.append("data/status.json missing/invalid")
     # dead-oEmbed sample (rotating by hour, max 10, light)
@@ -6743,8 +6788,14 @@ def run_az_maintain(args):
     try:
         m=re.search(r"cinemaghar-(v\d+)",open(os.path.join(args.root,"sw.js"),encoding="utf-8").read()); ver=m.group(1) if m else ""
     except OSError: pass
-    try: live=len(parse_live_channels(args.root))
-    except Exception: live=87
+    try: live=len(parse_live_channels(args.root) or [])
+    except Exception: live=0
+    if not live:  # keep last known count, never a hardcoded stale one
+        try:
+            live=int(json.load(open(os.path.join(
+                args.root,"data/status.json"),encoding="utf-8")
+                ).get("liveChannels") or 0)
+        except Exception: live=0
     now=datetime.now(timezone(timedelta(hours=6)))
     if args.apply and not args.dry_run:
         sp=os.path.join(args.root,"data/status.json"); old={}

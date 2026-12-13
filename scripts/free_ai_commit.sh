@@ -19,29 +19,80 @@ SAVE="$(mktemp -d)"; BASE_SHA="$(git rev-parse HEAD)"
 for f in $FILES; do if [ -f "$f" ]; then mkdir -p "$SAVE/$(dirname "$f")"; cp "$f" "$SAVE/$f"; fi; done
 merge_onto_latest() {
   gitc fetch origin main
+  # Bug fix 2026-12-13: old union-merge dropped (a) new episodes appended
+  # to an existing series (fill-blanks only), (b) hunt deletions of dead
+  # titles, (c) entries without youtubeId, and overwrote newer
+  # status.json with the hunt's stale copy. Now: 3-way per-entry merge
+  # against the hunt's base feed; episodes union by id; deletions
+  # propagate when main did not touch the entry; status copied only
+  # when newer than main's.
+  git show "$BASE_SHA:data/feed.json" > "$SAVE/base-feed.json" 2>/dev/null || echo '[]' > "$SAVE/base-feed.json"
   git reset --hard origin/main
-  python3 - "$SAVE/data/feed.json" <<'PY'
+  python3 - "$SAVE/data/feed.json" "$SAVE/base-feed.json" <<'PYEOF'
 import json,sys
-try: hunt=json.load(open(sys.argv[1],encoding="utf-8"))
-except Exception: hunt=None
-if isinstance(hunt,list):
-    cur=json.load(open("data/feed.json",encoding="utf-8"))
-    by={e.get("youtubeId"):e for e in cur if isinstance(e,dict) and e.get("youtubeId")}
-    added=0
-    for e in hunt:
-        if not isinstance(e,dict): continue
-        yid=e.get("youtubeId")
-        if yid and yid in by:
-            for k,v in e.items():
-                if by[yid].get(k) in (None,"",[],{}) and v not in (None,"",[],{}): by[yid][k]=v
-        elif yid:
-            cur.append(e); by[yid]=e; added+=1
-    json.dump(cur,open("data/feed.json","w",encoding="utf-8"),ensure_ascii=False)
-    print(f"union-merge: +{added} hunt entries, total {len(cur)}")
-PY
-  for f in data/ai-report.json data/feed-backup.json data/feed-backup.meta.json data/status.json sitemap.xml; do
+def load(path):
+    try:
+        d=json.load(open(path,encoding="utf-8"))
+        return d if isinstance(d,list) else []
+    except Exception:
+        return []
+hunt,base,cur=load(sys.argv[1]),load(sys.argv[2]),load("data/feed.json")
+def key(e):
+    return e.get("youtubeId") or ("url:"+e["videoUrl"] if e.get("videoUrl") else None)
+base_by={key(e):e for e in base if isinstance(e,dict) and key(e)}
+hunt_by={key(e):e for e in hunt if isinstance(e,dict) and key(e)}
+out=[]; added=deleted=updated=0
+for e in cur:
+    k=key(e) if isinstance(e,dict) else None
+    if k and k in base_by and k not in hunt_by:
+        if e==base_by[k]:
+            deleted+=1; continue
+        out.append(e); continue
+    if k and k in hunt_by and hunt_by[k]!=base_by.get(k):
+        h=hunt_by[k]
+        if e==base_by.get(k):
+            out.append(h); updated+=1; continue
+        merged=dict(e)
+        for kk,v in h.items():
+            if kk=="episodes" and isinstance(v,list):
+                eps=list(merged.get("episodes") or [])
+                seen={x.get("youtubeId") or x.get("url") or x.get("name") for x in eps if isinstance(x,dict)}
+                for x in v:
+                    xk=(x.get("youtubeId") or x.get("url") or x.get("name")) if isinstance(x,dict) else None
+                    if xk not in seen:
+                        eps.append(x); seen.add(xk)
+                merged["episodes"]=eps
+            elif merged.get(kk) in (None,"",[],{}) and v not in (None,"",[],{}):
+                merged[kk]=v
+        out.append(merged); updated+=1; continue
+    out.append(e)
+cur_keys={key(e) for e in cur if isinstance(e,dict) and key(e)}
+for e in hunt:
+    k=key(e) if isinstance(e,dict) else None
+    if k and k not in cur_keys and k not in base_by:
+        out.append(e); added+=1
+    elif not k and e not in cur and e not in base:
+        out.append(e); added+=1
+json.dump(out,open("data/feed.json","w",encoding="utf-8"),ensure_ascii=False)
+print(f"3way-merge: +{added} -{deleted} ~{updated} total {len(out)}")
+PYEOF
+  for f in data/ai-report.json data/feed-backup.json data/feed-backup.meta.json sitemap.xml; do
     if [ -f "$SAVE/$f" ]; then cp "$SAVE/$f" "$f"; fi
   done
+  if [ -f "$SAVE/data/status.json" ]; then
+    python3 - "$SAVE/data/status.json" <<'PYEOF'
+import json,sys,shutil
+try:
+    new=json.load(open(sys.argv[1],encoding="utf-8"))
+    cur=json.load(open("data/status.json",encoding="utf-8"))
+    if str(new.get("checkedAt",""))>=str(cur.get("checkedAt","")):
+        shutil.copy(sys.argv[1],"data/status.json")
+    else:
+        print("status.json: main copy newer, keeping it")
+except Exception:
+    shutil.copy(sys.argv[1],"data/status.json")
+PYEOF
+  fi
   for f in js/app.js sw.js; do
     if [ -f "$SAVE/$f" ] && ! cmp -s "$SAVE/$f" "$f"; then
       git show "$BASE_SHA:$f" > "$SAVE/base.tmp" 2>/dev/null || cp "$f" "$SAVE/base.tmp"
@@ -53,7 +104,7 @@ PY
 }
 for i in 1 2 3 4 5; do
   merge_onto_latest
-  git add -- $FILES
+  for f in $FILES; do if [ -e "$f" ]; then git add -- "$f"; fi; done
   if git diff --cached --quiet; then echo "Nothing left to commit after merge."; exit 0; fi
   git commit -m "Free AI hunt: add verified movies, natoks and series episodes"
   if gitc push origin HEAD:main; then echo "Pushed on attempt $i"; exit 0; fi
