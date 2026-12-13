@@ -1,241 +1,44 @@
 {
  "addedLast7Days": {
   "movie": 1395,
-  "natok": 1788,
-  "series": 379
+  "natok": 1856,
+  "series": 382
  },
- "addedLast7DaysTotal": 3562,
+ "addedLast7DaysTotal": 3633,
  "bugScan": {
-  "checkedAt": "2026-12-13T12:26:59.759235+00:00",
-  "entries": 3960,
+  "checkedAt": "2026-12-13T13:24:06.207384+00:00",
+  "entries": 4031,
   "counts": {
    "missing poster": 0,
    "missing year": 69,
    "missing genre": 64,
-   "missing cast": 693,
+   "missing cast": 692,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
    "series no episodes": 0,
-   "statusAgeHours": 0.3,
+   "statusAgeHours": 0.9,
    "oembedSampleDead": []
   },
-  "bugs": [],
+  "bugs": [
+   "status titles 3871 != feed 4031",
+   "status version v255 != sw v257",
+   "100 news-provider natoks (junk flood?)"
+  ],
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
-   "cast-fill mode fills hero names hourly"
+   "cast-fill mode fills hero names hourly",
+   "remove news-provider natoks; feed-derived gate fixed 2026-12-13"
   ],
   "note": "code/player never auto-edited; proposals need review"
  },
  "byKind": {
   "movie": 1786,
-  "natok": 1788,
-  "series": 386
+  "natok": 1856,
+  "series": 389
  },
- "duplicateIds": 0,
- "duplicateTitleYearProvider": 5,
- "generatedDate": "2026-12-13",
- "health": {
-  "aiReportPresent": true,
-  "aiReportValid": true,
-  "backup": {
-   "ageHours": 0.0,
-   "entries": 3960,
-   "present": true
-  },
-  "checkedDate": "2026-12-13",
-  "daysSinceNewestAddition": 0,
-  "feedEntries": 3960,
-  "hosts": [
-   {
-    "feedEntries": 3962,
-    "feedHttp": 200,
-    "http": 200,
-    "url": "https://anxietyovrof-code.github.io/Movieghar/"
-   },
-   {
-    "feedEntries": 3962,
-    "feedHttp": 200,
-    "http": 200,
-    "url": "https://movieghar-32l.pages.dev/"
-   }
-  ],
-  "lastRestore": null,
-  "newestAddedDate": "2026-12-13",
-  "problems": [],
-  "reasons": [],
-  "selfDiagnosis": null,
-  "status": "ok",
-  "swVersion": 254,
-  "verdict": "ok"
- },
- "mergeProposals": [
-  {
-   "drop": [
-    "Ami Tomar Jonno Pagol"
-   ],
-   "dropYoutubeIds": [
-    "nwvE35QPMq0"
-   ],
-   "keep": "Ami Tomar Jonno Pagol",
-   "keepYoutubeId": "ezFtyn2Ne3Y",
-   "reason": "same title+year+provider ami tomar jonno pagol (2022)"
-  },
-  {
-   "drop": [
-    "Family Crisis Reloaded"
-   ],
-   "dropYoutubeIds": [
-    "Ag3hg135RUA"
-   ],
-   "keep": "Family Crisis Reloaded",
-   "keepYoutubeId": "bPBKQcz7MqA",
-   "reason": "same title+year+provider family crisis reloaded (2022)"
-  },
-  {
-   "drop": [
-    "ft Ziaul Faruq Apurba"
-   ],
-   "dropYoutubeIds": [
-    "X3-PacPBlY4"
-   ],
-   "keep": "ft. Ziaul Faruq Apurba",
-   "keepYoutubeId": "SvpSTM6xMQs",
-   "reason": "same title+year+provider ft ziaul faruq apurba (2017)"
-  },
-  {
-   "drop": [
-    "Mr Bangladesh"
-   ],
-   "dropYoutubeIds": [
-    "hlZpXl0ICrg"
-   ],
-   "keep": "Mr Bangladesh",
-   "keepYoutubeId": "aPwCtowIS74",
-   "reason": "same title+year+provider mr bangladesh (2018)"
-  },
-  {
-   "drop": [
-    "Tikka"
-   ],
-   "dropYoutubeIds": [
-    "bfwuISvxl_I"
-   ],
-   "keep": "Tikka",
-   "keepYoutubeId": "USzS08jM4Hs",
-   "reason": "same title+year+provider tikka (2022)"
-  }
- ],
- "mergeProposalsDate": "2026-12-13",
- "moviesTotal": 1786,
- "moviesWithCast": 1093,
- "moviesWithGenre": 1723,
- "newestTitles": [
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "স্লোমো সোলায়মান"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "সেলুন ২"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "সরল জামাই"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "শিক্ষিত বউ"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "মায়াপাখি"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "মন পাগল"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "ব্রেকিং নিউজ"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "ফিরে এসো অনিন্দিতা"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "প্রেমের মরা জলে ডোবে না"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "প্রায়শ্চিত্ত"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "পরিবার"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "দেবরকে বিয়ে"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "দে দৌড়"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "দাদার বাড়ি"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "ড্যাডি কুল"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "ডুবে আছি তোরি মাঝে"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "ডানপিটে"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "জিয়াউল ফারুক অপূর্ব অভিনীত সেরা দুটি"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "জামাই ৪২০"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "চাপাবাজ বউ"
-  }
- ],
- "totalTitles": 3960,
- "windowDays": 7,
  "complaints": {
-  "checkedAt": "2026-12-13T12:26:59.104661+00:00",
+  "checkedAt": "2026-12-13T13:24:05.425263+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -303,5 +106,216 @@
     "reply": "ধন্যবাদ! ‘Bal Ganesh / Krishna Aur Kans / Chaar Sahibzaade’-এর অফিসিয়াল ফ্রি সংস্করণ খোঁজা শুরু হয়েছে — পেলেই নিজে থেকে সাইটে যোগ হয়ে যাবে। একটু অপেক্ষা করুন, আমরা আছি আপনার পাশে।"
    }
   ]
- }
+ },
+ "duplicateIds": 0,
+ "duplicateTitleYearProvider": 5,
+ "generatedDate": "2026-12-13",
+ "health": {
+  "aiReportPresent": true,
+  "aiReportValid": true,
+  "backup": {
+   "ageHours": 0.0,
+   "entries": 4031,
+   "present": true
+  },
+  "checkedDate": "2026-12-13",
+  "daysSinceNewestAddition": 0,
+  "feedEntries": 4031,
+  "hosts": [
+   {
+    "feedEntries": 3874,
+    "feedHttp": 200,
+    "http": 200,
+    "url": "https://anxietyovrof-code.github.io/Movieghar/"
+   },
+   {
+    "feedEntries": 3874,
+    "feedHttp": 200,
+    "http": 200,
+    "url": "https://movieghar-32l.pages.dev/"
+   }
+  ],
+  "lastRestore": {
+   "date": "2026-12-13",
+   "entries": 3960,
+   "reason": "feed count 3871 implausibly low vs backup 3960"
+  },
+  "newestAddedDate": "2026-12-13",
+  "problems": [],
+  "reasons": [],
+  "selfDiagnosis": null,
+  "status": "ok",
+  "swVersion": 257,
+  "verdict": "ok"
+ },
+ "lastRestore": {
+  "date": "2026-12-13",
+  "entries": 3960,
+  "reason": "feed count 3871 implausibly low vs backup 3960"
+ },
+ "mergeProposals": [
+  {
+   "drop": [
+    "Ami Tomar Jonno Pagol"
+   ],
+   "dropYoutubeIds": [
+    "nwvE35QPMq0"
+   ],
+   "keep": "Ami Tomar Jonno Pagol",
+   "keepYoutubeId": "ezFtyn2Ne3Y",
+   "reason": "same title+year+provider ami tomar jonno pagol (2022)"
+  },
+  {
+   "drop": [
+    "Family Crisis Reloaded"
+   ],
+   "dropYoutubeIds": [
+    "Ag3hg135RUA"
+   ],
+   "keep": "Family Crisis Reloaded",
+   "keepYoutubeId": "bPBKQcz7MqA",
+   "reason": "same title+year+provider family crisis reloaded (2022)"
+  },
+  {
+   "drop": [
+    "ft Ziaul Faruq Apurba"
+   ],
+   "dropYoutubeIds": [
+    "X3-PacPBlY4"
+   ],
+   "keep": "ft. Ziaul Faruq Apurba",
+   "keepYoutubeId": "SvpSTM6xMQs",
+   "reason": "same title+year+provider ft ziaul faruq apurba (2017)"
+  },
+  {
+   "drop": [
+    "Mr Bangladesh"
+   ],
+   "dropYoutubeIds": [
+    "hlZpXl0ICrg"
+   ],
+   "keep": "Mr Bangladesh",
+   "keepYoutubeId": "aPwCtowIS74",
+   "reason": "same title+year+provider mr bangladesh (2018)"
+  },
+  {
+   "drop": [
+    "Tikka"
+   ],
+   "dropYoutubeIds": [
+    "bfwuISvxl_I"
+   ],
+   "keep": "Tikka",
+   "keepYoutubeId": "USzS08jM4Hs",
+   "reason": "same title+year+provider tikka (2022)"
+  }
+ ],
+ "mergeProposalsDate": "2026-12-13",
+ "moviesTotal": 1786,
+ "moviesWithCast": 1094,
+ "moviesWithGenre": 1723,
+ "newestTitles": [
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "স্লোমো সোলায়মান"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "সেলুন ২"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "সুন্দর দিন গুলো কেন স্বপ্নের মতোই ক্ষণস্থায়ী"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "সিঙ্গেল ঘটক"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "সরল জামাই"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "সন্দেহের অবকাশ"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "সন্তান যখন সাহেব"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "শিক্ষিত বউ"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "মায়াবতী তুমি কেন আমার হলে না"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "মায়াপাখি"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "মন ফড়িং"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "মন পাগল"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "ব্রেকিং নিউজ"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "বেঈমান বয়ফ্রেন্ড"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "বাটপার জামাই"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "বাংলাদেশ নিয়ে দুই জাপানির জানা-অজানা গল্প"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "বলদের প্রেম"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "বয়ফ্রেন্ডের মুখ খারাপ"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "বন্ধুর বউ"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "ফিরে এসো অনিন্দিতা"
+  }
+ ],
+ "totalTitles": 4031,
+ "windowDays": 7
 }
