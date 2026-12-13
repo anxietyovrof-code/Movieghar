@@ -1,18 +1,18 @@
 {
  "addedLast7Days": {
-  "movie": 1187,
-  "natok": 1783,
-  "series": 331
+  "movie": 1189,
+  "natok": 1789,
+  "series": 334
  },
- "addedLast7DaysTotal": 3301,
+ "addedLast7DaysTotal": 3312,
  "bugScan": {
-  "checkedAt": "2026-12-13T20:58:56.868948+00:00",
-  "entries": 4092,
+  "checkedAt": "2026-12-13T21:43:34.734630+00:00",
+  "entries": 4103,
   "counts": {
    "missing poster": 0,
    "missing year": 69,
-   "missing genre": 69,
-   "missing cast": 687,
+   "missing genre": 70,
+   "missing cast": 676,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
@@ -22,7 +22,7 @@
    "swVersion": "v294",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 29,
+   "singleEpisodeSeries": 26,
    "singleEpisodeSample": [
     "BnG — Season 2 (বিএনজি সিজন ২)",
     "Takar Kache Bikri (টাকার কাছে বিক্রি)",
@@ -32,15 +32,15 @@
     "Faad",
     "Twin Returns (Adol Bodol)",
     "Case 45",
-    "Agochora",
-    "August 14"
+    "The Silence",
+    "Infinity"
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 402,
-    "episodes": 19988,
-    "singleEpisodeSeries": 29,
-    "gappedSeries": 72,
+    "series": 405,
+    "episodes": 20086,
+    "singleEpisodeSeries": 26,
+    "gappedSeries": 73,
     "reminderQueue": [
      {
       "name": "BnG — Season 2 (বিএনজি সিজন ২)",
@@ -87,27 +87,13 @@
       ]
      },
      {
-      "name": "9 April",
-      "providerName": "Binge (Official)",
+      "name": "Aap Ki Izzat - Eng Sub 17 July 2026 Urwa Hocane Ahsan Khan Saif Ali Khan HUM TV",
+      "providerName": "HUM TV (Official)",
       "episodes": 1,
-      "maxEpisode": 0,
+      "maxEpisode": 1,
       "missingCount": 0,
       "missingSample": [],
-      "lastAdded": "2026-12-12",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "Agochora",
-      "providerName": "Binge (Official)",
-      "episodes": 1,
-      "maxEpisode": 0,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-12",
+      "lastAdded": "2026-12-14",
       "reasons": [
        "single-episode",
        "recently active (running?)",
@@ -129,27 +115,13 @@
       ]
      },
      {
-      "name": "Ararat",
-      "providerName": "Binge (Official)",
+      "name": "Anime Times Friends circle - - Sejal Gupta MP anime club",
+      "providerName": "Anime Times India (Official)",
       "episodes": 1,
-      "maxEpisode": 0,
+      "maxEpisode": 1,
       "missingCount": 0,
       "missingSample": [],
-      "lastAdded": "2026-12-12",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "August 14",
-      "providerName": "Binge (Official)",
-      "episodes": 1,
-      "maxEpisode": 0,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-12",
+      "lastAdded": "2026-12-14",
       "reasons": [
        "single-episode",
        "recently active (running?)",
@@ -213,20 +185,6 @@
       ]
      },
      {
-      "name": "Doctor Bahu",
-      "providerName": "ARY Digital HD (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-13",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
       "name": "Faad",
       "providerName": "Binge (Official)",
       "episodes": 1,
@@ -278,6 +236,34 @@
       "lastAdded": "2026-12-10",
       "reasons": [
        "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Sukhi Mirganj (সুখী মিরগঞ্জ)",
+      "providerName": "Channel Nine BD (Official)",
+      "episodes": 26,
+      "maxEpisode": 48,
+      "missingCount": 22,
+      "missingSample": [
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29
+      ],
+      "lastAdded": "2026-12-14",
+      "reasons": [
+       "22 missing episode(s)",
+       "totalEpisodes>present",
        "recently active (running?)",
        "new series"
       ]
@@ -511,17 +497,45 @@
        "single-episode",
        "recently active (running?)"
       ]
+     },
+     {
+      "name": "Rumi",
+      "providerName": "tabii watch (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-13",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
+     },
+     {
+      "name": "Taqdeer",
+      "providerName": "ARY Digital HD (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-14",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 19988,
+   "totalEpisodes": 20086,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
    "blankIndustry": 66,
    "totalEpisodesUndercount": 0,
-   "junkNameEntries": [],
+   "junkNameEntries": [
+    "Anime Times Friends circle - - Sejal Gupta MP anime club"
+   ],
    "freshness": {
     "rule": "কোড/ডেটা পুরনো হলেই দ্রুত আপডেট; সবকিছু সবসময় নতুন রাখতে হবে (guide rules 11-13)",
     "bugs": [],
@@ -530,11 +544,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v294",
     "statusAgeHours": 0.0,
-    "statusTitles": 4092,
+    "statusTitles": 4103,
     "appVersion": "v294",
     "manifestVersion": "v294",
     "sitemapLastmod": "2026-12-14",
-    "backupAgeHours": 6.6,
+    "backupAgeHours": 7.4,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-14",
     "daysSinceNewest": 0,
@@ -542,32 +556,37 @@
    },
    "oembedSampleDead": []
   },
-  "bugs": [],
+  "bugs": [
+   "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club"
+  ],
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
-   "29 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 29 single-episode + 72 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "26 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 26 single-episode + 73 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
    "rule": "অনবরত বাগ ফিক্স: প্রতি ঘণ্টায় স্ক্যান→নিরাপদ ফিক্স→আবার স্ক্যান, বলতে হবে না; কোড/প্লেয়ার বাগ জোরে রিপোর্টে থাকবে যতক্ষণ না ঠিক হয় (v286)",
-   "rounds": 1,
+   "rounds": 2,
    "fixed": [
+    "az-maintain: status/sitemap/version refreshed",
     "az-maintain: status/sitemap/version refreshed"
    ],
-   "fixedCount": 1,
-   "remainingBugs": [],
-   "converged": true
+   "fixedCount": 2,
+   "remainingBugs": [
+    "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club"
+   ],
+   "converged": false
   }
  },
  "byKind": {
-  "movie": 1831,
-  "natok": 1859,
-  "series": 402
+  "movie": 1833,
+  "natok": 1865,
+  "series": 405
  },
  "complaints": {
-  "checkedAt": "2026-12-13T20:58:52.226509+00:00",
+  "checkedAt": "2026-12-13T21:43:23.402104+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -643,22 +662,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 6.6,
+   "ageHours": 7.4,
    "entries": 4078,
    "present": true
   },
   "checkedDate": "2026-12-14",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4092,
+  "feedEntries": 4103,
   "hosts": [
    {
-    "feedEntries": 4091,
+    "feedEntries": 4095,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4091,
+    "feedEntries": 4095,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -751,10 +770,15 @@
   }
  ],
  "mergeProposalsDate": "2026-12-14",
- "moviesTotal": 1831,
- "moviesWithCast": 1144,
- "moviesWithGenre": 1763,
+ "moviesTotal": 1833,
+ "moviesWithCast": 1157,
+ "moviesWithGenre": 1764,
  "newestTitles": [
+  {
+   "addedDate": "2026-12-14",
+   "kind": "natok",
+   "name": "হেট ইউ ভাড়াটিয়া Hate You Varatiya"
+  },
   {
    "addedDate": "2026-12-14",
    "kind": "natok",
@@ -773,12 +797,22 @@
   {
    "addedDate": "2026-12-14",
    "kind": "natok",
+   "name": "বড়লোক চাকর"
+  },
+  {
+   "addedDate": "2026-12-14",
+   "kind": "natok",
    "name": "প্রেম ভাই"
   },
   {
    "addedDate": "2026-12-14",
    "kind": "natok",
    "name": "কাপল অফ দ্যা ক্যাম্পাস"
+  },
+  {
+   "addedDate": "2026-12-14",
+   "kind": "natok",
+   "name": "কানে কম মনে বেশি"
   },
   {
    "addedDate": "2026-12-14",
@@ -833,27 +867,12 @@
   {
    "addedDate": "2026-12-14",
    "kind": "natok",
+   "name": "Ononto Prem"
+  },
+  {
+   "addedDate": "2026-12-14",
+   "kind": "natok",
    "name": "Obujh Pakhi"
-  },
-  {
-   "addedDate": "2026-12-14",
-   "kind": "natok",
-   "name": "O Ontora"
-  },
-  {
-   "addedDate": "2026-12-14",
-   "kind": "natok",
-   "name": "Mon Duniya"
-  },
-  {
-   "addedDate": "2026-12-14",
-   "kind": "natok",
-   "name": "Mon Dewana"
-  },
-  {
-   "addedDate": "2026-12-14",
-   "kind": "natok",
-   "name": "Ektai Tumi"
   }
  ],
  "selfDiagnosis": {
@@ -866,6 +885,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4092,
+ "totalTitles": 4103,
  "windowDays": 7
 }
