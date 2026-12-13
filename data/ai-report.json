@@ -1,18 +1,18 @@
 {
  "addedLast7Days": {
-  "movie": 1188,
-  "natok": 1787,
-  "series": 335
+  "movie": 1190,
+  "natok": 1816,
+  "series": 337
  },
- "addedLast7DaysTotal": 3310,
+ "addedLast7DaysTotal": 3343,
  "bugScan": {
-  "checkedAt": "2026-12-13T22:17:21.348224+00:00",
-  "entries": 4101,
+  "checkedAt": "2026-12-13T22:51:24.736396+00:00",
+  "entries": 4134,
   "counts": {
    "missing poster": 0,
    "missing year": 69,
-   "missing genre": 69,
-   "missing cast": 660,
+   "missing genre": 71,
+   "missing cast": 677,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
@@ -22,7 +22,7 @@
    "swVersion": "v294",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 27,
+   "singleEpisodeSeries": 24,
    "singleEpisodeSample": [
     "BnG — Season 2 (বিএনজি সিজন ২)",
     "Takar Kache Bikri (টাকার কাছে বিক্রি)",
@@ -33,14 +33,14 @@
     "Twin Returns (Adol Bodol)",
     "Case 45",
     "The Silence",
-    "Infinity"
+    "My Dress-Up Darling (Hindi Dubbed)"
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 406,
-    "episodes": 20087,
-    "singleEpisodeSeries": 27,
-    "gappedSeries": 73,
+    "series": 408,
+    "episodes": 20225,
+    "singleEpisodeSeries": 24,
+    "gappedSeries": 75,
     "reminderQueue": [
      {
       "name": "BnG — Season 2 (বিএনজি সিজন ২)",
@@ -73,17 +73,17 @@
       ]
      },
      {
-      "name": "Porer Meye",
-      "providerName": "NTV Natok (Official)",
+      "name": "Aap Ki Izzat - Eng Sub 17 July 2026 Urwa Hocane Ahsan Khan Saif Ali Khan HUM TV",
+      "providerName": "HUM TV (Official)",
       "episodes": 1,
-      "maxEpisode": 5,
+      "maxEpisode": 1,
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-14",
       "reasons": [
        "single-episode",
-       "totalEpisodes>present",
-       "recently active (running?)"
+       "recently active (running?)",
+       "new series"
       ]
      },
      {
@@ -185,20 +185,6 @@
       ]
      },
      {
-      "name": "Infinity",
-      "providerName": "Binge (Official)",
-      "episodes": 1,
-      "maxEpisode": 0,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-12",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
       "name": "Jama Taqseem CC - 10 September 2025 Mawra Hocane Talha Chahour - HUM TV",
       "providerName": "HUM TV (Official)",
       "episodes": 1,
@@ -206,6 +192,20 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-13",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Neeli Kothi - - CC 08 December 2025 - Anmol Baloch Talha Chahour - HUM TV",
+      "providerName": "HUM TV (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-14",
       "reasons": [
        "single-episode",
        "recently active (running?)",
@@ -325,19 +325,6 @@
       ]
      },
      {
-      "name": "Aakhir Kab Tak",
-      "providerName": "HUM TV (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-14",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)"
-      ]
-     },
-     {
       "name": "Agun Poka (আগুন পোকা)",
       "providerName": "SATV Natok (Official)",
       "episodes": 33,
@@ -388,19 +375,6 @@
       "reasons": [
        "25 missing episode(s)",
        "totalEpisodes>present",
-       "recently active (running?)"
-      ]
-     },
-     {
-      "name": "Chalawa",
-      "providerName": "HUM TV (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-14",
-      "reasons": [
-       "single-episode",
        "recently active (running?)"
       ]
      },
@@ -511,6 +485,33 @@
       ]
      },
      {
+      "name": "Porer Meye",
+      "providerName": "NTV Natok (Official)",
+      "episodes": 41,
+      "maxEpisode": 126,
+      "missingCount": 61,
+      "missingSample": [
+       32,
+       34,
+       36,
+       38,
+       39,
+       40,
+       46,
+       48,
+       50,
+       51,
+       52,
+       53
+      ],
+      "lastAdded": "2026-12-14",
+      "reasons": [
+       "61 missing episode(s)",
+       "totalEpisodes>present",
+       "recently active (running?)"
+      ]
+     },
+     {
       "name": "Rumi",
       "providerName": "tabii watch (Official)",
       "episodes": 1,
@@ -522,11 +523,24 @@
        "single-episode",
        "recently active (running?)"
       ]
+     },
+     {
+      "name": "Wistoria: Wand and Sword (Hindi Dubbed)",
+      "providerName": "Crunchyroll India (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-12",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 20087,
+   "totalEpisodes": 20225,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -543,11 +557,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v294",
     "statusAgeHours": 0.0,
-    "statusTitles": 4101,
+    "statusTitles": 4134,
     "appVersion": "v294",
     "manifestVersion": "v294",
     "sitemapLastmod": "2026-12-14",
-    "backupAgeHours": 7.9,
+    "backupAgeHours": 0.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-14",
     "daysSinceNewest": 0,
@@ -561,8 +575,8 @@
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
-   "27 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 27 single-episode + 73 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "24 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 24 single-episode + 75 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
@@ -580,12 +594,12 @@
   }
  },
  "byKind": {
-  "movie": 1832,
-  "natok": 1863,
-  "series": 406
+  "movie": 1834,
+  "natok": 1892,
+  "series": 408
  },
  "complaints": {
-  "checkedAt": "2026-12-13T22:17:14.586772+00:00",
+  "checkedAt": "2026-12-13T22:51:14.416183+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -661,22 +675,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 7.9,
-   "entries": 4078,
+   "ageHours": 0.0,
+   "entries": 4134,
    "present": true
   },
   "checkedDate": "2026-12-14",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4101,
+  "feedEntries": 4134,
   "hosts": [
    {
-    "feedEntries": 4103,
+    "feedEntries": 4106,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4103,
+    "feedEntries": 4106,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -769,10 +783,20 @@
   }
  ],
  "mergeProposalsDate": "2026-12-14",
- "moviesTotal": 1832,
- "moviesWithCast": 1172,
+ "moviesTotal": 1834,
+ "moviesWithCast": 1157,
  "moviesWithGenre": 1764,
  "newestTitles": [
+  {
+   "addedDate": "2026-12-14",
+   "kind": "natok",
+   "name": "হেট ইউ ভাড়াটিয়া Hate You Varatiya"
+  },
+  {
+   "addedDate": "2026-12-14",
+   "kind": "natok",
+   "name": "হায়রে প্রেম"
+  },
   {
    "addedDate": "2026-12-14",
    "kind": "natok",
@@ -786,7 +810,27 @@
   {
    "addedDate": "2026-12-14",
    "kind": "natok",
+   "name": "মিস্টার মিস্ত্রি"
+  },
+  {
+   "addedDate": "2026-12-14",
+   "kind": "natok",
    "name": "বেস্ট ফ্রেন্ড ২০"
+  },
+  {
+   "addedDate": "2026-12-14",
+   "kind": "natok",
+   "name": "বড়লোক চাকর"
+  },
+  {
+   "addedDate": "2026-12-14",
+   "kind": "natok",
+   "name": "বউয়ের বাড়ি"
+  },
+  {
+   "addedDate": "2026-12-14",
+   "kind": "natok",
+   "name": "বউ বোঝেনা ২"
   },
   {
    "addedDate": "2026-12-14",
@@ -801,7 +845,32 @@
   {
    "addedDate": "2026-12-14",
    "kind": "natok",
+   "name": "কানে কম মনে বেশি"
+  },
+  {
+   "addedDate": "2026-12-14",
+   "kind": "series",
+   "name": "Woh Aik Pal"
+  },
+  {
+   "addedDate": "2026-12-14",
+   "kind": "natok",
+   "name": "VP"
+  },
+  {
+   "addedDate": "2026-12-14",
+   "kind": "natok",
    "name": "Tui Amari"
+  },
+  {
+   "addedDate": "2026-12-14",
+   "kind": "natok",
+   "name": "Tor Name Hridoy"
+  },
+  {
+   "addedDate": "2026-12-14",
+   "kind": "natok",
+   "name": "Tor Mayay"
   },
   {
    "addedDate": "2026-12-14",
@@ -816,62 +885,7 @@
   {
    "addedDate": "2026-12-14",
    "kind": "natok",
-   "name": "Tokhon Jokhon"
-  },
-  {
-   "addedDate": "2026-12-14",
-   "kind": "series",
-   "name": "Taqdeer"
-  },
-  {
-   "addedDate": "2026-12-14",
-   "kind": "natok",
-   "name": "Stuck in a Jam"
-  },
-  {
-   "addedDate": "2026-12-14",
-   "kind": "natok",
-   "name": "Sheshta Tumi"
-  },
-  {
-   "addedDate": "2026-12-14",
-   "kind": "natok",
-   "name": "Shei Tumi"
-  },
-  {
-   "addedDate": "2026-12-14",
-   "kind": "natok",
-   "name": "Prothom Premer Moto"
-  },
-  {
-   "addedDate": "2026-12-14",
-   "kind": "natok",
-   "name": "Priyo Projapoti"
-  },
-  {
-   "addedDate": "2026-12-14",
-   "kind": "series",
-   "name": "Porer Meye"
-  },
-  {
-   "addedDate": "2026-12-14",
-   "kind": "natok",
-   "name": "Ononto Prem"
-  },
-  {
-   "addedDate": "2026-12-14",
-   "kind": "natok",
-   "name": "Obujh Pakhi"
-  },
-  {
-   "addedDate": "2026-12-14",
-   "kind": "natok",
-   "name": "O Ontora"
-  },
-  {
-   "addedDate": "2026-12-14",
-   "kind": "movie",
-   "name": "Non-Stop"
+   "name": "Tomake Chai"
   }
  ],
  "selfDiagnosis": {
@@ -884,6 +898,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4101,
+ "totalTitles": 4134,
  "windowDays": 7
 }
