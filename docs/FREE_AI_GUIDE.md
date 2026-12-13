@@ -193,3 +193,9 @@ update it fast — tell the AI everything.)
 - Player freeze: subtitle/speed/resume/auto-next আছে; চেহারা বদল নয়।
 - Admin/security/privacy: PIN, input validation, secure external
   link (noopener), backup যাচাই — দুর্বলতা পেলে রিপোর্ট, গোপন তথ্য নয়।
+
+## v272 ভিডিও-লিস্ট A–Z চেক (73 পয়েন্ট)
+- প্রতি টাইটেলের deep-link `?watch=slug-youtubeId`, dynamic meta/OG/schema/breadcrumb হারালে বাগ।
+- Discovery section (Recently Added/Hidden Gems/Random/For You/Similar/Skeleton) ও subtitle prefs হারালে বাগ।
+- 18+ কখনো discovery/deep-link/share-এ আসবে না। দুই হোস্ট আলাদা টেস্ট, কোনো feature নষ্ট নয়।
+- Server-side auth/rate-limit/rollback static সাইটে নেই — client PIN+lockout, git history-ই rollback; ভুয়া দাবি নয়।

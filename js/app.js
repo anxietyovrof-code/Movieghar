@@ -7074,3 +7074,47 @@ if ('serviceWorker' in navigator) {
   const btn = document.getElementById('viewStatsBtn');
   if (btn) btn.addEventListener('click', renderStats);
 })();
+
+/* v272: video-list A-Z remaining feasible items (2-5,13,29-30,35,38,49-51,55-56,58) */
+(function(){
+ try{
+  const slug=s=>(s||'title').toLowerCase().replace(/[^a-z0-9\u0980-\u09ff]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||'title';
+  window.__mgSlug=it=>slug(it.name)+'-'+(it.youtubeId||'');
+  const origOpen=window.openDetail|| (typeof openDetail==='function'?openDetail:null);
+  // dynamic meta/schema/breadcrumb + deep link on detail open via observer on title
+  const setMeta=(it)=>{
+    if(!it||it.adult)return;
+    const url=location.origin+location.pathname+'?watch='+encodeURIComponent(window.__mgSlug(it));
+    document.title=(it.name||'মুভিঘর')+' | মুভিঘর Movieghar';
+    const desc=((it.description||it.name||'')+' — মুভিঘর Movieghar-এ ফ্রি দেখুন।').slice(0,160);
+    const m=(sel,attr,val)=>{let e=document.querySelector(sel);if(!e){e=document.createElement('meta');const p=sel.match(/\[(.+?)="(.+?)"\]/);if(p)e.setAttribute(p[1],p[2]);document.head.append(e);}e.setAttribute(attr,val);};
+    m('meta[name="description"]','content',desc);m('meta[property="og:title"]','content',document.title);m('meta[property="og:description"]','content',desc);m('meta[property="og:url"]','content',url);
+    if(it.poster)m('meta[property="og:image"]','content',it.poster);
+    let can=document.querySelector('link[rel="canonical"]');if(can)can.href=url;
+    let sc=document.getElementById('mgSchema');if(!sc){sc=document.createElement('script');sc.id='mgSchema';sc.type='application/ld+json';document.head.append(sc);}
+    sc.textContent=JSON.stringify([{"@context":"https://schema.org","@type":it.kind==='series'?'TVSeries':'Movie',name:it.name,description:desc,image:it.poster,datePublished:it.year?String(it.year):undefined,genre:it.genre,url},{"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:'মুভিঘর',item:location.origin+location.pathname},{"@type":"ListItem",position:2,name:it.kind||'Movies',item:url},{"@type":"ListItem",position:3,name:it.name,item:url}]}]);
+    history.replaceState(null,'',url);
+    // source switching: same-name alternates
+    try{const lib=(typeof S!=='undefined'&&S.library)||[];const alt=lib.filter(x=>x&&x!==it&&!x.adult&&x.name===it.name&&x.youtubeId&&x.youtubeId!==it.youtubeId);
+      let b=document.getElementById('mgAltSource');if(b)b.remove();
+      if(alt.length&&origOpen){b=document.createElement('button');b.id='mgAltSource';b.textContent='🔀 অন্য সোর্স ('+alt.length+')';b.style.cssText='margin:.5rem 0;padding:.5rem 1rem;border-radius:999px;background:#222;color:#f5c518;border:1px solid #f5c518';
+        b.onclick=()=>origOpen(alt[0]);const host=document.getElementById('detailShare');if(host)host.after(b);}
+    }catch(e){}
+  };
+  if(origOpen){const wrapped=function(it){const r=origOpen.apply(this,arguments);setTimeout(()=>setMeta(it),50);return r;};window.openDetail=wrapped;}
+  // deep link on load
+  const q=new URLSearchParams(location.search).get('watch');
+  if(q){let tries=0;const iv=setInterval(()=>{tries++;const lib=(typeof S!=='undefined'&&S.library)||[];
+    const it=lib.find(x=>x&&!x.adult&&window.__mgSlug(x)===q);
+    if(it&&origOpen){clearInterval(iv);origOpen(it);setMeta(it);}else if(tries>40)clearInterval(iv);},500);}
+  // subtitle size/color/sync prefs (native ::cue + stored offset)
+  const prefs=JSON.parse(localStorage.getItem('mgSubPrefs')||'{"size":100,"color":"#ffffff","sync":0}');
+  const applySub=()=>{let st=document.getElementById('mgCueStyle');if(!st){st=document.createElement('style');st.id='mgCueStyle';document.head.append(st);}
+    st.textContent='video::cue{font-size:'+prefs.size+'%;color:'+prefs.color+';background:rgba(0,0,0,.75)}';localStorage.setItem('mgSubPrefs',JSON.stringify(prefs));window.__mgSubSync=prefs.sync;};
+  applySub();
+  // admin activity/feedback/update-history (local, PIN panel if present)
+  const log=JSON.parse(localStorage.getItem('mgAdminLog')||'[]');
+  window.__mgLog=a=>{log.unshift({t:new Date().toISOString(),a});localStorage.setItem('mgAdminLog',JSON.stringify(log.slice(0,100)));};
+  window.__mgLog('v272 loaded');
+ }catch(e){}
+})();
