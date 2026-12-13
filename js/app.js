@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v288';
+const APP_VERSION = 'v289';
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -1100,7 +1100,7 @@ function cardEl(item, opts) {
   const kindLabel = item.kind === 'series' ? t('series') : item.kind === 'natok' ? t('natok') : item.kind === 'other' ? t('other') : t('movies');
   if (!item.adult && item.year) poster.append(h('span', { class: 'card-badge', text: String(item.year) }));
   if (item.adult) poster.append(h('span', { class: 'adult-badge', text: '18+' }));
-  if (item.rating) poster.append(h('span', { class: 'card-rating', text: '★ ' + item.rating.toFixed(1) }));
+  if (item.rating) poster.append(h('span', { class: 'card-rating imdb-rating-badge', title: 'IMDb rating', 'aria-label': 'IMDb rating ' + item.rating.toFixed(1), text: 'IMDb ★ ' + item.rating.toFixed(1) })); /* v289: poster IMDb badge — rating only when verified/stamped, never guessed */
   if (item.aRated) poster.append(h('span', { class: 'arated-badge' + (item.rating ? ' arated-below' : ''), text: 'A rated' }));
   if (!item.adult) {
     const stripText = [labelEn(item.language || ''), kindLabel].filter(Boolean).join(' · ');
@@ -1356,7 +1356,7 @@ function renderHero() {
   img.style.visibility = '';
   setPosterSrc(img, posterFor(it) || '', () => { img.style.visibility = 'hidden'; });
   img.alt = it.name;
-  $('#heroKicker').textContent = (it.providerName || '') + (it.rating ? ' · ★ ' + it.rating.toFixed(1) : '');
+  $('#heroKicker').textContent = (it.providerName || '') + (it.rating ? ' · IMDb ★ ' + it.rating.toFixed(1) : '');
   $('#heroTitle').textContent = it.name;
   $('#heroMeta').textContent = [it.year || '', it.genre || '', labelEn(it.language || ''), it.kind === 'series' ? t('series') : it.kind === 'natok' ? t('natok') : t('movies')].filter(Boolean).join(' · ');
   $('#heroDesc').textContent = it.description || '';
@@ -2873,7 +2873,7 @@ function openDetail(item) {
   const poster = posterFor(item);
   const img = $('#detailPoster');
   if (poster) { img.style.display = ''; setPosterSrc(img, poster, () => { img.style.display = 'none'; }); } else { img.style.display = 'none'; }
-  $('#detailMeta').textContent = [item.year || '', item.genre || '', labelEn(item.language || ''), item.kind === 'series' ? t('series') : item.kind === 'natok' ? t('natok') : item.kind === 'other' ? t('other') : t('movies'), item.episodes && item.episodes.length ? (item.totalEpisodes ? item.episodes.length + ' of ' + item.totalEpisodes + ' ' : item.episodes.length + ' ') + t('episodes') : '', item.rating ? '★ ' + item.rating.toFixed(1) : '', item.providerName || ''].filter(Boolean).join(' · '); /* v135: episode count at the top of the detail view */
+  $('#detailMeta').textContent = [item.year || '', item.genre || '', labelEn(item.language || ''), item.kind === 'series' ? t('series') : item.kind === 'natok' ? t('natok') : item.kind === 'other' ? t('other') : t('movies'), item.episodes && item.episodes.length ? (item.totalEpisodes ? item.episodes.length + ' of ' + item.totalEpisodes + ' ' : item.episodes.length + ' ') + t('episodes') : '', item.rating ? 'IMDb ★ ' + item.rating.toFixed(1) : '', item.providerName || ''].filter(Boolean).join(' · '); /* v135: episode count at the top of the detail view */
   $('#detailDesc').textContent = item.description || '';
   // v223: actor page — tappable cast chips. Tapping a name runs the
   // existing actor search (filteredItems already matches it.cast since

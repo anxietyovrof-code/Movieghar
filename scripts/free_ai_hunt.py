@@ -7113,8 +7113,9 @@ FRESH_CODE_MARKERS = {
                   "mgFeedback", "mgRate", "BOOST_LEVELS",
                   "boostSafeSource", "isPakistaniDrama", "cc_load_policy",
                   "ytEnableSubtitles", "ytSubAutoFrame", "mgSubCurrentId", "mg-sub-safe", "line:84%",  # v287 any-language Bengali sub auto
-                  "translationLanguage", "loadModule", "upload.wikimedia.org"),  # v288 legal free sources
-    "css/app.css": ("mgShimmer", "mg-sub-safe", "::cue"),
+                  "translationLanguage", "loadModule", "upload.wikimedia.org",  # v288 legal free sources
+                  "imdb-rating-badge", "IMDb \u2605"),  # v289 poster IMDb badge, verified rating only
+    "css/app.css": ("mgShimmer", "mg-sub-safe", "::cue", "imdb-rating-badge"),  # v289
     "player.html": ("og:title", "canonical", "মুভিঘর"),
     "robots.txt": ("Sitemap:",),
     "scripts/free_ai_hunt.py": ("GOOD_MOVIE_MIN_RATING",
