@@ -1,23 +1,23 @@
 {
  "addedLast7Days": {
-  "movie": 1372,
-  "natok": 1538,
-  "series": 339
+  "movie": 1377,
+  "natok": 1590,
+  "series": 343
  },
- "addedLast7DaysTotal": 3249,
+ "addedLast7DaysTotal": 3310,
  "bugScan": {
-  "checkedAt": "2026-12-13T05:31:29.204623+00:00",
-  "entries": 3650,
+  "checkedAt": "2026-12-13T06:21:21.177193+00:00",
+  "entries": 3711,
   "counts": {
    "missing poster": 0,
    "missing year": 139,
    "missing genre": 57,
-   "missing cast": 704,
+   "missing cast": 692,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
    "series no episodes": 0,
-   "statusAgeHours": 1.2,
+   "statusAgeHours": 0.3,
    "oembedSampleDead": []
   },
   "bugs": [],
@@ -28,9 +28,9 @@
   "note": "code/player never auto-edited; proposals need review"
  },
  "byKind": {
-  "movie": 1766,
-  "natok": 1538,
-  "series": 346
+  "movie": 1771,
+  "natok": 1590,
+  "series": 350
  },
  "duplicateIds": 0,
  "duplicateTitleYearProvider": 5,
@@ -39,22 +39,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 1.3,
-   "entries": 3650,
+   "ageHours": 0.0,
+   "entries": 3711,
    "present": true
   },
   "checkedDate": "2026-12-13",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 3650,
+  "feedEntries": 3711,
   "hosts": [
    {
-    "feedEntries": 3650,
+    "feedEntries": 3654,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 3650,
+    "feedEntries": 3654,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -66,7 +66,7 @@
   "reasons": [],
   "selfDiagnosis": null,
   "status": "ok",
-  "swVersion": 247,
+  "swVersion": 248,
   "verdict": "ok"
  },
  "mergeProposals": [
@@ -127,111 +127,111 @@
   }
  ],
  "mergeProposalsDate": "2026-12-13",
- "moviesTotal": 1766,
- "moviesWithCast": 1062,
- "moviesWithGenre": 1710,
+ "moviesTotal": 1771,
+ "moviesWithCast": 1079,
+ "moviesWithGenre": 1715,
  "newestTitles": [
   {
    "addedDate": "2026-12-13",
-   "kind": "movie",
-   "name": "Kuasha Jakhon"
+   "kind": "natok",
+   "name": "মায়াপাখি"
   },
   {
    "addedDate": "2026-12-13",
-   "kind": "movie",
-   "name": "Khaleja"
+   "kind": "natok",
+   "name": "ফিরে এসো অনিন্দিতা"
   },
   {
    "addedDate": "2026-12-13",
-   "kind": "movie",
-   "name": "Kaya: The Mystery Unfolds"
+   "kind": "natok",
+   "name": "প্রেমের মরা জলে ডোবে না"
   },
   {
    "addedDate": "2026-12-13",
-   "kind": "movie",
-   "name": "Jojo"
+   "kind": "natok",
+   "name": "দে দৌড়"
   },
   {
    "addedDate": "2026-12-13",
-   "kind": "movie",
-   "name": "Guha Manab"
+   "kind": "natok",
+   "name": "জিয়াউল ফারুক অপূর্ব অভিনীত সেরা দুটি"
   },
   {
    "addedDate": "2026-12-13",
-   "kind": "movie",
-   "name": "Dotara"
+   "kind": "natok",
+   "name": "কেস ৩০৪০"
   },
   {
    "addedDate": "2026-12-13",
-   "kind": "movie",
-   "name": "Amar Prem"
-  },
-  {
-   "addedDate": "2026-12-12",
    "kind": "natok",
-   "name": "মিষ্টি মেয়ে"
+   "name": "ওয়াদা"
   },
   {
-   "addedDate": "2026-12-12",
-   "kind": "natok",
-   "name": "বউয়ের বিয়ে"
-  },
-  {
-   "addedDate": "2026-12-12",
-   "kind": "natok",
-   "name": "দ্যা চেয়ারম্যান"
-  },
-  {
-   "addedDate": "2026-12-12",
-   "kind": "natok",
-   "name": "ঝগড়াটে বউ JOGRATE BOU"
-  },
-  {
-   "addedDate": "2026-12-12",
-   "kind": "natok",
-   "name": "চটপটি"
-  },
-  {
-   "addedDate": "2026-12-12",
-   "kind": "natok",
-   "name": "ঘাউরা জামাই বউ"
-  },
-  {
-   "addedDate": "2026-12-12",
+   "addedDate": "2026-12-13",
    "kind": "series",
-   "name": "Zanjeerain Eng Sub 29th Apr 2026"
+   "name": "Zara Si Mohabbat - ENG SUB 08 Dec 2026 - Nazeeha Zainab Hashir Muhammad - HUM TV"
   },
   {
-   "addedDate": "2026-12-12",
-   "kind": "movie",
-   "name": "Zaky's Ramadan Movie"
-  },
-  {
-   "addedDate": "2026-12-12",
-   "kind": "movie",
-   "name": "Zaky's Adventures: The Earth Has a Fever"
-  },
-  {
-   "addedDate": "2026-12-12",
-   "kind": "movie",
-   "name": "YouTumor"
-  },
-  {
-   "addedDate": "2026-12-12",
-   "kind": "series",
-   "name": "Wistoria: Wand and Sword (Hindi Dubbed)"
-  },
-  {
-   "addedDate": "2026-12-12",
+   "addedDate": "2026-12-13",
    "kind": "natok",
-   "name": "Win or Lose"
+   "name": "Tumi Ki Amay Sondeho Koro"
   },
   {
-   "addedDate": "2026-12-12",
-   "kind": "series",
-   "name": "Vir: The Robot Boy (Bengali)"
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "Tomar Kheyale"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "Tin Chakar Shongsar"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "Suru Theke Suru"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "She Rate Brishty Chilo"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "Shala Sumundi"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "Protiddhoni"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "movie",
+   "name": "Priyo Komola"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "Oporichita"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "Office Politics"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "Nil RainCoat"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "Network Pacchi Na"
   }
  ],
- "totalTitles": 3650,
+ "totalTitles": 3711,
  "windowDays": 7
 }
