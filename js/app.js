@@ -2408,7 +2408,13 @@ const LIVE_CHANNELS = [
   // channelId matches, started 2026-12-10T14:24:17Z, max 720p,
   // playableInEmbed:true, same title "NEO NEWS LIVE | Latest Pakistan
   // News 24/7".
-  { name: 'Neo News', nameBn: 'নিও নিউজ', cat: 'pk', youtubeId: 'v-uYxPs485Y', liveChannel: 'UCVFRuO5SJ45-pu8PMLKzS2Q' },
+  // v249: ID refreshed 2026-12-13 12:45 sweep — old v-uYxPs485Y ended
+  // (recording not available); new f2qT3kfrmTk verified: /live top +
+  // oEmbed author "Neo News Live" + watch-page isLiveContent/isLive/
+  // isLiveNow/playableInEmbed true, channelId matches, started
+  // 2026-12-13T06:34:05Z, max 720p, "NEO NEWS LIVE | Latest Pakistan
+  // News 24/7".
+  { name: 'Neo News', nameBn: 'নিও নিউজ', cat: 'pk', youtubeId: 'f2qT3kfrmTk', liveChannel: 'UCVFRuO5SJ45-pu8PMLKzS2Q' },
   // v33: Express Entertainment, Zee TV + Sony SAB DELETED — no live
   // stream in months (Express last live 2026-04-13, Zee TV 2024-08-26,
   // Sony SAB 2025-02-24 — a 2.5-minute test). The channel-embed only
