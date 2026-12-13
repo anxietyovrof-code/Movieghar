@@ -74,6 +74,28 @@
 #    added without official-uploader verification (known official /
 #    trusted family, else >=1M followers + AI judge
 #    official_uploader=true); every other gate unchanged.
+# 7) সব এপিসোড + রানিং ড্রামা ওয়াচ / ALL EPISODES + RUNNING-DRAMA
+#    WATCH (মালিকের নির্দেশ 2026-12-13 রাত: "আনলে সব আনতে হবে আর
+#    রানিং ড্রামা হলে প্রতি এপিসোড এড করতে হবে যখন রিলিজ হয়
+#    রিমাইন্ডার করে দাও"): সিরিজ আনলে পুরো সিজনের সব ফ্রি অফিসিয়াল
+#    এপিসোড আনতে হবে — ১ এপিসোডে থামা যাবে না; মাঝের ফাঁকা পর্বও
+#    পূরণ করতে হবে। প্রতি ঘণ্টার সিরিজ রানে ওয়াচ-ফেজ সবার আগে
+#    ১-এপিসোড/ফাঁকা-পর্ব/সাম্প্রতিক (রানিং সম্ভাব্য) সিরিজগুলোকে
+#    তাদের নিজের অফিসিয়াল চ্যানেলে খুঁজে নতুন/বাকি পর্ব যোগ করে,
+#    আর ঘূর্ণায়মান স্লাইসে সব সিরিজই পালা করে চেক হয় — যাতে
+#    রিলিজের পরের ঘণ্টার রানেই নতুন পর্ব সাইটে ওঠে। বাকি থাকা
+#    সিরিজের তালিকা প্রতি ঘণ্টায় ai-report.json "episodeWatch"
+#    রিমাইন্ডারে থাকে, যতদিন না সম্পূর্ণ হয়। পেইড/বান্ডল-মাত্র
+#    পর্ব ভুয়া করে যোগ নয় — রিমাইন্ডারে সৎভাবে থেকে যাবে। /
+#    Bring ALL free official episodes of a series, never stop at 1;
+#    fill missing middle episodes too. Every hourly series run starts
+#    with a watch phase: single-episode / gapped / recently-active
+#    (likely running) series are searched on their OWN official
+#    channel first, plus a rotating slice so every series is checked
+#    in turn — a new episode lands on the next hourly run after
+#    release. Unfinished series stay listed hourly in ai-report.json
+#    "episodeWatch" as a reminder until complete; paid/bundle-only
+#    episodes are never faked in.
 # =====================================================================
 """Free AI movie + natok + series hunt for মুভিঘর (public movie site).
 
@@ -2026,6 +2048,19 @@ class FeedGuardError(RuntimeError):
 # adding a tombstone is a human/Muse commit. To restore a title,
 # remove its tombstone first, then re-add it.
 
+NEWS_PROVIDER_RE = re.compile(
+    r"\b(guardian|new yorker|new york times|nyt opinion|"
+    r"los angeles times|la times|washington post|bbc|cnn|"
+    r"al jazeera|reuters|associated press|bloomberg|news|opinion)\b",
+    re.I)
+
+
+def _is_news_provider(provider_name):
+    """News/opinion channels are Live TV only, never VOD providers
+    (docs/FREE_AI_GUIDE.md rule 1). 'Anime Times' must not match."""
+    return bool(NEWS_PROVIDER_RE.search(provider_name or ""))
+
+
 def load_blocked_ids(root):
     """Set of tombstoned YouTube IDs (empty if file absent/bad)."""
     try:
@@ -2112,6 +2147,10 @@ def _validate_feed_candidate(feed, baseline):
         old = base_by_id.get(yid) if yid else None
         if old is not None and old == entry:
             continue
+        if _is_news_provider(entry.get("providerName")):
+            raise FeedGuardError(
+                "news-provider entry refused (FREE_AI_GUIDE rule 1): "
+                f"{entry.get('providerName')!r}")
         if yid and not _YT_ID_RE.match(str(yid)):
             raise FeedGuardError(f"invalid YouTube ID refused: {yid!r}")
         if entry.get("kind") not in ("movie", "natok", "series"):
@@ -2295,6 +2334,14 @@ def load_feed(root):
     data, raw = _read_feed_file(path)
     blocked = load_blocked_ids(root)
     data, purged = _strip_blocked(data, blocked)
+    _news = [e for e in data if _is_news_provider(e.get("providerName"))]
+    if _news:
+        blocked = blocked | {e["youtubeId"] for e in _news
+                             if e.get("youtubeId")}
+        data = [e for e in data if e not in _news]
+        log(f"  news-provider junk: {len(_news)} entr"
+            f"{'y' if len(_news) == 1 else 'ies'} filtered out "
+            f"(FREE_AI_GUIDE rule 1); next feed write purges them")
     if purged:
         log(f"  tombstones: {purged} blocked entr"
             f"{'y' if purged == 1 else 'ies'} present in feed.json "
@@ -2847,26 +2894,119 @@ def _ep_segment_name(title):
     return ""
 
 
-def _backfill_new_series(entry, ch, existing_ids):
-    """User rule 2026-12-13: a new series must not sit with only
-    Episode 1 when the official channel already has the rest.
-    Search the SAME official channel for this series' episodes and
-    append every verified one (same gates as verify_and_build_series:
-    channel_id, full-episode duration, 720p+, embeddable, age 0,
-    oEmbed 200). Cap 80 backfilled episodes per new series per run;
-    later runs append newer episodes as they appear."""
-    name = entry.get("name") or ""
-    try:
-        hits = channel_search_videos(ch, f"{name} Episode", limit=80)
-    except Exception:
-        hits = None
-    if not hits:
-        return 0
+def _episode_numbers(entry):
+    """Set of episode numbers present (ranges expanded, capped)."""
     have = set()
     for e in entry.get("episodes", []) or []:
         old = _extract_episode(e.get("title") or "")
-        if old:
-            have.update(range(old[0], (old[1] or old[0]) + 1))
+        # Year-like numbers ('Episode 2026' = year, not episode 2026)
+        # must not invent 2000 missing episodes in the reminder.
+        if old and old[0] < 1900:
+            have.update(range(old[0], min(old[1] or old[0], 1899) + 1))
+    return have
+
+
+def _episode_watch(feed):
+    """Reminder/watch audit (owner 2026-12-13: bring ALL episodes;
+    running drama new episode on release; keep a reminder).
+    Pure/feed-only: per-series count, max episode, missing middle
+    numbers, single-episode flag, last addedDate, priority score.
+    Recently-active series score as likely-running. The queue is
+    what the hourly watch phase checks first; unfinished series
+    stay in ai-report.json "episodeWatch" until complete."""
+    today = datetime.now(timezone(timedelta(hours=6))).date()
+    queue, single, gapped = [], 0, 0
+    total_eps = 0
+    for e in feed:
+        if e.get("kind") != "series":
+            continue
+        eps = e.get("episodes") or []
+        total_eps += len(eps)
+        have = _episode_numbers(e)
+        mx = max(have) if have else 0
+        missing = [n for n in range(1, mx + 1) if n not in have] \
+            if mx else []
+        dates = [str(x.get("addedDate") or "") for x in eps]
+        dates.append(str(e.get("addedDate") or ""))
+        last = max(dates) if dates else ""
+        age_days = None
+        try:
+            age_days = (today - datetime.strptime(
+                last[:10], "%Y-%m-%d").date()).days
+        except (ValueError, TypeError):
+            pass
+        score, reasons = 0, []
+        if len(eps) == 1:
+            single += 1
+            score += 100
+            reasons.append("single-episode")
+        if missing:
+            gapped += 1
+            score += 50 + min(len(missing), 20)
+            reasons.append(f"{len(missing)} missing episode(s)")
+        total = e.get("totalEpisodes")
+        if isinstance(total, int) and total > len(eps):
+            score += 30
+            reasons.append("totalEpisodes>present")
+        if age_days is not None and age_days <= 14:
+            score += 40
+            reasons.append("recently active (running?)")
+        elif age_days is not None and age_days <= 45:
+            score += 20
+            reasons.append("active last 45d (running?)")
+        if isinstance(e.get("year"), int) and e["year"] >= 2025:
+            score += 10
+            reasons.append("new series")
+        queue.append({
+            "name": e.get("name") or "?",
+            "providerName": e.get("providerName") or "",
+            "episodes": len(eps), "maxEpisode": mx,
+            "missingCount": len(missing),
+            "missingSample": missing[:12],
+            "lastAdded": last, "score": score,
+            "reasons": reasons, "_entry": e})
+    queue.sort(key=lambda q: (-q["score"], q["name"]))
+    return {"series": len(queue), "episodes": total_eps,
+            "singleEpisodeSeries": single, "gappedSeries": gapped,
+            "queue": queue}
+
+
+def _backfill_series(entry, ch, existing_ids, cap=120):
+    """Bring ALL missing free official episodes of one series from
+    its OWN official channel (owner rule: আনলে সব আনতে হবে).
+    Same strict gates as verify_and_build_series. Searches several
+    query shapes (Episode / EP / পর্ব), title must carry a series
+    key, season must not contradict, gaps and newer episodes both
+    fill. Cap per run protects quota/time; the hourly watch queue
+    keeps returning until complete, so huge catalogs finish over
+    successive runs instead of being abandoned at 1 episode."""
+    name = entry.get("name") or ""
+    if _is_news_provider(entry.get("providerName")) or \
+            _is_news_provider(ch.get("label")):
+        return 0
+    base = re.sub(r"\s*[—-]\s*(Season|সিজন)\s*\d+.*$", "", name,
+                  flags=re.I).strip() or name
+    base = _strip_parens(base).strip() or base
+    hits, seen_hit = [], set()
+    for query in (f"{base} Episode", f"{base} পর্ব",
+                  f"{base} EP", f"{base} Full Episode"):
+        try:
+            found = channel_search_videos(ch, query, limit=120)
+        except Exception:  # noqa: BLE001
+            found = None
+        for v in found or []:
+            if v["id"] not in seen_hit:
+                seen_hit.add(v["id"])
+                hits.append(v)
+        if len(hits) >= 240:
+            break
+        if query.endswith("পর্ব") and len(hits) >= 20:
+            break  # two query shapes already found plenty
+    if not hits:
+        return 0
+    have = _episode_numbers(entry)
+    keys = _series_meta_for(entry)["keys"]
+    season = _series_season(name)
     cands = []
     for v in hits:
         if v["id"] in existing_ids or v["id"] == entry.get("youtubeId"):
@@ -2874,15 +3014,19 @@ def _backfill_new_series(entry, ch, existing_ids):
         if looks_like_series_clip(v["title"]):
             continue
         ep = _extract_episode(v["title"])
-        if not ep or ep[0] in have:
-            continue
-        # Title must name this series (normalized containment).
-        if _match_norm(name) not in _match_norm(v["title"]):
+        if not ep or ep[0] in have or ep[0] >= 1900:
+            continue  # year-like number, not an episode number
+        if season is not None:
+            vs = _extract_season(v["title"])
+            if vs is not None and vs != season:
+                continue
+        title_norm = _match_norm(v["title"])
+        if not any(k in title_norm for k in keys if len(k) >= 3):
             continue
         cands.append((ep[0], ep[1], v))
     added = 0
-    for start, end, v in sorted(cands):
-        if added >= 80 or start in have:
+    for start, end, v in sorted(cands, key=lambda c: c[0]):
+        if added >= cap or start in have:
             continue
         meta = video_metadata(v["id"])
         if not meta:
@@ -2891,6 +3035,8 @@ def _backfill_new_series(entry, ch, existing_ids):
                 meta["channel_id"] != ch["channel_id"]:
             continue
         if meta.get("is_live") or meta.get("age_limit"):
+            continue
+        if meta.get("live_status") == "is_upcoming":
             continue
         if meta.get("playable_in_embed") is False:
             continue
@@ -2909,7 +3055,7 @@ def _backfill_new_series(entry, ch, existing_ids):
             continue
         ep_title = (f"Episode {start}–{end}" if end
                     else f"Episode {start}")
-        entry["episodes"].append(
+        entry.setdefault("episodes", []).append(
             {"addedDate": today_dhaka(), "poster": poster,
              "title": ep_title, "youtubeId": v["id"]})
         have.update(range(start, (end or start) + 1))
@@ -2922,9 +3068,123 @@ def _backfill_new_series(entry, ch, existing_ids):
         entry["totalEpisodes"] = max(
             entry.get("totalEpisodes") or 0, len(entry["episodes"]),
             max(have) if have else 0)
-        log(f"  backfill {name}: +{added} episodes from official channel")
+        log(f"  episode-watch backfill {name}: +{added} episodes "
+            f"from official channel (now {len(entry['episodes'])})")
     return added
 
+
+def _backfill_new_series(entry, ch, existing_ids):
+    """New series seeding: full season now, never a 1-episode stub;
+    anything beyond the cap stays on the hourly watch queue."""
+    return _backfill_series(entry, ch, existing_ids, cap=120)
+
+
+def _series_channel_for(entry, known_channels):
+    """Official channel dict for one feed series, or None.
+    Known verified channel by provider label first; otherwise the
+    channel_id read off the series' own already-verified episode
+    metadata (never guessed from a name). News providers refused."""
+    prov = (entry.get("providerName") or "").replace(
+        " (Official)", "").strip()
+    if _is_news_provider(prov):
+        return None
+    for ch in known_channels or []:
+        if prov and prov == ch.get("label"):
+            return ch
+    cands = [ch for ch in known_channels or []
+             if prov and (name_match(prov, ch.get("label") or "")
+                          or name_match(ch.get("label") or "", prov))]
+    if cands:
+        return max(cands, key=lambda c: len(c.get("label") or ""))
+    vid = entry.get("youtubeId") or next(
+        (e.get("youtubeId") for e in entry.get("episodes") or []
+         if e.get("youtubeId")), None)
+    if not vid:
+        return None
+    try:
+        meta = video_metadata(vid)
+    except Exception:  # noqa: BLE001
+        meta = None
+    cid = (meta or {}).get("channel_id")
+    author = (meta or {}).get("channel") or prov
+    if not cid or not re.match(r"^UC[\w-]{20,}$", cid):
+        return None
+    if _is_news_provider(author):
+        return None
+    return {"key": "watch-" + cid[-8:].lower(), "label": author,
+            "url": f"https://www.youtube.com/channel/{cid}/videos",
+            "expect": author, "channel_id": cid,
+            "language": entry.get("language") or "বাংলা",
+            "industry": entry.get("industry") or "",
+            "country": entry.get("country") or ""}
+
+
+def _episode_watch_phase(feed, existing_ids, known_channels):
+    """Hourly running/incomplete-series watch, FIRST in series mode
+    so a just-released episode is not starved by the generic hunt.
+    Checks the top priority queue (single/gapped/recently-active)
+    plus an hour-rotating slice of ALL series, so every series is
+    revisited in turn even if it looks complete today (running
+    dramas release after we last looked). Returns (added, summaries).
+    Per-run caps protect YouTube quota; unfinished series remain
+    on the reminder queue for the next hour."""
+    watch = _episode_watch(feed)
+    queue = watch["queue"]
+    picked, seen_names = [], set()
+    for q in queue[:12]:
+        picked.append(q)
+        seen_names.add(q["name"])
+    # Running dramas first-class: most recently active series get a
+    # slot every run even when complete-looking, so a just-released
+    # episode is picked up on the next hourly run, not by rotation.
+    recent = [q for q in queue
+              if "recently active (running?)" in q["reasons"]
+              and q["name"] not in seen_names]
+    recent.sort(key=lambda q: q["lastAdded"], reverse=True)
+    for q in recent[:6]:
+        picked.append(q)
+        seen_names.add(q["name"])
+    if queue:
+        now = datetime.now(timezone(timedelta(hours=6)))
+        seed = now.toordinal() * 24 + now.hour
+        start = (seed * 12) % len(queue)
+        for i in range(min(12, len(queue))):
+            q = queue[(start + i) % len(queue)]
+            if q["name"] not in seen_names:
+                picked.append(q)
+                seen_names.add(q["name"])
+    log(f"  [episode-watch] {watch['series']} series, "
+        f"{watch['episodes']} episodes, "
+        f"{watch['singleEpisodeSeries']} single-episode, "
+        f"{watch['gappedSeries']} gapped; checking {len(picked)} "
+        f"this run (priority + rotating)")
+    added_total, summaries = 0, []
+    for q in picked:
+        if added_total >= 300:
+            log("  [episode-watch] per-run add cap 300 reached; "
+                "rest stays on reminder queue for next hour")
+            break
+        entry = q["_entry"]
+        ok, ch = _safe_call(f"watch channel {q['name']}",
+                            _series_channel_for, entry, known_channels)
+        if not ok or not ch:
+            log(f"  [episode-watch] {q['name']}: official channel "
+                f"unresolved — stays on reminder queue")
+            continue
+        cap = 120 if (q["episodes"] == 1 or q["missingCount"]) else 40
+        ok, added = _safe_call(f"watch backfill {q['name']}",
+                               _backfill_series, entry, ch,
+                               existing_ids, cap)
+        if ok and added:
+            added_total += added
+            summaries.append({
+                "name": f"{q['name']} (+{added} episodes)",
+                "year": entry.get("year"),
+                "language": entry.get("language"),
+                "providerName": entry.get("providerName"),
+                "youtubeId": entry.get("youtubeId")})
+    log(f"  [episode-watch] added {added_total} episode(s) this run")
+    return added_total, summaries
 
 def verify_and_build_series(vid, title, ch, meta, existing_ids, series_meta):
     """Strict series-episode verification (same standard as the
@@ -6514,6 +6774,13 @@ def _main():
             return 2
         ordered = sorted(CHANNELS, key=_tier)
 
+    watch_added, watch_summaries = 0, []
+    if is_series:
+        _ok, _watch = _safe_call("episode-watch phase",
+                                 _episode_watch_phase, feed,
+                                 existing_ids, ordered)
+        if _ok and _watch:
+            watch_added, watch_summaries = _watch
     for ch in ordered:
         log(f"\n== {ch['label']} ({ch['url']})")
         ok, videos = _safe_call(
@@ -6698,14 +6965,14 @@ def _main():
             skipped.extend([("search", "skipped")] * s_skipped)
 
     log(f"\n==== SUMMARY: {len(added) + len(extra_summaries)} new, "
-        f"{len(skipped)} skipped ====")
-    for e in added + extra_summaries:
+        f"{watch_added} watch episode(s), {len(skipped)} skipped ====")
+    for e in added + extra_summaries + watch_summaries:
         log(f"  ADD: {e['name']} ({e['year']}) {e['language']} "
             f"{e['providerName']} {e['youtubeId']}")
     if args.dry_run:
         log("DRY RUN — data/feed.json was NOT modified.")
         return 0
-    if not added and not extra_summaries:
+    if not added and not extra_summaries and not watch_added:
         log("Nothing new verified — feed unchanged.")
         return 0
     if not is_series:
@@ -6714,6 +6981,7 @@ def _main():
         feed.extend(added)
     _write_feed(args.root, feed, style="pretty")
     log(f"Wrote {len(added) + len(extra_summaries)} new entries "
+        f"+ {watch_added} watch episode(s) "
         f"to data/feed.json (total now {len(feed)}).")
     return 0
 
@@ -6813,14 +7081,42 @@ def _bug_scan(feed, root):
                 proposals.append(
                     f"{len(_single)} single-episode series need full "
                     "episode completion from official YouTube")
+            # Episode-watch reminder (owner 2026-12-13): unfinished /
+            # likely-running series stay listed every hour until all
+            # free official episodes are in. Reminder, not a bug:
+            # paid/bundle-only episodes must never be faked in.
+            _watch = _episode_watch(feed)
+            counts["episodeWatch"] = {
+                "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন "
+                        "পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; "
+                        "অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
+                "series": _watch["series"],
+                "episodes": _watch["episodes"],
+                "singleEpisodeSeries": _watch["singleEpisodeSeries"],
+                "gappedSeries": _watch["gappedSeries"],
+                "reminderQueue": [
+                    {k: q[k] for k in ("name", "providerName",
+                                       "episodes", "maxEpisode",
+                                       "missingCount", "missingSample",
+                                       "lastAdded", "reasons")}
+                    for q in _watch["queue"][:30]
+                    if q["score"] > 0],
+            }
+            if _watch["singleEpisodeSeries"] or _watch["gappedSeries"]:
+                proposals.append(
+                    "episode-watch reminder: "
+                    f"{_watch['singleEpisodeSeries']} single-episode + "
+                    f"{_watch['gappedSeries']} gapped series on the "
+                    "hourly watch queue (see counts.episodeWatch)")
         except OSError:
             pass
-        _junk=[i for i in feed if i.get("kind")=="natok" and any(
-            w in (i.get("providerName") or "").lower() for w in
-            ("guardian","new yorker","times opinion","los angeles times"))]
-        if len(_junk)>6:
-            bugs.append(f"{len(_junk)} news-provider natoks (junk flood?)")
-            proposals.append("remove news-provider natoks; feed-derived gate fixed 2026-12-13")
+        _junk=[i for i in feed
+               if _is_news_provider(i.get("providerName"))]
+        counts["newsProviderEntries"]=len(_junk)
+        if _junk:
+            bugs.append(f"{len(_junk)} news-provider entries (junk!)")
+            proposals.append("news-provider junk: load_feed purges it; "
+                             "see docs/FREE_AI_GUIDE.md rule 1")
     except Exception:  # noqa: BLE001
         bugs.append("data/status.json missing/invalid")
     # dead-oEmbed sample (rotating by hour, max 10, light)

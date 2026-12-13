@@ -67,9 +67,8 @@ snapshot union-merged 100 junk entries back in.
   dedupe by YouTube ID + title; `addedDate` on every new title;
   no Hindu-mythology cartoons; Islamic + Bengali-dub first;
   no piracy repos/links/uploads, ever.
-- Series must be complete: single-episode series are counted hourly
-  in bug-scan until their full episodes are added from official
-  YouTube.
+- Series must be complete: see rules 8–10 (all-episodes backfill,
+  running-drama watch, hourly reminder queue).
 - The free AI never edits its own code or the player; it diagnoses
   and proposes in `data/ai-report.json` for Muse/Ovro review.
 
@@ -81,4 +80,52 @@ snapshot union-merged 100 junk entries back in.
 - `_validate_feed_candidate` refuses a new Guardian natok.
 - `load_feed` purges a planted news-provider entry.
 - Live feed scan: 0 news-provider entries.
+- `python3 -m py_compile scripts/free_ai_hunt.py` passes.
+
+## সব এপিসোড + রানিং ড্রামা ওয়াচ / All episodes + running-drama watch
+
+Owner order, 2026-12-13 night: "আনলে সব আনতে হবে আর রানিং ড্রামা হলে
+প্রতি এপিসোড এড করতে হবে যখন রিলিজ হয় রিমাইন্ডার করে দাও"
+(If you bring a series, bring ALL of it; for a running drama add every
+episode when it releases; keep a reminder.)
+
+8. **আনলে সব আনতে হবে।** A series is never left at 1 episode when the
+   official channel has more free episodes. New-series seeding and the
+   hourly watch both backfill from the series' OWN official channel
+   (`_backfill_series`: Episode/পর্ব/EP/Full Episode searches, series-key
+   title match, season must not contradict, same strict gates —
+   official channel_id, full episode 8min–3h, 720p+, embeddable,
+   age 0, oEmbed 200, BD-playable). Missing middle episodes (gaps)
+   fill too, not only newer ones. Per-run caps (120/series, 300/run)
+   protect quota; huge catalogs finish over successive hourly runs —
+   the reminder queue keeps returning until complete.
+9. **রানিং ড্রামার নতুন পর্ব রিলিজের পরের রানেই।** Every hourly series
+   run starts with `_episode_watch_phase` BEFORE the generic hunt, so
+   new episodes are never starved: top priority queue (single-episode,
+   gapped, totalEpisodes>present) + most recently active series
+   (likely running) + an hour-rotating slice of ALL series, so every
+   series is revisited in turn even if it looked complete. A series'
+   channel is resolved from the verified channel list or from its own
+   already-verified episode's metadata — never guessed from a name;
+   news providers are refused (rule 1).
+10. **রিমাইন্ডার প্রতি ঘণ্টায়।** `_episode_watch` audits every series
+    (count, max episode, missing numbers, single-episode, last
+    addedDate; year-like "Episode 2026" is a year, not an episode).
+    Hourly bug-scan writes the unfinished/likely-running queue (top 30,
+    with reasons) to `data/ai-report.json` under
+    `counts.episodeWatch.reminderQueue`. It is a reminder, not a bug:
+    bundle-only (whole series in one video) and paid-only episodes
+    stay listed honestly and are never faked in from unofficial
+    uploads. The 2-hourly series-auto-sync cron carries the same rule
+    as a second net.
+
+### টেস্ট / Proof for this section
+
+- `_episode_watch` on the live feed: series/episode totals match,
+  single-episode and gapped series counted, queue priority sane.
+- `_backfill_series` with a fake official channel fills a gap
+  (EP2) and the next episode (EP4), rejects wrong-season and
+  trailer titles.
+- `_episode_watch_phase` adds episodes for priority series and
+  returns summaries; news-provider gate tests above still pass.
 - `python3 -m py_compile scripts/free_ai_hunt.py` passes.
