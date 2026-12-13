@@ -1936,7 +1936,12 @@ const LIVE_CHANNELS = [
   { name: 'AFC Hub', nameBn: 'এএফসি ফুটবল', cat: 'sports', liveChannel: 'UCJD_ajImG_lpeuK6WTvYI0A' },
   { name: 'UEFA', nameBn: 'উয়েফা ফুটবল', cat: 'sports', liveChannel: 'UCyGa1YEx9ST66rYrJTGIKOw' },
   { name: 'LaLiga', nameBn: 'লা লিগা', cat: 'sports', liveChannel: 'UCTv-XvfzLX3i4IGWAm4sbmA' },
-  { name: 'Premier League', nameBn: 'প্রিমিয়ার লিগ', cat: 'sports', liveChannel: 'UCpryVRk_VDudG8SHXgWcG0w' },
+  // v258: liveChannel was UCpryVRk_VDudG8SHXgWcG0w = Arsenal's channel
+  // (oEmbed author "Arsenal", @Arsenal), not Premier League — corrected
+  // to official @premierleague channel UCG5qGWdu8nIRZqJ_GgDwQ-w
+  // (canonical link + page title "Premier League" verified 2026-12-13;
+  // not live at check time, embed follows when it goes live).
+  { name: 'Premier League', nameBn: 'প্রিমিয়ার লিগ', cat: 'sports', liveChannel: 'UCG5qGWdu8nIRZqJ_GgDwQ-w' },
   { name: 'Bundesliga', nameBn: 'বুন্দেসলিগা', cat: 'sports', liveChannel: 'UC6UL29enLNe4mqwTfAyeNuw' },
   { name: 'Serie A', nameBn: 'সেরি আ', cat: 'sports', liveChannel: 'UCxfPjORdISQSn2fV8tcVmgA' },
   { name: 'Ligue 1', nameBn: 'লিগ ১', cat: 'sports', liveChannel: 'UCQsH5XtIc9hONE1BQjucM0g' },
@@ -2161,7 +2166,11 @@ const LIVE_CHANNELS = [
   // 2026-12-09T11:17:01Z, "LIVE: EAM S Jaishankar Addresses Second
   // Aravalli Summit at JNU".
   // v217: ID refreshed 2026-12-10 22:05 sweep — old zVQyjBOtOEM ended; new ISxk0PsaYOE verified live, 1080p, oEmbed 200.
-  { name: 'NDTV 24x7', nameBn: 'এনডিটিভি ২৪x৭', cat: 'in', youtubeId: '1xV1HTTNFX8', liveChannel: 'UCZFMm1mMw0F81Z37aaEzTUA' },
+  // v258: stored 1xV1HTTNFX8 dead ("live stream recording is not
+  // available", confirmed twice 2026-12-13 19:00 sweep); channel runs
+  // rotating topic lives, no genuine 24/7 ID — dead fixed ID REMOVED;
+  // liveChannel embed stays and follows the current live.
+  { name: 'NDTV 24x7', nameBn: 'এনডিটিভি ২৪x৭', cat: 'in', liveChannel: 'UCZFMm1mMw0F81Z37aaEzTUA' },
   // v62: ID refreshed 2026-12-06 12:15 sweep — old N8Rw749J99Y ended
   // 2026-12-04T03:40Z; new giTvfpbaWm8 verified: oEmbed author
   // "Republic World", isLive:true, play OK, started 2026-12-06T05:22:45Z,
