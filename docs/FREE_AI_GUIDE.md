@@ -249,3 +249,15 @@ update it fast — tell the AI everything.)
   নয়; শুধু blob/MSE (hls.js Live TV), local file, same-origin।
 - marker হারালে বাগ: `BOOST_LEVELS`, `boostSafeSource`, Audio মেনুর
   'Sound boost'। চার ভার্শন একসাথে বাম্প (v275 নিয়ম)।
+
+## v279 বার-বার রিচেক (সস ১–৩০ + ভিডিও ৭৩ পয়েন্ট)
+- মালিকের নিয়ম 2026-12-13 23:00: সসের ১–৩০ আর ভিডিওর ৭৩ পয়েন্ট
+  বার বার চেক দিতে হবে। পুরো তালিকা `docs/RECHECK_103.md`।
+- ফ্রি এআই প্রতি ঘণ্টার bug-scan-এ FRESH_CODE_MARKERS যাচাই করবে
+  (SEO/canonical/hreflang/GSC, discovery, admin bulk/feedback/rate,
+  dub purity, booster, skeleton, player OG, robots) + sitemap-এ
+  দুই হোস্ট + 404 আছে কিনা; হারালে জোরে বাগ, চুপ নয়।
+- az-maintain sitemap-এ দুই হোস্টই রাখবে (শুধু lastmod নয়)।
+- Muse-এর দৈনিক cron `recheck-103-daily` একই তালিকা ধরে দুই
+  হোস্ট আলাদা টেস্ট করে ফাঁক ঠিক করবে। দুই সাইট আলাদা থাকবে —
+  delete/merge/redirect কখনো নয়।

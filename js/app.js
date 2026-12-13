@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v278';
+const APP_VERSION = 'v279';
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -3253,7 +3253,7 @@ function ensureBoostGraph() {
     return P.boostNodes;
   } catch (e) { return null; }
 }
-// v278 (user 2026-12-13 22:58): NEVER build the Web Audio graph on a
+// v279 (user 2026-12-13 22:58): NEVER build the Web Audio graph on a
 // cross-origin no-CORS source (IA datanode MP4s serve no ACAO — v57):
 // createMediaElementSource then outputs SILENCE, and once built even
 // Off passes through it. Boost is only safe on blob:/data:/same-origin

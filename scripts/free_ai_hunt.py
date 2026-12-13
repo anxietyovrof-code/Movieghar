@@ -7014,10 +7014,20 @@ FRESH_FEED_WARN_DAYS = 2    # no new title in 2 days = hunt drying up
 # Current-feature markers that must exist in the shell/app; if one
 # vanishes the served code is stale/regressed and must be updated
 # fast (proposal only -- the free AI never edits site code/player).
+# v279 recurring recheck: screenshot points 1-30 + video 73 points.
+# Every hourly bug-scan re-verifies these markers; a missing one is a
+# loud bug (proposal only, code edits need Muse/Ovro review).
 FRESH_CODE_MARKERS = {
-    "index.html": ("Install app",),
+    "index.html": ("Install app", "google-site-verification", "hreflang",
+                   "rel=\"canonical\"", "og:title", 'lang="bn"'),
     "js/app.js": ("Install app", "LIVE_CHANNELS", "SpeechRecognition",
-                  "syncSectionVisibility", "উর্দু ডাবড"),  # v277 dub purity
+                  "syncSectionVisibility", "উর্দু ডাবড",  # v277 dub purity
+                  "renderDiscovery", "detailSimilar", "mgBulkBox",
+                  "mgFeedback", "mgRate", "BOOST_LEVELS",
+                  "boostSafeSource"),
+    "css/app.css": ("mgShimmer",),
+    "player.html": ("og:title", "canonical", "মুভিঘর"),
+    "robots.txt": ("Sitemap:",),
 }
 
 def _age_hours(iso, now):
@@ -7105,6 +7115,13 @@ def _freshness_audit(root, feed, now=None):
             f"stale: sitemap.xml lastmod {out['sitemapLastmod']} "
             f"!= today {today.isoformat()}")
         out["autoFixable"].append("sitemap.xml")
+    if sm and not all(h in sm for h in SITE_HOSTS):
+        out["bugs"].append("recheck: sitemap.xml missing a host "
+                           "(both GitHub + Cloudflare required)")
+        out["autoFixable"].append("sitemap.xml")
+    if not os.path.exists(os.path.join(root, "404.html")):
+        out["bugs"].append("recheck: 404.html missing")
+        out["proposals"].append("restore branded 404.html fast")
     # backup + ai-report must be from a recent hourly run
     try:
         meta = json.loads(read(FEED_BACKUP_META_PATH) or "")
@@ -7150,7 +7167,8 @@ def _freshness_audit(root, feed, now=None):
             "movies/natoks/series/anime fast")
     # stale code markers: old brand anywhere in shell/app/manifest,
     # current features missing = served code is old/regressed
-    for rel in ("index.html", "js/app.js", "manifest.webmanifest"):
+    for rel in ("index.html", "js/app.js", "manifest.webmanifest",
+                "css/app.css", "player.html", "robots.txt"):
         src = read(rel)
         if src is None:
             out["bugs"].append(f"stale code check: {rel} unreadable")
@@ -7160,7 +7178,9 @@ def _freshness_audit(root, feed, now=None):
                 f"stale code: old brand {LEGACY_BRAND_BN} in {rel}")
             out["proposals"].append(
                 f"update {rel} to {SITE_NAME_BN}/{SITE_NAME_EN} fast")
-        if SITE_NAME_BN not in src and SITE_NAME_EN not in src:
+        if rel in ("index.html", "js/app.js", "manifest.webmanifest",
+                   "player.html") and SITE_NAME_BN not in src \
+                and SITE_NAME_EN not in src:
             out["bugs"].append(f"stale code: brand missing in {rel}")
         for marker in FRESH_CODE_MARKERS.get(rel, ()):
             if marker not in src:
@@ -7558,6 +7578,13 @@ def run_az_maintain(args):
         if os.path.exists(sm):
             x=open(sm,encoding="utf-8").read()
             x=re.sub(r"<lastmod>[^<]+</lastmod>",f"<lastmod>{now.date().isoformat()}</lastmod>",x)
+            for _h in SITE_HOSTS:  # v279: both hosts always in sitemap
+                if _h not in x:
+                    x=x.replace("</urlset>",
+                        f"  <url>\n    <loc>{_h}</loc>\n"
+                        f"    <lastmod>{now.date().isoformat()}</lastmod>\n"
+                        "    <changefreq>daily</changefreq>\n"
+                        "    <priority>1.0</priority>\n  </url>\n</urlset>")
             _atomic_write_text(sm,x)
         else:  # derived file: rebuild fresh, never leave it missing
             _urls="".join(
