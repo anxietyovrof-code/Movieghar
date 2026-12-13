@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v281';
+const APP_VERSION = 'v282';
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -3784,7 +3784,7 @@ function playYoutube(epItem) {
   // English track otherwise) — legally the video's own caption track,
   // nothing scraped or re-hosted. CC menu can switch/off any time.
   const mgEnglishMovie = !P.liveList && P.item && P.item.kind === 'movie' && /ইংরেজি|english/i.test(P.item.language || '');
-  const mgSubParams = mgEnglishMovie ? '&cc_load_policy=1&cc_lang_pref=bn&hl=bn' : '';
+  const mgSubParams = mgEnglishMovie ? '&cc_load_policy=1' : ''; // v282: NO cc_lang_pref=bn — with no direct Bengali track YouTube then shows NO captions at all (user: auto Bengali sub did not appear). English/ASR track first, then auto-translate to Bengali via API.
   const ytSrcVideo = epItem.youtubeId
     ? 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(epItem.youtubeId) + '?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin) + (ytResumeStart > 0 ? '&start=' + Math.floor(ytResumeStart) : '') + '&controls=0&modestbranding=1&fs=0&disablekb=1' + mgSubParams
     : null;
@@ -4225,6 +4225,7 @@ async function watchYtEnded(mode) {
     destroyYtPlayer();
     P.ytPlayer = new YT.Player(fr, {
       events: {
+        onReady: () => { ytEnableSubtitles(true); }, // v282
         onApiChange: () => { ytEnableSubtitles(true); }, // v281: captions module ready
         onError: (ev) => {
           // v92: a video that fails AFTER starting (e.g. the real video
@@ -4599,37 +4600,58 @@ function setSubsLabel(label) { const el = $('#ctrlSubsTxt'); if (el) el.textCont
 // YouTube auto-translate to Bengali, else English/ASR). No scraping,
 // no re-hosted subtitle files. User CC-off is respected per title.
 function mgIsEnglishMovie() { return !P.liveList && P.item && P.item.kind === 'movie' && /ইংরেজি|english/i.test(P.item.language || ''); }
+function ytCaptionTrack() { try { return P.ytPlayer.getOption('captions', 'track') || null; } catch (e) { return null; } }
 function ytSetCaption(lang) {
   if (!ytActive()) return false;
   P.ytSubOffFor = '';
   const w = $('#playerWrap'); if (w) w.classList.add('mg-sub-safe');
   if (P.ytFrame) P.ytFrame.classList.add('mg-sub-safe');
+  try { if (P.ytPlayer.loadModule) P.ytPlayer.loadModule('captions'); } catch (e) {}
   let tracks = null; try { tracks = P.ytPlayer.getOption('captions', 'tracklist'); } catch (e) {}
   const find = c => (tracks || []).find(x => x && String(x.languageCode || '').toLowerCase().startsWith(c));
   try { P.ytPlayer.setOption('captions', 'fontSize', 1); } catch (e) {}
   try {
     if (lang === 'bn') {
       const bn = find('bn'), en = find('en');
-      if (bn) P.ytPlayer.setOption('captions', 'track', bn);
-      else if (en) P.ytPlayer.setOption('captions', 'track', Object.assign({}, en, { translationLanguage: { languageCode: 'bn', languageName: 'Bengali' } }));
-      else P.ytPlayer.setOption('captions', 'track', { languageCode: 'bn' });
+      if (bn) { P.ytPlayer.setOption('captions', 'track', bn); }
+      else {
+        // v282 correct order: FIRST switch the English/ASR track ON
+        // (setting {languageCode:'bn'} alone silently fails when the
+        // video has no Bengali track — that was the bug), THEN ask
+        // YouTube to auto-translate that track to Bengali.
+        P.ytPlayer.setOption('captions', 'track', en || { languageCode: 'en' });
+        const id = (P.item && P.item.youtubeId) || '';
+        setTimeout(() => {
+          if (!ytActive() || P.ytSubOffFor === id || ((P.item && P.item.youtubeId) || '') !== id) return;
+          try { P.ytPlayer.setOption('captions', 'track', Object.assign({}, en || { languageCode: 'en' }, { translationLanguage: { languageCode: 'bn', languageName: 'Bengali' } })); } catch (e) {}
+        }, 900);
+      }
       setSubsLabel('বাংলা');
     } else {
       const en = find('en');
       P.ytPlayer.setOption('captions', 'track', en || { languageCode: 'en' });
       setSubsLabel('English');
     }
-    return !!(tracks && tracks.length);
+    return true;
   } catch (e) { return false; }
 }
 function ytEnableSubtitles(auto) {
   if (!auto || !mgIsEnglishMovie() || !ytActive()) return;
   const id = (P.item && P.item.youtubeId) || '';
-  if (P.ytSubOffFor === id) return;
-  if (ytSetCaption('bn')) { P.ytSubAutoFor = id; return; }
-  [2000, 5000, 10000].forEach(ms => setTimeout(() => {
-    if (mgIsEnglishMovie() && ytActive() && P.ytSubOffFor !== id && ((P.item && P.item.youtubeId) || '') === id) ytSetCaption('bn');
-  }, ms));
+  if (!id || P.ytSubOffFor === id || P.ytSubAutoFor === id) return;
+  P.ytSubAutoFor = id;
+  ytSetCaption('bn');
+  // v282: keep retrying while playing until YouTube confirms a
+  // Bengali (or Bengali-translated) track — captions module/tracklist
+  // often arrive seconds after PLAYING, and one early call was lost.
+  let tries = 0;
+  const iv = setInterval(() => {
+    tries++;
+    const cur = ytActive() ? ytCaptionTrack() : null;
+    const ok = cur && (String(cur.languageCode || '').startsWith('bn') || (cur.translationLanguage && cur.translationLanguage.languageCode === 'bn'));
+    if (ok || tries >= 15 || !mgIsEnglishMovie() || !ytActive() || P.ytSubOffFor === id || ((P.item && P.item.youtubeId) || '') !== id) { clearInterval(iv); return; }
+    ytSetCaption('bn');
+  }, 2000);
 }
 function setAudioLabel(label) { const el = $('#ctrlAudioTxt'); if (el) el.textContent = label || 'Original'; }
 function setFitLabel() { const el = $('#ctrlFitTxt'); if (el) el.textContent = P.fitMode === 'crop' ? t('fitCrop') : P.fitMode === 'stretch' ? t('fitStretch') : t('fitFit'); }

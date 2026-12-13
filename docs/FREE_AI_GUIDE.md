@@ -287,3 +287,16 @@ update it fast — tell the AI everything.)
   (কন্ট্রোলের উপরে, মাঝখানে, সব লেখা দেখা যাবে); YouTube frame
   `mg-sub-safe`-এ bottom 52px উঁচু, যাতে caption bottom controls-এর
   উপরে থাকে। Marker হারালে বাগ। Player চেহারা/নিয়ম বদল নয়।
+
+## v282 অটো বাংলা সাবটাইটেল আসল ফিক্স (মালিক 2026-12-13 23:17)
+- ভুল ছিল: `cc_lang_pref=bn` + সরাসরি `{languageCode:'bn'}` — বাংলা
+  track না থাকলে YouTube কোনো সাবই দেখায় না। কখনো এইভাবে নয়।
+- সঠিক ক্রম: embed-এ শুধু `cc_load_policy=1`; API-তে প্রথমে
+  English/ASR track ON, তারপর ওই track-এ
+  `translationLanguage:{languageCode:'bn'}` (YouTube auto-translate
+  বাংলা); সরাসরি বাংলা track থাকলে সেটাই। onReady/onApiChange/
+  PLAYING-এ চালু + ২ সেকেন্ড পরপর ৩০ সেকেন্ড retry যতক্ষণ না
+  বাংলা/translated track নিশ্চিত হয়। Marker: `loadModule('captions')`,
+  `translationLanguage`, `ytEnableSubtitles` হারালে বাগ।
+- সৎ সীমা: যে ভিডিওতে YouTube-এর কোনো caption/ASR track-ই নেই
+  (যেমন Oggy movie) সেখানে সাব আসবে না; scraped/re-hosted সাব নয়।
