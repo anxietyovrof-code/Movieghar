@@ -212,6 +212,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/free_ai_hunt.py --kind health-check --apply
 
+      - name: A-Z maintain
+        id: az-maintain
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/free_ai_hunt.py --kind az-maintain
+
       # Gate: no commit unless only allowlisted paths changed, the JSON
       # files parse (and the feed is not empty), no symlinks/oversized
       # files are staged, and the staged diff contains no secret-shaped
@@ -221,14 +232,14 @@ jobs:
         timeout-minutes: 5
         run: |
           set -euo pipefail
-          allowed='^(data/feed\.json|js/app\.js|sw\.js|data/ai-report\.json|data/feed-backup\.json|data/feed-backup\.meta\.json)$'
+          allowed='^(data/feed\.json|js/app\.js|sw\.js|data/ai-report\.json|data/feed-backup\.json|data/feed-backup\.meta\.json|data/status\.json|sitemap\.xml)$'
           unexpected="$(git status --porcelain --untracked-files=all | cut -c4- | grep -Ev "$allowed" || true)"
           if [ -n "$unexpected" ]; then
             echo "::error::Unexpected files changed; refusing to commit:"
             echo "$unexpected"
             exit 1
           fi
-          git add -- data/feed.json js/app.js sw.js data/ai-report.json data/feed-backup.json data/feed-backup.meta.json
+          git add -- data/feed.json js/app.js sw.js data/ai-report.json data/feed-backup.json data/feed-backup.meta.json data/status.json sitemap.xml
           git diff --cached --name-only --diff-filter=ACM | while IFS= read -r f; do
             if [ -L "$f" ]; then
               echo "::error::Refusing to commit symlink: $f"
@@ -243,7 +254,7 @@ jobs:
           python3 - <<'PY'
           import json, pathlib, sys
           for name in ("data/feed.json", "data/ai-report.json",
-                       "data/feed-backup.json", "data/feed-backup.meta.json"):
+                       "data/feed-backup.json", "data/feed-backup.meta.json", "data/status.json"):
               p = pathlib.Path(name)
               if not p.exists():
                   continue
@@ -273,8 +284,8 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -- data/feed.json js/app.js sw.js data/ai-report.json data/feed-backup.json data/feed-backup.meta.json
-          unexpected="$(git status --porcelain --untracked-files=all | cut -c4- | grep -Ev '^(data/feed\.json|js/app\.js|sw\.js|data/ai-report\.json|data/feed-backup\.json|data/feed-backup\.meta\.json)$' || true)"
+          git add -- data/feed.json js/app.js sw.js data/ai-report.json data/feed-backup.json data/feed-backup.meta.json data/status.json sitemap.xml
+          unexpected="$(git status --porcelain --untracked-files=all | cut -c4- | grep -Ev '^(data/feed\.json|js/app\.js|sw\.js|data/ai-report\.json|data/feed-backup\.json|data/feed-backup\.meta\.json|data/status\.json|sitemap\.xml)$' || true)"
           if [ -n "$unexpected" ]; then
             echo "ERROR: unexpected files changed, refusing to commit:"
             echo "$unexpected"
@@ -305,7 +316,7 @@ jobs:
             exit 1
           fi
           git stash pop
-          git add -- data/feed.json js/app.js sw.js data/ai-report.json data/feed-backup.json data/feed-backup.meta.json
+          git add -- data/feed.json js/app.js sw.js data/ai-report.json data/feed-backup.json data/feed-backup.meta.json data/status.json sitemap.xml
           if git diff --cached --quiet; then
             echo "Nothing left to commit after rebase."
             exit 0
@@ -330,7 +341,7 @@ jobs:
           fi
 
       - name: Fail loudly if any free AI mode failed
-        if: ${{ always() && (steps.self-repair.outcome == 'failure' || steps.movie.outcome == 'failure' || steps.natok.outcome == 'failure' || steps.series.outcome == 'failure' || steps.replace-dead.outcome == 'failure' || steps.livetv-replace.outcome == 'failure' || steps.cast-fill.outcome == 'failure' || steps.genre-fill.outcome == 'failure' || steps.poster-upgrade.outcome == 'failure' || steps.dup-check.outcome == 'failure' || steps.weekly-report.outcome == 'failure' || steps.backup.outcome == 'failure' || steps.health-check.outcome == 'failure' || steps.gate.outcome == 'failure') }}
+        if: ${{ always() && (steps.self-repair.outcome == 'failure' || steps.movie.outcome == 'failure' || steps.natok.outcome == 'failure' || steps.series.outcome == 'failure' || steps.replace-dead.outcome == 'failure' || steps.livetv-replace.outcome == 'failure' || steps.cast-fill.outcome == 'failure' || steps.genre-fill.outcome == 'failure' || steps.poster-upgrade.outcome == 'failure' || steps.dup-check.outcome == 'failure' || steps.weekly-report.outcome == 'failure' || steps.backup.outcome == 'failure' || steps.health-check.outcome == 'failure' || steps.az-maintain.outcome == 'failure' || steps.gate.outcome == 'failure') }}
         timeout-minutes: 5
         run: |
           echo "::error::One or more free AI modes failed (see step outcomes above)"
