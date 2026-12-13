@@ -1,18 +1,18 @@
 {
  "addedLast7Days": {
   "movie": 1190,
-  "natok": 1816,
-  "series": 337
+  "natok": 1828,
+  "series": 339
  },
- "addedLast7DaysTotal": 3343,
+ "addedLast7DaysTotal": 3357,
  "bugScan": {
-  "checkedAt": "2026-12-13T22:51:24.736396+00:00",
-  "entries": 4134,
+  "checkedAt": "2026-12-13T23:27:25.225971+00:00",
+  "entries": 4148,
   "counts": {
    "missing poster": 0,
    "missing year": 69,
    "missing genre": 71,
-   "missing cast": 677,
+   "missing cast": 662,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
@@ -37,8 +37,8 @@
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 408,
-    "episodes": 20225,
+    "series": 410,
+    "episodes": 20282,
     "singleEpisodeSeries": 24,
     "gappedSeries": 75,
     "reminderQueue": [
@@ -446,6 +446,33 @@
       ]
      },
      {
+      "name": "Honey Bunny Ka Jholmaal (Bengali)",
+      "providerName": "Sony YAY! Bangla (Official)",
+      "episodes": 21,
+      "maxEpisode": 48,
+      "missingCount": 46,
+      "missingSample": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13
+      ],
+      "lastAdded": "2026-12-14",
+      "reasons": [
+       "46 missing episode(s)",
+       "totalEpisodes>present",
+       "recently active (running?)"
+      ]
+     },
+     {
       "name": "Mach Konna",
       "providerName": "My TV Natok (Official)",
       "episodes": 1,
@@ -523,24 +550,11 @@
        "single-episode",
        "recently active (running?)"
       ]
-     },
-     {
-      "name": "Wistoria: Wand and Sword (Hindi Dubbed)",
-      "providerName": "Crunchyroll India (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-12",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)"
-      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 20225,
+   "totalEpisodes": 20282,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -557,11 +571,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v294",
     "statusAgeHours": 0.0,
-    "statusTitles": 4134,
+    "statusTitles": 4148,
     "appVersion": "v294",
     "manifestVersion": "v294",
     "sitemapLastmod": "2026-12-14",
-    "backupAgeHours": 0.0,
+    "backupAgeHours": 0.6,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-14",
     "daysSinceNewest": 0,
@@ -595,11 +609,11 @@
  },
  "byKind": {
   "movie": 1834,
-  "natok": 1892,
-  "series": 408
+  "natok": 1904,
+  "series": 410
  },
  "complaints": {
-  "checkedAt": "2026-12-13T22:51:14.416183+00:00",
+  "checkedAt": "2026-12-13T23:27:16.099154+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -675,22 +689,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 0.0,
+   "ageHours": 0.6,
    "entries": 4134,
    "present": true
   },
   "checkedDate": "2026-12-14",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4134,
+  "feedEntries": 4148,
   "hosts": [
    {
-    "feedEntries": 4106,
+    "feedEntries": 4137,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4106,
+    "feedEntries": 4137,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -784,7 +798,7 @@
  ],
  "mergeProposalsDate": "2026-12-14",
  "moviesTotal": 1834,
- "moviesWithCast": 1157,
+ "moviesWithCast": 1172,
  "moviesWithGenre": 1764,
  "newestTitles": [
   {
@@ -816,6 +830,11 @@
    "addedDate": "2026-12-14",
    "kind": "natok",
    "name": "বেস্ট ফ্রেন্ড ২০"
+  },
+  {
+   "addedDate": "2026-12-14",
+   "kind": "natok",
+   "name": "বেক্কলের ঈদ"
   },
   {
    "addedDate": "2026-12-14",
@@ -855,6 +874,11 @@
   {
    "addedDate": "2026-12-14",
    "kind": "natok",
+   "name": "Wish Card"
+  },
+  {
+   "addedDate": "2026-12-14",
+   "kind": "natok",
    "name": "VP"
   },
   {
@@ -876,16 +900,6 @@
    "addedDate": "2026-12-14",
    "kind": "natok",
    "name": "Tomate Harai"
-  },
-  {
-   "addedDate": "2026-12-14",
-   "kind": "natok",
-   "name": "Tomar Thikanay"
-  },
-  {
-   "addedDate": "2026-12-14",
-   "kind": "natok",
-   "name": "Tomake Chai"
   }
  ],
  "selfDiagnosis": {
@@ -898,6 +912,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4134,
+ "totalTitles": 4148,
  "windowDays": 7
 }
