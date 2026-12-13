@@ -198,6 +198,7 @@ except ImportError:  # pragma: no cover
 FEED_PATH = os.path.join("data", "feed.json")
 FEED_BACKUP_PATH = os.path.join("data", "feed-backup.json")
 FEED_BACKUP_META_PATH = os.path.join("data", "feed-backup.meta.json")
+BLOCKED_IDS_PATH = os.path.join("data", "blocked-ids.json")
 UA = {"User-Agent": "MoviegharFreeHunt/1.0 (github.com/anxietyovrof-code/Movieghar)"}
 
 # Site identity (renamed 2026-12-13: সিনেমা ঝুলি -> মুভিঘর / Movieghar,
@@ -2012,6 +2013,57 @@ class FeedGuardError(RuntimeError):
     """A feed read/write was refused to avoid corrupting data/feed.json."""
 
 
+# ---------------------------------------------------------- tombstones
+# Deliberate deletions (2026-12-13: 100 news/opinion-provider junk
+# natoks) kept coming back: a concurrent writer whose feed snapshot
+# predated the deletion union-merged them in again. data/blocked-ids
+# .json is the tombstone list. Every feed path honours it: load_feed
+# filters them out (and counts them as already-present so hunts never
+# re-add), _write_feed strips them, merge-feed drops them from both
+# sides, backup refuses to snapshot a feed still containing them,
+# restore filters them out of the backup, and self-repair purges
+# them. The hunt only READS the file (workflow gate allowlist), so
+# adding a tombstone is a human/Muse commit. To restore a title,
+# remove its tombstone first, then re-add it.
+
+def load_blocked_ids(root):
+    """Set of tombstoned YouTube IDs (empty if file absent/bad)."""
+    try:
+        with open(os.path.join(root, BLOCKED_IDS_PATH),
+                  encoding="utf-8") as f:
+            data = json.load(f)
+    except (OSError, ValueError):
+        return set()
+    entries = data.get("entries") if isinstance(data, dict) else data
+    out = set()
+    for e in entries or []:
+        if isinstance(e, dict) and e.get("youtubeId"):
+            out.add(str(e["youtubeId"]))
+        elif isinstance(e, str) and e:
+            out.add(e)
+    return out
+
+
+def _strip_blocked(feed, blocked):
+    """(feed without tombstoned entries/episodes, removed count)."""
+    if not blocked:
+        return feed, 0
+    out, removed = [], 0
+    for e in feed:
+        if isinstance(e, dict) and e.get("youtubeId") in blocked:
+            removed += 1
+            continue
+        if isinstance(e, dict) and isinstance(e.get("episodes"), list):
+            eps = [ep for ep in e["episodes"]
+                   if not (isinstance(ep, dict)
+                           and ep.get("youtubeId") in blocked)]
+            if len(eps) != len(e["episodes"]):
+                removed += len(e["episodes"]) - len(eps)
+                e = dict(e, episodes=eps)
+        out.append(e)
+    return out, removed
+
+
 _FEED_BASELINES = {}
 
 
@@ -2176,6 +2228,10 @@ def _write_feed(root, feed, style="repo"):
                 raise FeedGuardError(
                     "data/feed.json changed since this run loaded it; "
                     "refusing to overwrite another writer's update")
+        feed, _purged = _strip_blocked(feed, load_blocked_ids(root))
+        if _purged:
+            log(f"  tombstones: stripped {_purged} blocked "
+                f"entr{'y' if _purged == 1 else 'ies'} before write")
         _validate_feed_candidate(feed, baseline_info["feed"])
         if style == "pretty":
             text = json.dumps(feed, ensure_ascii=False, indent=2) + "\n"
@@ -2237,11 +2293,22 @@ def _quality_block(meta):
 def load_feed(root):
     path = os.path.join(root, FEED_PATH)
     data, raw = _read_feed_file(path)
+    blocked = load_blocked_ids(root)
+    data, purged = _strip_blocked(data, blocked)
+    if purged:
+        log(f"  tombstones: {purged} blocked entr"
+            f"{'y' if purged == 1 else 'ies'} present in feed.json "
+            f"(stale-snapshot resurrection?) — filtered out; the "
+            f"next feed write purges them for good")
+    # Baseline is the FILTERED feed so the drop guard does not refuse
+    # the purge write itself (100 tombstones > 20-entry drop cap).
     _FEED_BASELINES[os.path.abspath(root)] = {
-        "feed": json.loads(raw.decode("utf-8")),
+        "feed": json.loads(json.dumps(data)),
         "sha256": hashlib.sha256(raw).hexdigest(),
+        "blocked_removed": purged,
     }
     ids = {e.get("youtubeId") for e in data if e.get("youtubeId")}
+    ids |= blocked  # hunts must never re-add a tombstoned title
     titles = {norm_title(e.get("name") or e.get("title") or "") for e in data}
     return data, ids, titles
 
@@ -4610,6 +4677,12 @@ def run_backup(args):
         log("ERROR: BACKUP REFUSED — current feed failed sanity: "
             + "; ".join(problems))
         return 2
+    if (_FEED_BASELINES.get(os.path.abspath(args.root)) or {}
+            ).get("blocked_removed"):
+        log("BACKUP SKIPPED — feed.json still contains tombstoned "
+            "entries; not snapshotting them into the backup. "
+            "Self-repair/hunt purge will clear them first.")
+        return 0
     if backup_feed is not None and not backup_problem:
         drop = len(backup_feed) - len(feed)
         allowed = max(1, min(20, math.ceil(len(backup_feed) * 0.02)))
@@ -4954,6 +5027,14 @@ def _restore_feed_from_backup(root, reasons):
     if problems or not backup_feed:
         return False, "backup failed sanity: " + "; ".join(
             problems or ["backup is empty"])
+    backup_feed, _purged = _strip_blocked(
+        backup_feed, load_blocked_ids(root))
+    if _purged:
+        log(f"  tombstones: restore filtered {_purged} blocked "
+            f"entries out of the backup")
+        backup_raw = (json.dumps(backup_feed, ensure_ascii=False,
+                                  indent=1, sort_keys=True)
+                      .encode("utf-8"))
     # Guarded atomic write: the backup passed full strict sanity
     # above. The normal _write_feed baseline is the damaged file
     # itself, so restore writes the validated backup bytes through
@@ -5163,7 +5244,13 @@ def _self_repair_sweep(args):
     # name whitespace is trimmed, junk years ('None', text) are
     # cleared and numeric-string years normalized to int.
     meta_fixed = _repair_metadata(feed)
-    changed = len(repaired) + len(filled) + len(cleared) + meta_fixed
+    purged = (_FEED_BASELINES.get(os.path.abspath(args.root)) or {}
+              ).get("blocked_removed", 0)
+    if purged:
+        log(f"  tombstones: purging {purged} blocked entries "
+            f"resurrected by a stale snapshot")
+    changed = (len(repaired) + len(filled) + len(cleared)
+               + meta_fixed + purged)
     log(f"==== self-repair SUMMARY: {checks} checked, "
         f"{len(repaired)} posters repaired, {len(filled)} filled, "
         f"{len(cleared)} cleared, {meta_fixed} metadata repairs ====")
@@ -6091,6 +6178,14 @@ def run_merge_feed(args):
     if not isinstance(ours, list) or not isinstance(theirs, list):
         log("ERROR: merge-feed inputs must be JSON lists")
         return 2
+    # Tombstones win over union: a stale side must not resurrect a
+    # deliberately deleted title (2026-12-13 news-junk flood).
+    blocked = load_blocked_ids(args.root)
+    ours, _po = _strip_blocked(ours, blocked)
+    theirs, _pt = _strip_blocked(theirs, blocked)
+    if _po or _pt:
+        log(f"merge-feed: tombstones dropped {_po} from ours, "
+            f"{_pt} from theirs")
     merged = _merge_feed_entries(ours, theirs)
     if len(merged) < max(len(ours), len(theirs)):
         log("ERROR: merge-feed would drop entries — refusing")

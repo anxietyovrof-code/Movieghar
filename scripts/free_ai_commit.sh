@@ -37,6 +37,34 @@ def load(path):
     except Exception:
         return []
 hunt,base,cur=load(sys.argv[1]),load(sys.argv[2]),load("data/feed.json")
+# Tombstones (data/blocked-ids.json, latest main after reset): a
+# deliberate deletion must survive this merge even when the hunt's
+# base snapshot predates it. Filter every side before merging.
+try:
+    _bd=json.load(open("data/blocked-ids.json",encoding="utf-8"))
+    _entries=_bd.get("entries") if isinstance(_bd,dict) else _bd
+    blocked={e["youtubeId"] for e in (_entries or [])
+             if isinstance(e,dict) and e.get("youtubeId")}
+except Exception:
+    blocked=set()
+def strip_blocked(feed):
+    out=[]
+    for e in feed:
+        if isinstance(e,dict) and e.get("youtubeId") in blocked:
+            continue
+        if isinstance(e,dict) and isinstance(e.get("episodes"),list):
+            e=dict(e,episodes=[ep for ep in e["episodes"]
+                   if not (isinstance(ep,dict)
+                           and ep.get("youtubeId") in blocked)])
+        out.append(e)
+    return out
+if blocked:
+    _before=(len(hunt),len(base),len(cur))
+    hunt,base,cur=(strip_blocked(hunt),strip_blocked(base),
+                   strip_blocked(cur))
+    print(f"tombstones: {len(blocked)} blocked ids; stripped "
+          f"hunt {_before[0]-len(hunt)}, base {_before[1]-len(base)}, "
+          f"cur {_before[2]-len(cur)}")
 def key(e):
     return e.get("youtubeId") or ("url:"+e["videoUrl"] if e.get("videoUrl") else None)
 base_by={key(e):e for e in base if isinstance(e,dict) and key(e)}
