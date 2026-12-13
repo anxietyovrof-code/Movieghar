@@ -191,6 +191,8 @@ function ytThumbVariants(url) {
   if (!m) return null;
   return YT_THUMB_SIZES.map(s => m[1] + s + m[2]);
 }
+const SLOW_NET = !!(navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType||'')));
+if (SLOW_NET) document.documentElement.classList.add('slow-net');
 function posterFor(item) {
   if (item.poster && isAllowedImageUrl(item.poster)) {
     /* only the unverified default (mq) is upgraded — sd/hq/maxres URLs are
@@ -199,7 +201,7 @@ function posterFor(item) {
       const v = ytThumbVariants(item.poster);
       if (v) return v[0];
     }
-    return item.poster;
+    return SLOW_NET ? item.poster.replace('/maxresdefault.jpg','/hqdefault.jpg') : item.poster;
   }
   const id = item.iaId || iaIdFromUrl(item.videoUrl);
   if (id) return 'https://archive.org/services/img/' + encodeURIComponent(id);
@@ -208,6 +210,7 @@ function posterFor(item) {
 /* Step-down fallback for a poster <img>: on error, try the next smaller
    YouTube thumb size; only when the chain is exhausted call onGiveUp. */
 function setPosterSrc(img, url, onGiveUp) {
+  if (!img.loading) img.loading='lazy'; img.decoding='async';
   const v = ytThumbVariants(url);
   let rest = [];
   if (v) {

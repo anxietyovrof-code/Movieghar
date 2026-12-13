@@ -1,7 +1,7 @@
 /* Movieghar service worker — makes the app installable (PWA) and fast on repeat visits.
    Caches only same-origin app files (the app shell + local data). Videos, Archive.org
    and TMDb traffic always go to the network. Safe to delete: the site works without it. */
-const CACHE = 'movieghar-v268';
+const CACHE = 'movieghar-v269';
 const CORE = [
   './',
   'index.html',
@@ -18,7 +18,6 @@ const CORE = [
   'icon-192.png',
   'icon-512.png',
   'icon-512-maskable.png',
-  'data/feed.json',
   'data/status.json', // v155: cached copy is the offline fallback only — fetch is network-first below
   'data/mega-repo/repo.json',
   'data/mega-repo/plugins.json'

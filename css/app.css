@@ -641,3 +641,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .complaint-reply ol{margin:.3rem 0;padding-left:1.25rem}
 .complaint-reply li{margin:.3rem 0}
 .complaint-reply .complaint-sent{color:var(--accent-2,var(--accent));font-weight:700;margin:.6rem 0 0}
+
+/* v269 perf/responsive: small phones, slow net, low RAM */
+html,body{overflow-x:clip}
+img{max-width:100%}
+.slow-net *{animation:none!important;transition:none!important;box-shadow:none!important}
+@media (max-width:380px){.grid{gap:.5rem}.grid .card-name{font-size:.8rem}.tabs{gap:.35rem}}
+@media (max-width:640px){.tabs{overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}button{min-height:40px}}
