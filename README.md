@@ -124,3 +124,9 @@ README.md             — this file
 - Blender open movies: CC-BY. Internet Archive classics: public domain.
 - MDN / W3C / Video.js samples: CC0 / public samples.
 - This app's own code: free to use and modify.
+## মুভিঘর (Movieghar) — live
+
+- https://anxietyovrof-code.github.io/Movieghar/
+- https://movieghar-32l.pages.dev/
+
+Free official movies, natoks, series, cartoon/anime, Islamic and dubbed content plus Live TV. Catalog: 3989 titles (auto-updated hourly by the free AI). Privacy: watchlist/history/settings stay in the visitor's browser; the view counter stores counts only; complaint messages are emailed to the owner via FormSubmit only when a visitor sends one (name/contact optional).

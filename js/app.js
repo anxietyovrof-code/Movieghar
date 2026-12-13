@@ -5374,6 +5374,7 @@ async function pbkdf2(pin, saltB64) {
   const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' }, key, 256);
   return { salt: b64(salt), hash: b64(bits) };
 }
+function timingSafeEqual(x,y){if(x.length!==y.length)return false;let d=0;for(let i=0;i<x.length;i++)d|=x.charCodeAt(i)^y.charCodeAt(i);return d===0;}
 function pinFails() { return LS.get('pinFails', { count: 0, lockUntil: 0 }); }
 function adminSessionValid() { return (LS.get('adminSession', 0) || 0) > Date.now(); }
 function setAdminSession() { LS.set('adminSession', Date.now() + 30 * 60 * 1000); }
@@ -5414,13 +5415,13 @@ async function unlockPin() {
   const rec = LS.get('pin', null); if (!rec) return;
   const pin = $('#pinInput').value.trim();
   const chk = await pbkdf2(pin, rec.salt);
-  if (chk.hash === rec.hash) {
+  if (timingSafeEqual(chk.hash, rec.hash)) {
     LS.set('pinFails', { count: 0, lockUntil: 0 });
     setAdminSession();
     $('#pinInput').value = '';
     toast(t('unlocked')); showAdminPanel();
   } else {
-    const n = fails.count + 1;
+    $('#pinInput').value=''; const n = fails.count + 1;
     if (n >= 5) { LS.set('pinFails', { count: 0, lockUntil: Date.now() + 15 * 60 * 1000 }); $('#pinHint').textContent = t('lockedOut'); }
     else { LS.set('pinFails', { count: n, lockUntil: 0 }); $('#pinHint').textContent = t('pinWrong') + ' (' + (5 - n) + ' ' + t('retry') + ')'; }
     toast(t('pinWrong'));
