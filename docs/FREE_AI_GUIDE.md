@@ -129,3 +129,52 @@ episode when it releases; keep a reminder.)
 - `_episode_watch_phase` adds episodes for priority series and
   returns summaries; news-provider gate tests above still pass.
 - `python3 -m py_compile scripts/free_ai_hunt.py` passes.
+
+## পুরনো কোড/ডেটা দ্রুত আপডেট / Freshness — keep everything new
+
+Owner order, 2026-12-13 night: "অলটাইম সবসময় সব কিছু আপডেট এবং
+নতুন করে রাখবা" + "কোড পুরনো হলে দ্রুত আপডেট করো সব কিছু এআই কে
+বলে দাও" (Always keep everything updated and new; if code is old,
+update it fast — tell the AI everything.)
+
+11. **পুরনো হলেই একই রানে আপডেট।** Derived files must never sit
+    stale: `data/status.json` (age ≤2h, version = live sw.js,
+    titles = live feed), `sitemap.xml` (lastmod = today, Dhaka;
+    rebuilt fresh if missing), feed backup (≤26h), ai-report
+    bugScan/complaints (≤2h), feed newest title (warn >2 days).
+    `_freshness_audit` checks all of these every hourly bug-scan
+    and writes them to `counts.freshness` in `data/ai-report.json`;
+    stale derived files are listed in `autoFixable` and
+    `az-maintain` refreshes them later in the SAME hourly run.
+    `az-maintain` applies by default (only `--dry-run` stops it):
+    the workflow calls it without `--apply`, which used to make
+    every status/sitemap refresh a silent no-op.
+12. **পুরনো কোড ধরা পড়লে জোরে জানাবে, চুপ থাকবে না।** Stale-code
+    markers are bugs, not notes: legacy `cinemaghar-` cache prefix,
+    old brand "সিনেমা ঝুলি" in `index.html` / `js/app.js` /
+    `manifest.webmanifest`, missing মুভিঘর/Movieghar brand, or a
+    current feature marker gone (`Install app`, `LIVE_CHANNELS`,
+    `SpeechRecognition`). The free AI never edits site code or the
+    player itself (safety rule) — it records the bug + a fast-update
+    proposal in `data/ai-report.json` for Muse/Ovro, every hour
+    until fixed. Silence about stale code is a failure.
+13. **নতুন রাখা মানে নতুন আনাও।** Freshness includes content:
+    hunts keep bringing new movies/natoks/series/anime/cartoon/
+    Islamic/dubbed titles (Bengali dub first, rules 1–10); a feed
+    with no addition for >2 days is flagged stale so a silently
+    failing hunt cannot hide. Never fake freshness: no guessed
+    dates/counts/versions, no bumping `addedDate` on old titles,
+    no empty commits just to look new.
+
+### টেস্ট / Proof for this section
+
+- `_freshness_audit` on a fake stale root flags old status,
+  yesterday's sitemap, legacy prefix/brand, missing markers, and
+  lists status+sitemap as `autoFixable`.
+- `_freshness_audit` on a fake fresh root returns `fresh: true`,
+  no bugs.
+- `az-maintain` without `--apply` (as the workflow calls it)
+  actually rewrites stale `data/status.json` + `sitemap.xml`;
+  `--dry-run` writes nothing.
+- Live files: audit runs, brand/markers present, no legacy brand.
+- `python3 -m py_compile scripts/free_ai_hunt.py` passes.

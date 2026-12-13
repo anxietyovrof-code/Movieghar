@@ -6997,6 +6997,163 @@ def _main():
 # hourly). Code/player bugs are NEVER auto-edited: findings + proposed
 # fixes go to data/ai-report.json "bugScan" for Muse/Ovro review.
 
+# -- freshness / stale-code guard, added 2026-12-13 night (owner:
+# "কোড পুরনো হলে দ্রুত আপডেট করো সব কিছু এআই কে বলে দাও" +
+# "অলটাইম সবসময় সব কিছু আপডেট এবং নতুন করে রাখবা"). Everything
+# derived must stay fresh every hourly run; stale derived files are
+# auto-refreshed the SAME run by az-maintain (status.json, sitemap),
+# stale CODE markers (old brand/prefix, missing current features)
+# are never auto-edited -- they become loud bugs + proposals for
+# Muse/Ovro, per guide rules 11-13 (docs/FREE_AI_GUIDE.md).
+FRESH_STATUS_MAX_H = 2      # status.json older than this = stale
+FRESH_BACKUP_MAX_H = 26     # backup runs hourly; >26h = failing
+FRESH_REPORT_MAX_H = 2      # ai-report bugScan/health older = stale
+FRESH_FEED_WARN_DAYS = 2    # no new title in 2 days = hunt drying up
+# Current-feature markers that must exist in the shell/app; if one
+# vanishes the served code is stale/regressed and must be updated
+# fast (proposal only -- the free AI never edits site code/player).
+FRESH_CODE_MARKERS = {
+    "index.html": ("Install app",),
+    "js/app.js": ("Install app", "LIVE_CHANNELS", "SpeechRecognition"),
+}
+
+def _age_hours(iso, now):
+    try:
+        made = datetime.fromisoformat(str(iso).replace("Z", "+00:00"))
+    except (ValueError, TypeError):
+        return None
+    if made.tzinfo is None:
+        made = made.replace(tzinfo=timezone.utc)
+    return (now - made).total_seconds() / 3600
+
+def _freshness_audit(root, feed, now=None):
+    """Pure/read-only freshness audit. Returns counts + bugs +
+    proposals + autoFixable (derived files az-maintain refreshes
+    the same run). Never writes, never guesses."""
+    now = now or datetime.now(timezone.utc)
+    today = now.astimezone(timezone(timedelta(hours=6))).date()
+    out = {"rule": "কোড/ডেটা পুরনো হলেই দ্রুত আপডেট; সবকিছু "
+                   "সবসময় নতুন রাখতে হবে (guide rules 11-13)",
+           "bugs": [], "proposals": [], "autoFixable": []}
+    def read(rel):
+        try:
+            return open(os.path.join(root, rel), encoding="utf-8").read()
+        except OSError:
+            return None
+    # status.json: age, version, count must match live sw/feed
+    sw_src = read("sw.js") or ""
+    _prefix, _ver = _sw_cache(sw_src)
+    out["swPrefix"] = _prefix
+    out["swVersion"] = _sw_version_str(sw_src)
+    if _prefix == "cinemaghar":
+        out["bugs"].append("stale code: sw.js legacy cinemaghar- cache prefix")
+        out["proposals"].append("update sw.js cache prefix to movieghar- fast")
+    st = None
+    try:
+        st = json.loads(read("data/status.json") or "")
+    except ValueError:
+        st = None
+    if not isinstance(st, dict):
+        out["bugs"].append("stale: data/status.json missing/invalid")
+        out["autoFixable"].append("data/status.json")
+    else:
+        age = _age_hours(st.get("checkedAt"), now)
+        out["statusAgeHours"] = None if age is None else round(age, 1)
+        if age is None or age > FRESH_STATUS_MAX_H:
+            out["bugs"].append(
+                f"stale: data/status.json age "
+                f"{'unknown' if age is None else f'{age:.0f}h'} "
+                f"(max {FRESH_STATUS_MAX_H}h)")
+            out["autoFixable"].append("data/status.json")
+        if out["swVersion"] and st.get("version") != out["swVersion"]:
+            out["bugs"].append(
+                f"stale: status version {st.get('version')} != "
+                f"sw {out['swVersion']}")
+            out["autoFixable"].append("data/status.json")
+        tot = (st.get("titles") or {}).get("total")
+        out["statusTitles"] = tot
+        if tot is not None and abs(int(tot) - len(feed)) > 30:
+            out["bugs"].append(f"stale: status titles {tot} != feed {len(feed)}")
+            out["autoFixable"].append("data/status.json")
+    # sitemap lastmod must be today (Dhaka); az-maintain refreshes it
+    sm = read("sitemap.xml")
+    lastmods = re.findall(r"<lastmod>([^<]+)</lastmod>", sm or "")
+    out["sitemapLastmod"] = lastmods[0] if lastmods else None
+    if not lastmods or lastmods[0] != today.isoformat():
+        out["bugs"].append(
+            f"stale: sitemap.xml lastmod {out['sitemapLastmod']} "
+            f"!= today {today.isoformat()}")
+        out["autoFixable"].append("sitemap.xml")
+    # backup + ai-report must be from a recent hourly run
+    try:
+        meta = json.loads(read(FEED_BACKUP_META_PATH) or "")
+        age = _age_hours(meta.get("generatedAt"), now)
+    except ValueError:
+        age = None
+    out["backupAgeHours"] = None if age is None else round(age, 1)
+    if age is None or age > FRESH_BACKUP_MAX_H:
+        out["bugs"].append(
+            f"stale: feed backup age "
+            f"{'unknown' if age is None else f'{age:.0f}h'} "
+            f"(max {FRESH_BACKUP_MAX_H}h)")
+        out["proposals"].append("backup mode must refresh the restore point")
+    try:
+        rep = json.loads(read(AI_REPORT_PATH) or "")
+    except ValueError:
+        rep = {}
+    rep_ages = [a for a in (
+        _age_hours((rep.get("bugScan") or {}).get("checkedAt"), now),
+        _age_hours((rep.get("complaints") or {}).get("checkedAt"), now),
+    ) if a is not None]
+    out["aiReportAgeHours"] = (round(min(rep_ages), 1) if rep_ages else None)
+    if not rep_ages or min(rep_ages) > FRESH_REPORT_MAX_H:
+        out["proposals"].append(
+            "stale: data/ai-report.json has no fresh bugScan/complaints "
+            "section; hourly health-check must rewrite it")
+    # feed must keep gaining new titles (hunts alive)
+    newest = None
+    for e in feed:
+        try:
+            day = datetime.strptime(e.get("addedDate") or "",
+                                    "%Y-%m-%d").date()
+        except ValueError:
+            continue
+        if newest is None or day > newest:
+            newest = day
+    out["newestAddedDate"] = newest.isoformat() if newest else None
+    out["daysSinceNewest"] = (today - newest).days if newest else None
+    if newest is None or out["daysSinceNewest"] > FRESH_FEED_WARN_DAYS:
+        out["proposals"].append(
+            f"stale feed: newest title {out['newestAddedDate']} "
+            f"({out['daysSinceNewest']}d ago); hunts must bring new "
+            "movies/natoks/series/anime fast")
+    # stale code markers: old brand anywhere in shell/app/manifest,
+    # current features missing = served code is old/regressed
+    for rel in ("index.html", "js/app.js", "manifest.webmanifest"):
+        src = read(rel)
+        if src is None:
+            out["bugs"].append(f"stale code check: {rel} unreadable")
+            continue
+        if LEGACY_BRAND_BN in src:
+            out["bugs"].append(
+                f"stale code: old brand {LEGACY_BRAND_BN} in {rel}")
+            out["proposals"].append(
+                f"update {rel} to {SITE_NAME_BN}/{SITE_NAME_EN} fast")
+        if SITE_NAME_BN not in src and SITE_NAME_EN not in src:
+            out["bugs"].append(f"stale code: brand missing in {rel}")
+        for marker in FRESH_CODE_MARKERS.get(rel, ()):
+            if marker not in src:
+                out["bugs"].append(
+                    f"stale code: current marker '{marker}' missing "
+                    f"in {rel}")
+                out["proposals"].append(
+                    f"restore/update '{marker}' in {rel} fast "
+                    "(code edit needs Muse/Ovro review)")
+    out["autoFixable"] = sorted(set(out["autoFixable"]))
+    out["fresh"] = not out["bugs"]
+    return out
+
+
 def _bug_scan(feed, root):
     bugs, proposals = [], []
     from collections import Counter
@@ -7119,6 +7276,24 @@ def _bug_scan(feed, root):
                              "see docs/FREE_AI_GUIDE.md rule 1")
     except Exception:  # noqa: BLE001
         bugs.append("data/status.json missing/invalid")
+    # Freshness guard (guide rules 11-13): stale derived files are
+    # auto-refreshed by az-maintain later this same run; stale code
+    # markers become loud bugs/proposals, never silent.
+    try:
+        _fresh = _freshness_audit(root, feed)
+        counts["freshness"] = _fresh
+        for _b in _fresh["bugs"]:
+            if _b not in bugs:
+                bugs.append(_b)
+        for _pr in _fresh["proposals"]:
+            if _pr not in proposals:
+                proposals.append(_pr)
+        if _fresh["autoFixable"]:
+            proposals.append(
+                "az-maintain auto-refreshes stale derived files this "
+                f"run: {', '.join(_fresh['autoFixable'])}")
+    except Exception as _e:  # noqa: BLE001 - scan must not crash
+        bugs.append(f"freshness audit failed safely: {_e}")
     # dead-oEmbed sample (rotating by hour, max 10, light)
     dead = []
     sample = [i for i in feed if i.get("youtubeId")]
@@ -7299,8 +7474,20 @@ def run_complaints(args):
 def run_az_maintain(args):
     """A-to-Z maintenance taught 2026-12-13: verified year-fill,
     status.json refresh (views panel counts), sitemap lastmod, growth
-    snapshot. Never guesses; never touches player/code."""
+    snapshot. Never guesses; never touches player/code.
+
+    Freshness rule 11 (owner 2026-12-13 night: old code/data must be
+    updated fast, everything kept new always): this mode APPLIES by
+    default unless --dry-run. The hourly workflow calls it without
+    --apply, which silently made every status/sitemap refresh a
+    no-op and left derived files stale; only derived files +
+    verified year-fill are written, so applying is the safe default."""
+    if not args.dry_run:
+        args.apply = True
     feed,_i,_t=load_feed(args.root); filled=0; tried=0
+    _before=_freshness_audit(args.root,feed)
+    log(f"[az-maintain] freshness before: fresh={_before['fresh']} "
+        f"bugs={_before['bugs']} autoFixable={_before['autoFixable']}")
     for e in feed:
         if filled>=30 or tried>=8: break
         if e.get("kind")!="movie" or e.get("year"): continue
@@ -7338,6 +7525,20 @@ def run_az_maintain(args):
             x=open(sm,encoding="utf-8").read()
             x=re.sub(r"<lastmod>[^<]+</lastmod>",f"<lastmod>{now.date().isoformat()}</lastmod>",x)
             _atomic_write_text(sm,x)
+        else:  # derived file: rebuild fresh, never leave it missing
+            _urls="".join(
+                f"  <url>\n    <loc>{h}</loc>\n"
+                f"    <lastmod>{now.date().isoformat()}</lastmod>\n"
+                "    <changefreq>daily</changefreq>\n"
+                "    <priority>1.0</priority>\n  </url>\n"
+                for h in SITE_HOSTS)
+            _atomic_write_text(sm,'<?xml version="1.0" encoding="UTF-8"?>\n'
+                '<urlset xmlns="http://www.sitemaps.org/schemas/'
+                f'sitemap/0.9">\n{_urls}</urlset>\n')
+            log("[az-maintain] sitemap.xml was missing; rebuilt fresh")
+    _after=_freshness_audit(args.root,feed)
+    log(f"[az-maintain] freshness after: fresh={_after['fresh']} "
+        f"bugs={_after['bugs']}")
     log(f"[az-maintain] years filled={filled}/{tried} titles={counts} live={live} version={ver}")
     return 0
 
