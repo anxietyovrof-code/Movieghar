@@ -1,23 +1,23 @@
 {
  "addedLast7Days": {
-  "movie": 1382,
-  "natok": 1651,
-  "series": 357
+  "movie": 1383,
+  "natok": 1656,
+  "series": 360
  },
- "addedLast7DaysTotal": 3390,
+ "addedLast7DaysTotal": 3399,
  "bugScan": {
-  "checkedAt": "2026-12-13T08:25:35.604977+00:00",
-  "entries": 3788,
+  "checkedAt": "2026-12-13T09:27:36.857550+00:00",
+  "entries": 3797,
   "counts": {
    "missing poster": 0,
    "missing year": 69,
-   "missing genre": 60,
-   "missing cast": 691,
+   "missing genre": 61,
+   "missing cast": 692,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
    "series no episodes": 0,
-   "statusAgeHours": 0.9,
+   "statusAgeHours": 0.7,
    "oembedSampleDead": []
   },
   "bugs": [],
@@ -28,9 +28,9 @@
   "note": "code/player never auto-edited; proposals need review"
  },
  "byKind": {
-  "movie": 1773,
-  "natok": 1651,
-  "series": 364
+  "movie": 1774,
+  "natok": 1656,
+  "series": 367
  },
  "duplicateIds": 0,
  "duplicateTitleYearProvider": 5,
@@ -39,22 +39,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 1.0,
+   "ageHours": 2.1,
    "entries": 3765,
    "present": true
   },
   "checkedDate": "2026-12-13",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 3788,
+  "feedEntries": 3797,
   "hosts": [
    {
-    "feedEntries": 3765,
+    "feedEntries": 3789,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 3765,
+    "feedEntries": 3789,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -127,7 +127,7 @@
   }
  ],
  "mergeProposalsDate": "2026-12-13",
- "moviesTotal": 1773,
+ "moviesTotal": 1774,
  "moviesWithCast": 1082,
  "moviesWithGenre": 1714,
  "newestTitles": [
@@ -194,6 +194,11 @@
   {
    "addedDate": "2026-12-13",
    "kind": "natok",
+   "name": "জামাই ৪২০"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
    "name": "কেস ৩০৪০"
   },
   {
@@ -223,15 +228,10 @@
   },
   {
    "addedDate": "2026-12-13",
-   "kind": "series",
-   "name": "Zara Si Mohabbat"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "Wrong Number"
+   "kind": "movie",
+   "name": "live Kids Message"
   }
  ],
- "totalTitles": 3788,
+ "totalTitles": 3797,
  "windowDays": 7
 }
