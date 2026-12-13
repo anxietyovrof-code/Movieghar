@@ -230,3 +230,12 @@ update it fast — tell the AI everything.)
   নতুন টাইটেল/এপিসোড যোগের সময় best_poster() একই ক্রমে নেবে।
 - TMDb পোস্টার w780 (w342 নয়)। Archive.org পোস্টার services/img-ই
   সবচেয়ে বড় উপলব্ধ; slow-net-এই শুধু হালকা পোস্টার চলবে।
+
+## v277 ডাব ফিল্টার বিশুদ্ধতা (মালিকের নিয়ম 2026-12-13 22:46)
+- বাংলা/হিন্দি/উর্দু ডাব অপশনে ট্যাপ দিলে শুধু ওই ডাবই থাকবে
+  (movie+series+natok), অন্য ভাষা/ডাব একটাও নয়, বাদ বাকি নয়।
+- ফিল্টার/সার্চ চালু থাকলে Trending/Recently Added/Hidden Gems/
+  For You/Recently Viewed/Continue/Collections/Hero দেখানো যাবে না;
+  `syncSectionVisibility` marker হারালে বাগ।
+- তিন ডাবেরই Collection থাকতে হবে (`উর্দু ডাবড`, kind 'all');
+  নতুন ডাব টাইটেলে language ঠিক `বাংলা ডাবড`/`হিন্দি ডাবড`/`উর্দু ডাবড`।

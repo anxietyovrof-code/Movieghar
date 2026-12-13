@@ -1,10 +1,10 @@
 {
- "checkedAt": "2026-12-13T22:43:03.632968+06:00",
+ "checkedAt": "2026-12-13T22:56:27.932976+06:00",
  "liveChannels": 100,
  "recentFixes": [
+  "ডাব ফিল্টার বিশুদ্ধ — বাংলা/হিন্দি/উর্দু ডাবে শুধু ওই ডাবই (v277)",
   "সব পোস্টার সবচেয়ে sharp HD (maxres 1280×720) যাচাই (v276)",
-  "সব ভার্শন এক করা হয়েছে — sw/status/app/manifest (v275)",
-  "মুভিঘর নাম, hreflang ও bulk delete/hide (v274)"
+  "সব ভার্শন এক করা হয়েছে — sw/status/app/manifest (v275)"
  ],
  "titles": {
   "total": 4011,
@@ -12,5 +12,5 @@
   "series": 391,
   "natoks": 1827
  },
- "version": "v276"
+ "version": "v277"
 }
