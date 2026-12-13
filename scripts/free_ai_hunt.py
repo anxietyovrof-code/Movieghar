@@ -3083,47 +3083,6 @@ def channel_for_provider(provider_name):
     return max(cands, key=lambda c: len(c["label"]))
 
 
-def _restricted_scan(ids):
-    """Error-151 gate (2026-12-13): age-restricted / BD-blocked /
-    embed-blocked videos pass oEmbed 200 yet show 'Video
-    unavailable / restricted' (151) in the player. Batch-scan via
-    videos.list (50 IDs = 1 quota unit) and return
-    {vid: reason}. No key / API down = {} (oEmbed audit still
-    runs; never guess). New adds already reject these via
-    age_limit + _bd_blocked + embeddable gates; this scan catches
-    titles that BECAME restricted after being added, so
-    replace-dead swaps them for a BD-playable official
-    alternative (same-title re-upload first, else same-channel
-    verified movie, else remove)."""
-    found = {}
-    if not _yt_api_key() or _YT_API_DISABLED[0] or requests is None:
-        return found
-    for i in range(0, len(ids), 50):
-        chunk = ids[i:i + 50]
-        data = _yt_api_get("videos", {
-            "part": "contentDetails,status",
-            "id": ",".join(chunk),
-            "fields": "items(id,contentDetails(contentRating/"
-                      "ytRating,regionRestriction),"
-                      "status(embeddable,privacyStatus))"})
-        if data is None:
-            break
-        for it in data.get("items") or []:
-            cd = it.get("contentDetails") or {}
-            st = it.get("status") or {}
-            rating = ((cd.get("contentRating") or {})
-                      .get("ytRating"))
-            if rating == "ytAgeRestricted":
-                found[it["id"]] = "age-restricted (error 151)"
-            elif _bd_blocked(cd):
-                found[it["id"]] = "BD geo-blocked (regionRestriction)"
-            elif st.get("embeddable") is False:
-                found[it["id"]] = "embed blocked (101/150)"
-    if found:
-        log(f"  restricted scan: {len(found)} restricted/blocked "
-            f"title(s) to replace")
-    return found
-
 def run_replace_dead(args):
     """Movies-only dead-VOD audit + replacement. Report-only unless
     --apply (and --dry-run always wins). Writes ONLY data/feed.json."""
@@ -3152,11 +3111,6 @@ def run_replace_dead(args):
         statuses = dict(zip(ids, ex.map(_oembed_status, ids)))
     suspects = [v for v in ids if statuses[v] != 200]
     log(f"oEmbed audit: {len(ids)} checked, {len(suspects)} non-200")
-    # Error-151 titles pass oEmbed — scan for restricted/blocked too.
-    restricted = _restricted_scan(ids)
-    for v in restricted:
-        if v not in suspects:
-            suspects.append(v)
     for v in suspects:
         log(f"  suspect {v} oEmbed {statuses[v]}")
 
@@ -3169,15 +3123,7 @@ def run_replace_dead(args):
         by_id.setdefault(e["youtubeId"], e)
     for vid in suspects:
         entry = by_id[vid]
-        if vid in restricted:
-            # API-proven restricted/blocked: dead for BD viewers,
-            # replace with a BD-playable official alternative.
-            status, ev = "dead", {"restricted": restricted[vid]}
-            ok = True
-            confirmed = (status, ev)
-        else:
-            ok, confirmed = _safe_call(
-                f"confirm-dead {vid}", confirm_dead, vid)
+        ok, confirmed = _safe_call(f"confirm-dead {vid}", confirm_dead, vid)
         if not ok:
             report["unknown"].append(
                 {"youtubeId": vid, "name": entry.get("name"),
@@ -5294,24 +5240,6 @@ SEARCH_QUERY_POOLS = [
         ("cartoon web series hindi dubbed episode 1", "series", "হিন্দি ডাবড", "হলিউড", "আমেরিকা"),
         ("bangla cartoon series episode animation", "series", "বাংলা", "ঢালিউড", "বাংলাদেশ"),
     ]),
-    # Owner 2026-12-13: EVERYTHING must come — dedicated anime
-    # pool (Bengali dub first, then Hindi, then Urdu; official
-    # channels only, same tier gates). Fixed first query runs
-    # every run so anime is never starved.
-    ("anime", 3, [
-        ("anime bangla dubbed full episode official pokemon bengali", "series", "বাংলা ডাবড", "জাপানি", "জাপান"),
-        ("bangla dubbed anime full movie official", "movie", "বাংলা ডাবড", "জাপানি", "জাপান"),
-        ("anime hindi dubbed full episode official crunchyroll", "series", "হিন্দি ডাবড", "জাপানি", "জাপান"),
-        ("hindi dubbed anime full movie official", "movie", "হিন্দি ডাবড", "জাপানি", "জাপান"),
-        ("pokemon hindi dubbed full episode official", "series", "হিন্দি ডাবড", "জাপানি", "জাপান"),
-        ("naruto hindi dubbed episode official", "series", "হিন্দি ডাবড", "জাপানি", "জাপান"),
-        ("demon slayer hindi dubbed episode official", "series", "হিন্দি ডাবড", "জাপানি", "জাপান"),
-        ("spy x family hindi dubbed episode official", "series", "হিন্দি ডাবড", "জাপানি", "জাপান"),
-        ("dragon ball hindi dubbed episode official", "series", "হিন্দি ডাবড", "জাপানি", "জাপান"),
-        ("beyblade hindi dubbed episode official", "series", "হিন্দি ডাবড", "জাপানি", "জাপান"),
-        ("anime urdu dubbed full episode official", "series", "উর্দু ডাবড", "জাপানি", "জাপান"),
-        ("urdu dubbed anime full movie official", "movie", "উর্দু ডাবড", "জাপানি", "জাপান"),
-    ]),
     ("natok", 2, [
         ("bangla natok 2025 full natok", "natok", "বাংলা", "ঢালিউড", "বাংলাদেশ"),
         ("new bangla natok 2026 full", "natok", "বাংলা", "ঢালিউড", "বাংলাদেশ"),
@@ -5342,8 +5270,7 @@ def _search_seed():
 # then natok/series so they are never starved by movie pools).
 _SEARCH_CAT_PRIORITY = ("request", "islamic-priority",
                         "bengali-dubbed", "natok", "series",
-                        "cartoon-animation", "anime",
-                        "hindi-dubbed",
+                        "cartoon-animation", "hindi-dubbed",
                         "urdu-dubbed", "bangladeshi-movie",
                         "hindi-movie")
 
@@ -5358,7 +5285,7 @@ def _search_queries_for_run(seed=None):
         # there first); the remaining picks rotate. Run #20
         # (2026-12-11) added nothing with rotating-only picks, so
         # proven ground is never skipped again.
-        fixed = 1 if cat in ("natok", "series", "anime") else 0
+        fixed = 1 if cat in ("natok", "series") else 0
         for j in range(take):
             if j < fixed:
                 q = pool[0]
@@ -6156,7 +6083,7 @@ def _main():
                                        "dup-check", "weekly-report",
                                        "backup", "health-check",
                                        "self-repair", "requests", "bug-scan",
-                                       "repair-meta", "merge-feed", "az-maintain"],
+                                       "repair-meta", "merge-feed", "az-maintain", "complaints"],
                     default="movie",
                     help="hunt full movies (default), full natoks, "
                          "or full series episodes; replace-dead audits "
@@ -6215,10 +6142,16 @@ def _main():
         return run_backup(args)
     if args.kind == "az-maintain":
         return run_az_maintain(args)
+    if args.kind == "complaints":
+        return run_complaints(args)
     if args.kind == "bug-scan":
         return run_bug_scan(args)
     if args.kind == "health-check":
         rc = run_health_check(args)
+        try:
+            run_complaints(args)  # complaint solving rides health-check
+        except Exception as e:  # noqa: BLE001
+            log(f"[complaints] skipped safely: {e}")
         try:
             run_bug_scan(args)  # hourly bug scan rides health-check
         except Exception as e:  # noqa: BLE001
@@ -6579,6 +6512,159 @@ def _bug_scan(feed, root):
             "entries": len(feed), "counts": counts, "bugs": bugs,
             "proposedFixes": proposals,
             "note": "code/player never auto-edited; proposals need review"}
+
+
+# --kind complaints, added 2026-12-13 (owner: free AI must SOLVE
+# complaints itself). Reads data/requests.json entries (complaint-box
+# copies: {category/cat, message/msg, title, name}) plus plain title
+# requests, classifies each, acts, and logs the outcome + a Bengali
+# reply matching the actual problem into ai-report.json "complaints"
+# (allowlisted path, so it commits hourly with no Allow tap).
+# Actions: movieRequest already on site -> solved; not yet -> stays
+# queued for the request hunt (top-priority queries) with a hunting
+# reply. notPlaying -> named title oEmbed-checked: dead = queued for
+# replace-dead (runs hourly, same-channel replacement), alive =
+# Restricted-Mode (error 151) guide reply. liveTv -> named channel
+# stored-ID checked: dead = queued for livetv-replace, alive = guide.
+# Never guesses a title/channel; unmatched -> needs-owner log entry.
+COMPLAINT_REPLIES = {
+    "solved_on_site": "ধন্যবাদ! আপনার চাওয়া \u2018{t}\u2019 এখন সাইটেই আছে \u2014 সার্চে নামটা লিখলেই পাবেন। ভালো লাগলে বন্ধুদেরও জানাবেন \u2764\ufe0f",
+    "hunting": "ধন্যবাদ! \u2018{t}\u2019-এর অফিসিয়াল ফ্রি সংস্করণ খোঁজা শুরু হয়েছে \u2014 পেলেই নিজে থেকে সাইটে যোগ হয়ে যাবে। একটু অপেক্ষা করুন, আমরা আছি আপনার পাশে।",
+    "dead_queued": "দুঃখিত, \u2018{t}\u2019 সত্যিই চলছে না \u2014 যাচাই করে দেখেছি। একই অফিসিয়াল চ্যানেলের চলনসই বিকল্প বসানো হচ্ছে, শীঘ্রই আবার চলবে ইনশাআল্লাহ।",
+    "alive_151": "ভিডিওটা ঠিক আছে, আপনার ফোনের Restricted Mode আটকাচ্ছে (Error 151)। YouTube অ্যাপ \u2192 প্রোফাইল ছবি \u2192 Settings \u2192 General \u2192 Restricted Mode Off করুন, তারপর ট্যাব বন্ধ করে সাইট আবার খুলুন \u2014 চলবে ইনশাআল্লাহ।",
+    "live_dead": "দুঃখিত, \u2018{t}\u2019 চ্যানেলের লাইভটা সত্যিই বন্ধ \u2014 যাচাই করেছি। চ্যানেলের নতুন লাইভ নিজে থেকে বসে যাবে, একটু পর আবার চেষ্টা করুন।",
+    "live_alive": "\u2018{t}\u2019 এখন লাইভ আছে \u2014 ট্যাব বন্ধ করে সাইট আবার খুলুন, নেট ধীর হলে একটু অপেক্ষা করুন। তবু আটকালে পরের চ্যানেলে নিজে থেকে সরে যাবে।",
+    "other": "ধন্যবাদ, আপনার বার্তা পেয়েছি এবং যত্ন করে দেখছি। সাইটটা আপনাদের জন্যই \u2014 সমস্যাটা ঠিক করতে যা লাগে করবো ইনশাআল্লাহ।",
+}
+
+def _complaint_classify(item):
+    cat = _text(item.get("category") or item.get("cat")).lower()
+    msg = (_text(item.get("message") or item.get("msg")) + " " +
+           _text(item.get("title"))).lower()
+    if cat in ("movierequest", "request") or any(w in msg for w in
+            ("চাই", "যোগ কর", "add kor", "request", "আনুন", "দিন")):
+        return "movieRequest"
+    if cat == "livetv" or any(w in msg for w in
+            ("live tv", "লাইভ", "channel", "চ্যানেল")):
+        return "liveTv"
+    if cat == "notplaying" or any(w in msg for w in
+            ("চলে না", "চলছে না", "not play", "error", "151",
+             "unavailable", "আটকে")):
+        return "notPlaying"
+    return "other" if cat == "other" else "movieRequest"
+
+def _match_feed_title(msg, feed):
+    m = norm_title(msg)
+    best = None
+    for e in feed:
+        n = norm_title(e.get("name", ""))
+        if len(n) >= 4 and n in m:
+            if best is None or len(n) > len(norm_title(best.get("name", ""))):
+                best = e
+    return best
+
+def run_complaints(args):
+    root = args.root
+    try:
+        raw = json.load(open(os.path.join(root, REQUESTS_PATH),
+                             encoding="utf-8"))
+    except Exception:
+        raw = []
+    if not isinstance(raw, list):
+        raw = []
+    feed, _ids, titles = load_feed(root)
+    try:
+        channels = parse_live_channels(root)
+    except Exception:
+        channels = []
+    solved, pending = [], []
+    for item in raw[:50]:
+        if isinstance(item, str):
+            item = {"title": item}
+        if not isinstance(item, dict) or \
+                _text(item.get("status")).lower() == "done":
+            continue
+        title = _clean_untrusted(_text(item.get("title") or
+                                       item.get("name")), 120)
+        msg = _clean_untrusted(_text(item.get("message") or
+                                     item.get("msg")), 500)
+        if not title and not msg:
+            continue
+        cls = _complaint_classify(item)
+        entry = {"class": cls, "title": title,
+                 "message": msg[:200], "at": _text(item.get("at"))}
+        if cls == "movieRequest":
+            want = title or msg
+            if norm_title(want) in titles or _match_feed_title(want, feed):
+                entry.update(status="solved", action="already-on-site",
+                             reply=COMPLAINT_REPLIES["solved_on_site"].format(t=want))
+                solved.append(entry)
+            else:
+                entry.update(status="hunting", action="request-hunt-queued",
+                             reply=COMPLAINT_REPLIES["hunting"].format(t=want))
+                pending.append(entry)
+        elif cls == "notPlaying":
+            hit = _match_feed_title(msg + " " + title, feed)
+            if hit and hit.get("youtubeId"):
+                st, _a = oembed_author(hit["youtubeId"])
+                if st in (401, 403, 404):
+                    entry.update(status="fix-queued", action="replace-dead",
+                                 reply=COMPLAINT_REPLIES["dead_queued"].format(t=hit.get("name", title)))
+                else:
+                    entry.update(status="solved", action="alive-guide-151",
+                                 reply=COMPLAINT_REPLIES["alive_151"])
+                    solved.append(entry)
+                    continue
+                pending.append(entry)
+            else:
+                entry.update(status="needs-owner", action="title-unmatched",
+                             reply=COMPLAINT_REPLIES["other"])
+                pending.append(entry)
+        elif cls == "liveTv":
+            m = norm_title(msg + " " + title)
+            ch = next((c for c in channels
+                       if len(norm_title(c.get("name", ""))) >= 3
+                       and norm_title(c.get("name", "")) in m), None)
+            if ch and not ch.get("youtubeId"):
+                entry.update(status="solved", action="live-embed-follows",
+                             reply=COMPLAINT_REPLIES["live_alive"].format(t=ch.get("name", title)))
+                solved.append(entry)
+            elif ch and ch.get("youtubeId"):
+                st, _a = oembed_author(ch["youtubeId"])
+                if st in (401, 403, 404):
+                    entry.update(status="fix-queued", action="livetv-replace",
+                                 reply=COMPLAINT_REPLIES["live_dead"].format(t=ch.get("name", title)))
+                    pending.append(entry)
+                else:
+                    entry.update(status="solved", action="live-alive-guide",
+                                 reply=COMPLAINT_REPLIES["live_alive"].format(t=ch.get("name", title)))
+                    solved.append(entry)
+            else:
+                entry.update(status="needs-owner", action="channel-unmatched",
+                             reply=COMPLAINT_REPLIES["other"])
+                pending.append(entry)
+        else:
+            entry.update(status="needs-owner", action="manual-review",
+                         reply=COMPLAINT_REPLIES["other"])
+            pending.append(entry)
+    log(f"[complaints] solved={len(solved)} pending={len(pending)} "
+        f"{[(e['class'], e['status']) for e in solved + pending]}")
+    if args.apply and not args.dry_run:
+        path = os.path.join(root, AI_REPORT_PATH)
+        data = {}
+        try:
+            data = json.load(open(path, encoding="utf-8"))
+            if not isinstance(data, dict):
+                data = {}
+        except Exception:
+            data = {}
+        data["complaints"] = {
+            "checkedAt": datetime.now(timezone.utc).isoformat(),
+            "solved": solved, "pending": pending}
+        _atomic_write_text(path, json.dumps(data, ensure_ascii=False,
+                                            indent=1))
+        log("[complaints] solved/pending log written to ai-report.json")
+    return 0
 
 
 def run_az_maintain(args):
