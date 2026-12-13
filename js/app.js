@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v286';
+const APP_VERSION = 'v287';
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -3783,7 +3783,7 @@ function playYoutube(epItem) {
   // (Bengali preferred / auto-translated where YouTube offers it,
   // English track otherwise) — legally the video's own caption track,
   // nothing scraped or re-hosted. CC menu can switch/off any time.
-  const mgEnglishMovie = !P.liveList && P.item && P.item.kind === 'movie' && /ইংরেজি|english/i.test(P.item.language || '');
+  const mgEnglishMovie = !P.liveList && P.item && (P.item.kind === 'movie' || P.item.kind === 'series') && !/বাংলা|bengali/i.test(P.item.language || ''); // v287: Bengali-subtitle hunt/auto for ANY country/language movie+web series (not only English); Bengali/Bengali-dubbed need none
   const mgSubParams = mgEnglishMovie ? '&cc_load_policy=1' : ''; // v282: NO cc_lang_pref=bn — with no direct Bengali track YouTube then shows NO captions at all (user: auto Bengali sub did not appear). English/ASR track first, then auto-translate to Bengali via API.
   const ytSrcVideo = epItem.youtubeId
     ? 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(epItem.youtubeId) + '?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin) + (ytResumeStart > 0 ? '&start=' + Math.floor(ytResumeStart) : '') + '&controls=0&modestbranding=1&fs=0&disablekb=1' + mgSubParams
@@ -4599,7 +4599,8 @@ function setSubsLabel(label) { const el = $('#ctrlSubsTxt'); if (el) el.textCont
 // video's own caption tracks (direct Bengali, else English track with
 // YouTube auto-translate to Bengali, else English/ASR). No scraping,
 // no re-hosted subtitle files. User CC-off is respected per title.
-function mgIsEnglishMovie() { return !P.liveList && P.item && P.item.kind === 'movie' && /ইংরেজি|english/i.test(P.item.language || ''); }
+function mgIsEnglishMovie() { return !P.liveList && P.item && (P.item.kind === 'movie' || P.item.kind === 'series') && !/বাংলা|bengali/i.test(P.item.language || ''); } // v287 any-language Bengali sub auto
+function mgSubCurrentId() { const eps = P.item && P.item.episodes; return (eps && eps[P.epIndex || 0] && eps[P.epIndex || 0].youtubeId) || (P.item && P.item.youtubeId) || ''; }
 function ytCaptionTrack() { try { return P.ytPlayer.getOption('captions', 'track') || null; } catch (e) { return null; } }
 function ytSetCaption(lang) {
   if (!ytActive()) return false;
@@ -4620,9 +4621,9 @@ function ytSetCaption(lang) {
         // video has no Bengali track — that was the bug), THEN ask
         // YouTube to auto-translate that track to Bengali.
         P.ytPlayer.setOption('captions', 'track', en || { languageCode: 'en' });
-        const id = (P.item && P.item.youtubeId) || '';
+        const id = mgSubCurrentId();
         setTimeout(() => {
-          if (!ytActive() || P.ytSubOffFor === id || ((P.item && P.item.youtubeId) || '') !== id) return;
+          if (!ytActive() || P.ytSubOffFor === id || mgSubCurrentId() !== id) return;
           try { P.ytPlayer.setOption('captions', 'track', Object.assign({}, en || { languageCode: 'en' }, { translationLanguage: { languageCode: 'bn', languageName: 'Bengali' } })); } catch (e) {}
         }, 900);
       }
@@ -4637,7 +4638,7 @@ function ytSetCaption(lang) {
 }
 function ytEnableSubtitles(auto) {
   if (!auto || !mgIsEnglishMovie() || !ytActive()) return;
-  const id = (P.item && P.item.youtubeId) || '';
+  const id = mgSubCurrentId();
   // v283 play-test bug: guard is per FRAME, not per title — the same
   // movie auto-retrying/reopening in a new frame must auto-enable
   // Bengali again (per-title guard left it with no subtitles).
@@ -4653,10 +4654,10 @@ function ytEnableSubtitles(auto) {
     tries++;
     const cur = ytActive() ? ytCaptionTrack() : null;
     const ok = cur && (String(cur.languageCode || '').startsWith('bn') || (cur.translationLanguage && cur.translationLanguage.languageCode === 'bn'));
-    if (ok || tries >= 15 || !mgIsEnglishMovie() || !ytActive() || P.ytSubOffFor === id || P.ytSubManualFor === id || ((P.item && P.item.youtubeId) || '') !== id) {
+    if (ok || tries >= 15 || !mgIsEnglishMovie() || !ytActive() || P.ytSubOffFor === id || P.ytSubManualFor === id || mgSubCurrentId() !== id) {
       clearInterval(iv);
       // v283: honest label — no caption track at all must not claim বাংলা
-      if (!ok && tries >= 15 && mgIsEnglishMovie() && ((P.item && P.item.youtubeId) || '') === id) { let tl = null; try { tl = P.ytPlayer.getOption('captions', 'tracklist'); } catch (e) {} setSubsLabel(tl && tl.length && cur && cur.languageCode ? (cur.translationLanguage && cur.translationLanguage.languageCode === 'bn' ? 'বাংলা' : cur.languageCode) : t('noSubs')); }
+      if (!ok && tries >= 15 && mgIsEnglishMovie() && mgSubCurrentId() === id) { let tl = null; try { tl = P.ytPlayer.getOption('captions', 'tracklist'); } catch (e) {} setSubsLabel(tl && tl.length && cur && cur.languageCode ? (cur.translationLanguage && cur.translationLanguage.languageCode === 'bn' ? 'বাংলা' : cur.languageCode) : t('noSubs')); }
       return;
     }
     ytSetCaption('bn');
@@ -4827,7 +4828,7 @@ function openPlayerMenu(kind) {
       add(t('noSubs'), !curLang, () => { P.ytSubOffFor = (P.item && P.item.youtubeId) || ''; P.ytSubAutoFor = ''; const w = $('#playerWrap'); if (w) w.classList.remove('mg-sub-safe'); if (P.ytFrame) P.ytFrame.classList.remove('mg-sub-safe'); try { P.ytPlayer.setOption('captions', 'track', {}); } catch (e) {} setSubsLabel(t('noSubs')); });
       // v281: always offer Bengali (direct or YouTube auto-translate)
       // + English for English movies, even before tracklist arrives.
-      if (P.item && P.item.kind === 'movie' && /ইংরেজি|english/i.test(P.item.language || '')) {
+      if (P.item && (P.item.kind === 'movie' || P.item.kind === 'series') && !/বাংলা|bengali/i.test(P.item.language || '')) { // v287
         add('বাংলা সাবটাইটেল', curLang === 'bn' || (curTrack && curTrack.translationLanguage && curTrack.translationLanguage.languageCode === 'bn'), () => { P.ytSubManualFor = (P.item && P.item.youtubeId) || ''; ytSetCaption('bn'); });
         add('English subtitle', curLang === 'en' && !(curTrack && curTrack.translationLanguage), () => { P.ytSubManualFor = (P.item && P.item.youtubeId) || ''; ytSetCaption('en'); });
       }
