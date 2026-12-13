@@ -210,3 +210,9 @@ update it fast — tell the AI everything.)
   (status.json + mgAdminLog) — marker হারালে রিপোর্টে বাগ।
 - 73 rollback: git history + `docs/ROLLBACK.md` + backup export; দুই হোস্ট
   আলাদা, delete/merge/redirect নয়। Backup/feed-backup সতেজ রাখবে।
+
+## v274 A–Z re-check rules (video 73 points)
+- Branding check must include manifest.webmanifest name/short_name and player.html — old name "সিনেমা ঝুলি" anywhere visible = bug (found & fixed v274).
+- hreflang bn/en/x-default must stay in index.html.
+- Admin bulk must keep export + import + delete/hide (mgHiddenTitles filter in visibleLibrary).
+- 404.html must exist on both hosts; test both deployments separately, never merge/redirect/delete either.

@@ -966,7 +966,7 @@ function visibleLibrary() {
      library surface (all tabs' grids, search, Trending, Continue Watching,
      hero, Collections, filter options). They live only in the 18+ folder
      (S.adultItems, see feedAdultItems). */
-  return S.library.filter(it => providerEnabled(it.provider) && !it.adult);
+  const _hid=new Set(JSON.parse(localStorage.getItem('mgHiddenTitles')||'[]'));return S.library.filter(it => providerEnabled(it.provider) && !it.adult && !_hid.has(it.youtubeId) && !_hid.has(it.name));
 }
 function filteredItems() {
   let items = visibleLibrary();
@@ -7173,7 +7173,7 @@ if ('serviceWorker' in navigator) {
       +'<input id="mgBulkQ" placeholder="টাইটেল খুঁজুন (bulk বাছাই)" style="width:100%;margin:.4rem 0">'
       +'<div id="mgBulkList" style="max-height:180px;overflow:auto"></div>'
       +'<div style="display:flex;gap:.4rem;flex-wrap:wrap;margin:.5rem 0">'
-      +'<button class="btn" id="mgBulkExport" type="button">⬇ বাছাই export (JSON)</button>'
+      +'<button class="btn" id="mgBulkExport" type="button">⬇ বাছাই export (JSON)</button> <button class="btn" id="mgBulkDelete" type="button">🗑 বাছাই delete/hide</button>'
       +'<button class="btn" id="mgBulkReport" type="button">🐞 বাছাই broken-report কপি</button>'
       +'<button class="btn" id="mgBackupBtn" type="button">💾 Backup download</button></div>'
       +'<textarea id="mgBulkImport" placeholder="Bulk import: JSON array পেস্ট করুন [{name,youtubeId,kind}] — যাচাই করে local titles-এ যোগ হবে" style="width:100%;min-height:60px"></textarea>'
@@ -7191,6 +7191,7 @@ if ('serviceWorker' in navigator) {
     const picked=()=>[...box.querySelectorAll('.mgBulkChk:checked')].map(c=>({name:c.dataset.name,youtubeId:c.dataset.id}));
     const dl=(name,text)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);};
     $('mgBulkExport').onclick=()=>{const p=picked();dl('movieghar-bulk.json',JSON.stringify(p,null,1));log('bulk export '+p.length);};
+    $('mgBulkDelete').onclick=()=>{const p=picked();if(!p.length)return;const hid=new Set(JSON.parse(localStorage.getItem('mgHiddenTitles')||'[]'));p.forEach(x=>hid.add(x.youtubeId||x.name));localStorage.setItem('mgHiddenTitles',JSON.stringify([...hid]));dl('movieghar-delete-list.json',JSON.stringify(p,null,1));log('bulk delete/hide '+p.length);$('mgBulkMsg').textContent='✅ '+p.length+'টা এই ডিভাইসে hide + delete-list ডাউনলোড হয়েছে';};
     $('mgBulkReport').onclick=async()=>{const p=picked();const txt='Broken/check report:\n'+p.map(x=>'- '+x.name+' ('+x.youtubeId+')').join('\n');
       try{await navigator.clipboard.writeText(txt);$('mgBulkMsg').textContent='✅ কপি হয়েছে ('+p.length+')';}catch(e){$('mgBulkMsg').textContent=txt;}};
     $('mgBackupBtn').onclick=()=>{const data={t:new Date().toISOString(),version:'v273',settings:{}};
