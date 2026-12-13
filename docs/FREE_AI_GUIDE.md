@@ -444,3 +444,10 @@ update it fast — tell the AI everything.)
   Omerta 7.1, Manmarziyaan 6.8, Kabir Singh 7.0,
   Doctor 7.4, Sarbjit 7.4, NH10 7.2।
 - Marker: `GOOD_MOVIE_HUNT_PROVIDERS` হারালে বাগ।
+- v291 বিদেশি ব্যাচ প্রমাণ: Mud 7.4, The Next Three Days 7.3,
+  A Good American 7.3 (Documentary), If We Were a Season 7.5
+  (কোরিয়ান), Before We Go 6.8, Wild Target 6.7, Kang
+  Deoksun's Love History 6.7 (কোরিয়ান), Genius 6.5, Enigma
+  S1 8.3 (থাই, সব ৪ পর্ব/১৬ পার্ট, GMMTV অফিসিয়াল)।
+  Lionsgate/Samuel Goldwyn/Gravitas/KBS/GMMTV অফিসিয়াল
+  চ্যানেলও হান্টে ঘুরবে; caption না থাকলে বাদ (Fair Game বাদ)।

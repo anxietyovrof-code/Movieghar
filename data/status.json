@@ -1,16 +1,16 @@
 {
- "checkedAt": "2026-12-13T23:54:00+06:00",
+ "checkedAt": "2026-12-13T23:58:00+06:00",
  "liveChannels": 100,
  "recentFixes": [
+  "বিদেশি IMDb 6.5+ হান্ট: Mud, Enigma-সহ ৯টা (আমেরিকা/কোরিয়া/থাই) + বাংলা সাব (v291)",
   "IMDb 6.5+ ভালো মুভি হান্ট: Baby, Pink, Doctor-সহ ১০টা + বাংলা সাব (v290)",
-  "মুভির পোস্টারে স্পষ্ট IMDb ★ রেটিং ব্যাজ (v289)",
-  "YouTube/Archive ছাড়া অন্য বৈধ ফ্রি সোর্স: Wikimedia Commons থেকে Blender ওপেন মুভি ৮টা (v288)"
+  "মুভির পোস্টারে স্পষ্ট IMDb ★ রেটিং ব্যাজ (v289)"
  ],
  "titles": {
-  "total": 4059,
-  "movies": 1822,
-  "series": 399,
+  "total": 4068,
+  "movies": 1830,
+  "series": 400,
   "natoks": 1838
  },
- "version": "v290"
+ "version": "v291"
 }
