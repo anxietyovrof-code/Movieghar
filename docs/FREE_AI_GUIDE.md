@@ -218,4 +218,4 @@ update it fast — tell the AI everything.)
 - 404.html must exist on both hosts; test both deployments separately, never merge/redirect/delete either.
 
 ## v275 সব ভার্শন এক
-- sw.js CACHE, data/status.json version, js/app.js APP_VERSION, manifest.webmanifest version — চারটাই একই vNNN হতে হবে দুই হোস্টে। অমিল = বাগ; az-maintain নিজে sync করবে।
+- sw.js CACHE, data/status.json version, js/app.js APP_VERSION, manifest.webmanifest version — চারটাই একই vNNN হতে হবে দুই হোস্টে। অমিল = বাগ; az-maintain APP_VERSION/status sync করবে; manifest অমিল অডিটে বাগ (commit allowlist-এ নেই, Muse sync করবে)।

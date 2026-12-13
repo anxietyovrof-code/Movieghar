@@ -7548,14 +7548,9 @@ def run_az_maintain(args):
                             r"\g<1>"+ver+r"\g<2>",_at,count=1)
                 if _at2!=_at: _atomic_write_text(_ap,_at2)
             except OSError: pass
-            _mp=os.path.join(args.root,"manifest.webmanifest")
-            try:
-                _mf=json.load(open(_mp,encoding="utf-8"))
-                if _mf.get("version")!=ver:
-                    _mf["version"]=ver
-                    _atomic_write_text(_mp,json.dumps(
-                        _mf,ensure_ascii=False,separators=(",",":")))
-            except Exception: pass
+            # manifest.webmanifest is NOT in the free-AI commit
+            # allowlist (workflow gate) -- audit flags mismatch for
+            # Muse; writing it here would fail the whole run commit.
         sm=os.path.join(args.root,"sitemap.xml")
         if os.path.exists(sm):
             x=open(sm,encoding="utf-8").read()
