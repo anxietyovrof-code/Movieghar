@@ -1394,7 +1394,10 @@ const LIVE_CHANNELS = [
   // isLiveNow:true + isLiveContent:true, play OK, started
   // 2026-12-07T09:14:06Z, max 1080p, embedding allowed,
   // title "Live🔴 | ATN News Live Stream".
-  { name: 'ATN News', nameBn: 'এটিএন নিউজ', cat: 'bd', youtubeId: 'KLWkM6RMTak', liveChannel: 'UC9Rgo0CrNyd7OWliLekqqGA' },
+  // v253: stored ID KLWkM6RMTak dead ("live stream recording is not
+  // available", 2026-12-13 16:30 sweep) and channel not currently live
+  // — dead fixed ID REMOVED; liveChannel embed follows the next live.
+  { name: 'ATN News', nameBn: 'এটিএন নিউজ', cat: 'bd', liveChannel: 'UC9Rgo0CrNyd7OWliLekqqGA' },
   // v114: ID refreshed 2026-12-07 17:45 sweep — old Cd9UTKYlTjY ended
   // 2026-12-07T08:58:21Z; new l5jkgXKKFns verified strict (x3 checks
   // 17:15/17:30/17:45): oEmbed author "NEWS24 LIVE", isLive:true, play
