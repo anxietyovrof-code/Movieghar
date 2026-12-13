@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-13T14:46:29+06:00",
+ "checkedAt": "2026-12-13T15:47:09+06:00",
  "liveChannels": 87,
  "recentFixes": [
   "অভিযোগের ইমেইল ব্যর্থ হলে সৎ বার্তা + অটো আবার পাঠানো (v251)",
@@ -7,10 +7,10 @@
   "SEO sitemap/canonical মেলানো হয়েছে"
  ],
  "titles": {
-  "movies": 1773,
-  "natoks": 1651,
-  "series": 364,
-  "total": 3788
+  "movies": 1774,
+  "natoks": 1656,
+  "series": 367,
+  "total": 3797
  },
  "version": "v251"
 }
