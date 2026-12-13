@@ -319,6 +319,11 @@ textarea#jsonImport{width:100%;min-height:110px;font-family:ui-monospace,monospa
 #playerWrap:fullscreen, #playerWrap:-webkit-full-screen, #playerWrap:-moz-full-screen{width:100%;height:100%;background:#000}
 #ctrlFull.active, #ctrlFullTop.active, #ctrlBoost.active{color:var(--accent-2);border-color:var(--accent)}
 #playerVideo{width:100%;height:100%;object-fit:contain;background:#000}
+/* v281: subtitle best place — native cues pinned line:84% in the VTT
+   (see srtToVtt); YouTube frame bottom raised so its captions clear
+   the site's bottom controls and every line stays visible. */
+#playerVideo::cue{line-height:1.35;font-weight:600;background:rgba(0,0,0,.78);color:#fff;text-shadow:0 1px 3px #000}
+#playerWrap.mg-sub-safe #ytPlayerFrame{height:calc(100% - 52px)!important}
 .player-loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;background:rgba(0,0,0,.45);pointer-events:none;z-index:5}
 .player-loading p{margin:0;color:#eee;font-size:.9rem;text-shadow:0 1px 6px #000}
 .spinner{width:44px;height:44px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:var(--accent);animation:spin 1s linear infinite}

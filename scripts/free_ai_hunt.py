@@ -7024,8 +7024,9 @@ FRESH_CODE_MARKERS = {
                   "syncSectionVisibility", "উর্দু ডাবড",  # v277 dub purity
                   "renderDiscovery", "detailSimilar", "mgBulkBox",
                   "mgFeedback", "mgRate", "BOOST_LEVELS",
-                  "boostSafeSource", "isPakistaniDrama"),  # v280 Urdu section + Pakistani drama
-    "css/app.css": ("mgShimmer",),
+                  "boostSafeSource", "isPakistaniDrama", "cc_load_policy",
+                  "ytEnableSubtitles", "mg-sub-safe", "line:84%"),  # v280 Urdu + v281 subtitles
+    "css/app.css": ("mgShimmer", "mg-sub-safe", "::cue"),
     "player.html": ("og:title", "canonical", "মুভিঘর"),
     "robots.txt": ("Sitemap:",),
 }

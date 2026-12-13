@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v280';
+const APP_VERSION = 'v281';
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -3411,7 +3411,7 @@ function setTab(tab) {
    all: the only failure UI is #playerNotice, a small bar in normal
    flow BELOW the video area (it can never cover the video), shown only
    after a genuine playback failure. */
-const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, candFor: null, resetting: false, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0, openFallbackTimer: null, openAt: null, stuckNotified: false, stuckWatch: null, loadError: false, ytWatchdog: null, ytDeadline: 0, ytPlaylistGraceUntil: 0, ytConfirmed: false, ytOnError: null, ytShiftMsg: false, ytRetried: false, ytFrameReady: false, ytApiSeen: false, ytBlindRearms: 0, ytLastPlayhead: -1, ytLastPlayheadAt: 0, noticeAutoTimer: null, noticeAutoForOpen: 0, noticeAutoCount: 0, ytResumeDone: false, ytProgressTimer: null, ytStallTimer: null, ytQuality: '', ytQualityManual: false, ytUiTimer: null, uiTapHideAt: 0, boostCtx: null, boostNodes: null, boostLevel: 0, playerHistory: false, locked: false, fitMode: 'fit', bright: 1, ctrlTimer: null, ytWasPlaying: false, zoom: 1, panX: 0, panY: 0 };
+const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, candFor: null, resetting: false, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0, openFallbackTimer: null, openAt: null, stuckNotified: false, stuckWatch: null, loadError: false, ytWatchdog: null, ytDeadline: 0, ytPlaylistGraceUntil: 0, ytConfirmed: false, ytOnError: null, ytShiftMsg: false, ytRetried: false, ytFrameReady: false, ytApiSeen: false, ytBlindRearms: 0, ytLastPlayhead: -1, ytLastPlayheadAt: 0, noticeAutoTimer: null, noticeAutoForOpen: 0, noticeAutoCount: 0, ytResumeDone: false, ytProgressTimer: null, ytStallTimer: null, ytQuality: '', ytQualityManual: false, ytSubOffFor: '', ytSubAutoFor: '', ytUiTimer: null, uiTapHideAt: 0, boostCtx: null, boostNodes: null, boostLevel: 0, playerHistory: false, locked: false, fitMode: 'fit', bright: 1, ctrlTimer: null, ytWasPlaying: false, zoom: 1, panX: 0, panY: 0 };
 const video = () => $('#playerVideo');
 function destroyHls() { if (P.hls) { try { P.hls.destroy(); } catch (e) {} P.hls = null; } }
 /* v23: hls.js (624KB) is no longer parsed on every visit — it loads on
@@ -3779,8 +3779,14 @@ function playYoutube(epItem) {
   // gets a start offset. seekTo in the watchdog / progress timer is the
   // fallback (e.g. when a pre-roll ad runs first).
   const ytResumeStart = (!P.liveList && !epItem._forcePlaylist && epItem.youtubeId) ? savedResumeAt(P.item) : 0;
+  // v281: English movies get YouTube's own online subtitles auto-on
+  // (Bengali preferred / auto-translated where YouTube offers it,
+  // English track otherwise) — legally the video's own caption track,
+  // nothing scraped or re-hosted. CC menu can switch/off any time.
+  const mgEnglishMovie = !P.liveList && P.item && P.item.kind === 'movie' && /ইংরেজি|english/i.test(P.item.language || '');
+  const mgSubParams = mgEnglishMovie ? '&cc_load_policy=1&cc_lang_pref=bn&hl=bn' : '';
   const ytSrcVideo = epItem.youtubeId
-    ? 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(epItem.youtubeId) + '?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin) + (ytResumeStart > 0 ? '&start=' + Math.floor(ytResumeStart) : '') + '&controls=0&modestbranding=1&fs=0&disablekb=1'
+    ? 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(epItem.youtubeId) + '?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin) + (ytResumeStart > 0 ? '&start=' + Math.floor(ytResumeStart) : '') + '&controls=0&modestbranding=1&fs=0&disablekb=1' + mgSubParams
     : null;
   // v40 — continuous TV (user: "টিভির মতো অনবরত চলে এমন আপডেট হবে
   // না" + "অল"): a channel that is not live plays ITS OWN videos for
@@ -4032,6 +4038,7 @@ function playYoutube(epItem) {
               // the duration cannot be read, do not guess.
               try { const d = player.getDuration ? player.getDuration() : -1; if (d === 0 || d === Infinity) { clearNotLive(epItem.liveChannel); markLiveAgain(epItem.liveChannel); } } catch (e) {}
             }
+            ytEnableSubtitles(true); // v281: English movie captions auto-on
             if (!P.ytQualityManual) ytSetQuality('hd1080'); // v160: request 1080p on every confirmed start — the floor is 720p, never lower; v208: never overrides a manual pick
             // v119: resume — VOD only. Seek to the saved position
             // (seekTo is the fallback for the &start= URL param, e.g.
@@ -4082,6 +4089,11 @@ function playYoutube(epItem) {
     if (P.ytFrame) { P.ytFrame.remove(); P.ytFrame = null; }
     const fr = h('iframe', { allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture', allowfullscreen: 'true', title: epItem.name });
     fr.id = 'ytPlayerFrame';
+    // v281: subtitle-safe frame — bottom edge raised 52px so YouTube
+    // captions sit ABOVE the site's bottom controls, fully visible
+    // (user: subtitle text was falling too low). Player look/rules
+    // otherwise unchanged; class drops when user turns CC off.
+    if (mgEnglishMovie && P.ytSubOffFor !== (epItem.youtubeId || '')) { fr.classList.add('mg-sub-safe'); wrap.classList.add('mg-sub-safe'); } else wrap.classList.remove('mg-sub-safe');
     fr.setAttribute('referrerpolicy', 'unsafe-url');
     // v201 (Vega-style): the frame fills the ENTIRE wrap (top:0,
     // height:100%) — no top offset, no black band at the top. The top
@@ -4213,6 +4225,7 @@ async function watchYtEnded(mode) {
     destroyYtPlayer();
     P.ytPlayer = new YT.Player(fr, {
       events: {
+        onApiChange: () => { ytEnableSubtitles(true); }, // v281: captions module ready
         onError: (ev) => {
           // v92: a video that fails AFTER starting (e.g. the real video
           // errors once a pre-roll ad ends) used to sit on YouTube's
@@ -4581,6 +4594,43 @@ function setQualityLabel(txt) {
 }
 function setSpeedLabel(rate) { const el = $('#ctrlSpeedTxt'); if (el) el.textContent = (rate || 1) + '×'; }
 function setSubsLabel(label) { const el = $('#ctrlSubsTxt'); if (el) el.textContent = label || t('noSubs'); const cc = $('#ctrlCcTop'); if (cc) cc.classList.toggle('active', !!(label && label !== t('noSubs'))); }
+// v281: YouTube online subtitles for English movies. Uses only the
+// video's own caption tracks (direct Bengali, else English track with
+// YouTube auto-translate to Bengali, else English/ASR). No scraping,
+// no re-hosted subtitle files. User CC-off is respected per title.
+function mgIsEnglishMovie() { return !P.liveList && P.item && P.item.kind === 'movie' && /ইংরেজি|english/i.test(P.item.language || ''); }
+function ytSetCaption(lang) {
+  if (!ytActive()) return false;
+  P.ytSubOffFor = '';
+  const w = $('#playerWrap'); if (w) w.classList.add('mg-sub-safe');
+  if (P.ytFrame) P.ytFrame.classList.add('mg-sub-safe');
+  let tracks = null; try { tracks = P.ytPlayer.getOption('captions', 'tracklist'); } catch (e) {}
+  const find = c => (tracks || []).find(x => x && String(x.languageCode || '').toLowerCase().startsWith(c));
+  try { P.ytPlayer.setOption('captions', 'fontSize', 1); } catch (e) {}
+  try {
+    if (lang === 'bn') {
+      const bn = find('bn'), en = find('en');
+      if (bn) P.ytPlayer.setOption('captions', 'track', bn);
+      else if (en) P.ytPlayer.setOption('captions', 'track', Object.assign({}, en, { translationLanguage: { languageCode: 'bn', languageName: 'Bengali' } }));
+      else P.ytPlayer.setOption('captions', 'track', { languageCode: 'bn' });
+      setSubsLabel('বাংলা');
+    } else {
+      const en = find('en');
+      P.ytPlayer.setOption('captions', 'track', en || { languageCode: 'en' });
+      setSubsLabel('English');
+    }
+    return !!(tracks && tracks.length);
+  } catch (e) { return false; }
+}
+function ytEnableSubtitles(auto) {
+  if (!auto || !mgIsEnglishMovie() || !ytActive()) return;
+  const id = (P.item && P.item.youtubeId) || '';
+  if (P.ytSubOffFor === id) return;
+  if (ytSetCaption('bn')) { P.ytSubAutoFor = id; return; }
+  [2000, 5000, 10000].forEach(ms => setTimeout(() => {
+    if (mgIsEnglishMovie() && ytActive() && P.ytSubOffFor !== id && ((P.item && P.item.youtubeId) || '') === id) ytSetCaption('bn');
+  }, ms));
+}
 function setAudioLabel(label) { const el = $('#ctrlAudioTxt'); if (el) el.textContent = label || 'Original'; }
 function setFitLabel() { const el = $('#ctrlFitTxt'); if (el) el.textContent = P.fitMode === 'crop' ? t('fitCrop') : P.fitMode === 'stretch' ? t('fitStretch') : t('fitFit'); }
 function updatePlayerLabels() {
@@ -4743,7 +4793,13 @@ function openPlayerMenu(kind) {
     if (ytActive()) {
       let curTrack = null; try { curTrack = P.ytPlayer.getOption('captions', 'track'); } catch (e) {}
       const curLang = curTrack && curTrack.languageCode;
-      add(t('noSubs'), !curLang, () => { try { P.ytPlayer.setOption('captions', 'track', {}); } catch (e) {} setSubsLabel(t('noSubs')); });
+      add(t('noSubs'), !curLang, () => { P.ytSubOffFor = (P.item && P.item.youtubeId) || ''; P.ytSubAutoFor = ''; const w = $('#playerWrap'); if (w) w.classList.remove('mg-sub-safe'); if (P.ytFrame) P.ytFrame.classList.remove('mg-sub-safe'); try { P.ytPlayer.setOption('captions', 'track', {}); } catch (e) {} setSubsLabel(t('noSubs')); });
+      // v281: always offer Bengali (direct or YouTube auto-translate)
+      // + English for English movies, even before tracklist arrives.
+      if (P.item && P.item.kind === 'movie' && /ইংরেজি|english/i.test(P.item.language || '')) {
+        add('বাংলা সাবটাইটেল', curLang === 'bn', () => ytSetCaption('bn'));
+        add('English subtitle', curLang === 'en', () => ytSetCaption('en'));
+      }
       let tracks = null; try { tracks = P.ytPlayer.getOption('captions', 'tracklist'); } catch (e) {}
       if (tracks && tracks.length) tracks.forEach(tr => add(tr.languageName || tr.languageCode, curLang === tr.languageCode, () => { try { P.ytPlayer.setOption('captions', 'track', { languageCode: tr.languageCode }); } catch (e) {} setSubsLabel(tr.languageName || tr.languageCode); }));
       else add('English', curLang === 'en', () => { try { P.ytPlayer.setOption('captions', 'track', { languageCode: 'en' }); } catch (e) {} setSubsLabel('English'); });
@@ -4790,7 +4846,13 @@ function openPlayerMenu(kind) {
   menu.hidden = false;
 }
 function srtToVtt(text) {
-  return 'WEBVTT\n\n' + text.replace(/\r\n/g, '\n').replace(/(\d+:\d+:\d+),(\d+)/g, '$1.$2').replace(/^\d+\s*$/gm, '').trim();
+  // v281: cue settings pin subtitles at line:84% — above the bottom
+  // controls, centred, fully visible (default sat too low / cropped).
+  let body = String(text || '').replace(/\r\n/g, '\n').replace(/^WEBVTT[^\n]*\n/, '')
+    .replace(/(\d+:\d+:\d+),(\d+)/g, '$1.$2').replace(/^\d+\s*$/gm, '').trim();
+  body = body.replace(/((?:\d+:)?\d{2}:\d{2}\.\d{3}\s*-->\s*(?:\d+:)?\d{2}:\d{2}\.\d{3})([^\n]*)/g,
+    (m, timing, settings) => timing + (/line:/.test(settings) ? settings : ' line:84% position:50% size:92% align:center'));
+  return 'WEBVTT\n\n' + body;
 }
 function attachSubtitle(text, label) {
   const v = video();
@@ -7161,7 +7223,7 @@ if ('serviceWorker' in navigator) {
   // subtitle size/color/sync prefs (native ::cue + stored offset)
   const prefs=JSON.parse(localStorage.getItem('mgSubPrefs')||'{"size":100,"color":"#ffffff","sync":0}');
   const applySub=()=>{let st=document.getElementById('mgCueStyle');if(!st){st=document.createElement('style');st.id='mgCueStyle';document.head.append(st);}
-    st.textContent='video::cue{font-size:'+prefs.size+'%;color:'+prefs.color+';background:rgba(0,0,0,.75)}';localStorage.setItem('mgSubPrefs',JSON.stringify(prefs));window.__mgSubSync=prefs.sync;};
+    st.textContent='video::cue{font-size:'+prefs.size+'%;color:'+prefs.color+';background:rgba(0,0,0,.78);line-height:1.35;font-weight:600;text-shadow:0 1px 3px #000}';localStorage.setItem('mgSubPrefs',JSON.stringify(prefs));window.__mgSubSync=prefs.sync;};
   applySub();
   // admin activity/feedback/update-history (local, PIN panel if present)
   const log=JSON.parse(localStorage.getItem('mgAdminLog')||'[]');

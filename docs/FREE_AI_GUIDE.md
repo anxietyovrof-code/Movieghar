@@ -274,3 +274,16 @@ update it fast — tell the AI everything.)
 - নতুন পাকিস্তানি ড্রামা শুধু অফিসিয়াল চ্যানেল (HUM TV / ARY Digital /
   Har Pal Geo / Green TV) থেকে, ফুল এপিসোড সবগুলো একসাথে (আনলে সব),
   720p+, embeddable, BD-playable; marker `isPakistaniDrama` হারালে বাগ।
+
+## v281 ইংরেজি মুভির সাবটাইটেল + অবস্থান (মালিকের নিয়ম 2026-12-13 23:09)
+- সব ইংরেজি মুভিতে (kind movie, language ইংরেজি/English) YouTube-এর
+  নিজের online caption track অটো চালু হবে: সরাসরি বাংলা থাকলে বাংলা,
+  না থাকলে English track-এর YouTube auto-translate বাংলা, তাও না হলে
+  English/ASR। `cc_load_policy=1&cc_lang_pref=bn` + `ytEnableSubtitles`
+  marker হারালে বাগ। Scraped/re-hosted subtitle file কখনো নয় —
+  শুধু ভিডিওর নিজের বৈধ caption track; CC মেনুতে বাংলা/English/Off
+  থাকবে, user Off করলে ওই টাইটেলে আর জোর করে চালু নয়।
+- সাবটাইটেলের লেখা অনেক নিচে পড়বে না: native VTT cue `line:84%`
+  (কন্ট্রোলের উপরে, মাঝখানে, সব লেখা দেখা যাবে); YouTube frame
+  `mg-sub-safe`-এ bottom 52px উঁচু, যাতে caption bottom controls-এর
+  উপরে থাকে। Marker হারালে বাগ। Player চেহারা/নিয়ম বদল নয়।
