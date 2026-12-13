@@ -976,7 +976,15 @@ function filteredItems() {
   // the kind filter is skipped, so a search finds movies, natoks and
   // series from any tab. Watchlist/History still search inside their
   // own lists.
-  if (q) items = items.filter(it => norm(it.name).includes(q) || norm(it.description).includes(q) || norm(it.genre).includes(q) || norm(it.language).includes(q) || norm(it.industry).includes(q) || norm(it.providerName).includes(q) || norm(String(it.year || '')).includes(q) || norm((it.cast || []).join(' ')).includes(q));
+  if (q) {
+    /* v257: cross-script actor/title search — "শাকিব খান" finds English-only
+       cast and "Shakib Khan" finds Bengali-only cast (transliterated fuzzy
+       tokens over name+cast+genre), so an actor name returns ALL their
+       titles, and a series/anime/character name returns all related. */
+    const qt = (typeof voiceTokens === 'function') ? voiceTokens(S.query) : [];
+    items = items.filter(it => norm(it.name).includes(q) || norm(it.description).includes(q) || norm(it.genre).includes(q) || norm(it.language).includes(q) || norm(it.industry).includes(q) || norm(it.providerName).includes(q) || norm(String(it.year || '')).includes(q) || norm((it.cast || []).join(' ')).includes(q)
+      || (qt.length && qt.every(tok => hayTokens(it).some(ht => tokenSim(tok, ht) >= 0.85))));
+  }
   const f = S.filters;
   if (f.genre) items = items.filter(it => it.genre === f.genre);
   if (f.lang) items = items.filter(it => it.language === f.lang);
@@ -6081,15 +6089,45 @@ function renderSearchIa() {
     if (!t) { t = voiceTokens(name); if (voiceTokenCache.size > 8000) voiceTokenCache.clear(); voiceTokenCache.set(name, t); }
     return t;
   }
+  const hayCache = new WeakMap();
+  function hayTokens(item) {
+    let t = hayCache.get(item);
+    if (!t) { t = voiceTokens((item.name || '') + ' ' + (item.cast || []).join(' ')); hayCache.set(item, t); }
+    return t;
+  }
+  let catalogIndexCache = null;
+  function catalogCandidates(qt, catalog) {
+    if (!catalogIndexCache || catalogIndexCache.len !== (catalog || []).length) {
+      const byKey = new Map();
+      (catalog || []).forEach((item, idx) => {
+        if (!item || item.adult || !item.name) return;
+        for (const tok of new Set(hayTokens(item))) {
+          for (const k of [phonKey(tok), 'sk:' + skeleton(tok)]) {
+            if (!byKey.has(k)) byKey.set(k, []);
+            byKey.get(k).push(idx);
+          }
+        }
+      });
+      catalogIndexCache = { len: (catalog || []).length, byKey };
+    }
+    const cand = new Set();
+    for (const tok of qt) {
+      for (const k of [phonKey(tok), 'sk:' + skeleton(tok)])
+        for (const idx of catalogIndexCache.byKey.get(k) || []) cand.add(idx);
+    }
+    return cand;
+  }
   function bestVoiceMatch(transcripts, catalog) {
     let best = null;
     for (const tr of transcripts) {
       const qt = voiceTokens(tr.text);
       if (!qt.length) continue;
-      for (const item of catalog || []) {
+      const cand = catalogCandidates(qt, catalog);
+      const idxs = cand.size ? cand : (catalog || []).keys();
+      for (const idx of idxs) {
+        const item = catalog[idx];
         if (!item || !item.name || item.adult) continue;
-        const tt = cachedTokens(item.name);
-        let score = titleScore(qt, tt);
+        let score = titleScore(qt, cachedTokens(item.name));
         if (item.cast && item.cast.length) score = Math.max(score, titleScore(qt, cachedTokens(item.cast.join(' '))) * 0.9);
         score *= 0.92 + 0.08 * (tr.confidence == null ? 0.7 : Math.min(1, tr.confidence));
         if (!best || score > best.score) best = { item, score, heard: tr.text };
@@ -6097,7 +6135,56 @@ function renderSearchIa() {
     }
     return best;
   }
-  if (typeof module !== 'undefined' && module.exports) module.exports = { translitIndic, voiceTokens, phonKey, skeleton, tokenSim, titleScore, bestVoiceMatch };
+  /* v257: spoken actor/character/franchise name -> ALL related titles.
+     bestActorMatch scores each individual cast name; relatedCount counts
+     titles whose name/cast contains every spoken token. */
+  let actorIndexCache = null;
+  function actorIndex(catalog) {
+    if (actorIndexCache && actorIndexCache.len === (catalog || []).length) return actorIndexCache;
+    const counts = new Map(), byPhon = new Map();
+    for (const item of catalog || []) {
+      if (!item || item.adult || !item.cast) continue;
+      for (const nm of new Set(item.cast.filter(Boolean))) counts.set(nm, (counts.get(nm) || 0) + 1);
+    }
+    for (const [nm, count] of counts) {
+      if (count < 2) continue;
+      for (const tok of cachedTokens(nm)) {
+        const k = phonKey(tok);
+        if (!byPhon.has(k)) byPhon.set(k, []);
+        byPhon.get(k).push(nm);
+      }
+    }
+    actorIndexCache = { len: (catalog || []).length, counts, byPhon };
+    return actorIndexCache;
+  }
+  function bestActorMatch(transcripts, catalog) {
+    const { counts, byPhon } = actorIndex(catalog);
+    let best = null;
+    for (const tr of transcripts) {
+      const qt = voiceTokens(tr.text);
+      if (!qt.length) continue;
+      const cand = new Set();
+      for (const tok of qt) for (const nm of byPhon.get(phonKey(tok)) || []) cand.add(nm);
+      for (const nm of cand) {
+        const score = titleScore(qt, cachedTokens(nm)) * (0.92 + 0.08 * (tr.confidence == null ? 0.7 : Math.min(1, tr.confidence)));
+        if (!best || score > best.score) best = { name: nm, score, count: counts.get(nm), heard: tr.text };
+      }
+    }
+    return best;
+  }
+  function relatedCount(text, catalog) {
+    const qt = voiceTokens(text);
+    if (!qt.length) return 0;
+    let n = 0;
+    for (const idx of catalogCandidates(qt, catalog)) {
+      const item = catalog[idx];
+      if (!item || item.adult) continue;
+      const hay = hayTokens(item);
+      if (qt.every(tok => hay.some(ht => tokenSim(tok, ht) >= 0.85))) n++;
+    }
+    return n;
+  }
+  if (typeof module !== 'undefined' && module.exports) module.exports = { translitIndic, voiceTokens, phonKey, skeleton, tokenSim, titleScore, bestVoiceMatch, bestActorMatch, relatedCount };
   function setupVoiceSearch() {
     const btn = $('#voiceSearchBtn'), input = $('#searchInput');
     if (!btn || !input) return;
@@ -6142,8 +6229,19 @@ function renderSearchIa() {
         if (interim) input.value = interim; /* live interim text in the bar */
         if (finals.length) {
           const heard = finals[0].text.trim();
+          const actor = bestActorMatch(finals, S.catalog);
           const match = bestVoiceMatch(finals, S.catalog);
-          if (match && match.score >= 0.58) {
+          if (actor && actor.score >= 0.8 && (!match || actor.score >= match.score - 0.05)) {
+            /* Actor name spoken: search the actor, ALL their titles come. */
+            input.value = actor.name;
+            toast('🎤 ' + actor.name + ' — ' + actor.count + (S.settings.lang === 'bn' ? 'টি টাইটেল' : ' titles'));
+          } else if (match && match.score >= 0.58 && relatedCount(heard, S.catalog) >= 2
+              && voiceTokens(heard).join(' ') !== voiceTokens(match.item.name).join(' ')) {
+            /* Series/anime/character/franchise name: keep the spoken name so
+               every related title shows, not just one exact title. */
+            input.value = heard;
+            toast('🎤 “' + heard + '” — ' + relatedCount(heard, S.catalog) + (S.settings.lang === 'bn' ? 'টি সম্পর্কিত' : ' related'));
+          } else if (match && match.score >= 0.58) {
             input.value = match.item.name;
             const corrected = voiceTokens(heard).join(' ') !== voiceTokens(match.item.name).join(' ');
             toast(corrected
