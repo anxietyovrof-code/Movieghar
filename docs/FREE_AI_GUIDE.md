@@ -370,3 +370,26 @@ update it fast — tell the AI everything.)
   জোরে থাকবে যতক্ষণ না Muse/মালিক ঠিক করে। লুপের হিসাব
   `bugScan.loop` (rounds/fixed/remaining/converged)।
 - Marker: `BUG_FIX_LOOP_MAX`, `_bug_fix_once` হারালে বাগ।
+
+## v287 IMDb 6.5+ সব জনরা মুভি/ওয়েব সিরিজ + বাংলা সাব অটো (মালিক 2026-12-13 23:26)
+- "আইএমডিবি রেটিং সহ কিছু মুভি এড করে দাও নতুন ৬.৫ এর নিচে
+  নামবা না" + "Any country/language ok, add Bengali subtitle
+  hunt/auto" + "All genres movies/web series" — নতুন মুভি/ওয়েব
+  সিরিজ শুধু যাচাই করা IMDb রেটিং **6.5 বা বেশি** হলে, entry-তে
+  `rating` স্ট্যাম্পসহ। 6.5-এর নিচে কোনো ব্যতিক্রম নয়।
+- যেকোনো দেশ/ভাষা চলবে, সব জনরা (Comedy, Thriller, Romance,
+  Drama, Sci-Fi, Horror, Fantasy, War, Family, Animation ইত্যাদি)
+  ঘুরিয়ে আনবে — এক জনরায় আটকে থাকবে না। অফিসিয়াল ফ্রি সোর্স,
+  720p+, embeddable, ফুল মুভি/সব এপিসোড, BD-playable আগের মতোই।
+- বাংলা সাবটাইটেল হান্ট: যোগের আগে caption track যাচাই করবে —
+  সরাসরি বাংলা, না হলে English/অন্য track থেকে YouTube
+  auto-translate বাংলা পাওয়া যায় এমন টাইটেল অগ্রাধিকার।
+  Scraped/re-hosted সাব কখনো নয়।
+- প্লেয়ারে অটো বাংলা সাব এখন শুধু ইংরেজি মুভিতে নয় — বাংলা/
+  বাংলা-ডাবড ছাড়া **সব ভাষার মুভি ও ওয়েব সিরিজে** চালু হবে
+  (`mgIsEnglishMovie` scope, `mgSubCurrentId` প্রতি এপিসোডে)।
+  Marker হারালে বাগ। User Off/manual পছন্দ সম্মানিত।
+- v287-এ যোগ প্রমাণ: Hindi Medium 7.8, Maanagaram 8.1,
+  October 7.6, Kota Factory S1 9.0 (৫ পর্ব), Aspirants S1 9.2
+  (৫ পর্ব), Bang Baaja Baaraat 7.9 (৫ পর্ব) — সব অফিসিয়াল,
+  সাবটাইটেল ট্র্যাক যাচাই করা।
