@@ -2583,7 +2583,8 @@ function ensureCast() {
   castInitPromise = new Promise((resolve) => {
     if (window.cast && window.cast.framework) { resolve(initCastContext()); return; }
     let settled = false;
-    const done = (ok) => { if (settled) return; settled = true; resolve(ok ? initCastContext() : null); };
+    // v262: don't cache a failed SDK load for the whole session.
+    const done = (ok) => { if (settled) return; settled = true; const ctx = ok ? initCastContext() : null; if (!ctx) castInitPromise = null; resolve(ctx); };
     // The SDK calls this global when it is ready.
     window.__onGCastApiAvailable = (isAvailable) => done(!!isAvailable);
     const s = document.createElement('script');
@@ -3337,8 +3338,11 @@ function ensureHls() {
   hlsLoadPromise = new Promise((resolve) => {
     const s = document.createElement('script');
     s.src = 'js/hls.min.js';
-    s.onload = () => resolve(!!window.Hls);
-    s.onerror = () => resolve(false);
+    // v262 bug fix: a failed load must not be cached for the whole
+    // session (one network hiccup killed every HLS channel until a
+    // page reload) — drop the promise + dead tag so the next open retries.
+    s.onload = () => { if (window.Hls) resolve(true); else { hlsLoadPromise = null; s.remove(); resolve(false); } };
+    s.onerror = () => { hlsLoadPromise = null; s.remove(); resolve(false); };
     document.head.appendChild(s);
   });
   return hlsLoadPromise;
@@ -3446,6 +3450,11 @@ function stopPlayer() {
   P.liveList = null; P.liveIdx = 0;
   // v201: screen lock + auto-hide die with the player.
   setPlayerLock(false, true);
+  // v262: a pending tap / 2x-hold must not leak into the next title
+  // (stale tapCount made the first tap of the next video seek/hide,
+  // and a hold released after close left the speed stuck at 2x).
+  clearTimeout(P.tapTimer); P.tapTimer = null; P.tapCount = 0;
+  if (P.holdCleanup) { try { P.holdCleanup(); } catch (e) {} }
   clearTimeout(P.ctrlTimer); P.ctrlTimer = null;
   const pw = $('#playerWrap'); if (pw) pw.classList.remove('hide-ctrl');
 }
@@ -4054,7 +4063,9 @@ function ensureYtApi() {
   ytApiPromise = new Promise((resolve) => {
     if (window.YT && window.YT.Player) { resolve(true); return; }
     let settled = false;
-    const done = (ok) => { if (settled) return; settled = true; resolve(ok); };
+    // v262: don't cache a failed API load for the whole session — one
+    // hiccup used to kill resume/ended/controls until a page reload.
+    const done = (ok) => { if (settled) return; settled = true; if (!ok) { ytApiPromise = null; const dead = document.querySelector('script[src="' + YT_API_URL + '"]'); if (dead && !(window.YT && window.YT.Player)) dead.remove(); } resolve(ok); };
     // v185: the embedded finder may already own the API script — never
     // steal its onYouTubeIframeAPIReady callback; chain the previous
     // handler, and don't append a second script tag for the same URL.
@@ -4180,7 +4191,7 @@ async function loadCandidate(idx, epItem) {
   // purpose and must not fire over a loading video.
   clearTimeout(P.openFallbackTimer); P.openFallbackTimer = null;
   epItem = epItem || currentEpItem();
-  P.candIdx = idx; P.hlsRecovered = false;
+  P.candIdx = idx; P.hlsRecovered = false; P.hlsJsActive = false;
   // v60: load clock + progress clock for the watchdog's paused-stall
   // check below; mySeq guards async continuations against a newer load.
   P.loadStart = Date.now(); P.lastProgress = 0; P.autoplayBlocked = false; P.loadError = false;
@@ -4204,10 +4215,16 @@ async function loadCandidate(idx, epItem) {
       // starts fast with minimal initial buffering; hls.js ABR steps
       // the quality up only after playback is running smoothly.
       const hls = new Hls({ maxBufferLength: 30, startLevel: 0 });
-      P.hls = hls;
+      P.hls = hls; P.hlsJsActive = true;
       hls.loadSource(c.url);
       hls.attachMedia(v);
-      hls.on(Hls.Events.MANIFEST_PARSED, () => { v.play().catch(() => { /* autoplay blocked — user taps play */ }); });
+      hls.on(Hls.Events.MANIFEST_PARSED, () => {
+        // v262: 720p floor (site rule: 1080p, drop to 720p on bad net,
+        // never below) — ABR must not sink under 720p when a 720p+
+        // rendition exists.
+        try { const lv = hls.levels || []; const idx = lv.findIndex(l => (l.height || 0) >= 720); if (idx > 0) { hls.minAutoLevel = idx; if (hls.currentLevel < idx) hls.nextLevel = idx; } } catch (e) {}
+        v.play().catch(() => { /* autoplay blocked — user taps play */ });
+      });
       // v243: fatal HLS error (dead manifest / stream gone) — one media
       // recovery attempt, then auto-shift like YouTube channels do.
       hls.on(Hls.Events.ERROR, (ev, data) => {
@@ -4262,7 +4279,10 @@ async function loadCandidate(idx, epItem) {
   // no data yet, the `waiting` handler shows the spinner again. The
   // mySeq guard stops a stale rejection from hiding a newer load's
   // spinner.
-  v.play().then(() => { if (mySeq === P.loadSeq) P.autoplayBlocked = false; }).catch(() => { if (mySeq !== P.loadSeq) return; P.autoplayBlocked = true; $('#playerLoading').style.display = 'none'; });
+  // v262: hls.js starts playback on MANIFEST_PARSED — an immediate
+  // play() here always rejects (no data yet) and wrongly hid the
+  // loading spinner while the stream was still loading.
+  if (!P.hlsJsActive) v.play().then(() => { if (mySeq === P.loadSeq) P.autoplayBlocked = false; }).catch(() => { if (mySeq !== P.loadSeq) return; P.autoplayBlocked = true; $('#playerLoading').style.display = 'none'; });
   startWatchdog(epItem);
 }
 function startWatchdog(epItem) {
@@ -4389,8 +4409,12 @@ function updateSeekUI() {
   const v = video();
   if (!v.duration) return;
   $('#timeCur').textContent = fmtTime(v.currentTime);
-  $('#timeDur').textContent = fmtTime(v.duration);
   const bar = $('#seekBar');
+  // v262: live HLS reports duration=Infinity — show LIVE and disable
+  // the seek bar (like YouTube live), not a bogus 0:00 duration.
+  if (!isFinite(v.duration)) { $('#timeDur').textContent = 'LIVE'; bar.disabled = true; bar.value = '0'; return; }
+  $('#timeDur').textContent = fmtTime(v.duration);
+  bar.disabled = false;
   if (document.activeElement !== bar) bar.value = String((v.currentTime / v.duration) * 100);
 }
 function ytActive() { return !!(P.ytFrame && P.ytPlayer); } // v188: a YouTube frame with a live API player
@@ -4428,13 +4452,28 @@ function startYtUiTimer() {
   clearInterval(P.ytUiTimer); P.ytUiTimer = null;
   P.ytUiTimer = setInterval(() => { if ($('#playerModal').hidden || !P.ytFrame) { clearInterval(P.ytUiTimer); P.ytUiTimer = null; return; } updateYtTimeUI(); }, 500);
 }
+// v262: the YouTube frame can exist before the IFrame API attaches
+// (slow/blocked API script). Controls must never fall through to the
+// hidden <video> element then — the centre ▶ looked dead. Attach the
+// API player on demand; if the API truly is not there yet, re-arm it.
+function ytEnsurePlayer() {
+  if (ytActive()) return true;
+  if (!P.ytFrame) return false;
+  if (window.YT && window.YT.Player) { try { P.ytPlayer = new YT.Player(P.ytFrame, {}); return ytActive(); } catch (e) { return false; } }
+  try { ensureYtApi(); } catch (e) {}
+  return false;
+}
 function togglePlay() {
-  if (ytActive()) { try { const st = P.ytPlayer.getPlayerState(); if (st === 1) P.ytPlayer.pauseVideo(); else P.ytPlayer.playVideo(); } catch (e) {} updateYtTimeUI(); return; }
+  if (P.ytFrame) { if (ytEnsurePlayer()) { try { const st = P.ytPlayer.getPlayerState(); if (st === 1) P.ytPlayer.pauseVideo(); else P.ytPlayer.playVideo(); } catch (e) {} updateYtTimeUI(); } return; }
   const v = video(); if (v.paused) v.play().catch(() => {}); else v.pause();
 }
 function skipBy(sec) {
-  if (ytActive()) { try { const cur = P.ytPlayer.getCurrentTime() || 0; const d = P.ytPlayer.getDuration() || 0; P.ytPlayer.seekTo(Math.max(0, d && isFinite(d) ? Math.min(d, cur + sec) : cur + sec), true); } catch (e) {} return; }
-  const v = video(); v.currentTime = Math.max(0, Math.min((v.duration || 0), v.currentTime + sec));
+  if (P.ytFrame) { if (ytEnsurePlayer()) { try { const cur = P.ytPlayer.getCurrentTime() || 0; const d = P.ytPlayer.getDuration() || 0; P.ytPlayer.seekTo(Math.max(0, d && isFinite(d) ? Math.min(d, cur + sec) : cur + sec), true); } catch (e) {} } return; }
+  const v = video();
+  // v262: before metadata loads duration is 0/NaN — the old clamp
+  // rewound the video to 0:00 when ±10s was tapped early.
+  if (!v.duration || !isFinite(v.duration)) return;
+  v.currentTime = Math.max(0, Math.min(v.duration, v.currentTime + sec));
 }
 let gestureToastTimer = null;
 function showGesture(text) {
@@ -4538,7 +4577,7 @@ function applyZoom() {
 }
 function resetZoom() { P.zoom = 1; P.panX = 0; P.panY = 0; applyZoom(); }
 function adjustVolume(deltaPct) {
-  if (ytActive()) {
+  if (P.ytFrame) { if (!ytEnsurePlayer()) return;
     try { const cur = P.ytPlayer.getVolume(); P.ytPlayer.setVolume(Math.max(0, Math.min(100, cur + deltaPct))); showGesture('🔊 ' + Math.round(P.ytPlayer.getVolume()) + '%'); } catch (e) {}
     return;
   }
@@ -4940,7 +4979,7 @@ function bindPlayer() {
   // Cast to TV (v25): MP4/HLS cast directly; YouTube shows the Chrome-menu note.
   $('#ctrlCast').addEventListener('click', onCastButton);
   $('#ctrlPip').addEventListener('click', async () => { try { if (document.pictureInPictureElement) await document.exitPictureInPicture(); else await v.requestPictureInPicture(); } catch (e) { toast(t('pipFailed')); } });
-  $('#seekBar').addEventListener('input', ev => { if (ytActive()) { try { const d = P.ytPlayer.getDuration() || 0; if (d && isFinite(d)) P.ytPlayer.seekTo((parseFloat(ev.target.value) / 100) * d, true); } catch (e) {} return; } if (v.duration) v.currentTime = (parseFloat(ev.target.value) / 100) * v.duration; });
+  $('#seekBar').addEventListener('input', ev => { if (P.ytFrame) { if (!ytEnsurePlayer()) return; try { const d = P.ytPlayer.getDuration() || 0; if (d && isFinite(d)) P.ytPlayer.seekTo((parseFloat(ev.target.value) / 100) * d, true); } catch (e) {} return; } if (v.duration) v.currentTime = (parseFloat(ev.target.value) / 100) * v.duration; });
   v.addEventListener('click', () => togglePlay());
   // v201 (Vega-style) gestures on the gesture layer — it now also sits
   // over the YouTube iframe, so every tap and swipe is the site's own:
@@ -4983,6 +5022,7 @@ function bindPlayer() {
     const b = $('#holdSpeedBadge'); if (b) b.hidden = true;
   };
   const cancelHold = () => { clearTimeout(gHoldTimer); gHoldTimer = null; if (gHoldActive) endHold2x(); };
+  P.holdCleanup = cancelHold; // v262: stopPlayer restores speed even if closed mid-hold
   wrapEl.addEventListener('pointerdown', ev => {
     if (P.locked) return;
     gPointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
@@ -5036,7 +5076,26 @@ function bindPlayer() {
   });
   // v203: backstop — if the pointer is released anywhere else while a hold
   // is active (e.g. finger slid off the video), the speed must still restore.
-  document.addEventListener('pointerup', () => { if (gHoldActive) endHold2x(); });
+  document.addEventListener('pointerup', ev => {
+    if (gHoldActive) endHold2x();
+    // v262: a finger released OUTSIDE the wrap never reached the wrap
+    // pointerup, so its pointer stayed in gPointers for ever — the
+    // next single tap then counted as a 2-finger pinch and taps broke.
+    // (Release inside: wrap handler runs first and deletes it, so this
+    // is a no-op there.)
+    if (ev && ev.pointerId != null && gPointers.has(ev.pointerId)) {
+      gPointers.delete(ev.pointerId);
+      if (gPointers.size < 2) gPinch = null;
+      gStart = null; cancelHold();
+    }
+  });
+  document.addEventListener('pointercancel', ev => {
+    if (ev && ev.pointerId != null && gPointers.has(ev.pointerId)) {
+      gPointers.delete(ev.pointerId);
+      if (gPointers.size < 2) gPinch = null;
+      gStart = null; cancelHold();
+    }
+  });
   wrapEl.addEventListener('pointerup', ev => {
     clearTimeout(gHoldTimer); gHoldTimer = null;
     const wasPinch = gPointers.size >= 2;
