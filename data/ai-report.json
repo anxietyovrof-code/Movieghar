@@ -1,23 +1,23 @@
 {
  "addedLast7Days": {
-  "movie": 1383,
-  "natok": 1656,
-  "series": 360
+  "movie": 1385,
+  "natok": 1674,
+  "series": 364
  },
- "addedLast7DaysTotal": 3399,
+ "addedLast7DaysTotal": 3423,
  "bugScan": {
-  "checkedAt": "2026-12-13T09:27:36.857550+00:00",
-  "entries": 3797,
+  "checkedAt": "2026-12-13T10:20:08.676572+00:00",
+  "entries": 3821,
   "counts": {
    "missing poster": 0,
    "missing year": 69,
-   "missing genre": 61,
+   "missing genre": 63,
    "missing cast": 692,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
    "series no episodes": 0,
-   "statusAgeHours": 0.7,
+   "statusAgeHours": 1.6,
    "oembedSampleDead": []
   },
   "bugs": [],
@@ -28,9 +28,9 @@
   "note": "code/player never auto-edited; proposals need review"
  },
  "byKind": {
-  "movie": 1774,
-  "natok": 1656,
-  "series": 367
+  "movie": 1776,
+  "natok": 1674,
+  "series": 371
  },
  "duplicateIds": 0,
  "duplicateTitleYearProvider": 5,
@@ -39,22 +39,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 2.1,
-   "entries": 3765,
+   "ageHours": 0.0,
+   "entries": 3821,
    "present": true
   },
   "checkedDate": "2026-12-13",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 3797,
+  "feedEntries": 3821,
   "hosts": [
    {
-    "feedEntries": 3789,
+    "feedEntries": 3797,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 3789,
+    "feedEntries": 3797,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -127,14 +127,19 @@
   }
  ],
  "mergeProposalsDate": "2026-12-13",
- "moviesTotal": 1774,
- "moviesWithCast": 1082,
+ "moviesTotal": 1776,
+ "moviesWithCast": 1084,
  "moviesWithGenre": 1714,
  "newestTitles": [
   {
    "addedDate": "2026-12-13",
    "kind": "natok",
    "name": "স্লোমো সোলায়মান"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
+   "name": "সেলুন ২"
   },
   {
    "addedDate": "2026-12-13",
@@ -169,6 +174,11 @@
   {
    "addedDate": "2026-12-13",
    "kind": "natok",
+   "name": "দেবরকে বিয়ে"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
    "name": "দে দৌড়"
   },
   {
@@ -199,6 +209,11 @@
   {
    "addedDate": "2026-12-13",
    "kind": "natok",
+   "name": "চাপাবাজ বউ"
+  },
+  {
+   "addedDate": "2026-12-13",
+   "kind": "natok",
    "name": "কেস ৩০৪০"
   },
   {
@@ -215,23 +230,8 @@
    "addedDate": "2026-12-13",
    "kind": "natok",
    "name": "একান্নবর্তী"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "একটি গল্প"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "natok",
-   "name": "ঈদ - Jiboner Proyojone"
-  },
-  {
-   "addedDate": "2026-12-13",
-   "kind": "movie",
-   "name": "live Kids Message"
   }
  ],
- "totalTitles": 3797,
+ "totalTitles": 3821,
  "windowDays": 7
 }
