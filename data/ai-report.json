@@ -1,18 +1,18 @@
 {
  "addedLast7Days": {
   "movie": 1226,
-  "natok": 1853,
+  "natok": 1858,
   "series": 355
  },
- "addedLast7DaysTotal": 3434,
+ "addedLast7DaysTotal": 3439,
  "bugScan": {
-  "checkedAt": "2026-12-14T15:29:12.072448+00:00",
-  "entries": 4221,
+  "checkedAt": "2026-12-14T16:27:04.141951+00:00",
+  "entries": 4226,
   "counts": {
    "missing poster": 0,
    "missing year": 68,
    "missing genre": 71,
-   "missing cast": 591,
+   "missing cast": 590,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
@@ -22,7 +22,7 @@
    "swVersion": "v322",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 34,
+   "singleEpisodeSeries": 33,
    "singleEpisodeSample": [
     "Takar Kache Bikri (টাকার কাছে বিক্রি)",
     "Nokkhotrer Jalana (নক্ষত্রের জানালা)",
@@ -38,8 +38,8 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 426,
-    "episodes": 20486,
-    "singleEpisodeSeries": 34,
+    "episodes": 20523,
+    "singleEpisodeSeries": 33,
     "gappedSeries": 73,
     "reminderQueue": [
      {
@@ -530,7 +530,7 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 20486,
+   "totalEpisodes": 20523,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -551,11 +551,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v322",
     "statusAgeHours": 0.0,
-    "statusTitles": 4221,
+    "statusTitles": 4226,
     "appVersion": "v322",
     "manifestVersion": "v321",
     "sitemapLastmod": "2026-12-14",
-    "backupAgeHours": 0.0,
+    "backupAgeHours": 1.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-14",
     "daysSinceNewest": 0,
@@ -570,8 +570,8 @@
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
-   "34 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 34 single-episode + 73 gapped series on the hourly watch queue (see counts.episodeWatch)",
+   "33 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 33 single-episode + 73 gapped series on the hourly watch queue (see counts.episodeWatch)",
    "az-maintain auto-refreshes stale derived files this run: manifest.webmanifest version"
   ],
   "note": "code/player never auto-edited; proposals need review",
@@ -592,11 +592,11 @@
  },
  "byKind": {
   "movie": 1866,
-  "natok": 1929,
+  "natok": 1934,
   "series": 426
  },
  "complaints": {
-  "checkedAt": "2026-12-14T15:29:04.279813+00:00",
+  "checkedAt": "2026-12-14T16:26:53.445268+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -672,22 +672,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 0.0,
+   "ageHours": 1.0,
    "entries": 4221,
    "present": true
   },
   "checkedDate": "2026-12-14",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4221,
+  "feedEntries": 4226,
   "hosts": [
    {
-    "feedEntries": 4220,
+    "feedEntries": 4224,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4220,
+    "feedEntries": 4224,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -781,7 +781,7 @@
  ],
  "mergeProposalsDate": "2026-12-14",
  "moviesTotal": 1866,
- "moviesWithCast": 1275,
+ "moviesWithCast": 1276,
  "moviesWithGenre": 1796,
  "newestTitles": [
   {
@@ -895,6 +895,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4221,
+ "totalTitles": 4226,
  "windowDays": 7
 }
