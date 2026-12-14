@@ -544,7 +544,7 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
   85% runtime guard; শুধু গান কাটা হলে songs-only exception
   (runtime − song duration মিলিয়ে যাচাই, `songsCut:true`)।
 - Year: নতুন movie **2010+** (2000–2009 live থাকলে থাকবে, purge নয়;
-  Warner Bros. 2007–2008 exception), নতুন natok **2020+**
+  no pre-2010 exception), নতুন natok **2020+**
   (আগের live থাকবে), 2000-এর নিচে কিছু নয়।
 - Dedupe YouTube ID + title; `addedDate` (YYYY-MM-DD, Dhaka) প্রতি
   নতুনে, কখনো `addedAt` নয়; পুরনোর addedDate বদল নয়।
