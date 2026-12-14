@@ -7269,12 +7269,13 @@ FRESH_FEED_WARN_DAYS = 2    # no new title in 2 days = hunt drying up
 # Vimeo/Dailymotion uploads are never sources. Guide v288.
 AZ_MASTER_V296 = True  # v296: A-to-Z master guide, owner 2026-12-14
 APP_ICON_V297 = True  # v297: app icon = premium gold double-ring; favicon+manifest+apple-touch must stay (owner 2026-12-14 "app icon কই")
-APP_ICON_4K_V298 = True  # v298: 4K app icon 3840x3840 vector icons/icon.svg + manifest sizes 3840x3840 (owner 2026-12-14 "4k icon site app e lagaw")
+APP_ICON_4K_V298 = True
+SELF_CANONICAL_V299 = True  # v299: canonical relative (./ + player.html) so each host is its own canonical; hosts stay separate, never hardcode one host (owner 2026-12-14)  # v298: 4K app icon 3840x3840 vector icons/icon.svg + manifest sizes 3840x3840 (owner 2026-12-14 "4k icon site app e lagaw")
 LEGAL_FREE_SOURCES = ("upload.wikimedia.org", "images-assets.nasa.gov",
                       "download.blender.org")
 FRESH_CODE_MARKERS = {
     "index.html": ("Install app", "google-site-verification", "hreflang", "rel=\"icon\"", "icons/icon.svg", "apple-touch-icon",
-                   "rel=\"canonical\"", "og:title", 'lang="bn"'),
+                   "rel=\"canonical\" href=\"./\"", "og:title", 'lang="bn"'),
     "js/app.js": ("Install app", "LIVE_CHANNELS", "SpeechRecognition",
                   "syncSectionVisibility", "উর্দু ডাবড",  # v277 dub purity
                   "renderDiscovery", "detailSimilar", "mgBulkBox",
@@ -7295,7 +7296,7 @@ FRESH_CODE_MARKERS = {
                                 "GOOD_MOVIE_HUNT_PROVIDERS", "run_rating_fill",
                                 "RATING_FILL_MAX_FILLS",
                                 "RATING_BULK_V295",
-                                "cinemeta-live.strem.io", "AZ_MASTER_V296", "APP_ICON_V297", "APP_ICON_4K_V298",
+                                "cinemeta-live.strem.io", "AZ_MASTER_V296", "APP_ICON_V297", "APP_ICON_4K_V298", "SELF_CANONICAL_V299",
                                 "FEED-SIZE"),  # v296 A-to-Z master
 }
 

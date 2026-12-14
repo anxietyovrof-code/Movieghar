@@ -719,3 +719,14 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
   bug-scan-এ বাগ (`APP_ICON_V297` marker)।
 - আইকন বদলালে সব সাইজ (192/512/maskable/apple-touch/svg)
   একসাথে, version bumpসহ; পুরনো সাধারণ আইকনে ফেরত নয়।
+
+### P. দুই হোস্টের canonical (v299, মালিক 2026-12-14)
+- দুই হোস্ট আলাদা থাকবে — merge/redirect নয়। তাই canonical
+  কখনো এক হোস্টের absolute URL নয়: index-এ
+  `rel="canonical" href="./"`, player-এ `href="player.html"`
+  (relative = যে হোস্টে খুলবে সেটাই নিজের canonical)।
+  JS absolute বানিয়ে দেয়। Hardcoded GitHub canonical ফিরলে
+  Cloudflare Google-এ নিজের নামে index হবে না — marker
+  `SELF_CANONICAL_V299` হারালে প্রতি ঘণ্টার bug-scan-এ বাগ।
+- Running series-এর নতুন পর্ব reminder queue থেকে আগে
+  যোগ হবে (যেমন Teşkilat Ep197 v299-এ যোগ হয়েছে)।
