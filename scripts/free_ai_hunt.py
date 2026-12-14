@@ -2592,22 +2592,34 @@ def verify_and_build(vid, title, ch, meta, existing_ids, existing_titles,
     if not poster:
         return None, "no usable poster thumbnail"
 
+    _cc_upload = search_tier == "C" and _search_open_license(meta)
+    _source_label = (f"{ch['label']} (Creative Commons)"
+                     if _cc_upload else f"{ch['label']} (Official)")
+    _source_description = (
+        f"{ch['label']}-এর Creative Commons লাইসেন্সযুক্ত ফ্রি ফুল মুভি — "
+        "লাইসেন্স ঘোষণাসহ সরাসরি YouTube প্লেয়ারে চলবে।"
+        if _cc_upload else
+        f"{ch['label']}-এর অফিসিয়াল YouTube চ্যানেলের "
+        "ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।"
+    )
     entry = {
         "addedDate": today_dhaka(),
         "country": country,
-        "description": (f"{ch['label']}-এর অফিসিয়াল YouTube চ্যানেলের "
-                        "ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।"),
+        "description": _source_description,
         "genre": genre,
         "industry": industry,
         "kind": kind,
         "language": language,
         "name": name,
         "poster": poster,
-        "providerName": f"{ch['label']} (Official)",
+        "providerName": _source_label,
         "videoUrl": "",
         "year": year,
         "youtubeId": vid,
     }
+    if _cc_upload:
+        entry["sourceType"] = "creative_commons"
+        entry["sourceLicense"] = str(meta.get("license") or "")
     if a_rated:
         entry["aRated"] = True
     if kind == "movie":
