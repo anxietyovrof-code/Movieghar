@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v316';
+const APP_VERSION = 'v318';
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -3556,7 +3556,11 @@ function mgRow(secId,rowId,items){const sec=document.getElementById(secId),row=d
 function renderDiscovery(){
   try{
     const lib=visibleLibrary().filter(it=>it.kind!=='natok');
-    const byDate=[...lib].sort((a,b)=>(b.addedDate||'').localeCompare(a.addedDate||''));
+    /* v318 RECENTLY_ADDED_NEWEST_FIRST: newest addedDate first; within the
+       same day newer release year first, then latest feed entry first, so
+       old-year titles added earlier that day never bury fresh titles.
+       Titles without addedDate are excluded (not recently added). */
+    const byDate=lib.map((it,i)=>({it,i})).filter(x=>x.it.addedDate).sort((a,b)=>String(b.it.addedDate).localeCompare(String(a.it.addedDate))||((b.it.year||0)-(a.it.year||0))||(b.i-a.i)).map(x=>x.it);
     mgRow('recentSec','recentRow',byDate.slice(0,24));
     /* Hidden gems: older, less-recent titles, deterministic daily rotation */
     const day=Math.floor(Date.now()/86400000);
