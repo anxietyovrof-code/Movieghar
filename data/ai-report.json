@@ -1,13 +1,13 @@
 {
  "addedLast7Days": {
   "movie": 1077,
-  "natok": 1856,
+  "natok": 1858,
   "series": 354
  },
- "addedLast7DaysTotal": 3287,
+ "addedLast7DaysTotal": 3289,
  "bugScan": {
-  "checkedAt": "2026-12-14T21:28:13.262744+00:00",
-  "entries": 4234,
+  "checkedAt": "2026-12-14T22:25:07.884841+00:00",
+  "entries": 4236,
   "counts": {
    "missing poster": 0,
    "missing year": 68,
@@ -38,7 +38,7 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 429,
-    "episodes": 20749,
+    "episodes": 20750,
     "singleEpisodeSeries": 34,
     "gappedSeries": 77,
     "reminderQueue": [
@@ -213,12 +213,11 @@
      {
       "name": "Grift",
       "providerName": "Geo Kahani (Official)",
-      "episodes": 53,
+      "episodes": 54,
       "maxEpisode": 74,
-      "missingCount": 21,
+      "missingCount": 20,
       "missingSample": [
        41,
-       42,
        43,
        44,
        48,
@@ -228,11 +227,12 @@
        56,
        60,
        62,
-       63
+       63,
+       64
       ],
       "lastAdded": "2026-12-15",
       "reasons": [
-       "21 missing episode(s)",
+       "20 missing episode(s)",
        "totalEpisodes>present",
        "recently active (running?)",
        "new series"
@@ -532,7 +532,7 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 20749,
+   "totalEpisodes": 20750,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -549,11 +549,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v325",
     "statusAgeHours": 0.0,
-    "statusTitles": 4234,
+    "statusTitles": 4236,
     "appVersion": "v325",
     "manifestVersion": "v325",
     "sitemapLastmod": "2026-12-15",
-    "backupAgeHours": 6.0,
+    "backupAgeHours": 6.9,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-15",
     "daysSinceNewest": 0,
@@ -587,11 +587,11 @@
  },
  "byKind": {
   "movie": 1868,
-  "natok": 1937,
+  "natok": 1939,
   "series": 429
  },
  "complaints": {
-  "checkedAt": "2026-12-14T21:28:01.954833+00:00",
+  "checkedAt": "2026-12-14T22:25:01.055136+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -667,13 +667,13 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 6.0,
+   "ageHours": 6.9,
    "entries": 4221,
    "present": true
   },
   "checkedDate": "2026-12-15",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4234,
+  "feedEntries": 4236,
   "hosts": [
    {
     "feedEntries": 4234,
@@ -783,7 +783,17 @@
   {
    "addedDate": "2026-12-15",
    "kind": "natok",
+   "name": "মায়ায় আটকে গেছি"
+  },
+  {
+   "addedDate": "2026-12-15",
+   "kind": "natok",
    "name": "Next Door Neighbor Partho Sheikh Aisha Khan Bongo Original New Full"
+  },
+  {
+   "addedDate": "2026-12-15",
+   "kind": "natok",
+   "name": "Meghbalika I মেঘবালিকা I Full I Apurba I Niha I Jakaria Showkhin I Bangla Eid 2025"
   },
   {
    "addedDate": "2026-12-15",
@@ -864,16 +874,6 @@
    "addedDate": "2026-12-14",
    "kind": "natok",
    "name": "বেক্কলের ঈদ"
-  },
-  {
-   "addedDate": "2026-12-14",
-   "kind": "natok",
-   "name": "বড়লোক চাকর"
-  },
-  {
-   "addedDate": "2026-12-14",
-   "kind": "natok",
-   "name": "বউয়ের বাড়ি"
   }
  ],
  "selfDiagnosis": {
@@ -886,6 +886,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4234,
+ "totalTitles": 4236,
  "windowDays": 7
 }
