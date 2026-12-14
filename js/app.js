@@ -454,6 +454,29 @@ async function loadBakedCatalog() {
   // user-added titles + uploads are merged in refreshLibrary()
   refreshLibrary();
 }
+async function loadOpenMoviesFeed() {
+  // Supplement the main catalog with openly licensed / public-domain films.
+  // This is intentionally background-only so it cannot slow the first paint.
+  try {
+    const feed = await fetchJSON('data/open-movies.json', 10000);
+    const raw = Array.isArray(feed) ? feed : (feed.movies || feed.items || []);
+    const items = raw.filter(isRealFilm).map((m, i) => feedItemToTitle(m, i, 'open-movies'));
+    if (!items.length) return;
+    const seen = new Set(S.catalog.map(x => String(x.name || '').toLowerCase().trim()));
+    const seenUrls = new Set(S.catalog.map(x => x.videoUrl).filter(Boolean));
+    const fresh = items.filter(x =>
+      !seen.has(String(x.name || '').toLowerCase().trim()) &&
+      (!x.videoUrl || !seenUrls.has(x.videoUrl))
+    );
+    if (!fresh.length) return;
+    S.catalog = dedupe([...S.catalog, ...fresh]);
+    refreshLibrary();
+    renderAll();
+    logSync('open/public-domain feed added — ' + fresh.length + ' films', 'ok');
+  } catch (error) {
+    logSync('open/public-domain feed unavailable: ' + error.message, 'warn');
+  }
+}
 function refreshLibrary() {
   const uploads = S.uploadItems || [];
   const base = S.catalog.filter(x => !x.local);
@@ -7052,6 +7075,7 @@ async function init() {
   LS.set('repos', S.customRepos); // persist the owner's pre-loaded repos
   renderAll();
   restartHeroTimer();
+  loadOpenMoviesFeed(); // licensed/public-domain additions load after first paint
   cloudCatalogTask.then((count) => {
     if (count > 0) {
       refreshLibrary();
