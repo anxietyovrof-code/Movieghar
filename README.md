@@ -63,6 +63,26 @@ added repo reuses a provider id, it is kept under a separate internal id.
 Manifests are **data only — never executed as code**. Only add repos you trust,
 and only free / public-domain / authorized sources.
 
+### Custom repository feed checks (2026-12-14)
+
+For a custom provider to import playable movie entries, its `adapter.feedUrl`
+must return a JSON array or `movies` / `items` list. Each imported movie
+must include:
+
+- `year`: verified original release year, **2010 or newer**.
+- `videoUrl`: HTTPS direct video URL on Movieghar's approved video-host list.
+- `height` (or `videoHeight`) >= 720, or a `resolution` / `quality` value
+  such as `1080p` or `720p`.
+- `sourceLicense` or `license`: `CC0`, `CC-BY`, `CC-BY-SA`, or
+  `public-domain`, plus an HTTPS `licenseUrl` on a recognized licensing /
+  source host. Unlicensed uploads and unknown license claims are rejected.
+
+The first custom-feed test imports at most **10** eligible entries per provider.
+Rejected entries are skipped; an empty eligible set leaves the existing library
+unchanged. This is a client-side feed gate, not a guarantee that a remote
+repository is trustworthy: review the repository and license evidence yourself.
+
+
 1. Open the site, tap **Admin**, and set your PIN (first run asks you to create one).
 2. Optional: Admin → Repositories → add more extension repos.
 
