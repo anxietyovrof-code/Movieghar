@@ -37,6 +37,65 @@ async function mgRequireAdmin() {
   }
   return true;
 }
+/* Supabase-backed owner catalog. Public visitors can read published titles;
+   only the authenticated Movieghar admin can write through RLS policies. */
+async function mgCloudLoadTitles() {
+  try {
+    const { data, error } = await mgSupabase().from('movieghar_titles').select('id,payload').order('updated_at', { ascending: false });
+    if (error) throw error;
+    if (Array.isArray(data) && data.length) {
+      S.customTitles = data.map(row => row && row.payload).filter(item => item && typeof item.id === 'string' && typeof item.name === 'string');
+      LS.set('titles', S.customTitles);
+    }
+    return Array.isArray(data) ? data.length : 0;
+  } catch (error) {
+    console.warn('[Movieghar] Cloud catalog unavailable; keeping this device catalog.', error);
+    return -1;
+  }
+}
+async function mgCloudSaveTitles(items) {
+  if (!Array.isArray(items) || !items.length) return;
+  if (!(await mgRequireAdmin())) throw new Error('Admin session required');
+  const rows = items.map(item => ({ id: String(item.id), payload: item }));
+  const { error } = await mgSupabase().from('movieghar_titles').upsert(rows, { onConflict: 'id' });
+  if (error) throw error;
+}
+async function mgCloudDeleteTitle(id) {
+  if (!(await mgRequireAdmin())) throw new Error('Admin session required');
+  const { error } = await mgSupabase().from('movieghar_titles').delete().eq('id', String(id));
+  if (error) throw error;
+}
+async function mgCloudMigrateLocalTitles() {
+  if (!(await mgRequireAdmin())) throw new Error('Admin session required');
+  const local = Array.isArray(S.customTitles) ? S.customTitles : [];
+  const { data, error } = await mgSupabase().from('movieghar_titles').select('id');
+  if (error) throw error;
+  const known = new Set((data || []).map(row => String(row.id)));
+  const missing = local.filter(item => item && item.id && !known.has(String(item.id)));
+  if (missing.length) await mgCloudSaveTitles(missing);
+  await mgCloudLoadTitles();
+  refreshLibrary(); renderAll(); renderAdminTitles();
+  return { added: missing.length, total: local.length };
+}
+function mgEnsureCloudTools() {
+  const panel = $('#adminPanel');
+  if (!panel || $('#mgCloudCatalogTools')) return;
+  const box = h('div', { id: 'mgCloudCatalogTools', class: 'admin-section' });
+  const title = h('h3', { text: '☁️ Supabase কনটেন্ট সিঙ্ক' });
+  const note = h('p', { class: 'hint', text: 'এই ডিভাইসের পুরোনো অ্যাডমিন মুভিগুলো একবার Supabase-এ কপি করুন। আগে থেকে থাকা Cloud কনটেন্ট overwrite হবে না।' });
+  const btn = h('button', { class: 'btn', type: 'button', text: 'পুরোনো মুভি Supabase-এ কপি করুন' });
+  const status = h('p', { class: 'hint', id: 'mgCloudCatalogStatus', text: '' });
+  btn.addEventListener('click', async () => {
+    btn.disabled = true; status.textContent = 'সিঙ্ক হচ্ছে…';
+    try {
+      const result = await mgCloudMigrateLocalTitles();
+      status.textContent = 'সফল: ' + result.added + 'টি নতুন মুভি Cloud-এ কপি হয়েছে। মোট স্থানীয় মুভি: ' + result.total;
+    } catch (error) { status.textContent = 'সিঙ্ক হয়নি: ' + (error.message || error); }
+    finally { btn.disabled = false; }
+  });
+  box.append(title, note, btn, status);
+  panel.prepend(box);
+}
 async function mgAdminLogin() {
   const button = $('#adminLoginBtn');
   const hint = $('#adminAuthHint');
@@ -5607,6 +5666,7 @@ function importJsonText(text) {
     S.customTitles.push(item); added++;
   }
   LS.set('titles', S.customTitles);
+  mgCloudSaveTitles(S.customTitles.slice(-added)).catch(error => toast('Cloud save failed: ' + (error.message || error)));
   refreshLibrary(); renderAdminTitles();
   toast(t('importOk') + ' — ' + added);
 }
@@ -5658,7 +5718,10 @@ async function showAdminPanel() {
   }
   if (window.__mg2faGate && !(await window.__mg2faGate())) { $('#adminPanel').hidden = true; return; }
   $('#pinSetup').hidden = true; $('#pinUnlock').hidden = true; $('#supabaseAdminLogin').hidden = true; $('#adminPanel').hidden = false;
+  const cloudCount = await mgCloudLoadTitles();
+  if (cloudCount >= 0) { refreshLibrary(); renderAll(); }
   renderAdminTitles(); renderRepoList(); renderProviders(); renderUploadList(); renderCustomChannels(); buildChannelForm();
+  mgEnsureCloudTools();
   setAdminSession();
 }
 async function setupPin() {
@@ -5701,7 +5764,7 @@ function renderAdminTitles() {
     del.addEventListener('click', async () => {
       if (!confirm(t('confirmDelete'))) return;
       if (it.uploadId) { await IDB.del(it.uploadId); await loadUploads(); }
-      else { S.customTitles = S.customTitles.filter(x => x.id !== it.id); LS.set('titles', S.customTitles); refreshLibrary(); }
+      else { S.customTitles = S.customTitles.filter(x => x.id !== it.id); LS.set('titles', S.customTitles); try { await mgCloudDeleteTitle(it.id); } catch (error) { toast('Cloud delete failed: ' + (error.message || error)); } refreshLibrary(); }
       renderAdminTitles(); renderUploadList();
       toast(t('titleDeleted'));
     });
@@ -6699,6 +6762,7 @@ function bindEvents() {
     if (item.poster && !isAllowedImageUrl(item.poster)) item.poster = null;
     S.customTitles.push(item);
     LS.set('titles', S.customTitles);
+    mgCloudSaveTitles([item]).catch(error => toast('Cloud save failed: ' + (error.message || error)));
     ev.target.reset();
     refreshLibrary(); renderAdminTitles();
     toast(t('titleSaved'));
@@ -6921,6 +6985,7 @@ async function init() {
   try { ensureYtApi(); } catch (e) {} // v160: warm the IFrame API on page load, so the first movie can request 1080p at once instead of waiting for the API to arrive
   bindGuideFab(); loadSiteStatus(); // v155: guide button + status fetch (background; fallback shows first)
   await loadBakedProviders();
+  await mgCloudLoadTitles();
   await loadBakedCatalog();
   await loadUploads();
   LS.set('repos', S.customRepos); // persist the owner's pre-loaded repos
