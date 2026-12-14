@@ -1,28 +1,28 @@
 {
  "addedLast7Days": {
-  "movie": 1190,
-  "natok": 1828,
-  "series": 342
+  "movie": 1199,
+  "natok": 1830,
+  "series": 345
  },
- "addedLast7DaysTotal": 3360,
+ "addedLast7DaysTotal": 3374,
  "bugScan": {
-  "checkedAt": "2026-12-14T02:27:11.250001+00:00",
-  "entries": 4151,
+  "checkedAt": "2026-12-14T03:28:11.527843+00:00",
+  "entries": 4165,
   "counts": {
    "missing poster": 0,
    "missing year": 68,
-   "missing genre": 71,
-   "missing cast": 660,
+   "missing genre": 70,
+   "missing cast": 656,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
    "series no episodes": 0,
    "statusAgeHours": 0.0,
    "swPrefix": "movieghar",
-   "swVersion": "v294",
+   "swVersion": "v297",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 27,
+   "singleEpisodeSeries": 28,
    "singleEpisodeSample": [
     "BnG — Season 2 (বিএনজি সিজন ২)",
     "Takar Kache Bikri (টাকার কাছে বিক্রি)",
@@ -32,14 +32,14 @@
     "Faad",
     "Twin Returns (Adol Bodol)",
     "Case 45",
-    "The Silence",
-    "My Dress-Up Darling (Hindi Dubbed)"
+    "My Dress-Up Darling (Hindi Dubbed)",
+    "Wistoria: Wand and Sword (Hindi Dubbed)"
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 413,
-    "episodes": 20314,
-    "singleEpisodeSeries": 27,
+    "series": 416,
+    "episodes": 20336,
+    "singleEpisodeSeries": 28,
     "gappedSeries": 75,
     "reminderQueue": [
      {
@@ -171,6 +171,20 @@
       ]
      },
      {
+      "name": "Case No9 - Eng Sub - Presented by Happilac Paints Nestle Bunyad - 24th Sep 2025",
+      "providerName": "HAR PAL GEO (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-14",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
       "name": "DARK MOON THE BLOOD ALTAR SUBDUB",
       "providerName": "Crunchyroll (Official)",
       "episodes": 1,
@@ -215,6 +229,20 @@
      {
       "name": "Gachiakuta Full SUBDUB",
       "providerName": "Crunchyroll (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-14",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Gulbahar - Eng Sub - 16 Sep 2026 Sanam Saeed Emmad Irfani Komal Meer - HUM TV",
+      "providerName": "HUM TV (Official)",
       "episodes": 1,
       "maxEpisode": 1,
       "missingCount": 0,
@@ -304,20 +332,6 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-13",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "The Silence",
-      "providerName": "Binge (Official)",
-      "episodes": 1,
-      "maxEpisode": 0,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-12",
       "reasons": [
        "single-episode",
        "recently active (running?)",
@@ -526,24 +540,11 @@
        "single-episode",
        "recently active (running?)"
       ]
-     },
-     {
-      "name": "My Dress-Up Darling (Hindi Dubbed)",
-      "providerName": "Crunchyroll India (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-12",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)"
-      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 20314,
+   "totalEpisodes": 20336,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -558,13 +559,13 @@
     "proposals": [],
     "autoFixable": [],
     "swPrefix": "movieghar",
-    "swVersion": "v294",
+    "swVersion": "v297",
     "statusAgeHours": 0.0,
-    "statusTitles": 4151,
-    "appVersion": "v294",
-    "manifestVersion": "v294",
+    "statusTitles": 4165,
+    "appVersion": "v297",
+    "manifestVersion": "v297",
     "sitemapLastmod": "2026-12-14",
-    "backupAgeHours": 3.6,
+    "backupAgeHours": 4.6,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-14",
     "daysSinceNewest": 0,
@@ -578,8 +579,8 @@
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
-   "27 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 27 single-episode + 75 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "28 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 28 single-episode + 75 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
@@ -597,12 +598,12 @@
   }
  },
  "byKind": {
-  "movie": 1834,
-  "natok": 1904,
-  "series": 413
+  "movie": 1843,
+  "natok": 1906,
+  "series": 416
  },
  "complaints": {
-  "checkedAt": "2026-12-14T02:27:02.380385+00:00",
+  "checkedAt": "2026-12-14T03:28:03.152342+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -678,22 +679,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 3.6,
+   "ageHours": 4.6,
    "entries": 4134,
    "present": true
   },
   "checkedDate": "2026-12-14",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4151,
+  "feedEntries": 4165,
   "hosts": [
    {
-    "feedEntries": 4150,
+    "feedEntries": 4162,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4150,
+    "feedEntries": 4162,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -720,7 +721,7 @@
   "site": "Movieghar",
   "status": "problem",
   "swPrefix": "movieghar",
-  "swVersion": 294,
+  "swVersion": 297,
   "verdict": "problem"
  },
  "lastRestore": {
@@ -786,9 +787,9 @@
   }
  ],
  "mergeProposalsDate": "2026-12-14",
- "moviesTotal": 1834,
- "moviesWithCast": 1174,
- "moviesWithGenre": 1764,
+ "moviesTotal": 1843,
+ "moviesWithCast": 1187,
+ "moviesWithGenre": 1774,
  "newestTitles": [
   {
    "addedDate": "2026-12-14",
@@ -799,6 +800,11 @@
    "addedDate": "2026-12-14",
    "kind": "natok",
    "name": "হায়রে প্রেম"
+  },
+  {
+   "addedDate": "2026-12-14",
+   "kind": "natok",
+   "name": "হঠাৎপাওয়া বউ"
   },
   {
    "addedDate": "2026-12-14",
@@ -884,11 +890,6 @@
    "addedDate": "2026-12-14",
    "kind": "natok",
    "name": "Tor Mayay"
-  },
-  {
-   "addedDate": "2026-12-14",
-   "kind": "natok",
-   "name": "Tomate Harai"
   }
  ],
  "selfDiagnosis": {
@@ -901,6 +902,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4151,
+ "totalTitles": 4165,
  "windowDays": 7
 }
