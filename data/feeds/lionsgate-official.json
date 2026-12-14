@@ -1,0 +1,55 @@
+{
+  "name": "Lionsgate Movies — Official Full Films",
+  "kind": "movie_feed",
+  "version": "1.0",
+  "description": "A small curated feed of full-length movies published by the verified Lionsgate Movies YouTube channel. Only 2010+ titles; links point to the official YouTube uploads.",
+  "movies": [
+    {
+      "addedDate": "2026-12-14",
+      "kind": "movie",
+      "name": "Kin",
+      "year": 2018,
+      "genre": "Sci-Fi / Action",
+      "language": "English",
+      "country": "United States",
+      "industry": "Hollywood",
+      "description": "Official full movie uploaded by the verified Lionsgate Movies channel. Chased by criminals and mysterious soldiers, an ex-con and his teenage brother go on the run.",
+      "cast": [
+        "Myles Truitt",
+        "Jack Reynor",
+        "Dennis Quaid",
+        "Zoë Kravitz",
+        "James Franco",
+        "Carrie Coon",
+        "Michael B. Jordan"
+      ],
+      "rating": null,
+      "providerName": "Lionsgate Movies (Official)",
+      "youtubeId": "xWGOUpmq0Xg",
+      "poster": "https://i.ytimg.com/vi/xWGOUpmq0Xg/maxresdefault.jpg"
+    },
+    {
+      "addedDate": "2026-12-14",
+      "kind": "movie",
+      "name": "The Colony",
+      "year": 2021,
+      "genre": "Sci-Fi / Thriller",
+      "language": "English",
+      "country": "Germany / Switzerland",
+      "industry": "Hollywood",
+      "description": "Official full movie uploaded by the verified Lionsgate Movies channel. A stranded astronaut returns to a devastated Earth and faces the question of humanity's future.",
+      "cast": [
+        "Nora Arnezeder",
+        "Iain Glen",
+        "Sebastian Roché",
+        "Sarah-Sofie Boussnina",
+        "Sope Dirisu",
+        "Joel Basman"
+      ],
+      "rating": null,
+      "providerName": "Lionsgate Movies (Official)",
+      "youtubeId": "10rM5HmPsrU",
+      "poster": "https://i.ytimg.com/vi/10rM5HmPsrU/maxresdefault.jpg"
+    }
+  ]
+}
