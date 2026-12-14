@@ -704,7 +704,12 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 `renderTrending`, `aRated`, `visibleLibrary`, `catSports`,
 আগের সব marker (v271–v295) অপরিবর্তিত।
 
-### O. অ্যাপ আইকন (v297, মালিক 2026-12-14 "app icon কই")
+### O. অ্যাপ আইকন (v297 + 4K v298, মালিক 2026-12-14)
+- 4K আইকন: `icons/icon.svg` vector master 3840×3840
+  (width/height=3840), manifest-এ প্রথম icon
+  sizes="3840x3840" svg; index/player favicon sizes="any"।
+  Vector বলে 4K-তেও সম্পূর্ণ শার্প; ছোট/ঝাপসা আইকনে
+  ফেরত নয়, marker `APP_ICON_4K_V298` হারালে বাগ।
 - মুভিঘরের অ্যাপ আইকন = কালো ব্যাকগ্রাউন্ডে প্রিমিয়াম সোনালি
   ডাবল-রিং + সোনালি ▶ (APK v1.0.1-এর আইকনের সাথে একই)।
 - PWA: `manifest.webmanifest`-এ root `icon-192.png`,
