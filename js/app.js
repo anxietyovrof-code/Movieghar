@@ -7041,13 +7041,25 @@ async function init() {
   bindEvents(); bindPlayer();
   try { ensureYtApi(); } catch (e) {} // v160: warm the IFrame API on page load, so the first movie can request 1080p at once instead of waiting for the API to arrive
   bindGuideFab(); loadSiteStatus(); // v155: guide button + status fetch (background; fallback shows first)
+  // Start the shared cloud catalog request immediately, but never make
+  // visitors wait for thousands of remote rows before seeing the site.
+  // The baked catalog is the fast first paint; cloud-only titles merge in
+  // as soon as the background request finishes.
+  const cloudCatalogTask = mgCloudLoadTitles();
   await loadBakedProviders();
-  await mgCloudLoadTitles();
   await loadBakedCatalog();
   await loadUploads();
   LS.set('repos', S.customRepos); // persist the owner's pre-loaded repos
   renderAll();
   restartHeroTimer();
+  cloudCatalogTask.then((count) => {
+    if (count > 0) {
+      refreshLibrary();
+      renderAll();
+    }
+  }).catch((error) => {
+    console.warn('[Movieghar] Background cloud catalog load failed.', error);
+  });
   syncMegaRepo(true); // live sync in background; failure keeps the baked catalog
   // v171: restore the tab the user was on (saved by setTab) so a refresh
   // stays on the same tab instead of Home. Unknown/stale names fall back
