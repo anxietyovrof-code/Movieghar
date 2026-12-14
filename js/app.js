@@ -115,7 +115,7 @@ async function mgCloudMigrateLocalTitles() {
   const byId = new Map();
   for (const item of candidates) {
     if (!item || !item.id || typeof item.name !== 'string' || !item.name.trim()) continue;
-    if (disabledCustomIds.has(item.provider)) continue;
+    if (item.provider && disabledProviderIds.has(item.provider)) continue;
     byId.set(String(item.id), item);
   }
   const local = Array.from(byId.values());
