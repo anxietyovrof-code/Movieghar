@@ -59,9 +59,12 @@ async function mgCloudLoadTitles() {
 async function mgCloudSaveTitles(items) {
   if (!Array.isArray(items) || !items.length) return;
   if (!(await mgRequireAdmin())) throw new Error('Admin session required');
-  const rows = items.map(item => ({ id: String(item.id), payload: item }));
-  const { error } = await mgSupabase().from('movieghar_titles').upsert(rows, { onConflict: 'id' });
-  if (error) throw error;
+  // Keep requests small enough for mobile networks and PostgREST payload limits.
+  for (let i = 0; i < items.length; i += 100) {
+    const rows = items.slice(i, i + 100).map(item => ({ id: String(item.id), payload: item }));
+    const { error } = await mgSupabase().from('movieghar_titles').upsert(rows, { onConflict: 'id' });
+    if (error) throw error;
+  }
 }
 async function mgCloudDeleteTitle(id) {
   if (!(await mgRequireAdmin())) throw new Error('Admin session required');
@@ -71,28 +74,36 @@ async function mgCloudDeleteTitle(id) {
 async function mgCloudMigrateLocalTitles() {
   if (!(await mgRequireAdmin())) throw new Error('Admin session required');
   const local = Array.isArray(S.customTitles) ? S.customTitles : [];
+  // The AI-curated public catalog is data/feed.json, not browser localStorage.
+  const response = await fetch('data/feed.json?v=' + Date.now(), { cache: 'no-store' });
+  if (!response.ok) throw new Error('Movie feed load failed: HTTP ' + response.status);
+  const feed = await response.json();
+  const feedItems = (Array.isArray(feed) ? feed : (feed.movies || feed.items || []))
+    .filter(isRealFilm)
+    .map((item, index) => feedItemToTitle(item, index, 'cinemaghar-feed'));
+  const all = dedupe([...local, ...feedItems]);
   const { data, error } = await mgSupabase().from('movieghar_titles').select('id');
   if (error) throw error;
   const known = new Set((data || []).map(row => String(row.id)));
-  const missing = local.filter(item => item && item.id && !known.has(String(item.id)));
+  const missing = all.filter(item => item && item.id && !known.has(String(item.id)));
   if (missing.length) await mgCloudSaveTitles(missing);
   await mgCloudLoadTitles();
   refreshLibrary(); renderAll(); renderAdminTitles();
-  return { added: missing.length, total: local.length };
+  return { added: missing.length, total: all.length, feed: feedItems.length };
 }
 function mgEnsureCloudTools() {
   const panel = $('#adminPanel');
   if (!panel || $('#mgCloudCatalogTools')) return;
   const box = h('div', { id: 'mgCloudCatalogTools', class: 'admin-section' });
   const title = h('h3', { text: '☁️ Supabase কনটেন্ট সিঙ্ক' });
-  const note = h('p', { class: 'hint', text: 'এই ডিভাইসের পুরোনো অ্যাডমিন মুভিগুলো একবার Supabase-এ কপি করুন। আগে থেকে থাকা Cloud কনটেন্ট overwrite হবে না।' });
+  const note = h('p', { class: 'hint', text: 'AI-সংগৃহীত data/feed.json ক্যাটালগ ও এই ডিভাইসের অ্যাডমিন মুভি Supabase-এ কপি করুন। আগে থেকে থাকা Cloud কনটেন্ট overwrite হবে না।' });
   const btn = h('button', { class: 'btn', type: 'button', text: 'পুরোনো মুভি Supabase-এ কপি করুন' });
   const status = h('p', { class: 'hint', id: 'mgCloudCatalogStatus', text: '' });
   btn.addEventListener('click', async () => {
     btn.disabled = true; status.textContent = 'সিঙ্ক হচ্ছে…';
     try {
       const result = await mgCloudMigrateLocalTitles();
-      status.textContent = 'সফল: ' + result.added + 'টি নতুন মুভি Cloud-এ কপি হয়েছে। মোট স্থানীয় মুভি: ' + result.total;
+      status.textContent = 'সফল: ' + result.added + 'টি নতুন মুভি Cloud-এ কপি হয়েছে। মোট ক্যাটালগ: ' + result.total + ' (AI feed: ' + result.feed + ');
     } catch (error) { status.textContent = 'সিঙ্ক হয়নি: ' + (error.message || error); }
     finally { btn.disabled = false; }
   });
