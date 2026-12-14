@@ -335,6 +335,37 @@ function isAllowedImageUrl(u) {
 }
 const DEMO_RE = /\b(sample|trailer|demo|teaser)\b|test\s*clip/i; /* v242: \b so 'Demonte Colony 2' is not hidden as 'demo' */
 function isRealFilm(item) { return item && item.name && !DEMO_RE.test(item.name); }
+
+/* Custom repository safety gate (2026-12-14):
+   manifests are data only; feed entries must prove year, resolution,
+   reuse license and an approved direct-video host before entering catalog. */
+const REPO_IMPORT_LIMIT = 10; // first test batch; expand only after playback is confirmed
+const REPO_LICENSE_HOSTS = ['creativecommons.org', 'archive.org', 'www.blender.org',
+  'blender.org', 'commons.wikimedia.org', 'wikimedia.org', 'nasa.gov',
+  'loc.gov', 'archives.gov', 'esa.int', 'eso.org'];
+function repoLicenseEvidence(item) {
+  const license = String(item.sourceLicense || item.license || '').toLowerCase().replace(/[_ ]+/g, '-');
+  const allowed = /^(cc0|cc-by(?:-sa)?(?:-\d+(?:\.\d+)?)?|public-domain|public domain)$/i.test(license);
+  if (!allowed || !item.licenseUrl) return false;
+  try {
+    const u = new URL(item.licenseUrl);
+    const host = u.hostname.toLowerCase();
+    return u.protocol === 'https:' && REPO_LICENSE_HOSTS.some(h => host === h || host.endsWith('.' + h));
+  } catch (_) { return false; }
+}
+function repoResolutionHeight(item) {
+  const n = Number(item.height || item.videoHeight || 0);
+  if (Number.isFinite(n) && n > 0) return n;
+  const q = String(item.resolution || item.quality || '').match(/(\d{3,4})\s*p?/i);
+  return q ? Number(q[1]) : 0;
+}
+function isApprovedRepoFeedItem(item) {
+  if (!isRealFilm(item) || !item.videoUrl || !isAllowedVideoUrl(item.videoUrl)) return false;
+  const year = Number(item.year);
+  if (!Number.isInteger(year) || year < 2010 || year > new Date().getFullYear()) return false;
+  if (repoResolutionHeight(item) < 720) return false;
+  return repoLicenseEvidence(item);
+}
 function dedupe(items) {
   const seen = new Set(); const out = [];
   for (const it of items) {
@@ -5649,11 +5680,19 @@ async function loadProviderFeed(provider) {
   if (!feedUrl || !/^https?:\/\//i.test(feedUrl)) return;
   try {
     const feed = await fetchJSON(feedUrl, 10000);
-    const items = (feed.movies || feed.items || []).filter(isRealFilm).map((m, i) => feedItemToTitle(m, i, provider.id));
-    if (!items.length) return;
+    const raw = Array.isArray(feed) ? feed : (feed.movies || feed.items || []);
+    const eligible = raw.filter(isApprovedRepoFeedItem);
+    const selected = eligible.slice(0, REPO_IMPORT_LIMIT);
+    const items = selected.map((m, i) => feedItemToTitle(m, i, provider.id));
+    if (!items.length) {
+      logSync('repo feed held: ' + provider.name + ' — no entries passed year/license/720p/host checks', 'warn');
+      return;
+    }
     S.catalog = dedupe([...S.catalog, ...items]);
     refreshLibrary();
-    logSync('feed loaded: ' + provider.name + ' — ' + items.length + ' films', 'ok');
+    logSync('repo feed checked: ' + provider.name + ' — imported ' + items.length +
+      ' (eligible ' + eligible.length + ', rejected ' + (raw.length - eligible.length) +
+      ', test cap ' + REPO_IMPORT_LIMIT + ')', 'ok');
   } catch (e) { logSync('feed failed: ' + provider.name + ' (' + e.message + ')', 'warn'); }
 }
 async function loadCustomRepos() {
