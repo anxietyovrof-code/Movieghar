@@ -1,10 +1,10 @@
 {
- "checkedAt": "2026-12-14T08:37:10+06:00",
+ "checkedAt": "2026-12-14T08:44:55+06:00",
  "liveChannels": 100,
  "recentFixes": [
+  "এআইকে A-to-Z সব শেখানো হয়েছে — মাস্টার গাইড v296",
   "সব মুভি/সিরিজে সঠিক IMDb রেটিং ব্যাজ + Mukka Chowk ও ৫টা নতুন মুভি (v295)",
-  "মরা Live ID ফিক্স: News24, CBS News 24/7, Neo News (v295)",
-  "ভিডিও দ্রুত স্টার্ট: 720p ফ্লোরে শুরু, মসৃণ চললে 1080p (v293)"
+  "মরা Live ID ফিক্স: News24, CBS News 24/7, Neo News (v295)"
  ],
  "titles": {
   "total": 4157,
@@ -12,5 +12,5 @@
   "series": 414,
   "natoks": 1904
  },
- "version": "v295"
+ "version": "v296"
 }

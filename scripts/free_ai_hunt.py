@@ -7267,6 +7267,7 @@ FRESH_FEED_WARN_DAYS = 2    # no new title in 2 days = hunt drying up
 # movies (CC-BY), NASA Image Library (public domain). Geo-blocked /
 # embed-closed services (Tubi/Pluto/Plex/MX) and unauthorized
 # Vimeo/Dailymotion uploads are never sources. Guide v288.
+AZ_MASTER_V296 = True  # v296: A-to-Z master guide, owner 2026-12-14
 LEGAL_FREE_SOURCES = ("upload.wikimedia.org", "images-assets.nasa.gov",
                       "download.blender.org")
 FRESH_CODE_MARKERS = {
@@ -7279,7 +7280,9 @@ FRESH_CODE_MARKERS = {
                   "boostSafeSource", "isPakistaniDrama", "cc_load_policy",
                   "ytEnableSubtitles", "ytSubAutoFrame", "mgSubCurrentId", "mg-sub-safe", "line:84%",  # v287 any-language Bengali sub auto
                   "translationLanguage", "loadModule", "upload.wikimedia.org",  # v288 legal free sources
-                  "imdb-rating-badge", "IMDb \u2605"),  # v289 poster IMDb badge, verified rating only
+                  "imdb-rating-badge", "IMDb \u2605",
+                  "ytFastStartQuality", "interleaveHome", "renderTrending",
+                  "aRated", "visibleLibrary", "catSports"),  # v296 A-to-Z; v289 poster IMDb badge
     "css/app.css": ("mgShimmer", "mg-sub-safe", "::cue", "imdb-rating-badge"),  # v289
     "player.html": ("og:title", "canonical", "মুভিঘর"),
     "robots.txt": ("Sitemap:",),
@@ -7290,7 +7293,8 @@ FRESH_CODE_MARKERS = {
                                 "GOOD_MOVIE_HUNT_PROVIDERS", "run_rating_fill",
                                 "RATING_FILL_MAX_FILLS",
                                 "RATING_BULK_V295",
-                                "cinemeta-live.strem.io")  # v295 bulk ratings
+                                "cinemeta-live.strem.io", "AZ_MASTER_V296",
+                                "FEED-SIZE"),  # v296 A-to-Z master
 }
 
 def _age_hours(iso, now):
