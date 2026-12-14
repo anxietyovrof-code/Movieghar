@@ -2177,10 +2177,19 @@ def _validate_feed_candidate(feed, baseline):
                 raise FeedGuardError(f"script-like {field} refused")
         poster = entry.get("poster")
         if poster and not _url_allowed(poster) and poster not in _baseline_posters:
-            # v313: a NEW/changed poster from a non-allowlisted host is
-            # refused; a legacy poster already in the baseline feed must
-            # not abort the whole write (run #65 cast-fill failure).
-            raise FeedGuardError("poster host not allowlisted — refused")
+            # v313/v325 PROBLEM_FIX_V325: a non-allowlisted poster must
+            # never be published, but ONE bad poster (e.g. merged in by
+            # a concurrent writer, then hit by rating-fill) must not
+            # abort the whole hourly write. Replace it with the
+            # YouTube thumbnail, or drop the poster field.
+            if yid and _YT_ID_RE.match(str(yid)):
+                entry["poster"] = ("https://i.ytimg.com/vi/"
+                                   f"{yid}/hqdefault.jpg")
+            else:
+                entry.pop("poster", None)
+            log(f"  [guard] poster host not allowlisted for "
+                f"{entry.get('name')!r} — poster replaced/dropped, "
+                "write continues")
         year = entry.get("year")
         if year not in (None, "") and not (
                 isinstance(year, int) and 1900 <= year <= 2100):
@@ -7355,12 +7364,12 @@ FRESH_CODE_MARKERS = {
                   "mgKids", "mgDataSaver", "mgErrorLog", "mgVitals",
                   "ROADMAP_REMAINING_V312", "mg312Box", "mgFavChannels",
                   "mgEncExport", "mgTrendCountry",
-                  "ROADMAP_MISSING_V313", "mg313Box", "mgSkipRecap", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "resolveDownloadRenditions", "isDownloadableItem",
+                  "ROADMAP_MISSING_V313", "mg313Box", "mgSkipRecap", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "PROBLEM_FIX_V325", "resolveDownloadRenditions", "isDownloadableItem",
                   "__mg2faGate", "mgRecentChannels", "mgEncSyncCopy", "SUPABASE_URL", "ALL_LEGAL_SOURCES_V315", "cdn.eso.org"),  # v296 A-to-Z; v289 poster IMDb badge
     "css/app.css": ("LIVE_TV_ONLY_V324", "PERF_DEEP_V323", "PERF_NO_HANG_V322", "DOWNLOAD_QUALITY_V321", "dl-badge", "dl-main", "TRENDING_LAYOUT_V318", "mgTrendCountry", "mgShimmer", "mg-sub-safe", "::cue", "imdb-rating-badge", "mg-roadmap", "mg-kids", "mg-fav-star", "ROADMAP_MISSING_V313", "mg313-toast"),  # v289
     "player.html": ("og:title", "canonical", "মুভিঘর", "rel=\"icon\"", "icons/icon.svg"),
     "robots.txt": ("Sitemap:",),
-    "docs/FREE_AI_GUIDE.md": ("AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324"),
+    "docs/FREE_AI_GUIDE.md": ("AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "PROBLEM_FIX_V325"),
     "scripts/free_ai_hunt.py": ("GOOD_MOVIE_MIN_RATING",
                                 "_good_movie_block",  # v284 good-movie gate
                                 "BUG_FIX_LOOP_MAX",

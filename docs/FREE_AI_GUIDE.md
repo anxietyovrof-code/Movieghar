@@ -1057,3 +1057,17 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - Live TV-তে সার্চ করলে শুধু চ্যানেল ফিল্টার হবে, মুভি আসবে না।
 - MutationObserver/home-section কোড Live TV/18+-এ মুভি সেকশন
   আবার দেখিয়ে দিতে পারবে না।
+
+## AE. সমস্যা সমাধান v325 (মালিক 2026-12-15)
+- Marker `PROBLEM_FIX_V325` হারালে প্রতি ঘণ্টার bug-scan-এ বাগ।
+- টাইটেল সংখ্যা সব জায়গায় এক উৎস থেকে: আসল লোড হওয়া catalog
+  (`mgCatalogCounts`) — পুরনো status.json-এর সংখ্যা বা adult/custom
+  সহ library সংখ্যা দেখানো যাবে না।
+- IMDb ব্যাজ পোস্টার/hero-তে শুধু rating >= 6.5 হলে; কম রেটিংয়ের
+  ব্যাজ নয়, কিন্তু detail-এ সত্য রেটিং থাকবে — কখনো লুকানো/বদলানো নয়।
+- হোমের সারিতে একই টাইটেল বারবার নয়: Trending-এর পর Recently/
+  Downloadable/Hidden Gems/For You একই seen-set ভাগ করবে।
+  Hidden Gems শুধু 2010-2022।
+- একটা খারাপ poster host পুরো feed write/hourly run আটকাবে না:
+  poster বদলে YouTube thumbnail বা বাদ, write চলবে; খারাপ URL
+  কখনো publish নয়।

@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v324'; /* LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v325'; /* PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -657,10 +657,15 @@ async function syncMegaRepo(live) {
   }
   renderSyncPill();
 }
+function mgCatalogCounts() { /* PROBLEM_FIX_V325: ONE count source everywhere — the actually-loaded catalog, never stale status.json / library incl. adult+custom */
+  const c = (S.catalog && S.catalog.length) ? S.catalog : (S.library || []).filter(x => !x.adult);
+  const n = k => c.filter(x => x.kind === k).length;
+  return { total: c.length, movies: n('movie'), series: n('series'), natoks: n('natok') };
+}
 function renderSyncPill() {
   const pill = $('#syncPill'); if (!pill) return;
-  if (S.syncState === 'live' || (S.catalog && S.catalog.length)) { pill.textContent = '● ' + t('liveSync') + ' · ' + S.library.length + ' ' + t('allTitles').toLowerCase(); pill.className = 'sync-pill ok'; }
-  else { pill.textContent = '● ' + t('savedCatalog') + ' · ' + S.library.length + ' ' + t('allTitles').toLowerCase(); pill.className = 'sync-pill warn'; }
+  if (S.syncState === 'live' || (S.catalog && S.catalog.length)) { pill.textContent = '● ' + t('liveSync') + ' · ' + mgCatalogCounts().total + ' ' + t('allTitles').toLowerCase(); pill.className = 'sync-pill ok'; }
+  else { pill.textContent = '● ' + t('savedCatalog') + ' · ' + mgCatalogCounts().total + ' ' + t('allTitles').toLowerCase(); pill.className = 'sync-pill warn'; }
 }
 /* v52: providers are capped at 30 rendered cards + a search box — the old
    code rendered every provider (554 after the repo lists) with no cap. */
@@ -1329,8 +1334,8 @@ function cardEl(item, opts) {
   const kindLabel = item.kind === 'series' ? t('series') : item.kind === 'natok' ? t('natok') : item.kind === 'other' ? t('other') : t('movies');
   if (!item.adult && item.year) poster.append(h('span', { class: 'card-badge', text: String(item.year) }));
   if (item.adult) poster.append(h('span', { class: 'adult-badge', text: '18+' }));
-  if (item.rating) poster.append(h('span', { class: 'card-rating imdb-rating-badge', title: 'IMDb rating', 'aria-label': 'IMDb rating ' + item.rating.toFixed(1), text: 'IMDb ★ ' + item.rating.toFixed(1) })); /* v291: poster IMDb badge — rating only when verified/stamped, never guessed */
-  if (item.aRated) poster.append(h('span', { class: 'arated-badge' + (item.rating ? ' arated-below' : ''), text: 'A rated' }));
+  if (item.rating && item.rating >= 6.5) poster.append(h('span', { class: 'card-rating imdb-rating-badge' /* PROBLEM_FIX_V325: no low-rating badge on poster (detail still shows true rating) */, title: 'IMDb rating', 'aria-label': 'IMDb rating ' + item.rating.toFixed(1), text: 'IMDb ★ ' + item.rating.toFixed(1) })); /* v291: poster IMDb badge — rating only when verified/stamped, never guessed */
+  if (item.aRated) poster.append(h('span', { class: 'arated-badge' + ((item.rating && item.rating >= 6.5) ? ' arated-below' : ''), text: 'A rated' }));
   if (!item.adult && isDownloadableItem(item)) poster.append(h('span', { class: 'dl-badge', text: '⬇ Download' })); /* DOWNLOAD_QUALITY_V321: clear downloadable badge */
   if (!item.adult) {
     const stripText = [labelEn(item.language || ''), kindLabel].filter(Boolean).join(' · ');
@@ -1450,6 +1455,7 @@ function renderTrending() {
   let items = lib.filter(it => it.kind === 'movie' && Number(it.year) >= 2010 && (it.addedDate === todayStr || it.addedDate === yestStr)) /* v319: Trending = newly added AND modern (no 1928/1954 classics) */
     .sort((a, b) => (b.addedDate || '').localeCompare(a.addedDate || '') || (idx.get(b) - idx.get(a)));
   if (!items.length) items = lib.filter(it => it.kind === 'movie' && Number(it.year) >= 2010 && it.addedDate).sort((a, b) => (b.addedDate || '').localeCompare(a.addedDate || '') || (idx.get(b) - idx.get(a))).slice(0, 20);
+  S._homeSeen = new Set(items.slice(0, 12).map(it => it.id)); /* PROBLEM_FIX_V325: home rows never repeat a title */
   for (const it of items.slice(0, 12)) row.append(cardEl(it)); /* PERF_NO_HANG_V322 */
 }
 /* v110 (2026-12-07, user): Collections — themed text-led rows derived from
@@ -1589,7 +1595,7 @@ function renderHero() {
   img.style.visibility = '';
   setPosterSrc(img, posterFor(it) || '', () => { img.style.visibility = 'hidden'; });
   img.alt = it.name;
-  $('#heroKicker').textContent = (it.providerName || '') + (it.rating ? ' · IMDb ★ ' + it.rating.toFixed(1) : '');
+  $('#heroKicker').textContent = (it.providerName || '') + ((it.rating && it.rating >= 6.5) ? ' · IMDb ★ ' + it.rating.toFixed(1) : '');
   $('#heroTitle').textContent = it.name;
   $('#heroMeta').textContent = [it.year || '', it.genre || '', labelEn(it.language || ''), it.kind === 'series' ? t('series') : it.kind === 'natok' ? t('natok') : t('movies')].filter(Boolean).join(' · ');
   $('#heroDesc').textContent = it.description || '';
@@ -3586,21 +3592,22 @@ function renderDiscovery(){
        same day newer release year first, then latest feed entry first, so
        old-year titles added earlier that day never bury fresh titles.
        Titles without addedDate are excluded (not recently added). */
+    const _seen=new Set(S._homeSeen||[]); const _fresh=arr=>{const out=[];for(const it of arr){if(_seen.has(it.id))continue;_seen.add(it.id);out.push(it);if(out.length>=24)break;}return out;}; /* PROBLEM_FIX_V325 */
     const byDate=lib.map((it,i)=>({it,i})).filter(x=>x.it.addedDate&&Number(x.it.year)>=2010).sort((a,b)=>String(b.it.addedDate).localeCompare(String(a.it.addedDate))||(b.i-a.i)).map(x=>x.it); /* v319: Recently Added modern only */
-    mgRow('recentSec','recentRow',byDate.slice(0,24));
-    mgRow('downloadSec','downloadRow',lib.filter(isDownloadableItem).sort((a,b)=>String(b.addedDate||'').localeCompare(String(a.addedDate||''))||(b.year||0)-(a.year||0)).slice(0,24)); /* DOWNLOAD_QUALITY_V321 */
+    mgRow('recentSec','recentRow',_fresh(byDate));
+    mgRow('downloadSec','downloadRow',_fresh(lib.filter(isDownloadableItem).sort((a,b)=>String(b.addedDate||'').localeCompare(String(a.addedDate||''))||(b.year||0)-(a.year||0)))); /* DOWNLOAD_QUALITY_V321 */
     /* Hidden gems: older, less-recent titles, deterministic daily rotation */
     const day=Math.floor(Date.now()/86400000);
-    const older=lib.filter(it=>it.year&&it.year<=2022);
-    const gems=[];for(let i=0;i<older.length&&gems.length<24;i++){gems.push(older[(day*37+i*101)%older.length]);}
-    mgRow('gemsSec','gemsRow',[...new Set(gems)]);
+    const older=lib.filter(it=>it.year&&it.year>=2010&&it.year<=2022); /* PROBLEM_FIX_V325: no pre-2010 gems on Home */
+    const gems=[];for(let i=0;i<older.length&&gems.length<48;i++){gems.push(older[(day*37+i*101)%older.length]);}
+    mgRow('gemsSec','gemsRow',_fresh([...new Set(gems)]));
     const hist=LS.get('history',[]);const byId=new Map(lib.map(x=>[x.id,x]));const byKey=new Map(lib.map(x=>[stableKey(x),x]));
     const viewed=hist.map(id=>byId.get(id)||byKey.get(id)).filter(Boolean);
     mgRow('viewedSec','viewedRow',viewed.slice(0,24));
     if(viewed.length){
       const genres=new Set(viewed.map(x=>x.genre).filter(Boolean));
       const seen=new Set(viewed.map(x=>x.id));
-      mgRow('forYouSec','forYouRow',lib.filter(x=>genres.has(x.genre)&&!seen.has(x.id)).slice(0,24));
+      mgRow('forYouSec','forYouRow',_fresh(lib.filter(x=>genres.has(x.genre)&&!seen.has(x.id)))); /* PROBLEM_FIX_V325 */
     }
   }catch(e){}
   syncSectionVisibility(); /* v277 */
@@ -7194,7 +7201,11 @@ async function loadSiteStatus() {
   renderSiteStatus();
 }
 function renderSiteStatus() {
-  const st = siteStatus || statusFallback();
+  const st = Object.assign({}, siteStatus || statusFallback());
+  const _c = mgCatalogCounts(); /* PROBLEM_FIX_V325: counts/version/channels always from loaded data, checkedAt/fixes from status.json */
+  if (_c.total > 0) st.titles = _c;
+  st.version = APP_VERSION;
+  if (typeof LIVE_CHANNELS !== 'undefined' && LIVE_CHANNELS.length) st.liveChannels = LIVE_CHANNELS.length;
   const strip = $('#statusStrip');
   if (strip) strip.textContent = st.version + ' \u00b7 ' + st.titles.total + ' ' + t('statusTitles') + ' \u00b7 ' + st.liveChannels + ' ' + t('statusChannels') + ' \u00b7 ' + t('statusChecked') + ': ' + fmtCheckedAt(st.checkedAt);
   const sec = $('#statusStripSec'); if (sec) sec.hidden = !(st.titles.total > 0); // stay hidden until real counts exist
