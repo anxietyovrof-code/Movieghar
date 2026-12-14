@@ -87,13 +87,33 @@ async function mgCloudMigrateLocalTitles() {
   // feed-backed extensions; metadata-only/search-only adapters are not
   // treated as playable movie sources.
   await loadCustomRepos();
+  // Re-read the repository feed directly: the background live-repo refresh
+  // may replace the in-memory catalog with a smaller snapshot.
+  let bakedItems = [];
+  try {
+    const feed = await fetchJSON('data/feed.json?cloud-sync=' + Date.now(), 20000);
+    const raw = Array.isArray(feed) ? feed : (feed.movies || feed.items || []);
+    bakedItems = raw.filter(isRealFilm).map((m, i) => feedItemToTitle(m, i, 'cinemaghar-feed'));
+  } catch (error) {
+    console.warn('[Movieghar] Could not refresh baked feed for cloud migration.', error);
+  }
+  // Make sure every enabled feed-backed custom extension has completed its
+  // fetch before taking the catalog snapshot.
+  for (const provider of S.providers) {
+    if (provider.source === 'custom' && provider.enabled && provider.manifest?.adapter?.feedUrl) {
+      await loadProviderFeed(provider);
+    }
+  }
+  const disabledCustomIds = new Set(S.providers.filter(p => p.source === 'custom' && !p.enabled).map(p => p.id));
   const candidates = [
+    ...bakedItems,
     ...(Array.isArray(S.catalog) ? S.catalog : []),
     ...(Array.isArray(S.customTitles) ? S.customTitles : [])
   ];
   const byId = new Map();
   for (const item of candidates) {
     if (!item || !item.id || typeof item.name !== 'string' || !item.name.trim()) continue;
+    if (disabledCustomIds.has(item.provider)) continue;
     byId.set(String(item.id), item);
   }
   const local = Array.from(byId.values());
