@@ -108,7 +108,10 @@ strictly verifies each candidate, and appends new full movies (--kind movie,
 default), full natoks (--kind natok), or full series episodes
 (--kind series) to data/feed.json. No Muse tokens are used.
 
-- Official channels only. Never aggregators / re-uploads.
+- Movies: official channels OR third-party uploads with explicit
+  YouTube Creative Commons Attribution reuse metadata. Uploader size or
+  popularity never proves permission. Unlicensed re-uploads, piracy and
+  unauthorized streams remain rejected.
 - Movies: full GOOD movies only, 720p+ (1080p preferred), verifiable
   IMDb rating >= 6.5 (below = reject, v284), year >= 2010 (original film year, not
   upload date).
@@ -2508,12 +2511,14 @@ def verify_and_build(vid, title, ch, meta, existing_ids, existing_titles,
     if gemini_on:
         judge = gemini_judge(api_key, title, ch["label"], desc)
     if search_tier == "B":
-        # Search-found unknown channel: the AI judge must ALSO
-        # confirm this is the official studio/distributor channel.
-        # No judge (no key / provider down) = reject, never guess.
+        # Unknown high-reach channel: AI must confirm official status.
         if not judge or not judge.get("official_uploader"):
             return None, ("unknown search channel not confirmed "
                           "official by AI judge")
+    elif search_tier == "C":
+        # Explicit CC license is required for third-party uploads;
+        # all full-film, quality, year, embed and availability gates
+        # below remain mandatory.
     year, year_src = None, None
     wiki_lang = None
     genre = ""
@@ -6155,16 +6160,27 @@ def _search_name_exact(canon, trusted):
     return False
 
 
+def _search_open_license(meta):
+    """Recognized explicit YouTube CC reuse declaration; never infer rights."""
+    value = str(meta.get("license") or "").strip().casefold()
+    return value in {
+        "creative commons attribution license (reuse allowed)",
+        "creative commons attribution", "cc by 3.0", "cc by 4.0",
+    }
+
+
 def _search_official_tier(meta, trusted_names, known_ids):
-    """(tier, reason): 'A' known official, 'B' unknown-but-plausible
-    (extra gates apply in the caller), or (None, reason) reject."""
+    """A=known official, B=large unknown needing AI confirmation,
+    C=explicitly CC-licensed third-party upload."""
     canon = meta.get("channel") or meta.get("uploader") or ""
     if not canon:
         return None, "no channel name in metadata"
+    if _search_open_license(meta):
+        return "C", f"explicit YouTube Creative Commons license ({canon})"
     low = _fold_title(canon)
     for marker in SEARCH_FAN_MARKERS:
         if marker in low:
-            return None, f"fan/re-upload channel name ({canon!r})"
+            return None, f"unverified fan/re-upload channel ({canon!r})"
     followers = meta.get("channel_follower_count")
     if not isinstance(followers, int) or isinstance(followers, bool):
         followers = None
@@ -6234,8 +6250,10 @@ def _search_name_priority(channel, trusted_names):
     fetch), 0 = trusted/family name (check first), 1 = unknown
     (check after, full tier gate still applies on metadata)."""
     low = _fold_title(channel or "")
+    # Let metadata verification inspect non-official-looking channels:
+    # a declared CC license may authorize redistribution.
     if any(marker in low for marker in SEARCH_FAN_MARKERS):
-        return None
+        return 2
     if any(_search_name_exact(channel, t) for t in trusted_names):
         return 0
     tok = _first_token(channel)
@@ -6438,6 +6456,10 @@ def run_search_phase(feed, existing_ids, existing_titles, api_key,
                 log(f"  - skip {title[:70]} — {why}")
                 continue
             canon = meta.get("channel") or meta.get("uploader") or ""
+            if tier == "C" and kind != "movie":
+                skipped += 1
+                log(f"  - skip {title[:70]} — CC uploader tier is movie-only")
+                continue
             if tier == "B" and kind in ("natok", "series"):
                 toks = set(re.findall(r"[a-z]+", _fold_title(canon)))
                 if not toks.intersection(SEARCH_INSTITUTION_TOKENS):
