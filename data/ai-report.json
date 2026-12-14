@@ -6,13 +6,13 @@
  },
  "addedLast7DaysTotal": 3287,
  "bugScan": {
-  "checkedAt": "2026-12-14T20:29:35.951446+00:00",
+  "checkedAt": "2026-12-14T21:28:13.262744+00:00",
   "entries": 4234,
   "counts": {
    "missing poster": 0,
    "missing year": 68,
    "missing genre": 71,
-   "missing cast": 590,
+   "missing cast": 589,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
@@ -38,7 +38,7 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 429,
-    "episodes": 20738,
+    "episodes": 20749,
     "singleEpisodeSeries": 34,
     "gappedSeries": 77,
     "reminderQueue": [
@@ -449,34 +449,6 @@
       ]
      },
      {
-      "name": "Ek Haseen Intiqam",
-      "providerName": "Urdu 1 Official (Official)",
-      "episodes": 106,
-      "maxEpisode": 121,
-      "missingCount": 15,
-      "missingSample": [
-       21,
-       33,
-       37,
-       38,
-       52,
-       56,
-       59,
-       83,
-       89,
-       100,
-       102,
-       107
-      ],
-      "lastAdded": "2026-12-15",
-      "reasons": [
-       "15 missing episode(s)",
-       "totalEpisodes>present",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
       "name": "Agun Poka (আগুন পোকা)",
       "providerName": "SATV Natok (Official)",
       "episodes": 33,
@@ -529,11 +501,38 @@
        "totalEpisodes>present",
        "recently active (running?)"
       ]
+     },
+     {
+      "name": "Chup Katha (চুপ কথা)",
+      "providerName": "SATV Natok (Official)",
+      "episodes": 23,
+      "maxEpisode": 57,
+      "missingCount": 34,
+      "missingSample": [
+       2,
+       3,
+       4,
+       10,
+       14,
+       18,
+       23,
+       24,
+       25,
+       28,
+       29,
+       30
+      ],
+      "lastAdded": "2026-12-07",
+      "reasons": [
+       "34 missing episode(s)",
+       "totalEpisodes>present",
+       "recently active (running?)"
+      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 20738,
+   "totalEpisodes": 20749,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -554,7 +553,7 @@
     "appVersion": "v325",
     "manifestVersion": "v325",
     "sitemapLastmod": "2026-12-15",
-    "backupAgeHours": 5.0,
+    "backupAgeHours": 6.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-15",
     "daysSinceNewest": 0,
@@ -592,7 +591,7 @@
   "series": 429
  },
  "complaints": {
-  "checkedAt": "2026-12-14T20:29:27.551562+00:00",
+  "checkedAt": "2026-12-14T21:28:01.954833+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -668,7 +667,7 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 5.0,
+   "ageHours": 6.0,
    "entries": 4221,
    "present": true
   },
@@ -677,13 +676,13 @@
   "feedEntries": 4234,
   "hosts": [
    {
-    "feedEntries": 4233,
+    "feedEntries": 4234,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4233,
+    "feedEntries": 4234,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -773,7 +772,7 @@
  ],
  "mergeProposalsDate": "2026-12-15",
  "moviesTotal": 1868,
- "moviesWithCast": 1278,
+ "moviesWithCast": 1279,
  "moviesWithGenre": 1798,
  "newestTitles": [
   {
