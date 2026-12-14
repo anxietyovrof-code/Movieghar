@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v313';
+const APP_VERSION = 'v314';
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -1598,7 +1598,7 @@ const LIVE_CHANNELS = [
   // 15:45 sweep) and the channel is not live right now — dead fixed ID
   // REMOVED; liveChannel embed stays and follows the next live.
   { name: 'Jamuna TV', nameBn: 'যমুনা টিভি', cat: 'bd', liveChannel: 'UCN6sm8iHiPd0cnoUardDAnw' },
-  { name: 'Somoy TV', nameBn: 'সময় টিভি', cat: 'bd', youtubeId: 'bqRBvWSkWsA', liveChannel: 'UCxHoBXkY88Tb8z1Ssj6CWsQ' },
+  { name: 'Somoy TV', nameBn: 'সময় টিভি', cat: 'bd', youtubeId: 'c4C7SsB_15g', liveChannel: 'UCxHoBXkY88Tb8z1Ssj6CWsQ' },
   // v107: ID refreshed 2026-12-07 13:00 sweep — old 61AzOPSbhJg ended
   // 2026-12-07T03:09:09Z; new _6Xi56ZKYks verified: oEmbed author
   // "Ekattor TV", isLive:true, play OK, started 2026-12-07T06:50:53Z,
@@ -1615,7 +1615,7 @@ const LIVE_CHANNELS = [
   // 2026-12-06T02:08Z (UNPLAYABLE); new BzclvFDuLww verified: oEmbed
   // author "DBC NEWS", isLive:true, play OK, started 2026-12-06T03:11:55Z,
   // max 1080p, embedding allowed.
-  { name: 'DBC News', nameBn: 'ডিবিসি নিউজ', cat: 'bd', youtubeId: 'YNHSLCZCrJc', liveChannel: 'UCUvXoiDEKI8VZJrr58g4VAw' },
+  { name: 'DBC News', nameBn: 'ডিবিসি নিউজ', cat: 'bd', liveChannel: 'UCUvXoiDEKI8VZJrr58g4VAw' },
   // v151: ID refreshed 2026-12-08 08:45 sweep — old 5r1dyMd9XFE ended
   // 2026-12-07T08:17:31Z (watch page: UNPLAYABLE, isLiveNow false);
   // new n6IyJ5RNt9I verified strict: oEmbed author "ATN News",
