@@ -29,8 +29,7 @@
 #    never guess.
 # 3) নিয়ম / RULES: শুধু অফিসিয়াল আপলোডার; 720p+ (1080p পছন্দ); ভালো মুভি ছাড়া যোগ নয় — যাচাইযোগ্য
 #    IMDb রেটিং 6.5-এর নিচে হলে মুভি বাতিল (v284); embeddable + oEmbed
-#    200; মুভি 2010+ (Warner Bros. 2007-2008 ব্যতিক্রম, স্টুডিও যাচাই
-#    হলেই); নাটক 2020+; 85% রানটাইম গার্ড (শুধু গান কাটা হলে চলবে,
+#    200; মুভি 2010+ (কোনো ব্যতিক্রম নয়); নাটক 2020+; 85% রানটাইম গার্ড (শুধু গান কাটা হলে চলবে,
 #    সিন কাটা হলে নয়); A-rated হলে aRated:true (Home-এ ব্যাজসহ);
 #    YouTube ID + টাইটেল দিয়ে ডিডুপ; addedDate স্ট্যাম্প; সেরা বিদ্যমান
 #    পোস্টার; cast-এ শুধু নায়কের নাম; সঠিক genre (অনুমান নয়, না জানলে
@@ -39,8 +38,7 @@
 #    / Official uploader only; 720p+ (1080p preferred); GOOD MOVIES ONLY —
 #    a verifiable IMDb rating below 6.5 rejects the movie (v284);
 #    embeddable + oEmbed 200; movies
-#    2010+ (Warner Bros. 2007-2008 exception only when the studio
-#    verifies); natoks 2020+; 85% runtime guard (songs-only cut OK,
+#    2010+ (no exceptions); natoks 2020+; 85% runtime guard (songs-only cut OK,
 #    scene cuts fail); A-rated -> aRated:true on Home; dedupe by
 #    YouTube ID + title; addedDate stamp; best existing poster; hero
 #    name only in cast; correct genre, never guessed (blank if
@@ -1729,8 +1727,8 @@ def _mentions(extract, words):
 
 def wiki_lookup(title):
     """Return (year, language, extract) via Wikipedia, or (None, None, "").
-    The extract lets the caller verify the Warner Bros. 2007-2008
-    exception from the article text instead of guessing the studio.
+    Used only when the film year is missing; years before 2010 are
+    rejected by the caller without exceptions.
 
     Tries the cleaned title, then its first two words. YouTube titles carry
     actor names and junk, so the short forms are what actually match the
@@ -1797,7 +1795,7 @@ def wiki_lookup(title):
 # deterministic gates + Wikipedia/release_year continue exactly as
 # before, and unverifiable titles are skipped, never guessed. Backup
 # output passes the identical _normalize_gemini_judge type validation
-# and every downstream gate (year / Warner / 85% / genre-vocab /
+# and every downstream gate (year / 85% / genre-vocab /
 # dedupe); a malformed reply counts as a failure, never written. Each
 # backup provider has its own circuit breaker (401/403/429 disables it
 # for the run; 3 transient failures do the same). Keys are read from
@@ -1946,7 +1944,7 @@ def _judge_prompt(title, channel_label, description):
         '"War"/"Western"/"Crime" or "", "clean_title": "film name" or "", '
         '"dubbed_language": "hindi"/"bengali"/"urdu"/null, '
         '"a_rated": true/false, "is_telefilm": true/false, '
-        '"runtime_minutes": int or null, "warner_bros": true/false, '
+        '"runtime_minutes": int or null, '
         '"songs_only_cut": true/false, "official_uploader": true/false}. '
         "full_movie is true ONLY if this is one complete feature film "
         "(not a trailer, clip, song, scene, compilation or serial episode). "
@@ -1954,8 +1952,7 @@ def _judge_prompt(title, channel_label, description):
         "NOT the upload year. a_rated is true only if the film is "
         "certified A (adults only) in India or R/NC-17 equivalent. "
         "runtime_minutes is the film's full theatrical runtime, or null "
-        "if unsure — never guess. warner_bros is true only if Warner "
-        "Bros. produced/distributed the film. songs_only_cut is true "
+        "if unsure — never guess. songs_only_cut is true "
         "only if this upload's missing runtime is just removed songs. "
         "official_uploader is true ONLY if the channel is the film's "
         "official studio / distributor / TV network channel itself — "
@@ -2552,14 +2549,9 @@ def verify_and_build(vid, title, ch, meta, existing_ids, existing_titles,
         ct = _text(judge.get("clean_title"))
         if ct:
             name = ct
-    wiki_extract = ""
-    if year is None or year < MIN_YEAR:
-        # Also consulted for a Gemini 2007-2008 year, to verify the
-        # Warner Bros. exception from the article text.
-        wy, wlang, wiki_extract = wiki_lookup(name)
-        if wy and year is None:
-            # Pre-2010 years are kept so the gate below can apply the
-            # Warner exception or reject with a clear reason.
+    if year is None:
+        wy, wlang, _extract = wiki_lookup(name)
+        if wy:
             year, year_src = wy, "wikipedia"
             wiki_lang = wlang
     if year is None:
@@ -2569,16 +2561,7 @@ def verify_and_build(vid, title, ch, meta, existing_ids, existing_titles,
     if year is None:
         return None, "year unverifiable (>= 2010 film year not found)"
     if year < MIN_YEAR:
-        # Warner Bros. 2007-2008 exception (user 2026-12-07): allowed
-        # ONLY when the studio verifies — the AI judge's warner_bros flag or
-        # the Wikipedia article naming Warner Bros. Everything else
-        # below 2010 is rejected, never guessed.
-        warner_ok = bool(judge and judge.get("warner_bros")) or bool(
-            re.search(r"warner bros", wiki_extract or "", re.I))
-        if year in (2007, 2008) and warner_ok:
-            year_src = f"{year_src}+warner-exception"
-        else:
-            return None, f"film year {year} < 2010 (no verified Warner exception)"
+        return None, f"film year {year} < 2010 (owner rule: no exceptions)"
     # --- 85% runtime guard: when the full runtime verifies (AI judge),
     # the upload must run at least 85% of it. A songs-only cut is
     # allowed; scene cuts fail. Unknown runtime is never guessed —
