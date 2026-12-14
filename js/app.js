@@ -44,7 +44,10 @@ async function mgCloudLoadTitles() {
     const { data, error } = await mgSupabase().from('movieghar_titles').select('id,payload').order('updated_at', { ascending: false });
     if (error) throw error;
     if (Array.isArray(data) && data.length) {
-      S.customTitles = data.map(row => row && row.payload).filter(item => item && typeof item.id === 'string' && typeof item.name === 'string');
+      const cloudItems = data.map(row => row && row.payload).filter(item => item && typeof item.id === 'string' && typeof item.name === 'string');
+      const merged = new Map((Array.isArray(S.customTitles) ? S.customTitles : []).filter(item => item && item.id).map(item => [String(item.id), item]));
+      for (const item of cloudItems) merged.set(String(item.id), item);
+      S.customTitles = Array.from(merged.values());
       LS.set('titles', S.customTitles);
     }
     return Array.isArray(data) ? data.length : 0;
