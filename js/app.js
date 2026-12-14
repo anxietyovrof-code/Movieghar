@@ -11,6 +11,57 @@
 /* v155: the app's own version (shown in Site Status; bump on every release). */
 const APP_VERSION = 'v313';
 
+/* Supabase Admin authentication. Publishable keys are designed for browser use;
+   authorization is enforced by the is_movieghar_admin() database function. */
+const MG_SUPABASE_URL = 'https://kcksyvjmngrozamjnrha.supabase.co';
+const MG_SUPABASE_KEY = 'sb_publishable_Igu26XXdX1b_tTMBLu-oFA_Epqm2_LH';
+let mgSupabaseClient = null;
+function mgSupabase() {
+  if (mgSupabaseClient) return mgSupabaseClient;
+  if (!window.supabase || !window.supabase.createClient) throw new Error('Supabase library did not load. Refresh and try again.');
+  mgSupabaseClient = window.supabase.createClient(MG_SUPABASE_URL, MG_SUPABASE_KEY, {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+  });
+  return mgSupabaseClient;
+}
+async function mgRequireAdmin() {
+  const client = mgSupabase();
+  const { data: { session }, error: sessionError } = await client.auth.getSession();
+  if (sessionError) throw sessionError;
+  if (!session) return false;
+  const { data, error } = await client.rpc('is_movieghar_admin');
+  if (error) throw error;
+  if (data !== true) {
+    await client.auth.signOut();
+    throw new Error('এই অ্যাকাউন্টটি Movieghar Admin হিসেবে অনুমোদিত নয়।');
+  }
+  return true;
+}
+async function mgAdminLogin() {
+  const button = $('#adminLoginBtn');
+  const hint = $('#adminAuthHint');
+  button.disabled = true;
+  hint.textContent = 'লগইন যাচাই হচ্ছে…';
+  try {
+    const client = mgSupabase();
+    const email = $('#adminEmail').value.trim();
+    const password = $('#adminPassword').value;
+    if (!email || !password) throw new Error('ইমেইল ও পাসওয়ার্ড দিন।');
+    const { error } = await client.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    await mgRequireAdmin();
+    $('#supabaseAdminLogin').hidden = true;
+    $('#adminPassword').value = '';
+    await showAdminPanel();
+    hint.textContent = '';
+    toast('Admin login successful');
+  } catch (error) {
+    hint.textContent = error.message || 'লগইন করা যায়নি।';
+  } finally {
+    button.disabled = false;
+  }
+}
+
 /* ---------------- helpers ---------------- */
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
@@ -5583,23 +5634,30 @@ function pinFails() { return LS.get('pinFails', { count: 0, lockUntil: 0 }); }
 function adminSessionValid() { return (LS.get('adminSession', 0) || 0) > Date.now(); }
 function setAdminSession() { LS.set('adminSession', Date.now() + 30 * 60 * 1000); }
 function clearAdminSession() { LS.set('adminSession', 0); }
-function openAdmin() {
+async function openAdmin() {
   showModal('adminModal');
-  const fails = pinFails();
-  const locked = fails.lockUntil > Date.now();
-  const hasPin = !!LS.get('pin', null);
-  $('#pinSetup').hidden = hasPin;
-  $('#pinUnlock').hidden = !hasPin;
   $('#adminPanel').hidden = true;
-  if (hasPin && locked) {
-    const mins = Math.ceil((fails.lockUntil - Date.now()) / 60000);
-    $('#pinHint').textContent = t('lockedOut') + ' (' + mins + ' min)';
-  } else $('#pinHint').textContent = '';
-  if (hasPin && !locked && adminSessionValid()) showAdminPanel();
-  if (!hasPin) $('#pinNew').focus();
+  $('#pinSetup').hidden = true;
+  $('#pinUnlock').hidden = true;
+  $('#supabaseAdminLogin').hidden = false;
+  $('#adminAuthHint').textContent = '';
+  try {
+    if (await mgRequireAdmin()) {
+      $('#supabaseAdminLogin').hidden = true;
+      await showAdminPanel();
+    }
+  } catch (error) {
+    $('#adminAuthHint').textContent = error.message || 'Admin যাচাই করা যায়নি।';
+  }
 }
-async function showAdminPanel() { if (window.__mg2faGate && !(await window.__mg2faGate())) { $('#adminPanel').hidden = true; return; } /* v313 2FA gate */
-  $('#pinSetup').hidden = true; $('#pinUnlock').hidden = true; $('#adminPanel').hidden = false;
+async function showAdminPanel() {
+  if (!(await mgRequireAdmin())) {
+    $('#adminPanel').hidden = true;
+    $('#supabaseAdminLogin').hidden = false;
+    return;
+  }
+  if (window.__mg2faGate && !(await window.__mg2faGate())) { $('#adminPanel').hidden = true; return; }
+  $('#pinSetup').hidden = true; $('#pinUnlock').hidden = true; $('#supabaseAdminLogin').hidden = true; $('#adminPanel').hidden = false;
   renderAdminTitles(); renderRepoList(); renderProviders(); renderUploadList(); renderCustomChannels(); buildChannelForm();
   setAdminSession();
 }
@@ -6616,15 +6674,9 @@ function bindEvents() {
   $('#setAutoNext').addEventListener('change', ev => { S.settings.autoNext = ev.target.checked; saveSettings(); });
   // v116: TMDb connect button removed with the Discover tab (discoverSec
   // is gone from index.html, so $('#tmdbConnect') would be null here).
-  $('#pinSetBtn').addEventListener('click', setupPin);
-  $('#pinUnlockBtn').addEventListener('click', unlockPin);
-  $('#pinInput').addEventListener('keydown', ev => { if (ev.key === 'Enter') unlockPin(); });
-  $('#pinChangeBtn').addEventListener('click', () => {
-    $('#adminPanel').hidden = true; $('#pinSetup').hidden = false;
-    $('#pinNew').value = ''; $('#pinNew2').value = '';
-    clearAdminSession();
-  });
-  $('#adminLockBtn').addEventListener('click', () => { clearAdminSession(); closeModal('adminModal'); toast(t('lockNow')); });
+  $('#adminLoginBtn').addEventListener('click', mgAdminLogin);
+  $('#adminPassword').addEventListener('keydown', ev => { if (ev.key === 'Enter') mgAdminLogin(); });
+  $('#adminLockBtn').addEventListener('click', async () => { clearAdminSession(); try { await mgSupabase().auth.signOut(); } catch (_) {} $('#adminPanel').hidden = true; $('#supabaseAdminLogin').hidden = false; closeModal('adminModal'); toast(t('lockNow')); });
   $('#wipeBtn').addEventListener('click', async () => {
     if (!confirm(t('confirmDelete'))) return;
     Object.keys(localStorage).filter(k => k.startsWith('cg_')).forEach(k => localStorage.removeItem(k));

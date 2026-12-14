@@ -50,6 +50,7 @@
 <link rel="stylesheet" href="css/finder.css">
 <!-- v23: hls.js is no longer loaded on every visit (624KB parsed before first
      paint). It loads on demand when an HLS channel is opened (see ensureHls). -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script defer src="js/app.js"></script>
 <script defer src="js/player.js"></script>
 <script>(function(){var u=location.origin+location.pathname.replace(/index\.html$/,'');var c=document.querySelector('link[rel=canonical]');if(c)c.href=u;var o=document.querySelector('meta[property="og:url"]');if(o)o.content=u;})();</script></head>
@@ -504,18 +505,14 @@
   <div class="modal-card wide">
     <button class="icon-btn close-x" type="button" data-close="adminModal" aria-label="Close">✕</button>
     <h2 id="adminTitle">🔒 <span data-i18n="admin">Admin</span></h2>
-    <div id="pinSetup" hidden>
-      <p data-i18n="pinSetupText">Set your admin PIN for the first time (at least 4 digits, not 1234/0000).</p>
-      <input id="pinNew" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password" data-i18n-ph="pinPh" placeholder="PIN">
-      <input id="pinNew2" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password" data-i18n-ph="pinPh2" placeholder="PIN again">
-      <button id="pinSetBtn" class="btn primary" type="button" data-i18n="setPin">Set PIN</button>
+    <div id="supabaseAdminLogin">
+      <p>Admin লগইন করতে আপনার Supabase Auth ইমেইল ও পাসওয়ার্ড দিন।</p>
+      <input id="adminEmail" type="email" maxlength="254" autocomplete="username" placeholder="Admin email">
+      <input id="adminPassword" type="password" maxlength="256" autocomplete="current-password" placeholder="Password">
+      <button id="adminLoginBtn" class="btn primary" type="button">Admin Login</button>
+      <p class="hint" id="adminAuthHint" role="status"></p>
     </div>
-    <div id="pinUnlock" hidden>
-      <p data-i18n="pinUnlockText">Enter your PIN to open admin.</p>
-      <input id="pinInput" type="password" inputmode="numeric" maxlength="12" autocomplete="current-password" data-i18n-ph="pinPh" placeholder="PIN">
-      <button id="pinUnlockBtn" class="btn primary" type="button" data-i18n="unlock">Unlock</button>
-      <p class="hint" id="pinHint"></p>
-    </div>
+    <div id="pinSetup" hidden></div><div id="pinUnlock" hidden></div>
     <div id="adminPanel" hidden>
       <div class="admin-tabs" role="tablist">
         <button class="tab active" data-atab="titles" type="button" data-i18n="titles">Titles</button>
@@ -649,10 +646,9 @@
         <div id="customChannelList" class="admin-list"></div>
       </div>
       <div id="adminSecurity" class="admin-pane" hidden>
-        <button id="pinChangeBtn" class="btn ghost" type="button" data-i18n="changePin">Change PIN</button>
         <button id="adminLockBtn" class="btn ghost" type="button" data-i18n="lockNow">Lock now</button>
         <button id="wipeBtn" class="btn danger" type="button" data-i18n="wipeData">Erase all local data</button>
-        <p class="hint" data-i18n="securityNote">The PIN is stored only as a PBKDF2 hash. 5 wrong attempts lock admin for 15 minutes. The session auto-locks after 30 minutes idle.</p>
+        <p class="hint">Admin access is verified by Supabase Auth and the Movieghar admin allowlist. Lock now signs out this device.</p>
       </div>
     </div>
   </div>
