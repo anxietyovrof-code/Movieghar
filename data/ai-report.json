@@ -1,13 +1,13 @@
 {
  "addedLast7Days": {
   "movie": 1226,
-  "natok": 1858,
+  "natok": 1859,
   "series": 355
  },
- "addedLast7DaysTotal": 3439,
+ "addedLast7DaysTotal": 3440,
  "bugScan": {
-  "checkedAt": "2026-12-14T16:27:04.141951+00:00",
-  "entries": 4226,
+  "checkedAt": "2026-12-14T17:31:12.951218+00:00",
+  "entries": 4227,
   "counts": {
    "missing poster": 0,
    "missing year": 68,
@@ -19,7 +19,7 @@
    "series no episodes": 0,
    "statusAgeHours": 0.0,
    "swPrefix": "movieghar",
-   "swVersion": "v322",
+   "swVersion": "v324",
    "brandMovieghar": 30,
    "brandLegacy": 0,
    "singleEpisodeSeries": 33,
@@ -38,7 +38,7 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 426,
-    "episodes": 20523,
+    "episodes": 20527,
     "singleEpisodeSeries": 33,
     "gappedSeries": 73,
     "reminderQueue": [
@@ -530,7 +530,7 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 20523,
+   "totalEpisodes": 20527,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -541,38 +541,32 @@
    ],
    "freshness": {
     "rule": "কোড/ডেটা পুরনো হলেই দ্রুত আপডেট; সবকিছু সবসময় নতুন রাখতে হবে (guide rules 11-13)",
-    "bugs": [
-     "stale: manifest version v321 != sw v322"
-    ],
+    "bugs": [],
     "proposals": [],
-    "autoFixable": [
-     "manifest.webmanifest version"
-    ],
+    "autoFixable": [],
     "swPrefix": "movieghar",
-    "swVersion": "v322",
+    "swVersion": "v324",
     "statusAgeHours": 0.0,
-    "statusTitles": 4226,
-    "appVersion": "v322",
-    "manifestVersion": "v321",
+    "statusTitles": 4227,
+    "appVersion": "v324",
+    "manifestVersion": "v324",
     "sitemapLastmod": "2026-12-14",
-    "backupAgeHours": 1.0,
+    "backupAgeHours": 2.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-14",
     "daysSinceNewest": 0,
-    "fresh": false
+    "fresh": true
    },
    "oembedSampleDead": []
   },
   "bugs": [
-   "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
-   "stale: manifest version v321 != sw v322"
+   "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club"
   ],
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "33 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 33 single-episode + 73 gapped series on the hourly watch queue (see counts.episodeWatch)",
-   "az-maintain auto-refreshes stale derived files this run: manifest.webmanifest version"
+   "episode-watch reminder: 33 single-episode + 73 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
@@ -584,19 +578,18 @@
    ],
    "fixedCount": 2,
    "remainingBugs": [
-    "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
-    "stale: manifest version v321 != sw v322"
+    "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club"
    ],
    "converged": false
   }
  },
  "byKind": {
   "movie": 1866,
-  "natok": 1934,
+  "natok": 1935,
   "series": 426
  },
  "complaints": {
-  "checkedAt": "2026-12-14T16:26:53.445268+00:00",
+  "checkedAt": "2026-12-14T17:31:03.614515+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -672,22 +665,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 1.0,
+   "ageHours": 2.0,
    "entries": 4221,
    "present": true
   },
   "checkedDate": "2026-12-14",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4226,
+  "feedEntries": 4227,
   "hosts": [
    {
-    "feedEntries": 4224,
+    "feedEntries": 4226,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4224,
+    "feedEntries": 4226,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -714,7 +707,7 @@
   "site": "Movieghar",
   "status": "problem",
   "swPrefix": "movieghar",
-  "swVersion": 322,
+  "swVersion": 324,
   "verdict": "problem"
  },
  "lastRestore": {
@@ -895,6 +888,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4226,
+ "totalTitles": 4227,
  "windowDays": 7
 }
