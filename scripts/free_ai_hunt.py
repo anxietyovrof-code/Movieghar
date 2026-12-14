@@ -701,6 +701,8 @@ _ALLOWED_HOSTS = {
     "i.ytimg.com", "en.wikipedia.org", "bn.wikipedia.org",
     "www.wikidata.org", "www.imdb.com", "v2.sg.media-imdb.com",
     "v3-cinemeta.strem.io",  # v292 IMDb rating verify/fill
+    "cinemeta-live.strem.io",  # v295: Cinemeta 307 redirect target;
+    # without it uncached titles silently lost their rating
     "archive.org", "api.github.com", "thumb.wikimedia.org",
     "upload.wikimedia.org", "images-assets.nasa.gov",  # v288/v292 legal sources
     "anxietyovrof-code.github.io", "movieghar-32l.pages.dev",
@@ -4675,16 +4677,45 @@ def _enrich_wiki(entry):
             "note": "wikipedia"}
 
 
+RATING_BULK_V295 = True  # v295: bulk correct-rating fill, owner 2026-12-14
+
 def _enrich_imdb(entry, allow_series=False):
     """IMDb suggestion + Cinemeta lookup for one movie entry. tt-only
     candidates (a person nm... match once put crew junk in cast);
-    role-words rejected in the suggestion stars fallback."""
+    role-words rejected in the suggestion stars fallback.
+    v295: if the display title yields no verified rating, retry with
+    an English parenthetical original title (e.g. "Himmat
+    (Sarrainodu)") under the SAME strict title+year+Cinemeta gates.
+    Language/dub qualifiers are never treated as titles."""
+    r = _enrich_imdb_once(entry, allow_series=allow_series)
+    if r.get("rating") is not None:
+        return r
+    _base, quals = _enrich_split_parens(entry.get("name") or "")
+    skip = re.compile(r"^(bengali|bangla|hindi|urdu|english|odia|"
+                      r"web series|full movie|\d{4})"
+                      r"(\s+dubbed)?$", re.I)
+    for qual in quals:
+        if skip.match(qual.strip()) or len(qual.strip()) < 3:
+            continue
+        r2 = _enrich_imdb_once(entry, allow_series=allow_series,
+                               title_override=qual.strip())
+        if r2.get("rating") is not None:
+            r2["note"] = (r2.get("note") or "") + " via original title"
+            return r2
+    return r
+
+
+def _enrich_imdb_once(entry, allow_series=False, title_override=None):
     name = entry.get("name") or ""
     _ym = re.search(r"(19|20)\d{2}", str(entry.get("year") or ""))
     year = int(_ym.group(0)) if _ym else None
     base, _quals = _enrich_split_parens(name)
+    if title_override:
+        base = title_override
+    base = re.sub(r"\s*[\u2014\-]?\s*(hindi|bengali|bangla|urdu)"
+                  r"\s+dubbed\s*$", "", base, flags=re.I).strip()
     if allow_series:
-        base = re.sub(r"\s*[\u2014\-]\s*(season|s)\s*\d+\s*$", "",
+        base = re.sub(r"\s*[\u2014\-:]?\s*(season|s)\s*\d+\s*$", "",
                       base, flags=re.I).strip()
     q = base.strip().lower()
     cands = []
@@ -4732,16 +4763,29 @@ def _enrich_imdb(entry, allow_series=False):
     if meta:
         # Cinemeta must agree on name/year (wrong-id catch).
         name_ok = _enrich_norm(meta.get("name", "")) == _enrich_norm(base)
-        myear = meta.get("year")
+        _my = re.search(r"(19|20)\d{2}", str(meta.get("year") or ""))
+        myear = int(_my.group(0)) if _my else None  # "2019-2020" ranges
         year_ok = (myear is None or year is None
-                   or int(myear) == int(year)
+                   or myear == int(year)
                    or (allow_series
-                       and int(myear) <= int(year) <= int(myear) + 15))
+                       and myear <= int(year) <= myear + 15))
         if name_ok and year_ok:
             if (_is_bengali_original(entry)
                     and entry.get("language") == "বাংলা"):
-                mc = meta.get("country") or ""
-                if "bangladesh" not in mc.lower():
+                # v295: Tollywood (Kolkata) is India, Dhallywood is
+                # Bangladesh; cast overlap also proves identity when
+                # Cinemeta country is blank. Never accept a same-name
+                # foreign film on title+year alone.
+                mc = (meta.get("country") or "").lower()
+                ind = entry.get("industry") or ""
+                want = (("bangladesh",) if ind == "ঢালিউড"
+                        else ("india", "bangladesh"))
+                entry_cast = {_enrich_norm(n) for n in
+                              (entry.get("cast") or []) if n}
+                meta_cast = {_enrich_norm(n) for n in
+                             (meta.get("cast") or []) if n}
+                if (not any(w in mc for w in want)
+                        and not (entry_cast & meta_cast)):
                     return {"cast": None, "genre": None, "url": url,
                             "rating": None,
                             "note": "IMDb/Cinemeta country mismatch "
@@ -7229,7 +7273,9 @@ FRESH_CODE_MARKERS = {
                                 "BUG_FIX_LOOP_MAX",
                                 "_bug_fix_once", "LEGAL_FREE_SOURCES",
                                 "GOOD_MOVIE_HUNT_PROVIDERS", "run_rating_fill",
-                                "RATING_FILL_MAX_FILLS")  # v292,  # v286 loop + v288 sources
+                                "RATING_FILL_MAX_FILLS",
+                                "RATING_BULK_V295",
+                                "cinemeta-live.strem.io")  # v295 bulk ratings
 }
 
 def _age_hours(iso, now):

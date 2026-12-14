@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v294';
+const APP_VERSION = 'v295';
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -1442,7 +1442,7 @@ const LIVE_CHANNELS = [
   // 17:15/17:30/17:45): oEmbed author "NEWS24 LIVE", isLive:true, play
   // OK, started 2026-12-07T09:00:04Z, max 1080p, embedding allowed,
   // title "NEWS24 সরাসরি সম্প্রচার | ... | 24/7 নিউজ স্ট্রিমিং".
-  { name: 'News24', nameBn: 'নিউজ ২৪', cat: 'bd', youtubeId: 'l5jkgXKKFns', liveChannel: 'UCb2O5Uo4a26CdTE7_2QA-jA' },
+  { name: 'News24', nameBn: 'নিউজ ২৪', cat: 'bd', liveChannel: 'UCb2O5Uo4a26CdTE7_2QA-jA' },
   // v199: ID refreshed 2026-12-09 17:30 sweep — old XaFxLJiBpP8 ended
   // 2026-12-08T18:03:16Z; new Ghyn1vqk2oo verified: /live top + oEmbed +
   // watch-page isLiveNow:true, channelId matches, started
@@ -2069,7 +2069,7 @@ const LIVE_CHANNELS = [
   // on CBS News 24/7".
   // v224: ID refreshed 2026-12-11 10:30 sweep — 52AopC7KVIM ended (is_live False); new SezkeBF1Pd8 verified live, oEmbed author "CBS News", watch-page isLiveContent:true/isLive:true, started 2026-12-11T00:02:30Z, "LIVE: Breaking News and Top Stories on CBS News 24/7".
   // v229: ID refreshed 2026-12-11 18:30 sweep — SezkeBF1Pd8 ended (is_live False); new MzCMYABHGss verified live via /live + oEmbed author "CBS News", channelId matches, playable_in_embed, age 0, 720p, started 2026-12-11T12:26:05Z, "LIVE: Breaking News and Top Stories on CBS News 24/7".
-  { name: 'CBS News 24/7', nameBn: 'সিবিএস নিউজ ২৪/৭', cat: 'intl', youtubeId: 'MzCMYABHGss', liveChannel: 'UC8p1vwvWtl6T73JiExfWs1g' },
+  { name: 'CBS News 24/7', nameBn: 'সিবিএস নিউজ ২৪/৭', cat: 'intl', liveChannel: 'UC8p1vwvWtl6T73JiExfWs1g' },
   // v56: GB News — verified 2026-12-05 22:15 queue, re-verified 22:30
   // sweep: oEmbed author "GBNews", isLiveNow:true, embedding allowed,
   // title "GB News: Watch GB News LIVE and FREE 24/7", one unbroken
@@ -2491,7 +2491,7 @@ const LIVE_CHANNELS = [
   // isLiveNow/playableInEmbed true, channelId matches, started
   // 2026-12-13T06:34:05Z, max 720p, "NEO NEWS LIVE | Latest Pakistan
   // News 24/7".
-  { name: 'Neo News', nameBn: 'নিও নিউজ', cat: 'pk', youtubeId: 'f2qT3kfrmTk', liveChannel: 'UCVFRuO5SJ45-pu8PMLKzS2Q' },
+  { name: 'Neo News', nameBn: 'নিও নিউজ', cat: 'pk', liveChannel: 'UCVFRuO5SJ45-pu8PMLKzS2Q' },
   // v33: Express Entertainment, Zee TV + Sony SAB DELETED — no live
   // stream in months (Express last live 2026-04-13, Zee TV 2024-08-26,
   // Sony SAB 2025-02-24 — a 2.5-minute test). The channel-embed only
