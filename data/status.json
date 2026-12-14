@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-14T16:31:53.878573+06:00",
+ "checkedAt": "2026-12-14T16:16:57+06:00",
  "liveChannels": 100,
  "recentFixes": [
   "বাদ পড়া পয়েন্ট: director তথ্য ২০২টা, প্রতি টাইটেল sitemap, Skip Recap, 2FA gate, encrypted sync (v313)",
@@ -7,10 +7,10 @@
   "Recheck 103: player branding মুভিঘর ঠিক করা হয়েছে (v311)"
  ],
  "titles": {
-  "total": 4177,
-  "movies": 1842,
+  "total": 4182,
+  "movies": 1846,
   "series": 422,
-  "natoks": 1913
+  "natoks": 1914
  },
  "version": "v313"
 }
