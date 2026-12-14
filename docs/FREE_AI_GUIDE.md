@@ -822,3 +822,24 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
   css-এ `mg313-toast`, script-এ `run_director_fill` +
   `ai-control.json`। হারালে জোরে বাগ/proposal; code
   self-edit নয়।
+
+
+### U. Best-movie hunt শিক্ষা (মালিক 2026-12-14 "New best movie add please")
+- "Best movie" চাইলে IMDb 8.0+ আগে, তারপর 7.5+, তারপর 7.0+;
+  6.5-এর নিচে কখনো নয়। Rating exact নাম+বছর মিলিয়ে যাচাই,
+  poster badge-এর জন্য stamp বাধ্যতামূলক।
+- Official studio channel-ই শুধু (Goldmines/RKD/Pen/BHAVANA
+  STUDIOS/Friday Film House জাতীয় producer/dubbed-rights channel);
+  aggregator/re-upload কখনো নয়। oEmbed 200 + embeddable +
+  720p+ (1080p পছন্দ) + dedupe ID+নাম।
+- Runtime guard কড়া: video duration মূল runtime-এর 85%-এর নিচে
+  হলে বাদ — শুধু songs-cut প্রমাণ হলেই ব্যতিক্রম। উদাহরণ
+  2026-12-14: Anjaam Pathiraa Hindi dubbed (120/144 মিনিট) আর
+  Love Mocktail Hindi dubbed (120/153) এই কারণে বাদ গেছে,
+  rating ভালো হলেও। Joseph/Brochevarevarura/Dear Comrade/
+  Aadu 2/Kahaani 2 সব gate পেরিয়ে যোগ হয়েছে।
+- বিদেশি ভাষার (মালয়ালম ইত্যাদি) মুভিতে English caption track
+  থাকলেই যোগ করবে, যাতে অটো বাংলা সাবটাইটেল চলে; caption
+  ছাড়া বিদেশি মুভি নয়। Hindi dubbed-এ এই শর্ত নেই।
+- Marker: script-এ `BEST_MOVIE_HUNT_20261214`; হারালে bug-scan
+  জোরে বাগ ধরবে, code self-edit নয়।
