@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v315';
+const APP_VERSION = 'v316';
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -2227,7 +2227,8 @@ const LIVE_CHANNELS = [
   // "NBC News", channelId matches, playable_in_embed, 1080p,
   // "LIVE: NBC News NOW - Dec. 11".
   // v232: ID refreshed 2026-12-12 05:00 sweep — j5pD7l8uHC8 ended (is_live False); new _JtO0FyJJE8 verified live, oEmbed author "NBC News", channelId matches, playableInEmbed, started 2026-12-11T22:58:59Z, "LIVE: NBC News NOW - Dec. 11".
-  { name: 'NBC News NOW', nameBn: 'এনবিসি নিউজ নাউ', cat: 'intl', youtubeId: '_JtO0FyJJE8', liveChannel: 'UCeY0bbntWzzVIaj2z3QigXg' },
+  // v316: ID refreshed 2026-12-14 17:45 sweep — _JtO0FyJJE8 dead (recording not available); new PeqgSUcNwXo verified live, oEmbed author "NBC News", channelId matches, playableInEmbed, isLiveContent/isLive true, started 2026-12-14T11:41:39Z, "LIVE: NBC News NOW - Dec. 14".
+  { name: 'NBC News NOW', nameBn: 'এনবিসি নিউজ নাউ', cat: 'intl', youtubeId: 'PeqgSUcNwXo', liveChannel: 'UCeY0bbntWzzVIaj2z3QigXg' },
   // v53: CBC News + Fox Weather + CBS News 24/7 — verified 2026-12-05
   // 22:00 sweep (re-verified from 21:45 queue): CBC oEmbed "CBC News",
   // isLiveNow:true, 1080p, unbroken since 2025-04-10; Fox Weather
