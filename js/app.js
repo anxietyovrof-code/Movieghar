@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v312';
+const APP_VERSION = 'v313';
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -2894,6 +2894,15 @@ function openDetail(item) {
     });
     castRow.append(chips);
   } else castRow.hidden = true;
+  /* v313: director/writer chips (verified feed data only) */
+  try{ let dwRow=$('#detailDirector'); if(!dwRow){dwRow=h('div',{id:'detailDirector'});castRow.after(dwRow);}
+    const dw=[...(Array.isArray(item.director)?item.director:[item.director].filter(Boolean)).map(n=>'🎬 '+n),
+              ...(Array.isArray(item.writer)?item.writer:[item.writer].filter(Boolean)).map(n=>'✍️ '+n)];
+    dwRow.textContent=''; dwRow.hidden=!dw.length;
+    if(dw.length){const chips=h('div',{style:'display:flex;flex-wrap:wrap;gap:6px;margin:6px 0'});
+      dw.forEach(n=>{const chip=h('button',{text:n,style:'cursor:pointer'});chip.className='chip';
+        chip.addEventListener('click',()=>searchByActor(n.replace(/^[🎬✍️ ]+/u,'')));chips.append(chip)});
+      dwRow.append(chips);} }catch(e){}
   $('#detailPlay').onclick = () => { closeModal('detailModal'); openPlayer(item); };
   // v206: big gold Play on the poster — Episode 1, or resume the last-watched episode.
   const heroPlay = $('#detailHeroPlay');
@@ -5589,7 +5598,7 @@ function openAdmin() {
   if (hasPin && !locked && adminSessionValid()) showAdminPanel();
   if (!hasPin) $('#pinNew').focus();
 }
-function showAdminPanel() {
+async function showAdminPanel() { if (window.__mg2faGate && !(await window.__mg2faGate())) { $('#adminPanel').hidden = true; return; } /* v313 2FA gate */
   $('#pinSetup').hidden = true; $('#pinUnlock').hidden = true; $('#adminPanel').hidden = false;
   renderAdminTitles(); renderRepoList(); renderProviders(); renderUploadList(); renderCustomChannels(); buildChannelForm();
   setAdminSession();
@@ -7548,7 +7557,7 @@ if ('serviceWorker' in navigator) {
    sel.onchange=async()=>{const row=document.getElementById('trendingRow');if(!row||!sel.value)return;
      try{const feed=await(await fetch('data/feed.json')).json();
        const items=feed.filter(x=>!x.adult&&x.country===sel.value)
-         .sort((a,b)=>String(b.addedDate||'').localeCompare(String(a.addedDate||''))).slice(0,24);
+         .sort((a,b)=>((b.rating||0)-(a.rating||0))||String(b.addedDate||'').localeCompare(String(a.addedDate||''))).slice(0,24);
        row.innerHTML=items.map(x=>'<div class="card" role="button" tabindex="0" data-mg-name="'+esc(x.name)+'">'
          +'<div class="card-poster"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(x.poster||'')+'" alt=""></div>'
          +'<div class="card-body"><p class="card-name">'+esc(x.name)+'</p>'
@@ -7736,4 +7745,149 @@ if ('serviceWorker' in navigator) {
  const tick=()=>{build();profileSwap();decorateLive();trendCountry();webp();adminExtras();};
  new MutationObserver(tick).observe(document.body,{childList:true,subtree:true});
  document.addEventListener('DOMContentLoaded',tick);tick();
+}catch(e){}})();
+
+/* ROADMAP_MISSING_V313 — owner 2026-12-14 "যা যা বাদ গেছে সেগুলোর কাজ
+   কাম শুরু করে দাও". Remaining partial/missing points, free/static
+   only, honest limits unchanged (no server account/sync/2FA).
+   Player design frozen: skip-recap is a seek + toast, no new buttons. */
+(function(){try{
+  const ls=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+  const set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+  const esc=s=>String(s==null?'':s).replace(/[<>&"]/g,'');
+  const profile=()=>{try{return (ls('mgRoadmap',{}).profile)||'Main'}catch(e){return 'Main'}};
+  const SKEY=()=>'mg313_'+profile();
+  const S=Object.assign({skipRecap:false,avif:false,hideRecent:false,hideForYou:false,hideViewed:false,order:[]},ls(SKEY(),{}));
+  const save=()=>set(SKEY(),S);
+  const toast313=m=>{let t=document.getElementById('mg313Toast');if(!t){t=document.createElement('div');t.id='mg313Toast';t.className='mg313-toast';document.body.appendChild(t)}t.textContent=m;t.style.opacity='1';setTimeout(()=>{t.style.opacity='0'},2600)};
+  /* --- 69: 2FA gate BEFORE admin panel opens (on-device secret) --- */
+  const b32dec=s=>{const A='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';let bits=0,val=0;const out=[];s.toUpperCase().replace(/[^A-Z2-7]/g,'').split('').forEach(c=>{val=(val<<5)|A.indexOf(c);bits+=5;if(bits>=8){out.push((val>>>(bits-8))&255);bits-=8}});return new Uint8Array(out)};
+  const totp=async(secret,when)=>{const counter=Math.floor((when||Date.now())/30000);const msg=new DataView(new ArrayBuffer(8));msg.setUint32(4,counter);const key=await crypto.subtle.importKey('raw',b32dec(secret),{name:'HMAC',hash:'SHA-1'},false,['sign']);const sig=new Uint8Array(await crypto.subtle.sign('HMAC',key,msg.buffer));const o=sig[19]&15;return String((((sig[o]&127)<<24|(sig[o+1]&255)<<16|(sig[o+2]&255)<<8|(sig[o+3]&255))%1000000)).padStart(6,'0')};
+  window.__mg2faGate=async()=>{const secret=localStorage.getItem('mg2faSecret');if(!secret)return true;
+    if(sessionStorage.getItem('mg2faOk')==='1')return true;
+    const code=prompt('🔐 2FA code (authenticator app-এর ৬-সংখ্যার code):');if(!code)return false;
+    for(const dt of[-30000,0,30000]){try{if(await totp(secret,Date.now()+dt)===String(code).trim()){sessionStorage.setItem('mg2faOk','1');return true}}catch(e){}}
+    toast313('❌ 2FA code মেলেনি');return false};
+  /* --- 25: Skip Recap (native long video, seek + toast only) --- */
+  const recapDone=new WeakSet();
+  document.addEventListener('playing',e=>{const v=e.target;if(!S.skipRecap||!v||v.tagName!=='VIDEO')return;
+    if(recapDone.has(v)||!(v.duration>600)||v.currentTime>8)return;recapDone.add(v);
+    try{v.currentTime=Math.min(60,v.duration-5);toast313('⏭ Recap skip করা হয়েছে')}catch(err){}},true);
+  /* --- 59/60/64: Live TV recent row, favourite pin, ok/fail uptime --- */
+  let lastChannel='';
+  const liveDecorate=()=>{
+    const grid=document.getElementById('grid');if(!grid)return;
+    const cards=[...grid.querySelectorAll('.card')].filter(c=>c.querySelector('.live-badge'));
+    if(!cards.length)return;
+    const favs=ls('mgFavChannels',[]);
+    cards.slice().sort((a,b)=>{const an=(a.querySelector('.card-name')||{}).textContent||'',bn=(b.querySelector('.card-name')||{}).textContent||'';
+      return (favs.includes(bn.trim())?1:0)-(favs.includes(an.trim())?1:0)}).forEach(c=>grid.appendChild(c));
+    cards.forEach(c=>{if(c.dataset.mg313)return;c.dataset.mg313='1';
+      c.addEventListener('click',()=>{const n=((c.querySelector('.card-name')||{}).textContent||'').trim();lastChannel=n;
+        let r=ls('mgRecentChannels',[]).filter(x=>x!==n);r.unshift(n);set('mgRecentChannels',r.slice(0,8))})});
+    let row=document.getElementById('mgRecentRow');
+    const recent=ls('mgRecentChannels',[]);
+    if(recent.length){if(!row){row=document.createElement('div');row.id='mgRecentRow';row.className='mg313-recent';grid.parentNode.insertBefore(row,grid)}
+      const html='<span>🕘 Recent:</span>'+recent.map(n=>'<button type="button" class="mg313-chip" data-ch="'+esc(n)+'">'+esc(n)+'</button>').join('');
+      if(row.innerHTML!==html){row.innerHTML=html;row.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{
+        const c=cards.find(x=>(((x.querySelector('.card-name')||{}).textContent||'').trim())===b.dataset.ch);if(c)c.click()})}}
+  };
+  const uptimeMark=ok=>{if(!lastChannel)return;const u=ls('mgChannelUptime',{});const r=u[lastChannel]||{tries:0};
+    r[ok?'ok':'fail']=(r[ok?'ok':'fail']||0)+1;r.lastOk=ok;r.last=new Date().toISOString();u[lastChannel]=r;set('mgChannelUptime',u)};
+  document.addEventListener('playing',e=>{if(e.target&&e.target.tagName==='VIDEO')uptimeMark(true)},true);
+  document.addEventListener('error',e=>{if(e.target&&e.target.tagName==='VIDEO')uptimeMark(false)},true);
+  /* --- 53: Home section hide + order --- */
+  const SECTIONS=['continueSec','trendingSec','recentSec','gemsSec','forYouSec','viewedSec','collectionsSec'];
+  const applyHome=()=>{const hide={recentSec:S.hideRecent,forYouSec:S.hideForYou,viewedSec:S.hideViewed};
+    SECTIONS.forEach(id=>{const el=document.getElementById(id);if(el&&hide[id])el.style.display='none';
+      else if(el&&el.style.display==='none'&&hide[id]===false)el.style.display=''});
+    if(S.order&&S.order.length){const first=document.getElementById(SECTIONS.find(id=>document.getElementById(id)));
+      if(first&&first.parentNode){const parent=first.parentNode;
+        S.order.forEach(id=>{const el=document.getElementById(id);if(el&&el.parentNode===parent)parent.appendChild(el)})}}};
+  /* --- 104: AVIF poster via free proxy, opt-in, JPG fallback --- */
+  const avif=()=>{if(!S.avif)return;document.querySelectorAll('img[src*="i.ytimg.com"]').forEach(im=>{
+    if(im.dataset.mgAvif)return;im.dataset.mgAvif='1';const orig=im.src;
+    im.addEventListener('error',()=>{if(im.src!==orig)im.src=orig},{once:true});
+    im.src='https://images.weserv.nl/?url='+encodeURIComponent(orig.replace(/^https?:\/\//,''))+'&output=avif'})};
+  /* --- settings box --- */
+  const build=()=>{const card=document.querySelector('#settingsModal .modal-card');
+    if(!card||document.getElementById('mg313Box'))return;
+    const d=document.createElement('div');d.id='mg313Box';d.className='mg-roadmap';
+    d.innerHTML='<hr><h3>🛠 More tools (v313)</h3>'
+      +'<label class="field"><span>⏭ Skip Recap (লম্বা ভিডিও)</span><input id="mgSkipRecap" type="checkbox"></label>'
+      +'<label class="field"><span>🖼 AVIF poster (proxy, ঐচ্ছিক)</span><input id="mgAvif" type="checkbox"></label>'
+      +'<label class="field"><span>🙈 Hide Recently Added</span><input id="mgHideRecent" type="checkbox"></label>'
+      +'<label class="field"><span>🙈 Hide For You</span><input id="mgHideForYou" type="checkbox"></label>'
+      +'<label class="field"><span>🙈 Hide Recently Viewed</span><input id="mgHideViewed" type="checkbox"></label>'
+      +'<div class="detail-actions"><button class="btn" id="mgOrderReset" type="button">↕ Home order reset</button>'
+      +'<button class="btn" id="mgSeoDeep" type="button">🔍 SEO duplicate + render test</button>'
+      +'<button class="btn" id="mgIndexDash" type="button">🌐 Indexing dashboard</button></div>'
+      +'<label class="field"><span>🔒 Sync password (encrypted sync code)</span><input id="mg313Pw" type="password" autocomplete="new-password" placeholder="password"></label>'
+      +'<div class="detail-actions"><button class="btn" id="mgEncSyncCopy" type="button">🔒 Copy encrypted sync</button>'
+      +'<button class="btn" id="mgEncSyncPaste" type="button">🔓 Paste encrypted sync</button></div>'
+      +'<p id="mg313Out" style="font-size:.85rem;line-height:1.6"></p>';
+    card.appendChild(d);
+    const out=()=>document.getElementById('mg313Out');const say=m=>{const o=out();if(o)o.innerHTML=m};
+    const bind=(id,key,fn)=>{const el=document.getElementById(id);el.checked=!!S[key];
+      el.onchange=()=>{S[key]=el.checked;save();if(fn)fn()}};
+    bind('mgSkipRecap','skipRecap');bind('mgAvif','avif',avif);
+    bind('mgHideRecent','hideRecent',applyHome);bind('mgHideForYou','hideForYou',applyHome);bind('mgHideViewed','hideViewed',applyHome);
+    document.getElementById('mgOrderReset').onclick=()=>{S.order=[];save();say('✅ Home order reset — সাইট আবার খুললেই আগের মতো')};
+    /* 99/100: rendering test + duplicate SEO content detection */
+    document.getElementById('mgSeoDeep').onclick=async()=>{say('⏳ Checking…');try{
+      const [feed,htmlText,sm]=await Promise.all([
+        fetch('data/feed.json').then(r=>r.json()),
+        fetch(location.pathname,{cache:'no-store'}).then(r=>r.text()),
+        fetch('sitemap.xml',{cache:'no-store'}).then(r=>r.text()).catch(()=> '')]);
+      const seen={},dup=[];feed.forEach(it=>{const k=(it.name||'').toLowerCase()+'|'+(it.year||'');
+        if(seen[k])dup.push(it.name);seen[k]=1});
+      const descSeen={},descDup=[];feed.forEach(it=>{const k=(it.description||'').slice(0,80);
+        if(k&&descSeen[k]&&descSeen[k]!==it.name)descDup.push(it.name);descSeen[k]=it.name});
+      const dir=feed.filter(x=>x.director).length;
+      say('🖥 Static render: title '+( /<title>[^<]*মুভিঘর/.test(htmlText)?'✅':'❌')
+        +' · meta description '+(/name="description"/.test(htmlText)?'✅':'❌')
+        +' · canonical '+(/rel="canonical"/.test(htmlText)?'✅':'❌')
+        +' · schema '+(/application\/ld\+json/.test(htmlText)?'✅':'❌')
+        +'<br>🗺 Sitemap URLs: '+((sm.match(/<loc>/g)||[]).length)
+        +'<br>👥 Duplicate name+year: '+dup.length+(dup.length?' ('+esc(dup.slice(0,5).join(', '))+')':'')
+        +'<br>📝 Same-description titles: '+descDup.length
+        +'<br>🎬 Director তথ্য আছে: '+dir+'/'+feed.length+' টাইটেলে (বাকি ফ্রি এআই প্রতি ঘণ্টায় যাচাই করে পূরণ করছে)');
+    }catch(e){say('❌ Check হয়নি: '+esc(e.message))}};
+    /* 95: indexing dashboard (static: sitemap/canonical + Console links) */
+    document.getElementById('mgIndexDash').onclick=async()=>{say('⏳ Checking…');try{
+      const sm=await fetch('sitemap.xml',{cache:'no-store'}).then(r=>r.text());
+      const can=(document.querySelector('link[rel="canonical"]')||{}).href||'—';
+      say('🌐 এই হোস্ট: '+esc(location.origin)+'<br>🔗 Canonical: '+esc(can)
+        +'<br>🗺 Sitemap URLs: '+((sm.match(/<loc>/g)||[]).length)+' (প্রতি টাইটেলের deep linkসহ, দুই হোস্ট)'
+        +'<br>🔍 <a href="https://search.google.com/search-console" target="_blank" rel="noopener">Google Search Console</a>'
+        +' — দুই হোস্টই verified; আসল index অবস্থা ওখানেই দেখা যায়, সাইটের ভিতরে Google-এর data আসে না (static সীমা)।');
+    }catch(e){say('❌ Check হয়নি: '+esc(e.message))}};
+    /* 49: encrypted sync code (AES-GCM, password never saved) */
+    const storeDump=()=>{const s={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);
+      if(/^(cg_|mg)/.test(k)&&!/pin|hash|secret|2fa/i.test(k))s[k]=localStorage.getItem(k)}return s};
+    const keyFrom=async(pw,salt)=>{const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+      return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:150000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])};
+    const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+    const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+    document.getElementById('mgEncSyncCopy').onclick=async()=>{const pw=document.getElementById('mg313Pw').value;
+      if(!pw){say('❌ আগে password দাও');return}
+      const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+      const key=await keyFrom(pw,salt);
+      const data=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify({store:storeDump()})));
+      const code='MG313:'+b64(new TextEncoder().encode(JSON.stringify({salt:b64(salt),iv:b64(iv),data:b64(data)})));
+      try{await navigator.clipboard.writeText(code);say('✅ Encrypted sync code copy হয়েছে — অন্য ফোনে password দিয়ে paste করো')}catch(e){prompt('Sync code copy করো:',code)}};
+    document.getElementById('mgEncSyncPaste').onclick=async()=>{const pw=document.getElementById('mg313Pw').value;
+      if(!pw){say('❌ আগে password দাও');return}
+      const code=prompt('Encrypted sync code paste করো:');if(!code)return;
+      try{const d=JSON.parse(new TextDecoder().decode(unb64(code.trim().replace(/^MG313:/,''))));
+        const key=await keyFrom(pw,unb64(d.salt));
+        const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(d.iv)},key,unb64(d.data));
+        const store=JSON.parse(new TextDecoder().decode(pt)).store;let n=0;
+        Object.entries(store).forEach(([k,v])=>{if(/^(cg_|mg)/.test(k)&&!/pin|hash|secret|2fa/i.test(k)){localStorage.setItem(k,v);n++}});
+        say('✅ Sync হয়েছে ('+n+'টা) — সাইট আবার খুলো');
+      }catch(e){say('❌ Sync হয়নি — password/code মেলেনি')}};
+  };
+  const tick=()=>{build();applyHome();liveDecorate();avif()};
+  new MutationObserver(tick).observe(document.body,{childList:true,subtree:true});
+  document.addEventListener('DOMContentLoaded',tick);tick();
 }catch(e){}})();

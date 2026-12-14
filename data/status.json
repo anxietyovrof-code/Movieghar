@@ -1,10 +1,10 @@
 {
- "checkedAt": "2026-12-14T09:48:38+06:00",
+ "checkedAt": "2026-12-14T10:00:00+06:00",
  "liveChannels": 100,
  "recentFixes": [
+  "বাদ পড়া পয়েন্ট: director তথ্য ২০২টা, প্রতি টাইটেল sitemap, Skip Recap, 2FA gate, encrypted sync (v313)",
   "Roadmap বাকি পয়েন্ট: encrypted backup, profile watchlist, favourite channel, director search, local 2FA (v312)",
-  "Recheck 103: player branding মুভিঘর ঠিক করা হয়েছে (v311)",
-  "Roadmap v300–v310: health dashboard, profiles, Kids Mode, data saver, backup/restore, accessibility (v310)"
+  "Recheck 103: player branding মুভিঘর ঠিক করা হয়েছে (v311)"
  ],
  "titles": {
   "total": 4164,
@@ -12,5 +12,5 @@
   "series": 415,
   "natoks": 1906
  },
- "version": "v312"
+ "version": "v313"
 }

@@ -706,6 +706,7 @@ _ALLOWED_HOSTS = {
     "archive.org", "api.github.com", "thumb.wikimedia.org",
     "upload.wikimedia.org", "images-assets.nasa.gov",  # v288/v292 legal sources
     "anxietyovrof-code.github.io", "movieghar-32l.pages.dev",
+    "query.wikidata.org",  # v313 director/writer fill (SPARQL, strict)
 }
 _MAX_HTTP_BYTES = 8 * 1024 * 1024
 _MAX_FEED_BYTES = 32 * 1024 * 1024
@@ -2150,6 +2151,8 @@ def _validate_feed_candidate(feed, baseline):
     # only from allowlisted image hosts, sane year/episode counts.
     base_by_id = {e.get("youtubeId"): e for e in baseline
                   if isinstance(e, dict) and e.get("youtubeId")}
+    _baseline_posters = {e.get("poster") for e in baseline
+                         if isinstance(e, dict) and e.get("poster")}
     for entry in feed:
         yid = entry.get("youtubeId")
         old = base_by_id.get(yid) if yid else None
@@ -2173,7 +2176,10 @@ def _validate_feed_candidate(feed, baseline):
                     r"<\s*script|javascript\s*:|on\w+\s*=", v, re.I):
                 raise FeedGuardError(f"script-like {field} refused")
         poster = entry.get("poster")
-        if poster and not _url_allowed(poster):
+        if poster and not _url_allowed(poster) and poster not in _baseline_posters:
+            # v313: a NEW/changed poster from a non-allowlisted host is
+            # refused; a legacy poster already in the baseline feed must
+            # not abort the whole write (run #65 cast-fill failure).
             raise FeedGuardError("poster host not allowlisted — refused")
         year = entry.get("year")
         if year not in (None, "") and not (
@@ -6866,7 +6872,8 @@ def _main():
                                        "dup-check", "weekly-report",
                                        "backup", "health-check",
                                        "self-repair", "requests", "bug-scan",
-                                       "repair-meta", "merge-feed", "az-maintain", "complaints"],
+                                       "repair-meta", "merge-feed", "az-maintain", "complaints",
+                                       "director-fill"],
                     default="movie",
                     help="hunt full movies (default), full natoks, "
                          "or full series episodes; replace-dead audits "
@@ -6900,6 +6907,21 @@ def _main():
         return run_merge_feed(args)
     if _schedule_retry_guard():
         return 0
+    # v313 owner switch: data/ai-control.json holdAutoPush=true pauses
+    # every feed-changing mode (read-only checks still run). Default
+    # false = hourly hunt continues; owner edits the file on GitHub.
+    if args.kind not in ("bug-scan", "health-check", "dup-check",
+                         "livetv-detect", "weekly-report", "backup",
+                         "merge-feed"):
+        try:
+            _ctl = json.load(open(os.path.join(
+                args.root, "data/ai-control.json"), encoding="utf-8"))
+        except Exception:
+            _ctl = {}
+        if _ctl.get("holdAutoPush"):
+            log("[ai-control] holdAutoPush=true — feed-changing mode "
+                f"{args.kind} held by owner switch; report only.")
+            return 0
 
     if args.kind in ("search-hunt", "requests"):
         return run_search_hunt(args)
@@ -6927,6 +6949,8 @@ def _main():
         return run_backup(args)
     if args.kind == "az-maintain":
         return run_az_maintain(args)
+    if args.kind == "director-fill":
+        return run_director_fill(args)
     if args.kind == "complaints":
         return run_complaints(args)
     if args.kind == "bug-scan":
@@ -6947,6 +6971,10 @@ def _main():
             run_rating_fill(_ra)  # v292 correct IMDb ratings hourly
         except Exception as e:  # noqa: BLE001
             log(f"[rating-fill] skipped safely: {e}")
+        try:
+            run_director_fill(_ra)  # v313 director/writer fill hourly
+        except Exception as e:  # noqa: BLE001
+            log(f"[director-fill] skipped safely: {e}")
         return rc
     if args.kind == "self-repair":
         return run_self_repair(args)
@@ -7272,7 +7300,8 @@ APP_ICON_V297 = True  # v297: app icon = premium gold double-ring; favicon+manif
 APP_ICON_4K_V298 = True
 SELF_CANONICAL_V299 = True
 ROADMAP_V300_V310 = True
-ROADMAP_REMAINING_V312 = True  # v312: remaining roadmap points, static alternatives (owner 2026-12-14)  # v310: 120-point roadmap (owner 2026-12-14 "এগুলো করো" + "এআই কে ও শিখাও")  # v299: canonical relative (./ + player.html) so each host is its own canonical; hosts stay separate, never hardcode one host (owner 2026-12-14)  # v298: 4K app icon 3840x3840 vector icons/icon.svg + manifest sizes 3840x3840 (owner 2026-12-14 "4k icon site app e lagaw")
+ROADMAP_REMAINING_V312 = True
+ROADMAP_MISSING_V313 = True  # v313: missing points round 2 (owner 2026-12-14)  # v312: remaining roadmap points, static alternatives (owner 2026-12-14)  # v310: 120-point roadmap (owner 2026-12-14 "এগুলো করো" + "এআই কে ও শিখাও")  # v299: canonical relative (./ + player.html) so each host is its own canonical; hosts stay separate, never hardcode one host (owner 2026-12-14)  # v298: 4K app icon 3840x3840 vector icons/icon.svg + manifest sizes 3840x3840 (owner 2026-12-14 "4k icon site app e lagaw")
 LEGAL_FREE_SOURCES = ("upload.wikimedia.org", "images-assets.nasa.gov",
                       "download.blender.org")
 FRESH_CODE_MARKERS = {
@@ -7291,8 +7320,10 @@ FRESH_CODE_MARKERS = {
                   "ROADMAP_V300_V310", "mgRoadmapBox", "mgHealthBtn",
                   "mgKids", "mgDataSaver", "mgErrorLog", "mgVitals",
                   "ROADMAP_REMAINING_V312", "mg312Box", "mgFavChannels",
-                  "mgEncExport", "mgTrendCountry"),  # v296 A-to-Z; v289 poster IMDb badge
-    "css/app.css": ("mgShimmer", "mg-sub-safe", "::cue", "imdb-rating-badge", "mg-roadmap", "mg-kids", "mg-fav-star"),  # v289
+                  "mgEncExport", "mgTrendCountry",
+                  "ROADMAP_MISSING_V313", "mg313Box", "mgSkipRecap",
+                  "__mg2faGate", "mgRecentChannels", "mgEncSyncCopy"),  # v296 A-to-Z; v289 poster IMDb badge
+    "css/app.css": ("mgShimmer", "mg-sub-safe", "::cue", "imdb-rating-badge", "mg-roadmap", "mg-kids", "mg-fav-star", "ROADMAP_MISSING_V313", "mg313-toast"),  # v289
     "player.html": ("og:title", "canonical", "মুভিঘর", "rel=\"icon\"", "icons/icon.svg"),
     "robots.txt": ("Sitemap:",),
     "scripts/free_ai_hunt.py": ("GOOD_MOVIE_MIN_RATING",
@@ -7302,7 +7333,7 @@ FRESH_CODE_MARKERS = {
                                 "GOOD_MOVIE_HUNT_PROVIDERS", "run_rating_fill",
                                 "RATING_FILL_MAX_FILLS",
                                 "RATING_BULK_V295",
-                                "cinemeta-live.strem.io", "AZ_MASTER_V296", "APP_ICON_V297", "APP_ICON_4K_V298", "SELF_CANONICAL_V299", "ROADMAP_V300_V310", "ROADMAP_REMAINING_V312",
+                                "cinemeta-live.strem.io", "AZ_MASTER_V296", "APP_ICON_V297", "APP_ICON_4K_V298", "SELF_CANONICAL_V299", "ROADMAP_V300_V310", "ROADMAP_REMAINING_V312", "ROADMAP_MISSING_V313", "run_director_fill", "ai-control.json",
                                 "FEED-SIZE"),  # v296 A-to-Z master
 }
 
@@ -7819,6 +7850,80 @@ def run_complaints(args):
     return 0
 
 
+# v313 director/writer fill (owner 2026-12-14: director search had
+# code but 0 data). Wikidata SPARQL, ONE batch of <=40 names per run
+# (endpoint rate-limits hard: 429 = stop immediately, never retry in
+# the same run). Strict identity: exact English label + exact release
+# year + exactly ONE matching film/series item; ambiguous = skip.
+# Never overwrite, never guess. Rides health-check hourly.
+DIRECTOR_FILL_BATCH = 40
+
+def run_director_fill(args):
+    import urllib.parse as _up
+    feed, _i, _t = load_feed(args.root)
+    todo = [e for e in feed if e.get("kind") in ("movie", "series")
+            and isinstance(e.get("year"), int)
+            and not e.get("director")
+            and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 .:'&!?,()\-]*",
+                             e.get("name") or "")]
+    if not todo:
+        log("[director-fill] nothing to fill")
+        return 0
+    slot = int(time.time() // 3600)
+    start = (slot * DIRECTOR_FILL_BATCH) % len(todo)
+    batch = (todo[start:] + todo[:start])[:DIRECTOR_FILL_BATCH]
+    names = sorted({e["name"] for e in batch})
+    vals = " ".join(json.dumps(n) + "@en" for n in names)
+    q = ("SELECT ?item ?label ?year ?dirLabel ?wriLabel WHERE { "
+         f"VALUES ?label {{ {vals} }} ?item rdfs:label ?label. "
+         "{?item wdt:P31/wdt:P279* wd:Q11424} UNION "
+         "{?item wdt:P31/wdt:P279* wd:Q5398426} "
+         "?item wdt:P577 ?d. BIND(YEAR(?d) AS ?year) "
+         "OPTIONAL{?item wdt:P57 ?dir} OPTIONAL{?item wdt:P58 ?wri} "
+         'SERVICE wikibase:label{bd:serviceParam '
+         'wikibase:language "en"} }')
+    url = ("https://query.wikidata.org/sparql?"
+           + _up.urlencode({"query": q, "format": "json"}))
+    _r = http_get(url, timeout=60)
+    if _r is None or _r.status_code != 200:
+        # 429/rate-limit or network: stop immediately, never retry
+        # in the same run; next hourly run tries the next batch.
+        log("[director-fill] Wikidata unavailable "
+            f"({getattr(_r, 'status_code', 'network')}) — skipped")
+        return 0
+    try:
+        data = _r.json()
+    except Exception:
+        log("[director-fill] Wikidata reply not JSON — skipped")
+        return 0
+    found = {}
+    for b in data.get("results", {}).get("bindings", []):
+        key = (b["label"]["value"], int(b["year"]["value"]))
+        r = found.setdefault(key, {"items": set(), "director": set(),
+                                   "writer": set()})
+        r["items"].add(b["item"]["value"])
+        for f, src in (("director", "dirLabel"), ("writer", "wriLabel")):
+            if src in b and not re.fullmatch(r"Q\d+", b[src]["value"]):
+                r[f].add(b[src]["value"])
+    filled = 0
+    for e in batch:
+        r = found.get((e["name"], e["year"]))
+        if not r or len(r["items"]) != 1:
+            continue  # ambiguous or unknown: never guess
+        if r["director"]:
+            e["director"] = sorted(r["director"])[:3]; filled += 1
+            log(f"[director-fill] {e['name']} ({e['year']}) -> "
+                f"{e['director']}")
+        if r["writer"] and not e.get("writer"):
+            e["writer"] = sorted(r["writer"])[:3]
+    if filled and args.apply and not args.dry_run:
+        _write_feed(args.root, feed)
+    log(f"[director-fill] filled={filled} batch={len(batch)} "
+        f"remaining~{len(todo)}")
+    return 0
+
+
+
 def run_az_maintain(args):
     """A-to-Z maintenance taught 2026-12-13: verified year-fill,
     status.json refresh (views panel counts), sitemap lastmod, growth
@@ -7881,29 +7986,38 @@ def run_az_maintain(args):
             # manifest.webmanifest is NOT in the free-AI commit
             # allowlist (workflow gate) -- audit flags mismatch for
             # Muse; writing it here would fail the whole run commit.
+        # v313: rebuild per-title sitemap every run (both hosts,
+        # hosts stay separate; adult titles never listed). Slug must
+        # match js/app.js __mgSlug exactly.
         sm=os.path.join(args.root,"sitemap.xml")
-        if os.path.exists(sm):
-            x=open(sm,encoding="utf-8").read()
-            x=re.sub(r"<lastmod>[^<]+</lastmod>",f"<lastmod>{now.date().isoformat()}</lastmod>",x)
-            for _h in SITE_HOSTS:  # v279: both hosts always in sitemap
-                if _h not in x:
-                    x=x.replace("</urlset>",
-                        f"  <url>\n    <loc>{_h}</loc>\n"
-                        f"    <lastmod>{now.date().isoformat()}</lastmod>\n"
-                        "    <changefreq>daily</changefreq>\n"
-                        "    <priority>1.0</priority>\n  </url>\n</urlset>")
-            _atomic_write_text(sm,x)
-        else:  # derived file: rebuild fresh, never leave it missing
-            _urls="".join(
-                f"  <url>\n    <loc>{h}</loc>\n"
-                f"    <lastmod>{now.date().isoformat()}</lastmod>\n"
-                "    <changefreq>daily</changefreq>\n"
-                "    <priority>1.0</priority>\n  </url>\n"
-                for h in SITE_HOSTS)
-            _atomic_write_text(sm,'<?xml version="1.0" encoding="UTF-8"?>\n'
-                '<urlset xmlns="http://www.sitemaps.org/schemas/'
-                f'sitemap/0.9">\n{_urls}</urlset>\n')
-            log("[az-maintain] sitemap.xml was missing; rebuilt fresh")
+        def _slug313(nm):
+            x=re.sub(r"[^a-z0-9\u0980-\u09ff]+","-",
+                     (nm or "title").lower()).strip("-")[:60].strip("-")
+            return x or "title"
+        _today=now.date().isoformat(); _lines=[
+            '<?xml version="1.0" encoding="UTF-8"?>',
+            "<!-- v313: per-title deep links for both hosts -->",
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+        for _h in SITE_HOSTS:
+            _lines.append(f"  <url><loc>{_h}</loc><lastmod>{_today}"
+                          "</lastmod><changefreq>daily</changefreq>"
+                          "<priority>1.0</priority></url>")
+            _lines.append(f"  <url><loc>{_h}player.html</loc>"
+                          f"<lastmod>{_today}</lastmod>"
+                          "<changefreq>monthly</changefreq>"
+                          "<priority>0.5</priority></url>")
+            for _e in feed:
+                if _e.get("adult"): continue
+                _u=(_h+"?watch="+_slug313(_e.get("name"))+"-"
+                    +(_e.get("youtubeId") or ""))
+                _lm=_e.get("addedDate") or _today
+                _lines.append(f"  <url><loc>{_u}</loc><lastmod>{_lm}"
+                              "</lastmod><changefreq>weekly"
+                              "</changefreq><priority>0.6</priority>"
+                              "</url>")
+        _lines.append("</urlset>")
+        _atomic_write_text(sm,"\n".join(_lines)+"\n")
+        log(f"[az-maintain] sitemap rebuilt: {len(_lines)-4} urls")
     _after=_freshness_audit(args.root,feed)
     log(f"[az-maintain] freshness after: fresh={_after['fresh']} "
         f"bugs={_after['bugs']}")

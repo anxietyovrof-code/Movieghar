@@ -51,3 +51,16 @@ diagnostics, one-click recovery + snapshot, API/repo + SEO checks,
 WebP posters, admin roles, local TOTP 2FA, AI approval + audit
 export. Still impossible on static hosting: server accounts, true
 cross-device sync, server-side 2FA/permissions.
+
+## v313 — missing points round 2 (owner 2026-12-14)
+Director/writer data filled verified via Wikidata (202 director,
+87 writer; hourly director-fill, 1 SPARQL batch, 429 = stop),
+per-title sitemap both hosts (8,312 URLs, az-maintain rebuilds
+hourly), Skip Recap, 2FA gate before admin panel, encrypted sync
+code, Live TV recent row + favourite pin + ok/fail uptime,
+trending-by-country rating sort, Home hide/order, optional AVIF
+proxy toggle, SEO duplicate + render test, indexing dashboard,
+owner hold switch data/ai-control.json, legacy-poster guard fix
+(run #65). Still impossible on static hosting: server accounts,
+true cross-device auto-sync, server-side 2FA/permissions, Google
+indexing date.

@@ -676,3 +676,8 @@ body.mg-datasaver .hero-media img{filter:none}
 .mg-fav-star{position:absolute;top:6px;right:6px;z-index:3;background:rgba(0,0,0,.65);color:#d4af37;border:1px solid #d4af37;border-radius:50%;width:34px;height:34px;font-size:18px;line-height:1;cursor:pointer}
 .mg-live-bar{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.5rem 0}
 #mgTrendCountry{background:#111;color:#f5e7c1;border:1px solid #d4af37;border-radius:8px;padding:.35rem}
+
+/* ROADMAP_MISSING_V313 */
+.mg313-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:rgba(20,16,4,.92);color:#f5d67b;padding:10px 18px;border-radius:999px;z-index:9999;opacity:0;transition:opacity .3s;pointer-events:none;font-size:.95rem}
+.mg313-recent{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0;color:var(--muted,#aaa)}
+.mg313-chip{background:var(--surface,#1a1a1a);color:inherit;border:1px solid rgba(245,214,123,.4);border-radius:999px;padding:6px 12px;cursor:pointer}

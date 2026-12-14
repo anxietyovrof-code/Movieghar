@@ -782,3 +782,43 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
   `ROADMAP_REMAINING_V312`, `mg312Box`, `mgFavChannels`,
   `mgEncExport`, `mgTrendCountry`, css-এ `mg-fav-star`।
   হারালে জোরে বাগ/proposal; code self-edit নয়।
+
+### S. বাদ পড়া পয়েন্ট round 2 (v313, মালিক 2026-12-14)
+- মালিক: "যা,যা বাদ গেছে সেগুলোর কাজ কাম শুরু করে দাও"।
+- Director/writer তথ্য: Wikidata যাচাইয়ে ২০২ টাইটেলে director,
+  ৮৭টায় writer বসেছে (exact নাম + exact বছর + একটাই item;
+  ambiguous বাদ)। ফ্রি এআই প্রতি ঘণ্টায় `director-fill` চালাবে
+  (health-check-এর সাথে): একবারে সর্বোচ্চ ৪০ নামের একটাই
+  SPARQL batch; **429/rate-limit হলে সঙ্গে সঙ্গে থামবে, একই
+  রানে retry নয়** — পরের ঘণ্টায় পরের batch। অনুমান কখনো নয়,
+  overwrite নয়। Detail পেজে 🎬/✍️ chip, search-এ director/
+  writer মিলবে।
+- Sitemap: প্রতি টাইটেলের `?watch=` deep link দুই হোস্টেই
+  (৮,৩১২ URL; adult কখনো নয়)। az-maintain প্রতি ঘণ্টায়
+  feed থেকে পুরো sitemap আবার বানাবে; slug app.js-এর
+  `__mgSlug`-এর সাথে হুবহু এক।
+- Skip Recap toggle (লম্বা native ভিডিওতে seek+toast, player
+  design freeze অপরিবর্তিত), 2FA এখন Admin panel খোলার
+  **আগে** আটকায় (secret এই ফোনেই — server 2FA নয়),
+  encrypted sync code (AES-GCM, password সেভ হয় না),
+  Live TV recent row + favourite উপরে pin + ok/fail uptime,
+  দেশ অনুযায়ী Trending rating অনুযায়ী সাজানো, Home section
+  hide/order, AVIF poster ঐচ্ছিক proxy toggle (default off,
+  JPG fallback), SEO duplicate + static render test,
+  indexing dashboard (sitemap/canonical + Search Console link;
+  Google-এর আসল data সাইটে আসে না — static সীমা)।
+- Owner switch `data/ai-control.json`: `holdAutoPush=true`
+  করলে feed-বদলানো সব mode থামবে (শুধু report/check চলবে)।
+  Default false — hourly hunt চলতেই থাকবে।
+- Run #65 শিক্ষা: legacy poster (allowlist-এর বাইরের পুরনো
+  host) cast-fill-এর পুরো write আটকে দিয়েছিল। এখন guard
+  শুধু নতুন/বদলানো poster আটকায়, baseline-এর পুরনো poster
+  নয়।
+- সৎ সীমা অপরিবর্তিত: server account/true auto-sync/server
+  2FA/Google indexing তারিখ — কখনো "হয়ে গেছে" বলবে না।
+- প্রতি ঘণ্টার bug-scan marker যাচাই করবে:
+  `ROADMAP_MISSING_V313`, `mg313Box`, `mgSkipRecap`,
+  `__mg2faGate`, `mgRecentChannels`, `mgEncSyncCopy`,
+  css-এ `mg313-toast`, script-এ `run_director_fill` +
+  `ai-control.json`। হারালে জোরে বাগ/proposal; code
+  self-edit নয়।
