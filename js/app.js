@@ -41,16 +41,25 @@ async function mgRequireAdmin() {
    only the authenticated Movieghar admin can write through RLS policies. */
 async function mgCloudLoadTitles() {
   try {
-    const { data, error } = await mgSupabase().from('movieghar_titles').select('id,payload').order('updated_at', { ascending: false });
-    if (error) throw error;
-    if (Array.isArray(data) && data.length) {
+    const client = mgSupabase();
+    const data = [];
+    // Supabase projects commonly cap one response at 1,000 rows.
+    // Page explicitly so the complete shared catalog is restored.
+    for (let from = 0; ; from += 500) {
+      const { data: page, error } = await client.from('movieghar_titles')
+        .select('id,payload').order('updated_at', { ascending: false }).range(from, from + 499);
+      if (error) throw error;
+      data.push(...(page || []));
+      if (!page || page.length < 500) break;
+    }
+    if (data.length) {
       const cloudItems = data.map(row => row && row.payload).filter(item => item && typeof item.id === 'string' && typeof item.name === 'string');
       const merged = new Map((Array.isArray(S.customTitles) ? S.customTitles : []).filter(item => item && item.id).map(item => [String(item.id), item]));
       for (const item of cloudItems) merged.set(String(item.id), item);
       S.customTitles = Array.from(merged.values());
       LS.set('titles', S.customTitles);
     }
-    return Array.isArray(data) ? data.length : 0;
+    return data.length;
   } catch (error) {
     console.warn('[Movieghar] Cloud catalog unavailable; keeping this device catalog.', error);
     return -1;
@@ -59,9 +68,13 @@ async function mgCloudLoadTitles() {
 async function mgCloudSaveTitles(items) {
   if (!Array.isArray(items) || !items.length) return;
   if (!(await mgRequireAdmin())) throw new Error('Admin session required');
-  const rows = items.map(item => ({ id: String(item.id), payload: item }));
-  const { error } = await mgSupabase().from('movieghar_titles').upsert(rows, { onConflict: 'id' });
-  if (error) throw error;
+  const client = mgSupabase();
+  // Small batches avoid request-size limits on a multi-thousand-title import.
+  for (let i = 0; i < items.length; i += 100) {
+    const rows = items.slice(i, i + 100).map(item => ({ id: String(item.id), payload: item }));
+    const { error } = await client.from('movieghar_titles').upsert(rows, { onConflict: 'id' });
+    if (error) throw error;
+  }
 }
 async function mgCloudDeleteTitle(id) {
   if (!(await mgRequireAdmin())) throw new Error('Admin session required');
@@ -70,22 +83,40 @@ async function mgCloudDeleteTitle(id) {
 }
 async function mgCloudMigrateLocalTitles() {
   if (!(await mgRequireAdmin())) throw new Error('Admin session required');
-  const local = Array.isArray(S.customTitles) ? S.customTitles : [];
-  const { data, error } = await mgSupabase().from('movieghar_titles').select('id');
-  if (error) throw error;
-  const known = new Set((data || []).map(row => String(row.id)));
-  const missing = local.filter(item => item && item.id && !known.has(String(item.id)));
+  // Load owner-added repo feeds before taking the snapshot. This includes
+  // feed-backed extensions; metadata-only/search-only adapters are not
+  // treated as playable movie sources.
+  await loadCustomRepos();
+  const candidates = [
+    ...(Array.isArray(S.catalog) ? S.catalog : []),
+    ...(Array.isArray(S.customTitles) ? S.customTitles : [])
+  ];
+  const byId = new Map();
+  for (const item of candidates) {
+    if (!item || !item.id || typeof item.name !== 'string' || !item.name.trim()) continue;
+    byId.set(String(item.id), item);
+  }
+  const local = Array.from(byId.values());
+  const client = mgSupabase();
+  const known = new Set();
+  for (let from = 0; ; from += 500) {
+    const { data, error } = await client.from('movieghar_titles').select('id').range(from, from + 499);
+    if (error) throw error;
+    for (const row of data || []) known.add(String(row.id));
+    if (!data || data.length < 500) break;
+  }
+  const missing = local.filter(item => !known.has(String(item.id)));
   if (missing.length) await mgCloudSaveTitles(missing);
   await mgCloudLoadTitles();
   refreshLibrary(); renderAll(); renderAdminTitles();
-  return { added: missing.length, total: local.length };
+  return { added: missing.length, total: local.length, sources: S.providers.filter(p => p.enabled && p.source === 'custom').length };
 }
 function mgEnsureCloudTools() {
   const panel = $('#adminPanel');
   if (!panel || $('#mgCloudCatalogTools')) return;
   const box = h('div', { id: 'mgCloudCatalogTools', class: 'admin-section' });
   const title = h('h3', { text: '☁️ Supabase কনটেন্ট সিঙ্ক' });
-  const note = h('p', { class: 'hint', text: 'এই ডিভাইসের পুরোনো অ্যাডমিন মুভিগুলো একবার Supabase-এ কপি করুন। আগে থেকে থাকা Cloud কনটেন্ট overwrite হবে না।' });
+  const note = h('p', { class: 'hint', text: 'এই সাইটের মূল ফিড, চালু থাকা feed-ভিত্তিক Repo/Extension এবং পুরোনো অ্যাডমিন মুভি Supabase-এ কপি করুন। আগে থেকে থাকা Cloud কনটেন্ট overwrite হবে না।' });
   const btn = h('button', { class: 'btn', type: 'button', text: 'পুরোনো মুভি Supabase-এ কপি করুন' });
   const status = h('p', { class: 'hint', id: 'mgCloudCatalogStatus', text: '' });
   btn.addEventListener('click', async () => {
@@ -5590,9 +5621,10 @@ async function loadCustomRepos() {
       for (const p of normalizePluginList(plugins)) {
         let pid = providerIdFor(p);
         if (S.providers.some(x => x.id === pid)) { let n = 2; while (S.providers.some(x => x.id === pid + '@custom' + n)) n++; pid = pid + '@custom' + n; }
+        if (S.providers.some(x => x.repoUrl === r.url && x.name === p.name)) continue;
         const prov = { id: pid, name: p.name, type: p.type, cost: p.cost, status: p.status, enabled: saved[pid] !== false && r.enabled !== false, health: p.requiresApiKey ? 'needs_key' : 'unknown', description: p.description || '', source: 'custom', manifest: p, repoUrl: r.url };
         S.providers.push(prov);
-        loadProviderFeed(prov);
+        await loadProviderFeed(prov);
       }
     } catch (e) { logSync('custom repo failed: ' + r.url, 'warn'); }
   }
