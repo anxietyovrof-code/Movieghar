@@ -1036,3 +1036,14 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
   animation নিষেধ; ছবি lazy + async decode থাকবে।
 - নতুন সারি/ফিচার যোগ করলে একই নিয়ম: ভারী কাজ idle-তে,
   কার্ড সংখ্যা সীমিত।
+
+## AC. ফোন ফ্রিজ নয় — গভীর পারফরম্যান্স (মালিক 2026-12-14 রাত)
+- Marker `PERF_DEEP_V323` হারালে প্রতি ঘণ্টার bug-scan-এ বাগ।
+- সাইটে ঢুকলেই ফোনের কাজ বন্ধ হয়ে যাওয়া যাবে না। নিষেধ:
+  body-wide MutationObserver-এ প্রতি mutation-এ full-page scan
+  (debounce/idle বাধ্যতামূলক), নিজের DOM বদলে নিজেই আবার
+  trigger হওয়া loop (Live TV reorder), entry-র সময় Supabase
+  পুরো catalog + MB localStorage write, YT API warm-up প্রথম
+  paint-এর আগে, একই মুহূর্তে বারবার full renderAll।
+- ভারী background কাজ (cloud/mega/custom/open feed) idle-তে;
+  renderAll coalesced (rAF); visibleLibrary hidden-set cached।

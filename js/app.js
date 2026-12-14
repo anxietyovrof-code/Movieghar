@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v322'; /* PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v323'; /* PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -56,8 +56,8 @@ async function mgCloudLoadTitles() {
       const cloudItems = data.map(row => row && row.payload).filter(item => item && typeof item.id === 'string' && typeof item.name === 'string');
       const merged = new Map((Array.isArray(S.customTitles) ? S.customTitles : []).filter(item => item && item.id).map(item => [String(item.id), item]));
       for (const item of cloudItems) merged.set(String(item.id), item);
-      S.customTitles = Array.from(merged.values());
-      LS.set('titles', S.customTitles);
+      const _prev=(S.customTitles||[]).length; S.customTitles = Array.from(merged.values());
+      if(S.customTitles.length!==_prev){try{LS.set('titles', S.customTitles)}catch(e){}} /* PERF_DEEP_V323: no MB localStorage write on every entry */
     }
     return data.length;
   } catch (error) {
@@ -1181,12 +1181,14 @@ async function resolveCandidates(item) {
 
 /* ---------------- rendering ---------------- */
 function providerEnabled(id) { const p = S.providers.find(x => x.id === id); return !p || p.enabled; }
+let _mgHidCache=null,_mgHidAt=0;
+function mgHiddenSet(){const n=Date.now();if(_mgHidCache&&n-_mgHidAt<5000)return _mgHidCache;try{_mgHidCache=new Set(JSON.parse(localStorage.getItem('mgHiddenTitles')||'[]'))}catch(e){_mgHidCache=new Set()}_mgHidAt=n;return _mgHidCache} /* PERF_DEEP_V323 */
 function visibleLibrary() {
   /* v162: 18+ guard — feed entries flagged adult: true NEVER appear in any
      library surface (all tabs' grids, search, Trending, Continue Watching,
      hero, Collections, filter options). They live only in the 18+ folder
      (S.adultItems, see feedAdultItems). */
-  const _hid=new Set(JSON.parse(localStorage.getItem('mgHiddenTitles')||'[]'));return S.library.filter(it => providerEnabled(it.provider) && !it.adult && !(Number(it.year) > 0 && Number(it.year) < 2000) && !_hid.has(it.youtubeId) && !_hid.has(it.name)); /* v319: pre-2000 never surfaces (cloud/local seeds included) */
+  const _hid=mgHiddenSet();return S.library.filter(it => providerEnabled(it.provider) && !it.adult && !(Number(it.year) > 0 && Number(it.year) < 2000) && !_hid.has(it.youtubeId) && !_hid.has(it.name)); /* v319: pre-2000 never surfaces (cloud/local seeds included) */
 }
 /* v277 (user 2026-12-13 22:46): dub purity — tapping Bengali/Hindi/Urdu
    Dubbed must show ONLY that dub, nothing else. The grid already filtered
@@ -1275,7 +1277,7 @@ function filteredItems() {
      comparator read addedAt only, so every feed item scored 0 and the sort
      did nothing. addedDate desc, then addedAt desc, then feed position desc
      (same-day additions, latest first) — same tiebreak as Trending. */
-  else if (s === 'newest') { const idx = new Map(S.library.map((it, i) => [it, i])); items.sort((a, b) => (b.addedDate || '').localeCompare(a.addedDate || '') || (b.addedAt || 0) - (a.addedAt || 0) || (idx.get(b) - idx.get(a))); }
+  else if (s === 'newest') { if(!S._idxMap||S._idxFor!==S.library){S._idxMap=new Map(S.library.map((it,i)=>[it,i]));S._idxFor=S.library} const idx=S._idxMap; /* PERF_DEEP_V323 */ items.sort((a, b) => (b.addedDate || '').localeCompare(a.addedDate || '') || (b.addedAt || 0) - (a.addedAt || 0) || (idx.get(b) - idx.get(a))); }
   /* v218 (user 2026-12-10 22:25): Home mixes movies + natoks. Natok
      batches used to land as one solid block (same addedDate, adjacent
      feed positions), so the top of Home looked natok-only for a stretch.
@@ -3602,7 +3604,12 @@ document.addEventListener('click',e=>{
   if(e.target&&e.target.id==='randomBtn'){const lib=visibleLibrary().filter(it=>it.kind==='movie');if(lib.length)openDetail(lib[Math.floor(Math.random()*lib.length)]);}
 });
 
-function renderAll() { /* PERF_NO_HANG_V322: paint first screen first, heavy rows when idle — phone must not hang on entry */
+let _mgRenderQueued=false;
+function renderAll() { /* PERF_DEEP_V323: coalesce bursts (init+setTab+cloud+mega used to each full-render) */
+  if(_mgRenderQueued)return; _mgRenderQueued=true;
+  requestAnimationFrame(()=>{_mgRenderQueued=false;_mgRenderAllNow()});
+}
+function _mgRenderAllNow() { /* PERF_NO_HANG_V322: paint first screen first, heavy rows when idle — phone must not hang on entry */
   renderHero(); renderContinue(); renderTrending();
   const idle = window.requestIdleCallback ? cb => requestIdleCallback(cb, { timeout: 1200 }) : cb => setTimeout(cb, 350);
   idle(() => { try { renderDiscovery(); renderCollections(); } catch (e) {} });
@@ -7294,29 +7301,25 @@ async function init() {
   S.library = []; S.uploadItems = [];
   applySettings();
   bindEvents(); bindPlayer();
-  try { ensureYtApi(); } catch (e) {} // v160: warm the IFrame API on page load, so the first movie can request 1080p at once instead of waiting for the API to arrive
+  setTimeout(()=>{try{ensureYtApi()}catch(e){}},2500); /* PERF_DEEP_V323: YT API warm-up after first paint, not during entry */
   bindGuideFab(); loadSiteStatus(); // v155: guide button + status fetch (background; fallback shows first)
   // Start the shared cloud catalog request immediately, but never make
   // visitors wait for thousands of remote rows before seeing the site.
   // The baked catalog is the fast first paint; cloud-only titles merge in
   // as soon as the background request finishes.
-  const cloudCatalogTask = mgCloudLoadTitles();
-  await loadBakedProviders();
+  await loadBakedProviders(); /* PERF_DEEP_V323: cloud catalog deferred to idle below */
   await loadBakedCatalog();
   await loadUploads();
   LS.set('repos', S.customRepos); // persist the owner's pre-loaded repos
   renderAll();
   restartHeroTimer();
-  loadOpenMoviesFeed(); // licensed/public-domain additions load after first paint
-  cloudCatalogTask.then((count) => {
-    if (count > 0) {
-      refreshLibrary();
-      renderAll();
-    }
-  }).catch((error) => {
-    console.warn('[Movieghar] Background cloud catalog load failed.', error);
+  const _idle=window.requestIdleCallback?cb=>requestIdleCallback(cb,{timeout:4000}):cb=>setTimeout(cb,1500);
+  _idle(()=>{ /* PERF_DEEP_V323: heavy background loads only when phone is idle */
+    loadOpenMoviesFeed();
+    mgCloudLoadTitles().then((count)=>{if(count>0){refreshLibrary();renderAll()}}).catch(()=>{});
+    syncMegaRepo(true);
+    loadCustomRepos();
   });
-  syncMegaRepo(true); // live sync in background; failure keeps the baked catalog
   // v171: restore the tab the user was on (saved by setTab) so a refresh
   // stays on the same tab instead of Home. Unknown/stale names fall back
   // to Home; 'discover'/'archive' are normalised inside setTab. 18+ still
@@ -7336,7 +7339,6 @@ async function init() {
   // round-trips) BEFORE the first paint. They only feed the providers
   // section below the fold, so load them after the first render instead;
   // loadProviderFeed re-renders the library when a feed arrives.
-  loadCustomRepos();
   // v180: a video chosen in player.html opens here in the main player.
   try { handlePlayHash(); } catch (e) {}
 }
@@ -7905,7 +7907,7 @@ if ('serviceWorker' in navigator) {
    Object.entries(data.store||{}).forEach(([k,v])=>{if(/^(mg|settings|watch|hist|fav)/i.test(k))localStorage.setItem(k,v)});
    document.getElementById('mgHealthOut').textContent='✅ Restore done — reopen the site.'}catch(err){document.getElementById('mgHealthOut').textContent='❌ Bad backup file'}})};};
  const build2=()=>{const k=document.getElementById('mgKids');if(k)k.checked=!!S.kids};
- new MutationObserver(()=>{build();apply()}).observe(document.body,{childList:true,subtree:true});
+ let _p=false;const _sched=()=>{if(_p)return;_p=true;setTimeout(()=>{_p=false;build();apply()},400)};new MutationObserver(_sched).observe(document.body,{childList:true,subtree:true}); /* PERF_DEEP_V323: debounced, was full-page scan per mutation batch */
  document.addEventListener('DOMContentLoaded',()=>{build();apply()});build();apply();
 }catch(e){}})();
 
@@ -8185,7 +8187,7 @@ if ('serviceWorker' in navigator) {
      localStorage.removeItem('mg2faSecret');sessionStorage.removeItem('mg2faOk');say('2FA off করা হয়েছে');};
  };
  const tick=()=>{build();profileSwap();decorateLive();trendCountry();webp();adminExtras();};
- new MutationObserver(tick).observe(document.body,{childList:true,subtree:true});
+ let _p=false;const _sched=()=>{if(_p)return;_p=true;setTimeout(()=>{_p=false;tick()},400)};new MutationObserver(_sched).observe(document.body,{childList:true,subtree:true}); /* PERF_DEEP_V323 */
  document.addEventListener('DOMContentLoaded',tick);tick();
 }catch(e){}})();
 
@@ -8222,8 +8224,9 @@ if ('serviceWorker' in navigator) {
     const cards=[...grid.querySelectorAll('.card')].filter(c=>c.querySelector('.live-badge'));
     if(!cards.length)return;
     const favs=ls('mgFavChannels',[]);
-    cards.slice().sort((a,b)=>{const an=(a.querySelector('.card-name')||{}).textContent||'',bn=(b.querySelector('.card-name')||{}).textContent||'';
-      return (favs.includes(bn.trim())?1:0)-(favs.includes(an.trim())?1:0)}).forEach(c=>grid.appendChild(c));
+    const _sorted=cards.slice().sort((a,b)=>{const an=(a.querySelector('.card-name')||{}).textContent||'',bn=(b.querySelector('.card-name')||{}).textContent||'';
+      return (favs.includes(bn.trim())?1:0)-(favs.includes(an.trim())?1:0)});
+    if(_sorted.some((c,i)=>c!==cards[i]))_sorted.forEach(c=>grid.appendChild(c)); /* PERF_DEEP_V323: was infinite MutationObserver loop on Live TV */
     cards.forEach(c=>{if(c.dataset.mg313)return;c.dataset.mg313='1';
       c.addEventListener('click',()=>{const n=((c.querySelector('.card-name')||{}).textContent||'').trim();lastChannel=n;
         let r=ls('mgRecentChannels',[]).filter(x=>x!==n);r.unshift(n);set('mgRecentChannels',r.slice(0,8))})});
@@ -8330,6 +8333,6 @@ if ('serviceWorker' in navigator) {
       }catch(e){say('❌ Sync হয়নি — password/code মেলেনি')}};
   };
   const tick=()=>{build();applyHome();liveDecorate();avif()};
-  new MutationObserver(tick).observe(document.body,{childList:true,subtree:true});
+  let _p=false;const _sched=()=>{if(_p)return;_p=true;setTimeout(()=>{_p=false;tick()},400)};new MutationObserver(_sched).observe(document.body,{childList:true,subtree:true}); /* PERF_DEEP_V323 */
   document.addEventListener('DOMContentLoaded',tick);tick();
 }catch(e){}})();

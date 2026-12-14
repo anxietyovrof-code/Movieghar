@@ -1,7 +1,7 @@
 /* Movieghar service worker — makes the app installable (PWA) and fast on repeat visits.
    Caches only same-origin app files (the app shell + local data). Videos, Archive.org
    and TMDb traffic always go to the network. Safe to delete: the site works without it. */
-const CACHE = 'movieghar-v322'; /* PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 */
+const CACHE = 'movieghar-v323'; /* PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 */
 const CORE = [
   './',
   'index.html',
@@ -46,7 +46,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
-  /* PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321: true one-tap download for CORS file hosts
+  /* PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321: true one-tap download for CORS file hosts
      (Wikimedia Commons). The page links to same-origin __mg_download;
      we stream the real file back with Content-Disposition attachment,
      so Chrome saves it into Downloads with system progress and no RAM

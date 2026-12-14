@@ -691,3 +691,7 @@ body.mg-datasaver .hero-media img{filter:none}
 .dl-badge{position:absolute;top:2.2rem;left:.45rem;background:linear-gradient(135deg,#f6d365,#d4af37);color:#000;font-size:.72rem;font-weight:900;padding:.18rem .55rem;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.55);z-index:2}
 .dl-picker-note{color:var(--muted);font-size:.85rem;text-align:center;padding:.1rem .5rem}
 .dl-picker button{font-weight:800}
+
+/* PERF_DEEP_V323: off-screen rows skip rendering; no card transition jank on touch */
+.row{content-visibility:auto;contain-intrinsic-size:auto 260px}
+@media (hover:none){.card{transition:none}}
