@@ -6676,11 +6676,6 @@ function bindEvents() {
   // is gone from index.html, so $('#tmdbConnect') would be null here).
   $('#adminLoginBtn').addEventListener('click', mgAdminLogin);
   $('#adminPassword').addEventListener('keydown', ev => { if (ev.key === 'Enter') mgAdminLogin(); });
-  $('#pinChangeBtn').addEventListener('click', () => {
-    $('#adminPanel').hidden = true; $('#pinSetup').hidden = false;
-    $('#pinNew').value = ''; $('#pinNew2').value = '';
-    clearAdminSession();
-  });
   $('#adminLockBtn').addEventListener('click', async () => { clearAdminSession(); try { await mgSupabase().auth.signOut(); } catch (_) {} $('#adminPanel').hidden = true; $('#supabaseAdminLogin').hidden = false; closeModal('adminModal'); toast(t('lockNow')); });
   $('#wipeBtn').addEventListener('click', async () => {
     if (!confirm(t('confirmDelete'))) return;
