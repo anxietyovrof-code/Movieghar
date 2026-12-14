@@ -7331,6 +7331,7 @@ BEST_MOVIE_HUNT_20261214 = True  # best-movie hunt gates: IMDb desc, runtime 85%
 # carries videoUrl (no youtubeId) so the download button works.
 # YouTube titles are never downloadable. Guide chapter X.
 DOWNLOADABLE_MP4_20261214 = True
+DOWNLOAD_QUALITY_V321 = True  # owner 2026-12-14: real download, gold button, honest 480p-4K renditions (guide ch. AA)
 TRENDING_LAYOUT_V318 = True  # v319 owner screenshot: Trending header wraps (no View-all overlap); pre-2000 never surfaces; Trending/Recently Added = addedDate newest + year>=2010 only (no 1928/1954 classics from cloud/local seeds). Guide ch. Y.
 ROADMAP_MISSING_V313 = True  # v313: missing points round 2 (owner 2026-12-14)  # v312: remaining roadmap points, static alternatives (owner 2026-12-14)  # v310: 120-point roadmap (owner 2026-12-14 "এগুলো করো" + "এআই কে ও শিখাও")  # v299: canonical relative (./ + player.html) so each host is its own canonical; hosts stay separate, never hardcode one host (owner 2026-12-14)  # v298: 4K app icon 3840x3840 vector icons/icon.svg + manifest sizes 3840x3840 (owner 2026-12-14 "4k icon site app e lagaw")
 LEGAL_FREE_SOURCES = ("upload.wikimedia.org", "images-assets.nasa.gov",
@@ -7354,12 +7355,12 @@ FRESH_CODE_MARKERS = {
                   "mgKids", "mgDataSaver", "mgErrorLog", "mgVitals",
                   "ROADMAP_REMAINING_V312", "mg312Box", "mgFavChannels",
                   "mgEncExport", "mgTrendCountry",
-                  "ROADMAP_MISSING_V313", "mg313Box", "mgSkipRecap", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320",
+                  "ROADMAP_MISSING_V313", "mg313Box", "mgSkipRecap", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "resolveDownloadRenditions", "isDownloadableItem",
                   "__mg2faGate", "mgRecentChannels", "mgEncSyncCopy", "SUPABASE_URL", "ALL_LEGAL_SOURCES_V315", "cdn.eso.org"),  # v296 A-to-Z; v289 poster IMDb badge
-    "css/app.css": ("TRENDING_LAYOUT_V318", "mgTrendCountry", "mgShimmer", "mg-sub-safe", "::cue", "imdb-rating-badge", "mg-roadmap", "mg-kids", "mg-fav-star", "ROADMAP_MISSING_V313", "mg313-toast"),  # v289
+    "css/app.css": ("DOWNLOAD_QUALITY_V321", "dl-badge", "dl-main", "TRENDING_LAYOUT_V318", "mgTrendCountry", "mgShimmer", "mg-sub-safe", "::cue", "imdb-rating-badge", "mg-roadmap", "mg-kids", "mg-fav-star", "ROADMAP_MISSING_V313", "mg313-toast"),  # v289
     "player.html": ("og:title", "canonical", "মুভিঘর", "rel=\"icon\"", "icons/icon.svg"),
     "robots.txt": ("Sitemap:",),
-    "docs/FREE_AI_GUIDE.md": ("AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320"),
+    "docs/FREE_AI_GUIDE.md": ("AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321"),
     "scripts/free_ai_hunt.py": ("GOOD_MOVIE_MIN_RATING",
                                 "_good_movie_block",  # v284 good-movie gate
                                 "BUG_FIX_LOOP_MAX",
@@ -7368,7 +7369,7 @@ FRESH_CODE_MARKERS = {
                                 "RATING_FILL_MAX_FILLS",
                                 "RATING_BULK_V295",
                                 "cinemeta-live.strem.io", "AZ_MASTER_V296", "APP_ICON_V297", "APP_ICON_4K_V298", "SELF_CANONICAL_V299", "ROADMAP_V300_V310", "ROADMAP_REMAINING_V312", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "run_director_fill", "ai-control.json", "AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "ALL_LEGAL_SOURCES_V315",
-                                "FEED-SIZE", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320"),  # v296 A-to-Z master
+                                "FEED-SIZE", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321"),  # v296 A-to-Z master
 }
 
 def _age_hours(iso, now):

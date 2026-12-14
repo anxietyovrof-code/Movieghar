@@ -1,16 +1,16 @@
 {
- "checkedAt": "2026-12-14T20:37:37.865621+06:00",
+ "checkedAt": "2026-12-14T20:38:12.221957+06:00",
  "liveChannels": 100,
  "recentFixes": [
-  "সব বৈধ সোর্স থেকে মুভি/সিরিজ: Glass Half, Caminandes সিরিজ, TPB AFK, ESOcast (v315)",
-  "এআইকে A-to-Z সব শেখানো হয়েছে (v314)",
-  "Somoy TV লাইভ ঠিক করা হয়েছে (v314)"
+  "ডাউনলোড সত্যিই কাজ করবে — সোনালি বাটন, কোয়ালিটি 480p–4K (v321)",
+  "ভিডিও থেকে Back দিলে সাইট থেকে বের হবে না — detail-এ ফিরবে (v320)",
+  "Trending overlap ঠিক + পুরনো (pre-2000) মুভি বাদ, Recently Added-এ নতুন আগে (v319)"
  ],
  "titles": {
-  "total": 4204,
-  "movies": 1857,
+  "total": 4218,
+  "movies": 1866,
   "series": 426,
-  "natoks": 1921
+  "natoks": 1926
  },
- "version": "v316"
+ "version": "v321"
 }

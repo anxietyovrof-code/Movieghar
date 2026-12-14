@@ -1009,3 +1009,21 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
   detail-এই ফিরবে (`fromDetail`/`returnDetail`)।
 - Phone Back (`popstate`) শুধু সবচেয়ে উপরের overlay বন্ধ করবে।
   Player appearance/controls বদলাবে না — শুধু history logic।
+
+## AA. আসল ডাউনলোড + কোয়ালিটি (মালিক 2026-12-14)
+- Marker `DOWNLOAD_QUALITY_V321` হারালে প্রতি ঘণ্টার bug-scan-এ বাগ।
+- ডাউনলোডযোগ্য টাইটেল (সরাসরি ফাইল, YouTube নয়): কার্ডে
+  `⬇ Download` ব্যাজ, হোমে Downloadable Movies সারি, detail-এ
+  সোনালি বড় Download বাটন। YouTube টাইটেলে বাটন দেখা যাবে না —
+  ভুয়া ডাউনলোড দাবি কখনো নয়।
+- কোয়ালিটি পিকার: **480p থেকে 4K পর্যন্ত, যেটা সত্যিই আছে
+  সেটাই** — IA metadata / Commons videoinfo derivatives-এর আসল
+  width/height থেকে; নামে 480p লেখা 640x360 ফাইল 480p বলে
+  চালানো যাবে না, 240p/360p কখনো অফার নয়। সাইজসহ দেখাবে।
+  Playback-এর 720p+ নিয়ম আলাদা — ডাউনলোড পিকারেই শুধু 480p।
+- আসল ডাউনলোড রুট: Wikimedia (CORS) service worker দিয়ে
+  stream + attachment (Downloads-এ নামবে, RAM-এ নয়, 4K-ও);
+  Archive.org সরাসরি লিংক ট্যাপের মুহূর্তেই খুলবে (আগে fetch
+  করে ব্যর্থ হয়ে পরে window.open = ফোনে popup-block, নিষেধ)।
+- নতুন downloadable টাইটেল আনলে এই ব্যবস্থা নিজে থেকে চলবে;
+  `videoUrl` সরাসরি ফাইল + allowlist হোস্ট বাধ্যতামূলক।
