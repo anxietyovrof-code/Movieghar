@@ -1,16 +1,16 @@
 {
- "checkedAt": "2026-12-14T18:39:04+06:00",
+ "checkedAt": "2026-12-14T19:07:37.597149+06:00",
  "liveChannels": 100,
  "recentFixes": [
-  "NBC News NOW লাইভ আইডি বদলানো হয়েছে (v316)",
   "সব বৈধ সোর্স থেকে মুভি/সিরিজ: Glass Half, Caminandes সিরিজ, TPB AFK, ESOcast (v315)",
-  "এআইকে A-to-Z সব শেখানো হয়েছে (v314)"
+  "এআইকে A-to-Z সব শেখানো হয়েছে (v314)",
+  "Somoy TV লাইভ ঠিক করা হয়েছে (v314)"
  ],
  "titles": {
-  "movies": 1858,
-  "natoks": 1915,
-  "series": 422,
-  "total": 4195
+  "total": 4199,
+  "movies": 1857,
+  "series": 424,
+  "natoks": 1918
  },
  "version": "v316"
 }
