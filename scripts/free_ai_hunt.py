@@ -2307,13 +2307,28 @@ def _write_feed(root, feed, style="repo"):
             log(f"  tombstones: stripped {_purged} blocked "
                 f"entr{'y' if _purged == 1 else 'ies'} before write")
         _validate_feed_candidate(feed, baseline_info["feed"])
-        if style == "pretty":
-            text = json.dumps(feed, ensure_ascii=False, indent=2) + "\n"
-        elif style == "repo":
-            text = json.dumps(feed, ensure_ascii=False, indent=1,
-                              sort_keys=True)
-        else:
-            raise FeedGuardError(f"unknown feed write style: {style}")
+        # v295 FEED-SIZE (413): feed passed 5MB and Muse pushes died
+        # with HTTP 413. Always write compact, drop empty fields, and
+        # strip episode posters that are exactly the derivable
+        # maxresdefault URL for that episode youtubeId (app.js
+        # rebuilds them; sd/hq verified-best posters are kept).
+        def _compact(x):
+            if isinstance(x, dict):
+                return {k: _compact(v) for k, v in x.items()
+                        if v not in ("", None, [], {})}
+            if isinstance(x, list):
+                return [_compact(v) for v in x]
+            return x
+        for _e in feed:
+            if isinstance(_e, dict):
+                for _ep in _e.get("episodes") or []:
+                    if isinstance(_ep, dict) and _ep.get("youtubeId") and _ep.get("poster") == (
+                            "https://i.ytimg.com/vi/" + str(_ep["youtubeId"])
+                            + "/maxresdefault.jpg"):
+                        _ep.pop("poster", None)
+        feed = _compact(feed)
+        text = json.dumps(feed, ensure_ascii=False,
+                          separators=(",", ":")) + "\n"
         reparsed = json.loads(text)
         _validate_feed_candidate(reparsed, baseline_info["feed"])
         _atomic_write_text(path, text)

@@ -241,7 +241,7 @@ function feedItemToTitle(m, i, providerId) {
     addedDate: m.addedDate || '', /* v130: hunt stamps this ("2026-12-07"); it was dropped here, so 'newest' sort + Trending saw undefined */
     videoUrl: m.videoUrl || '', poster: m.poster || null,
     youtubeId: m.youtubeId || '',
-    episodes: (m.episodes || []).map(ep => ({ title: ep.title || '', youtubeId: ep.youtubeId || '', video: ep.video || '', videoUrl: ep.videoUrl || '', poster: ep.poster || '', note: ep.note || '' })),
+    episodes: (m.episodes || []).map(ep => ({ title: ep.title || '', youtubeId: ep.youtubeId || '', video: ep.video || '', videoUrl: ep.videoUrl || '', poster: ep.poster || (ep.youtubeId ? 'https://i.ytimg.com/vi/' + ep.youtubeId + '/maxresdefault.jpg' : ''), note: ep.note || '' })), /* v295: derivable maxres ep posters stripped from feed (413), rebuilt here */
     cast: Array.isArray(m.cast) ? m.cast : [], aRated: !!m.aRated, totalEpisodes: m.totalEpisodes || null, /* v242: were dropped — actor search/chips, A-rated badge, episode counts never worked */
     provider: providerId, providerName: m.providerName || providerName(providerId),
     iaId: iaIdFromUrl(m.videoUrl)

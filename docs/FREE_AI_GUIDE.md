@@ -492,3 +492,10 @@ update it fast — tell the AI everything.)
      একই কড়া নাম+বছর গেটে খুঁজতে হবে; ভাষা/ডাব শব্দ
      (Bengali/Hindi Dubbed) টাইটেল নয়।
 - Marker: `RATING_BULK_V295` হারালে বাগ।
+
+## v295 feed size / 413 (2026-12-14)
+- feed.json ৫MB পেরিয়ে Muse push HTTP 413 দিচ্ছিল। এখন feed
+  সবসময় compact লেখা হয়, খালি field বাদ, আর episode-এর
+  derivable maxresdefault poster URL বাদ (app.js youtubeId থেকে
+  বানিয়ে নেয়; sd/hq verified poster থাকে)। এই নিয়ম ফিরলে
+  push আবার আটকাবে — marker: `FEED-SIZE (413)`.
