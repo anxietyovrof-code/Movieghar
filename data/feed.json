@@ -2920,6 +2920,11 @@
     "addedDate": "2026-12-14",
     "title": "Episode 60",
     "youtubeId": "_jZvFQB8nB4"
+   },
+   {
+    "addedDate": "2026-12-14",
+    "title": "Episode 61",
+    "youtubeId": "8CEesqotnkA"
    }
   ],
   "genre": "Drama",
@@ -2929,7 +2934,7 @@
   "name": "Bano (বানো)",
   "poster": "https://i.ytimg.com/vi/xDEm4l_PLyc/maxresdefault.jpg",
   "providerName": "Har Pal Geo (Official)",
-  "totalEpisodes": 60,
+  "totalEpisodes": 61,
   "year": 2026,
   "youtubeId": "xDEm4l_PLyc"
  },
@@ -3334,21 +3339,18 @@
   "youtubeId": "k_hS8Z2m53c"
  },
  {
-  "cast": [
-   "J H Rusho"
-  ],
+  "addedDate": "2026-12-09",
   "country": "বাংলাদেশ",
-  "description": "Bongo Cinema-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "description": "Deepto Natok-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল নাটক — সরাসরি সাইটের প্লেয়ারেই চলবে।",
   "genre": "Drama",
   "industry": "ঢালিউড",
-  "kind": "movie",
+  "kind": "natok",
   "language": "বাংলা",
   "name": "Abotar",
-  "poster": "https://i.ytimg.com/vi/7ehxPBr7z_k/maxresdefault.jpg",
-  "providerName": "Bongo Cinema (Official)",
-  "rating": 4.7,
-  "year": 2019,
-  "youtubeId": "7ehxPBr7z_k"
+  "poster": "https://i.ytimg.com/vi/D8W9Ca0ulh4/maxresdefault.jpg",
+  "providerName": "Deepto Natok (Official)",
+  "year": 2024,
+  "youtubeId": "D8W9Ca0ulh4"
  },
  {
   "country": "বাংলাদেশ",
@@ -3364,20 +3366,18 @@
   "youtubeId": "qjin3yqL-8o"
  },
  {
+  "addedDate": "2026-12-09",
   "country": "বাংলাদেশ",
-  "description": "Bongo Cinema-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
-  "director": [
-   "Mostafizur Rahman Manik"
-  ],
-  "genre": "Crime, Drama",
+  "description": "CMV Entertainment-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল নাটক — সরাসরি সাইটের প্লেয়ারেই চলবে।",
+  "genre": "Drama",
   "industry": "ঢালিউড",
-  "kind": "movie",
+  "kind": "natok",
   "language": "বাংলা",
   "name": "Jannat",
-  "poster": "https://i.ytimg.com/vi/BEci2YuqlQk/maxresdefault.jpg",
-  "providerName": "Bongo Cinema (Official)",
-  "year": 2018,
-  "youtubeId": "BEci2YuqlQk"
+  "poster": "https://i.ytimg.com/vi/AuCjiHKSBtw/maxresdefault.jpg",
+  "providerName": "CMV Entertainment (Official)",
+  "year": 2026,
+  "youtubeId": "AuCjiHKSBtw"
  },
  {
   "cast": [
@@ -3619,8 +3619,9 @@
   "youtubeId": "BgHn6t8vyNM"
  },
  {
+  "addedDate": "2026-12-08",
   "cast": [
-   "Khijir Hayat Khan"
+   "Khijir Hayat khan"
   ],
   "country": "বাংলাদেশ",
   "description": "Bongo Cinema-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
@@ -3629,11 +3630,11 @@
   "kind": "movie",
   "language": "বাংলা",
   "name": "Mr Bangladesh",
-  "poster": "https://i.ytimg.com/vi/hlZpXl0ICrg/maxresdefault.jpg",
+  "poster": "https://i.ytimg.com/vi/aPwCtowIS74/maxresdefault.jpg",
   "providerName": "Bongo Cinema (Official)",
-  "rating": 5.7,
+  "rating": 5.6,
   "year": 2018,
-  "youtubeId": "hlZpXl0ICrg"
+  "youtubeId": "aPwCtowIS74"
  },
  {
   "cast": [
@@ -4805,44 +4806,39 @@
   "youtubeId": "uv2YxijGaPM"
  },
  {
+  "addedDate": "2026-12-07",
   "cast": [
-   "Nithiin"
+   "Kishore Kumar G."
   ],
   "country": "ভারত",
-  "description": "Goldmines-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
-  "director": [
-   "Venky Kudumula"
-  ],
-  "genre": "Action Comedy",
-  "industry": "টলিউড",
+  "description": "Ultra Bengali-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি বাংলা ডাবড ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Action",
+  "industry": "কন্নড়",
   "kind": "movie",
-  "language": "হিন্দি ডাবড",
+  "language": "বাংলা ডাবড",
   "name": "Bheeshma",
-  "poster": "https://i.ytimg.com/vi/tAD0VYWEWZk/maxresdefault.jpg",
-  "providerName": "Goldmines (Official)",
-  "rating": 6.6,
-  "year": 2020,
-  "youtubeId": "tAD0VYWEWZk"
+  "poster": "https://i.ytimg.com/vi/ZSbMPUeyIis/maxresdefault.jpg",
+  "providerName": "Ultra Bengali (Official)",
+  "year": 2016,
+  "youtubeId": "ZSbMPUeyIis"
  },
  {
+  "addedDate": "2026-12-11",
   "cast": [
-   "কার্তি",
-   "Karthi",
-   "Narain",
-   "Arjun Das"
+   "Karthi"
   ],
   "country": "ভারত",
-  "description": "Goldmines-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
-  "genre": "Action",
+  "description": "Goldmines Bengali-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি সাইটের প্লেয়ারেই চলবে। Karthi অভিনীত।",
+  "genre": "Action Thriller",
   "industry": "কলিউড",
   "kind": "movie",
-  "language": "হিন্দি ডাবড",
+  "language": "বাংলা ডাবড",
   "name": "Kaithi",
-  "poster": "https://i.ytimg.com/vi/8iW9qeJaE4I/maxresdefault.jpg",
-  "providerName": "Goldmines (Official)",
+  "poster": "https://i.ytimg.com/vi/CYzyd0zJ738/maxresdefault.jpg",
+  "providerName": "Goldmines Bengali (Official)",
   "rating": 8.4,
   "year": 2019,
-  "youtubeId": "8iW9qeJaE4I"
+  "youtubeId": "CYzyd0zJ738"
  },
  {
   "country": "ভারত",
@@ -5465,24 +5461,26 @@
   "youtubeId": "DfrDjbey3wk"
  },
  {
+  "addedDate": "2026-12-07",
   "cast": [
-   "Nani"
+   "Nani",
+   "Shraddha Srinath"
   ],
   "country": "ভারত",
-  "description": "Goldmines-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "description": "Goldmines Bengali-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
   "director": [
    "Gowtham Tinnanuri"
   ],
-  "genre": "Drama, Sport",
+  "genre": "Drama",
   "industry": "টলিউড",
   "kind": "movie",
-  "language": "হিন্দি ডাবড",
+  "language": "বাংলা ডাবড",
   "name": "Jersey",
-  "poster": "https://i.ytimg.com/vi/qky1I3a2e0Q/sddefault.jpg",
-  "providerName": "Goldmines (Official)",
+  "poster": "https://i.ytimg.com/vi/5TVz1vWmLxo/maxresdefault.jpg",
+  "providerName": "Goldmines Bengali (Official)",
   "rating": 8.5,
   "year": 2019,
-  "youtubeId": "qky1I3a2e0Q"
+  "youtubeId": "5TVz1vWmLxo"
  },
  {
   "country": "ভারত",
@@ -6041,15 +6039,17 @@
   "youtubeId": "FhGRube3m7s"
  },
  {
+  "addedDate": "2026-12-08",
   "country": "ভারত",
-  "description": "Bongo-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "description": "Bongo Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
   "industry": "টলিউড",
   "kind": "movie",
   "language": "বাংলা ডাবড",
   "name": "Super Housewife 2",
-  "poster": "https://i.ytimg.com/vi/5SqhGe88lp0/maxresdefault.jpg",
-  "providerName": "Bongo (Official)",
-  "youtubeId": "5SqhGe88lp0"
+  "poster": "https://i.ytimg.com/vi/ObsxvXPOwtE/hqdefault.jpg",
+  "providerName": "Bongo Movies (Official)",
+  "year": 2024,
+  "youtubeId": "ObsxvXPOwtE"
  },
  {
   "country": "ভারত",
@@ -6322,21 +6322,22 @@
   "youtubeId": "cAVV_csVrbk"
  },
  {
+  "addedDate": "2026-12-08",
   "cast": [
    "Ravi Mohan"
   ],
   "country": "ভারত",
-  "description": "Goldmines Bengali-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
-  "genre": "Action, Adventure, Sci-Fi",
+  "description": "Goldmines Action Heroes-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Action",
   "industry": "কলিউড",
   "kind": "movie",
-  "language": "বাংলা ডাবড",
+  "language": "হিন্দি ডাবড",
   "name": "Tik Tik Tik",
-  "poster": "https://i.ytimg.com/vi/kCYZp63Mj-c/maxresdefault.jpg",
-  "providerName": "Goldmines Bengali (Official)",
+  "poster": "https://i.ytimg.com/vi/pjeHthj3z1M/maxresdefault.jpg",
+  "providerName": "Goldmines Action Heroes (Official)",
   "rating": 5.8,
   "year": 2018,
-  "youtubeId": "kCYZp63Mj-c"
+  "youtubeId": "pjeHthj3z1M"
  },
  {
   "cast": [
@@ -7009,21 +7010,23 @@
   "youtubeId": "A0RFk6EYkgI"
  },
  {
+  "addedDate": "2026-12-07",
   "cast": [
-   "Sundar C."
+   "Tamannaah Bhatia",
+   "Raashii Khanna"
   ],
   "country": "ভারত",
-  "description": "Shemaroo South Hindi Dubbed-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "description": "Dishoom Films-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
   "genre": "Horror",
   "industry": "কলিউড",
   "kind": "movie",
   "language": "হিন্দি ডাবড",
   "name": "Aranmanai 4",
-  "poster": "https://i.ytimg.com/vi/sazwt9rTTfQ/maxresdefault.jpg",
-  "providerName": "Shemaroo South Hindi Dubbed (Official)",
+  "poster": "https://i.ytimg.com/vi/vUhaB1M6YMo/maxresdefault.jpg",
+  "providerName": "Dishoom Films (Official)",
   "rating": 5,
   "year": 2024,
-  "youtubeId": "sazwt9rTTfQ"
+  "youtubeId": "vUhaB1M6YMo"
  },
  {
   "cast": [
@@ -7063,21 +7066,26 @@
   "youtubeId": "vvdOGuk7yUM"
  },
  {
+  "addedDate": "2026-12-10",
   "cast": [
-   "Mammootty"
+   "Mammootty",
+   "Sampath Raj",
+   "Neha Saxena",
+   "Varalaxmi Sarathkumar",
+   "Jagadish"
   ],
   "country": "ভারত",
-  "description": "Shemaroo South Hindi Dubbed-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "description": "Shemaroo-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
   "genre": "Action",
   "industry": "মলিউড",
   "kind": "movie",
   "language": "হিন্দি ডাবড",
   "name": "Kasaba",
-  "poster": "https://i.ytimg.com/vi/GxBGOoLPAb0/maxresdefault.jpg",
-  "providerName": "Shemaroo South Hindi Dubbed (Official)",
+  "poster": "https://i.ytimg.com/vi/Bj0n-8J2Ofc/maxresdefault.jpg",
+  "providerName": "Shemaroo (Official)",
   "rating": 4.5,
   "year": 2016,
-  "youtubeId": "GxBGOoLPAb0"
+  "youtubeId": "Bj0n-8J2Ofc"
  },
  {
   "country": "ভারত",
@@ -7752,21 +7760,24 @@
   "youtubeId": "Cb5rMlaTmmE"
  },
  {
+  "addedDate": "2026-12-07",
   "cast": [
-   "Naga Chaitanya Akkineni"
+   "Naga Chaitanya",
+   "Lavanya Tripathi",
+   "Srikanth"
   ],
   "country": "ভারত",
-  "description": "Goldmines Bengali-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি বাংলা ডাবড ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "description": "Goldmines Telefilms-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
   "genre": "Action",
   "industry": "টলিউড",
   "kind": "movie",
-  "language": "বাংলা ডাবড",
+  "language": "হিন্দি ডাবড",
   "name": "Yuddham Sharanam",
-  "poster": "https://i.ytimg.com/vi/jUj_czKKKJg/maxresdefault.jpg",
-  "providerName": "Goldmines Bengali (Official)",
+  "poster": "https://i.ytimg.com/vi/dZCMIyvnoFM/maxresdefault.jpg",
+  "providerName": "Goldmines Telefilms (Official)",
   "rating": 5.8,
   "year": 2017,
-  "youtubeId": "jUj_czKKKJg"
+  "youtubeId": "dZCMIyvnoFM"
  },
  {
   "cast": [
@@ -8402,17 +8413,18 @@
   "youtubeId": "eRjMjA7LQfs"
  },
  {
+  "addedDate": "2026-12-09",
   "country": "বাংলাদেশ",
-  "description": "Tiger Media-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "description": "Banglavision DRAMA-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল নাটক — সরাসরি সাইটের প্লেয়ারেই চলবে।",
   "genre": "Drama",
   "industry": "ঢালিউড",
-  "kind": "movie",
+  "kind": "natok",
   "language": "বাংলা",
   "name": "Vaggo",
-  "poster": "https://i.ytimg.com/vi/rNIgRRYsjwM/maxresdefault.jpg",
-  "providerName": "Tiger Media (Official)",
-  "year": 2026,
-  "youtubeId": "rNIgRRYsjwM"
+  "poster": "https://i.ytimg.com/vi/xy3JTlBw-JM/maxresdefault.jpg",
+  "providerName": "Banglavision DRAMA (Official)",
+  "year": 2025,
+  "youtubeId": "xy3JTlBw-JM"
  },
  {
   "country": "বাংলাদেশ",
@@ -9110,20 +9122,18 @@
   "youtubeId": "i4-Th7C2Qnk"
  },
  {
-  "cast": [
-   "Bappy Chowdhury"
-  ],
+  "addedDate": "2026-12-09",
   "country": "বাংলাদেশ",
-  "description": "Live Tech-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "description": "Deepto Natok-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল নাটক — সরাসরি সাইটের প্লেয়ারেই চলবে।",
   "genre": "Drama",
   "industry": "ঢালিউড",
-  "kind": "movie",
+  "kind": "natok",
   "language": "বাংলা",
   "name": "Apon Manush",
-  "poster": "https://i.ytimg.com/vi/aZMvArWcGPY/maxresdefault.jpg",
-  "providerName": "Live Tech (Official)",
-  "year": 2017,
-  "youtubeId": "aZMvArWcGPY"
+  "poster": "https://i.ytimg.com/vi/bXX--EO84rs/maxresdefault.jpg",
+  "providerName": "Deepto Natok (Official)",
+  "year": 2025,
+  "youtubeId": "bXX--EO84rs"
  },
  {
   "country": "ভারত",
@@ -9193,16 +9203,18 @@
   "youtubeId": "Gp1siVL9Qt4"
  },
  {
-  "country": "তুরস্ক",
-  "description": "তুর্কি সিনেমা 'Unutursam Fısılda' (২০১৪)-এর বাংলা ডাবড ভার্সন — Deepto TV-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি।",
+  "addedDate": "2026-12-09",
+  "country": "বাংলাদেশ",
+  "description": "Maasranga TV-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল নাটক — সরাসরি সাইটের প্লেয়ারেই চলবে।",
   "genre": "Drama",
-  "kind": "movie",
-  "language": "বাংলা ডাবড",
+  "industry": "ঢালিউড",
+  "kind": "natok",
+  "language": "বাংলা",
   "name": "Niyoti",
-  "poster": "https://i.ytimg.com/vi/euLZKsdkQI4/maxresdefault.jpg",
-  "providerName": "Deepto TV (Official)",
-  "year": 2014,
-  "youtubeId": "euLZKsdkQI4"
+  "poster": "https://i.ytimg.com/vi/I3fL2Y7U3rw/maxresdefault.jpg",
+  "providerName": "Maasranga TV (Official)",
+  "year": 2026,
+  "youtubeId": "I3fL2Y7U3rw"
  },
  {
   "country": "তুরস্ক",
@@ -9346,20 +9358,21 @@
   "youtubeId": "MBMnTOdnkAM"
  },
  {
+  "addedDate": "2026-12-08",
   "cast": [
-   "Bappy Chowdhury"
+   "বাপ্পী চৌধুরী"
   ],
   "country": "বাংলাদেশ",
-  "description": "Tiger Media-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "description": "Gaanchill Drama & Cinema-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
   "genre": "Action",
   "industry": "ঢালিউড",
   "kind": "movie",
   "language": "বাংলা",
   "name": "Shatru",
-  "poster": "https://i.ytimg.com/vi/S5i_T2bNy64/maxresdefault.jpg",
-  "providerName": "Tiger Media (Official)",
+  "poster": "https://i.ytimg.com/vi/aYJ0dv7t_is/maxresdefault.jpg",
+  "providerName": "Gaanchill Drama & Cinema (Official)",
   "year": 2023,
-  "youtubeId": "S5i_T2bNy64"
+  "youtubeId": "aYJ0dv7t_is"
  },
  {
   "addedDate": "2026-12-09",
@@ -9524,20 +9537,21 @@
   "youtubeId": "Tjs8mJRlA-Q"
  },
  {
+  "addedDate": "2026-12-08",
   "cast": [
-   "Siam Ahmed"
+   "সিয়াম আহমেদ"
   ],
   "country": "বাংলাদেশ",
-  "description": "Bongo Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "description": "Bongo Cinema-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
   "genre": "Adventure",
   "industry": "ঢালিউড",
   "kind": "movie",
   "language": "বাংলা",
   "name": "Adventure of Sundarbans",
-  "poster": "https://i.ytimg.com/vi/LBj-QEGnFDc/maxresdefault.jpg",
-  "providerName": "Bongo Movies (Official)",
+  "poster": "https://i.ytimg.com/vi/13ENndCMRtg/maxresdefault.jpg",
+  "providerName": "Bongo Cinema (Official)",
   "year": 2023,
-  "youtubeId": "LBj-QEGnFDc"
+  "youtubeId": "13ENndCMRtg"
  },
  {
   "cast": [
@@ -9802,22 +9816,18 @@
   "youtubeId": "SfHmQiBsrJ8"
  },
  {
-  "addedDate": "2026-12-07",
-  "cast": [
-   "প্রসেনজিৎ চট্টোপাধ্যায়"
-  ],
+  "addedDate": "2026-12-09",
   "country": "বাংলাদেশ",
-  "description": "Channel i Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "description": "CINEMAWALA-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল নাটক — সরাসরি YouTube প্লেয়ারেই চলবে।",
   "genre": "Drama",
   "industry": "ঢালিউড",
-  "kind": "movie",
+  "kind": "natok",
   "language": "বাংলা",
   "name": "Moner Manush",
-  "poster": "https://i.ytimg.com/vi/dDWiBWdH0JI/maxresdefault.jpg",
-  "providerName": "Channel i Movies (Official)",
-  "rating": 7.9,
-  "year": 2010,
-  "youtubeId": "dDWiBWdH0JI"
+  "poster": "https://i.ytimg.com/vi/CDLeVnAn-nk/maxresdefault.jpg",
+  "providerName": "CINEMAWALA (Official)",
+  "year": 2023,
+  "youtubeId": "CDLeVnAn-nk"
  },
  {
   "addedDate": "2026-12-07",
@@ -9923,22 +9933,22 @@
   "youtubeId": "M_8jJ3-u8Kk"
  },
  {
-  "addedDate": "2026-12-07",
+  "addedDate": "2026-12-08",
   "cast": [
    "Nithiin"
   ],
   "country": "ভারত",
-  "description": "Bongo Cinema-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "description": "Bongo-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
   "genre": "Action Comedy",
   "industry": "টলিউড",
   "kind": "movie",
   "language": "বাংলা ডাবড",
   "name": "A Aa",
-  "poster": "https://i.ytimg.com/vi/Mb6Bnv9W07M/hqdefault.jpg",
-  "providerName": "Bongo Cinema (Official)",
+  "poster": "https://i.ytimg.com/vi/Oa_CD3W0qO8/maxresdefault.jpg",
+  "providerName": "Bongo (Official)",
   "rating": 6.8,
   "year": 2016,
-  "youtubeId": "Mb6Bnv9W07M"
+  "youtubeId": "Oa_CD3W0qO8"
  },
  {
   "addedDate": "2026-12-07",
@@ -10463,20 +10473,17 @@
  },
  {
   "addedDate": "2026-12-07",
-  "cast": [
-   "জয়া আহসান"
-  ],
   "country": "বাংলাদেশ",
-  "description": "Channel i Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "description": "Maasranga Drama-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল নাটক — সরাসরি YouTube প্লেয়ারেই চলবে।",
   "genre": "Drama",
   "industry": "ঢালিউড",
-  "kind": "movie",
+  "kind": "natok",
   "language": "বাংলা",
   "name": "Khacha",
-  "poster": "https://i.ytimg.com/vi/7CHAP3J2FFg/maxresdefault.jpg",
-  "providerName": "Channel i Movies (Official)",
-  "year": 2017,
-  "youtubeId": "7CHAP3J2FFg"
+  "poster": "https://i.ytimg.com/vi/843BtgWFBQU/maxresdefault.jpg",
+  "providerName": "Maasranga Drama (Official)",
+  "year": 2023,
+  "youtubeId": "843BtgWFBQU"
  },
  {
   "addedDate": "2026-12-07",
@@ -11461,10 +11468,10 @@
   "kind": "natok",
   "language": "বাংলা",
   "name": "Babar Biye",
-  "poster": "https://i.ytimg.com/vi/I-UQquba6iM/maxresdefault.jpg",
+  "poster": "https://i.ytimg.com/vi/7cqszuAbyPE/maxresdefault.jpg",
   "providerName": "Banglavision DRAMA (Official)",
-  "year": 2024,
-  "youtubeId": "I-UQquba6iM"
+  "year": 2026,
+  "youtubeId": "7cqszuAbyPE"
  },
  {
   "addedDate": "2026-12-07",
@@ -53601,22 +53608,18 @@
   "youtubeId": "ItsLphYQ_9o"
  },
  {
-  "addedDate": "2026-12-08",
-  "cast": [
-   "Symon Sadik"
-  ],
+  "addedDate": "2026-12-09",
   "country": "বাংলাদেশ",
-  "description": "Live Tech-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
-  "genre": "Horror",
+  "description": "CMV Entertainment-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল নাটক — সরাসরি সাইটের প্লেয়ারেই চলবে।",
+  "genre": "Drama",
   "industry": "ঢালিউড",
-  "kind": "movie",
+  "kind": "natok",
   "language": "বাংলা",
   "name": "Mayabini",
-  "poster": "https://i.ytimg.com/vi/lCXp8YrdEp0/maxresdefault.jpg",
-  "providerName": "Live Tech (Official)",
-  "rating": 3.9,
-  "year": 2017,
-  "youtubeId": "lCXp8YrdEp0"
+  "poster": "https://i.ytimg.com/vi/5TAyi9IHpeg/maxresdefault.jpg",
+  "providerName": "CMV Entertainment (Official)",
+  "year": 2026,
+  "youtubeId": "5TAyi9IHpeg"
  },
  {
   "addedDate": "2026-12-08",
@@ -56368,16 +56371,16 @@
  {
   "addedDate": "2026-12-09",
   "country": "বাংলাদেশ",
-  "description": "Channel i Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "description": "Deepto Natok-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি সাইটের প্লেয়ারেই চলবে।",
   "genre": "Drama",
   "industry": "ঢালিউড",
   "kind": "movie",
   "language": "বাংলা",
   "name": "Pori",
-  "poster": "https://i.ytimg.com/vi/CqQoTKGCoN0/maxresdefault.jpg",
-  "providerName": "Channel i Movies (Official)",
-  "year": 2026,
-  "youtubeId": "CqQoTKGCoN0"
+  "poster": "https://i.ytimg.com/vi/9zrNgBXfP10/maxresdefault.jpg",
+  "providerName": "Deepto Natok (Official)",
+  "year": 2025,
+  "youtubeId": "9zrNgBXfP10"
  },
  {
   "addedDate": "2026-12-09",
@@ -56667,16 +56670,16 @@
  {
   "addedDate": "2026-12-09",
   "country": "বাংলাদেশ",
-  "description": "Rtv Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
-  "genre": "Crime",
+  "description": "Deepto Natok-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল নাটক — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Drama",
   "industry": "ঢালিউড",
-  "kind": "movie",
+  "kind": "natok",
   "language": "বাংলা",
   "name": "Money Machine",
-  "poster": "https://i.ytimg.com/vi/toJ1UF7xjh8/maxresdefault.jpg",
-  "providerName": "Rtv Movies (Official)",
-  "year": 2022,
-  "youtubeId": "toJ1UF7xjh8"
+  "poster": "https://i.ytimg.com/vi/AoDDGU3Ga2A/maxresdefault.jpg",
+  "providerName": "Deepto Natok (Official)",
+  "year": 2026,
+  "youtubeId": "AoDDGU3Ga2A"
  },
  {
   "addedDate": "2026-12-09",
@@ -60050,20 +60053,20 @@
  {
   "addedDate": "2026-12-09",
   "cast": [
-   "Mohanlal"
+   "Ajay Devgn"
   ],
   "country": "ভারত",
-  "description": "B4U Kadak-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "description": "Star Studios Premiere-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
   "genre": "Thriller",
-  "industry": "মলিউড",
+  "industry": "বলিউড",
   "kind": "movie",
-  "language": "হিন্দি ডাবড",
+  "language": "হিন্দি",
   "name": "Drishyam",
-  "poster": "https://i.ytimg.com/vi/UT4kihF8SE8/maxresdefault.jpg",
-  "providerName": "B4U Kadak (Official)",
-  "rating": 8.3,
-  "year": 2013,
-  "youtubeId": "UT4kihF8SE8"
+  "poster": "https://i.ytimg.com/vi/Yj6e4QuXKG8/maxresdefault.jpg",
+  "providerName": "Star Studios Premiere (Official)",
+  "rating": 8.2,
+  "year": 2015,
+  "youtubeId": "Yj6e4QuXKG8"
  },
  {
   "addedDate": "2026-12-09",
@@ -61868,227 +61871,16 @@
  {
   "addedDate": "2026-12-09",
   "country": "বাংলাদেশ",
-  "description": "CINEMAWALA-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে। মোট 52 পর্ব, সবগুলো এখানে।",
-  "episodes": [
-   {
-    "title": "Episode 1",
-    "youtubeId": "bPBKQcz7MqA"
-   },
-   {
-    "title": "Episode 2",
-    "youtubeId": "_hhp0bpLErg"
-   },
-   {
-    "title": "Episode 3",
-    "youtubeId": "aRGFD37JZeE"
-   },
-   {
-    "title": "Episode 4",
-    "youtubeId": "S_Xxefrd5Wc"
-   },
-   {
-    "title": "Episode 5",
-    "youtubeId": "69-qrhhzFeA"
-   },
-   {
-    "title": "Episode 6",
-    "youtubeId": "qNoVPfCJKiA"
-   },
-   {
-    "title": "Episode 7",
-    "youtubeId": "Iv0dkLN3iYo"
-   },
-   {
-    "title": "Episode 8",
-    "youtubeId": "REYSsyG0Yps"
-   },
-   {
-    "title": "Episode 9",
-    "youtubeId": "4DYebVW99kc"
-   },
-   {
-    "title": "Episode 10",
-    "youtubeId": "M_ArxtL8wAs"
-   },
-   {
-    "title": "Episode 11",
-    "youtubeId": "ZFhWlkf3f-A"
-   },
-   {
-    "title": "Episode 12",
-    "youtubeId": "W09cfCPPrC8"
-   },
-   {
-    "title": "Episode 13",
-    "youtubeId": "jhdpoL3aIcQ"
-   },
-   {
-    "title": "Episode 14",
-    "youtubeId": "jMFEqkMAWrE"
-   },
-   {
-    "title": "Episode 15",
-    "youtubeId": "_PTDHLrP8IQ"
-   },
-   {
-    "title": "Episode 16",
-    "youtubeId": "rGlChPJgPa4"
-   },
-   {
-    "title": "Episode 17",
-    "youtubeId": "jdcU_CIrqd8"
-   },
-   {
-    "title": "Episode 18",
-    "youtubeId": "4N7w0UYUPA0"
-   },
-   {
-    "title": "Episode 19",
-    "youtubeId": "8vparQK2dBc"
-   },
-   {
-    "title": "Episode 20",
-    "youtubeId": "Jkt8V_St8L8"
-   },
-   {
-    "title": "Episode 21",
-    "youtubeId": "1hvhJbgffAI"
-   },
-   {
-    "title": "Episode 22",
-    "youtubeId": "epXrOn-vDoM"
-   },
-   {
-    "title": "Episode 23",
-    "youtubeId": "PXZOp4qHtv8"
-   },
-   {
-    "title": "Episode 24",
-    "youtubeId": "TAYj9LKqeAI"
-   },
-   {
-    "title": "Episode 25",
-    "youtubeId": "kYpbIFZXbvM"
-   },
-   {
-    "title": "Episode 26",
-    "youtubeId": "v0mpsqNpdoE"
-   },
-   {
-    "title": "Episode 27",
-    "youtubeId": "bDQ0838cwZg"
-   },
-   {
-    "title": "Episode 28",
-    "youtubeId": "V7Dn1WGKOh8"
-   },
-   {
-    "title": "Episode 29",
-    "youtubeId": "AmF0TzK3tFk"
-   },
-   {
-    "title": "Episode 30",
-    "youtubeId": "71rLIabkzlA"
-   },
-   {
-    "title": "Episode 31",
-    "youtubeId": "nCDu1somYP8"
-   },
-   {
-    "title": "Episode 32",
-    "youtubeId": "REB5kafWJjw"
-   },
-   {
-    "title": "Episode 33",
-    "youtubeId": "PiGVWnkdVdw"
-   },
-   {
-    "title": "Episode 34",
-    "youtubeId": "5ImZ6iZFAVI"
-   },
-   {
-    "title": "Episode 35",
-    "youtubeId": "pUnQuOdq_3A"
-   },
-   {
-    "title": "Episode 36",
-    "youtubeId": "eG__Gc1M-Hs"
-   },
-   {
-    "title": "Episode 37",
-    "youtubeId": "oC9qX4Br2js"
-   },
-   {
-    "title": "Episode 38",
-    "youtubeId": "mkRgG5vakrY"
-   },
-   {
-    "title": "Episode 39",
-    "youtubeId": "DmcK6EjVY74"
-   },
-   {
-    "title": "Episode 40",
-    "youtubeId": "FoCqiyLXAjY"
-   },
-   {
-    "title": "Episode 41",
-    "youtubeId": "f5GZWJ0Jf_A"
-   },
-   {
-    "title": "Episode 42",
-    "youtubeId": "Gg1tiDrhGZE"
-   },
-   {
-    "title": "Episode 43",
-    "youtubeId": "NGPH8BNOY3E"
-   },
-   {
-    "title": "Episode 44",
-    "youtubeId": "9z-18J342E0"
-   },
-   {
-    "title": "Episode 45",
-    "youtubeId": "7scO1crhDN0"
-   },
-   {
-    "title": "Episode 46",
-    "youtubeId": "aH7MlPcSW8o"
-   },
-   {
-    "title": "Episode 47",
-    "youtubeId": "hVOaaZ6F-M4"
-   },
-   {
-    "title": "Episode 48",
-    "youtubeId": "0ukAq0OTzsk"
-   },
-   {
-    "title": "Episode 49",
-    "youtubeId": "l9MKTh7Zd_8"
-   },
-   {
-    "title": "Episode 50",
-    "youtubeId": "o-4NHRhiLlw"
-   },
-   {
-    "title": "Episode 51",
-    "youtubeId": "goOa6Pbkkos"
-   },
-   {
-    "title": "Episode 52",
-    "youtubeId": "mqiSDpV8b_A"
-   }
-  ],
+  "description": "CINEMAWALA-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল নাটক — সরাসরি YouTube প্লেয়ারেই চলবে।",
   "genre": "Drama",
   "industry": "ঢালিউড",
-  "kind": "series",
+  "kind": "natok",
   "language": "বাংলা",
   "name": "Family Crisis Reloaded",
-  "poster": "https://i.ytimg.com/vi/bPBKQcz7MqA/maxresdefault.jpg",
+  "poster": "https://i.ytimg.com/vi/Ag3hg135RUA/maxresdefault.jpg",
   "providerName": "CINEMAWALA (Official)",
-  "totalEpisodes": 52,
   "year": 2022,
-  "youtubeId": "bPBKQcz7MqA"
+  "youtubeId": "Ag3hg135RUA"
  },
  {
   "addedDate": "2026-12-09",
@@ -63193,17 +62985,54 @@
  },
  {
   "addedDate": "2026-12-09",
+  "cast": [
+   "Puja Cherry Roy",
+   "Masum Parvez Rubel",
+   "Mohammad Saidur Rahman Pavel"
+  ],
   "country": "বাংলাদেশ",
-  "description": "CINEMAWALA-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল নাটক — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "description": "Boishakhi TV-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি সাইটের প্লেয়ারেই চলবে।",
+  "episodes": [
+   {
+    "title": "Episode 1",
+    "youtubeId": "ivcwTzIGKks"
+   },
+   {
+    "title": "Episode 2",
+    "youtubeId": "lGLunpAIMFs"
+   },
+   {
+    "title": "Episode 3",
+    "youtubeId": "2M2NI5AWGyk"
+   },
+   {
+    "title": "Episode 4",
+    "youtubeId": "i9mnbeeI3Ac"
+   },
+   {
+    "title": "Episode 5",
+    "youtubeId": "XWpM-lWoOdI"
+   },
+   {
+    "title": "Episode 6",
+    "youtubeId": "wkN0nV6TP9o"
+   },
+   {
+    "title": "Episode 7",
+    "youtubeId": "MdOnDt12DVs"
+   }
+  ],
   "genre": "Drama",
   "industry": "ঢালিউড",
-  "kind": "natok",
+  "kind": "series",
   "language": "বাংলা",
   "name": "Black Money",
-  "poster": "https://i.ytimg.com/vi/S7pOjrTpMGA/maxresdefault.jpg",
-  "providerName": "CINEMAWALA (Official)",
-  "year": 2022,
-  "youtubeId": "S7pOjrTpMGA"
+  "poster": "https://i.ytimg.com/vi/ivcwTzIGKks/maxresdefault.jpg",
+  "providerName": "Boishakhi TV (Official)",
+  "rating": 5.5,
+  "totalEpisodes": 7,
+  "year": 2025,
+  "youtubeId": "ivcwTzIGKks"
  },
  {
   "addedDate": "2026-12-09",
@@ -64692,23 +64521,17 @@
  },
  {
   "addedDate": "2026-12-09",
-  "cast": [
-   "Nithiin",
-   "Adah Sharma",
-   "Vikramjeet Virk"
-  ],
-  "country": "ভারত",
-  "description": "Goldmines-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
-  "genre": "Romance",
-  "industry": "টলিউড",
-  "kind": "movie",
-  "language": "হিন্দি ডাবড",
+  "country": "বাংলাদেশ",
+  "description": "CD CHOICE Drama-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল নাটক — সরাসরি সাইটের প্লেয়ারেই চলবে।",
+  "genre": "Drama",
+  "industry": "ঢালিউড",
+  "kind": "natok",
+  "language": "বাংলা",
   "name": "Heart Attack",
-  "poster": "https://i.ytimg.com/vi/pr0bFX6pLcM/maxresdefault.jpg",
-  "providerName": "Goldmines (Official)",
-  "rating": 5.3,
-  "year": 2014,
-  "youtubeId": "pr0bFX6pLcM"
+  "poster": "https://i.ytimg.com/vi/YYLAd0VhLKE/maxresdefault.jpg",
+  "providerName": "CD CHOICE Drama (Official)",
+  "year": 2020,
+  "youtubeId": "YYLAd0VhLKE"
  },
  {
   "aRated": true,
@@ -65609,23 +65432,22 @@
   "youtubeId": "F5R3A9GkUiI"
  },
  {
-  "addedDate": "2026-12-09",
+  "addedDate": "2026-12-12",
   "cast": [
-   "Santhanam",
-   "Preeti Verma"
+   "Santhanam"
   ],
   "country": "ভারত",
-  "description": "Goldmines Telefilms-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "description": "GoldminesAction-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
   "genre": "Comedy",
   "industry": "কলিউড",
   "kind": "movie",
   "language": "হিন্দি ডাবড",
   "name": "Sabhaapathy",
-  "poster": "https://i.ytimg.com/vi/1eWQKUwOAKo/maxresdefault.jpg",
-  "providerName": "Goldmines Telefilms (Official)",
+  "poster": "https://i.ytimg.com/vi/J5Mj8wwkb94/maxresdefault.jpg",
+  "providerName": "GoldminesAction (Official)",
   "rating": 5.7,
   "year": 2021,
-  "youtubeId": "1eWQKUwOAKo"
+  "youtubeId": "J5Mj8wwkb94"
  },
  {
   "addedDate": "2026-12-09",
@@ -67862,16 +67684,22 @@
  },
  {
   "addedDate": "2026-12-09",
-  "country": "ভারত",
-  "description": "MX Player by Prime Video-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি শর্ট ফিল্ম — সরাসরি YouTube প্লেয়ারেই চলবে।",
-  "genre": "Short Film",
-  "kind": "natok",
-  "language": "হিন্দি",
+  "cast": [
+   "Mukta Barve",
+   "Siddharth Chandekar",
+   "Girish Oak"
+  ],
+  "country": "বাংলাদেশ",
+  "description": "Deepto Natok-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি সাইটের প্লেয়ারেই চলবে।",
+  "genre": "Drama",
+  "industry": "ঢালিউড",
+  "kind": "movie",
+  "language": "বাংলা",
   "name": "Maya",
-  "poster": "https://i.ytimg.com/vi/nuLtiSbOxK8/maxresdefault.jpg",
-  "providerName": "MX Player by Prime Video (Official)",
-  "year": 2025,
-  "youtubeId": "nuLtiSbOxK8"
+  "poster": "https://i.ytimg.com/vi/j6Zjc1Z1sws/maxresdefault.jpg",
+  "providerName": "Deepto Natok (Official)",
+  "year": 2026,
+  "youtubeId": "j6Zjc1Z1sws"
  },
  {
   "addedDate": "2026-12-09",
@@ -69407,47 +69235,16 @@
  {
   "addedDate": "2026-12-09",
   "country": "বাংলাদেশ",
-  "description": "Banglavision DRAMA-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি সাইটের প্লেয়ারেই চলবে।",
-  "episodes": [
-   {
-    "title": "Episode 01",
-    "youtubeId": "USzS08jM4Hs"
-   },
-   {
-    "title": "Episode 02",
-    "youtubeId": "Gpb71xpSTms"
-   },
-   {
-    "title": "Episode 03",
-    "youtubeId": "6opZHY-3uaY"
-   },
-   {
-    "title": "Episode 04",
-    "youtubeId": "ynIGP_WlPq4"
-   },
-   {
-    "title": "Episode 05",
-    "youtubeId": "dDtB5E1LrMk"
-   },
-   {
-    "title": "Episode 06",
-    "youtubeId": "CY9m-2k-FPU"
-   },
-   {
-    "title": "Episode 07",
-    "youtubeId": "Y-QeWx16gm8"
-   }
-  ],
+  "description": "Banglavision DRAMA-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল নাটক — সরাসরি সাইটের প্লেয়ারেই চলবে।",
   "genre": "Drama",
   "industry": "ঢালিউড",
-  "kind": "series",
+  "kind": "natok",
   "language": "বাংলা",
   "name": "Tikka",
-  "poster": "https://i.ytimg.com/vi/USzS08jM4Hs/maxresdefault.jpg",
+  "poster": "https://i.ytimg.com/vi/bfwuISvxl_I/maxresdefault.jpg",
   "providerName": "Banglavision DRAMA (Official)",
-  "totalEpisodes": 7,
   "year": 2022,
-  "youtubeId": "USzS08jM4Hs"
+  "youtubeId": "bfwuISvxl_I"
  },
  {
   "addedDate": "2026-12-09",
@@ -70294,47 +70091,16 @@
  {
   "addedDate": "2026-12-09",
   "country": "বাংলাদেশ",
-  "description": "Banglavision DRAMA-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি সাইটের প্লেয়ারেই চলবে।",
-  "episodes": [
-   {
-    "title": "Episode 01",
-    "youtubeId": "ezFtyn2Ne3Y"
-   },
-   {
-    "title": "Episode 02",
-    "youtubeId": "vFEa5yhM7eY"
-   },
-   {
-    "title": "Episode 03",
-    "youtubeId": "j4gI98yQOCM"
-   },
-   {
-    "title": "Episode 04",
-    "youtubeId": "QfZvAYBKdXk"
-   },
-   {
-    "title": "Episode 05",
-    "youtubeId": "0Mlx6ZLuiHM"
-   },
-   {
-    "title": "Episode 06",
-    "youtubeId": "G_3fdKPxpe8"
-   },
-   {
-    "title": "Episode 07",
-    "youtubeId": "RSy_cYCxTkc"
-   }
-  ],
-  "genre": "Romance",
+  "description": "Banglavision DRAMA-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল নাটক — সরাসরি সাইটের প্লেয়ারেই চলবে।",
+  "genre": "Drama",
   "industry": "ঢালিউড",
-  "kind": "series",
+  "kind": "natok",
   "language": "বাংলা",
   "name": "Ami Tomar Jonno Pagol",
-  "poster": "https://i.ytimg.com/vi/ezFtyn2Ne3Y/maxresdefault.jpg",
+  "poster": "https://i.ytimg.com/vi/nwvE35QPMq0/maxresdefault.jpg",
   "providerName": "Banglavision DRAMA (Official)",
-  "totalEpisodes": 7,
   "year": 2022,
-  "youtubeId": "ezFtyn2Ne3Y"
+  "youtubeId": "nwvE35QPMq0"
  },
  {
   "addedDate": "2026-12-09",
@@ -95288,18 +95054,181 @@
   "youtubeId": "OXQOAAEMqgU"
  },
  {
-  "addedDate": "2026-12-09",
-  "country": "বাংলাদেশ",
-  "description": "Banglavision DRAMA-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল নাটক — সরাসরি সাইটের প্লেয়ারেই চলবে।",
+  "addedDate": "2026-12-14",
+  "country": "পাকিস্তান",
+  "description": "ARY Digital HD-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "episodes": [
+   {
+    "addedDate": "2026-12-14",
+    "title": "Episode 1",
+    "youtubeId": "Re0GOZCC_fc"
+   },
+   {
+    "addedDate": "2026-12-14",
+    "title": "Episode 2",
+    "youtubeId": "fTAj8dbfKjU"
+   },
+   {
+    "addedDate": "2026-12-14",
+    "title": "Episode 3",
+    "youtubeId": "UcCMnLey8Ak"
+   },
+   {
+    "addedDate": "2026-12-14",
+    "title": "Episode 4",
+    "youtubeId": "GWIcXL_jqDU"
+   },
+   {
+    "addedDate": "2026-12-14",
+    "title": "Episode 5",
+    "youtubeId": "6-JJGYPsB9g"
+   },
+   {
+    "addedDate": "2026-12-14",
+    "title": "Episode 6",
+    "youtubeId": "Wk8sUfmJVu0"
+   },
+   {
+    "addedDate": "2026-12-14",
+    "title": "Episode 7",
+    "youtubeId": "YEuXuv-gF7U"
+   },
+   {
+    "addedDate": "2026-12-14",
+    "title": "Episode 8",
+    "youtubeId": "lNiZlDbWOWQ"
+   },
+   {
+    "addedDate": "2026-12-14",
+    "title": "Episode 9",
+    "youtubeId": "0Of34a7TLUo"
+   },
+   {
+    "addedDate": "2026-12-14",
+    "title": "Episode 10",
+    "youtubeId": "xK9ahCnsVB4"
+   },
+   {
+    "addedDate": "2026-12-14",
+    "title": "Episode 11",
+    "youtubeId": "KHt3lpq0jJ8"
+   },
+   {
+    "addedDate": "2026-12-14",
+    "title": "Episode 12",
+    "youtubeId": "lgukAut2wGY"
+   },
+   {
+    "addedDate": "2026-12-14",
+    "title": "Episode 13",
+    "youtubeId": "fRFd6ZatBdI"
+   },
+   {
+    "addedDate": "2026-12-14",
+    "title": "Episode 14",
+    "youtubeId": "1kgvfBJqPig"
+   },
+   {
+    "addedDate": "2026-12-14",
+    "title": "Episode 15",
+    "youtubeId": "g2hDaS2BP4M"
+   },
+   {
+    "addedDate": "2026-12-14",
+    "title": "Episode 16",
+    "youtubeId": "20abbpfD3Uc"
+   },
+   {
+    "addedDate": "2026-12-14",
+    "title": "Episode 17",
+    "youtubeId": "lnDzd9FMTo0"
+   },
+   {
+    "addedDate": "2026-12-14",
+    "title": "Episode 18",
+    "youtubeId": "BiXWP3-WWsg"
+   },
+   {
+    "addedDate": "2026-12-14",
+    "title": "Episode 19",
+    "youtubeId": "0jQ1qCI5plQ"
+   },
+   {
+    "addedDate": "2026-12-14",
+    "title": "Episode 20",
+    "youtubeId": "P-FzJGvqruM"
+   },
+   {
+    "addedDate": "2026-12-14",
+    "title": "Episode 21",
+    "youtubeId": "5-6fWqSIWM4"
+   },
+   {
+    "addedDate": "2026-12-14",
+    "title": "Episode 22",
+    "youtubeId": "9o7ivwv2Hnw"
+   },
+   {
+    "addedDate": "2026-12-14",
+    "title": "Episode 23",
+    "youtubeId": "h5KIS-GXXtw"
+   },
+   {
+    "addedDate": "2026-12-14",
+    "title": "Episode 24",
+    "youtubeId": "J_L_e2Fo6PM"
+   },
+   {
+    "addedDate": "2026-12-14",
+    "title": "Episode 25",
+    "youtubeId": "ykJrNXnyEtw"
+   },
+   {
+    "addedDate": "2026-12-14",
+    "title": "Episode 26",
+    "youtubeId": "YTW-z42pvWA"
+   },
+   {
+    "addedDate": "2026-12-14",
+    "title": "Episode 27",
+    "youtubeId": "C7TUdypzr4U"
+   },
+   {
+    "addedDate": "2026-12-14",
+    "title": "Episode 28",
+    "youtubeId": "WiicgDQX6Qs"
+   },
+   {
+    "addedDate": "2026-12-14",
+    "title": "Episode 29",
+    "youtubeId": "hhVb4Vw__24"
+   },
+   {
+    "addedDate": "2026-12-14",
+    "title": "Episode 30",
+    "youtubeId": "JsEYbrV6aXM"
+   },
+   {
+    "addedDate": "2026-12-14",
+    "title": "Episode 31",
+    "youtubeId": "cUxXGE6rqvU"
+   },
+   {
+    "addedDate": "2026-12-14",
+    "title": "Episode 32",
+    "youtubeId": "EcpluJ4k9-E"
+   }
+  ],
   "genre": "Drama",
-  "industry": "ঢালিউড",
-  "kind": "natok",
-  "language": "বাংলা",
+  "industry": "ললিউড",
+  "kind": "series",
+  "language": "উর্দু",
   "name": "Dhoka",
-  "poster": "https://i.ytimg.com/vi/eGFjbvxUJgQ/maxresdefault.jpg",
-  "providerName": "Banglavision DRAMA (Official)",
-  "year": 2025,
-  "youtubeId": "eGFjbvxUJgQ"
+  "poster": "https://i.ytimg.com/vi/Re0GOZCC_fc/maxresdefault.jpg",
+  "providerName": "ARY Digital HD (Official)",
+  "totalEpisodes": 32,
+  "year": 2023,
+  "youtubeId": "Re0GOZCC_fc"
  },
  {
   "addedDate": "2026-12-09",
@@ -96506,18 +96435,18 @@
   "youtubeId": "51QkwyZo4ec"
  },
  {
-  "addedDate": "2026-12-09",
+  "addedDate": "2026-12-12",
   "country": "বাংলাদেশ",
-  "description": "Banglavision DRAMA-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল নাটক — সরাসরি সাইটের প্লেয়ারেই চলবে।",
+  "description": "Banglavision DRAMA-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল নাটক — সরাসরি YouTube প্লেয়ারেই চলবে।",
   "genre": "Drama",
   "industry": "ঢালিউড",
   "kind": "natok",
   "language": "বাংলা",
   "name": "Norosundori",
-  "poster": "https://i.ytimg.com/vi/yTdQVPXo2H0/maxresdefault.jpg",
+  "poster": "https://i.ytimg.com/vi/0n9snffRtXs/maxresdefault.jpg",
   "providerName": "Banglavision DRAMA (Official)",
-  "year": 2024,
-  "youtubeId": "yTdQVPXo2H0"
+  "year": 2026,
+  "youtubeId": "0n9snffRtXs"
  },
  {
   "addedDate": "2026-12-09",
@@ -100905,18 +100834,26 @@
   "youtubeId": "zhIBI4Ws87Q"
  },
  {
-  "addedDate": "2026-12-09",
+  "addedDate": "2026-12-13",
   "country": "বাংলাদেশ",
-  "description": "Maasranga Drama-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল নাটক — সরাসরি সাইটের প্লেয়ারেই চলবে।",
+  "description": "Bioscope+-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "episodes": [
+   {
+    "addedDate": "2026-12-13",
+    "title": "Episode 1",
+    "youtubeId": "b6K2miujKZQ"
+   }
+  ],
   "genre": "Drama",
   "industry": "ঢালিউড",
-  "kind": "natok",
+  "kind": "series",
   "language": "বাংলা",
   "name": "Driver",
-  "poster": "https://i.ytimg.com/vi/gvsqjHfGOm0/maxresdefault.jpg",
-  "providerName": "Maasranga Drama (Official)",
-  "year": 2024,
-  "youtubeId": "gvsqjHfGOm0"
+  "poster": "https://i.ytimg.com/vi/b6K2miujKZQ/maxresdefault.jpg",
+  "providerName": "Bioscope+ (Official)",
+  "totalEpisodes": 1,
+  "year": 2023,
+  "youtubeId": "b6K2miujKZQ"
  },
  {
   "addedDate": "2026-12-09",
@@ -120808,6 +120745,11 @@
     "addedDate": "2026-12-13",
     "title": "Episode 85",
     "youtubeId": "15sNQtMLXQU"
+   },
+   {
+    "addedDate": "2026-12-14",
+    "title": "Episode 38",
+    "youtubeId": "d1fVXG2LRow"
    }
   ],
   "genre": "Drama",
@@ -120817,7 +120759,7 @@
   "name": "Lagan Lagi (লগন লাগি)",
   "poster": "https://i.ytimg.com/vi/zkIJRY3vtHE/maxresdefault.jpg",
   "providerName": "ARY Digital (Official)",
-  "totalEpisodes": 38,
+  "totalEpisodes": 39,
   "year": 2026,
   "youtubeId": "zkIJRY3vtHE"
  },
@@ -123211,22 +123153,24 @@
   "youtubeId": "5BW1Z1LNaNw"
  },
  {
-  "addedDate": "2026-12-11",
+  "aRated": true,
+  "addedDate": "2026-12-14",
   "cast": [
-   "Payal Rajput"
+   "Payal Rajput",
+   "Divya Pillai"
   ],
   "country": "ভারত",
-  "description": "Shemaroo South Hindi Dubbed-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — হিন্দি ডাবড, সরাসরি সাইটের প্লেয়ারেই চলবে। Payal Rajput অভিনীত।",
+  "description": "Rajshri-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি হিন্দি ডাবড ফুল মুভি — সরাসরি সাইটের প্লেয়ারেই চলবে। IMDb রেটিং 6.8। A rated মুভি।",
   "genre": "Mystery",
   "industry": "টলিউড",
   "kind": "movie",
   "language": "হিন্দি ডাবড",
   "name": "Mangalavaaram",
-  "poster": "https://i.ytimg.com/vi/m0Tfxu_DNjA/maxresdefault.jpg",
-  "providerName": "Shemaroo South Hindi Dubbed (Official)",
+  "poster": "https://i.ytimg.com/vi/vyQa5s9Vnrg/maxresdefault.jpg",
+  "providerName": "Rajshri (Official)",
   "rating": 6.8,
   "year": 2023,
-  "youtubeId": "m0Tfxu_DNjA"
+  "youtubeId": "vyQa5s9Vnrg"
  },
  {
   "addedDate": "2026-12-11",
@@ -128105,6 +128049,11 @@
     "addedDate": "2026-12-13",
     "title": "Episode 9",
     "youtubeId": "VfwO49YfpLk"
+   },
+   {
+    "addedDate": "2026-12-14",
+    "title": "Episode 10",
+    "youtubeId": "aHkD7-xIweo"
    }
   ],
   "genre": "Drama",
@@ -128114,7 +128063,7 @@
   "name": "Tere Mere Darmiyan",
   "poster": "https://i.ytimg.com/vi/r2TMWn4PF7E/maxresdefault.jpg",
   "providerName": "HUM TV (Official)",
-  "totalEpisodes": 9,
+  "totalEpisodes": 10,
   "year": 2026,
   "youtubeId": "r2TMWn4PF7E"
  },
@@ -143315,23 +143264,23 @@
  },
  {
   "aRated": true,
-  "addedDate": "2026-12-13",
+  "addedDate": "2026-12-14",
   "cast": [
    "Payal Rajput",
    "Divya Pillai"
   ],
   "country": "ভারত",
-  "description": "Eagle Home Entertainments-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি সাইটের প্লেয়ারেই চলবে। হিন্দি ডাবড। A-rated মিস্ট্রি থ্রিলার।",
+  "description": "Rajshri-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি হিন্দি ডাবড ফুল মুভি — সরাসরি সাইটের প্লেয়ারেই চলবে। IMDb রেটিং 6.8। A rated মুভি।",
   "genre": "Mystery",
   "industry": "টলিউড",
   "kind": "movie",
   "language": "হিন্দি ডাবড",
   "name": "Mangalavaaram",
-  "poster": "https://i.ytimg.com/vi/rTZzRmCwlnA/maxresdefault.jpg",
-  "providerName": "Eagle Home Entertainments (Official)",
+  "poster": "https://i.ytimg.com/vi/vyQa5s9Vnrg/maxresdefault.jpg",
+  "providerName": "Rajshri (Official)",
   "rating": 6.8,
   "year": 2023,
-  "youtubeId": "rTZzRmCwlnA"
+  "youtubeId": "vyQa5s9Vnrg"
  },
  {
   "addedDate": "2026-12-13",
@@ -153544,5 +153493,19 @@
   "rating": 6.7,
   "year": 2016,
   "youtubeId": "UVIUs0KclHw"
+ },
+ {
+  "addedDate": "2026-12-14",
+  "country": "বাংলাদেশ",
+  "description": "Dhupchaya Entertainment-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল নাটক — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Drama",
+  "industry": "ঢালিউড",
+  "kind": "natok",
+  "language": "বাংলা",
+  "name": "Bhul Theke Ful",
+  "poster": "https://i.ytimg.com/vi/ZS-PQmWCCWI/maxresdefault.jpg",
+  "providerName": "Dhupchaya Entertainment (Official)",
+  "year": 2025,
+  "youtubeId": "ZS-PQmWCCWI"
  }
 ]
