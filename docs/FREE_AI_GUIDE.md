@@ -915,3 +915,49 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 18. **Marker চেক:** shell/app/css/player/robots-এর পাশাপাশি
     এখন script ও এই গাইডের marker-ও প্রতি ঘণ্টায় যাচাই হবে।
     হারালে জোরে বাগ, চুপ নয়।
+
+
+### W. পৃথিবীর সব ধরনের বৈধ সোর্স (v315, মালিক 2026-12-14)
+- মালিকের নির্দেশ: "পৃথিবীতে যতো ধরনের সোর্স আছে সব জায়গা
+  থেকেই মুভি বা ওয়েব সিরিজ আনতে হবে" — Marker:
+  `ALL_LEGAL_SOURCES_V315`। অর্থ: শুধু YouTube নয়, পৃথিবীর
+  সব বৈধ (legal) সোর্স-ধরন থেকে আনবে, তবে প্রতিটিতে লাইসেন্স/
+  অফিসিয়াল প্রমাণ বাধ্যতামূলক। অবৈধ/পাইরেটেড সোর্স কখনো নয়।
+- সোর্স-ধরন তালিকা (সবগুলোই হান্টে ঘুরবে):
+  1. অফিসিয়াল YouTube (studio/distributor/dubbed-rights channel,
+     এমনকি তৃতীয় পক্ষের explicit YouTube CC-BY আপলোড)।
+  2. Internet Archive: শুধু public-domain / CC লাইসেন্স যাচাই করা
+     (licenseurl metadata দেখে), commercial user-upload নয়।
+  3. Wikimedia Commons: CC-BY/CC0 (Blender Studio ওপেন মুভি,
+     ESOcast), transcoded 1080p/720p VP9 + 1280px poster।
+  4. NASA Image Library (`images-assets.nasa.gov`, public domain)।
+  5. ESO (`cdn.eso.org`, CC-BY 4.0) ও ESA (`*.esa.int`, অফিসিয়াল
+     ফ্রি ভিডিও, creditসহ) — মহাকাশ ডকুমেন্টারি/সিরিজ।
+  6. Library of Congress (`*.loc.gov`) ও US National Archives
+     (`*.archives.gov`) public-domain ফিল্ম।
+  7. Blender Studio সরাসরি (`*.blender.org`, CC-BY)।
+  8. অফিসিয়াল Vimeo/Dailymotion/PeerTube: শুধু নির্মাতা/studio-র
+     নিজের অ্যাকাউন্ট + embed/direct-file যাচাই + BD-playable
+     হলেই; অননুমোদিত আপলোড কখনো নয়। Player-এ embed সমর্থন না
+     থাকলে direct official file ছাড়া যোগ নয় — ভুয়া এন্ট্রি নয়।
+  9. সরকারি/পাবলিক ব্রডকাস্টার ও বিশ্ববিদ্যালয়ের অফিসিয়াল ফ্রি
+     চ্যানেল/সাইট (BD-তে চললেই), BD OTT-র ফ্রি অফিসিয়াল অংশ।
+  10. Creative Commons ফিচার ফিল্ম যেখানে নির্মাতা নিজে ফ্রি
+      প্রকাশ করেছেন (যেমন TPB AFK, CC BY-NC-ND)।
+- প্রতিটি সোর্সেই একই gate: 2010+ (নাটক 2020+), 720p+ (1080p
+  পছন্দ), ফুল টাইটেল/সব এপিসোড, BD-playable, যাচাইযোগ্য IMDb
+  <6.5 হলে বাতিল, poster+video HEAD-200, dedupe, addedDate,
+  providerName-এ সোর্স+লাইসেন্স স্পষ্ট, rating থাকলে stamp।
+- Direct-file host allowlist শুধু যাচাই করা অফিসিয়াল host:
+  `upload.wikimedia.org`, `*.wikimedia.org`, `*.nasa.gov`,
+  `*.blender.org`, `*.eso.org`, `*.esa.int`, `*.loc.gov`,
+  `*.archives.gov`, `archive.org`। নতুন host যোগ করতে হলে আগে
+  অফিসিয়াল/লাইসেন্স প্রমাণ, তারপর app.js allowlist + এই গাইড +
+  script `LEGAL_FREE_SOURCES` একসাথে আপডেট। অজানা host নয়।
+- নিষেধ অপরিবর্তিত: geo-blocked AVOD (Tubi/Pluto/Plex/MX),
+  iptv/restream, piracy repo/link, paid OTT, embed-বন্ধ সার্ভিস,
+  "AUTHORIZED" লেখা দেখেই বিশ্বাস নয়।
+- v315 প্রমাণ: Glass Half (2015, IMDb 6.8, Blender CC-BY),
+  Caminandes সম্পূর্ণ সিরিজ ৩ পর্ব (Blender CC-BY, 1080p),
+  TPB AFK (2013, IMDb 7.4, CC BY-NC-ND), ESOcast 65 Chilean
+  Sky (2014, ESO CC-BY 4.0, 720p)। Marker হারালে জোরে বাগ।

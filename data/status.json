@@ -1,16 +1,16 @@
 {
- "checkedAt": "2026-12-14T16:16:57+06:00",
+ "checkedAt": "2026-12-14T17:35:00+06:00",
  "liveChannels": 100,
  "recentFixes": [
-  "বাদ পড়া পয়েন্ট: director তথ্য ২০২টা, প্রতি টাইটেল sitemap, Skip Recap, 2FA gate, encrypted sync (v313)",
-  "Roadmap বাকি পয়েন্ট: encrypted backup, profile watchlist, favourite channel, director search, local 2FA (v312)",
-  "Recheck 103: player branding মুভিঘর ঠিক করা হয়েছে (v311)"
+  "সব বৈধ সোর্স থেকে মুভি/সিরিজ: Glass Half, Caminandes সিরিজ, TPB AFK, ESOcast (v315)",
+  "এআইকে A-to-Z সব শেখানো হয়েছে (v314)",
+  "Somoy TV লাইভ ঠিক করা হয়েছে (v314)"
  ],
  "titles": {
-  "total": 4182,
-  "movies": 1846,
-  "series": 422,
-  "natoks": 1914
+  "movies": 1854,
+  "natoks": 1914,
+  "series": 423,
+  "total": 4191
  },
- "version": "v313"
+ "version": "v315"
 }
