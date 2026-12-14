@@ -41,16 +41,22 @@ async function mgRequireAdmin() {
    only the authenticated Movieghar admin can write through RLS policies. */
 async function mgCloudLoadTitles() {
   try {
-    const { data, error } = await mgSupabase().from('movieghar_titles').select('id,payload').order('updated_at', { ascending: false });
-    if (error) throw error;
-    if (Array.isArray(data) && data.length) {
+    const client = mgSupabase();
+    const data = [];
+    for (let offset = 0; ; offset += 1000) {
+      const { data: page, error } = await client.from('movieghar_titles').select('id,payload').order('updated_at', { ascending: false }).range(offset, offset + 999);
+      if (error) throw error;
+      data.push(...(page || []));
+      if (!page || page.length < 1000) break;
+    }
+    if (data.length) {
       const cloudItems = data.map(row => row && row.payload).filter(item => item && typeof item.id === 'string' && typeof item.name === 'string');
       const merged = new Map((Array.isArray(S.customTitles) ? S.customTitles : []).filter(item => item && item.id).map(item => [String(item.id), item]));
       for (const item of cloudItems) merged.set(String(item.id), item);
       S.customTitles = Array.from(merged.values());
       LS.set('titles', S.customTitles);
     }
-    return Array.isArray(data) ? data.length : 0;
+    return data.length;
   } catch (error) {
     console.warn('[Movieghar] Cloud catalog unavailable; keeping this device catalog.', error);
     return -1;
@@ -59,9 +65,23 @@ async function mgCloudLoadTitles() {
 async function mgCloudSaveTitles(items) {
   if (!Array.isArray(items) || !items.length) return;
   if (!(await mgRequireAdmin())) throw new Error('Admin session required');
-  const rows = items.map(item => ({ id: String(item.id), payload: item }));
-  const { error } = await mgSupabase().from('movieghar_titles').upsert(rows, { onConflict: 'id' });
-  if (error) throw error;
+  const client = mgSupabase();
+  for (let i = 0; i < items.length; i += 100) {
+    const rows = items.slice(i, i + 100).map(item => ({ id: String(item.id), payload: item }));
+    const { error } = await client.from('movieghar_titles').upsert(rows, { onConflict: 'id' });
+    if (error) throw error;
+  }
+}
+async function mgCloudExistingIds() {
+  const ids = new Set();
+  const client = mgSupabase();
+  for (let offset = 0; ; offset += 1000) {
+    const { data, error } = await client.from('movieghar_titles').select('id').range(offset, offset + 999);
+    if (error) throw error;
+    for (const row of data || []) ids.add(String(row.id));
+    if (!data || data.length < 1000) break;
+  }
+  return ids;
 }
 async function mgCloudDeleteTitle(id) {
   if (!(await mgRequireAdmin())) throw new Error('Admin session required');
@@ -71,32 +91,51 @@ async function mgCloudDeleteTitle(id) {
 async function mgCloudMigrateLocalTitles() {
   if (!(await mgRequireAdmin())) throw new Error('Admin session required');
   const local = Array.isArray(S.customTitles) ? S.customTitles : [];
-  const { data, error } = await mgSupabase().from('movieghar_titles').select('id');
-  if (error) throw error;
-  const known = new Set((data || []).map(row => String(row.id)));
+  const known = await mgCloudExistingIds();
   const missing = local.filter(item => item && item.id && !known.has(String(item.id)));
   if (missing.length) await mgCloudSaveTitles(missing);
   await mgCloudLoadTitles();
   refreshLibrary(); renderAll(); renderAdminTitles();
   return { added: missing.length, total: local.length };
 }
+async function mgCloudMigrateAICatalog() {
+  if (!(await mgRequireAdmin())) throw new Error('Admin session required');
+  if (!Array.isArray(S.catalog) || !S.catalog.length) await loadBakedCatalog();
+  const catalog = dedupe((Array.isArray(S.catalog) ? S.catalog : []).filter(item => item && item.id && item.name));
+  if (!catalog.length) throw new Error('AI মুভির তালিকা লোড হয়নি। সাইট রিফ্রেশ করে আবার চেষ্টা করুন।');
+  const known = await mgCloudExistingIds();
+  const missing = catalog.filter(item => !known.has(String(item.id)));
+  if (missing.length) await mgCloudSaveTitles(missing);
+  await mgCloudLoadTitles();
+  refreshLibrary(); renderAll(); renderAdminTitles();
+  return { added: missing.length, total: catalog.length };
+}
 function mgEnsureCloudTools() {
   const panel = $('#adminPanel');
   if (!panel || $('#mgCloudCatalogTools')) return;
   const box = h('div', { id: 'mgCloudCatalogTools', class: 'admin-section' });
   const title = h('h3', { text: '☁️ Supabase কনটেন্ট সিঙ্ক' });
-  const note = h('p', { class: 'hint', text: 'এই ডিভাইসের পুরোনো অ্যাডমিন মুভিগুলো একবার Supabase-এ কপি করুন। আগে থেকে থাকা Cloud কনটেন্ট overwrite হবে না।' });
-  const btn = h('button', { class: 'btn', type: 'button', text: 'পুরোনো মুভি Supabase-এ কপি করুন' });
+  const note = h('p', { class: 'hint', text: 'আগে থেকে থাকা Cloud কনটেন্ট overwrite হবে না।' });
+  const localBtn = h('button', { class: 'btn', type: 'button', text: 'পুরোনো অ্যাডমিন মুভি কপি করুন' });
+  const aiBtn = h('button', { class: 'btn', type: 'button', text: 'AI-সংগৃহীত মুভি Supabase-এ কপি করুন' });
   const status = h('p', { class: 'hint', id: 'mgCloudCatalogStatus', text: '' });
-  btn.addEventListener('click', async () => {
-    btn.disabled = true; status.textContent = 'সিঙ্ক হচ্ছে…';
+  localBtn.addEventListener('click', async () => {
+    localBtn.disabled = true; aiBtn.disabled = true; status.textContent = 'সিঙ্ক হচ্ছে…';
     try {
       const result = await mgCloudMigrateLocalTitles();
-      status.textContent = 'সফল: ' + result.added + 'টি নতুন মুভি Cloud-এ কপি হয়েছে। মোট স্থানীয় মুভি: ' + result.total;
+      status.textContent = 'সফল: ' + result.added + 'টি নতুন অ্যাডমিন মুভি কপি হয়েছে। মোট স্থানীয় মুভি: ' + result.total;
     } catch (error) { status.textContent = 'সিঙ্ক হয়নি: ' + (error.message || error); }
-    finally { btn.disabled = false; }
+    finally { localBtn.disabled = false; aiBtn.disabled = false; }
   });
-  box.append(title, note, btn, status);
+  aiBtn.addEventListener('click', async () => {
+    localBtn.disabled = true; aiBtn.disabled = true; status.textContent = 'AI মুভির তালিকা যাচাই ও কপি হচ্ছে…';
+    try {
+      const result = await mgCloudMigrateAICatalog();
+      status.textContent = 'সফল: ' + result.added + 'টি নতুন AI মুভি Cloud-এ কপি হয়েছে। তালিকায় মোট: ' + result.total;
+    } catch (error) { status.textContent = 'সিঙ্ক হয়নি: ' + (error.message || error); }
+    finally { localBtn.disabled = false; aiBtn.disabled = false; }
+  });
+  box.append(title, note, localBtn, aiBtn, status);
   panel.prepend(box);
 }
 async function mgAdminLogin() {
