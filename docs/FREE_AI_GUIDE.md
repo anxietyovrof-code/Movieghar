@@ -1027,3 +1027,12 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
   করে ব্যর্থ হয়ে পরে window.open = ফোনে popup-block, নিষেধ)।
 - নতুন downloadable টাইটেল আনলে এই ব্যবস্থা নিজে থেকে চলবে;
   `videoUrl` সরাসরি ফাইল + allowlist হোস্ট বাধ্যতামূলক।
+
+## AB. ফোন হ্যাং নয় — পারফরম্যান্স (মালিক 2026-12-14)
+- Marker `PERF_NO_HANG_V322` হারালে প্রতি ঘণ্টার bug-scan-এ বাগ।
+- সাইটে ঢুকলেই ফোন হ্যাং করা যাবে না: প্রথম স্ক্রিন (hero/
+  trending/grid) আগে, discovery/collections সারি idle-তে পরে।
+- প্রতি সারিতে সর্বোচ্চ ১২ কার্ড; পোস্টারে infinite shimmer/
+  animation নিষেধ; ছবি lazy + async decode থাকবে।
+- নতুন সারি/ফিচার যোগ করলে একই নিয়ম: ভারী কাজ idle-তে,
+  কার্ড সংখ্যা সীমিত।

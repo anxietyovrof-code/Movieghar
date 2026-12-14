@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v321'; /* DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v322'; /* PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -1439,7 +1439,7 @@ function renderTrending() {
   let items = lib.filter(it => it.kind === 'movie' && Number(it.year) >= 2010 && (it.addedDate === todayStr || it.addedDate === yestStr)) /* v319: Trending = newly added AND modern (no 1928/1954 classics) */
     .sort((a, b) => (b.addedDate || '').localeCompare(a.addedDate || '') || (idx.get(b) - idx.get(a)));
   if (!items.length) items = lib.filter(it => it.kind === 'movie' && Number(it.year) >= 2010 && it.addedDate).sort((a, b) => (b.addedDate || '').localeCompare(a.addedDate || '') || (idx.get(b) - idx.get(a))).slice(0, 20);
-  for (const it of items.slice(0, 24)) row.append(cardEl(it)); /* v242: cap — was 189 cards */
+  for (const it of items.slice(0, 12)) row.append(cardEl(it)); /* PERF_NO_HANG_V322 */
 }
 /* v110 (2026-12-07, user): Collections — themed text-led rows derived from
    the live feed (emoji + English industry/language name + live count).
@@ -3562,7 +3562,7 @@ function cycleBoost() {
 
 /* v271 Phase1 (9-28): Recently Added, Hidden Gems, Random, For You,
    Recently Viewed, Similar. Additive only; 18+ excluded via visibleLibrary. */
-function mgRow(secId,rowId,items){const sec=document.getElementById(secId),row=document.getElementById(rowId);if(!sec||!row)return;row.textContent='';items.slice(0,24).forEach(it=>row.append(cardEl(it)));sec.hidden=!items.length;sec.style.display=items.length?'':'none';}
+function mgRow(secId,rowId,items){const sec=document.getElementById(secId),row=document.getElementById(rowId);if(!sec||!row)return;row.textContent='';items.slice(0,12).forEach(it=>row.append(cardEl(it))) /* PERF_NO_HANG_V322: fewer cards per row */;sec.hidden=!items.length;sec.style.display=items.length?'':'none';}
 function renderDiscovery(){
   try{
     const lib=visibleLibrary().filter(it=>it.kind!=='natok');
@@ -3602,8 +3602,10 @@ document.addEventListener('click',e=>{
   if(e.target&&e.target.id==='randomBtn'){const lib=visibleLibrary().filter(it=>it.kind==='movie');if(lib.length)openDetail(lib[Math.floor(Math.random()*lib.length)]);}
 });
 
-function renderAll() { renderDiscovery();
-  renderHero(); renderContinue(); renderTrending(); renderCollections();
+function renderAll() { /* PERF_NO_HANG_V322: paint first screen first, heavy rows when idle — phone must not hang on entry */
+  renderHero(); renderContinue(); renderTrending();
+  const idle = window.requestIdleCallback ? cb => requestIdleCallback(cb, { timeout: 1200 }) : cb => setTimeout(cb, 350);
+  idle(() => { try { renderDiscovery(); renderCollections(); } catch (e) {} });
   // v53: the adult tab has its own grid — renderGrid() would wipe it with
   // the library (this clobbered the 18+ folder whenever anything refreshed).
   if (S.tab === 'archive') renderArchiveGrid();

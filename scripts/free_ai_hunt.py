@@ -7355,12 +7355,12 @@ FRESH_CODE_MARKERS = {
                   "mgKids", "mgDataSaver", "mgErrorLog", "mgVitals",
                   "ROADMAP_REMAINING_V312", "mg312Box", "mgFavChannels",
                   "mgEncExport", "mgTrendCountry",
-                  "ROADMAP_MISSING_V313", "mg313Box", "mgSkipRecap", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "resolveDownloadRenditions", "isDownloadableItem",
+                  "ROADMAP_MISSING_V313", "mg313Box", "mgSkipRecap", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "resolveDownloadRenditions", "isDownloadableItem",
                   "__mg2faGate", "mgRecentChannels", "mgEncSyncCopy", "SUPABASE_URL", "ALL_LEGAL_SOURCES_V315", "cdn.eso.org"),  # v296 A-to-Z; v289 poster IMDb badge
-    "css/app.css": ("DOWNLOAD_QUALITY_V321", "dl-badge", "dl-main", "TRENDING_LAYOUT_V318", "mgTrendCountry", "mgShimmer", "mg-sub-safe", "::cue", "imdb-rating-badge", "mg-roadmap", "mg-kids", "mg-fav-star", "ROADMAP_MISSING_V313", "mg313-toast"),  # v289
+    "css/app.css": ("PERF_NO_HANG_V322", "DOWNLOAD_QUALITY_V321", "dl-badge", "dl-main", "TRENDING_LAYOUT_V318", "mgTrendCountry", "mgShimmer", "mg-sub-safe", "::cue", "imdb-rating-badge", "mg-roadmap", "mg-kids", "mg-fav-star", "ROADMAP_MISSING_V313", "mg313-toast"),  # v289
     "player.html": ("og:title", "canonical", "মুভিঘর", "rel=\"icon\"", "icons/icon.svg"),
     "robots.txt": ("Sitemap:",),
-    "docs/FREE_AI_GUIDE.md": ("AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321"),
+    "docs/FREE_AI_GUIDE.md": ("AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322"),
     "scripts/free_ai_hunt.py": ("GOOD_MOVIE_MIN_RATING",
                                 "_good_movie_block",  # v284 good-movie gate
                                 "BUG_FIX_LOOP_MAX",
@@ -7369,7 +7369,7 @@ FRESH_CODE_MARKERS = {
                                 "RATING_FILL_MAX_FILLS",
                                 "RATING_BULK_V295",
                                 "cinemeta-live.strem.io", "AZ_MASTER_V296", "APP_ICON_V297", "APP_ICON_4K_V298", "SELF_CANONICAL_V299", "ROADMAP_V300_V310", "ROADMAP_REMAINING_V312", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "run_director_fill", "ai-control.json", "AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "ALL_LEGAL_SOURCES_V315",
-                                "FEED-SIZE", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321"),  # v296 A-to-Z master
+                                "FEED-SIZE", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322"),  # v296 A-to-Z master
 }
 
 def _age_hours(iso, now):
