@@ -1,16 +1,16 @@
 {
- "checkedAt": "2026-12-14T19:39:17.893188+06:00",
+ "checkedAt": "2026-12-14T20:24:23.830220+06:00",
  "liveChannels": 100,
  "recentFixes": [
+  "Trending-এর ‘সব দেখুন’ লেবেল প্রিমিয়াম করা হয়েছে (v317)",
   "সব বৈধ সোর্স থেকে মুভি/সিরিজ: Glass Half, Caminandes সিরিজ, TPB AFK, ESOcast (v315)",
-  "এআইকে A-to-Z সব শেখানো হয়েছে (v314)",
-  "Somoy TV লাইভ ঠিক করা হয়েছে (v314)"
+  "এআইকে A-to-Z সব শেখানো হয়েছে (v314)"
  ],
  "titles": {
-  "total": 4202,
-  "movies": 1857,
+  "total": 4218,
+  "movies": 1866,
   "series": 426,
-  "natoks": 1919
+  "natoks": 1926
  },
- "version": "v316"
+ "version": "v317"
 }
