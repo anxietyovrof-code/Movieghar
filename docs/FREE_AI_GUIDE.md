@@ -961,3 +961,27 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
   Caminandes সম্পূর্ণ সিরিজ ৩ পর্ব (Blender CC-BY, 1080p),
   TPB AFK (2013, IMDb 7.4, CC BY-NC-ND), ESOcast 65 Chilean
   Sky (2014, ESO CC-BY 4.0, 720p)। Marker হারালে জোরে বাগ।
+
+## X. ডাউনলোডযোগ্য MP4/Archive টাইটেল বেশি (মালিক 2026-12-14)
+- মালিকের নির্দেশ: "যেসব মুভি ডাওনলোড করা যাবে সেগুলো বেশি
+  করে এড করবা" — প্রতি হান্টে YouTube-এর পাশাপাশি সরাসরি
+  ডাউনলোডযোগ্য ফাইল (Internet Archive MP4, Wikimedia Commons,
+  Blender Studio, NASA/ESO/ESA public domain/CC) থেকে বেশি
+  টাইটেল আনবে। Marker `DOWNLOADABLE_MP4_20261214` হারালে
+  প্রতি ঘণ্টার bug-scan-এ বাগ।
+- শুধু বৈধ লাইসেন্স/অফিসিয়াল: CC-BY/CC0/public domain বা
+  মালিকের নিজের ফ্রি রিলিজ, providerName-এ সোর্স+লাইসেন্স
+  স্পষ্ট। Archive.org-এ user-upload করা বাণিজ্যিক মুভি
+  public-domain নয় — লাইসেন্স প্রমাণ ছাড়া কখনো নয়।
+- যাচাই: সরাসরি ফাইলের আসল height **720p+** (IA metadata-র
+  width/height দেখবে — MP4 derivative অনেক সময় 480p হয়,
+  MKV 1080p হলেও MP4 480p হলে সেই MP4 বাতিল), ফাইল
+  HEAD/302 ঠিক, poster HEAD-200, বছর 2010+, যাচাইযোগ্য
+  IMDb <6.5 হলে বাতিল, dedupe নাম+URL।
+- Entry: `youtubeId` নয়, `videoUrl` সরাসরি ফাইল (allowlist
+  হোস্টই শুধু), `addedDate` আজকের। ডাউনলোড বোতাম নিজে
+  থেকে চলবে — YouTube টাইটেল কখনো ডাউনলোডযোগ্য দাবি নয়।
+- প্রমাণ (2026-12-14): Caminandes 1/2/3 ও Agent 327:
+  Operation Barbershop (Archive 1080p MP4), Glass Half,
+  The Daily Dweebs, Hero, Singularity (2026) (Wikimedia
+  Commons 1080p) — সব Blender ওপেন মুভি, যাচাই করা।
