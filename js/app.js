@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v310';
+const APP_VERSION = 'v311';
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -7415,7 +7415,7 @@ if ('serviceWorker' in navigator) {
   const miss=f=>feed.filter(x=>!x[f]).length;
   const conn=navigator.connection||{};const vit=ls('mgVitals',{});
   const canon=(document.querySelector('link[rel="canonical"]')||{}).href||'';
-  box.innerHTML='<b>🩺 System Health (v310)</b><br>'
+  box.innerHTML='<b>🩺 System Health (v311)</b><br>'
    +'Version: '+esc(typeof APP_VERSION!=='undefined'?APP_VERSION:'')+' · Titles: '+feed.length+' · Episodes: '+eps+'<br>'
    +'IMDb rated: '+feed.filter(x=>x.rating).length+' · Duplicates: '+dups.length+' · Missing year/genre/industry: '+miss('year')+'/'+miss('genre')+'/'+miss('industry')+'<br>'
    +'Online: '+(navigator.onLine?'yes':'no')+' · Network: '+esc(conn.effectiveType||'?')+(conn.downlink?' ~'+conn.downlink+' Mbps':'')+'<br>'
@@ -7424,7 +7424,7 @@ if ('serviceWorker' in navigator) {
    +'Profile: '+esc(S.profile)+' · Recent channels: '+esc(ls('mgRecentChannels',[]).join(', ')||'—');};
  const build=()=>{const card=document.querySelector('#settingsModal .modal-card');if(!card||document.getElementById('mgRoadmapBox'))return;
   const d=document.createElement('div');d.id='mgRoadmapBox';d.className='mg-roadmap';
-  d.innerHTML='<hr><h3>✨ Movieghar v310</h3>'
+  d.innerHTML='<hr><h3>✨ Movieghar v311</h3>'
   +'<label class="field"><span>Profile</span><select id="mgProfile"><option>Main</option><option>Family</option><option>Kids</option><option>Guest</option></select></label>'
   +'<label class="check"><input type="checkbox" id="mgKids"> 👶 Kids Mode (hide 18+ / A-rated)</label>'
   +'<label class="check"><input type="checkbox" id="mgDataSaver"> 📉 Reduced data mode (lighter posters)</label>'
@@ -7447,7 +7447,7 @@ if ('serviceWorker' in navigator) {
   const fg=document.getElementById('mgFavGenre');fg.value=S.favGenre||'';fg.onchange=()=>{S.favGenre=fg.value.trim();save();
    const sel=document.getElementById('filterGenre');if(sel&&S.favGenre){[...sel.options].forEach(o=>{if(o.value.toLowerCase()===S.favGenre.toLowerCase()){sel.value=o.value;sel.dispatchEvent(new Event('change'))}})}};
   document.getElementById('mgHealthBtn').onclick=()=>health(document.getElementById('mgHealthOut'));
-  document.getElementById('mgExportBtn').onclick=()=>{const data={t:new Date().toISOString(),version:'v310',store:{}};
+  document.getElementById('mgExportBtn').onclick=()=>{const data={t:new Date().toISOString(),version:'v311',store:{}};
    for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^(mg|settings|watch|hist|fav)/i.test(k))data.store[k]=localStorage.getItem(k)}
    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='movieghar-backup.json';a.click()};
   document.getElementById('mgImportFile').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const data=JSON.parse(t);

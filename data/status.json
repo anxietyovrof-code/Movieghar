@@ -2,9 +2,9 @@
  "checkedAt": "2026-12-14T09:48:38+06:00",
  "liveChannels": 100,
  "recentFixes": [
+  "Recheck 103: player branding মুভিঘর ঠিক করা হয়েছে (v311)",
   "Roadmap v300–v310: health dashboard, profiles, Kids Mode, data saver, backup/restore, accessibility (v310)",
-  "Free AI-এর যোগ করা ৩টা নতুন টাইটেলসহ status-এর হিসাব ঠিক করা হয়েছে (v299)",
-  "Teşkilat পর্ব ১৯৭ যোগ + দুই হোস্টের canonical আলাদা (v299)"
+  "Free AI-এর যোগ করা ৩টা নতুন টাইটেলসহ status-এর হিসাব ঠিক করা হয়েছে (v299)"
  ],
  "titles": {
   "total": 4164,
@@ -12,5 +12,5 @@
   "series": 415,
   "natoks": 1906
  },
- "version": "v310"
+ "version": "v311"
 }
