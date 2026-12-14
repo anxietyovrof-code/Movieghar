@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v319'; /* TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v320'; /* BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -3124,10 +3124,10 @@ function openDetail(item) {
       dw.forEach(n=>{const chip=h('button',{text:n,style:'cursor:pointer'});chip.className='chip';
         chip.addEventListener('click',()=>searchByActor(n.replace(/^[🎬✍️ ]+/u,'')));chips.append(chip)});
       dwRow.append(chips);} }catch(e){}
-  $('#detailPlay').onclick = () => { closeModal('detailModal'); openPlayer(item); };
+  $('#detailPlay').onclick = () => { closeModal('detailModal'); openPlayer(item, { fromDetail: true }); };
   // v206: big gold Play on the poster — Episode 1, or resume the last-watched episode.
   const heroPlay = $('#detailHeroPlay');
-  if (heroPlay) heroPlay.onclick = () => { closeModal('detailModal'); openPlayer(item, { episodeIndex: resumeEpisodeIndex(item) }); };
+  if (heroPlay) heroPlay.onclick = () => { closeModal('detailModal'); openPlayer(item, { episodeIndex: resumeEpisodeIndex(item), fromDetail: true }); };
   // 18+ titles never join the watchlist or favorites — those tabs must stay clean.
   $('#detailWatch').style.display = item.adult ? 'none' : '';
   $('#detailFav').style.display = item.adult ? 'none' : '';
@@ -3186,11 +3186,18 @@ function openDetail(item) {
       tx.append(h('div', { class: 'ep-t', text: ep.title }));
       if (ep.note) tx.append(h('div', { class: 'ep-note', text: ep.note }));
       b.append(tx);
-      b.addEventListener('click', () => { closeModal('detailModal'); openPlayer(item, { episodeIndex: i }); });
+      b.addEventListener('click', () => { closeModal('detailModal'); openPlayer(item, { episodeIndex: i, fromDetail: true }); });
       eps.append(b);
     });
   } else eps.hidden = true;
+  const detailWasHidden = m.hidden;
   showModal('detailModal'); /* v242: scroll reset */
+  // v320 BACK_HISTORY_V320: detail gets its own history entry, so the
+  // phone Back button closes the detail view and returns to the list
+  // instead of leaving the site (arriving from a shared/external link
+  // used to exit on the first Back). Fresh opens only; re-opens while
+  // visible (similar titles, return from player) push nothing.
+  if (detailWasHidden && !mgDetailHistory && mgPushHist('detail')) mgDetailHistory = true;
   document.body.style.overflow = 'hidden';
   if (S.tmdbKey && (item.tmdbId || item.name)) loadWatchProviders(item);
 }
@@ -3655,7 +3662,7 @@ function setTab(tab) {
    all: the only failure UI is #playerNotice, a small bar in normal
    flow BELOW the video area (it can never cover the video), shown only
    after a genuine playback failure. */
-const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, candFor: null, resetting: false, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0, openFallbackTimer: null, openAt: null, stuckNotified: false, stuckWatch: null, loadError: false, ytWatchdog: null, ytDeadline: 0, ytPlaylistGraceUntil: 0, ytConfirmed: false, ytOnError: null, ytShiftMsg: false, ytRetried: false, ytFrameReady: false, ytApiSeen: false, ytBlindRearms: 0, ytLastPlayhead: -1, ytLastPlayheadAt: 0, noticeAutoTimer: null, noticeAutoForOpen: 0, noticeAutoCount: 0, ytResumeDone: false, ytProgressTimer: null, ytStallTimer: null, ytQuality: '', ytQualityManual: false, ytSubOffFor: '', ytSubAutoFor: '', ytSubAutoFrame: null, ytSubManualFor: '', ytUiTimer: null, uiTapHideAt: 0, boostCtx: null, boostNodes: null, boostLevel: 0, playerHistory: false, locked: false, fitMode: 'fit', bright: 1, ctrlTimer: null, ytWasPlaying: false, zoom: 1, panX: 0, panY: 0 };
+const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, candFor: null, resetting: false, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0, openFallbackTimer: null, openAt: null, stuckNotified: false, stuckWatch: null, loadError: false, ytWatchdog: null, ytDeadline: 0, ytPlaylistGraceUntil: 0, ytConfirmed: false, ytOnError: null, ytShiftMsg: false, ytRetried: false, ytFrameReady: false, ytApiSeen: false, ytBlindRearms: 0, ytLastPlayhead: -1, ytLastPlayheadAt: 0, noticeAutoTimer: null, noticeAutoForOpen: 0, noticeAutoCount: 0, ytResumeDone: false, ytProgressTimer: null, ytStallTimer: null, ytQuality: '', ytQualityManual: false, ytSubOffFor: '', ytSubAutoFor: '', ytSubAutoFrame: null, ytSubManualFor: '', ytUiTimer: null, uiTapHideAt: 0, boostCtx: null, boostNodes: null, boostLevel: 0, playerHistory: false, returnDetail: null, locked: false, fitMode: 'fit', bright: 1, ctrlTimer: null, ytWasPlaying: false, zoom: 1, panX: 0, panY: 0 };
 const video = () => $('#playerVideo');
 function destroyHls() { if (P.hls) { try { P.hls.destroy(); } catch (e) {} P.hls = null; } }
 /* v23: hls.js (624KB) is no longer parsed on every visit — it loads on
@@ -3678,24 +3685,58 @@ function ensureHls() {
   return hlsLoadPromise;
 }
 function showModal(id) { $('#' + id).hidden = false; const card = $('#' + id).querySelector('.modal-card'); if (card) card.scrollTop = 0; } /* v137 GLITCH FIX: the modal card is reused — its scroll position survived between opens, so a series detail could open scrolled halfway down showing a random middle of the content. Always open at the top. */
+/* v320 BACK_HISTORY_V320 — overlay history stack (owner bug report
+   2026-12-14: arriving from a link, playing a video, then tapping Back
+   threw the viewer straight out of the site). Root causes: the detail
+   view had NO history entry at all, and the player's own back arrow
+   called history.back(), which leaves the site whenever the player
+   entry is missing/already consumed (external-link arrival, in-app
+   webviews, fullscreen races). Rules now:
+   - Detail and player each push ONE entry on fresh open.
+   - Programmatic close (player back arrow, ✕, Esc, backdrop) NEVER
+     calls history.back(): it closes directly and replaceState()s the
+     overlay entry in place, so it can never exit the site. Player
+     close returns to the detail view it was opened from.
+   - Phone Back (popstate) closes the topmost overlay only:
+     player -> detail -> list. Only Back on the plain list leaves. */
+var mgDetailHistory = false, mgHistGestureless = false;
+function mgPushHist(state) {
+  try {
+    history.pushState({ mg: state }, '');
+    // Chrome may skip history entries pushed without a user gesture
+    // (deep-link detail auto-open); remember so the first tap can add
+    // a gesture-backed entry before Back is ever pressed.
+    if (!(navigator.userActivation && navigator.userActivation.hasBeenActive)) mgHistGestureless = true;
+    return true;
+  } catch (e) { return false; }
+}
+function mgReplaceHist(state) { try { history.replaceState({ mg: state }, ''); } catch (e) {} }
+document.addEventListener('pointerdown', () => {
+  if (!mgHistGestureless) return;
+  mgHistGestureless = false;
+  try {
+    if (!$('#playerModal').hidden) mgPushHist('player');
+    else if (!$('#detailModal').hidden) mgPushHist('detail');
+  } catch (e) {}
+}, true);
 function closeModal(id) {
   // Fullscreen landscape (v115): leave fullscreen BEFORE hiding the
   // modal, so closing the player can never strand a black fullscreen.
   if (id === 'playerModal' && (document.fullscreenElement || document.webkitFullscreenElement)) {
     try { const ex = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen(); if (ex && ex.catch) ex.catch(() => {}); } catch (e) {}
   }
-  // v122: Back-button history — the player opens with a pushed history
-  // entry (see openPlayer), so a programmatic close (✕, Esc) must go
-  // back through history instead of hiding directly; the popstate
-  // handler below performs the actual close. Otherwise the pushed entry
-  // would linger and the next Back on the browse list would do nothing
-  // (a stale extra press). If history.back() cannot run, fall through
-  // to the direct close below.
-  if (id === 'playerModal' && P.playerHistory) {
-    P.playerHistory = false;
-    try { history.back(); return; } catch (e) {}
+  if (id === 'playerModal') {
+    const backTo = P.returnDetail; P.returnDetail = null;
+    $('#playerModal').hidden = true; stopPlayer();
+    if (P.playerHistory) { P.playerHistory = false; mgReplaceHist(backTo ? 'detail' : 'home'); }
+    if (backTo) { mgDetailHistory = true; openDetail(backTo); }
+    return;
   }
-  $('#' + id).hidden = true; if (id === 'playerModal') stopPlayer(); if (id === 'detailModal') document.body.style.overflow = '';
+  $('#' + id).hidden = true;
+  if (id === 'detailModal') {
+    document.body.style.overflow = '';
+    if (mgDetailHistory) { mgDetailHistory = false; mgReplaceHist('home'); }
+  }
 }
 function hideNotice() { $('#playerNotice').hidden = true; clearTimeout(P.noticeAutoTimer); P.noticeAutoTimer = null; }
 /* v61: HARD RESET of the <video> element — called on every openPlayer and
@@ -3932,8 +3973,11 @@ async function openPlayer(item, opts) {
   const playerWasHidden = $('#playerModal').hidden;
   showModal('playerModal');
   hideControls(true); // v206: player opens CLEAN — UI hidden from the first frame (user: "শুরু তেই এতোটুকু থাকতে হবে"); first tap shows the controls (v205 tap-toggle)
-  if (playerWasHidden && !P.playerHistory) {
-    try { history.pushState({ player: true }, ''); P.playerHistory = true; } catch (e) {}
+  if (playerWasHidden) {
+    // v320: remember the detail view to return to; re-opens while the
+    // player is already open (auto-next, channel switch, surf) keep it.
+    P.returnDetail = opts.fromDetail ? item : null;
+    if (!P.playerHistory && mgPushHist('player')) P.playerHistory = true;
   }
   // Cast (v25): show the button only when a Cast device is on the same
   // Wi-Fi. The SDK loads lazily here (once per session) and refreshes the
@@ -5324,13 +5368,20 @@ document.addEventListener('webkitfullscreenchange', onFullscreenChange);
 // nothing, so Back on the browse list still leaves the site as before.
 // Back while fullscreen exits fullscreen first (the browser handles
 // that with no popstate), so the NEXT Back lands here and closes the
-// player. The app pushes no other history entries, so any popstate
-// while the modal is open is the player entry being popped.
+// player. v320: the detail view pushes an entry too, so Back steps
+// player -> detail -> list and only leaves from the plain list.
 window.addEventListener('popstate', () => {
   try {
+    // v320: close only the topmost overlay. The entry was already
+    // popped by the browser, so clear the flag first — closeModal
+    // must not replaceState the entry we landed on (it is the
+    // detail/home entry underneath, which stays valid).
     if (!$('#playerModal').hidden) {
       P.playerHistory = false;
       closeModal('playerModal');
+    } else if (!$('#detailModal').hidden) {
+      mgDetailHistory = false;
+      closeModal('detailModal');
     }
   } catch (e) {}
 });

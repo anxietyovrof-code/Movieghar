@@ -1,10 +1,10 @@
 {
- "checkedAt": "2026-12-14T20:29:51.174558+06:00",
+ "checkedAt": "2026-12-14T20:32:26.220390+06:00",
  "liveChannels": 100,
  "recentFixes": [
+  "ভিডিও থেকে Back দিলে সাইট থেকে বের হবে না — detail-এ ফিরবে (v320)",
   "Trending overlap ঠিক + পুরনো (pre-2000) মুভি বাদ, Recently Added-এ নতুন আগে (v319)",
-  "Recently Added-এ নতুন মুভি আগে (v318)",
-  "Trending-এর ‘সব দেখুন’ লেবেল প্রিমিয়াম (v317)"
+  "Recently Added-এ নতুন মুভি আগে (v318)"
  ],
  "titles": {
   "total": 4218,
@@ -12,5 +12,5 @@
   "series": 426,
   "natoks": 1926
  },
- "version": "v319"
+ "version": "v320"
 }

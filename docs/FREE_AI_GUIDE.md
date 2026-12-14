@@ -997,3 +997,15 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - Trending = আজ/গতকাল `addedDate` + বছর **2010+** মুভি, নতুন আগে।
   Recently Added = `addedDate` সবচেয়ে নতুন আগে + বছর 2010+।
   পুরনো বছরের মুভি নতুন যোগ হলেও এই দুই সারিতে আসবে না।
+
+## Z. Back বাটন history (মালিক 2026-12-14)
+- Marker `BACK_HISTORY_V320` হারালে প্রতি ঘণ্টার bug-scan-এ বাগ।
+- লিংক থেকে এসে ভিডিও চালিয়ে Back দিলে সাইট থেকে বের হওয়া যাবে
+  না: Back ধাপে ধাপে player -> detail -> list ফিরবে; শুধু plain
+  list থেকে Back সাইট ছাড়বে।
+- Detail ও player fresh open-এ একটা করে history entry push করবে।
+  Player-এর নিজের ← বাটন/✕/Esc কখনো `history.back()` ডাকবে না —
+  সরাসরি বন্ধ করে entry `replaceState` করবে, detail থেকে খুললে
+  detail-এই ফিরবে (`fromDetail`/`returnDetail`)।
+- Phone Back (`popstate`) শুধু সবচেয়ে উপরের overlay বন্ধ করবে।
+  Player appearance/controls বদলাবে না — শুধু history logic।
