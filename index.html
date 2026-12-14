@@ -682,9 +682,7 @@
 </div>
 
 
-<!-- Complaint box (v237): visitors report a problem / request a movie;
-     instant auto-reply with real fix steps + the message is emailed to
-     the owner (FormSubmit) and kept on this device. -->
+<!-- Complaint box: reports are sent to the site owner through the configured server-side email endpoint; a local copy is kept on this device. -->
 <div class="modal" id="complaintModal" hidden role="dialog" aria-modal="true" aria-labelledby="complaintTitle">
   <div class="modal-backdrop" data-close="complaintModal"></div>
   <div class="modal-card complaint-card">
@@ -703,7 +701,7 @@
     <textarea id="complaintMsg" class="complaint-input complaint-msg" rows="4" maxlength="1000" data-i18n-ph="complaintMsgPh" placeholder="যেমন: অমুক মুভিটা চলছে না / এই মুভিটা যোগ করুন…"></textarea>
     <label class="complaint-label" for="complaintName" data-i18n="complaintNameLabel">নাম / যোগাযোগ (ঐচ্ছিক)</label>
     <input id="complaintName" class="complaint-input" type="text" maxlength="120" autocomplete="name" data-i18n-ph="complaintNamePh" placeholder="নাম বা মোবাইল / ইমেইল">
-    <p class="hint" id="privacyNotice">🔒 <strong>Privacy / গোপনীয়তা:</strong> Watchlist, history ও settings শুধু এই ডিভাইসের browser-এ থাকে — কোনো account লাগে না, ব্যক্তিগত তথ্য বিক্রি/শেয়ার হয় না। View counter-এ শুধু মোট সংখ্যা গোনা হয়, নাম/পরিচয় নয়। অভিযোগ পাঠালে আপনার লেখা বার্তা (নাম/যোগাযোগ দিলে সেটিসহ) FormSubmit হয়ে সাইট-মালিকের email-এ যায়, যাতে সমস্যা সমাধান করা যায়; নাম দেওয়া ঐচ্ছিক। পাঠানোর আগে নিজের ব্যক্তিগত তথ্য (PIN/password) লিখবেন না।</p>
+    <p class="hint" id="privacyNotice">🔒 <strong>Privacy / গোপনীয়তা:</strong> Watchlist, history ও settings শুধু এই ডিভাইসের browser-এ থাকে — কোনো account লাগে না, ব্যক্তিগত তথ্য বিক্রি/শেয়ার হয় না। View counter-এ শুধু মোট সংখ্যা গোনা হয়, নাম/পরিচয় নয়। অভিযোগ পাঠালে আপনার লেখা বার্তা (নাম/যোগাযোগ দিলে সেটিসহ) সার্ভার-সাইড ইমেইল সেবার মাধ্যমে সাইট-মালিকের কাছে যায়, যাতে সমস্যা সমাধান করা যায়; নাম দেওয়া ঐচ্ছিক। বার্তা পাঠাতে Cloudflare ও ইমেইল সরবরাহকারী সেবা ব্যবহৃত হয়। পাঠানোর আগে নিজের ব্যক্তিগত তথ্য (PIN/password) লিখবেন না।</p>
      <button id="complaintSend" class="btn primary complaint-send" type="button">📩 <span data-i18n="complaintSend">পাঠান</span></button>
     <div id="complaintReply" class="complaint-reply" hidden aria-live="polite"></div>
   </div>
