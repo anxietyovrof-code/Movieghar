@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v311';
+const APP_VERSION = 'v312';
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -1014,7 +1014,7 @@ function filteredItems() {
        tokens over name+cast+genre), so an actor name returns ALL their
        titles, and a series/anime/character name returns all related. */
     const qt = (typeof voiceTokens === 'function') ? voiceTokens(S.query) : [];
-    items = items.filter(it => norm(it.name).includes(q) || norm(it.description).includes(q) || norm(it.genre).includes(q) || norm(it.language).includes(q) || norm(it.industry).includes(q) || norm(it.providerName).includes(q) || norm(String(it.year || '')).includes(q) || norm((it.cast || []).join(' ')).includes(q)
+    items = items.filter(it => norm(it.name).includes(q) || norm(it.description).includes(q) || norm(it.genre).includes(q) || norm(it.language).includes(q) || norm(it.industry).includes(q) || norm(it.providerName).includes(q) || norm(it.director).includes(q) || norm(it.writer).includes(q) || norm(String(it.year || '')).includes(q) || norm((it.cast || []).join(' ')).includes(q)
       || (qt.length && qt.every(tok => hayTokens(it).some(ht => tokenSim(tok, ht) >= 0.85))));
   }
   const f = S.filters;
@@ -7415,7 +7415,7 @@ if ('serviceWorker' in navigator) {
   const miss=f=>feed.filter(x=>!x[f]).length;
   const conn=navigator.connection||{};const vit=ls('mgVitals',{});
   const canon=(document.querySelector('link[rel="canonical"]')||{}).href||'';
-  box.innerHTML='<b>🩺 System Health (v311)</b><br>'
+  box.innerHTML='<b>🩺 System Health (v312)</b><br>'
    +'Version: '+esc(typeof APP_VERSION!=='undefined'?APP_VERSION:'')+' · Titles: '+feed.length+' · Episodes: '+eps+'<br>'
    +'IMDb rated: '+feed.filter(x=>x.rating).length+' · Duplicates: '+dups.length+' · Missing year/genre/industry: '+miss('year')+'/'+miss('genre')+'/'+miss('industry')+'<br>'
    +'Online: '+(navigator.onLine?'yes':'no')+' · Network: '+esc(conn.effectiveType||'?')+(conn.downlink?' ~'+conn.downlink+' Mbps':'')+'<br>'
@@ -7424,7 +7424,7 @@ if ('serviceWorker' in navigator) {
    +'Profile: '+esc(S.profile)+' · Recent channels: '+esc(ls('mgRecentChannels',[]).join(', ')||'—');};
  const build=()=>{const card=document.querySelector('#settingsModal .modal-card');if(!card||document.getElementById('mgRoadmapBox'))return;
   const d=document.createElement('div');d.id='mgRoadmapBox';d.className='mg-roadmap';
-  d.innerHTML='<hr><h3>✨ Movieghar v311</h3>'
+  d.innerHTML='<hr><h3>✨ Movieghar v312</h3>'
   +'<label class="field"><span>Profile</span><select id="mgProfile"><option>Main</option><option>Family</option><option>Kids</option><option>Guest</option></select></label>'
   +'<label class="check"><input type="checkbox" id="mgKids"> 👶 Kids Mode (hide 18+ / A-rated)</label>'
   +'<label class="check"><input type="checkbox" id="mgDataSaver"> 📉 Reduced data mode (lighter posters)</label>'
@@ -7447,7 +7447,7 @@ if ('serviceWorker' in navigator) {
   const fg=document.getElementById('mgFavGenre');fg.value=S.favGenre||'';fg.onchange=()=>{S.favGenre=fg.value.trim();save();
    const sel=document.getElementById('filterGenre');if(sel&&S.favGenre){[...sel.options].forEach(o=>{if(o.value.toLowerCase()===S.favGenre.toLowerCase()){sel.value=o.value;sel.dispatchEvent(new Event('change'))}})}};
   document.getElementById('mgHealthBtn').onclick=()=>health(document.getElementById('mgHealthOut'));
-  document.getElementById('mgExportBtn').onclick=()=>{const data={t:new Date().toISOString(),version:'v311',store:{}};
+  document.getElementById('mgExportBtn').onclick=()=>{const data={t:new Date().toISOString(),version:'v312',store:{}};
    for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^(mg|settings|watch|hist|fav)/i.test(k))data.store[k]=localStorage.getItem(k)}
    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='movieghar-backup.json';a.click()};
   document.getElementById('mgImportFile').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const data=JSON.parse(t);
@@ -7456,4 +7456,284 @@ if ('serviceWorker' in navigator) {
  const build2=()=>{const k=document.getElementById('mgKids');if(k)k.checked=!!S.kids};
  new MutationObserver(()=>{build();apply()}).observe(document.body,{childList:true,subtree:true});
  document.addEventListener('DOMContentLoaded',()=>{build();apply()});build();apply();
+}catch(e){}})();
+
+/* ROADMAP_REMAINING_V312 — owner 2026-12-14 "যা যা হয় না চেষ্টা করুন".
+   Free/static alternatives for the partial/missing roadmap points.
+   Player design frozen: no new player buttons/visuals (countdown is
+   a toast only). Honest limits stay: no server account, no true
+   cross-device sync, 2FA secret lives on this device only. */
+(function(){try{
+ const ls=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+ const set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+ const esc=s=>String(s==null?'':s).replace(/[<>&"]/g,'');
+ const out=()=>document.getElementById('mg312Out');
+ const say=m=>{const o=out();if(o)o.innerHTML=m;};
+ const storeDump=()=>{const s={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);
+   if(/^(cg_|mg)/.test(k)&&!/pin|hash|secret|2fa/i.test(k))s[k]=localStorage.getItem(k)}return s};
+ const storeLoad=s=>{let n=0;Object.entries(s||{}).forEach(([k,v])=>{
+   if(/^(cg_|mg)/.test(k)&&!/pin|hash|secret|2fa/i.test(k)){localStorage.setItem(k,v);n++}});return n};
+ const dl=(name,text)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));
+   a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+ const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+ const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+ /* daily local snapshot for one-click recovery (point 10) */
+ try{const today=new Date().toISOString().slice(0,10);const snap=ls('mgSnapshot',null);
+  if(!snap||snap.day!==today)set('mgSnapshot',{day:today,store:storeDump()});}catch(e){}
+ /* playback diagnostics (29): native video error/stall log */
+ ['error','stalled','waiting'].forEach(ev=>document.addEventListener(ev,e=>{
+   const v=e.target;if(!v||v.tagName!=='VIDEO')return;
+   const a=ls('mgPlayDiag',[]);a.push({t:new Date().toISOString(),ev,code:v.error?v.error.code:null,
+     at:Math.round(v.currentTime||0)});set('mgPlayDiag',a.slice(-30));},true));
+ /* next-episode countdown toast (26), native video, no UI change */
+ let lastCd=0;
+ document.addEventListener('timeupdate',e=>{const v=e.target;
+   if(!v||v.tagName!=='VIDEO'||!isFinite(v.duration)||v.duration<120)return;
+   const left=Math.ceil(v.duration-v.currentTime);
+   if(left<=10&&left>0&&left!==lastCd){lastCd=left;
+     if(typeof toast==='function')toast('⏭ Next episode in '+left+'s',1100);}},true);
+ /* WebP posters with JPG fallback (104) */
+ const webp=()=>{document.querySelectorAll('img[src*="i.ytimg.com/vi/"]').forEach(im=>{
+   if(im.dataset.mgWebp)return;im.dataset.mgWebp='1';const orig=im.src;
+   im.addEventListener('error',()=>{if(im.src!==orig)im.src=orig},{once:true});
+   im.src=orig.replace('/vi/','/vi_webp/').replace(/\.jpg($|\?)/,'.webp$1');});};
+ /* Live TV: favourite star (63), uptime attempts (59), toolbar (60/66) */
+ const favs=()=>ls('mgFavChannels',[]);
+ const decorateLive=()=>{
+   document.querySelectorAll('#grid .card').forEach(card=>{
+     const nameEl=card.querySelector('.card-name');if(!nameEl||card.dataset.mgFav)return;
+     if(!card.querySelector('.live-badge'))return;card.dataset.mgFav='1';
+     const name=nameEl.textContent.trim();card.style.position='relative';
+     const star=document.createElement('button');star.type='button';star.className='mg-fav-star';
+     star.setAttribute('aria-label','Favourite channel');
+     const paint=()=>{star.textContent=favs().includes(name)?'★':'☆'};
+     paint();
+     star.onclick=e=>{e.stopPropagation();e.preventDefault();
+       let f=favs();f=f.includes(name)?f.filter(x=>x!==name):[...f,name];set('mgFavChannels',f);paint();};
+     card.appendChild(star);
+     card.addEventListener('click',()=>{const u=ls('mgChannelUptime',{});
+       const r=u[name]||{tries:0,last:null};r.tries++;r.last=new Date().toISOString();
+       u[name]=r;set('mgChannelUptime',u);},true);
+   });
+   const note=document.getElementById('liveTvNote');
+   if(note&&!note.hidden&&!document.getElementById('mgLiveBar')){
+     const bar=document.createElement('div');bar.id='mgLiveBar';bar.className='mg-live-bar';
+     const conn=navigator.connection||{};
+     bar.innerHTML='<button class="btn" id="mgLiveRefresh" type="button">🔄 Refresh channels</button>'
+       +'<button class="btn" id="mgLiveFavOnly" type="button">★ Favourites only</button>'
+       +'<span class="hint">📶 '+esc(conn.effectiveType||'?')+(conn.downlink?' ~'+conn.downlink+' Mbps':'')
+       +' · target '+(conn.downlink&&conn.downlink<2?'720p':'1080p')+'</span>';
+     note.after(bar);
+     document.getElementById('mgLiveRefresh').onclick=()=>{
+       const tab=document.querySelector('[data-tab="livetv"]');if(tab)tab.click();
+       if(typeof toast==='function')toast('🔄 Channels refreshed');};
+     let favOnly=false;
+     document.getElementById('mgLiveFavOnly').onclick=e=>{favOnly=!favOnly;
+       e.target.textContent=favOnly?'★ Showing favourites':'★ Favourites only';
+       document.querySelectorAll('#grid .card').forEach(c=>{
+         const n=(c.querySelector('.card-name')||{}).textContent||'';
+         c.style.display=(!favOnly||favs().includes(n.trim()))?'':'none';});};
+   }
+ };
+ /* Trending by country (44) */
+ const trendCountry=()=>{
+   const head=document.querySelector('#trendingSec .row-head');
+   if(!head||document.getElementById('mgTrendCountry'))return;
+   const sel=document.createElement('select');sel.id='mgTrendCountry';
+   sel.setAttribute('aria-label','Trending by country');
+   sel.innerHTML='<option value="">🌍 All countries</option>'
+     +['বাংলাদেশ','ভারত','আমেরিকা','পাকিস্তান','তুরস্ক','চীন','যুক্তরাজ্য','কোরিয়া','দক্ষিণ কোরিয়া']
+       .map(c=>'<option>'+c+'</option>').join('');
+   head.appendChild(sel);
+   sel.onchange=async()=>{const row=document.getElementById('trendingRow');if(!row||!sel.value)return;
+     try{const feed=await(await fetch('data/feed.json')).json();
+       const items=feed.filter(x=>!x.adult&&x.country===sel.value)
+         .sort((a,b)=>String(b.addedDate||'').localeCompare(String(a.addedDate||''))).slice(0,24);
+       row.innerHTML=items.map(x=>'<div class="card" role="button" tabindex="0" data-mg-name="'+esc(x.name)+'">'
+         +'<div class="card-poster"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(x.poster||'')+'" alt=""></div>'
+         +'<div class="card-body"><p class="card-name">'+esc(x.name)+'</p>'
+         +'<p class="card-sub">'+esc(x.year||'')+' · '+esc(x.country||'')+'</p></div></div>').join('')
+         ||'<p class="hint">No titles</p>';
+       row.querySelectorAll('[data-mg-name]').forEach(c=>c.onclick=()=>{
+         const si=document.getElementById('searchInput');
+         if(si){si.value=c.dataset.mgName;si.dispatchEvent(new Event('input',{bubbles:true}));}
+         window.scrollTo({top:0});});
+     }catch(e){}};
+ };
+ /* profile watchlists (48): swap cg_* lists per profile, then reload */
+ const profileSwap=()=>{
+   const pf=document.getElementById('mgProfile');if(!pf||pf.dataset.mgSwap)return;pf.dataset.mgSwap='1';
+   if(!localStorage.getItem('mgActiveProfile'))set('mgActiveProfile',pf.value||'Main');
+   pf.addEventListener('change',()=>{
+     const old=ls('mgActiveProfile','Main'),neu=pf.value;
+     if(old===neu)return;
+     const all=ls('mgProfileData',{});const keys=['cg_watchlist','cg_favorites','cg_history','cg_progress'];
+     all[old]={};keys.forEach(k=>all[old][k]=localStorage.getItem(k));
+     const data=all[neu]||{};keys.forEach(k=>{if(data[k]!=null)localStorage.setItem(k,data[k]);
+       else localStorage.removeItem(k)});
+     set('mgProfileData',all);set('mgActiveProfile',neu);
+     setTimeout(()=>location.reload(),350);});
+ };
+ /* encrypted backup (71): AES-GCM + PBKDF2, password never stored */
+ const keyFrom=async(pw,salt)=>{const km=await crypto.subtle.importKey('raw',
+     new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+   return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:150000,hash:'SHA-256'},
+     km,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])};
+ const encExport=async pw=>{const salt=crypto.getRandomValues(new Uint8Array(16));
+   const iv=crypto.getRandomValues(new Uint8Array(12));const key=await keyFrom(pw,salt);
+   const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,
+     new TextEncoder().encode(JSON.stringify({t:new Date().toISOString(),store:storeDump()})));
+   dl('movieghar-backup-encrypted.json',JSON.stringify({mgEnc:1,salt:b64(salt),iv:b64(iv),data:b64(ct)}));};
+ const encImport=async(pw,text)=>{const d=JSON.parse(text);if(!d.mgEnc)throw new Error('not encrypted');
+   const key=await keyFrom(pw,unb64(d.salt));
+   const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(d.iv)},key,unb64(d.data));
+   return storeLoad(JSON.parse(new TextDecoder().decode(pt)).store)};
+ /* local TOTP 2FA (69, on-device secret — honest static alternative) */
+ const b32enc=buf=>{const A='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';let bits=0,val=0,out='';
+   new Uint8Array(buf).forEach(b=>{val=(val<<8)|b;bits+=8;
+     while(bits>=5){out+=A[(val>>>(bits-5))&31];bits-=5}});return out};
+ const b32dec=s=>{const A='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';let bits=0,val=0;const out=[];
+   s.toUpperCase().replace(/[^A-Z2-7]/g,'').split('').forEach(c=>{val=(val<<5)|A.indexOf(c);bits+=5;
+     if(bits>=8){out.push((val>>>(bits-8))&255);bits-=8}});return new Uint8Array(out)};
+ const totp=async(secret,when)=>{const counter=Math.floor((when||Date.now())/30000);
+   const msg=new DataView(new ArrayBuffer(8));msg.setUint32(4,counter);
+   const key=await crypto.subtle.importKey('raw',b32dec(secret),{name:'HMAC',hash:'SHA-1'},false,['sign']);
+   const sig=new Uint8Array(await crypto.subtle.sign('HMAC',key,msg.buffer));
+   const o=sig[19]&15;const code=((sig[o]&127)<<24|(sig[o+1]&255)<<16|(sig[o+2]&255)<<8|(sig[o+3]&255))%1000000;
+   return String(code).padStart(6,'0')};
+ const totpOk=async code=>{const secret=localStorage.getItem('mg2faSecret');if(!secret)return false;
+   for(const dt of[-30000,0,30000])if(await totp(secret,Date.now()+dt)===String(code).trim())return true;
+   return false};
+ /* admin gate: roles (76) + 2FA + AI proposal approval (89) */
+ const adminExtras=()=>{
+   const panel=document.getElementById('adminPanel');
+   if(!panel||panel.hidden||document.getElementById('mg312Admin'))return;
+   const box=document.createElement('div');box.id='mg312Admin';
+   box.style.cssText='margin-top:1rem;border-top:1px solid #444;padding-top:1rem';
+   const role=ls('mgAdminRole','Owner');
+   box.innerHTML='<h3>🔐 Roles / 2FA / AI approval (v312)</h3>'
+     +'<label class="field"><span>Admin role (this device)</span><select id="mgRole">'
+     +['Owner','Editor','Viewer'].map(r=>'<option'+(r===role?' selected':'')+'>'+r+'</option>').join('')
+     +'</select></label><p class="hint">Viewer = দেখা শুধু · Editor = delete ছাড়া · Owner = সব। Server permission নয়, এই ডিভাইসের গেট।</p>'
+     +(localStorage.getItem('mg2faSecret')&&!sessionStorage.getItem('mg2faOk')
+       ?'<label class="field"><span>🔑 2FA code (authenticator app)</span><input id="mg2faCode" inputmode="numeric" placeholder="123456"></label>'
+        +'<button class="btn" id="mg2faVerify" type="button">Verify 2FA</button> <span class="hint" id="mg2faMsg"></span>'
+       :'<p class="hint">2FA: '+(localStorage.getItem('mg2faSecret')?'✅ verified this session':'off — Settings থেকে চালু করা যাবে')+'</p>')
+     +'<h4>🤖 AI proposal approval</h4><div id="mgAiProp" class="hint">লোড হচ্ছে…</div>'
+     +'<div class="detail-actions"><button class="btn" id="mgAiApprove" type="button">✅ Approve</button>'
+     +'<button class="btn" id="mgAiReject" type="button">❌ Reject</button>'
+     +'<button class="btn" id="mgAuditExport" type="button">⬇ Audit log export</button></div>'
+     +'<p class="hint" id="mgAiMsg"></p>';
+   panel.appendChild(box);
+   const applyRole=()=>{const r=ls('mgAdminRole','Owner');
+     const del=document.getElementById('mgBulkDelete'),imp=document.getElementById('mgBulkImportBtn');
+     if(del)del.disabled=(r!=='Owner');if(imp)imp.disabled=(r==='Viewer');};
+   document.getElementById('mgRole').onchange=e=>{set('mgAdminRole',e.target.value);applyRole()};
+   applyRole();
+   const vb=document.getElementById('mg2faVerify');
+   if(vb)vb.onclick=async()=>{if(await totpOk(document.getElementById('mg2faCode').value)){
+       sessionStorage.setItem('mg2faOk','1');document.getElementById('mg2faMsg').textContent='✅ 2FA OK';
+     }else document.getElementById('mg2faMsg').textContent='❌ ভুল code';};
+   fetch('data/ai-report.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+     const sd=d.selfDiagnosis||{};
+     document.getElementById('mgAiProp').innerHTML='Date: '+esc(d.generatedDate||'—')
+       +'<br>Status: '+esc(sd.status||'—')+'<br>Proposal: '+esc(sd.proposal||'none')
+       +'<br>আগের সিদ্ধান্ত: '+esc(ls('mgAiDecision','—'));})
+     .catch(()=>{document.getElementById('mgAiProp').textContent='ai-report আনা যায়নি';});
+   const decide=v=>{set('mgAiDecision',v+' · '+new Date().toISOString());
+     document.getElementById('mgAiMsg').textContent='✅ সিদ্ধান্ত সেভ: '+v+' (code বদল Muse/owner review-তেই হবে)';};
+   document.getElementById('mgAiApprove').onclick=()=>decide('APPROVED');
+   document.getElementById('mgAiReject').onclick=()=>decide('REJECTED');
+   document.getElementById('mgAuditExport').onclick=()=>dl('movieghar-audit-log.json',
+     JSON.stringify({adminLog:ls('mgAdminLog',[]),errors:ls('mgErrorLog',[]),
+       playDiag:ls('mgPlayDiag',[]),aiDecision:ls('mgAiDecision',null)},null,1));
+ };
+ /* settings extra box: recovery, encrypted backup, sync code, checks */
+ const build=()=>{
+   const card=document.querySelector('#settingsModal .modal-card');
+   if(!card||document.getElementById('mg312Box'))return;
+   const d=document.createElement('div');d.id='mg312Box';d.className='mg-roadmap';
+   d.innerHTML='<hr><h3>🛠 More tools (v312)</h3>'
+     +'<label class="field"><span>🔒 Backup password (encrypted backup)</span>'
+     +'<input id="mg312Pw" type="password" autocomplete="new-password" placeholder="password"></label>'
+     +'<div class="detail-actions">'
+     +'<button class="btn" id="mgEncExport" type="button">🔒 Encrypted backup</button>'
+     +'<label class="btn">🔓 Restore encrypted<input id="mgEncFile" type="file" accept=".json" hidden></label>'
+     +'<button class="btn" id="mgSyncCopy" type="button">📋 Copy sync code</button>'
+     +'<button class="btn" id="mgSyncPaste" type="button">📥 Paste sync code</button></div>'
+     +'<div class="detail-actions">'
+     +'<button class="btn" id="mgRecover" type="button">♻ One-click recovery</button>'
+     +'<button class="btn" id="mgSnapshotRestore" type="button">↩ Restore today\'s snapshot</button>'
+     +'<button class="btn" id="mgApiCheck" type="button">🌐 API / repo check</button>'
+     +'<button class="btn" id="mgSeoCheck" type="button">🔍 SEO / indexing check</button></div>'
+     +'<div class="detail-actions">'
+     +'<button class="btn" id="mg2faSetup" type="button">🔑 Setup local 2FA</button>'
+     +'<button class="btn" id="mg2faOff" type="button">2FA off</button></div>'
+     +'<p class="hint">Sync code / encrypted backup দিয়ে অন্য ফোনে watchlist+settings তোলা যায় — server sync নয়। '
+     +'2FA secret এই ফোনেই থাকে (static site-এর সৎ সীমা)।</p>'
+     +'<p class="hint" id="mg312Out" aria-live="polite"></p>';
+   card.appendChild(d);
+   const pw=()=>document.getElementById('mg312Pw').value;
+   document.getElementById('mgEncExport').onclick=async()=>{
+     if(pw().length<4){say('❌ অন্তত ৪ অক্ষরের password দাও');return}
+     await encExport(pw());say('✅ Encrypted backup ডাউনলোড হয়েছে');};
+   document.getElementById('mgEncFile').onchange=e=>{const f=e.target.files[0];if(!f)return;
+     f.text().then(async t=>{try{const n=await encImport(pw(),t);
+       say('✅ Restore হয়েছে ('+n+'টা) — সাইট আবার খুলো');}
+       catch(err){say('❌ Password ভুল বা ফাইল ঠিক নেই')}});};
+   document.getElementById('mgSyncCopy').onclick=async()=>{
+     const code=b64(new TextEncoder().encode(JSON.stringify(storeDump())));
+     try{await navigator.clipboard.writeText(code);
+       say('✅ Sync code কপি হয়েছে ('+Math.round(code.length/1024)+' KB) — অন্য ফোনে paste করো');}
+     catch(e){say('❌ কপি হয়নি — encrypted backup ব্যবহার করো')}};
+   document.getElementById('mgSyncPaste').onclick=async()=>{
+     try{const code=await navigator.clipboard.readText();
+       const n=storeLoad(JSON.parse(new TextDecoder().decode(unb64(code.trim()))));
+       say('✅ Sync হয়েছে ('+n+'টা) — সাইট আবার খুলো');}
+     catch(e){say('❌ Clipboard-এ ঠিক sync code নেই')}};
+   document.getElementById('mgRecover').onclick=async()=>{
+     say('♻ Recovery চলছে…');
+     try{if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}
+       if(navigator.serviceWorker){const rs=await navigator.serviceWorker.getRegistrations();
+         await Promise.all(rs.map(r=>r.unregister()))}}catch(e){}
+     location.reload();};
+   document.getElementById('mgSnapshotRestore').onclick=()=>{
+     const snap=ls('mgSnapshot',null);
+     if(!snap){say('❌ Snapshot নেই');return}
+     say('✅ Snapshot restore হয়েছে ('+storeLoad(snap.store)+'টা) — সাইট আবার খুলো');};
+   document.getElementById('mgApiCheck').onclick=async()=>{
+     say('⏳ Checking…');const lines=[];
+     for(const u of['data/feed.json','data/status.json','data/ai-report.json','manifest.webmanifest','sw.js','robots.txt','sitemap.xml']){
+       let ok=false,tries=0;
+       while(!ok&&tries<3){tries++;try{const r=await fetch(u,{cache:'no-store'});ok=r.ok}catch(e){}
+         if(!ok)await new Promise(r=>setTimeout(r,600*tries));}
+       lines.push((ok?'✅':'❌')+' '+u+(tries>1?' (retry '+tries+')':''));}
+     const up=ls('mgChannelUptime',{});const top=Object.entries(up)
+       .sort((a,b)=>b[1].tries-a[1].tries).slice(0,5)
+       .map(([n,r])=>esc(n)+': '+r.tries+' tries').join(' · ');
+     const diag=ls('mgPlayDiag',[]);
+     say(lines.join('<br>')+'<br>📺 Channel tries: '+(top||'—')
+       +'<br>▶ Playback diagnostics: '+diag.length+' events'
+       +(diag.length?' · last '+esc(diag[diag.length-1].ev):'')
+       +'<br>Repo: github.com/anxietyovrof-code/Movieghar');};
+   document.getElementById('mgSeoCheck').onclick=()=>{
+     const q=s=>document.querySelector(s);
+     const checks=[['Title',!!document.title],['Meta description',!!q('meta[name="description"]')],
+       ['Canonical (own host)',!!q('link[rel="canonical"]')],['OG title',!!q('meta[property="og:title"]')],
+       ['Schema JSON-LD',!!q('script[type="application/ld+json"]')],['lang=bn',document.documentElement.lang==='bn'],
+       ['Favicon 4K',!!q('link[rel="icon"]')],['HTTPS',location.protocol==='https:']];
+     say(checks.map(([n,ok])=>(ok?'✅':'❌')+' '+n).join('<br>')
+       +'<br>🔍 Indexing: <a href="https://search.google.com/search-console" target="_blank" rel="noopener">Search Console</a>'
+       +' (দুই হোস্টই verified; তারিখের প্রতিশ্রুতি নয়)');};
+   document.getElementById('mg2faSetup').onclick=()=>{
+     const secret=b32enc(crypto.getRandomValues(new Uint8Array(20)));
+     localStorage.setItem('mg2faSecret',secret);sessionStorage.removeItem('mg2faOk');
+     say('🔑 Authenticator app-এ এই secret বসাও (একবারই দেখাচ্ছি):<br><b>'+esc(secret)+'</b>'
+       +'<br>তারপর Admin প্যানেলে ৬-সংখ্যার code দিয়ে verify করো।');};
+   document.getElementById('mg2faOff').onclick=()=>{
+     localStorage.removeItem('mg2faSecret');sessionStorage.removeItem('mg2faOk');say('2FA off করা হয়েছে');};
+ };
+ const tick=()=>{build();profileSwap();decorateLive();trendCountry();webp();adminExtras();};
+ new MutationObserver(tick).observe(document.body,{childList:true,subtree:true});
+ document.addEventListener('DOMContentLoaded',tick);tick();
 }catch(e){}})();

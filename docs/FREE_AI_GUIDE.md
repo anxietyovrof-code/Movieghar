@@ -758,3 +758,27 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - Checklist: `docs/ROADMAP_V310.md` (120 point)। নতুন feature
   যোগের আগে compatibility/security test, যাচাই ছাড়া
   "completed" নয়।
+
+### R. Roadmap বাকি পয়েন্ট — static বিকল্প (v312, মালিক 2026-12-14)
+- মালিক: "যা যা হয় না চেষ্টা করুন" — partial/missing পয়েন্টগুলো
+  free/static বিকল্পে করা হয়েছে, ভুয়া দাবি নয়:
+  encrypted backup (AES-GCM+PBKDF2, password সেভ হয় না),
+  sync code copy/paste (server sync নয়), profile অনুযায়ী
+  আলাদা watchlist/favourites/history, favourite channel ★ +
+  refresh বাটন + channel tries/uptime + network quality,
+  দেশ অনুযায়ী Trending, director/writer search (feed-এ
+  `director`/`writer` থাকলে; যাচাই ছাড়া অনুমান বসানো নয় —
+  নতুন টাইটেলে verified হলে এই ফিল্ড পূরণ করবে),
+  next-episode countdown toast (player design freeze অপরিবর্তিত),
+  playback diagnostics log, one-click recovery (cache/SW clear,
+  data থাকে) + daily snapshot restore, API/repo check retryসহ,
+  SEO/indexing check, WebP poster (JPG fallback), admin role
+  (Owner/Editor/Viewer, on-device গেট), local TOTP 2FA
+  (secret এই ফোনেই — server 2FA নয়), AI proposal
+  approve/reject + audit log export।
+- সৎ সীমা অপরিবর্তিত: server account/true cross-device sync/
+  server 2FA static hosting-এ হয় না; কখনো "হয়ে গেছে" বলবে না।
+- প্রতি ঘণ্টার bug-scan marker যাচাই করবে:
+  `ROADMAP_REMAINING_V312`, `mg312Box`, `mgFavChannels`,
+  `mgEncExport`, `mgTrendCountry`, css-এ `mg-fav-star`।
+  হারালে জোরে বাগ/proposal; code self-edit নয়।

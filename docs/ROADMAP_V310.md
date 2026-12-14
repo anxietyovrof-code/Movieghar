@@ -42,3 +42,12 @@ Status key: ✅ live · 🟡 on-device/static version (no server) ·
     120-point checklist, both-host version consistency check 🤖,
     v310 stability = markers `ROADMAP_V300_V310` etc. in
     hourly bug-scan 🤖.
+
+## v312 — remaining points, static alternatives (owner 2026-12-14)
+Encrypted backup, sync code, per-profile watchlists, favourite
+channels + refresh + uptime tries + network quality, trending by
+country, director/writer search, countdown toast, playback
+diagnostics, one-click recovery + snapshot, API/repo + SEO checks,
+WebP posters, admin roles, local TOTP 2FA, AI approval + audit
+export. Still impossible on static hosting: server accounts, true
+cross-device sync, server-side 2FA/permissions.
