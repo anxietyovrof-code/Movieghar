@@ -7268,10 +7268,11 @@ FRESH_FEED_WARN_DAYS = 2    # no new title in 2 days = hunt drying up
 # embed-closed services (Tubi/Pluto/Plex/MX) and unauthorized
 # Vimeo/Dailymotion uploads are never sources. Guide v288.
 AZ_MASTER_V296 = True  # v296: A-to-Z master guide, owner 2026-12-14
+APP_ICON_V297 = True  # v297: app icon = premium gold double-ring; favicon+manifest+apple-touch must stay (owner 2026-12-14 "app icon কই")
 LEGAL_FREE_SOURCES = ("upload.wikimedia.org", "images-assets.nasa.gov",
                       "download.blender.org")
 FRESH_CODE_MARKERS = {
-    "index.html": ("Install app", "google-site-verification", "hreflang",
+    "index.html": ("Install app", "google-site-verification", "hreflang", "rel=\"icon\"", "icons/icon.svg", "apple-touch-icon",
                    "rel=\"canonical\"", "og:title", 'lang="bn"'),
     "js/app.js": ("Install app", "LIVE_CHANNELS", "SpeechRecognition",
                   "syncSectionVisibility", "উর্দু ডাবড",  # v277 dub purity
@@ -7284,7 +7285,7 @@ FRESH_CODE_MARKERS = {
                   "ytFastStartQuality", "interleaveHome", "renderTrending",
                   "aRated", "visibleLibrary", "catSports"),  # v296 A-to-Z; v289 poster IMDb badge
     "css/app.css": ("mgShimmer", "mg-sub-safe", "::cue", "imdb-rating-badge"),  # v289
-    "player.html": ("og:title", "canonical", "মুভিঘর"),
+    "player.html": ("og:title", "canonical", "মুভিঘর", "rel=\"icon\"", "icons/icon.svg"),
     "robots.txt": ("Sitemap:",),
     "scripts/free_ai_hunt.py": ("GOOD_MOVIE_MIN_RATING",
                                 "_good_movie_block",  # v284 good-movie gate
@@ -7293,7 +7294,7 @@ FRESH_CODE_MARKERS = {
                                 "GOOD_MOVIE_HUNT_PROVIDERS", "run_rating_fill",
                                 "RATING_FILL_MAX_FILLS",
                                 "RATING_BULK_V295",
-                                "cinemeta-live.strem.io", "AZ_MASTER_V296",
+                                "cinemeta-live.strem.io", "AZ_MASTER_V296", "APP_ICON_V297",
                                 "FEED-SIZE"),  # v296 A-to-Z master
 }
 

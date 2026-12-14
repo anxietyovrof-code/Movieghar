@@ -703,3 +703,14 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 `AZ_MASTER_V296`, `ytFastStartQuality`, `interleaveHome`,
 `renderTrending`, `aRated`, `visibleLibrary`, `catSports`,
 আগের সব marker (v271–v295) অপরিবর্তিত।
+
+### O. অ্যাপ আইকন (v297, মালিক 2026-12-14 "app icon কই")
+- মুভিঘরের অ্যাপ আইকন = কালো ব্যাকগ্রাউন্ডে প্রিমিয়াম সোনালি
+  ডাবল-রিং + সোনালি ▶ (APK v1.0.1-এর আইকনের সাথে একই)।
+- PWA: `manifest.webmanifest`-এ root `icon-192.png`,
+  `icon-512.png`, `icon-512-maskable.png` + `icons/icon.svg`;
+  index/player-এ favicon (`rel="icon"` svg+png) আর
+  `apple-touch-icon.png` থাকতেই হবে — হারালে প্রতি ঘণ্টার
+  bug-scan-এ বাগ (`APP_ICON_V297` marker)।
+- আইকন বদলালে সব সাইজ (192/512/maskable/apple-touch/svg)
+  একসাথে, version bumpসহ; পুরনো সাধারণ আইকনে ফেরত নয়।
