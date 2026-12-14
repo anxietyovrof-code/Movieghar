@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v318';
+const APP_VERSION = 'v319'; /* TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -1186,7 +1186,7 @@ function visibleLibrary() {
      library surface (all tabs' grids, search, Trending, Continue Watching,
      hero, Collections, filter options). They live only in the 18+ folder
      (S.adultItems, see feedAdultItems). */
-  const _hid=new Set(JSON.parse(localStorage.getItem('mgHiddenTitles')||'[]'));return S.library.filter(it => providerEnabled(it.provider) && !it.adult && !_hid.has(it.youtubeId) && !_hid.has(it.name));
+  const _hid=new Set(JSON.parse(localStorage.getItem('mgHiddenTitles')||'[]'));return S.library.filter(it => providerEnabled(it.provider) && !it.adult && !(Number(it.year) > 0 && Number(it.year) < 2000) && !_hid.has(it.youtubeId) && !_hid.has(it.name)); /* v319: pre-2000 never surfaces (cloud/local seeds included) */
 }
 /* v277 (user 2026-12-13 22:46): dub purity — tapping Bengali/Hindi/Urdu
    Dubbed must show ONLY that dub, nothing else. The grid already filtered
@@ -1435,9 +1435,9 @@ function renderTrending() {
   const y = new Date(now); y.setDate(y.getDate() - 1);
   const yestStr = fmt(y);
   const idx = new Map(lib.map((it, i) => [it, i]));
-  let items = lib.filter(it => it.kind === 'movie' && (it.addedDate === todayStr || it.addedDate === yestStr))
+  let items = lib.filter(it => it.kind === 'movie' && Number(it.year) >= 2010 && (it.addedDate === todayStr || it.addedDate === yestStr)) /* v319: Trending = newly added AND modern (no 1928/1954 classics) */
     .sort((a, b) => (b.addedDate || '').localeCompare(a.addedDate || '') || (idx.get(b) - idx.get(a)));
-  if (!items.length) items = lib.filter(it => it.kind === 'movie').slice(-20).reverse();
+  if (!items.length) items = lib.filter(it => it.kind === 'movie' && Number(it.year) >= 2010 && it.addedDate).sort((a, b) => (b.addedDate || '').localeCompare(a.addedDate || '') || (idx.get(b) - idx.get(a))).slice(0, 20);
   for (const it of items.slice(0, 24)) row.append(cardEl(it)); /* v242: cap — was 189 cards */
 }
 /* v110 (2026-12-07, user): Collections — themed text-led rows derived from
@@ -3560,7 +3560,7 @@ function renderDiscovery(){
        same day newer release year first, then latest feed entry first, so
        old-year titles added earlier that day never bury fresh titles.
        Titles without addedDate are excluded (not recently added). */
-    const byDate=lib.map((it,i)=>({it,i})).filter(x=>x.it.addedDate).sort((a,b)=>String(b.it.addedDate).localeCompare(String(a.it.addedDate))||((b.it.year||0)-(a.it.year||0))||(b.i-a.i)).map(x=>x.it);
+    const byDate=lib.map((it,i)=>({it,i})).filter(x=>x.it.addedDate&&Number(x.it.year)>=2010).sort((a,b)=>String(b.it.addedDate).localeCompare(String(a.it.addedDate))||(b.i-a.i)).map(x=>x.it); /* v319: Recently Added modern only */
     mgRow('recentSec','recentRow',byDate.slice(0,24));
     /* Hidden gems: older, less-recent titles, deterministic daily rotation */
     const day=Math.floor(Date.now()/86400000);
@@ -7811,8 +7811,8 @@ if ('serviceWorker' in navigator) {
    head.appendChild(sel);
    sel.onchange=async()=>{const row=document.getElementById('trendingRow');if(!row||!sel.value)return;
      try{const feed=await(await fetch('data/feed.json')).json();
-       const items=feed.filter(x=>!x.adult&&x.country===sel.value)
-         .sort((a,b)=>((b.rating||0)-(a.rating||0))||String(b.addedDate||'').localeCompare(String(a.addedDate||''))).slice(0,24);
+       const items=feed.filter(x=>!x.adult&&Number(x.year)>=2010&&x.country===sel.value)
+         .sort((a,b)=>String(b.addedDate||'').localeCompare(String(a.addedDate||''))||((b.rating||0)-(a.rating||0))).slice(0,24); /* v319 */
        row.innerHTML=items.map(x=>'<div class="card" role="button" tabindex="0" data-mg-name="'+esc(x.name)+'">'
          +'<div class="card-poster"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(x.poster||'')+'" alt=""></div>'
          +'<div class="card-body"><p class="card-name">'+esc(x.name)+'</p>'

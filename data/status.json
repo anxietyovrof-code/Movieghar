@@ -1,10 +1,10 @@
 {
- "checkedAt": "2026-12-14T20:27:34.575875+06:00",
+ "checkedAt": "2026-12-14T20:29:51.174558+06:00",
  "liveChannels": 100,
  "recentFixes": [
-  "Recently Added-এ এখন নতুন মুভি আগে আসবে, পুরনো সালের মুভি আগে নয় (v318)",
-  "Trending-এর ‘সব দেখুন’ লেবেল প্রিমিয়াম করা হয়েছে (v317)",
-  "সব বৈধ সোর্স থেকে মুভি/সিরিজ: Glass Half, Caminandes সিরিজ, TPB AFK, ESOcast (v315)"
+  "Trending overlap ঠিক + পুরনো (pre-2000) মুভি বাদ, Recently Added-এ নতুন আগে (v319)",
+  "Recently Added-এ নতুন মুভি আগে (v318)",
+  "Trending-এর ‘সব দেখুন’ লেবেল প্রিমিয়াম (v317)"
  ],
  "titles": {
   "total": 4218,
@@ -12,5 +12,5 @@
   "series": 426,
   "natoks": 1926
  },
- "version": "v318"
+ "version": "v319"
 }

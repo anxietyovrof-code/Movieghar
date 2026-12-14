@@ -985,3 +985,15 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
   Operation Barbershop (Archive 1080p MP4), Glass Half,
   The Daily Dweebs, Hero, Singularity (2026) (Wikimedia
   Commons 1080p) — সব Blender ওপেন মুভি, যাচাই করা।
+
+## Y. Trending/Recently Added + header layout (মালিক 2026-12-14 screenshot)
+- Marker `TRENDING_LAYOUT_V318` হারালে প্রতি ঘণ্টার bug-scan-এ বাগ।
+- Trending শিরোনামে View all আর All countries dropdown কখনো
+  title-এর উপর overlap করবে না: `.row-head` wrap হবে, country
+  select ফোনে দ্বিতীয় লাইনে full-width, বড় স্ক্রিনে ডানদিকে।
+- **Pre-2000 টাইটেল কোথাও দেখা যাবে না** — feed, Supabase cloud,
+  local seed যেখান থেকেই আসুক; `visibleLibrary()` গার্ড ধরে রাখবে
+  (1928 Steamboat Willie / 1954 classics আবার ঢুকবে না)।
+- Trending = আজ/গতকাল `addedDate` + বছর **2010+** মুভি, নতুন আগে।
+  Recently Added = `addedDate` সবচেয়ে নতুন আগে + বছর 2010+।
+  পুরনো বছরের মুভি নতুন যোগ হলেও এই দুই সারিতে আসবে না।
