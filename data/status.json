@@ -1,10 +1,10 @@
 {
- "checkedAt": "2026-12-14T09:42:32+06:00",
+ "checkedAt": "2026-12-14T09:44:47+06:00",
  "liveChannels": 100,
  "recentFixes": [
+  "Roadmap v300–v310: health dashboard, profiles, Kids Mode, data saver, backup/restore, accessibility (v310)",
   "Free AI-এর যোগ করা ৩টা নতুন টাইটেলসহ status-এর হিসাব ঠিক করা হয়েছে (v299)",
-  "Teşkilat পর্ব ১৯৭ যোগ + দুই হোস্টের canonical আলাদা (v299)",
-  "4K অ্যাপ আইকন (3840×3840) সাইট/অ্যাপে বসানো হয়েছে (v298)"
+  "Teşkilat পর্ব ১৯৭ যোগ + দুই হোস্টের canonical আলাদা (v299)"
  ],
  "titles": {
   "total": 4164,
@@ -12,5 +12,5 @@
   "series": 415,
   "natoks": 1906
  },
- "version": "v299"
+ "version": "v310"
 }
