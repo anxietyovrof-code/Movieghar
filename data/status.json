@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-14T19:07:37.597149+06:00",
+ "checkedAt": "2026-12-14T19:39:17.893188+06:00",
  "liveChannels": 100,
  "recentFixes": [
   "সব বৈধ সোর্স থেকে মুভি/সিরিজ: Glass Half, Caminandes সিরিজ, TPB AFK, ESOcast (v315)",
@@ -7,10 +7,10 @@
   "Somoy TV লাইভ ঠিক করা হয়েছে (v314)"
  ],
  "titles": {
-  "total": 4199,
+  "total": 4202,
   "movies": 1857,
-  "series": 424,
-  "natoks": 1918
+  "series": 426,
+  "natoks": 1919
  },
  "version": "v316"
 }

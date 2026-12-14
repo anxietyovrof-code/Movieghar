@@ -1,18 +1,18 @@
 {
  "addedLast7Days": {
   "movie": 1217,
-  "natok": 1842,
-  "series": 353
+  "natok": 1843,
+  "series": 355
  },
- "addedLast7DaysTotal": 3412,
+ "addedLast7DaysTotal": 3415,
  "bugScan": {
-  "checkedAt": "2026-12-14T12:57:31.480337+00:00",
-  "entries": 4199,
+  "checkedAt": "2026-12-14T13:29:13.565797+00:00",
+  "entries": 4202,
   "counts": {
    "missing poster": 0,
    "missing year": 68,
    "missing genre": 71,
-   "missing cast": 594,
+   "missing cast": 593,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
@@ -27,50 +27,21 @@
     "Takar Kache Bikri (টাকার কাছে বিক্রি)",
     "Nokkhotrer Jalana (নক্ষত্রের জানালা)",
     "Mach Konna",
-    "Tikka Returns (টিক্কা রিটার্নস)",
     "Faad",
     "Twin Returns (Adol Bodol)",
     "Case 45",
     "My Dress-Up Darling (Hindi Dubbed)",
     "Wistoria: Wand and Sword (Hindi Dubbed)",
-    "No Longer Allowed in Another World (Hindi Dubbed)"
+    "No Longer Allowed in Another World (Hindi Dubbed)",
+    "Dekin no Mogura: The Earthbound Mole (Hindi Dubbed)"
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 424,
-    "episodes": 20441,
+    "series": 426,
+    "episodes": 20480,
     "singleEpisodeSeries": 34,
-    "gappedSeries": 72,
+    "gappedSeries": 73,
     "reminderQueue": [
-     {
-      "name": "Tikka Returns (টিক্কা রিটার্নস)",
-      "providerName": "Maasranga TV (Official)",
-      "episodes": 1,
-      "maxEpisode": 7,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-11",
-      "reasons": [
-       "single-episode",
-       "totalEpisodes>present",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "Pinjra th October 2022 - ARY Digital Drama",
-      "providerName": "ARY Digital HD (Official)",
-      "episodes": 1,
-      "maxEpisode": 6,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-14",
-      "reasons": [
-       "single-episode",
-       "totalEpisodes>present",
-       "recently active (running?)"
-      ]
-     },
      {
       "name": "Aap Ki Izzat - Eng Sub 17 July 2026 Urwa Hocane Ahsan Khan Saif Ali Khan HUM TV",
       "providerName": "HUM TV (Official)",
@@ -135,6 +106,20 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-13",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Bombay Tailors - Eng Sub - 13th July 2026 - Anika Zulfikar Ali Ansari HUM TV",
+      "providerName": "HUM TV (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-14",
       "reasons": [
        "single-episode",
        "recently active (running?)",
@@ -528,11 +513,24 @@
        "totalEpisodes>present",
        "recently active (running?)"
       ]
+     },
+     {
+      "name": "Driver",
+      "providerName": "Bioscope+ (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-13",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 20441,
+   "totalEpisodes": 20480,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -553,11 +551,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v316",
     "statusAgeHours": 0.0,
-    "statusTitles": 4199,
+    "statusTitles": 4202,
     "appVersion": "v316",
     "manifestVersion": "v315",
     "sitemapLastmod": "2026-12-14",
-    "backupAgeHours": 4.5,
+    "backupAgeHours": 5.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-14",
     "daysSinceNewest": 0,
@@ -573,7 +571,7 @@
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "34 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 34 single-episode + 72 gapped series on the hourly watch queue (see counts.episodeWatch)",
+   "episode-watch reminder: 34 single-episode + 73 gapped series on the hourly watch queue (see counts.episodeWatch)",
    "az-maintain auto-refreshes stale derived files this run: manifest.webmanifest version"
   ],
   "note": "code/player never auto-edited; proposals need review",
@@ -594,11 +592,11 @@
  },
  "byKind": {
   "movie": 1857,
-  "natok": 1918,
-  "series": 424
+  "natok": 1919,
+  "series": 426
  },
  "complaints": {
-  "checkedAt": "2026-12-14T12:57:25.219362+00:00",
+  "checkedAt": "2026-12-14T13:29:05.382320+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -674,22 +672,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 4.5,
+   "ageHours": 5.0,
    "entries": 4178,
    "present": true
   },
   "checkedDate": "2026-12-14",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4199,
+  "feedEntries": 4202,
   "hosts": [
    {
-    "feedEntries": 4195,
+    "feedEntries": 4199,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4195,
+    "feedEntries": 4199,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -783,7 +781,7 @@
  ],
  "mergeProposalsDate": "2026-12-14",
  "moviesTotal": 1857,
- "moviesWithCast": 1263,
+ "moviesWithCast": 1264,
  "moviesWithGenre": 1787,
  "newestTitles": [
   {
@@ -897,6 +895,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4199,
+ "totalTitles": 4202,
  "windowDays": 7
 }
