@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v323'; /* PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v324'; /* LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -1216,6 +1216,13 @@ function syncSectionVisibility() {
   show('#collectionsSec', !filtering && S.tab === 'home');
   show('#statusStripSec', !filtering && S.tab === 'home');
   for (const id of ['#recentSec', '#downloadSec', '#gemsSec', '#forYouSec', '#viewedSec']) show(id, !filtering && S.tab === 'home');
+  /* LIVE_TV_ONLY_V324 (owner 2026-12-14): Live TV tab = ONLY Live TV
+     channels. No hero, filters, Trending/Continue/Collections/discovery
+     rows, Providers/Mega Repo or any movie option there (18+ same). */
+  const liveOnly = (S.tab === 'livetv' || S.tab === 'adult');
+  show('#providersSec', !liveOnly);
+  show('#filters', !liveOnly);
+  if (liveOnly) { for (const id of ['#hero','#trendingSec','#continueSec','#collectionsSec','#statusStripSec','#recentSec','#downloadSec','#gemsSec','#forYouSec','#viewedSec']) show(id, false); clearInterval(S.heroTimer); return; }
   if (filtering) { const hero = $('#hero'); if (hero) hero.style.display = 'none'; clearInterval(S.heroTimer); }
   else renderHero();
 }
@@ -1377,7 +1384,7 @@ function renderGrid() {
   // library search results instead of the channel list (clearing the
   // query brings the channels back). Before this, typing on Live TV
   // did nothing at all.
-  if (S.tab === 'livetv' && !S.query) { renderLiveTv(); return; }
+  if (S.tab === 'livetv') { renderLiveTv(); return; } /* LIVE_TV_ONLY_V324: search on Live TV filters channels, never movies */
   $('#liveTvNote').hidden = true;
   const ll = $('#liveLinkouts'); if (ll) ll.hidden = true;
   const grid = $('#grid'); const empty = $('#gridEmpty');
@@ -1407,6 +1414,7 @@ function renderGrid() {
   const ch = $('#clearHistoryBtn'); if (ch) ch.style.display = (S.tab === 'history' && S.history.length) ? '' : 'none'; // v139: Clear History only on the History tab, only when history is non-empty
 }
 function renderContinue() {
+  if (S.tab !== 'home') return; /* LIVE_TV_ONLY_V324 */
   /* v179: re-read progress + played fresh (the Player page writes them
      while this page sits in the back-stack) and merge played link-videos
      whose progress is mid-way. A played record duplicating a feed title's
@@ -1430,6 +1438,7 @@ function renderContinue() {
    empty (no hunt ran for 2 days), fall back to the newest 20 by feed order
    so Trending is never empty. */
 function renderTrending() {
+  if (!(S.tab === 'home' || S.tab === 'movies' || S.tab === 'series' || S.tab === 'cartoon')) return; /* LIVE_TV_ONLY_V324 */
   const row = $('#trendingRow'); row.textContent = '';
   const lib = visibleLibrary();
   const fmt = dt => dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
@@ -1472,6 +1481,7 @@ const COLLECTIONS = [
   { emoji: '🇹🇷', key: 'industry', value: 'তুর্কি', kind: 'series', name: 'Turkish Series', nameBn: 'তুর্কি সিরিজ' },
 ];
 function renderCollections() {
+  if (S.tab !== 'home') return; /* LIVE_TV_ONLY_V324 */
   const sec = $('#collectionsSec'); if (!sec) return;
   const lib = visibleLibrary();
   const list = $('#collectionsList'); list.textContent = '';
@@ -2979,8 +2989,10 @@ function renderLiveTv() {
   grid.textContent = '';
   // v52: only the first 50 of the owner's own channels render at once (the
   // old code eventually put all ~1,290 in the DOM); "আরও দেখাও" adds 50 more.
-  const builtIn = LIVE_CHANNELS.filter(ch => S.liveCat === 'all' || ch.cat === S.liveCat);
-  const own = customChannels().filter(ch => S.liveCat === 'all' || ch.cat === S.liveCat);
+  const lq = norm(S.query || ''); /* LIVE_TV_ONLY_V324 */
+  const chMatch = ch => !lq || norm(ch.name).includes(lq) || norm(ch.nameBn || '').includes(lq) || norm(ch.cat || '').includes(lq);
+  const builtIn = LIVE_CHANNELS.filter(ch => (S.liveCat === 'all' || ch.cat === S.liveCat) && chMatch(ch));
+  const own = customChannels().filter(ch => (S.liveCat === 'all' || ch.cat === S.liveCat) && chMatch(ch));
   const list = [...builtIn, ...own.slice(0, S.liveCustomShown)];
   const gen = ++liveRenderGen;
   const FIRST = 12, CHUNK = 12;
@@ -2993,8 +3005,9 @@ function renderLiveTv() {
     if (i < list.length) (window.requestAnimationFrame || setTimeout)(step);
   };
   if (i < list.length) (window.requestAnimationFrame || setTimeout)(step);
-  empty.hidden = true;
+  empty.hidden = list.length > 0; /* LIVE_TV_ONLY_V324: no channel matched search */
   $('#liveTvNote').hidden = false;
+  syncSectionVisibility(); /* LIVE_TV_ONLY_V324 */
   $('#gridTitle').textContent = t('livetv') + ' · ' + (builtIn.length + own.length);
   const gs = $('#gridShowAll'); if (gs) gs.style.display = 'none'; // v110: no Show All on Live TV
   const moreBtn = $('#loadMore');
@@ -3566,6 +3579,7 @@ function cycleBoost() {
    Recently Viewed, Similar. Additive only; 18+ excluded via visibleLibrary. */
 function mgRow(secId,rowId,items){const sec=document.getElementById(secId),row=document.getElementById(rowId);if(!sec||!row)return;row.textContent='';items.slice(0,12).forEach(it=>row.append(cardEl(it))) /* PERF_NO_HANG_V322: fewer cards per row */;sec.hidden=!items.length;sec.style.display=items.length?'':'none';}
 function renderDiscovery(){
+  if (S.tab !== 'home') { syncSectionVisibility(); return; } /* LIVE_TV_ONLY_V324: discovery rows Home-only, never Live TV */
   try{
     const lib=visibleLibrary().filter(it=>it.kind!=='natok');
     /* v318 RECENTLY_ADDED_NEWEST_FIRST: newest addedDate first; within the
@@ -3640,6 +3654,8 @@ function setTab(tab) {
   const lc = $('#liveCats'); if (lc) lc.hidden = tab !== 'livetv';
   const flt = $('#filters'); if (flt) flt.style.display = (tab === 'adult' || tab === 'livetv') ? 'none' : ''; /* v242: genre/lang filters do nothing on 18+/Live TV */
   const ll = $('#liveLinkouts'); if (ll) ll.hidden = tab !== 'livetv';
+  const ps = $('#providersSec'); if (ps) ps.style.display = (tab === 'livetv' || tab === 'adult') ? 'none' : ''; /* LIVE_TV_ONLY_V324 */
+  const mr = $('#mgRecentRow'); if (mr) mr.style.display = tab === 'livetv' ? '' : 'none'; const lb = $('#mgLiveBar'); if (lb) lb.style.display = tab === 'livetv' ? '' : 'none';
   $$('#tabs .tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
   // v116: discoverSec removed from index.html — no Discover section to show/hide.
   $('#trendingSec').style.display = (tab === 'home' || tab === 'movies' || tab === 'series' || tab === 'cartoon') ? '' : 'none';
@@ -7002,6 +7018,7 @@ function bindEvents() {
     S.query = ev.target.value.trim(); S.gridShown = 24;
     if (S.tab === 'archive') { S.iaItems = []; S.iaPage = 0; S.iaDone = false; S.iaQuery = S.query; loadIaPage(1, S.query); }
     else if (S.tab === 'adult') { S.adultItems = []; S.adultPage = 0; S.adultDone = false; S.adultQuery = S.query; const g = $('#grid'); if (g) g.textContent = ''; const ge = $('#gridEmpty'); if (ge) ge.hidden = true; loadAdultPage(1, S.query); }
+    else if (S.tab === 'livetv') { renderLiveTv(); } /* LIVE_TV_ONLY_V324 */
     else { renderGrid(); if (S.query.length >= 2) renderSearchIa(); }
   }, 350));
   $('#searchClear').addEventListener('click', () => { $('#searchInput').value = ''; S.query = ''; if (S.tab === 'adult') { S.adultItems = []; S.adultPage = 0; S.adultDone = false; S.adultQuery = ''; const g = $('#grid'); if (g) g.textContent = ''; loadAdultPage(1, ''); } else renderGrid(); });
@@ -7014,7 +7031,7 @@ function bindEvents() {
   function loadMoreItems() {
     if (S.tab === 'archive') { if (!S.iaDone && !S.iaLoading) loadIaPage(S.iaPage + 1, S.iaQuery); }
     else if (S.tab === 'adult') { if (!S.adultDone && !S.adultLoading) loadAdultPage(S.adultPage + 1, S.adultQuery); }
-    else if (S.tab === 'livetv' && !S.query) { S.liveCustomShown += 50; renderLiveTv(); }
+    else if (S.tab === 'livetv') { S.liveCustomShown += 50; renderLiveTv(); } /* LIVE_TV_ONLY_V324 */
     else { S.gridShown += 24; renderGrid(); }
   }
   $('#loadMore').addEventListener('click', loadMoreItems);
@@ -8243,7 +8260,9 @@ if ('serviceWorker' in navigator) {
   document.addEventListener('error',e=>{if(e.target&&e.target.tagName==='VIDEO')uptimeMark(false)},true);
   /* --- 53: Home section hide + order --- */
   const SECTIONS=['continueSec','trendingSec','recentSec','gemsSec','forYouSec','viewedSec','collectionsSec'];
-  const applyHome=()=>{const hide={recentSec:S.hideRecent,forYouSec:S.hideForYou,viewedSec:S.hideViewed};
+  const applyHome=()=>{const _tab=(document.querySelector('#tabs .tab.active')||{}).dataset?.tab; /* LIVE_TV_ONLY_V324: observer must never resurrect movie sections on Live TV/18+ */
+    if(_tab==='livetv'||_tab==='adult'){SECTIONS.forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none'});['providersSec','filters','hero','statusStripSec','downloadSec'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none'});return}
+    const hide={recentSec:S.hideRecent,forYouSec:S.hideForYou,viewedSec:S.hideViewed};
     SECTIONS.forEach(id=>{const el=document.getElementById(id);if(el&&hide[id])el.style.display='none';
       else if(el&&el.style.display==='none'&&hide[id]===false)el.style.display=''});
     if(S.order&&S.order.length){const first=document.getElementById(SECTIONS.find(id=>document.getElementById(id)));

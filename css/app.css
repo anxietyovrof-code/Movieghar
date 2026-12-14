@@ -695,3 +695,5 @@ body.mg-datasaver .hero-media img{filter:none}
 /* PERF_DEEP_V323: off-screen rows skip rendering; no card transition jank on touch */
 .row{content-visibility:auto;contain-intrinsic-size:auto 260px}
 @media (hover:none){.card{transition:none}}
+
+/* LIVE_TV_ONLY_V324: Live TV tab shows only channels */

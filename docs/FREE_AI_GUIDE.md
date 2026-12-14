@@ -1047,3 +1047,13 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
   paint-এর আগে, একই মুহূর্তে বারবার full renderAll।
 - ভারী background কাজ (cloud/mega/custom/open feed) idle-তে;
   renderAll coalesced (rAF); visibleLibrary hidden-set cached।
+
+## AD. Live TV-তে শুধু Live TV (মালিক 2026-12-14 রাত)
+- Marker `LIVE_TV_ONLY_V324` হারালে প্রতি ঘণ্টার bug-scan-এ বাগ।
+- Live TV ট্যাবে শুধু Live TV চ্যানেল থাকবে — মুভির কোনো সেকশন/
+  অপশন নয়: hero, filters, Trending, Continue, Recently Added,
+  Downloadable, Hidden Gems, For You, Recently Viewed, Collections,
+  status strip, Providers/Mega Repo — সব লুকানো।
+- Live TV-তে সার্চ করলে শুধু চ্যানেল ফিল্টার হবে, মুভি আসবে না।
+- MutationObserver/home-section কোড Live TV/18+-এ মুভি সেকশন
+  আবার দেখিয়ে দিতে পারবে না।
