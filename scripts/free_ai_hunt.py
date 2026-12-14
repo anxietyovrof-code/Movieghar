@@ -7307,13 +7307,15 @@ APP_ICON_4K_V298 = True
 SELF_CANONICAL_V299 = True
 ROADMAP_V300_V310 = True
 ROADMAP_REMAINING_V312 = True
+AZ_COMPLETE_20261214 = True  # owner 2026-12-14: teach free AI everything A-Z (guide ch. V)
+SUPABASE_ADMIN_20261214 = True  # Supabase Auth admin + allowlist; AI never touches auth/secrets
 BEST_MOVIE_HUNT_20261214 = True  # best-movie hunt gates: IMDb desc, runtime 85%, caption for foreign (owner 2026-12-14)
 ROADMAP_MISSING_V313 = True  # v313: missing points round 2 (owner 2026-12-14)  # v312: remaining roadmap points, static alternatives (owner 2026-12-14)  # v310: 120-point roadmap (owner 2026-12-14 "এগুলো করো" + "এআই কে ও শিখাও")  # v299: canonical relative (./ + player.html) so each host is its own canonical; hosts stay separate, never hardcode one host (owner 2026-12-14)  # v298: 4K app icon 3840x3840 vector icons/icon.svg + manifest sizes 3840x3840 (owner 2026-12-14 "4k icon site app e lagaw")
 LEGAL_FREE_SOURCES = ("upload.wikimedia.org", "images-assets.nasa.gov",
                       "download.blender.org")
 FRESH_CODE_MARKERS = {
     "index.html": ("Install app", "google-site-verification", "hreflang", "rel=\"icon\"", "icons/icon.svg", "apple-touch-icon",
-                   "rel=\"canonical\" href=\"./\"", "og:title", 'lang="bn"'),
+                   "rel=\"canonical\" href=\"./\"", "og:title", 'lang="bn"', "supabaseAdminLogin"),
     "js/app.js": ("Install app", "LIVE_CHANNELS", "SpeechRecognition",
                   "syncSectionVisibility", "উর্দু ডাবড",  # v277 dub purity
                   "renderDiscovery", "detailSimilar", "mgBulkBox",
@@ -7329,10 +7331,11 @@ FRESH_CODE_MARKERS = {
                   "ROADMAP_REMAINING_V312", "mg312Box", "mgFavChannels",
                   "mgEncExport", "mgTrendCountry",
                   "ROADMAP_MISSING_V313", "mg313Box", "mgSkipRecap",
-                  "__mg2faGate", "mgRecentChannels", "mgEncSyncCopy"),  # v296 A-to-Z; v289 poster IMDb badge
+                  "__mg2faGate", "mgRecentChannels", "mgEncSyncCopy", "SUPABASE_URL"),  # v296 A-to-Z; v289 poster IMDb badge
     "css/app.css": ("mgShimmer", "mg-sub-safe", "::cue", "imdb-rating-badge", "mg-roadmap", "mg-kids", "mg-fav-star", "ROADMAP_MISSING_V313", "mg313-toast"),  # v289
     "player.html": ("og:title", "canonical", "মুভিঘর", "rel=\"icon\"", "icons/icon.svg"),
     "robots.txt": ("Sitemap:",),
+    "docs/FREE_AI_GUIDE.md": ("AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214"),
     "scripts/free_ai_hunt.py": ("GOOD_MOVIE_MIN_RATING",
                                 "_good_movie_block",  # v284 good-movie gate
                                 "BUG_FIX_LOOP_MAX",
@@ -7340,7 +7343,7 @@ FRESH_CODE_MARKERS = {
                                 "GOOD_MOVIE_HUNT_PROVIDERS", "run_rating_fill",
                                 "RATING_FILL_MAX_FILLS",
                                 "RATING_BULK_V295",
-                                "cinemeta-live.strem.io", "AZ_MASTER_V296", "APP_ICON_V297", "APP_ICON_4K_V298", "SELF_CANONICAL_V299", "ROADMAP_V300_V310", "ROADMAP_REMAINING_V312", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "run_director_fill", "ai-control.json",
+                                "cinemeta-live.strem.io", "AZ_MASTER_V296", "APP_ICON_V297", "APP_ICON_4K_V298", "SELF_CANONICAL_V299", "ROADMAP_V300_V310", "ROADMAP_REMAINING_V312", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "run_director_fill", "ai-control.json", "AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214",
                                 "FEED-SIZE"),  # v296 A-to-Z master
 }
 
@@ -7504,6 +7507,22 @@ def _freshness_audit(root, feed, now=None):
                 out["proposals"].append(
                     f"restore/update '{marker}' in {rel} fast "
                     "(code edit needs Muse/Ovro review)")
+    # AZ_COMPLETE_20261214: script + guide markers checked hourly too
+    # (listed before but never verified). No legacy-brand check here:
+    # both files mention the old name historically.
+    for rel in ("scripts/free_ai_hunt.py", "docs/FREE_AI_GUIDE.md"):
+        src = read(rel)
+        if src is None:
+            out["bugs"].append(f"stale code check: {rel} unreadable")
+            continue
+        for marker in FRESH_CODE_MARKERS.get(rel, ()):
+            if marker not in src:
+                out["bugs"].append(
+                    f"stale code: current marker '{marker}' missing "
+                    f"in {rel}")
+                out["proposals"].append(
+                    f"restore/update '{marker}' in {rel} fast "
+                    "(teaching must never be lost)")
     out["autoFixable"] = sorted(set(out["autoFixable"]))
     out["fresh"] = not out["bugs"]
     return out

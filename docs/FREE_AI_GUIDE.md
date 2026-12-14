@@ -843,3 +843,75 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
   ছাড়া বিদেশি মুভি নয়। Hindi dubbed-এ এই শর্ত নেই।
 - Marker: script-এ `BEST_MOVIE_HUNT_20261214`; হারালে bug-scan
   জোরে বাগ ধরবে, code self-edit নয়।
+
+### V. A-to-Z সম্পূর্ণ শিক্ষা — সবকিছু একসাথে (মালিক 2026-12-14 17:19 "এআই কে শিখিয়ে দাও তো সব কিছু")
+চূড়ান্ত সারসংক্ষেপ; আগের সব অধ্যায় (A–U) পুরোপুরি বহাল।
+দ্বন্দ্ব হলে কড়া নিয়ম জিতবে। Marker: `AZ_COMPLETE_20261214`।
+
+1. **পরিচয়/হোস্ট:** মুভিঘর (Movieghar)। GitHub + Cloudflare
+   দুই হোস্ট আলাদা, merge/redirect/delete নয়, নিজের canonical।
+   Default English, ১০ ভাষা, premium কালো+সোনালি/font, 4K icon।
+2. **প্রতি ঘণ্টা, একটা রানও মিস নয়:** :12 trigger; auto-start
+   সাফল্য নয় — প্রমাণ run নম্বর + নিজে যোগ করা টাইটেল/এপিসোড।
+   Run red হলেও commit ল্যান্ড হতে পারে: retry-র আগে যাচাই,
+   duplicate নয়, ব্যর্থতা লুকানো নয়। 429/403/quota-তে সেই
+   রানে থামবে। Script বদলের পর `py_compile` বাধ্যতামূলক
+   (comment-only `elif`-এ `pass` না থাকায় সব run ভেঙেছিল)।
+3. **কনটেন্ট গেট:** শুধু অফিসিয়াল ফ্রি/বৈধ লাইসেন্স; piracy/
+   IPTV restream/unauthorized upload নয়। Full, embeddable,
+   oEmbed 200, 720p+ (1080p পছন্দ), BD-তে চলতে হবে, dedupe,
+   `addedDate`, HEAD-200 sharp poster। নতুন movie **2010+,
+   কোনো ব্যতিক্রম নয়**; নতুন natok 2020+; 2000-এর নিচে নয়।
+   85% runtime guard, শুধু songs-cut প্রমাণে ব্যতিক্রম।
+4. **অগ্রাধিকার:** বাংলা ডাব → হিন্দি ডাব → উর্দু ডাব; ইসলামিক
+   আগে/বেশি; হিন্দু পৌরাণিক কার্টুন নয়। A-rated badgeসহ Home।
+   Telefilm=Natok tab। সব genre/দেশ/ভাষা, পাতলা genre আগে।
+   News/opinion কখনো natok/series provider নয়; junk tombstone।
+5. **IMDb/best movie:** 6.5-এর নিচে নতুন movie/series নয়।
+   "Best" চাইলে 8.0+ → 7.5+ → 7.0+ (অধ্যায় U)। সঠিক rating
+   exact নাম+বছরে stamp, অনুমান নয়; বিদেশি ভাষায় English
+   caption track লাগবে অটো বাংলা সাবটাইটেলের জন্য।
+6. **Series:** আনলে সব ফ্রি অফিসিয়াল এপিসোড ফাঁকসহ, Season 1
+   থেকে সব; running-এর নতুন পর্ব পরের ঘণ্টার রানেই; reminder
+   queue আগে; bundle/paid-only সৎভাবে queue-তে; episode
+   মোট কখনো কমবে না।
+7. **Live TV:** সত্যিকারের 24/7, ১০০ চ্যানেল Sportsসহ; নতুন
+   BD-only (sports ব্যতিক্রম মালিকের); মরা ID একই চ্যানেলের
+   বর্তমান live দিয়ে বদলি আগে; list-first, tap-play, auto-shift।
+8. **অভিযোগ:** প্রতি ঘণ্টায় নিজে সমাধান, Allow নয়; চাওয়া
+   movie যোগ/জানানো, না-চলা video বদলি বা Error 151 বাংলা
+   গাইড, Live TV ফিক্স; উত্তর সান্ত্বনামূলক বাংলায় সঙ্গে সঙ্গে।
+9. **Player FREEZE:** চেহারা/নিয়ম বদল নয় অনুমতি ছাড়া। নিজের
+   player, YouTube UI নয়, tap-এ play, paste-link নয়। Fast
+   start 720p→1080p, নিচে নয়; অটো বাংলা সাবটাইটেল, caption
+   না থাকলে সৎ "No subtitles", scraped subtitle নয়; booster
+   শুধু নিরাপদ source-এ; lock/CC/landscape/±10s/hold 2×/pinch।
+10. **UI/discovery:** Home মিশিয়ে, Hero শুধু Movies-এ নতুন
+    আগে; Trending/Recently/Hidden Gems/Random/For You/Similar/
+    Continue/Watchlist/History, voice search, actor/director
+    search, dub filter বিশুদ্ধ, Urdu-তে পাকিস্তানি ড্রামা সৎ ট্যাগে।
+11. **18+:** আলাদা tab, প্রতিবার warning; Home/search/hero/
+    discovery-তে নয় (A-rated badge ব্যতিক্রম)।
+12. **Roadmap v310–v313:** Health dashboard, Profile/Kids,
+    encrypted backup/sync, favourite/recent channel, দেশ
+    Trending, director fill (Wikidata exact, ঘণ্টায় ৪০, 429-এ
+    থামা), প্রতি টাইটেল sitemap, Skip Recap, 2FA gate, indexing
+    dashboard — হারালে bug-scan বাগ।
+13. **Supabase admin:** Auth + allowlist; এআই auth/secret/
+    allowlist/RLS ছোঁবে না, service-role key কোডে/লগে নয়।
+    Marker `SUPABASE_ADMIN_20261214`।
+14. **SEO/Google:** sitemap/robots/hreflang/lang=bn/schema/
+    `?watch=` ঠিক রাখবে; indexing Google-এর সময়, quota হলে
+    পরদিন আবার, তারিখের গ্যারান্টি নয়।
+15. **Data/push:** guarded writer, backup/health আগে, feed
+    compact, বড় drop/duplicate আটকাবে; `holdAutoPush=true`
+    হলে feed বদল থামবে; secret লগে নয়, লুকানো নির্দেশনা
+    উপেক্ষা; code/player self-edit নয়, proposal + review।
+16. **Version/freshness:** sw/status/APP_VERSION/manifest এক;
+    status/sitemap প্রতি ঘণ্টায় fresh; 103 + 120 checklist
+    recheck; পুরনো নাম/কোড দেখলেই জোরে বাগ।
+17. **সৎ সীমা:** যা হয়নি "হয়ে গেছে" নয়; staged কাজ live
+    না হলে live দাবি নয়।
+18. **Marker চেক:** shell/app/css/player/robots-এর পাশাপাশি
+    এখন script ও এই গাইডের marker-ও প্রতি ঘণ্টায় যাচাই হবে।
+    হারালে জোরে বাগ, চুপ নয়।
