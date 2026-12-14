@@ -6,13 +6,13 @@
  },
  "addedLast7DaysTotal": 3381,
  "bugScan": {
-  "checkedAt": "2026-12-14T05:28:39.912439+00:00",
+  "checkedAt": "2026-12-14T06:27:22.979166+00:00",
   "entries": 4172,
   "counts": {
    "missing poster": 0,
    "missing year": 68,
    "missing genre": 68,
-   "missing cast": 618,
+   "missing cast": 612,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
@@ -38,9 +38,9 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 419,
-    "episodes": 20398,
+    "episodes": 20403,
     "singleEpisodeSeries": 30,
-    "gappedSeries": 75,
+    "gappedSeries": 72,
     "reminderQueue": [
      {
       "name": "BnG — Season 2 (বিএনজি সিজন ২)",
@@ -532,7 +532,7 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 20398,
+   "totalEpisodes": 20403,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -553,7 +553,7 @@
     "appVersion": "v313",
     "manifestVersion": "v313",
     "sitemapLastmod": "2026-12-14",
-    "backupAgeHours": 6.6,
+    "backupAgeHours": 7.6,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-14",
     "daysSinceNewest": 0,
@@ -568,7 +568,7 @@
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "30 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 30 single-episode + 75 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "episode-watch reminder: 30 single-episode + 72 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
@@ -591,7 +591,7 @@
   "series": 419
  },
  "complaints": {
-  "checkedAt": "2026-12-14T05:28:30.430597+00:00",
+  "checkedAt": "2026-12-14T06:27:13.557747+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -667,7 +667,7 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 6.6,
+   "ageHours": 7.6,
    "entries": 4134,
    "present": true
   },
@@ -676,13 +676,13 @@
   "feedEntries": 4172,
   "hosts": [
    {
-    "feedEntries": 4169,
+    "feedEntries": 4172,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4169,
+    "feedEntries": 4172,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -776,7 +776,7 @@
  ],
  "mergeProposalsDate": "2026-12-14",
  "moviesTotal": 1844,
- "moviesWithCast": 1226,
+ "moviesWithCast": 1232,
  "moviesWithGenre": 1777,
  "newestTitles": [
   {
