@@ -646,10 +646,9 @@
         <div id="customChannelList" class="admin-list"></div>
       </div>
       <div id="adminSecurity" class="admin-pane" hidden>
-        <button id="pinChangeBtn" class="btn ghost" type="button" data-i18n="changePin">Change PIN</button>
         <button id="adminLockBtn" class="btn ghost" type="button" data-i18n="lockNow">Lock now</button>
         <button id="wipeBtn" class="btn danger" type="button" data-i18n="wipeData">Erase all local data</button>
-        <p class="hint" data-i18n="securityNote">The PIN is stored only as a PBKDF2 hash. 5 wrong attempts lock admin for 15 minutes. The session auto-locks after 30 minutes idle.</p>
+        <p class="hint">Admin access is verified by Supabase Auth and the Movieghar admin allowlist. Lock now signs out this device.</p>
       </div>
     </div>
   </div>
