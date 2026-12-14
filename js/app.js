@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v299';
+const APP_VERSION = 'v310';
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -7376,3 +7376,84 @@ if ('serviceWorker' in navigator) {
   log('v273 guards loaded');
  }catch(e){}
 })();
+
+/* ROADMAP_V300_V310 — owner 2026-12-14: 120-point roadmap.
+   Player design stays frozen: no new player buttons/visuals.
+   Static-site honest limits: no server account/2FA/cross-device
+   sync — profile, backup/restore and security audit are on-device. */
+(function(){try{
+ const K='mgRoadmapV310';const ls=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+ const set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+ const S=Object.assign({profile:'Main',kids:false,dataSaver:false,amoled:true,bigText:false,reduceMotion:false,skipIntro:false,favGenre:'',hideTrending:false,hideGems:false},ls(K,{}));
+ const save=()=>set(K,S);
+ const logErr=m=>{const a=ls('mgErrorLog',[]);a.push({t:new Date().toISOString(),m:String(m).slice(0,200)});set('mgErrorLog',a.slice(-50))};
+ window.addEventListener('error',e=>logErr(e.message||'error'));
+ window.addEventListener('unhandledrejection',e=>logErr((e.reason&&e.reason.message)||e.reason||'rejection'));
+ // Core Web Vitals (LCP/CLS) stored locally for the dashboard
+ try{const v=ls('mgVitals',{});new PerformanceObserver(l=>{l.getEntries().forEach(en=>{v.lcp=Math.round(en.startTime)})}).observe({type:'largest-contentful-paint',buffered:true});
+ let cls=0;new PerformanceObserver(l=>{l.getEntries().forEach(en=>{if(!en.hadRecentInput)cls+=en.value});v.cls=Math.round(cls*1000)/1000;set('mgVitals',v)}).observe({type:'layout-shift',buffered:true});}catch(e){}
+ const apply=()=>{document.body.classList.toggle('mg-kids',!!S.kids);
+  document.body.classList.toggle('mg-datasaver',!!S.dataSaver);
+  document.body.classList.toggle('mg-amoled',!!S.amoled);
+  document.body.classList.toggle('mg-bigtext',!!S.bigText);
+  document.body.classList.toggle('mg-reduce-motion',!!S.reduceMotion);
+  const tr=document.getElementById('trendingSec');if(tr&&S.hideTrending)tr.style.display='none';else if(tr)tr.style.display='';
+  const gm=document.getElementById('gemsSec');if(gm&&S.hideGems)gm.style.display='none';else if(gm)gm.style.display='';
+  document.querySelectorAll('img').forEach(im=>{if(!im.loading)im.loading='lazy';im.decoding='async';
+   if(S.dataSaver&&im.src&&im.src.includes('maxresdefault'))im.src=im.src.replace('maxresdefault','hqdefault')});
+  if(S.kids)document.querySelectorAll('.card,.row .card').forEach(c=>{if(/A rated|18\+/.test(c.textContent||''))c.style.display='none'});};
+ // auto skip-intro (native video only, no UI change — player freeze)
+ document.addEventListener('play',e=>{const v=e.target;if(S.skipIntro&&v&&v.tagName==='VIDEO'&&v.currentTime<5&&v.duration>600&&!v.dataset.mgSkipped){v.dataset.mgSkipped='1';try{v.currentTime=85}catch(err){}}},true);
+ // Live TV favourite/recent channel tracking (card clicks)
+ document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('[data-channel],[data-live]');if(!c)return;
+  const name=(c.getAttribute('data-channel')||c.textContent||'').trim().slice(0,80);if(!name)return;
+  const r=ls('mgRecentChannels',[]).filter(x=>x!==name);r.unshift(name);set('mgRecentChannels',r.slice(0,12));},true);
+ const esc=s=>String(s).replace(/[<>&"]/g,'');
+ const health=async box=>{box.innerHTML='⏳ Checking…';let feed=[];try{feed=await(await fetch('data/feed.json')).json()}catch(e){logErr('feed fetch')}
+  const ids={},dups=[];feed.forEach(x=>{if(x.youtubeId){if(ids[x.youtubeId])dups.push(x.name);ids[x.youtubeId]=1}});
+  const eps=feed.reduce((a,x)=>a+((x.episodes||[]).length),0);
+  const miss=f=>feed.filter(x=>!x[f]).length;
+  const conn=navigator.connection||{};const vit=ls('mgVitals',{});
+  const canon=(document.querySelector('link[rel="canonical"]')||{}).href||'';
+  box.innerHTML='<b>🩺 System Health (v310)</b><br>'
+   +'Version: '+esc(typeof APP_VERSION!=='undefined'?APP_VERSION:'')+' · Titles: '+feed.length+' · Episodes: '+eps+'<br>'
+   +'IMDb rated: '+feed.filter(x=>x.rating).length+' · Duplicates: '+dups.length+' · Missing year/genre/industry: '+miss('year')+'/'+miss('genre')+'/'+miss('industry')+'<br>'
+   +'Online: '+(navigator.onLine?'yes':'no')+' · Network: '+esc(conn.effectiveType||'?')+(conn.downlink?' ~'+conn.downlink+' Mbps':'')+'<br>'
+   +'LCP: '+(vit.lcp?vit.lcp+'ms':'—')+' · CLS: '+(vit.cls!=null?vit.cls:'—')+' · Errors logged: '+ls('mgErrorLog',[]).length+'<br>'
+   +'HTTPS: '+(location.protocol==='https:'?'yes':'no')+' · Canonical: '+esc(canon)+'<br>'
+   +'Profile: '+esc(S.profile)+' · Recent channels: '+esc(ls('mgRecentChannels',[]).join(', ')||'—');};
+ const build=()=>{const card=document.querySelector('#settingsModal .modal-card');if(!card||document.getElementById('mgRoadmapBox'))return;
+  const d=document.createElement('div');d.id='mgRoadmapBox';d.className='mg-roadmap';
+  d.innerHTML='<hr><h3>✨ Movieghar v310</h3>'
+  +'<label class="field"><span>Profile</span><select id="mgProfile"><option>Main</option><option>Family</option><option>Kids</option><option>Guest</option></select></label>'
+  +'<label class="check"><input type="checkbox" id="mgKids"> 👶 Kids Mode (hide 18+ / A-rated)</label>'
+  +'<label class="check"><input type="checkbox" id="mgDataSaver"> 📉 Reduced data mode (lighter posters)</label>'
+  +'<label class="check"><input type="checkbox" id="mgAmoled"> ⚫ AMOLED pure black</label>'
+  +'<label class="check"><input type="checkbox" id="mgBigText"> 🔠 Bigger text (accessibility)</label>'
+  +'<label class="check"><input type="checkbox" id="mgReduceMotion"> 🧘 Reduce motion</label>'
+  +'<label class="check"><input type="checkbox" id="mgSkipIntro"> ⏭ Auto skip intro (long videos)</label>'
+  +'<label class="check"><input type="checkbox" id="mgHideTrending"> Hide Trending on Home</label>'
+  +'<label class="check"><input type="checkbox" id="mgHideGems"> Hide Hidden Gems on Home</label>'
+  +'<label class="field"><span>Favourite genre</span><input id="mgFavGenre" type="text" placeholder="e.g. Thriller"></label>'
+  +'<div class="detail-actions"><button class="btn" id="mgHealthBtn" type="button">🩺 Health dashboard</button>'
+  +'<button class="btn" id="mgExportBtn" type="button">💾 Backup watchlist/settings</button>'
+  +'<label class="btn">♻ Restore<input id="mgImportFile" type="file" accept=".json" hidden></label></div>'
+  +'<p class="hint" id="mgHealthOut" aria-live="polite"></p>';
+  card.appendChild(d);
+  const bind=(id,key)=>{const el=document.getElementById(id);el.checked=!!S[key];el.onchange=()=>{S[key]=el.checked;if(key==='kids'&&el.checked)S.profile='Kids';save();apply()}};
+  bind('mgKids','kids');bind('mgDataSaver','dataSaver');bind('mgAmoled','amoled');bind('mgBigText','bigText');
+  bind('mgReduceMotion','reduceMotion');bind('mgSkipIntro','skipIntro');bind('mgHideTrending','hideTrending');bind('mgHideGems','hideGems');
+  const pf=document.getElementById('mgProfile');pf.value=S.profile;pf.onchange=()=>{S.profile=pf.value;S.kids=(pf.value==='Kids');save();apply();build2()};
+  const fg=document.getElementById('mgFavGenre');fg.value=S.favGenre||'';fg.onchange=()=>{S.favGenre=fg.value.trim();save();
+   const sel=document.getElementById('filterGenre');if(sel&&S.favGenre){[...sel.options].forEach(o=>{if(o.value.toLowerCase()===S.favGenre.toLowerCase()){sel.value=o.value;sel.dispatchEvent(new Event('change'))}})}};
+  document.getElementById('mgHealthBtn').onclick=()=>health(document.getElementById('mgHealthOut'));
+  document.getElementById('mgExportBtn').onclick=()=>{const data={t:new Date().toISOString(),version:'v310',store:{}};
+   for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^(mg|settings|watch|hist|fav)/i.test(k))data.store[k]=localStorage.getItem(k)}
+   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='movieghar-backup.json';a.click()};
+  document.getElementById('mgImportFile').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const data=JSON.parse(t);
+   Object.entries(data.store||{}).forEach(([k,v])=>{if(/^(mg|settings|watch|hist|fav)/i.test(k))localStorage.setItem(k,v)});
+   document.getElementById('mgHealthOut').textContent='✅ Restore done — reopen the site.'}catch(err){document.getElementById('mgHealthOut').textContent='❌ Bad backup file'}})};};
+ const build2=()=>{const k=document.getElementById('mgKids');if(k)k.checked=!!S.kids};
+ new MutationObserver(()=>{build();apply()}).observe(document.body,{childList:true,subtree:true});
+ document.addEventListener('DOMContentLoaded',()=>{build();apply()});build();apply();
+}catch(e){}})();

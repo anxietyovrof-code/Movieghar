@@ -730,3 +730,31 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
   `SELF_CANONICAL_V299` হারালে প্রতি ঘণ্টার bug-scan-এ বাগ।
 - Running series-এর নতুন পর্ব reminder queue থেকে আগে
   যোগ হবে (যেমন Teşkilat Ep197 v299-এ যোগ হয়েছে)।
+
+### Q. Roadmap v300–v310 (120 point, মালিক 2026-12-14)
+- মালিকের PDF roadmap-এর ১২০ পয়েন্টই নিয়ম: System health,
+  content verification (IMDb/poster/year/duplicate/episode/
+  language/resolution/BD geo-block/legality), player (design
+  FREEZE — নতুন বাটন/চেহারা নয়; resume/subtitle/auto-next/
+  source-switch/diagnostics আগের মতোই), search/discovery,
+  profiles/Kids Mode/watchlist-history/backup-restore, Live TV
+  health/favourite/recent/categories, admin security/audit,
+  AI automation/quota/rollback, SEO/canonical/sitemap/OG,
+  performance/data-saver/lazy/Web-Vitals/PWA, QA regression।
+- v310-এ Settings-এ: Health dashboard (version/title/episode/
+  IMDb/duplicate/missing/network/LCP-CLS/error/canonical),
+  Profile (Main/Family/Kids/Guest), Kids Mode (18+/A-rated
+  লুকানো), Reduced data, AMOLED, Bigger text, Reduce motion,
+  Auto skip intro, Home customize, Favourite genre,
+  Backup/Restore (watchlist/settings JSON)। Error log +
+  Web Vitals local-এ জমে।
+- সৎ সীমা: static site-এ server account/2FA/cross-device sync
+  নেই — profile/backup on-device; ভুয়া দাবি নয়। দুই হোস্ট
+  আলাদা, merge/redirect/shutdown কখনো নয়।
+- প্রতি ঘণ্টার bug-scan marker যাচাই করবে: `ROADMAP_V300_V310`,
+  `mgRoadmapBox`, `mgHealthBtn`, `mgKids`, `mgDataSaver`,
+  `mgErrorLog`, `mgVitals`, css-এ `mg-roadmap`/`mg-kids`।
+  হারালে জোরে বাগ/proposal, চুপ নয়; code self-edit নয়।
+- Checklist: `docs/ROADMAP_V310.md` (120 point)। নতুন feature
+  যোগের আগে compatibility/security test, যাচাই ছাড়া
+  "completed" নয়।

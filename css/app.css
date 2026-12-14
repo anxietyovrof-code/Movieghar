@@ -661,3 +661,13 @@ body{background:#000}
 @keyframes mgShimmer{to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){.card-poster{animation:none}.row{scroll-behavior:auto}}
 .detail-similar .row{display:flex;gap:10px;overflow-x:auto;padding:8px 0}
+
+/* ROADMAP_V300_V310 */
+.mg-roadmap{margin-top:14px}.mg-roadmap h3{color:#d4af37}
+body.mg-kids .adult-tab{display:none!important}
+body.mg-amoled,body.mg-amoled .modal-card{background:#000}
+body.mg-bigtext{font-size:112%}
+body.mg-reduce-motion *,body.mg-reduce-motion *::before,body.mg-reduce-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+body.mg-datasaver .hero-media img{filter:none}
+:focus-visible{outline:2px solid #d4af37;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
