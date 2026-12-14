@@ -1,28 +1,28 @@
 {
  "addedLast7Days": {
   "movie": 1199,
-  "natok": 1830,
-  "series": 345
+  "natok": 1831,
+  "series": 348
  },
- "addedLast7DaysTotal": 3374,
+ "addedLast7DaysTotal": 3378,
  "bugScan": {
-  "checkedAt": "2026-12-14T03:28:11.527843+00:00",
-  "entries": 4165,
+  "checkedAt": "2026-12-14T04:29:09.958201+00:00",
+  "entries": 4169,
   "counts": {
    "missing poster": 0,
    "missing year": 68,
-   "missing genre": 70,
-   "missing cast": 656,
+   "missing genre": 67,
+   "missing cast": 641,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
    "series no episodes": 0,
    "statusAgeHours": 0.0,
    "swPrefix": "movieghar",
-   "swVersion": "v297",
-   "brandMovieghar": 30,
+   "swVersion": "v313",
+   "brandMovieghar": 29,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 28,
+   "singleEpisodeSeries": 30,
    "singleEpisodeSample": [
     "BnG — Season 2 (বিএনজি সিজন ২)",
     "Takar Kache Bikri (টাকার কাছে বিক্রি)",
@@ -37,10 +37,10 @@
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 416,
-    "episodes": 20336,
-    "singleEpisodeSeries": 28,
-    "gappedSeries": 75,
+    "series": 419,
+    "episodes": 20385,
+    "singleEpisodeSeries": 30,
+    "gappedSeries": 76,
     "reminderQueue": [
      {
       "name": "BnG — Season 2 (বিএনজি সিজন ২)",
@@ -255,6 +255,20 @@
       ]
      },
      {
+      "name": "Humrahi Eng Sub Presented by Happilac Paints Nisa Hair Removal Cream",
+      "providerName": "HAR PAL GEO (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-14",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
       "name": "Jama Taqseem CC - 10 September 2025 Mawra Hocane Talha Chahour - HUM TV",
       "providerName": "HUM TV (Official)",
       "episodes": 1,
@@ -262,6 +276,20 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-13",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Khafa Eng Sub Mikaal Zulfiqar - Hira Mani - Saif Ali Khan",
+      "providerName": "HAR PAL GEO (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-14",
       "reasons": [
        "single-episode",
        "recently active (running?)",
@@ -500,51 +528,11 @@
        "single-episode",
        "recently active (running?)"
       ]
-     },
-     {
-      "name": "Honey Bunny Ka Jholmaal (Bengali)",
-      "providerName": "Sony YAY! Bangla (Official)",
-      "episodes": 21,
-      "maxEpisode": 48,
-      "missingCount": 46,
-      "missingSample": [
-       1,
-       2,
-       3,
-       4,
-       5,
-       7,
-       8,
-       9,
-       10,
-       11,
-       12,
-       13
-      ],
-      "lastAdded": "2026-12-14",
-      "reasons": [
-       "46 missing episode(s)",
-       "totalEpisodes>present",
-       "recently active (running?)"
-      ]
-     },
-     {
-      "name": "Mach Konna",
-      "providerName": "My TV Natok (Official)",
-      "episodes": 1,
-      "maxEpisode": 4,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-09",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)"
-      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 20336,
+   "totalEpisodes": 20385,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -559,13 +547,13 @@
     "proposals": [],
     "autoFixable": [],
     "swPrefix": "movieghar",
-    "swVersion": "v297",
+    "swVersion": "v313",
     "statusAgeHours": 0.0,
-    "statusTitles": 4165,
-    "appVersion": "v297",
-    "manifestVersion": "v297",
+    "statusTitles": 4169,
+    "appVersion": "v313",
+    "manifestVersion": "v313",
     "sitemapLastmod": "2026-12-14",
-    "backupAgeHours": 4.6,
+    "backupAgeHours": 5.6,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-14",
     "daysSinceNewest": 0,
@@ -579,8 +567,8 @@
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
-   "28 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 28 single-episode + 75 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "30 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 30 single-episode + 76 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
@@ -599,11 +587,11 @@
  },
  "byKind": {
   "movie": 1843,
-  "natok": 1906,
-  "series": 416
+  "natok": 1907,
+  "series": 419
  },
  "complaints": {
-  "checkedAt": "2026-12-14T03:28:03.152342+00:00",
+  "checkedAt": "2026-12-14T04:28:59.053567+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -679,22 +667,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 4.6,
+   "ageHours": 5.6,
    "entries": 4134,
    "present": true
   },
   "checkedDate": "2026-12-14",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4165,
+  "feedEntries": 4169,
   "hosts": [
    {
-    "feedEntries": 4162,
+    "feedEntries": 4164,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4162,
+    "feedEntries": 4164,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -721,7 +709,7 @@
   "site": "Movieghar",
   "status": "problem",
   "swPrefix": "movieghar",
-  "swVersion": 297,
+  "swVersion": 313,
   "verdict": "problem"
  },
  "lastRestore": {
@@ -788,8 +776,8 @@
  ],
  "mergeProposalsDate": "2026-12-14",
  "moviesTotal": 1843,
- "moviesWithCast": 1187,
- "moviesWithGenre": 1774,
+ "moviesWithCast": 1202,
+ "moviesWithGenre": 1777,
  "newestTitles": [
   {
    "addedDate": "2026-12-14",
@@ -863,6 +851,11 @@
   },
   {
    "addedDate": "2026-12-14",
+   "kind": "natok",
+   "name": "কাইজ্জা"
+  },
+  {
+   "addedDate": "2026-12-14",
    "kind": "series",
    "name": "Woh Aik Pal"
   },
@@ -885,11 +878,6 @@
    "addedDate": "2026-12-14",
    "kind": "natok",
    "name": "Tor Name Hridoy"
-  },
-  {
-   "addedDate": "2026-12-14",
-   "kind": "natok",
-   "name": "Tor Mayay"
   }
  ],
  "selfDiagnosis": {
@@ -902,6 +890,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4165,
+ "totalTitles": 4169,
  "windowDays": 7
 }
