@@ -100,14 +100,16 @@ async function mgCloudMigrateLocalTitles() {
   // Make sure every enabled feed-backed custom extension has completed its
   // fetch before taking the catalog snapshot.
   for (const provider of S.providers) {
-    if (provider.source === 'custom' && provider.enabled && provider.manifest?.adapter?.feedUrl) {
+    if (provider.enabled && provider.manifest?.adapter?.feedUrl) {
       await loadProviderFeed(provider);
     }
   }
-  const disabledCustomIds = new Set(S.providers.filter(p => p.source === 'custom' && !p.enabled).map(p => p.id));
+  const disabledProviderIds = new Set(S.providers.filter(p => !p.enabled).map(p => p.id));
+  const catalogItems = (Array.isArray(S.catalog) ? S.catalog : [])
+    .filter(item => !disabledProviderIds.has(item.provider));
   const candidates = [
     ...bakedItems,
-    ...(Array.isArray(S.catalog) ? S.catalog : []),
+    ...catalogItems,
     ...(Array.isArray(S.customTitles) ? S.customTitles : [])
   ];
   const byId = new Map();
