@@ -103,6 +103,21 @@ def _source_file(source, instance):
     return {"height": height, "width": width, "size": size, "url": str(url)}
 
 
+def _best_public_file(files, instance):
+    """Choose the highest-resolution public downloadable file from VideoFile[]."""
+    candidates = []
+    for item in files if isinstance(files, list) else []:
+        media = _source_file(item, instance)
+        if not media:
+            continue
+        if item.get("hasVideo") is False:
+            continue
+        candidates.append(media)
+    if not candidates:
+        return None
+    return max(candidates, key=lambda item: (item["height"], item["width"], item["size"]))
+
+
 def _license(video):
     licence = video.get("licence") or {}
     if not isinstance(licence, dict):
@@ -178,10 +193,11 @@ def run(root=".", limit=5, dry_run=False, instances=None):
             lic = _license(detail)
             if detail.get("downloadEnabled") is not True or not lic:
                 continue
-            # PeerTube exposes original-source download metadata separately.
-            # This endpoint can be unavailable or owner-restricted; fail closed.
-            source = _json(instance + "/api/v1/videos/" + urllib.parse.quote(vid, safe="") + "/source", instance)
-            media = _source_file(source, instance)
+            # Use the public transcoded download files returned by the video
+            # detail API. The /source endpoint is for the original upload and
+            # may only be downloadable by the owner, so it is not a public
+            # catalogue source for ordinary viewers.
+            media = _best_public_file(detail.get("files"), instance)
             if not media:
                 continue
             if media["url"] in existing_urls or not _head(media["url"], instance):
