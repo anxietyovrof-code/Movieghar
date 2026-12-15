@@ -227,6 +227,11 @@ jobs:
       # files parse (and the feed is not empty), no symlinks/oversized
       # files are staged, and the staged diff contains no secret-shaped
       # strings. This step intentionally receives no secrets.
+      - name: Build shared AI movie registry
+        id: shared-registry
+        timeout-minutes: 3
+        run: python3 scripts/build_movie_registry.py
+
       - name: Integrity and secret scan gate
         id: gate
         timeout-minutes: 5
@@ -239,7 +244,7 @@ jobs:
             echo "$unexpected"
             exit 1
           fi
-          git add -- data/feed.json js/app.js sw.js data/ai-report.json data/feed-backup.json data/feed-backup.meta.json data/status.json sitemap.xml
+          git add -- data/feed.json data/movie-registry.json js/app.js sw.js data/ai-report.json data/feed-backup.json data/feed-backup.meta.json data/status.json sitemap.xml
           git diff --cached --name-only --diff-filter=ACM | while IFS= read -r f; do
             if [ -L "$f" ]; then
               echo "::error::Refusing to commit symlink: $f"
