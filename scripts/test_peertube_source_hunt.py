@@ -4,12 +4,18 @@ import peertube_source_hunt as hunt
 
 
 class PeerTubeValidationTests(unittest.TestCase):
-    def test_only_explicit_reusable_builtin_licences(self):
-        self.assertIn("Attribution", hunt._license({"licence":{"label":"Attribution"}})[0])
-        self.assertIn("ShareAlike", hunt._license({"licence":{"label":"Attribution - Share Alike"}})[0])
-        self.assertIn("Public Domain", hunt._license({"licence":{"label":"Public Domain"}})[0])
-        for label in ("", "Attribution - NonCommercial", "Attribution - NoDerivatives", "unknown"):
-            self.assertIsNone(hunt._license({"licence":{"label":label}}))
+    def test_requires_exact_versioned_reuse_licence_url(self):
+        self.assertEqual(hunt._license({"licence":{"label":"Attribution","url":"https://creativecommons.org/licenses/by/4.0/"}})[0], "CC-BY-4.0")
+        self.assertEqual(hunt._license({"licence":{"label":"Attribution - Share Alike","url":"https://creativecommons.org/licenses/by-sa/4.0/"}})[0], "CC-BY-SA-4.0")
+        self.assertEqual(hunt._license({"licence":{"label":"CC0","url":"https://creativecommons.org/publicdomain/zero/1.0/"}})[0], "CC0")
+        for licence in (
+            {"label":"Attribution"},
+            {"label":"Attribution - NonCommercial","url":"https://creativecommons.org/licenses/by-nc/4.0/"},
+            {"label":"Attribution - NoDerivatives","url":"https://creativecommons.org/licenses/by-nd/4.0/"},
+            {"label":"Attribution","url":"https://creativecommons.org/licenses/by/4.0/?x=1"},
+            {"label":"Attribution","url":"https://example.com/license"},
+        ):
+            self.assertIsNone(hunt._license({"licence":licence}))
 
     def test_rejects_unapproved_instances(self):
         self.assertEqual(hunt._instance("https://peer.tube"), "https://peer.tube")
@@ -46,6 +52,19 @@ class PeerTubeValidationTests(unittest.TestCase):
         self.assertEqual(selected["url"], "https://peer.tube/1080.mp4")
         self.assertEqual(selected["height"], 1080)
 
+    def test_stream_only_hls_requires_verified_720p_metadata(self):
+        playlists = [{"playlistUrl":"https://peer.tube/videos/watch/abc-hls",
+                      "files":[{"resolution":{"id":720,"label":"720p"}},
+                               {"resolution":{"id":1080,"label":"1080p"}}]}]
+        stream = hunt._best_public_stream(playlists, "https://peer.tube")
+        self.assertEqual(stream["height"],1080)
+        self.assertIsNone(hunt._best_public_stream(
+            [{"playlistUrl":"https://peer.tube/watch.m3u8","files":[{"resolution":{"id":480,"label":"480p"}}]}],
+            "https://peer.tube"))
+        self.assertIsNone(hunt._best_public_stream(
+            [{"playlistUrl":"https://evil.example/watch.m3u8","files":[{"resolution":{"id":1080,"label":"1080p"}}]}],
+            "https://peer.tube"))
+
     def test_year_and_runtime_gates(self):
         self.assertEqual(hunt._year({"originallyPublishedAt":"2021-01-01T00:00:00Z"}),2021)
         self.assertEqual(hunt._year({"publishedAt":"2018-01-01T00:00:00Z"}),0)
@@ -56,7 +75,7 @@ class PeerTubeValidationTests(unittest.TestCase):
         from unittest.mock import patch
         video = {"uuid":"id-1","name":"Sample feature film","originallyPublishedAt":"2021-01-01",
                  "duration":5400,"isLive":False,"downloadEnabled":True}
-        detail = {"downloadEnabled":True,"licence":{"label":"Attribution"},
+        detail = {"downloadEnabled":True,"licence":{"label":"Attribution","url":"https://creativecommons.org/licenses/by/4.0/"},
                   "files":[{"width":1920,"height":1080,"size":1000,
                             "fileDownloadUrl":"https://peer.tube/download/id-1","hasVideo":True}]}
         calls=[]
