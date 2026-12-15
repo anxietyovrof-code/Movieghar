@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v337'; /* SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v338'; /* OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -327,6 +327,7 @@ function isAllowedVideoUrl(u) {
   } catch (e) { return false; }
 }
 function isAllowedImageUrl(u) {
+  if (/^data:image\//i.test(String(u || ''))) return true; /* OWNER_ADD_ANYTHING_V338: poster picked from owner's phone */
   try {
     const url = new URL(u, location.href);
     if (url.protocol !== 'https:' && url.protocol !== 'http:') return false;
@@ -1229,7 +1230,7 @@ function visibleLibrary() {
      library surface (all tabs' grids, search, Trending, Continue Watching,
      hero, Collections, filter options). They live only in the 18+ folder
      (S.adultItems, see feedAdultItems). */
-  const _hid=mgHiddenSet();return S.library.filter(it => providerEnabled(it.provider) && !it.adult && !(Number(it.year) > 0 && Number(it.year) < 2000) && !_hid.has(it.youtubeId) && !_hid.has(it.name)); /* v319: pre-2000 never surfaces (cloud/local seeds included) */
+  const _hid=mgHiddenSet();return S.library.filter(it => providerEnabled(it.provider) && !it.adult && !(Number(it.year) > 0 && Number(it.year) < 2000 && !it.ownerAdded) /* OWNER_ADD_ANYTHING_V338: owner's own adds always surface */ && !_hid.has(it.youtubeId) && !_hid.has(it.name)); /* v319: pre-2000 never surfaces (cloud/local seeds included) */
 }
 /* v277 (user 2026-12-13 22:46): dub purity — tapping Bengali/Hindi/Urdu
    Dubbed must show ONLY that dub, nothing else. The grid already filtered
@@ -5330,7 +5331,7 @@ function dlFileName(item, label, url) {
 }
 function isDownloadableItem(item) {
   return !!(item && !item.youtubeId && (item.iaId || item.localBlobUrl ||
-    (item.videoUrl && isAllowedVideoUrl(item.videoUrl) && !isM3u8Url(item.videoUrl))));
+    (item.videoUrl && (isAllowedVideoUrl(item.videoUrl) || item.ownerAdded) && !isM3u8Url(item.videoUrl)))); /* OWNER_ADD_ANYTHING_V338 */
 }
 /* DOWNLOAD_QUALITY_V321 — honest download renditions, 480p minimum,
    up to 4K where the source really has it. Quality class comes from
@@ -5416,7 +5417,7 @@ async function resolveDownloadRenditions(item) {
       } catch (e) {}
     }));
   }
-  if (!out.length && vu && isAllowedVideoUrl(vu) && !isM3u8Url(vu))
+  if (!out.length && vu && (isAllowedVideoUrl(vu) || item.ownerAdded) && !isM3u8Url(vu)) /* OWNER_ADD_ANYTHING_V338 */
     out = [{ label: 'Original', url: vu, size: 0, quality: 0 }];
   if (out.length) dlRenditionCache.set(key, out.slice());
   return out;
@@ -5430,7 +5431,7 @@ async function startDownload(item, url, label) {
     url = files[files.length - 1].url; label = files[files.length - 1].label;
   }
   if (isM3u8Url(url)) { toast(t('dlLive')); return; }
-  if (!isAllowedVideoUrl(url)) { toast(t('dlFailed')); return; }
+  if (!isAllowedVideoUrl(url) && !(P.item && P.item.ownerAdded)) { toast(t('dlFailed')); return; } /* OWNER_ADD_ANYTHING_V338 */
   /* DOWNLOAD_QUALITY_V321 real routes, decided SYNCHRONOUSLY in the tap
      (the old code fetched first, failed CORS on Archive.org, then tried
      window.open after the gesture had expired — phones blocked it, so
@@ -6151,14 +6152,211 @@ async function unlockPin() {
     toast(t('pinWrong'));
   }
 }
+
+/* OWNER_ADD_ANYTHING_V338 (owner 2026-12-15: "আমি সব কিছু এড করতে
+   পারো নিজের মতো করে" + "আমি যেখানে থেকে পারি আনবো").
+   RULE: the OWNER may add anything himself through this Admin tool —
+   any link he brings, from anywhere, through anyone. That is his
+   decision and his responsibility. Muse and the free AI stay
+   legal-only: they never preload piracy sources/links, never add
+   unauthorized content, and never delete or hide ownerAdded titles.
+   Nothing is preloaded here; the form starts empty. */
+function mgOwnerParseLink(raw) {
+  let s = String(raw || '').trim();
+  if (!s) return null;
+  const urlInText = s.match(/https?:\/\/[^\s"'<>]+/i);
+  if (urlInText) s = urlInText[0].replace(/[),.]+$/, '');
+  if (/^[A-Za-z0-9_-]{11}$/.test(s)) {
+    return { type: 'youtube', youtubeId: s, videoUrl: '', poster: 'https://i.ytimg.com/vi/' + s + '/maxresdefault.jpg', label: '▶ YouTube ভিডিও' };
+  }
+  let u = null;
+  try { u = new URL(s); } catch (e) { return null; }
+  if (u.protocol !== 'https:' && u.protocol !== 'http:') return null;
+  const host = u.hostname.toLowerCase().replace(/^(www\.|m\.|music\.)/, '');
+  if (host === 'youtu.be' || host === 'youtube.com' || host === 'youtube-nocookie.com') {
+    let id = u.searchParams.get('v') || '';
+    if (!/^[A-Za-z0-9_-]{11}$/.test(id)) {
+      const m = u.pathname.match(/\/(?:shorts|live|embed|v)\/([A-Za-z0-9_-]{11})/) || u.pathname.match(/^\/([A-Za-z0-9_-]{11})(?:\/|$)/);
+      id = m ? m[1] : '';
+    }
+    if (/^[A-Za-z0-9_-]{11}$/.test(id)) {
+      return { type: 'youtube', youtubeId: id, videoUrl: '', poster: 'https://i.ytimg.com/vi/' + id + '/maxresdefault.jpg', label: '▶ YouTube ভিডিও' };
+    }
+    return { type: 'unknown', youtubeId: '', videoUrl: '', poster: '', label: '⚠ YouTube লিংক থেকে ভিডিও পাওয়া যায়নি — ভিডিওর লিংক দিন' };
+  }
+  if (host === 'archive.org' || host.endsWith('.archive.org')) {
+    const dm = u.pathname.match(/\/details\/([^/]+)/);
+    const dl = u.pathname.match(/\/download\/([^/]+)\/(.+)/);
+    if (dl) {
+      const iaId = decodeURIComponent(dl[1]);
+      return { type: 'file', youtubeId: '', videoUrl: s, iaId, poster: 'https://archive.org/services/img/' + encodeURIComponent(iaId), label: '🎬 সরাসরি ভিডিও ফাইল (Archive.org)' };
+    }
+    if (dm) {
+      const iaId = decodeURIComponent(dm[1]);
+      return { type: 'archive', youtubeId: '', videoUrl: '', iaId, poster: 'https://archive.org/services/img/' + encodeURIComponent(iaId), label: '🎬 Archive.org মুভি' };
+    }
+  }
+  if (/\.m3u8(\?|#|$)/i.test(s)) return { type: 'hls', youtubeId: '', videoUrl: s, poster: '', label: '📡 HLS স্ট্রিম (.m3u8)' };
+  if (/\.(mp4|webm|mov|ogv|mkv)(\?|#|$)/i.test(s)) return { type: 'file', youtubeId: '', videoUrl: s, poster: '', label: '🎬 সরাসরি ভিডিও ফাইল' };
+  return { type: 'unknown', youtubeId: '', videoUrl: s, poster: '', label: '⚠ এই লিংক সাইটের প্লেয়ারে চলবে কিনা নিশ্চিত নয় — YouTube / MP4 / .m3u8 লিংক সবচেয়ে ভালো চলে' };
+}
+function mgOwnerNameFromLink(parsed, raw) {
+  if (!parsed || parsed.type === 'youtube') return ''; /* OWNER_ADD_ANYTHING_V338: YT name comes from noembed, never 'Watch' */
+  try {
+    const u = new URL(String(raw || '').trim().match(/https?:\/\/[^\s"'<>]+/i)[0]);
+    let last = decodeURIComponent(u.pathname.split('/').filter(Boolean).pop() || '');
+    last = last.replace(/\.(mp4|webm|mov|ogv|mkv|m3u8)$/i, '').replace(/[._-]+/g, ' ')
+      .replace(/\b(720p|1080p|2160p|4k|hd|full movie|webrip|bluray|x264|x265|hevc)\b/gi, ' ')
+      .replace(/\s+/g, ' ').trim();
+    if (last && last.length > 2 && !/^[a-z0-9]{8,}$/i.test(last)) return last.replace(/\b\w/g, c => c.toUpperCase());
+  } catch (e) {}
+  return '';
+}
+async function mgOwnerFetchMeta(parsed) {
+  const out = { name: '', poster: parsed.poster || '', year: null };
+  try {
+    if (parsed.type === 'youtube') {
+      const r = await fetch('https://noembed.com/embed?url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + parsed.youtubeId));
+      const d = await r.json();
+      if (d && d.title) out.name = String(d.title).slice(0, 200);
+    } else if (parsed.iaId) {
+      const d = await fetchJSON('https://archive.org/metadata/' + encodeURIComponent(parsed.iaId), 9000);
+      const md = (d && d.metadata) || {};
+      if (md.title) out.name = String(Array.isArray(md.title) ? md.title[0] : md.title).slice(0, 200);
+      const y = parseInt(String(md.year || md.date || '').slice(0, 4), 10);
+      if (y >= 1900 && y <= 2100) out.year = y;
+    }
+  } catch (e) { /* name/poster stay manual — never block the owner */ }
+  return out;
+}
+let mgOwnerAutoSeq = 0;
+async function mgOwnerAutoFill() {
+  const linkEl = $('#tfVideo'); if (!linkEl) return null;
+  const raw = linkEl.value.trim();
+  const box = $('#oaPreview'), msg = $('#oaMsg');
+  const parsed = mgOwnerParseLink(raw);
+  if (!parsed) { if (box) box.hidden = true; return null; }
+  const seq = ++mgOwnerAutoSeq;
+  if (box) box.hidden = false;
+  $('#oaDetect').textContent = parsed.label;
+  $('#oaDetectTitle').textContent = $('#tfName').value.trim() || 'নাম খুঁজছি…';
+  const poster = $('#tfPoster').value.trim() || parsed.poster;
+  const img = $('#oaPosterPreview');
+  if (img) { img.style.display = poster ? '' : 'none'; if (poster) img.src = poster; }
+  const meta = await mgOwnerFetchMeta(parsed);
+  if (seq !== mgOwnerAutoSeq) return parsed;
+  const name = meta.name || mgOwnerNameFromLink(parsed, raw);
+  if (name && !$('#tfName').value.trim()) $('#tfName').value = name;
+  if (meta.year && !$('#tfYear').value) $('#tfYear').value = meta.year;
+  if (meta.poster && !$('#tfPoster').value.trim()) $('#tfPoster').placeholder = 'পোস্টার নিজে এসেছে ✓ (বদলাতে চাইলে লিংক দিন)';
+  $('#oaDetectTitle').textContent = $('#tfName').value.trim() || 'নামটা নিজে লিখুন';
+  const p2 = $('#tfPoster').value.trim() || meta.poster || parsed.poster;
+  if (img && p2) { img.style.display = ''; img.src = p2; }
+  if (msg && parsed.type === 'unknown') msg.textContent = parsed.label;
+  else if (msg) msg.textContent = '✅ লিংক চেনা গেছে — নাম ঠিক থাকলে নিচের সবুজ বোতাম চাপুন।';
+  return parsed;
+}
+function mgOwnerEpisodes(text) {
+  const eps = [];
+  for (const line of String(text || '').split(/\n+/)) {
+    const t = line.trim(); if (!t) continue;
+    let title = '', link = t;
+    const bar = t.indexOf('|');
+    if (bar > 0) { title = t.slice(0, bar).trim(); link = t.slice(bar + 1).trim(); }
+    const p = mgOwnerParseLink(link);
+    if (!p || p.type === 'unknown') continue;
+    eps.push({ title: title || ('Episode ' + (eps.length + 1)), youtubeId: p.youtubeId || '', videoUrl: p.videoUrl || '', poster: p.poster || '' });
+  }
+  return eps;
+}
+function mgOwnerBuildItem(parsed, eps) {
+  const now = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  const today = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+  const cartoon = $('#tfCartoon') && $('#tfCartoon').checked;
+  const rating = parseFloat($('#tfRating').value);
+  const item = {
+    id: window.__oaEditId || ('owner-' + Date.now()),
+    name: $('#tfName').value.trim().slice(0, 200),
+    kind: $('#tfKind').value,
+    genre: cartoon ? 'Animation' : $('#tfGenre').value.trim().slice(0, 60),
+    year: parseInt($('#tfYear').value, 10) || null,
+    language: $('#tfLang').value.trim().slice(0, 40),
+    industry: $('#tfIndustry').value.trim().slice(0, 40),
+    country: $('#tfCountry').value.trim().slice(0, 40),
+    cast: $('#tfCast').value.split(',').map(s => s.trim()).filter(Boolean).slice(0, 10),
+    description: $('#tfDesc').value.trim().slice(0, 2000),
+    rating: (rating > 0 && rating <= 10) ? rating : null,
+    adult: !!($('#tfAdult') && $('#tfAdult').checked),
+    aRated: !!($('#tfARated') && $('#tfARated').checked),
+    youtubeId: parsed.youtubeId || (eps[0] && eps[0].youtubeId) || '',
+    videoUrl: parsed.videoUrl || (eps[0] && eps[0].videoUrl) || '',
+    iaId: parsed.iaId || '',
+    poster: $('#tfPoster').value.trim() || parsed.poster || (eps[0] && eps[0].poster) || null,
+    episodes: eps.length ? eps : undefined,
+    totalEpisodes: eps.length || null,
+    custom: true, ownerAdded: true,
+    provider: 'owner-added', providerName: 'মালিকের যোগ করা',
+    addedAt: Date.now(), addedDate: today
+  };
+  if (item.poster && !isAllowedImageUrl(item.poster)) item.poster = parsed.poster || null;
+  return item;
+}
+async function mgOwnerSaveItem(item) {
+  const dup = S.customTitles.find(x => x.id !== item.id &&
+    ((item.youtubeId && x.youtubeId === item.youtubeId) || (item.videoUrl && x.videoUrl === item.videoUrl)));
+  if (dup && !window.__oaEditId) return { dup };
+  const ix = S.customTitles.findIndex(x => x.id === item.id);
+  if (ix >= 0) S.customTitles[ix] = item; else S.customTitles.unshift(item);
+  LS.set('titles', S.customTitles);
+  refreshLibrary(); renderAdminTitles();
+  let cloud = true;
+  try { await mgCloudSaveTitles([item]); } catch (e) { cloud = false; }
+  return { cloud };
+}
+function mgOwnerResetForm() {
+  window.__oaEditId = null;
+  const f = $('#titleForm'); if (f) f.reset();
+  const box = $('#oaPreview'); if (box) box.hidden = true;
+  const btn = $('#tfSubmitBtn'); if (btn) btn.textContent = '➕ সাইটে যোগ করুন';
+  const cancel = $('#tfCancelEditBtn'); if (cancel) cancel.hidden = true;
+}
+function mgOwnerEditItem(it) {
+  window.__oaEditId = it.id;
+  $('#tfVideo').value = it.youtubeId ? ('https://www.youtube.com/watch?v=' + it.youtubeId) : (it.videoUrl || (it.iaId ? 'https://archive.org/details/' + it.iaId : ''));
+  $('#tfName').value = it.name || ''; $('#tfKind').value = it.kind || 'movie';
+  $('#tfYear').value = it.year || ''; $('#tfPoster').value = (it.poster && !/^data:/.test(it.poster)) ? it.poster : '';
+  $('#tfLang').value = it.language || ''; $('#tfGenre').value = it.genre || '';
+  $('#tfIndustry').value = it.industry || ''; $('#tfCountry').value = it.country || '';
+  $('#tfCast').value = (it.cast || []).join(', '); $('#tfRating').value = it.rating || '';
+  $('#tfAdult').checked = !!it.adult; $('#tfARated').checked = !!it.aRated;
+  $('#tfCartoon').checked = it.genre === 'Animation';
+  $('#tfDesc').value = it.description || '';
+  $('#tfEpisodes').value = (it.episodes || []).map(ep => ep.title + ' | ' + (ep.youtubeId ? 'https://www.youtube.com/watch?v=' + ep.youtubeId : (ep.videoUrl || ''))).join('\n');
+  $('#tfSubmitBtn').textContent = '💾 বদল সেভ করুন';
+  $('#tfCancelEditBtn').hidden = false;
+  mgOwnerAutoFill();
+  $('#titleForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
 function renderAdminTitles() {
   const list = $('#adminTitleList'); if (!list) return;
   list.textContent = '';
   const items = [...S.customTitles, ...(S.uploadItems || [])];
-  if (!items.length) { list.append(h('p', { class: 'hint', text: '—' })); return; }
+  if (!items.length) { list.append(h('p', { class: 'hint', text: 'এখনো কিছু যোগ করেননি — উপরে লিংক পেস্ট করে যোগ করুন।' })); return; }
   for (const it of items) {
     const row = h('div', { class: 'admin-item' });
-    row.append(h('span', { text: it.name + ' · ' + it.kind + (it.year ? ' · ' + it.year : '') }));
+    const thumb = posterFor(it, true);
+    if (thumb) row.append(h('img', { class: 'oa-thumb', src: thumb, alt: '', loading: 'lazy' }));
+    row.append(h('span', { text: (it.adult ? '🔞 ' : '') + it.name + ' · ' + it.kind + (it.year ? ' · ' + it.year : '') + (it.episodes && it.episodes.length ? ' · ' + it.episodes.length + ' পর্ব' : '') }));
+    const play = h('button', { class: 'btn ghost', type: 'button', text: '▶' });
+    play.addEventListener('click', () => openPlayer(it));
+    row.append(play);
+    if (!it.uploadId) {
+      const edit = h('button', { class: 'btn ghost', type: 'button', text: '✏️' });
+      edit.addEventListener('click', () => mgOwnerEditItem(it));
+      row.append(edit);
+    }
     const del = h('button', { class: 'btn ghost', type: 'button', text: '✕' });
     del.addEventListener('click', async () => {
       if (!confirm(t('confirmDelete'))) return;
@@ -7147,26 +7345,104 @@ function bindEvents() {
     await IDB.clear();
     location.reload();
   });
-  $('#titleForm').addEventListener('submit', ev => {
+  $('#titleForm').addEventListener('submit', async ev => {
     ev.preventDefault();
-    const name = $('#tfName').value.trim();
-    const videoUrl = $('#tfVideo').value.trim();
-    if (!name) return;
-    if (videoUrl && !isAllowedVideoUrl(videoUrl)) { toast(t('importFail')); return; }
-    const item = {
-      id: 'custom-' + Date.now(), name: name.slice(0, 200),
-      kind: $('#tfKind').value, genre: $('#tfGenre').value.trim().slice(0, 60),
-      year: parseInt($('#tfYear').value, 10) || null, language: $('#tfLang').value.trim().slice(0, 40),
-      videoUrl, poster: $('#tfPoster').value.trim() || null, description: $('#tfDesc').value.trim().slice(0, 2000),
-      rating: null, provider: 'user-uploads', providerName: 'My Uploads — Own & Licensed Content', addedAt: Date.now()
+    const msg = $('#oaMsg');
+    const parsed = mgOwnerParseLink($('#tfVideo').value);
+    const eps = mgOwnerEpisodes($('#tfEpisodes').value);
+    if ((!parsed || parsed.type === 'unknown') && !eps.length) {
+      if (msg) msg.textContent = '⚠ লিংকটা চেনা যায়নি — YouTube / MP4 / .m3u8 / Archive.org লিংক দিন।';
+      toast('লিংকটা ঠিক করুন'); return;
+    }
+    const base = (parsed && parsed.type !== 'unknown') ? parsed
+      : { type: eps[0].youtubeId ? 'youtube' : 'file', youtubeId: eps[0].youtubeId, videoUrl: eps[0].videoUrl, poster: eps[0].poster };
+    if (!$('#tfName').value.trim()) await mgOwnerAutoFill();
+    if (!$('#tfName').value.trim()) { if (msg) msg.textContent = '⚠ নামটা লিখুন।'; $('#tfName').focus(); return; }
+    if (eps.length && $('#tfKind').value === 'movie') $('#tfKind').value = 'series';
+    const item = mgOwnerBuildItem(base, eps);
+    const res = await mgOwnerSaveItem(item);
+    if (res.dup) { if (msg) msg.textContent = 'ℹ️ এটা আগেই যোগ করা আছে: ' + res.dup.name; toast('আগেই আছে'); return; }
+    mgOwnerResetForm();
+    toast('✅ যোগ হয়েছে: ' + item.name);
+    if (msg) msg.textContent = res.cloud
+      ? '✅ সাইটে যোগ হয়েছে, সবার জন্য সেভ হয়েছে। নিচের তালিকায় ▶ চাপলেই চলবে।'
+      : '✅ এই ফোনে যোগ হয়েছে। সবার জন্য যেতে Admin লগইন লাগবে — লগইন করে আবার সেভ করুন।';
+  });
+  /* OWNER_ADD_ANYTHING_V338 bindings */
+  let oaDebounce = null;
+  const oaLink = $('#tfVideo');
+  if (oaLink) {
+    oaLink.addEventListener('input', () => { clearTimeout(oaDebounce); oaDebounce = setTimeout(mgOwnerAutoFill, 450); });
+    oaLink.addEventListener('paste', () => setTimeout(mgOwnerAutoFill, 60));
+  }
+  const oaPoster = $('#tfPoster');
+  if (oaPoster) oaPoster.addEventListener('input', () => {
+    const img = $('#oaPosterPreview'); const v = oaPoster.value.trim();
+    if (img && v) { $('#oaPreview').hidden = false; img.style.display = ''; img.src = v; }
+  });
+  const oaPosterFile = $('#tfPosterFile');
+  if (oaPosterFile) oaPosterFile.addEventListener('change', () => {
+    const file = oaPosterFile.files && oaPosterFile.files[0]; if (!file) return;
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, 720 / (img.naturalWidth || 720));
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(img.naturalWidth * scale));
+      c.height = Math.max(1, Math.round(img.naturalHeight * scale));
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      const data = c.toDataURL('image/jpeg', 0.82);
+      $('#tfPoster').value = data;
+      $('#oaPreview').hidden = false;
+      const prev = $('#oaPosterPreview'); prev.style.display = ''; prev.src = data;
+      URL.revokeObjectURL(img.src);
     };
-    if (item.poster && !isAllowedImageUrl(item.poster)) item.poster = null;
-    S.customTitles.push(item);
-    LS.set('titles', S.customTitles);
-    mgCloudSaveTitles([item]).catch(error => toast('Cloud save failed: ' + (error.message || error)));
-    ev.target.reset();
-    refreshLibrary(); renderAdminTitles();
-    toast(t('titleSaved'));
+    img.src = URL.createObjectURL(file);
+  });
+  const oaPaste = $('#tfPasteBtn');
+  if (oaPaste) oaPaste.addEventListener('click', async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+      if (text) { $('#tfVideo').value = text.trim(); mgOwnerAutoFill(); }
+      else toast('কপি করা কিছু নেই — লিংকটা কপি করে আসুন');
+    } catch (e) { $('#tfVideo').focus(); toast('বক্সে লং-প্রেস করে Paste চাপুন'); }
+  });
+  const oaTest = $('#tfTestBtn');
+  if (oaTest) oaTest.addEventListener('click', async () => {
+    const parsed = await mgOwnerAutoFill();
+    const eps = mgOwnerEpisodes($('#tfEpisodes').value);
+    if ((!parsed || parsed.type === 'unknown') && !eps.length) { toast('আগে ঠিক লিংক দিন'); return; }
+    const base = (parsed && parsed.type !== 'unknown') ? parsed
+      : { type: 'file', youtubeId: eps[0].youtubeId, videoUrl: eps[0].videoUrl, poster: eps[0].poster };
+    if (!$('#tfName').value.trim()) $('#tfName').value = 'টেস্ট';
+    openPlayer(mgOwnerBuildItem(base, eps));
+  });
+  const oaCancel = $('#tfCancelEditBtn');
+  if (oaCancel) oaCancel.addEventListener('click', mgOwnerResetForm);
+  const oaBulk = $('#oaBulkBtn');
+  if (oaBulk) oaBulk.addEventListener('click', async () => {
+    const lines = $('#oaBulkText').value.split(/\n+/).map(s => s.trim()).filter(Boolean).slice(0, 100);
+    const bmsg = $('#oaBulkMsg');
+    if (!lines.length) { bmsg.textContent = 'আগে লিংকগুলো দিন।'; return; }
+    oaBulk.disabled = true;
+    let added = 0, dup = 0, bad = 0;
+    const savedName = $('#tfName').value, savedLink = $('#tfVideo').value, savedPoster = $('#tfPoster').value;
+    for (const line of lines) {
+      const parsed = mgOwnerParseLink(line);
+      if (!parsed || parsed.type === 'unknown') { bad++; continue; }
+      const meta = await mgOwnerFetchMeta(parsed);
+      $('#tfName').value = (meta.name || mgOwnerNameFromLink(parsed, line) || 'নাম ছাড়া').slice(0, 200);
+      $('#tfVideo').value = line; $('#tfPoster').value = '';
+      if (meta.year && !$('#tfYear').value) $('#tfYear').value = meta.year;
+      const item = mgOwnerBuildItem(parsed, []);
+      item.id = 'owner-' + Date.now() + '-' + added + '-' + Math.floor(Math.random() * 1e6);
+      const res = await mgOwnerSaveItem(item);
+      if (res.dup) dup++; else added++;
+      bmsg.textContent = 'যোগ হচ্ছে… ' + added + 'টা হয়েছে';
+    }
+    $('#tfName').value = savedName; $('#tfVideo').value = savedLink; $('#tfPoster').value = savedPoster;
+    oaBulk.disabled = false;
+    bmsg.textContent = '✅ ' + added + 'টা যোগ হয়েছে' + (dup ? ' · ' + dup + 'টা আগেই ছিল' : '') + (bad ? ' · ' + bad + 'টা লিংক চেনা যায়নি' : '');
+    if (added) $('#oaBulkText').value = '';
   });
   buildChannelForm();
   $('#cfType').addEventListener('change', () => { $('#cfSrc').placeholder = $('#cfType').value === 'hls' ? t('cfSrcHls') : t('cfSrcYt'); syncHlsTestRow(); });

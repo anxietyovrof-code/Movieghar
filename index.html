@@ -37,7 +37,7 @@
 <link rel="shortcut icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; frame-src https://www.youtube-nocookie.com; script-src 'self' https://cdn.jsdelivr.net https://www.gstatic.com https://www.youtube.com https://cdn.dashjs.org; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://archive.org https://*.archive.org https://image.tmdb.org https://i.ytimg.com https://*.ytimg.com https://commondatastorage.googleapis.com https://upload.wikimedia.org https://www.google.com; media-src 'self' blob: https:; connect-src 'self' https:;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; frame-src https://www.youtube-nocookie.com; script-src 'self' https://cdn.jsdelivr.net https://www.gstatic.com https://www.youtube.com https://cdn.dashjs.org; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https: https://archive.org https://*.archive.org https://image.tmdb.org https://i.ytimg.com https://*.ytimg.com https://commondatastorage.googleapis.com https://upload.wikimedia.org https://www.google.com; media-src 'self' blob: https:; connect-src 'self' https:;">
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preconnect" href="https://s.ytimg.com">
 <link rel="preconnect" href="https://www.youtube-nocookie.com">
@@ -500,7 +500,7 @@
   </div>
 </div>
 
-<!-- Admin modal -->
+<!-- Admin modal OWNER_ADD_ANYTHING_V338 -->
 <div class="modal" id="adminModal" hidden role="dialog" aria-modal="true" aria-labelledby="adminTitle">
   <div class="modal-backdrop" data-close="adminModal"></div>
   <div class="modal-card wide">
@@ -516,7 +516,7 @@
     <div id="pinSetup" hidden></div><div id="pinUnlock" hidden></div>
     <div id="adminPanel" hidden>
       <div class="admin-tabs" role="tablist">
-        <button class="tab active" data-atab="titles" type="button" data-i18n="titles">Titles</button>
+        <button class="tab active" data-atab="titles" type="button">➕ নিজে যোগ</button>
         <button class="tab" data-atab="upload" type="button" data-i18n="upload">Upload</button>
         <button class="tab" data-atab="repos" type="button" data-i18n="repos">Repositories</button>
         <button class="tab" data-atab="mega" type="button" data-i18n="megaRepo">Mega Repo</button>
@@ -524,17 +524,53 @@
         <button class="tab" data-atab="security" type="button" data-i18n="security">Security</button>
       </div>
       <div id="adminTitles" class="admin-pane">
-        <form id="titleForm" class="form-grid">
-          <input id="tfName" required maxlength="200" data-i18n-ph="fName" placeholder="Name *">
-          <select id="tfKind"><option value="movie">Movie</option><option value="series">Series</option><option value="natok">Natok</option><option value="other">Other</option></select>
-          <input id="tfGenre" maxlength="60" data-i18n-ph="fGenre" placeholder="Genre">
-          <input id="tfYear" type="number" min="1900" max="2100" data-i18n-ph="fYear" placeholder="Year">
-          <input id="tfLang" maxlength="40" data-i18n-ph="fLang" placeholder="Language">
-          <input id="tfVideo" type="url" data-i18n-ph="fVideo" placeholder="Video link (http/https)">
-          <input id="tfPoster" type="url" data-i18n-ph="fPoster" placeholder="Poster link (optional)">
-          <textarea id="tfDesc" maxlength="2000" data-i18n-ph="fDesc" placeholder="Description"></textarea>
-          <button class="btn primary" type="submit" data-i18n="addTitle">Add title</button>
+        <div class="oa-head">
+          <h3>➕ নিজের মতো করে যোগ করুন</h3>
+          <p class="hint">যেকোনো জায়গা থেকে আনা লিংক পেস্ট করুন — YouTube, MP4/WebM, HLS (.m3u8), Archive.org। নাম আর পোস্টার নিজে আসবে, চাইলে বদলাতে পারবেন। সেভ হলে সাইটে দেখাবে, Admin লগইন থাকলে সবার জন্যও যাবে। আপনি নিজে যা যোগ করবেন তা আপনার সিদ্ধান্ত; Muse/ফ্রি AI শুধু বৈধ সোর্স থেকেই আনবে।</p>
+        </div>
+        <form id="titleForm" class="form-grid oa-form">
+          <label class="field oa-wide"><span>ভিডিও লিংক *</span>
+            <span class="oa-row"><input id="tfVideo" type="text" inputmode="url" autocomplete="off" placeholder="লিংক পেস্ট করুন — youtube.com/… বা ….mp4 বা ….m3u8">
+            <button id="tfPasteBtn" class="btn ghost" type="button">📋 পেস্ট</button></span>
+          </label>
+          <div id="oaPreview" class="oa-preview oa-wide" hidden>
+            <img id="oaPosterPreview" alt="">
+            <div><strong id="oaDetectTitle"></strong><span id="oaDetect" class="hint"></span></div>
+          </div>
+          <label class="field oa-wide"><span>নাম *</span><input id="tfName" required maxlength="200" placeholder="মুভি / সিরিজ / নাটকের নাম"></label>
+          <label class="field"><span>ধরন</span><select id="tfKind"><option value="movie">🎬 মুভি</option><option value="series">📺 সিরিজ</option><option value="natok">🎭 নাটক</option><option value="other">অন্য</option></select></label>
+          <label class="field"><span>সাল</span><input id="tfYear" type="number" min="1900" max="2100" inputmode="numeric" placeholder="2025"></label>
+          <label class="field oa-wide"><span>পোস্টার লিংক (না দিলে নিজে আসবে)</span><input id="tfPoster" type="text" inputmode="url" placeholder="https://…/poster.jpg"></label>
+          <label class="field oa-wide"><span>অথবা ফোন থেকে পোস্টার ছবি</span><input id="tfPosterFile" type="file" accept="image/*"></label>
+          <label class="field"><span>ভাষা</span><input id="tfLang" maxlength="40" list="oaLangs" placeholder="বাংলা ডাবড"></label>
+          <datalist id="oaLangs"><option value="বাংলা"></option><option value="বাংলা ডাবড"></option><option value="হিন্দি"></option><option value="হিন্দি ডাবড"></option><option value="উর্দু"></option><option value="উর্দু ডাবড"></option><option value="English"></option></datalist>
+          <label class="field"><span>Genre</span><input id="tfGenre" maxlength="60" list="oaGenres" placeholder="Action"></label>
+          <datalist id="oaGenres"><option value="Action"></option><option value="Drama"></option><option value="Thriller"></option><option value="Comedy"></option><option value="Romance"></option><option value="Horror"></option><option value="Animation"></option><option value="Documentary"></option><option value="Sci-Fi"></option><option value="Adventure"></option><option value="Family"></option><option value="Mystery"></option><option value="Fantasy"></option><option value="Crime"></option></datalist>
+          <label class="field"><span>Industry</span><input id="tfIndustry" maxlength="40" placeholder="ঢালিউড / বলিউড / হলিউড"></label>
+          <label class="field"><span>দেশ</span><input id="tfCountry" maxlength="40" placeholder="বাংলাদেশ"></label>
+          <label class="field"><span>অভিনয়ে</span><input id="tfCast" maxlength="200" placeholder="নাম, নাম"></label>
+          <label class="field"><span>IMDb রেটিং</span><input id="tfRating" type="number" min="0" max="10" step="0.1" inputmode="decimal" placeholder="7.5"></label>
+          <label class="oa-check"><input id="tfAdult" type="checkbox"> 🔞 18+ ট্যাবে যাবে</label>
+          <label class="oa-check"><input id="tfARated" type="checkbox"> A rated ব্যাজ</label>
+          <label class="oa-check"><input id="tfCartoon" type="checkbox"> 🧸 কার্টুন</label>
+          <label class="field oa-wide"><span>সিরিজের সব পর্ব (প্রতি লাইনে এক লিংক, চাইলে: Episode 1 | লিংক)</span>
+            <textarea id="tfEpisodes" rows="4" placeholder="Episode 1 | https://…&#10;Episode 2 | https://…"></textarea></label>
+          <label class="field oa-wide"><span>বিবরণ</span><textarea id="tfDesc" maxlength="2000" placeholder="গল্প সম্পর্কে দুই লাইন (ঐচ্ছিক)"></textarea></label>
+          <div class="oa-row oa-wide">
+            <button id="tfTestBtn" class="btn ghost" type="button">▶ লিংক টেস্ট</button>
+            <button id="tfCancelEditBtn" class="btn ghost" type="button" hidden>বাতিল</button>
+            <button id="tfSubmitBtn" class="btn primary oa-submit" type="submit">➕ সাইটে যোগ করুন</button>
+          </div>
+          <p id="oaMsg" class="hint oa-wide" role="status"></p>
         </form>
+        <details class="help-box oa-bulk">
+          <summary>📚 একসাথে অনেক লিংক যোগ</summary>
+          <p class="hint">প্রতি লাইনে একটা লিংক দিন। উপরের ধরন/ভাষা/Genre সবার জন্য লাগবে, নাম-পোস্টার নিজে আসবে।</p>
+          <textarea id="oaBulkText" rows="6" placeholder="https://…&#10;https://…"></textarea>
+          <button id="oaBulkBtn" class="btn primary" type="button">সবগুলো যোগ করুন</button>
+          <p id="oaBulkMsg" class="hint" role="status"></p>
+        </details>
+        <h3>আমার যোগ করা</h3>
         <div id="adminTitleList" class="admin-list"></div>
       </div>
       <div id="adminUpload" class="admin-pane" hidden>

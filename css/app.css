@@ -707,3 +707,24 @@ body.mg-datasaver .hero-media img{filter:none}
 @media (hover:none){.card{transition:none}}
 
 /* LIVE_TV_ONLY_V324: Live TV tab shows only channels */
+
+/* OWNER_ADD_ANYTHING_V338: owner add-anything tool (phone-first) */
+.oa-head h3{margin:.2rem 0 .3rem;font-size:1.1rem}
+.oa-form{gap:.7rem}
+.oa-wide{grid-column:1/-1}
+.oa-form .field{display:grid;gap:.3rem;font-size:.85rem;color:var(--muted)}
+.oa-form input,.oa-form select,.oa-form textarea{width:100%;min-height:48px;font-size:1rem}
+.oa-row{display:flex;gap:.5rem;align-items:stretch}
+.oa-row input{flex:1;min-width:0}
+.oa-row .btn{flex:none;min-height:48px}
+.oa-submit{flex:1;font-size:1.05rem;font-weight:800}
+.oa-preview{display:flex;gap:.8rem;align-items:center;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.6rem}
+.oa-preview img{width:96px;height:64px;object-fit:cover;border-radius:8px;background:#000;flex:none}
+.oa-preview strong{display:block;line-height:1.35}
+.oa-check{display:flex;align-items:center;gap:.45rem;min-height:44px;font-size:.95rem}
+.oa-check input{width:22px;height:22px;flex:none}
+.oa-bulk{margin-top:1rem}
+.oa-bulk textarea{width:100%;margin:.5rem 0}
+.oa-bulk .btn{width:100%;min-height:48px}
+.admin-item .oa-thumb{width:64px;height:44px;object-fit:cover;border-radius:6px;flex:none;background:#000}
+@media (max-width:560px){.oa-form{grid-template-columns:1fr 1fr}.oa-preview img{width:80px;height:56px}}
