@@ -10,6 +10,16 @@ class LicenseTests(unittest.TestCase):
             hunt._license({"licenseurl": "https://creativecommons.org/licenses/by/4.0/"}),
             "https://creativecommons.org/licenses/by/4.0/")
 
+    def test_maps_license_to_catalog_schema(self):
+        self.assertEqual(hunt._catalog_license_code(
+            "https://creativecommons.org/licenses/by/4.0/"), "CC-BY-4.0")
+        self.assertEqual(hunt._catalog_license_code(
+            "https://creativecommons.org/licenses/by-sa/3.0/"), "CC-BY-SA-3.0")
+        self.assertEqual(hunt._catalog_license_code(
+            "https://creativecommons.org/publicdomain/zero/1.0/"), "CC0")
+        self.assertEqual(hunt._catalog_license_code(
+            "https://creativecommons.org/licenses/by-nc/4.0/"), "")
+
     def test_rejects_nc_nd_and_unknown_licenses(self):
         for url in (
             "https://creativecommons.org/licenses/by-nc-nd/4.0/",
