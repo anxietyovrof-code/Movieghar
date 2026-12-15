@@ -97,6 +97,12 @@ jobs:
           PYTHONPYCACHEPREFIX: /tmp/movieghar-pycache
         run: python3 -m py_compile scripts/legal_source_hunt.py
 
+      - name: Test ChatGPT legal-source adapter
+        timeout-minutes: 3
+        env:
+          PYTHONPATH: scripts
+        run: python3 -m unittest scripts/test_legal_source_hunt.py -v
+
       - name: ChatGPT independent legal-source hunt (Internet Archive CC)
         id: chatgpt-ia-cc
         timeout-minutes: 8
