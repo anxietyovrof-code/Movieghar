@@ -69,14 +69,14 @@ def _head(url, instance):
     if not _safe_url(url, instance):
         return False
     try:
-        r = core.requests.head(url, headers=core.UA, timeout=18, allow_redirects=True)
+        r = core.requests.head(url, headers=core.UA, timeout=18, allow_redirects=False)
         final = urllib.parse.urlparse(r.url)
         h = (final.hostname or "").lower()
         base_host = urllib.parse.urlparse(instance).hostname
         ctype = (r.headers.get("Content-Type") or "").lower()
         size = int(r.headers.get("Content-Length") or 0)
-        # Redirects are allowed only when they remain HTTPS on this instance
-        # (or one of its subdomains); a same-host HTTP downgrade is rejected.
+        # Do not follow redirects: the initial response must itself be a valid
+        # HTTPS media response on this instance, preventing redirect-based SSRF.
         safe_final = (final.scheme == "https" and final.port in (None, 443) and
                       not final.username and not final.password and
                       (h == base_host or h.endswith("." + base_host)))
