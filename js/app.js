@@ -322,7 +322,7 @@ function isAllowedVideoUrl(u) {
     if (url.hostname === location.hostname) return true; // same-origin relative assets
     const host = url.hostname.toLowerCase();
     if (VIDEO_HOSTS.includes(host)) return true;
-    if (host.endsWith('.archive.org') || host.endsWith('.w3.org') || host.endsWith('.blender.org') || host.endsWith('.wikimedia.org') || host.endsWith('.nasa.gov') || host.endsWith('.eso.org') || host.endsWith('.esa.int') || host.endsWith('.loc.gov') || host.endsWith('.archives.gov')) return true; /* ALL_LEGAL_SOURCES_V315 */
+    if (host === 'archive.org' || host.endsWith('.archive.org') || host.endsWith('.w3.org') || host.endsWith('.blender.org') || host.endsWith('.wikimedia.org') || host.endsWith('.nasa.gov') || host.endsWith('.eso.org') || host.endsWith('.esa.int') || host.endsWith('.loc.gov') || host.endsWith('.archives.gov')) return true; /* ALL_LEGAL_SOURCES_V315 */
     return false;
   } catch (e) { return false; }
 }
