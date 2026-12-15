@@ -2612,6 +2612,7 @@ def verify_and_build(vid, title, ch, meta, existing_ids, existing_titles,
         "ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।"
     )
     entry = {
+        "addedBy": "ChatGPT",
         "addedDate": today_dhaka(),
         "country": country,
         "description": _source_description,
