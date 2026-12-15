@@ -16,13 +16,12 @@ MIN_YEAR = 2010
 MAX_ADDS = 3
 MIN_RUNTIME = 70 * 60
 MAX_RESULTS = 25
-# PeerTube built-in IDs: 1=Attribution, 2=Attribution-ShareAlike,
-# 7=Public Domain Dedication. The built-in catalogue has no version field;
-# use conservative 3.0 deeds and reject unknown/plugin-specific IDs.
-LICENSES = {
-    1: ("CC-BY-3.0", "https://creativecommons.org/licenses/by/3.0/"),
-    2: ("CC-BY-SA-3.0", "https://creativecommons.org/licenses/by-sa/3.0/"),
-    7: ("CC0", "https://creativecommons.org/publicdomain/zero/1.0/"),
+# PeerTube's built-in catalogue supplies a label, not a Creative Commons
+# version. Preserve that exact declaration; never invent a version number.
+LICENSE_LABELS = {
+    "attribution": ("Attribution (PeerTube; version unspecified)", "https://creativecommons.org/licenses/"),
+    "attribution - share alike": ("Attribution-ShareAlike (PeerTube; version unspecified)", "https://creativecommons.org/licenses/"),
+    "public domain": ("Public Domain (as declared by PeerTube)", "https://creativecommons.org/publicdomain/"),
 }
 ID_RE = re.compile(r"^[A-Za-z0-9-]{1,100}$")
 
@@ -89,39 +88,27 @@ def _year(video):
     return int(raw) if raw.isdigit() else 0
 
 
-def _files(video):
-    choices = []
-    for f in video.get("files") or []:
-        if not isinstance(f, dict):
-            continue
-        try:
-            width, height, size = int(f.get("width") or 0), int(f.get("height") or 0), int(f.get("size") or 0)
-        except (TypeError, ValueError):
-            continue
-        url = f.get("fileDownloadUrl")
-        if width >= 1280 and height >= 720 and size > 0 and url:
-            choices.append((height, width, size, str(url)))
-    if not choices:
+def _source_file(source, instance):
+    if not isinstance(source, dict):
         return None
-    height, width, size, url = max(choices)
-    return {"height": height, "width": width, "size": size, "url": url}
-
-
-def _video_url(video, instance):
-    media = _files(video)
-    if not media or not _safe_url(media["url"], instance):
+    try:
+        width = int(source.get("width") or 0)
+        height = int(source.get("height") or 0)
+        size = int(source.get("size") or 0)
+    except (TypeError, ValueError):
         return None
-    return media
+    url = source.get("fileDownloadUrl")
+    if width < 1280 or height < 720 or size <= 0 or not _safe_url(url, instance):
+        return None
+    return {"height": height, "width": width, "size": size, "url": str(url)}
 
 
 def _license(video):
     licence = video.get("licence") or {}
     if not isinstance(licence, dict):
         return None
-    try:
-        return LICENSES.get(int(licence.get("id") or 0))
-    except (TypeError, ValueError):
-        return None
+    label = " ".join(str(licence.get("label") or "").casefold().split())
+    return LICENSE_LABELS.get(label)
 
 
 def _poster(video, instance):
@@ -189,8 +176,13 @@ def run(root=".", limit=5, dry_run=False, instances=None):
             if not detail:
                 continue
             lic = _license(detail)
-            media = _video_url(detail, instance)
-            if detail.get("downloadEnabled") is not True or not lic or not media:
+            if detail.get("downloadEnabled") is not True or not lic:
+                continue
+            # PeerTube exposes original-source download metadata separately.
+            # This endpoint can be unavailable or owner-restricted; fail closed.
+            source = _json(instance + "/api/v1/videos/" + urllib.parse.quote(vid, safe="") + "/source", instance)
+            media = _source_file(source, instance)
+            if not media:
                 continue
             if media["url"] in existing_urls or not _head(media["url"], instance):
                 continue
