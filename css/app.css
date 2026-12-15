@@ -319,15 +319,15 @@ textarea#jsonImport{width:100%;min-height:110px;font-family:ui-monospace,monospa
 #playerWrap:fullscreen, #playerWrap:-webkit-full-screen, #playerWrap:-moz-full-screen{width:100%;height:100%;background:#000}
 #ctrlFull.active, #ctrlFullTop.active, #ctrlBoost.active{color:var(--accent-2);border-color:var(--accent)}
 #playerVideo{width:100%;height:100%;object-fit:contain;background:#000}
-/* SUBTITLE_BLACK_V335 (owner 2026-12-15): subtitles sit in the black
-   area BELOW the video, a little up so they stay fully visible —
-   never over the picture, never behind the bottom controls.
-   YouTube: frame bottom raised 116px (was 52px) so captions land
-   in that black strip above the controls. Native cues: line:88%
-   in the VTT (see srtToVtt), down in the black below the picture.
-   Player look/rules otherwise frozen. */
+/* SUBTITLE_BLACK_V335 + SUBTITLE_HIGHER_V336 (owner 2026-12-15):
+   subtitles sit in the black area BELOW the video, a little up so
+   they stay fully visible — never over the picture, never behind
+   the bottom controls. YouTube: frame bottom raised 136px
+   (v335: 116px, owner asked a little higher) so captions land in
+   that black strip above the controls. Native cues: line:85% in
+   the VTT (see srtToVtt). Player look/rules otherwise frozen. */
 #playerVideo::cue{line-height:1.35;font-weight:600;background:rgba(0,0,0,.78);color:#fff;text-shadow:0 1px 3px #000}
-#playerWrap.mg-sub-safe #ytPlayerFrame{height:calc(100% - 116px)!important}
+#playerWrap.mg-sub-safe #ytPlayerFrame{height:calc(100% - 136px)!important}
 .player-loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;background:rgba(0,0,0,.45);pointer-events:none;z-index:5}
 .player-loading p{margin:0;color:#eee;font-size:.9rem;text-shadow:0 1px 6px #000}
 .spinner{width:44px;height:44px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:var(--accent);animation:spin 1s linear infinite}
