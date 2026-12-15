@@ -6062,11 +6062,11 @@ function isWeakPin(pin) {
 }
 function b64(buf) { return btoa(String.fromCharCode(...new Uint8Array(buf))); }
 function unb64(s) { return Uint8Array.from(atob(s), c => c.charCodeAt(0)); }
-async function pbkdf2(pin, saltB64) {
+async function pbkdf2(pin, saltB64, iterations = 600000) {
   const salt = saltB64 ? unb64(saltB64) : crypto.getRandomValues(new Uint8Array(16));
   const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveBits']);
-  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' }, key, 256);
-  return { salt: b64(salt), hash: b64(bits) };
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations, hash: 'SHA-256' }, key, 256);
+  return { salt: b64(salt), hash: b64(bits), iterations };
 }
 function timingSafeEqual(x,y){if(x.length!==y.length)return false;let d=0;for(let i=0;i<x.length;i++)d|=x.charCodeAt(i)^y.charCodeAt(i);return d===0;}
 function pinFails() { return LS.get('pinFails', { count: 0, lockUntil: 0 }); }
@@ -6118,8 +6118,11 @@ async function unlockPin() {
   if (fails.lockUntil > Date.now()) { $('#pinHint').textContent = t('lockedOut'); return; }
   const rec = LS.get('pin', null); if (!rec) return;
   const pin = $('#pinInput').value.trim();
-  const chk = await pbkdf2(pin, rec.salt);
+  const storedIterations = Number(rec.iterations) || 100000; // legacy PINs used 100,000 iterations
+  const chk = await pbkdf2(pin, rec.salt, storedIterations);
   if (timingSafeEqual(chk.hash, rec.hash)) {
+    // Upgrade legacy local PIN hashes after successful unlock, using a fresh salt.
+    if (storedIterations < 600000) LS.set('pin', await pbkdf2(pin, null, 600000));
     LS.set('pinFails', { count: 0, lockUntil: 0 });
     setAdminSession();
     $('#pinInput').value = '';
@@ -7534,6 +7537,22 @@ window.addEventListener('hashchange', () => { try { handlePlayHash(); } catch (e
     }
   };
   const open = () => { const r = $('#complaintReply'); if (r) r.hidden = true; showModal('complaintModal'); };
+  // Email delivery is handled server-side; the owner address stays out of browser code.
+  const sendEmail = async entry => {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 15000);
+    try {
+      const r = await fetch('https://movieghar-32l.pages.dev/api/complaints', {
+        method: 'POST', signal: ctrl.signal,
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ category: String(entry.cat || 'other').slice(0, 40), message: String(entry.msg || '').slice(0, 3000), name: String(entry.name || '').slice(0, 100), page: location.origin + location.pathname, time: String(entry.at || new Date().toISOString()) })
+      });
+      if (!r.ok) throw new Error('Complaint email service unavailable');
+      const result = await r.json();
+      if (!result || result.ok !== true) throw new Error('Complaint email delivery failed');
+      return true;
+    } finally { clearTimeout(timer); }
+  };
   ['complaintBtnGuide', 'complaintBtnFooter'].forEach(id => {
     const b = document.getElementById(id);
     if (b) b.addEventListener('click', () => { closeModal('guideModal'); open(); });
@@ -7544,13 +7563,8 @@ window.addEventListener('hashchange', () => { try { handlePlayHash(); } catch (e
     if (!pend.length) return;
     const left = [];
     for (const e of pend.slice(-20)) {
-      try {
-        const r = await fetch('https://formsubmit.co/ajax/anxietyovrof@gmail.com', {
-          method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({ _subject: 'মুভিঘর অভিযোগ (আবার পাঠানো): ' + e.cat, _template: 'table', category: e.cat, message: e.msg, name_contact: e.name || '(দেওয়া হয়নি)', page: location.href, time: e.at })
-        });
-        if (!r.ok) left.push(e);
-      } catch (err) { left.push(e); }
+      try { await sendEmail(e); }
+      catch (err) { left.push(e); }
     }
     LS.set('pendingComplaints', left);
   })();
@@ -7609,22 +7623,8 @@ window.addEventListener('hashchange', () => { try { handlePlayHash(); } catch (e
     toast(lang === 'bn' ? '✅ রিপোর্ট পাঠানো হয়েছে' : '✅ Report sent', 5000);
     (async () => {
       let emailed = false;
-      try {
-        const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 15000);
-        const r = await fetch('https://formsubmit.co/ajax/anxietyovrof@gmail.com', {
-          method: 'POST', signal: ctrl.signal,
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({
-            _subject: 'মুভিঘর অভিযোগ: ' + cat,
-            _template: 'table',
-            category: cat, message: msg, name_contact: name || '(দেওয়া হয়নি)',
-            page: location.href, time: entry.at
-          })
-        });
-        clearTimeout(timer);
-        emailed = r.ok;
-      } catch (e) { emailed = false; }
+      try { await sendEmail(entry); emailed = true; }
+      catch (e) { emailed = false; }
       if (!emailed) {
         // v251 honest failure: email did NOT reach us. Keep it queued on
         // this device and retry automatically next visit; tell the truth.
