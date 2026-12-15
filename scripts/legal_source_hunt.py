@@ -230,20 +230,6 @@ def run(root, limit=5, dry_run=False):
             "videoUrl": video_url,
             "year": int(year_text),
         }
-        rating = None
-        try:
-            lookup = core._enrich_lookup(entry, want_rating=True)
-            rating = lookup.get("rating") if isinstance(lookup, dict) else None
-        except Exception:
-            rating = None
-        if rating is not None:
-            try:
-                if float(rating) < core.GOOD_MOVIE_MIN_RATING:
-                    core.log(f"[ia-cc] skip {title[:60]} — IMDb rating below threshold.")
-                    continue
-                entry["rating"] = float(rating)
-            except (TypeError, ValueError):
-                pass
         additions.append(entry)
         existing_titles.add(core.norm_title(title))
         existing_urls.add(video_url)
