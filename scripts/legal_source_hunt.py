@@ -20,6 +20,7 @@ MAX_RESULTS = 40
 MAX_ADDS = 3
 MIN_YEAR = 2010
 MAX_JSON_BYTES = 4 * 1024 * 1024
+IA_CC_HUNT_V1 = True
 LICENSES = {
     "https://creativecommons.org/licenses/by/4.0/",
     "https://creativecommons.org/licenses/by/3.0/",
@@ -105,8 +106,17 @@ def _duration_seconds(value):
 
 
 def _license(metadata):
-    value = str(metadata.get("licenseurl") or "").strip().rstrip("/") + "/"
-    return value if value in LICENSES else ""
+    raw = str(metadata.get("licenseurl") or "").strip()
+    try:
+        parsed = urllib.parse.urlparse(raw)
+        if parsed.scheme not in ("http", "https"):
+            return ""
+        if parsed.hostname != "creativecommons.org" or parsed.query or parsed.fragment:
+            return ""
+        canonical = "https://creativecommons.org" + parsed.path.rstrip("/") + "/"
+        return canonical if canonical in LICENSES else ""
+    except Exception:
+        return ""
 
 
 def _file_choice(files):
