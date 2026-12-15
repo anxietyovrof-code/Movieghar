@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v339'; /* AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v340'; /* OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -6345,7 +6345,14 @@ function mgOwnerEditItem(it) {
    and adds. Format spec: docs/AI_IMPORT_GUIDE.md. Same rule as
    OWNER_ADD_ANYTHING_V338: what the owner imports is his decision;
    Muse/free AI never preload anything into this box and stay
-   legal-only themselves. Imported items: custom+ownerAdded. */
+   legal-only themselves. Imported items: custom+ownerAdded.
+   OWNER_ANY_AI_RULE_V340 (owner 2026-12-15: "তোমার ফ্রি এআই কিন্তু
+   আমি অন্য কোন এআই দিয়ে আনতে পারবো" + unofficial = his decision):
+   official or unofficial, whatever the OWNER brings himself or
+   through ANY other AI of his choice (not Muse's free AI) is
+   entirely his decision; Muse/free AI never delete or hide it.
+   Muse and its free AI themselves stay legal-only and preload
+   nothing into the owner tools. */
 const MG_AI_IMPORT_PROMPT = [
   'আমার মুভিঘর সাইটের জন্য মুভি/সিরিজ/নাটকের লিস্ট দাও।',
   'শুধু নিচের JSON ফরম্যাটে উত্তর দাও, অন্য কোনো লেখা নয়:',
