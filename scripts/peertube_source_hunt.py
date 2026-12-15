@@ -118,12 +118,89 @@ def _best_public_file(files, instance):
     return max(candidates, key=lambda item: (item["height"], item["width"], item["size"]))
 
 
+def _best_public_stream(playlists, instance):
+    """Pick a public HLS playlist only when its rendition metadata proves 720p+."""
+    candidates = []
+    for playlist in playlists if isinstance(playlists, list) else []:
+        if not isinstance(playlist, dict):
+            continue
+        url = playlist.get("playlistUrl")
+        if not _safe_url(url, instance):
+            continue
+        heights = []
+        for item in playlist.get("files") if isinstance(playlist.get("files"), list) else []:
+            if not isinstance(item, dict):
+                continue
+            resolution = item.get("resolution") or {}
+            try:
+                height = int(item.get("height") or 0)
+                if not height:
+                    height = int(resolution.get("id") or 0) if isinstance(resolution, dict) else int(resolution or 0)
+            except (TypeError, ValueError):
+                height = 0
+            if not height and isinstance(resolution, dict):
+                match = re.search(r"(\\d{3,4})\\s*p", str(resolution.get("label") or ""), re.I)
+                if match:
+                    height = int(match.group(1))
+            if height >= 720:
+                heights.append(height)
+        if heights:
+            candidates.append((max(heights), str(url)))
+    return {"height": max(candidates)[0], "url": max(candidates)[1]} if candidates else None
+
+
+def _hls_manifest_ok(url, instance):
+    """Check that a public HLS manifest is reachable and references same-instance URLs."""
+    if not _safe_url(url, instance):
+        return False
+    try:
+        response = core.requests.get(url, headers=core.UA, timeout=18, allow_redirects=False)
+        if response.status_code != 200:
+            response.close()
+            return False
+        content_type = (response.headers.get("Content-Type") or "").lower()
+        body = response.text[:1024 * 1024]
+        response.close()
+        if "#EXTM3U" not in body[:128] or ("mpegurl" not in content_type and "text/plain" not in content_type and "application/octet-stream" not in content_type):
+            return False
+        base = urllib.parse.urljoin(url, ".")
+        checked = 0
+        for line in body.splitlines():
+            value = line.strip()
+            if not value or value.startswith("#"):
+                continue
+            target = urllib.parse.urljoin(base, value)
+            if not _safe_url(target, instance):
+                return False
+            checked += 1
+            if checked >= 8:
+                break
+        return checked > 0
+    except Exception:
+        return False
+
+
 def _license(video):
+    """Require an exact, versioned Creative Commons URL; labels alone are not proof."""
     licence = video.get("licence") or {}
     if not isinstance(licence, dict):
         return None
-    label = " ".join(str(licence.get("label") or "").casefold().split())
-    return LICENSE_LABELS.get(label)
+    raw = str(licence.get("url") or licence.get("licenseUrl") or "").strip()
+    try:
+        parsed = urllib.parse.urlparse(raw)
+        if parsed.scheme != "https" or parsed.hostname != "creativecommons.org" or parsed.query or parsed.fragment:
+            return None
+        canonical = "https://creativecommons.org" + parsed.path.rstrip("/") + "/"
+    except Exception:
+        return None
+    accepted = {
+        "https://creativecommons.org/licenses/by/3.0/": ("CC-BY-3.0", "https://creativecommons.org/licenses/by/3.0/"),
+        "https://creativecommons.org/licenses/by/4.0/": ("CC-BY-4.0", "https://creativecommons.org/licenses/by/4.0/"),
+        "https://creativecommons.org/licenses/by-sa/3.0/": ("CC-BY-SA-3.0", "https://creativecommons.org/licenses/by-sa/3.0/"),
+        "https://creativecommons.org/licenses/by-sa/4.0/": ("CC-BY-SA-4.0", "https://creativecommons.org/licenses/by-sa/4.0/"),
+        "https://creativecommons.org/publicdomain/zero/1.0/": ("CC0", "https://creativecommons.org/publicdomain/zero/1.0/"),
+    }
+    return accepted.get(canonical)
 
 
 def _poster(video, instance):
@@ -191,16 +268,24 @@ def run(root=".", limit=5, dry_run=False, instances=None):
             if not detail:
                 continue
             lic = _license(detail)
-            if detail.get("downloadEnabled") is not True or not lic:
+            if not lic:
                 continue
-            # Use the public transcoded download files returned by the video
-            # detail API. The /source endpoint is for the original upload and
-            # may only be downloadable by the owner, so it is not a public
-            # catalogue source for ordinary viewers.
-            media = _best_public_file(detail.get("files"), instance)
+            # Downloadable MP4 is preferred when PeerTube explicitly enables
+            # downloads and exposes a verified public file. Otherwise accept
+            # a public 720p+ HLS playlist for watch-only playback.
+            media = None
+            stream_only = False
+            if detail.get("downloadEnabled") is True:
+                media = _best_public_file(detail.get("files"), instance)
+                if media and (media["url"] in existing_urls or not _head(media["url"], instance)):
+                    media = None
             if not media:
-                continue
-            if media["url"] in existing_urls or not _head(media["url"], instance):
+                stream = _best_public_stream(detail.get("streamingPlaylists"), instance)
+                if not stream or not _hls_manifest_ok(stream["url"], instance):
+                    continue
+                media = {"url": stream["url"], "height": stream["height"], "width": 0, "size": 0}
+                stream_only = True
+            if media["url"] in existing_urls:
                 continue
             poster = _poster(detail, instance)
             entry = {
@@ -211,7 +296,8 @@ def run(root=".", limit=5, dry_run=False, instances=None):
                 "name": title, "poster": poster, "providerName": "PeerTube (" + urllib.parse.urlparse(instance).hostname + ")",
                 "sourceType": "creative_commons", "sourceLicense": lic[0], "licenseUrl": lic[1],
                 "width": media["width"], "height": media["height"],
-                "resolution": str(media["height"]) + "p", "videoUrl": media["url"], "year": year,
+                "resolution": str(media["height"]) + "p", "videoUrl": media["url"],
+                "streamOnly": stream_only, "year": year,
             }
             additions.append(entry)
             existing_titles.add(core.norm_title(title))
