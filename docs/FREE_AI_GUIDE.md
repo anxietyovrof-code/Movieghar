@@ -1083,3 +1083,9 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
   শুধু 18+ ট্যাবে — Home/search/hero/watchlist/favorites/history-তে নয়।
 - অনানুষ্ঠানিক আপলোড, pirated কপি, tube-site ডাউনলোড কখনো নয়;
   tube সাইট শুধু লিংক কার্ড হিসেবে 18+ ফোল্ডারে থাকতে পারে।
+
+## AG. 18+ নতুন আগে (মালিক 2026-12-15)
+- Marker `ADULT_NEW_FIRST_V329` হারালে প্রতি ঘণ্টার bug-scan-এ বাগ।
+- 18+ ট্যাবের browse-এ নতুন যোগ হওয়া মুভি সবার আগে:
+  `feedAdultItems` addedDate নতুন→পুরনো, একই তারিখে পরে যোগ
+  হওয়া (feed-এ পরের) এন্ট্রি আগে। সিড/IA ব্রাউজার তার পরে।
