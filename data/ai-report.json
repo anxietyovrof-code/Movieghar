@@ -1,18 +1,18 @@
 {
  "addedLast7Days": {
-  "movie": 1136,
-  "natok": 1894,
-  "series": 368
+  "movie": 1137,
+  "natok": 1897,
+  "series": 370
  },
- "addedLast7DaysTotal": 3398,
+ "addedLast7DaysTotal": 3404,
  "bugScan": {
-  "checkedAt": "2026-12-15T14:44:23.565723+00:00",
-  "entries": 4345,
+  "checkedAt": "2026-12-15T15:41:41.094955+00:00",
+  "entries": 4351,
   "counts": {
    "missing poster": 0,
    "missing year": 68,
-   "missing genre": 74,
-   "missing cast": 597,
+   "missing genre": 75,
+   "missing cast": 598,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
@@ -22,7 +22,7 @@
    "swVersion": "v337",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 22,
+   "singleEpisodeSeries": 24,
    "singleEpisodeSample": [
     "Takar Kache Bikri (টাকার কাছে বিক্রি)",
     "Nokkhotrer Jalana (নক্ষত্রের জানালা)",
@@ -37,9 +37,9 @@
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 443,
-    "episodes": 21835,
-    "singleEpisodeSeries": 18,
+    "series": 445,
+    "episodes": 21837,
+    "singleEpisodeSeries": 20,
     "gappedSeries": 75,
     "reminderQueue": [
      {
@@ -276,6 +276,19 @@
       ]
      },
      {
+      "name": "Sabaat - Digitally Presented by Master Paints",
+      "providerName": "HUM TV (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-15",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
+     },
+     {
       "name": "Wistoria: Wand and Sword (Hindi Dubbed)",
       "providerName": "Crunchyroll India (Official)",
       "episodes": 1,
@@ -283,6 +296,19 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-12",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
+     },
+     {
+      "name": "Yun Tu Hai Pyar Bohut",
+      "providerName": "HUM TV (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-15",
       "reasons": [
        "single-episode",
        "recently active (running?)"
@@ -555,63 +581,11 @@
        "179 missing episode(s)",
        "recently active (running?)"
       ]
-     },
-     {
-      "name": "Agun Poka (আগুন পোকা)",
-      "providerName": "SATV Natok (Official)",
-      "episodes": 33,
-      "maxEpisode": 71,
-      "missingCount": 38,
-      "missingSample": [
-       3,
-       4,
-       5,
-       6,
-       7,
-       8,
-       9,
-       10,
-       11,
-       12,
-       13,
-       14
-      ],
-      "lastAdded": "2026-12-07",
-      "reasons": [
-       "38 missing episode(s)",
-       "recently active (running?)"
-      ]
-     },
-     {
-      "name": "Bachelor Point — Season 2",
-      "providerName": "Dhruba TV (Official)",
-      "episodes": 19,
-      "maxEpisode": 71,
-      "missingCount": 44,
-      "missingSample": [
-       11,
-       12,
-       13,
-       14,
-       15,
-       16,
-       17,
-       18,
-       19,
-       20,
-       21,
-       22
-      ],
-      "lastAdded": "2026-12-07",
-      "reasons": [
-       "44 missing episode(s)",
-       "recently active (running?)"
-      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 21835,
+   "totalEpisodes": 21837,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -628,11 +602,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v337",
     "statusAgeHours": 0.0,
-    "statusTitles": 4345,
+    "statusTitles": 4351,
     "appVersion": "v337",
     "manifestVersion": "v337",
     "sitemapLastmod": "2026-12-15",
-    "backupAgeHours": 4.3,
+    "backupAgeHours": 5.3,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-15",
     "daysSinceNewest": 0,
@@ -646,8 +620,8 @@
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
-   "22 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 18 single-episode + 75 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "24 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 20 single-episode + 75 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
@@ -665,12 +639,12 @@
   }
  },
  "byKind": {
-  "movie": 1927,
-  "natok": 1975,
-  "series": 443
+  "movie": 1928,
+  "natok": 1978,
+  "series": 445
  },
  "complaints": {
-  "checkedAt": "2026-12-15T14:44:13.991977+00:00",
+  "checkedAt": "2026-12-15T15:41:31.365711+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -746,22 +720,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 4.3,
+   "ageHours": 5.3,
    "entries": 4317,
    "present": true
   },
   "checkedDate": "2026-12-15",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4345,
+  "feedEntries": 4351,
   "hosts": [
    {
-    "feedEntries": 4339,
+    "feedEntries": 4358,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4339,
+    "feedEntries": 4358,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -850,7 +824,7 @@
   }
  ],
  "mergeProposalsDate": "2026-12-15",
- "moviesTotal": 1927,
+ "moviesTotal": 1928,
  "moviesWithCast": 1330,
  "moviesWithGenre": 1854,
  "newestTitles": [
@@ -932,6 +906,11 @@
   {
    "addedDate": "2026-12-15",
    "kind": "series",
+   "name": "Yun Tu Hai Pyar Bohut"
+  },
+  {
+   "addedDate": "2026-12-15",
+   "kind": "series",
    "name": "Yeh Dil"
   },
   {
@@ -948,11 +927,6 @@
    "addedDate": "2026-12-15",
    "kind": "movie",
    "name": "Train Driver's Diary"
-  },
-  {
-   "addedDate": "2026-12-15",
-   "kind": "movie",
-   "name": "Tiyaan"
   }
  ],
  "selfDiagnosis": {
@@ -965,6 +939,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4345,
+ "totalTitles": 4351,
  "windowDays": 7
 }
