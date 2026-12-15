@@ -1,0 +1,225 @@
+#!/usr/bin/env python3
+"""PeerTube federated-source hunt. Only explicit reusable CC licences and verified direct files."""
+import argparse
+import json
+import os
+import re
+import sys
+import urllib.parse
+from datetime import datetime, timezone
+
+import free_ai_hunt as core
+
+DEFAULT_INSTANCES = ("https://peer.tube", "https://framatube.org")
+ALLOWED_ROOTS = ("peer.tube", "framatube.org")
+MIN_YEAR = 2010
+MAX_ADDS = 3
+MIN_RUNTIME = 70 * 60
+MAX_RESULTS = 25
+LICENSES = {
+    2: ("CC-BY-SA-4.0", "https://creativecommons.org/licenses/by-sa/4.0/"),
+    3: ("CC-BY-4.0", "https://creativecommons.org/licenses/by/4.0/"),
+    8: ("CC0", "https://creativecommons.org/publicdomain/zero/1.0/"),
+}
+ID_RE = re.compile(r"^[A-Za-z0-9-]{1,100}$")
+
+
+def _instance(value):
+    try:
+        u = urllib.parse.urlparse(str(value).strip().rstrip("/"))
+        host = (u.hostname or "").lower()
+        if (u.scheme != "https" or u.port not in (None, 443) or
+                u.username or u.password or
+                not any(host == root or host.endswith("." + root) for root in ALLOWED_ROOTS)):
+            return ""
+        return "https://" + host
+    except Exception:
+        return ""
+
+
+def _safe_url(url, instance):
+    try:
+        u = urllib.parse.urlparse(str(url or ""))
+        base = urllib.parse.urlparse(instance)
+        host = (u.hostname or "").lower()
+        return (u.scheme == "https" and u.port in (None, 443) and
+                not u.username and not u.password and
+                (host == base.hostname or host.endswith("." + base.hostname)))
+    except Exception:
+        return False
+
+
+def _json(url, instance):
+    if not _safe_url(url, instance):
+        return None
+    try:
+        r = core.requests.get(url, headers=core.UA, timeout=18, allow_redirects=False)
+        if r.status_code != 200:
+            return None
+        data = r.json()
+        return data if isinstance(data, dict) else None
+    except Exception as exc:
+        core.log("[peertube] API request failed safely: " + type(exc).__name__)
+        return None
+
+
+def _head(url, instance):
+    if not _safe_url(url, instance):
+        return False
+    try:
+        r = core.requests.head(url, headers=core.UA, timeout=18, allow_redirects=True)
+        final = r.url
+        h = (urllib.parse.urlparse(final).hostname or "").lower()
+        ctype = (r.headers.get("Content-Type") or "").lower()
+        size = int(r.headers.get("Content-Length") or 0)
+        ok = r.status_code in (200, 206) and (h == urllib.parse.urlparse(instance).hostname or h.endswith("." + urllib.parse.urlparse(instance).hostname))
+        r.close()
+        return bool(ok and size > 0 and ("video/" in ctype or "application/octet-stream" in ctype))
+    except Exception:
+        return False
+
+
+def _year(video):
+    raw = str(video.get("originallyPublishedAt") or video.get("publishedAt") or "")[:4]
+    return int(raw) if raw.isdigit() else 0
+
+
+def _files(video):
+    choices = []
+    for f in video.get("files") or []:
+        if not isinstance(f, dict):
+            continue
+        try:
+            width, height, size = int(f.get("width") or 0), int(f.get("height") or 0), int(f.get("size") or 0)
+        except (TypeError, ValueError):
+            continue
+        url = f.get("fileDownloadUrl") or f.get("fileUrl")
+        if width >= 1280 and height >= 720 and size > 0 and url:
+            choices.append((height, width, size, str(url)))
+    if not choices:
+        return None
+    height, width, size, url = max(choices)
+    return {"height": height, "width": width, "size": size, "url": url}
+
+
+def _video_url(video, instance):
+    media = _files(video)
+    if not media or not _safe_url(media["url"], instance):
+        return None
+    return media
+
+
+def _license(video):
+    licence = video.get("licence") or {}
+    if not isinstance(licence, dict):
+        return None
+    return LICENSES.get(int(licence.get("id") or 0))
+
+
+def _poster(video, instance):
+    thumbs = video.get("thumbnails") or []
+    if thumbs and isinstance(thumbs[0], dict):
+        url = thumbs[0].get("fileUrl")
+        if _safe_url(url, instance):
+            return url
+    path = str(video.get("thumbnailPath") or "")
+    if path.startswith("/") and not path.startswith("//"):
+        return instance + path
+    return ""
+
+
+def run(root=".", limit=5, dry_run=False, instances=None):
+    if core.requests is None:
+        core.log("[peertube] requests package unavailable; skipped.")
+        return 2
+    limit = max(1, min(10, int(limit)))
+    hosts = [_instance(x) for x in (instances or DEFAULT_INSTANCES)]
+    hosts = list(dict.fromkeys(x for x in hosts if x))
+    if not hosts:
+        core.log("[peertube] no approved instances configured; no changes.")
+        return 0
+    feed, existing_ids, existing_titles = core.load_feed(root)
+    existing_urls = {str(x.get("videoUrl") or "").strip() for x in feed if isinstance(x, dict)}
+    additions, checked = [], 0
+    for instance in hosts:
+        params = urllib.parse.urlencode({
+            "count": str(min(MAX_RESULTS, limit * 5)), "start": "0",
+            "sort": "-publishedAt", "nsfw": "false", "isLive": "false",
+            "hasWebVideoFiles": "true", "include": "8",
+        })
+        payload = _json(instance + "/api/v1/videos?" + params, instance)
+        videos = (payload or {}).get("data") or []
+        if not isinstance(videos, list):
+            continue
+        core.log("[peertube] " + instance + " returned " + str(len(videos)) + " records.")
+        for video in videos:
+            if checked >= limit or len(additions) >= MAX_ADDS:
+                break
+            if not isinstance(video, dict):
+                continue
+            checked += 1
+            title = core._clean_untrusted(video.get("name") or "", 180).strip()
+            year = _year(video)
+            try:
+                duration = int(video.get("duration") or 0)
+            except (TypeError, ValueError):
+                duration = 0
+            if (not title or year < MIN_YEAR or year > datetime.now(timezone.utc).year or
+                    duration < MIN_RUNTIME or video.get("isLive") is True or
+                    video.get("blacklisted") is True or
+                    core.norm_title(title) in existing_titles or
+                    any(w in core._fold_title(title) for w in core.BLOCKED_TITLES)):
+                continue
+            lic = _license(video)
+            media = _video_url(video, instance)
+            if not lic or not media:
+                continue
+            if media["url"] in existing_urls or not _head(media["url"], instance):
+                continue
+            poster = _poster(video, instance)
+            entry = {
+                "addedBy": "ChatGPT", "addedDate": core.today_dhaka(),
+                "country": "আন্তর্জাতিক", "description": "PeerTube-এ প্রকাশিত পূর্ণদৈর্ঘ্য ভিডিও; ঘোষিত পুনর্ব্যবহার লাইসেন্স: " + lic[1],
+                "genre": "", "industry": "বিশ্ব সিনেমা", "kind": "movie",
+                "language": str((video.get("language") or {}).get("label") or "অজানা")[:40],
+                "name": title, "poster": poster, "providerName": "PeerTube (" + urllib.parse.urlparse(instance).hostname + ")",
+                "sourceType": "creative_commons", "sourceLicense": lic[0], "licenseUrl": lic[1],
+                "width": media["width"], "height": media["height"],
+                "resolution": str(media["height"]) + "p", "videoUrl": media["url"], "year": year,
+            }
+            additions.append(entry)
+            existing_titles.add(core.norm_title(title))
+            existing_urls.add(media["url"])
+            core.log("[peertube] verified candidate: " + title + " (" + str(year) + ")")
+        if len(additions) >= MAX_ADDS or checked >= limit:
+            break
+    if not additions:
+        core.log("[peertube] no fully verified new 2010+ feature films; feed unchanged.")
+        return 0
+    if dry_run:
+        core.log("[peertube] DRY RUN — " + str(len(additions)) + " candidate(s); feed not written.")
+        return 0
+    feed.extend(additions)
+    core._write_feed(root, feed, style="pretty")
+    core.log("[peertube] added " + str(len(additions)) + " verified movie(s).")
+    return 0
+
+
+def main():
+    parser = argparse.ArgumentParser(description="PeerTube CC movie discovery")
+    parser.add_argument("--root", default=".")
+    parser.add_argument("--limit", type=int, default=5)
+    parser.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args()
+    configured = os.environ.get("MOVIEGHAR_PEERTUBE_INSTANCES", "")
+    instances = [x.strip() for x in configured.split(",") if x.strip()] if configured else list(DEFAULT_INSTANCES)
+    core._RUN_CONTEXT.update({"mode": "peertube-cc-hunt", "root": args.root, "dry_run": args.dry_run})
+    try:
+        return run(args.root, args.limit, args.dry_run, instances)
+    except core.FeedGuardError as exc:
+        core.log("[peertube] guarded write refused: " + str(exc))
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
