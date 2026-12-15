@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v329'; /* ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v330'; /* ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -1123,8 +1123,11 @@ async function resolveIaCandidates(iaId) {
   }
   if (iaCandCtl.get(iaId) === ctl) iaCandCtl.delete(iaId);
   if (!meta) { const fb = seedFallback(iaId); return fb || []; }
-  const files = (meta.files || []).filter(f => {
-    if (!f.name || !/\.mp4$/i.test(f.name)) return false;
+  let files = (meta.files || []).filter(f => {
+    // v330 ADULT_PLAY_FIX_V330: IA originals can be .mpeg4 (Ziegfeld
+    // Follies) — excluding them left only the 360p derivative as a
+    // candidate, so the 720p original never played.
+    if (!f.name || !/\.(mp4|mpeg4)$/i.test(f.name)) return false;
     if (/_djvu|_text|_jp2|_scandata|_files\.xml/i.test(f.name)) return false;
     // v53: IA also uses 'MPEG4' (no hyphen) and '512Kb MPEG4' — the old
     // /MPEG-4/ test dropped those files entirely, leaving zero candidates
@@ -1140,6 +1143,9 @@ async function resolveIaCandidates(iaId) {
     if (res && +res < 720) return false;
     return true;
   });
+  // v330: a trailer/teaser/sample must never be the candidate when a
+  // full file exists in the same IA item (Josefel item carries both).
+  if (files.some(f => !/trailer|teaser|sample/i.test(f.name))) files = files.filter(f => !/trailer|teaser|sample/i.test(f.name));
   if (!files.length) { const fb = seedFallback(iaId); return fb || []; } // v74: metadata arrived but lists no playable file — same fallback
   // v53: highest quality FIRST (was: 512kb/smallest first, so the player
   // defaulted to the worst rendition). Same-item renditions scale with size.
@@ -1157,6 +1163,11 @@ async function resolveIaCandidates(iaId) {
     const aRes = +(a.name.match(/(\d{3,4})p/i) || [])[1] || 0, bRes = +(b.name.match(/(\d{3,4})p/i) || [])[1] || 0;
     if (aRes !== bRes) return bRes - aRes;
     if ((b.size || 0) !== (a.size || 0)) return (b.size || 0) - (a.size || 0);
+    // v330: IA's .ia.mp4 derivative is faststart (moov first) while the
+    // same-size original often has moov at the END — on a phone the
+    // original sits on Loading… while the derivative starts at once.
+    const aIa = /\.ia\.mp4$/i.test(a.name) ? 0 : 1, bIa = /\.ia\.mp4$/i.test(b.name) ? 0 : 1;
+    if (aIa !== bIa) return aIa - bIa;
     const aH = /h\.?264/i.test(a.format || '') ? 0 : 1, bH = /h\.?264/i.test(b.format || '') ? 0 : 1;
     return aH - bH;
   });
@@ -1172,16 +1183,40 @@ async function resolveIaCandidates(iaId) {
   iaCandInflightAt.set(iaId, Date.now());
   try { return await p; } finally { if (iaCandInflight.get(iaId) === p) { iaCandInflight.delete(iaId); iaCandInflightAt.delete(iaId); } }
 }
+/* v330 ADULT_PLAY_FIX_V330: merge the feed's exact verified file with
+   same-stem IA variants already in cache. Variants under 40% of the
+   exact file's size are sub-720p derivatives (Josefel .ia.mp4 is 480p,
+   Ziegfeld h.264 is 360p) and are never offered — 720p floor holds. */
+function mergeExactCandidate(exactUrl, cached) {
+  const stem = u => { try { return decodeURIComponent(String(u).split('/').pop() || '').replace(/\.ia\.mp4$/i, '').replace(/\.(mp4|mpeg4)$/i, ''); } catch (e) { return ''; } };
+  const exactStem = stem(exactUrl);
+  const exactHit = (cached || []).find(c => c.url === exactUrl);
+  const out = [{ label: exactHit ? exactHit.label : 'Original', url: exactUrl, size: exactHit ? exactHit.size || 0 : 0 }];
+  if (!exactHit || !exactHit.size) return out;
+  for (const c of cached || []) {
+    if (c.url === exactUrl || stem(c.url) !== exactStem) continue;
+    if ((c.size || 0) < exactHit.size * 0.4) continue;
+    out.push(c);
+  }
+  return out;
+}
 async function resolveCandidates(item) {
   if (item.localBlobUrl) return [{ label: 'Local · ' + fmtMB(item.localSize || 0), url: item.localBlobUrl, size: item.localSize || 0 }];
   if (item.youtubeId) return [];
-  if (item.iaId) {
-    const c = await resolveIaCandidates(item.iaId);
-    if (c.length) return c;
-    if (item.videoUrl && isAllowedVideoUrl(item.videoUrl)) return [{ label: 'Original', url: item.videoUrl, size: 0 }];
-    return [];
+  // v330: the feed's videoUrl is the exact file verified at add time —
+  // play THAT first, immediately. The old path ignored it whenever an
+  // iaId existed and waited on IA metadata, then sorted candidates
+  // largest-first: Josefel played the Portuguese file instead of the
+  // English one, Ziegfeld only had its 360p derivative, and every 18+
+  // tap sat on Loading… through the metadata fetch (autoplay gesture
+  // expired). Cached same-stem variants ride along as stall fallback;
+  // metadata warms in the background for the next open.
+  if (item.videoUrl && (item.custom || isAllowedVideoUrl(item.videoUrl))) {
+    const iaId = item.iaId || iaIdFromUrl(item.videoUrl);
+    if (iaId && !iaCandCache.has(iaId)) prewarmIaCandidates([iaId]);
+    return mergeExactCandidate(item.videoUrl, iaId ? iaCandCache.get(iaId) : null);
   }
-  if (item.videoUrl && (item.custom || isAllowedVideoUrl(item.videoUrl))) return [{ label: 'Original', url: item.videoUrl, size: 0 }];
+  if (item.iaId) return resolveIaCandidates(item.iaId);
   return [];
 }
 
