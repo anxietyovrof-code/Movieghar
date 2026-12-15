@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v331'; /* PEERTUBE_CC_SOURCES_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v330'; /* ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -313,7 +313,7 @@ const IDB = {
 };
 
 /* ---------------- URL allowlist & validation ---------------- */
-const VIDEO_HOSTS = ['archive.org', 'media.w3.org', 'vjs.zencdn.net', 'interactive-examples.mdn.mozilla.net', 'download.blender.org', 'upload.wikimedia.org', 'images-assets.nasa.gov', 'streaming.madanichannel.tv' /* v288 legal free sources beyond YouTube/Archive: Wikimedia Commons CC + NASA public domain */, 'ekusheyserver.com', 'live.alarabiya.net', 'cdn.eso.org', 'www.eso.org', 'www.esa.int', 'www.loc.gov', 'tile.loc.gov', 'catalog.archives.gov', 'peer.tube', 'framatube.org' /* ChatGPT PeerTube CC source */];
+const VIDEO_HOSTS = ['archive.org', 'media.w3.org', 'vjs.zencdn.net', 'interactive-examples.mdn.mozilla.net', 'download.blender.org', 'upload.wikimedia.org', 'images-assets.nasa.gov', 'streaming.madanichannel.tv' /* v288 legal free sources beyond YouTube/Archive: Wikimedia Commons CC + NASA public domain */, 'ekusheyserver.com', 'live.alarabiya.net', 'cdn.eso.org', 'www.eso.org', 'www.esa.int', 'www.loc.gov', 'tile.loc.gov', 'catalog.archives.gov'];
 function isAllowedVideoUrl(u) {
   try {
     const url = new URL(u, location.href);
