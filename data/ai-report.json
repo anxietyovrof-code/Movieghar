@@ -1,13 +1,13 @@
 {
  "addedLast7Days": {
   "movie": 1119,
-  "natok": 1875,
-  "series": 361
+  "natok": 1876,
+  "series": 362
  },
- "addedLast7DaysTotal": 3355,
+ "addedLast7DaysTotal": 3357,
  "bugScan": {
-  "checkedAt": "2026-12-15T08:15:05.349235+00:00",
-  "entries": 4302,
+  "checkedAt": "2026-12-15T08:36:06.585290+00:00",
+  "entries": 4304,
   "counts": {
    "missing poster": 0,
    "missing year": 68,
@@ -22,7 +22,7 @@
    "swVersion": "v330",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 38,
+   "singleEpisodeSeries": 37,
    "singleEpisodeSample": [
     "Takar Kache Bikri (টাকার কাছে বিক্রি)",
     "Nokkhotrer Jalana (নক্ষত্রের জানালা)",
@@ -37,10 +37,10 @@
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 436,
-    "episodes": 20888,
-    "singleEpisodeSeries": 38,
-    "gappedSeries": 78,
+    "series": 437,
+    "episodes": 21064,
+    "singleEpisodeSeries": 37,
+    "gappedSeries": 80,
     "reminderQueue": [
      {
       "name": "Aap Ki Izzat - Eng Sub 17 July 2026 Urwa Hocane Ahsan Khan Saif Ali Khan HUM TV",
@@ -493,7 +493,7 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 20888,
+   "totalEpisodes": 21064,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -510,11 +510,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v330",
     "statusAgeHours": 0.0,
-    "statusTitles": 4302,
+    "statusTitles": 4304,
     "appVersion": "v330",
     "manifestVersion": "v330",
     "sitemapLastmod": "2026-12-15",
-    "backupAgeHours": 1.8,
+    "backupAgeHours": 2.1,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-15",
     "daysSinceNewest": 0,
@@ -528,8 +528,8 @@
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
-   "38 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 38 single-episode + 78 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "37 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 37 single-episode + 80 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
@@ -548,11 +548,11 @@
  },
  "byKind": {
   "movie": 1910,
-  "natok": 1956,
-  "series": 436
+  "natok": 1957,
+  "series": 437
  },
  "complaints": {
-  "checkedAt": "2026-12-15T08:14:57.205681+00:00",
+  "checkedAt": "2026-12-15T08:36:00.720998+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -628,22 +628,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 1.8,
+   "ageHours": 2.1,
    "entries": 4269,
    "present": true
   },
   "checkedDate": "2026-12-15",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4302,
+  "feedEntries": 4304,
   "hosts": [
    {
-    "feedEntries": 4300,
+    "feedEntries": 4305,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4300,
+    "feedEntries": 4305,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -758,13 +758,28 @@
   },
   {
    "addedDate": "2026-12-15",
-   "kind": "movie",
-   "name": "White Lie"
+   "kind": "natok",
+   "name": "তোমায় দিলাম ছুটি"
   },
   {
    "addedDate": "2026-12-15",
    "kind": "natok",
-   "name": "Urchi Tomar Preme"
+   "name": "কে তুমি Ke Tumi"
+  },
+  {
+   "addedDate": "2026-12-15",
+   "kind": "natok",
+   "name": "কে আপন ২"
+  },
+  {
+   "addedDate": "2026-12-15",
+   "kind": "series",
+   "name": "Yeh Dil"
+  },
+  {
+   "addedDate": "2026-12-15",
+   "kind": "movie",
+   "name": "White Lie"
   },
   {
    "addedDate": "2026-12-15",
@@ -820,21 +835,6 @@
    "addedDate": "2026-12-15",
    "kind": "natok",
    "name": "SAMOSA vs SALAD"
-  },
-  {
-   "addedDate": "2026-12-15",
-   "kind": "movie",
-   "name": "Run Baby Run"
-  },
-  {
-   "addedDate": "2026-12-15",
-   "kind": "natok",
-   "name": "Ranga Bhubon (রাঙা ভুবন)"
-  },
-  {
-   "addedDate": "2026-12-15",
-   "kind": "movie",
-   "name": "Raajakumara"
   }
  ],
  "selfDiagnosis": {
@@ -847,6 +847,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4302,
+ "totalTitles": 4304,
  "windowDays": 7
 }
