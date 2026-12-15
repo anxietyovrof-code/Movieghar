@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-15T11:03:13.104960+06:00",
+ "checkedAt": "2026-12-15T12:03:20.250364+06:00",
  "liveChannels": 100,
  "recentFixes": [
   "NBC News NOW লাইভ আইডি রিফ্রেশ (v326)",
@@ -7,10 +7,10 @@
   "Live TV-তে শুধু Live TV চ্যানেল (v324)"
  ],
  "titles": {
-  "movies": 1879,
-  "natoks": 1942,
-  "series": 431,
-  "total": 4252
+  "movies": 1891,
+  "natoks": 1946,
+  "series": 432,
+  "total": 4269
  },
  "version": "v326"
 }
