@@ -1,28 +1,28 @@
 {
  "addedLast7Days": {
-  "movie": 1122,
-  "natok": 1888,
+  "movie": 1136,
+  "natok": 1891,
   "series": 365
  },
- "addedLast7DaysTotal": 3375,
+ "addedLast7DaysTotal": 3392,
  "bugScan": {
-  "checkedAt": "2026-12-15T12:28:27.309669+00:00",
-  "entries": 4322,
+  "checkedAt": "2026-12-15T13:42:19.430525+00:00",
+  "entries": 4339,
   "counts": {
    "missing poster": 0,
    "missing year": 68,
    "missing genre": 74,
-   "missing cast": 596,
+   "missing cast": 597,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
    "series no episodes": 0,
    "statusAgeHours": 0.0,
    "swPrefix": "movieghar",
-   "swVersion": "v330",
+   "swVersion": "v337",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 38,
+   "singleEpisodeSeries": 19,
    "singleEpisodeSample": [
     "Takar Kache Bikri (টাকার কাছে বিক্রি)",
     "Nokkhotrer Jalana (নক্ষত্রের জানালা)",
@@ -38,66 +38,10 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 440,
-    "episodes": 21112,
-    "singleEpisodeSeries": 38,
-    "gappedSeries": 79,
+    "episodes": 21832,
+    "singleEpisodeSeries": 15,
+    "gappedSeries": 75,
     "reminderQueue": [
-     {
-      "name": "Aap Ki Izzat - Eng Sub 17 July 2026 Urwa Hocane Ahsan Khan Saif Ali Khan HUM TV",
-      "providerName": "HUM TV (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-14",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "Aik Aur Pakeezah - Eng Sub - Digitally Presented by Happilac Paints - 14th January 2026",
-      "providerName": "HAR PAL GEO (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-13",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "Anime Times Friends circle - - Sejal Gupta MP anime club",
-      "providerName": "Anime Times India (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-14",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "Beti Ka Ghar Konsa Eng Sub Humayoun Ashraf - Momal Sheikh - Ali Abbas",
-      "providerName": "HAR PAL GEO (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-13",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
      {
       "name": "Betrothed to my Sisters Ex Anime Times",
       "providerName": "Anime Times India (Official)",
@@ -113,48 +57,6 @@
       ]
      },
      {
-      "name": "Bombay Tailors - Eng Sub - 13th July 2026 - Anika Zulfikar Ali Ansari HUM TV",
-      "providerName": "HUM TV (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-14",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "Case 45",
-      "providerName": "Binge (Official)",
-      "episodes": 1,
-      "maxEpisode": 0,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-12",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "Case No9 - Eng Sub - Presented by Happilac Paints Nestle Bunyad - 24th Sep 2025",
-      "providerName": "HAR PAL GEO (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-14",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
       "name": "Cells at Work Anime Times",
       "providerName": "Anime Times India (Official)",
       "episodes": 1,
@@ -162,20 +64,6 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-15",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "DARK MOON THE BLOOD ALTAR SUBDUB",
-      "providerName": "Crunchyroll (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-14",
       "reasons": [
        "single-episode",
        "recently active (running?)",
@@ -211,146 +99,6 @@
       ]
      },
      {
-      "name": "Faad",
-      "providerName": "Binge (Official)",
-      "episodes": 1,
-      "maxEpisode": 0,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-12",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "Gachiakuta Full SUBDUB",
-      "providerName": "Crunchyroll (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-14",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "Grift",
-      "providerName": "Geo Kahani (Official)",
-      "episodes": 57,
-      "maxEpisode": 108,
-      "missingCount": 51,
-      "missingSample": [
-       41,
-       43,
-       44,
-       49,
-       50,
-       56,
-       60,
-       62,
-       63,
-       64,
-       65,
-       66
-      ],
-      "lastAdded": "2026-12-15",
-      "reasons": [
-       "51 missing episode(s)",
-       "totalEpisodes>present",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "Gulbahar - Eng Sub - 16 Sep 2026 Sanam Saeed Emmad Irfani Komal Meer - HUM TV",
-      "providerName": "HUM TV (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-14",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "Humrahi Eng Sub Presented by Happilac Paints Nisa Hair Removal Cream",
-      "providerName": "HAR PAL GEO (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-14",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "Jama Taqseem CC - 10 September 2025 Mawra Hocane Talha Chahour - HUM TV",
-      "providerName": "HUM TV (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-13",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "Kaisa Yeh Ishq Eng Sub Zoha Tauqeer - Hashaam Khan",
-      "providerName": "HAR PAL GEO (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-15",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "Khafa Eng Sub Mikaal Zulfiqar - Hira Mani - Saif Ali Khan",
-      "providerName": "HAR PAL GEO (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-14",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "Khushi - Eng Sub - 13th Sep 2026 Sumaiyya Bukhsh Mariam Ejaz Arslan Khan - HUM TV",
-      "providerName": "HUM TV (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-15",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
       "name": "Morichika",
       "providerName": "Chorki (Official)",
       "episodes": 1,
@@ -358,20 +106,6 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-15",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "Neeli Kothi - - CC 08 December 2025 - Anmol Baloch Talha Chahour - HUM TV",
-      "providerName": "HUM TV (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-14",
       "reasons": [
        "single-episode",
        "recently active (running?)",
@@ -421,20 +155,6 @@
       ]
      },
      {
-      "name": "Twin Returns (Adol Bodol)",
-      "providerName": "Binge (Official)",
-      "episodes": 1,
-      "maxEpisode": 0,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-12",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
       "name": "WITCH WATCH Anime Times",
       "providerName": "Anime Times India (Official)",
       "episodes": 1,
@@ -444,6 +164,247 @@
       "lastAdded": "2026-12-13",
       "reasons": [
        "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "ZOMBIE LAND SAGA REVENGE Anime Times",
+      "providerName": "Anime Times India (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-13",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Alya Sometimes Hides Her Feelings in Russian Full English Dub",
+      "providerName": "Crunchyroll (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-15",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
+     },
+     {
+      "name": "Driver",
+      "providerName": "Bioscope+ (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-13",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
+     },
+     {
+      "name": "My Dress-Up Darling (Hindi Dubbed)",
+      "providerName": "Crunchyroll India (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-12",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
+     },
+     {
+      "name": "No Longer Allowed in Another World (Hindi Dubbed)",
+      "providerName": "Crunchyroll India (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-12",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
+     },
+     {
+      "name": "Wistoria: Wand and Sword (Hindi Dubbed)",
+      "providerName": "Crunchyroll India (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-12",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
+     },
+     {
+      "name": "Arafta — Season 1 (আরাফতা)",
+      "providerName": "Arafta - Bengali (Official)",
+      "episodes": 6,
+      "maxEpisode": 42,
+      "missingCount": 36,
+      "missingSample": [
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17
+      ],
+      "lastAdded": "2026-12-15",
+      "reasons": [
+       "36 missing episode(s)",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Ghulam Rasool Cartoon Series",
+      "providerName": "Kids Land (Official)",
+      "episodes": 21,
+      "maxEpisode": 206,
+      "missingCount": 205,
+      "missingSample": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ],
+      "lastAdded": "2026-12-13",
+      "reasons": [
+       "205 missing episode(s)",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Grift",
+      "providerName": "Geo Kahani (Official)",
+      "episodes": 57,
+      "maxEpisode": 108,
+      "missingCount": 51,
+      "missingSample": [
+       41,
+       43,
+       44,
+       49,
+       50,
+       56,
+       60,
+       62,
+       63,
+       64,
+       65,
+       66
+      ],
+      "lastAdded": "2026-12-15",
+      "reasons": [
+       "51 missing episode(s)",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Lagan Lagi (লগন লাগি)",
+      "providerName": "ARY Digital (Official)",
+      "episodes": 39,
+      "maxEpisode": 85,
+      "missingCount": 46,
+      "missingSample": [
+       39,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50
+      ],
+      "lastAdded": "2026-12-14",
+      "reasons": [
+       "46 missing episode(s)",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Maan Obhiman (মান অভিমান)",
+      "providerName": "Deepto TV (Official)",
+      "episodes": 1105,
+      "maxEpisode": 1150,
+      "missingCount": 45,
+      "missingSample": [
+       103,
+       223,
+       308,
+       309,
+       310,
+       311,
+       312,
+       313,
+       314,
+       315,
+       316,
+       317
+      ],
+      "lastAdded": "2026-12-07",
+      "reasons": [
+       "45 missing episode(s)",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Mohabbat",
+      "providerName": "HAR PAL GEO (Official)",
+      "episodes": 26,
+      "maxEpisode": 204,
+      "missingCount": 178,
+      "missingSample": [
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       35,
+       36
+      ],
+      "lastAdded": "2026-12-14",
+      "reasons": [
+       "178 missing episode(s)",
        "recently active (running?)",
        "new series"
       ]
@@ -471,29 +432,223 @@
       "lastAdded": "2026-12-14",
       "reasons": [
        "168 missing episode(s)",
-       "totalEpisodes>present",
        "recently active (running?)",
        "new series"
       ]
      },
      {
-      "name": "ZOMBIE LAND SAGA REVENGE Anime Times",
-      "providerName": "Anime Times India (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-13",
+      "name": "ভালোবাসার অলিগলি (Valobashar Oligoli)",
+      "providerName": "NTV Natok (Official)",
+      "episodes": 22,
+      "maxEpisode": 44,
+      "missingCount": 19,
+      "missingSample": [
+       2,
+       4,
+       6,
+       8,
+       10,
+       12,
+       14,
+       16,
+       18,
+       20,
+       22,
+       24
+      ],
+      "lastAdded": "2026-12-15",
       "reasons": [
-       "single-episode",
+       "19 missing episode(s)",
        "recently active (running?)",
        "new series"
+      ]
+     },
+     {
+      "name": "Pyar Ka Fasana",
+      "providerName": "Urdu 1 Official (Official)",
+      "episodes": 74,
+      "maxEpisode": 85,
+      "missingCount": 11,
+      "missingSample": [
+       4,
+       31,
+       57,
+       68,
+       73,
+       74,
+       75,
+       80,
+       82,
+       83,
+       84
+      ],
+      "lastAdded": "2026-12-15",
+      "reasons": [
+       "11 missing episode(s)",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Aamader Thakurmar Jhuli",
+      "providerName": "Sony AATH (Official)",
+      "episodes": 16,
+      "maxEpisode": 191,
+      "missingCount": 179,
+      "missingSample": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ],
+      "lastAdded": "2026-12-13",
+      "reasons": [
+       "179 missing episode(s)",
+       "recently active (running?)"
+      ]
+     },
+     {
+      "name": "Agun Poka (আগুন পোকা)",
+      "providerName": "SATV Natok (Official)",
+      "episodes": 33,
+      "maxEpisode": 71,
+      "missingCount": 38,
+      "missingSample": [
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14
+      ],
+      "lastAdded": "2026-12-07",
+      "reasons": [
+       "38 missing episode(s)",
+       "recently active (running?)"
+      ]
+     },
+     {
+      "name": "Bachelor Point — Season 2",
+      "providerName": "Dhruba TV (Official)",
+      "episodes": 19,
+      "maxEpisode": 71,
+      "missingCount": 44,
+      "missingSample": [
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22
+      ],
+      "lastAdded": "2026-12-07",
+      "reasons": [
+       "44 missing episode(s)",
+       "recently active (running?)"
+      ]
+     },
+     {
+      "name": "Bantul The Great",
+      "providerName": "Zee Bangla (Official)",
+      "episodes": 20,
+      "maxEpisode": 540,
+      "missingCount": 520,
+      "missingSample": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ],
+      "lastAdded": "2026-12-15",
+      "reasons": [
+       "520 missing episode(s)",
+       "recently active (running?)"
+      ]
+     },
+     {
+      "name": "Bishesh Drashtabba (বিশেষ দ্রষ্টব্য)",
+      "providerName": "SATV Natok (Official)",
+      "episodes": 23,
+      "maxEpisode": 48,
+      "missingCount": 25,
+      "missingSample": [
+       1,
+       2,
+       3,
+       5,
+       6,
+       7,
+       11,
+       12,
+       14,
+       20,
+       21,
+       22
+      ],
+      "lastAdded": "2026-12-07",
+      "reasons": [
+       "25 missing episode(s)",
+       "recently active (running?)"
+      ]
+     },
+     {
+      "name": "Bokulpur S2 (বকুলপুর সিজন ২)",
+      "providerName": "Deepto TV (Official)",
+      "episodes": 788,
+      "maxEpisode": 841,
+      "missingCount": 53,
+      "missingSample": [
+       708,
+       789,
+       790,
+       791,
+       792,
+       793,
+       794,
+       795,
+       796,
+       797,
+       798,
+       799
+      ],
+      "lastAdded": "2026-12-13",
+      "reasons": [
+       "53 missing episode(s)",
+       "recently active (running?)"
       ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 21112,
+   "totalEpisodes": 21832,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -508,13 +663,13 @@
     "proposals": [],
     "autoFixable": [],
     "swPrefix": "movieghar",
-    "swVersion": "v330",
+    "swVersion": "v337",
     "statusAgeHours": 0.0,
-    "statusTitles": 4322,
-    "appVersion": "v330",
-    "manifestVersion": "v330",
+    "statusTitles": 4339,
+    "appVersion": "v337",
+    "manifestVersion": "v337",
     "sitemapLastmod": "2026-12-15",
-    "backupAgeHours": 2.0,
+    "backupAgeHours": 3.3,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-15",
     "daysSinceNewest": 0,
@@ -528,18 +683,19 @@
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
-   "38 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 38 single-episode + 79 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "19 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 15 single-episode + 75 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
    "rule": "অনবরত বাগ ফিক্স: প্রতি ঘণ্টায় স্ক্যান→নিরাপদ ফিক্স→আবার স্ক্যান, বলতে হবে না; কোড/প্লেয়ার বাগ জোরে রিপোর্টে থাকবে যতক্ষণ না ঠিক হয় (v286)",
    "rounds": 2,
    "fixed": [
+    "totalEpisodes->74: Pyar Ka Fasana",
     "az-maintain: status/sitemap/version refreshed",
     "az-maintain: status/sitemap/version refreshed"
    ],
-   "fixedCount": 2,
+   "fixedCount": 3,
    "remainingBugs": [
     "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club"
    ],
@@ -547,12 +703,12 @@
   }
  },
  "byKind": {
-  "movie": 1913,
-  "natok": 1969,
+  "movie": 1927,
+  "natok": 1972,
   "series": 440
  },
  "complaints": {
-  "checkedAt": "2026-12-15T12:28:18.962091+00:00",
+  "checkedAt": "2026-12-15T13:42:09.741987+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -628,22 +784,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 2.0,
+   "ageHours": 3.3,
    "entries": 4317,
    "present": true
   },
   "checkedDate": "2026-12-15",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4322,
+  "feedEntries": 4339,
   "hosts": [
    {
-    "feedEntries": 4323,
+    "feedEntries": 4336,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4323,
+    "feedEntries": 4336,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -666,7 +822,7 @@
   "site": "Movieghar",
   "status": "ok",
   "swPrefix": "movieghar",
-  "swVersion": 330,
+  "swVersion": 337,
   "verdict": "ok"
  },
  "lastRestore": {
@@ -732,9 +888,9 @@
   }
  ],
  "mergeProposalsDate": "2026-12-15",
- "moviesTotal": 1913,
- "moviesWithCast": 1317,
- "moviesWithGenre": 1840,
+ "moviesTotal": 1927,
+ "moviesWithCast": 1330,
+ "moviesWithGenre": 1854,
  "newestTitles": [
   {
    "addedDate": "2026-12-15",
@@ -847,6 +1003,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4322,
+ "totalTitles": 4339,
  "windowDays": 7
 }
