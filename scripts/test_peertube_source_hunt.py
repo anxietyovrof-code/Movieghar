@@ -35,6 +35,17 @@ class PeerTubeValidationTests(unittest.TestCase):
         ):
             self.assertIsNone(hunt._source_file(source,"https://peer.tube"))
 
+    def test_public_file_list_selects_best_downloadable_resolution(self):
+        files = [
+            {"width":1280,"height":720,"size":500,"fileDownloadUrl":"https://peer.tube/720.mp4","hasVideo":True},
+            {"width":1920,"height":1080,"size":1000,"fileDownloadUrl":"https://peer.tube/1080.mp4","hasVideo":True},
+            {"width":1920,"height":1080,"size":1200,"fileDownloadUrl":"https://peer.tube/audio.mp4","hasVideo":False},
+            {"width":3840,"height":2160,"size":2000,"fileDownloadUrl":"https://evil.example/bad.mp4","hasVideo":True},
+        ]
+        selected = hunt._best_public_file(files, "https://peer.tube")
+        self.assertEqual(selected["url"], "https://peer.tube/1080.mp4")
+        self.assertEqual(selected["height"], 1080)
+
     def test_year_and_runtime_gates(self):
         self.assertEqual(hunt._year({"originallyPublishedAt":"2021-01-01T00:00:00Z"}),2021)
         self.assertEqual(hunt._year({"publishedAt":"2018-01-01T00:00:00Z"}),0)
@@ -45,15 +56,14 @@ class PeerTubeValidationTests(unittest.TestCase):
         from unittest.mock import patch
         video = {"uuid":"id-1","name":"Sample feature film","originallyPublishedAt":"2021-01-01",
                  "duration":5400,"isLive":False,"downloadEnabled":True}
-        detail = {"downloadEnabled":True,"licence":{"label":"Attribution"}}
-        source = {"width":1920,"height":1080,"size":1000,
-                  "fileDownloadUrl":"https://peer.tube/download/id-1"}
+        detail = {"downloadEnabled":True,"licence":{"label":"Attribution"},
+                  "files":[{"width":1920,"height":1080,"size":1000,
+                            "fileDownloadUrl":"https://peer.tube/download/id-1","hasVideo":True}]}
         calls=[]
         def fake_json(url, instance):
             calls.append(url)
             if "/api/v1/search/videos?" in url: return {"data":[video]}
             if url.endswith("/api/v1/videos/id-1"): return detail
-            if url.endswith("/api/v1/videos/id-1/source"): return source
             return None
         with patch.object(hunt.core,"requests",object()), \
              patch.object(hunt.core,"load_feed",return_value=([],set(),set())), \
@@ -69,13 +79,12 @@ class PeerTubeValidationTests(unittest.TestCase):
     def test_failed_direct_media_validation_never_writes(self):
         from unittest.mock import patch
         video = {"uuid":"id-2","name":"Feature film","originallyPublishedAt":"2021-01-01","duration":5400}
-        detail = {"downloadEnabled":True,"licence":{"label":"Attribution"}}
-        source = {"width":640,"height":360,"size":1000,
-                  "fileDownloadUrl":"https://peer.tube/download/id-2"}
+        detail = {"downloadEnabled":True,"licence":{"label":"Attribution"},
+                  "files":[{"width":640,"height":360,"size":1000,
+                            "fileDownloadUrl":"https://peer.tube/download/id-2","hasVideo":True}]}
         def fake_json(url, instance):
             if "/api/v1/search/videos?" in url: return {"data":[video]}
             if url.endswith("/api/v1/videos/id-2"): return detail
-            if url.endswith("/api/v1/videos/id-2/source"): return source
             return None
         with patch.object(hunt.core,"requests",object()), \
              patch.object(hunt.core,"load_feed",return_value=([],set(),set())), \
