@@ -13,7 +13,7 @@ import free_ai_hunt as core
 DEFAULT_INSTANCES = ("https://peer.tube", "https://framatube.org")
 ALLOWED_ROOTS = ("peer.tube", "framatube.org")
 MIN_YEAR = 2010
-MAX_ADDS = 3
+MAX_ADDS = 10
 MIN_RUNTIME = 70 * 60
 MAX_RESULTS = 25
 # PeerTube's built-in catalogue supplies a label, not a Creative Commons
@@ -225,7 +225,8 @@ def run(root=".", limit=5, dry_run=False, instances=None):
     if core.requests is None:
         core.log("[peertube] requests package unavailable; skipped.")
         return 2
-    limit = max(1, min(10, int(limit)))
+    target = max(1, min(10, int(limit)))
+    max_checks = target * MAX_RESULTS
     hosts = [_instance(x) for x in (instances or DEFAULT_INSTANCES)]
     hosts = list(dict.fromkeys(x for x in hosts if x))
     if not hosts:
@@ -237,15 +238,18 @@ def run(root=".", limit=5, dry_run=False, instances=None):
     for instance in hosts:
         videos = []
         for term in ("feature film", "full movie", "long-metrage"):
-            params = urllib.parse.urlencode({
-                "search": term, "count": str(min(MAX_RESULTS, limit * 5)),
-                "start": "0", "sort": "-publishedAt", "nsfw": "false",
-                "isLive": "false", "hasWebVideoFiles": "true",
-            })
-            payload = _json(instance + "/api/v1/search/videos?" + params, instance)
-            found = (payload or {}).get("data") or []
-            if isinstance(found, list):
-                videos.extend(found)
+            # Search both PeerTube delivery types. hasWebVideoFiles alone
+            # excludes HLS-only uploads, so it cannot discover watch-only titles.
+            for media_filter in ("hasWebVideoFiles", "hasHLSFiles"):
+                params = urllib.parse.urlencode({
+                    "search": term, "count": str(MAX_RESULTS),
+                    "start": "0", "sort": "-publishedAt", "nsfw": "false",
+                    media_filter: "true",
+                })
+                payload = _json(instance + "/api/v1/search/videos?" + params, instance)
+                found = (payload or {}).get("data") or []
+                if isinstance(found, list):
+                    videos.extend(found)
         core.log("[peertube] " + instance + " returned " + str(len(videos)) + " search records.")
         seen_video_ids = set()
         for video in videos:
@@ -309,7 +313,7 @@ def run(root=".", limit=5, dry_run=False, instances=None):
             existing_titles.add(core.norm_title(title))
             existing_urls.add(media["url"])
             core.log("[peertube] verified candidate: " + title + " (" + str(year) + ")")
-        if len(additions) >= MAX_ADDS or checked >= limit:
+        if len(additions) >= min(target, MAX_ADDS) or checked >= max_checks:
             break
     if not additions:
         core.log("[peertube] no fully verified new 2010+ feature films; feed unchanged.")
