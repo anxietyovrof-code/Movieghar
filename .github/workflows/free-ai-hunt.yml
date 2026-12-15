@@ -117,7 +117,7 @@ jobs:
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/peertube_source_hunt.py --limit 5
+        run: python3 scripts/peertube_source_hunt.py --limit 10
 
       - name: Run the free AI natok hunt
         id: natok
