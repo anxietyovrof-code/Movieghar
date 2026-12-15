@@ -436,6 +436,8 @@ function feedItemToTitle(m, i, providerId) {
     country: m.country || '', industry: m.industry || '',
     description: m.description || '', rating: typeof m.rating === 'number' ? m.rating : null,
     addedDate: m.addedDate || '', /* v130: hunt stamps this ("2026-12-07"); it was dropped here, so 'newest' sort + Trending saw undefined */
+    addedBy: m.addedBy || '', sourceType: m.sourceType || '',
+    sourceLicense: m.sourceLicense || m.license || '', licenseUrl: m.licenseUrl || '',
     videoUrl: m.videoUrl || '', poster: m.poster || null,
     youtubeId: m.youtubeId || '',
     episodes: (m.episodes || []).map(ep => ({ title: ep.title || '', youtubeId: ep.youtubeId || '', video: ep.video || '', videoUrl: ep.videoUrl || '', poster: ep.poster || (ep.youtubeId ? 'https://i.ytimg.com/vi/' + ep.youtubeId + '/maxresdefault.jpg' : ''), note: ep.note || '' })), /* v295: derivable maxres ep posters stripped from feed (413), rebuilt here */
