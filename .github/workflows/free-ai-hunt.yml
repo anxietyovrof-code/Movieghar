@@ -89,7 +89,7 @@ jobs:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           GH_TOKEN: ${{ github.token }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python3 scripts/free_ai_hunt.py
+        run: python3 scripts/free_ai_hunt.py --limit-per-channel 10
 
       - name: Run the free AI natok hunt
         id: natok
