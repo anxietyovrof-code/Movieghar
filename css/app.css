@@ -728,3 +728,10 @@ body.mg-datasaver .hero-media img{filter:none}
 .oa-bulk .btn{width:100%;min-height:48px}
 .admin-item .oa-thumb{width:64px;height:44px;object-fit:cover;border-radius:6px;flex:none;background:#000}
 @media (max-width:560px){.oa-form{grid-template-columns:1fr 1fr}.oa-preview img{width:80px;height:56px}}
+
+/* AI_IMPORT_V339: paste JSON/list from any other AI */
+.ai-import .oa-row{margin:.5rem 0}
+.ai-import .oa-row .btn{flex:1;min-height:48px}
+.ai-steps{margin:.4rem 0 .2rem;padding-left:1.2rem;line-height:1.6}
+.ai-import-row{cursor:pointer}
+.ai-import-check{width:24px;height:24px;flex:none}

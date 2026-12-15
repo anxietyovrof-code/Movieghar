@@ -7508,6 +7508,7 @@ ALL_LEGAL_SOURCES_V315 = True
 ALL_EPISODES_COMPLETE_V333 = True  # owner 2026-12-15 "অল এপিসোড এড করতে হবে": EVERY series complete — all free official episodes, fill middle gaps, running new ep next hourly run; priority queue ROTATES hourly through ALL incomplete series (no alphabetical starvation), clean-title channel search for junk-named entries, bundle-complete (Full Series/range) exempt, totalEpisodes vs covered max (guide ch. AK)
 SUBTITLE_BLACK_V335 = True  # owner 2026-12-15: subtitles in the black area below the video, above the bottom controls (guide ch. AL)
 SUBTITLE_HIGHER_V336 = True  # owner 2026-12-15 evening: a little higher still (guide ch. AL)
+AI_IMPORT_V339 = True  # owner 2026-12-15: paste JSON/list from ANY other AI in Admin and add (docs/AI_IMPORT_GUIDE.md); owner imports are his decision, Muse/free AI stay legal-only (guide ch. AN)
 OWNER_ADD_ANYTHING_V338 = True  # owner 2026-12-15: owner adds ANYTHING himself via Admin owner-add tool (any link he brings); Muse/free AI stay LEGAL-ONLY, never preload piracy, never delete/hide ownerAdded titles (guide ch. AM)
 SUBTITLE_BELOW_PICTURE_V337 = True  # owner 2026-12-15 evening: subtitle just below the video picture, not at the very bottom (portrait frame 56.25vw+192px centred, wide frame +160px, native mgSubLinePct); player freeze otherwise unchanged (guide ch. AL)
 ALL_HOURLY_EVERYTHING_V332 = True  # owner 2026-12-15: "শুধু এগুলো নয় অল মানে সব কিছু" — EVERY hourly run hunts ALL content types (dubbed + BD/Hindi/Kolkata-regional/Urdu/world movies, natok, telefilm, series, web series, cartoon/anime, Islamic, documentary, A-rated, open-license/downloadable) from ALL legal sources; channel movie/natok/series + episode-watch + Live TV replace/sports + replace-dead + complaints + bug-scan + rating/director/cast/genre/poster fills ride the same hourly job (guide ch. AJ)
@@ -7530,13 +7531,13 @@ LEGAL_FREE_SOURCES = ("upload.wikimedia.org", "images-assets.nasa.gov",
                       "catalog.archives.gov")  # ALL_LEGAL_SOURCES_V315
 FRESH_CODE_MARKERS = {
     "index.html": ("Install app", "google-site-verification", "hreflang", "rel=\"icon\"", "icons/icon.svg", "apple-touch-icon",
-                   "rel=\"canonical\" href=\"./\"", "og:title", 'lang="bn"', "supabaseAdminLogin", "OWNER_ADD_ANYTHING_V338", "tfPasteBtn", "oaBulkBtn"),
+                   "rel=\"canonical\" href=\"./\"", "og:title", 'lang="bn"', "supabaseAdminLogin", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "tfPasteBtn", "oaBulkBtn", "aiImportText", "aiImportBtn", "aiPromptBtn"),
     "js/app.js": ("Install app", "LIVE_CHANNELS", "SpeechRecognition",
                   "syncSectionVisibility", "উর্দু ডাবড",  # v277 dub purity
                   "renderDiscovery", "detailSimilar", "mgBulkBox",
                   "mgFeedback", "mgRate", "BOOST_LEVELS",
                   "boostSafeSource", "isPakistaniDrama", "cc_load_policy",
-                  "ytEnableSubtitles", "ytSubAutoFrame", "mgSubCurrentId", "mg-sub-safe", "mgSubLinePct", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "mgOwnerParseLink", "mgOwnerAutoFill", "ownerAdded",  # v335 subtitle in black below video any-language Bengali sub auto
+                  "ytEnableSubtitles", "ytSubAutoFrame", "mgSubCurrentId", "mg-sub-safe", "mgSubLinePct", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "mgAiParseImport", "mgAiNormalize", "MG_AI_IMPORT_PROMPT", "mgOwnerParseLink", "mgOwnerAutoFill", "ownerAdded",  # v335 subtitle in black below video any-language Bengali sub auto
                   "translationLanguage", "loadModule", "upload.wikimedia.org",  # v288 legal free sources
                   "imdb-rating-badge", "IMDb \u2605",
                   "ytFastStartQuality", "interleaveHome", "renderTrending",
@@ -7547,10 +7548,10 @@ FRESH_CODE_MARKERS = {
                   "mgEncExport", "mgTrendCountry",
                   "ROADMAP_MISSING_V313", "mg313Box", "mgSkipRecap", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "PROBLEM_FIX_V325", "ADULT_LEGAL_SOURCES_V328", "ADULT_NEW_FIRST_V329", "resolveDownloadRenditions", "isDownloadableItem",
                   "__mg2faGate", "mgRecentChannels", "mgEncSyncCopy", "SUPABASE_URL", "ALL_LEGAL_SOURCES_V315", "cdn.eso.org"),  # v296 A-to-Z; v289 poster IMDb badge
-    "css/app.css": ("LIVE_TV_ONLY_V324", "PERF_DEEP_V323", "PERF_NO_HANG_V322", "DOWNLOAD_QUALITY_V321", "dl-badge", "dl-main", "TRENDING_LAYOUT_V318", "mgTrendCountry", "mgShimmer", "mg-sub-safe", "::cue", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "56.25vw + 192px", "calc(100% - 160px)", "imdb-rating-badge", "mg-roadmap", "mg-kids", "mg-fav-star", "ROADMAP_MISSING_V313", "mg313-toast", "OWNER_ADD_ANYTHING_V338", "oa-preview"),  # v289
+    "css/app.css": ("LIVE_TV_ONLY_V324", "PERF_DEEP_V323", "PERF_NO_HANG_V322", "DOWNLOAD_QUALITY_V321", "dl-badge", "dl-main", "TRENDING_LAYOUT_V318", "mgTrendCountry", "mgShimmer", "mg-sub-safe", "::cue", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "56.25vw + 192px", "calc(100% - 160px)", "imdb-rating-badge", "mg-roadmap", "mg-kids", "mg-fav-star", "ROADMAP_MISSING_V313", "mg313-toast", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "oa-preview", "ai-import"),  # v289
     "player.html": ("og:title", "canonical", "মুভিঘর", "rel=\"icon\"", "icons/icon.svg"),
     "robots.txt": ("Sitemap:",),
-    "docs/FREE_AI_GUIDE.md": ("AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "PROBLEM_FIX_V325", "ADULT_LEGAL_SOURCES_V328", "ADULT_NEW_FIRST_V329", "ADULT_PLAY_FIX_V330", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332", "ALL_EPISODES_COMPLETE_V333", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338"),
+    "docs/FREE_AI_GUIDE.md": ("AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "PROBLEM_FIX_V325", "ADULT_LEGAL_SOURCES_V328", "ADULT_NEW_FIRST_V329", "ADULT_PLAY_FIX_V330", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332", "ALL_EPISODES_COMPLETE_V333", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339"),
     "scripts/free_ai_hunt.py": ("GOOD_MOVIE_MIN_RATING",
                                 "_good_movie_block",  # v284 good-movie gate
                                 "BUG_FIX_LOOP_MAX",
@@ -7559,7 +7560,7 @@ FRESH_CODE_MARKERS = {
                                 "RATING_FILL_MAX_FILLS",
                                 "RATING_BULK_V295",
                                 "cinemeta-live.strem.io", "AZ_MASTER_V296", "APP_ICON_V297", "APP_ICON_4K_V298", "SELF_CANONICAL_V299", "ROADMAP_V300_V310", "ROADMAP_REMAINING_V312", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "run_director_fill", "ai-control.json", "AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "ALL_LEGAL_SOURCES_V315",
-                                "FEED-SIZE", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332", "ALL_EPISODES_COMPLETE_V333", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324"),  # v296 A-to-Z master
+                                "FEED-SIZE", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332", "ALL_EPISODES_COMPLETE_V333", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324"),  # v296 A-to-Z master
 }
 
 def _age_hours(iso, now):

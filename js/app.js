@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v338'; /* OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v339'; /* AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -6339,6 +6339,239 @@ function mgOwnerEditItem(it) {
   $('#titleForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+/* AI_IMPORT_V339 (owner 2026-12-15: "আমি অন্য এআই কে যা এড করতে
+   বলবো সে তাই করবে এমন আপডেট করো"). The owner asks ANY other AI
+   for titles, copies its JSON/list answer, pastes it here, previews,
+   and adds. Format spec: docs/AI_IMPORT_GUIDE.md. Same rule as
+   OWNER_ADD_ANYTHING_V338: what the owner imports is his decision;
+   Muse/free AI never preload anything into this box and stay
+   legal-only themselves. Imported items: custom+ownerAdded. */
+const MG_AI_IMPORT_PROMPT = [
+  'আমার মুভিঘর সাইটের জন্য মুভি/সিরিজ/নাটকের লিস্ট দাও।',
+  'শুধু নিচের JSON ফরম্যাটে উত্তর দাও, অন্য কোনো লেখা নয়:',
+  '[',
+  '  {',
+  '    "name": "মুভির নাম",',
+  '    "link": "https://www.youtube.com/watch?v=VIDEO_ID",',
+  '    "kind": "movie",',
+  '    "year": 2025,',
+  '    "language": "বাংলা ডাবড",',
+  '    "genre": "Action",',
+  '    "industry": "ঢালিউড",',
+  '    "country": "বাংলাদেশ",',
+  '    "poster": "https://…/poster.jpg",',
+  '    "rating": 7.5,',
+  '    "cast": ["নায়কের নাম"],',
+  '    "adult": false,',
+  '    "aRated": false,',
+  '    "description": "দুই লাইনে গল্প",',
+  '    "episodes": [{ "title": "Episode 1", "link": "https://…" }]',
+  '  }',
+  ']',
+  'নিয়ম:',
+  '- kind: movie / series / natok (টেলিফিল্ম হলে natok, কার্টুন হলে genre: Animation)',
+  '- link: সরাসরি চলবে এমন লিংক — YouTube ভিডিও, MP4/WebM ফাইল, HLS (.m3u8) বা Archive.org লিংক। শুধু ওয়েবসাইটের পেজের লিংক দিও না।',
+  '- সিরিজ হলে episodes-এ সব পর্বের লিংক দাও, একটা পর্ব দিয়ে রেখে দিও না।',
+  '- 18+ হলে "adult": true দাও।',
+  '- যা জানো না তা বাদ দাও, বানিয়ে দিও না। name আর link অবশ্যই লাগবে।'
+].join('\n');
+function mgAiPick(o, keys) {
+  for (const k of keys) if (o && o[k] !== undefined && o[k] !== null && o[k] !== '') return o[k];
+  return '';
+}
+function mgAiBool(v) { return v === true || v === 1 || /^(true|yes|1|হ্যাঁ)$/i.test(String(v || '').trim()); }
+function mgAiKind(rawKind, genre) {
+  const k = String(rawKind || '').trim().toLowerCase();
+  if (/series|web|tv|serial|সিরিজ/.test(k)) return 'series';
+  if (/natok|telefilm|নাটক|টেলিফিল্ম/.test(k)) return 'natok';
+  if (/other|অন্য/.test(k)) return 'other';
+  return 'movie';
+}
+function mgAiEpisodes(raw) {
+  if (!raw) return [];
+  if (typeof raw === 'string') return mgOwnerEpisodes(raw);
+  if (!Array.isArray(raw)) return [];
+  const eps = [];
+  for (const e of raw.slice(0, 2000)) {
+    if (typeof e === 'string') {
+      const p = mgOwnerParseLink(e);
+      if (p && p.type !== 'unknown') eps.push({ title: 'Episode ' + (eps.length + 1), youtubeId: p.youtubeId || '', videoUrl: p.videoUrl || '', poster: p.poster || '' });
+    } else if (e && typeof e === 'object') {
+      const link = String(mgAiPick(e, ['link', 'url', 'video', 'videoUrl', 'video_url', 'youtube', 'href']) || '');
+      const yt = String(mgAiPick(e, ['youtubeId', 'youtube_id', 'ytId']) || '');
+      const p = mgOwnerParseLink(/^[A-Za-z0-9_-]{11}$/.test(yt) ? yt : link);
+      if (p && p.type !== 'unknown') eps.push({ title: String(mgAiPick(e, ['title', 'name']) || ('Episode ' + (eps.length + 1))).slice(0, 200), youtubeId: p.youtubeId || '', videoUrl: p.videoUrl || '', poster: p.poster || '' });
+    }
+  }
+  return eps;
+}
+function mgAiNormalize(raw, idx) {
+  if (typeof raw === 'string') raw = { link: raw };
+  if (!raw || typeof raw !== 'object') return { error: 'খালি/ভুল এন্ট্রি' };
+  const yt = String(mgAiPick(raw, ['youtubeId', 'youtube_id', 'ytId']) || '').trim();
+  let link = String(mgAiPick(raw, ['link', 'url', 'video', 'videoUrl', 'video_url', 'youtube', 'youtubeUrl', 'watch', 'href', 'stream', 'source']) || '').trim();
+  if (!link && /^[A-Za-z0-9_-]{11}$/.test(yt)) link = yt;
+  const ia = String(mgAiPick(raw, ['iaId', 'archiveId', 'archive_id']) || '').trim();
+  if (!link && ia) link = 'https://archive.org/details/' + ia;
+  const eps = mgAiEpisodes(mgAiPick(raw, ['episodes', 'episode', 'parts']));
+  let parsed = link ? mgOwnerParseLink(link) : null;
+  if ((!parsed || parsed.type === 'unknown') && eps.length) {
+    parsed = { type: eps[0].youtubeId ? 'youtube' : 'file', youtubeId: eps[0].youtubeId, videoUrl: eps[0].videoUrl, poster: eps[0].poster, iaId: '' };
+  }
+  if (!parsed || parsed.type === 'unknown') return { error: 'লিংক চেনা যায়নি: ' + String(mgAiPick(raw, ['name', 'title']) || link || ('#' + (idx + 1))).slice(0, 80) };
+  const rawKind = String(mgAiPick(raw, ['kind', 'type', 'category']) || '');
+  let genre = String(mgAiPick(raw, ['genre', 'genres']) || '').slice(0, 60);
+  if (Array.isArray(mgAiPick(raw, ['genre', 'genres']))) genre = mgAiPick(raw, ['genre', 'genres']).join(', ').slice(0, 60);
+  if (/cartoon|anime|কার্টুন/i.test(rawKind) && !genre) genre = 'Animation';
+  if (/telefilm|টেলিফিল্ম/i.test(rawKind) && !genre) genre = 'Telefilm';
+  let kind = mgAiKind(rawKind, genre);
+  if (eps.length > 1 && kind === 'movie') kind = 'series';
+  const year = parseInt(String(mgAiPick(raw, ['year', 'releaseYear', 'release_year']) || '').slice(0, 4), 10);
+  const rating = parseFloat(mgAiPick(raw, ['rating', 'imdb', 'imdbRating']));
+  let cast = mgAiPick(raw, ['cast', 'actors', 'starring']);
+  if (typeof cast === 'string') cast = cast.split(',').map(s => s.trim()).filter(Boolean);
+  if (!Array.isArray(cast)) cast = [];
+  let poster = String(mgAiPick(raw, ['poster', 'image', 'thumbnail', 'thumb', 'cover']) || '').trim();
+  if (poster && !isAllowedImageUrl(poster)) poster = '';
+  const now = new Date(); const pad = n => String(n).padStart(2, '0');
+  const item = {
+    id: 'owner-' + Date.now() + '-' + idx + '-' + Math.floor(Math.random() * 1e6),
+    name: String(mgAiPick(raw, ['name', 'title']) || mgOwnerNameFromLink(parsed, link) || '').trim().slice(0, 200),
+    kind, genre,
+    year: (year >= 1900 && year <= 2100) ? year : null,
+    language: String(mgAiPick(raw, ['language', 'lang']) || '').slice(0, 40),
+    industry: String(mgAiPick(raw, ['industry']) || '').slice(0, 40),
+    country: String(mgAiPick(raw, ['country']) || '').slice(0, 40),
+    cast: cast.map(s => String(s).slice(0, 80)).slice(0, 10),
+    description: String(mgAiPick(raw, ['description', 'overview', 'story', 'synopsis']) || '').slice(0, 2000),
+    rating: (rating > 0 && rating <= 10) ? rating : null,
+    adult: mgAiBool(mgAiPick(raw, ['adult', 'isAdult', 'adult18', 'age18'])) || /18\+/.test(rawKind),
+    aRated: mgAiBool(mgAiPick(raw, ['aRated', 'a_rated', 'arated'])),
+    youtubeId: parsed.youtubeId || (eps[0] && eps[0].youtubeId) || '',
+    videoUrl: parsed.videoUrl || (eps[0] && eps[0].videoUrl) || '',
+    iaId: parsed.iaId || ia || '',
+    poster: poster || parsed.poster || (eps[0] && eps[0].poster) || null,
+    episodes: eps.length ? eps : undefined,
+    totalEpisodes: eps.length || null,
+    custom: true, ownerAdded: true, aiImported: true,
+    provider: 'owner-added', providerName: 'মালিকের যোগ করা',
+    addedAt: Date.now(),
+    addedDate: now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate())
+  };
+  return { item };
+}
+function mgAiParseImport(text) {
+  let s = String(text || '').trim();
+  const errors = []; let list = null;
+  if (!s) return { items: [], errors: ['আগে অন্য AI-এর উত্তরটা পেস্ট করুন।'] };
+  s = s.replace(/```(?:json)?/gi, '').trim();
+  const tryJson = t => { try { return JSON.parse(t); } catch (e) { return undefined; } };
+  let data = tryJson(s);
+  if (data === undefined) {
+    const a = s.indexOf('['), b = s.lastIndexOf(']');
+    if (a >= 0 && b > a) data = tryJson(s.slice(a, b + 1));
+  }
+  if (data === undefined) {
+    const a = s.indexOf('{'), b = s.lastIndexOf('}');
+    if (a >= 0 && b > a) data = tryJson(s.slice(a, b + 1));
+  }
+  if (Array.isArray(data)) list = data;
+  else if (data && typeof data === 'object') {
+    for (const k of ['movies', 'items', 'titles', 'data', 'results', 'list', 'content', 'series', 'natoks']) {
+      if (Array.isArray(data[k])) { list = data[k]; break; }
+    }
+    if (!list) list = [data];
+  }
+  if (!list) {
+    list = [];
+    for (const rawLine of s.split(/\n+/)) {
+      let line = rawLine.trim().replace(/^[-*•]\s*/, '').replace(/^\d+[.)]\s*/, '');
+      if (!line) continue;
+      if (line.startsWith('{')) { const o = tryJson(line.replace(/,$/, '')); if (o) { list.push(o); continue; } }
+      const urlM = line.match(/https?:\/\/[^\s"'<>]+/i);
+      if (!urlM) { errors.push('লিংক নেই: ' + line.slice(0, 80)); continue; }
+      const link = urlM[0].replace(/[),.]+$/, '');
+      const parts = line.split('|').map(x => x.trim());
+      if (parts.length > 1 && parts.some(p => p.includes(link))) {
+        const name = parts.find(p => p && !p.includes('http')) || '';
+        const yr = parts.map(p => p.match(/\b(19|20)\d{2}\b/)).find(Boolean);
+        list.push({ name, link, year: yr ? yr[0] : '' });
+      } else {
+        let name = line.slice(0, urlM.index).trim().replace(/[:\-–—|]+$/, '').trim();
+        const yr = name.match(/\((\d{4})\)\s*$/);
+        list.push({ name: name.replace(/\(\d{4}\)\s*$/, '').trim(), link, year: yr ? yr[1] : '' });
+      }
+    }
+  }
+  const items = [];
+  list.slice(0, 500).forEach((raw, i) => {
+    const r = mgAiNormalize(raw, i);
+    if (r.item) items.push(r.item); else errors.push(r.error);
+  });
+  return { items, errors };
+}
+async function mgAiPreviewImport() {
+  const msg = $('#aiImportMsg'), box = $('#aiImportPreview');
+  const { items, errors } = mgAiParseImport($('#aiImportText').value);
+  for (const it of items) {
+    if (!it.name && it.youtubeId) {
+      const meta = await mgOwnerFetchMeta({ type: 'youtube', youtubeId: it.youtubeId, poster: it.poster });
+      if (meta.name) it.name = meta.name;
+    }
+    if (!it.name) it.name = 'নাম ছাড়া';
+  }
+  window.__aiImportItems = items;
+  if (box) {
+    box.textContent = '';
+    items.forEach((it, i) => {
+      const row = h('label', { class: 'admin-item ai-import-row' });
+      const cb = h('input', { type: 'checkbox', class: 'ai-import-check' });
+      cb.checked = true; cb.dataset.idx = i;
+      row.append(cb);
+      const thumb = posterFor(it, true);
+      if (thumb) row.append(h('img', { class: 'oa-thumb', src: thumb, alt: '', loading: 'lazy' }));
+      row.append(h('span', { text: (it.adult ? '🔞 ' : '') + it.name + ' · ' + it.kind + (it.year ? ' · ' + it.year : '') + (it.episodes && it.episodes.length ? ' · ' + it.episodes.length + ' পর্ব' : '') }));
+      box.append(row);
+    });
+  }
+  if (msg) msg.textContent = items.length
+    ? '👁 ' + items.length + 'টা পাওয়া গেছে — ঠিক থাকলে নিচের সবুজ বোতাম চাপুন।' + (errors.length ? ' ⚠ ' + errors.length + 'টা বাদ: ' + errors.slice(0, 3).join(' · ') : '')
+    : '⚠ কিছু পাওয়া যায়নি। ' + errors.slice(0, 3).join(' · ');
+  return items;
+}
+async function mgAiRunImport() {
+  const msg = $('#aiImportMsg');
+  let items = window.__aiImportItems;
+  if (!items || !items.length) items = await mgAiPreviewImport();
+  const checks = document.querySelectorAll('.ai-import-check');
+  const chosen = checks.length
+    ? Array.from(checks).filter(c => c.checked).map(c => items[Number(c.dataset.idx)]).filter(Boolean)
+    : items;
+  if (!chosen.length) { if (msg) msg.textContent = '⚠ অন্তত একটায় টিক দিন।'; return; }
+  const seen = new Set();
+  for (const x of (S.library || [])) { if (x.youtubeId) seen.add('yt:' + x.youtubeId); if (x.videoUrl) seen.add('url:' + x.videoUrl); }
+  const added = []; let dup = 0;
+  for (const it of chosen) {
+    const key = it.youtubeId ? 'yt:' + it.youtubeId : (it.videoUrl ? 'url:' + it.videoUrl : '');
+    if (key && seen.has(key)) { dup++; continue; }
+    if (key) seen.add(key);
+    added.push(it);
+  }
+  if (!added.length) { if (msg) msg.textContent = 'ℹ️ সবগুলোই আগেই সাইটে আছে (' + dup + 'টা)।'; return; }
+  S.customTitles = [...added, ...S.customTitles];
+  LS.set('titles', S.customTitles);
+  refreshLibrary(); renderAdminTitles();
+  let cloud = true;
+  try { await mgCloudSaveTitles(added); } catch (e) { cloud = false; }
+  window.__aiImportItems = null;
+  $('#aiImportText').value = '';
+  const box = $('#aiImportPreview'); if (box) box.textContent = '';
+  toast('✅ ' + added.length + 'টা যোগ হয়েছে');
+  if (msg) msg.textContent = '✅ ' + added.length + 'টা যোগ হয়েছে' + (dup ? ' · ' + dup + 'টা আগেই ছিল' : '') +
+    (cloud ? ' — সবার জন্য সেভ হয়েছে।' : ' — এই ফোনে হয়েছে; সবার জন্য Admin লগইন লাগবে।');
+}
+
+
 function renderAdminTitles() {
   const list = $('#adminTitleList'); if (!list) return;
   list.textContent = '';
@@ -7444,6 +7677,27 @@ function bindEvents() {
     bmsg.textContent = '✅ ' + added + 'টা যোগ হয়েছে' + (dup ? ' · ' + dup + 'টা আগেই ছিল' : '') + (bad ? ' · ' + bad + 'টা লিংক চেনা যায়নি' : '');
     if (added) $('#oaBulkText').value = '';
   });
+
+  /* AI_IMPORT_V339 bindings */
+  const aiPrompt = $('#aiPromptBtn');
+  if (aiPrompt) aiPrompt.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(MG_AI_IMPORT_PROMPT); toast('✅ কপি হয়েছে — অন্য AI-কে পাঠান'); }
+    catch (e) { $('#aiImportText').value = MG_AI_IMPORT_PROMPT; toast('লেখাটা বক্সে দিয়েছি — কপি করে নিন'); }
+  });
+  const aiPaste = $('#aiPasteBtn');
+  if (aiPaste) aiPaste.addEventListener('click', async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+      if (text) { $('#aiImportText').value = text; window.__aiImportItems = null; mgAiPreviewImport(); }
+      else toast('কপি করা কিছু নেই — AI-এর উত্তরটা কপি করে আসুন');
+    } catch (e) { $('#aiImportText').focus(); toast('বক্সে লং-প্রেস করে Paste চাপুন'); }
+  });
+  const aiPrev = $('#aiPreviewBtn');
+  if (aiPrev) aiPrev.addEventListener('click', () => { window.__aiImportItems = null; mgAiPreviewImport(); });
+  const aiImp = $('#aiImportBtn');
+  if (aiImp) aiImp.addEventListener('click', mgAiRunImport);
+  const aiText = $('#aiImportText');
+  if (aiText) aiText.addEventListener('input', () => { window.__aiImportItems = null; });
   buildChannelForm();
   $('#cfType').addEventListener('change', () => { $('#cfSrc').placeholder = $('#cfType').value === 'hls' ? t('cfSrcHls') : t('cfSrcYt'); syncHlsTestRow(); });
   $('#hlsTestBtn').addEventListener('click', testHlsLink);

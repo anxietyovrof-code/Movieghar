@@ -500,7 +500,7 @@
   </div>
 </div>
 
-<!-- Admin modal OWNER_ADD_ANYTHING_V338 -->
+<!-- Admin modal OWNER_ADD_ANYTHING_V338 AI_IMPORT_V339 -->
 <div class="modal" id="adminModal" hidden role="dialog" aria-modal="true" aria-labelledby="adminTitle">
   <div class="modal-backdrop" data-close="adminModal"></div>
   <div class="modal-card wide">
@@ -569,6 +569,27 @@
           <textarea id="oaBulkText" rows="6" placeholder="https://…&#10;https://…"></textarea>
           <button id="oaBulkBtn" class="btn primary" type="button">সবগুলো যোগ করুন</button>
           <p id="oaBulkMsg" class="hint" role="status"></p>
+        </details>
+
+        <details class="help-box oa-bulk ai-import" open>
+          <summary>🤖 অন্য AI থেকে যোগ (JSON / লিস্ট পেস্ট)</summary>
+          <p class="hint">অন্য যেকোনো AI-কে মুভি আনতে বলুন — সে যে JSON বা লিস্ট দেবে, কপি করে এখানে পেস্ট করুন। প্রিভিউ দেখে টিক দিয়ে যোগ করুন, সব একসাথে সাইটে যাবে।</p>
+          <ol class="hint ai-steps">
+            <li>নিচের <strong>📄 লেখা কপি</strong> চেপে অন্য AI-কে পাঠান, সঙ্গে লিখুন কী মুভি চাই</li>
+            <li>AI-এর উত্তরটা কপি করে এই বক্সে পেস্ট করুন</li>
+            <li><strong>👁 প্রিভিউ</strong> দেখে <strong>➕ যোগ করুন</strong> চাপুন</li>
+          </ol>
+          <div class="oa-row">
+            <button id="aiPromptBtn" class="btn ghost" type="button">📄 অন্য AI-কে দেওয়ার লেখা কপি</button>
+            <button id="aiPasteBtn" class="btn ghost" type="button">📋 পেস্ট</button>
+          </div>
+          <textarea id="aiImportText" rows="8" placeholder='[{"name":"মুভির নাম","link":"https://www.youtube.com/watch?v=…","kind":"movie","year":2025}]'></textarea>
+          <div class="oa-row">
+            <button id="aiPreviewBtn" class="btn ghost" type="button">👁 প্রিভিউ দেখুন</button>
+            <button id="aiImportBtn" class="btn primary oa-submit" type="button">➕ টিক দেওয়াগুলো যোগ করুন</button>
+          </div>
+          <p id="aiImportMsg" class="hint" role="status"></p>
+          <div id="aiImportPreview" class="admin-list"></div>
         </details>
         <h3>আমার যোগ করা</h3>
         <div id="adminTitleList" class="admin-list"></div>
