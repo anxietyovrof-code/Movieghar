@@ -22,7 +22,7 @@ MAX_RESULTS = 25
 LICENSES = {
     1: ("CC-BY-3.0", "https://creativecommons.org/licenses/by/3.0/"),
     2: ("CC-BY-SA-3.0", "https://creativecommons.org/licenses/by-sa/3.0/"),
-    7: ("public-domain", "https://creativecommons.org/publicdomain/mark/1.0/"),
+    7: ("CC0", "https://creativecommons.org/publicdomain/zero/1.0/"),
 }
 ID_RE = re.compile(r"^[A-Za-z0-9-]{1,100}$")
 
