@@ -1684,14 +1684,16 @@ const LIVE_CHANNELS = [
   // 15:45 sweep) and the channel is not live right now — dead fixed ID
   // REMOVED; liveChannel embed stays and follows the next live.
   { name: 'Jamuna TV', nameBn: 'যমুনা টিভি', cat: 'bd', liveChannel: 'UCN6sm8iHiPd0cnoUardDAnw' },
-  { name: 'Somoy TV', nameBn: 'সময় টিভি', cat: 'bd', youtubeId: 'c4C7SsB_15g', liveChannel: 'UCxHoBXkY88Tb8z1Ssj6CWsQ' },
+  // v331 LIVE_FIX_V331: stored ID c4C7SsB_15g dead (live recording not available, 2026-12-15 17:00 sweep), channel not live then — dead fixed ID REMOVED; liveChannel embed follows next live.
+  { name: 'Somoy TV', nameBn: 'সময় টিভি', cat: 'bd', liveChannel: 'UCxHoBXkY88Tb8z1Ssj6CWsQ' },
   // v107: ID refreshed 2026-12-07 13:00 sweep — old 61AzOPSbhJg ended
   // 2026-12-07T03:09:09Z; new _6Xi56ZKYks verified: oEmbed author
   // "Ekattor TV", isLive:true, play OK, started 2026-12-07T06:50:53Z,
   // max 720p, embedding allowed, title "LIVE: EKATTOR TV LIVE".
   // v217: ID refreshed 2026-12-10 22:05 sweep — old _6Xi56ZKYks ended; new we-X2YVtiSk verified live, 1080p, oEmbed 200.
   { name: 'Ekattor TV', nameBn: 'একাত্তর টিভি', cat: 'bd', youtubeId: 'we-X2YVtiSk', liveChannel: 'UCtqvtAVmad5zywaziN6CbfA' },
-  { name: 'Channel 24', nameBn: 'চ্যানেল ২৪', cat: 'bd', youtubeId: '69li7Ocvx5A', liveChannel: 'UCHLqIOMPk20w-6cFgkA90jw' },
+  // v331 LIVE_FIX_V331: stored ID 69li7Ocvx5A dead (live recording not available, 2026-12-15 17:00 sweep); /live top HfEpBQxpn4A oEmbed 200 author Channel 24 but watch-page check errored twice, so no fixed ID pinned — liveChannel embed follows current live.
+  { name: 'Channel 24', nameBn: 'চ্যানেল ২৪', cat: 'bd', liveChannel: 'UCHLqIOMPk20w-6cFgkA90jw' },
   { name: 'Independent TV', nameBn: 'ইনডিপেনডেন্ট টিভি', cat: 'bd', youtubeId: '-GpTbaAbX5w', liveChannel: 'UCATUkaOHwO9EP_W87zCiPbA' },
   // v42: ID refreshed 2026-12-05 16:19 sweep — old 5dAD8uAyqdE dead since
   // 2026-11-27 ("This live stream recording is not available"); new
