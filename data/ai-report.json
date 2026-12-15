@@ -1,17 +1,17 @@
 {
  "addedLast7Days": {
-  "movie": 1121,
-  "natok": 1886,
+  "movie": 1122,
+  "natok": 1888,
   "series": 365
  },
- "addedLast7DaysTotal": 3372,
+ "addedLast7DaysTotal": 3375,
  "bugScan": {
-  "checkedAt": "2026-12-15T11:42:27.846399+00:00",
-  "entries": 4319,
+  "checkedAt": "2026-12-15T12:28:27.309669+00:00",
+  "entries": 4322,
   "counts": {
    "missing poster": 0,
    "missing year": 68,
-   "missing genre": 73,
+   "missing genre": 74,
    "missing cast": 596,
    "blank name": 0,
    "blank kind": 0,
@@ -22,7 +22,7 @@
    "swVersion": "v330",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 39,
+   "singleEpisodeSeries": 38,
    "singleEpisodeSample": [
     "Takar Kache Bikri (টাকার কাছে বিক্রি)",
     "Nokkhotrer Jalana (নক্ষত্রের জানালা)",
@@ -38,8 +38,8 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 440,
-    "episodes": 21093,
-    "singleEpisodeSeries": 39,
+    "episodes": 21112,
+    "singleEpisodeSeries": 38,
     "gappedSeries": 79,
     "reminderQueue": [
      {
@@ -351,20 +351,6 @@
       ]
      },
      {
-      "name": "Mere Meherbaan",
-      "providerName": "HUM Classics (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-15",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
       "name": "Morichika",
       "providerName": "Chorki (Official)",
       "episodes": 1,
@@ -489,11 +475,25 @@
        "recently active (running?)",
        "new series"
       ]
+     },
+     {
+      "name": "ZOMBIE LAND SAGA REVENGE Anime Times",
+      "providerName": "Anime Times India (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-13",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 21093,
+   "totalEpisodes": 21112,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -510,11 +510,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v330",
     "statusAgeHours": 0.0,
-    "statusTitles": 4319,
+    "statusTitles": 4322,
     "appVersion": "v330",
     "manifestVersion": "v330",
     "sitemapLastmod": "2026-12-15",
-    "backupAgeHours": 1.3,
+    "backupAgeHours": 2.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-15",
     "daysSinceNewest": 0,
@@ -528,8 +528,8 @@
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
-   "39 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 39 single-episode + 79 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "38 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 38 single-episode + 79 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
@@ -547,12 +547,12 @@
   }
  },
  "byKind": {
-  "movie": 1912,
-  "natok": 1967,
+  "movie": 1913,
+  "natok": 1969,
   "series": 440
  },
  "complaints": {
-  "checkedAt": "2026-12-15T11:42:16.990294+00:00",
+  "checkedAt": "2026-12-15T12:28:18.962091+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -628,22 +628,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 1.3,
+   "ageHours": 2.0,
    "entries": 4317,
    "present": true
   },
   "checkedDate": "2026-12-15",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4319,
+  "feedEntries": 4322,
   "hosts": [
    {
-    "feedEntries": 4317,
+    "feedEntries": 4323,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4317,
+    "feedEntries": 4323,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -732,8 +732,8 @@
   }
  ],
  "mergeProposalsDate": "2026-12-15",
- "moviesTotal": 1912,
- "moviesWithCast": 1316,
+ "moviesTotal": 1913,
+ "moviesWithCast": 1317,
  "moviesWithGenre": 1840,
  "newestTitles": [
   {
@@ -764,6 +764,11 @@
   {
    "addedDate": "2026-12-15",
    "kind": "natok",
+   "name": "প্রবাসীর সেরা বউ"
+  },
+  {
+   "addedDate": "2026-12-15",
+   "kind": "natok",
    "name": "দূরে যাওয়ার আগে"
   },
   {
@@ -790,6 +795,11 @@
    "addedDate": "2026-12-15",
    "kind": "natok",
    "name": "আমাদের বিশ্বকাপ"
+  },
+  {
+   "addedDate": "2026-12-15",
+   "kind": "natok",
+   "name": "অসময়ের লাল গোলাপ"
   },
   {
    "addedDate": "2026-12-15",
@@ -825,16 +835,6 @@
    "addedDate": "2026-12-15",
    "kind": "natok",
    "name": "The Mirror"
-  },
-  {
-   "addedDate": "2026-12-15",
-   "kind": "movie",
-   "name": "The Dark Goddess: The Ziegfeld Follies - The Girl In The Red Mask"
-  },
-  {
-   "addedDate": "2026-12-15",
-   "kind": "movie",
-   "name": "The Dark Goddess: The Ziegfeld Follies - May Leslie And Her Men"
   }
  ],
  "selfDiagnosis": {
@@ -847,6 +847,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4319,
+ "totalTitles": 4322,
  "windowDays": 7
 }
