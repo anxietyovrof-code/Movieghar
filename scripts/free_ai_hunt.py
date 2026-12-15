@@ -2612,6 +2612,7 @@ def verify_and_build(vid, title, ch, meta, existing_ids, existing_titles,
         "ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।"
     )
     entry = {
+        "addedBy": "ChatGPT",
         "addedDate": today_dhaka(),
         "country": country,
         "description": _source_description,
@@ -2728,6 +2729,7 @@ def verify_and_build_natok(vid, title, ch, meta, existing_ids,
         return None, "no usable poster thumbnail"
 
     entry = {
+        "addedBy": "ChatGPT",
         "addedDate": today_dhaka(),
         "country": "বাংলাদেশ",
         "description": (f"{ch['label']}-এর অফিসিয়াল YouTube চ্যানেলের "
@@ -3167,7 +3169,7 @@ def _backfill_series(entry, ch, existing_ids, cap=120):
         ep_title = (f"Episode {start}–{end}" if end
                     else f"Episode {start}")
         entry.setdefault("episodes", []).append(
-            {"addedDate": today_dhaka(), "poster": poster,
+            {"addedBy": "ChatGPT", "addedDate": today_dhaka(), "poster": poster,
              "title": ep_title, "youtubeId": v["id"]})
         have.update(range(start, (end or start) + 1))
         existing_ids.add(v["id"])
@@ -3380,7 +3382,7 @@ def verify_and_build_series(vid, title, ch, meta, existing_ids, series_meta):
             old = _extract_episode(e.get("title") or "")
             if old and _episodes_overlap(start, end, old[0], old[1]):
                 return None, f"{ep_title} already in feed"
-        episode = {"addedDate": today_dhaka(), "poster": poster,
+        episode = {"addedBy": "ChatGPT", "addedDate": today_dhaka(), "poster": poster,
                    "title": ep_title, "youtubeId": vid}
         return ({"type": "append", "series": entry, "episode": episode},
                 f"OK ({ep_title} → {entry.get('name')})")
@@ -3420,7 +3422,7 @@ def verify_and_build_series(vid, title, ch, meta, existing_ids, series_meta):
         "country": ch["country"],
         "description": (f"{ch['label']}-এর অফিসিয়াল YouTube চ্যানেলের "
                         "ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে।"),
-        "episodes": [{"addedDate": today_dhaka(), "poster": poster,
+        "episodes": [{"addedBy": "ChatGPT", "addedDate": today_dhaka(), "poster": poster,
                       "title": ep_title, "youtubeId": vid}],
         "genre": "Drama",
         "industry": ch["industry"],
