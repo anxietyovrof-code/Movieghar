@@ -1,28 +1,28 @@
 {
  "addedLast7Days": {
-  "movie": 1078,
+  "movie": 1088,
   "natok": 1864,
-  "series": 360
+  "series": 357
  },
- "addedLast7DaysTotal": 3302,
+ "addedLast7DaysTotal": 3309,
  "bugScan": {
-  "checkedAt": "2026-12-15T04:40:51.785876+00:00",
-  "entries": 4249,
+  "checkedAt": "2026-12-15T05:30:38.410861+00:00",
+  "entries": 4256,
   "counts": {
    "missing poster": 0,
    "missing year": 68,
-   "missing genre": 72,
-   "missing cast": 589,
+   "missing genre": 71,
+   "missing cast": 587,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
    "series no episodes": 0,
    "statusAgeHours": 0.0,
    "swPrefix": "movieghar",
-   "swVersion": "v325",
+   "swVersion": "v326",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 38,
+   "singleEpisodeSeries": 36,
    "singleEpisodeSample": [
     "Takar Kache Bikri (টাকার কাছে বিক্রি)",
     "Nokkhotrer Jalana (নক্ষত্রের জানালা)",
@@ -37,10 +37,10 @@
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 435,
-    "episodes": 20873,
-    "singleEpisodeSeries": 38,
-    "gappedSeries": 78,
+    "series": 432,
+    "episodes": 20806,
+    "singleEpisodeSeries": 36,
+    "gappedSeries": 77,
     "reminderQueue": [
      {
       "name": "Aap Ki Izzat - Eng Sub 17 July 2026 Urwa Hocane Ahsan Khan Saif Ali Khan HUM TV",
@@ -155,6 +155,20 @@
       ]
      },
      {
+      "name": "Cells at Work Anime Times",
+      "providerName": "Anime Times India (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-15",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
       "name": "DARK MOON THE BLOOD ALTAR SUBDUB",
       "providerName": "Crunchyroll (Official)",
       "episodes": 1,
@@ -206,6 +220,34 @@
       "lastAdded": "2026-12-14",
       "reasons": [
        "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Grift",
+      "providerName": "Geo Kahani (Official)",
+      "episodes": 54,
+      "maxEpisode": 74,
+      "missingCount": 20,
+      "missingSample": [
+       41,
+       43,
+       44,
+       48,
+       49,
+       50,
+       53,
+       56,
+       60,
+       62,
+       63,
+       64
+      ],
+      "lastAdded": "2026-12-15",
+      "reasons": [
+       "20 missing episode(s)",
+       "totalEpisodes>present",
        "recently active (running?)",
        "new series"
       ]
@@ -295,34 +337,6 @@
       ]
      },
      {
-      "name": "Mere Meherbaan",
-      "providerName": "HUM Classics (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-15",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "Naseeb",
-      "providerName": "Global Cinema by DRM (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-15",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
       "name": "Neeli Kothi - - CC 08 December 2025 - Anmol Baloch Talha Chahour - HUM TV",
       "providerName": "HUM TV (Official)",
       "episodes": 1,
@@ -358,20 +372,6 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-13",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "Tapish Eng Sub Muneeb Butt - Laiba Khan - Saad Qureshi",
-      "providerName": "HAR PAL GEO (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-15",
       "reasons": [
        "single-episode",
        "recently active (running?)",
@@ -475,11 +475,38 @@
        "recently active (running?)",
        "new series"
       ]
+     },
+     {
+      "name": "Agun Poka (আগুন পোকা)",
+      "providerName": "SATV Natok (Official)",
+      "episodes": 33,
+      "maxEpisode": 71,
+      "missingCount": 38,
+      "missingSample": [
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14
+      ],
+      "lastAdded": "2026-12-07",
+      "reasons": [
+       "38 missing episode(s)",
+       "totalEpisodes>present",
+       "recently active (running?)"
+      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 20873,
+   "totalEpisodes": 20806,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -490,32 +517,38 @@
    ],
    "freshness": {
     "rule": "কোড/ডেটা পুরনো হলেই দ্রুত আপডেট; সবকিছু সবসময় নতুন রাখতে হবে (guide rules 11-13)",
-    "bugs": [],
+    "bugs": [
+     "stale: manifest version v325 != sw v326"
+    ],
     "proposals": [],
-    "autoFixable": [],
+    "autoFixable": [
+     "manifest.webmanifest version"
+    ],
     "swPrefix": "movieghar",
-    "swVersion": "v325",
+    "swVersion": "v326",
     "statusAgeHours": 0.0,
-    "statusTitles": 4249,
-    "appVersion": "v325",
+    "statusTitles": 4256,
+    "appVersion": "v326",
     "manifestVersion": "v325",
     "sitemapLastmod": "2026-12-15",
-    "backupAgeHours": 13.2,
+    "backupAgeHours": 14.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-15",
     "daysSinceNewest": 0,
-    "fresh": true
+    "fresh": false
    },
    "oembedSampleDead": []
   },
   "bugs": [
-   "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club"
+   "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
+   "stale: manifest version v325 != sw v326"
   ],
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
-   "38 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 38 single-episode + 78 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "36 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 36 single-episode + 77 gapped series on the hourly watch queue (see counts.episodeWatch)",
+   "az-maintain auto-refreshes stale derived files this run: manifest.webmanifest version"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
@@ -527,18 +560,19 @@
    ],
    "fixedCount": 2,
    "remainingBugs": [
-    "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club"
+    "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
+    "stale: manifest version v325 != sw v326"
    ],
    "converged": false
   }
  },
  "byKind": {
-  "movie": 1869,
+  "movie": 1879,
   "natok": 1945,
-  "series": 435
+  "series": 432
  },
  "complaints": {
-  "checkedAt": "2026-12-15T04:40:41.800468+00:00",
+  "checkedAt": "2026-12-15T05:30:27.108855+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -614,22 +648,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 13.2,
+   "ageHours": 14.0,
    "entries": 4221,
    "present": true
   },
   "checkedDate": "2026-12-15",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4249,
+  "feedEntries": 4256,
   "hosts": [
    {
-    "feedEntries": 4246,
+    "feedEntries": 4252,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4246,
+    "feedEntries": 4252,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -652,7 +686,7 @@
   "site": "Movieghar",
   "status": "ok",
   "swPrefix": "movieghar",
-  "swVersion": 325,
+  "swVersion": 326,
   "verdict": "ok"
  },
  "lastRestore": {
@@ -718,15 +752,10 @@
   }
  ],
  "mergeProposalsDate": "2026-12-15",
- "moviesTotal": 1869,
- "moviesWithCast": 1280,
- "moviesWithGenre": 1798,
+ "moviesTotal": 1879,
+ "moviesWithCast": 1292,
+ "moviesWithGenre": 1809,
  "newestTitles": [
-  {
-   "addedDate": "2026-12-15",
-   "kind": "natok",
-   "name": "স্বার্থের দুনিয়া"
-  },
   {
    "addedDate": "2026-12-15",
    "kind": "natok",
@@ -735,27 +764,22 @@
   {
    "addedDate": "2026-12-15",
    "kind": "natok",
-   "name": "সুবিধাবাদী"
-  },
-  {
-   "addedDate": "2026-12-15",
-   "kind": "natok",
    "name": "মায়ায় আটকে গেছি"
   },
   {
    "addedDate": "2026-12-15",
-   "kind": "series",
-   "name": "Yeh Dil"
+   "kind": "movie",
+   "name": "Short Term 12"
   },
   {
    "addedDate": "2026-12-15",
-   "kind": "series",
-   "name": "Tapish Eng Sub Muneeb Butt - Laiba Khan - Saad Qureshi"
+   "kind": "movie",
+   "name": "Run Baby Run"
   },
   {
    "addedDate": "2026-12-15",
-   "kind": "natok",
-   "name": "Sedin Coitro Mash"
+   "kind": "movie",
+   "name": "Raajakumara"
   },
   {
    "addedDate": "2026-12-15",
@@ -769,13 +793,13 @@
   },
   {
    "addedDate": "2026-12-15",
-   "kind": "series",
-   "name": "Naseeb"
+   "kind": "movie",
+   "name": "Mythri"
   },
   {
    "addedDate": "2026-12-15",
-   "kind": "series",
-   "name": "Mere Meherbaan"
+   "kind": "movie",
+   "name": "Moon Rock for Monday"
   },
   {
    "addedDate": "2026-12-15",
@@ -784,8 +808,23 @@
   },
   {
    "addedDate": "2026-12-15",
+   "kind": "movie",
+   "name": "Lighting Up the Stars"
+  },
+  {
+   "addedDate": "2026-12-15",
    "kind": "series",
    "name": "Khushi - Eng Sub - 13th Sep 2026 Sumaiyya Bukhsh Mariam Ejaz Arslan Khan - HUM TV"
+  },
+  {
+   "addedDate": "2026-12-15",
+   "kind": "natok",
+   "name": "Khal Kete Kumir"
+  },
+  {
+   "addedDate": "2026-12-15",
+   "kind": "natok",
+   "name": "Kata 2"
   },
   {
    "addedDate": "2026-12-15",
@@ -794,13 +833,18 @@
   },
   {
    "addedDate": "2026-12-15",
-   "kind": "series",
-   "name": "Grift"
+   "kind": "movie",
+   "name": "Hodsoner Bonduk"
   },
   {
    "addedDate": "2026-12-15",
    "kind": "natok",
-   "name": "Ghuri"
+   "name": "Gyani Goni 2"
+  },
+  {
+   "addedDate": "2026-12-15",
+   "kind": "series",
+   "name": "Grift"
   },
   {
    "addedDate": "2026-12-15",
@@ -811,16 +855,6 @@
    "addedDate": "2026-12-15",
    "kind": "series",
    "name": "Ek Haseen Intiqam"
-  },
-  {
-   "addedDate": "2026-12-15",
-   "kind": "series",
-   "name": "Dastak"
-  },
-  {
-   "addedDate": "2026-12-15",
-   "kind": "movie",
-   "name": "Barfi"
   }
  ],
  "selfDiagnosis": {
@@ -833,6 +867,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4249,
+ "totalTitles": 4256,
  "windowDays": 7
 }
