@@ -1,13 +1,13 @@
 {
  "addedLast7Days": {
   "movie": 1078,
-  "natok": 1863,
-  "series": 358
+  "natok": 1864,
+  "series": 360
  },
- "addedLast7DaysTotal": 3299,
+ "addedLast7DaysTotal": 3302,
  "bugScan": {
-  "checkedAt": "2026-12-15T03:27:41.962184+00:00",
-  "entries": 4246,
+  "checkedAt": "2026-12-15T04:40:51.785876+00:00",
+  "entries": 4249,
   "counts": {
    "missing poster": 0,
    "missing year": 68,
@@ -22,7 +22,7 @@
    "swVersion": "v325",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 36,
+   "singleEpisodeSeries": 38,
    "singleEpisodeSample": [
     "Takar Kache Bikri (টাকার কাছে বিক্রি)",
     "Nokkhotrer Jalana (নক্ষত্রের জানালা)",
@@ -37,9 +37,9 @@
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 433,
-    "episodes": 20871,
-    "singleEpisodeSeries": 36,
+    "series": 435,
+    "episodes": 20873,
+    "singleEpisodeSeries": 38,
     "gappedSeries": 78,
     "reminderQueue": [
      {
@@ -295,6 +295,34 @@
       ]
      },
      {
+      "name": "Mere Meherbaan",
+      "providerName": "HUM Classics (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-15",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Naseeb",
+      "providerName": "Global Cinema by DRM (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-15",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
       "name": "Neeli Kothi - - CC 08 December 2025 - Anmol Baloch Talha Chahour - HUM TV",
       "providerName": "HUM TV (Official)",
       "episodes": 1,
@@ -447,66 +475,11 @@
        "recently active (running?)",
        "new series"
       ]
-     },
-     {
-      "name": "Grift",
-      "providerName": "Geo Kahani (Official)",
-      "episodes": 55,
-      "maxEpisode": 74,
-      "missingCount": 19,
-      "missingSample": [
-       41,
-       43,
-       44,
-       49,
-       50,
-       53,
-       56,
-       60,
-       62,
-       63,
-       64,
-       65
-      ],
-      "lastAdded": "2026-12-15",
-      "reasons": [
-       "19 missing episode(s)",
-       "totalEpisodes>present",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "Agun Poka (আগুন পোকা)",
-      "providerName": "SATV Natok (Official)",
-      "episodes": 33,
-      "maxEpisode": 71,
-      "missingCount": 38,
-      "missingSample": [
-       3,
-       4,
-       5,
-       6,
-       7,
-       8,
-       9,
-       10,
-       11,
-       12,
-       13,
-       14
-      ],
-      "lastAdded": "2026-12-07",
-      "reasons": [
-       "38 missing episode(s)",
-       "totalEpisodes>present",
-       "recently active (running?)"
-      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 20871,
+   "totalEpisodes": 20873,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -523,11 +496,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v325",
     "statusAgeHours": 0.0,
-    "statusTitles": 4246,
+    "statusTitles": 4249,
     "appVersion": "v325",
     "manifestVersion": "v325",
     "sitemapLastmod": "2026-12-15",
-    "backupAgeHours": 12.0,
+    "backupAgeHours": 13.2,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-15",
     "daysSinceNewest": 0,
@@ -541,8 +514,8 @@
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
-   "36 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 36 single-episode + 78 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "38 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 38 single-episode + 78 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
@@ -561,11 +534,11 @@
  },
  "byKind": {
   "movie": 1869,
-  "natok": 1944,
-  "series": 433
+  "natok": 1945,
+  "series": 435
  },
  "complaints": {
-  "checkedAt": "2026-12-15T03:27:33.578572+00:00",
+  "checkedAt": "2026-12-15T04:40:41.800468+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -641,22 +614,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 12.0,
+   "ageHours": 13.2,
    "entries": 4221,
    "present": true
   },
   "checkedDate": "2026-12-15",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4246,
+  "feedEntries": 4249,
   "hosts": [
    {
-    "feedEntries": 4245,
+    "feedEntries": 4246,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4245,
+    "feedEntries": 4246,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -752,6 +725,11 @@
   {
    "addedDate": "2026-12-15",
    "kind": "natok",
+   "name": "স্বার্থের দুনিয়া"
+  },
+  {
+   "addedDate": "2026-12-15",
+   "kind": "natok",
    "name": "সেদিন ছিলো শুক্রবার Sedin Chilo Shukrobar"
   },
   {
@@ -788,6 +766,16 @@
    "addedDate": "2026-12-15",
    "kind": "natok",
    "name": "Next Door Neighbor Partho Sheikh Aisha Khan Bongo Original New Full"
+  },
+  {
+   "addedDate": "2026-12-15",
+   "kind": "series",
+   "name": "Naseeb"
+  },
+  {
+   "addedDate": "2026-12-15",
+   "kind": "series",
+   "name": "Mere Meherbaan"
   },
   {
    "addedDate": "2026-12-15",
@@ -833,21 +821,6 @@
    "addedDate": "2026-12-15",
    "kind": "movie",
    "name": "Barfi"
-  },
-  {
-   "addedDate": "2026-12-15",
-   "kind": "movie",
-   "name": "A Blind Hero"
-  },
-  {
-   "addedDate": "2026-12-14",
-   "kind": "natok",
-   "name": "হ্যালো ম্যাডাম Hello Madam"
-  },
-  {
-   "addedDate": "2026-12-14",
-   "kind": "natok",
-   "name": "হেট ইউ ভাড়াটিয়া Hate You Varatiya"
   }
  ],
  "selfDiagnosis": {
@@ -860,6 +833,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4246,
+ "totalTitles": 4249,
  "windowDays": 7
 }
