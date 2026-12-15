@@ -28,11 +28,13 @@ class HuntIntegrationTests(unittest.TestCase):
                 return metadata
             return None
 
-        with patch.object(hunt.core, "requests", object()), \\
-             patch.object(hunt.core, "load_feed", return_value=([], set(), set())), \\
-             patch.object(hunt, "_get_json", side_effect=fake_json), \\
-             patch.object(hunt, "_head_ok", return_value=True), \\
-             patch.object(hunt.core, "_write_feed") as writer:
+        with (
+            patch.object(hunt.core, "requests", object()),
+            patch.object(hunt.core, "load_feed", return_value=([], set(), set())),
+            patch.object(hunt, "_get_json", side_effect=fake_json),
+            patch.object(hunt, "_head_ok", return_value=True),
+            patch.object(hunt.core, "_write_feed") as writer,
+        ):
             result = hunt.run(".", limit=1, dry_run=False)
 
         self.assertEqual(result, 0)
