@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v334'; /* NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v335'; /* SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -4454,10 +4454,11 @@ function playYoutube(epItem) {
     if (P.ytFrame) { P.ytFrame.remove(); P.ytFrame = null; }
     const fr = h('iframe', { allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture', allowfullscreen: 'true', title: epItem.name });
     fr.id = 'ytPlayerFrame';
-    // v281: subtitle-safe frame — bottom edge raised 52px so YouTube
-    // captions sit ABOVE the site's bottom controls, fully visible
-    // (user: subtitle text was falling too low). Player look/rules
-    // otherwise unchanged; class drops when user turns CC off.
+    // SUBTITLE_BLACK_V335: subtitle-safe frame — bottom edge raised
+    // 116px so YouTube captions sit in the black area below the
+    // video, a little up, above the bottom controls (owner
+    // 2026-12-15). Player look/rules otherwise unchanged; class
+    // drops when user turns CC off.
     if (mgEnglishMovie && P.ytSubOffFor !== (epItem.youtubeId || '')) { fr.classList.add('mg-sub-safe'); wrap.classList.add('mg-sub-safe'); } else wrap.classList.remove('mg-sub-safe');
     fr.setAttribute('referrerpolicy', 'unsafe-url');
     // v201 (Vega-style): the frame fills the ENTIRE wrap (top:0,
@@ -5252,12 +5253,14 @@ function openPlayerMenu(kind) {
   menu.hidden = false;
 }
 function srtToVtt(text) {
-  // v281: cue settings pin subtitles at line:84% — above the bottom
-  // controls, centred, fully visible (default sat too low / cropped).
+  // SUBTITLE_BLACK_V335: cue settings pin subtitles at line:88% —
+  // in the black area below the picture, a little up so every line
+  // stays visible above the bottom controls, centred. Any line:
+  // already in the file is moved to 88% too (owner 2026-12-15).
   let body = String(text || '').replace(/\r\n/g, '\n').replace(/^WEBVTT[^\n]*\n/, '')
     .replace(/(\d+:\d+:\d+),(\d+)/g, '$1.$2').replace(/^\d+\s*$/gm, '').trim();
   body = body.replace(/((?:\d+:)?\d{2}:\d{2}\.\d{3}\s*-->\s*(?:\d+:)?\d{2}:\d{2}\.\d{3})([^\n]*)/g,
-    (m, timing, settings) => timing + (/line:/.test(settings) ? settings : ' line:84% position:50% size:92% align:center'));
+    (m, timing, settings) => timing + (/line:/.test(settings) ? settings.replace(/line:[^\s]+/, 'line:88%') : ' line:88% position:50% size:92% align:center'));
   return 'WEBVTT\n\n' + body;
 }
 function attachSubtitle(text, label) {
