@@ -52,6 +52,14 @@ class LicenseTests(unittest.TestCase):
         ]
         self.assertEqual(hunt._file_choice(files), "high.mp4")
 
+    def test_preserves_actual_verified_dimensions(self):
+        files = [
+            {"name": "720.mp4", "format": "MPEG4", "width": "1280", "height": "720", "size": "3000"},
+            {"name": "1080.mp4", "format": "MPEG4", "width": "1920", "height": "1080", "size": "5000"},
+        ]
+        self.assertEqual(hunt._file_details(files), {
+            "name": "1080.mp4", "height": 1080, "width": 1920, "size": 5000})
+
     def test_duration_parser(self):
         self.assertEqual(hunt._duration_seconds("01:20:30"), 4830)
         self.assertEqual(hunt._duration_seconds(""), 0)
