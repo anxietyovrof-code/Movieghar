@@ -1,13 +1,13 @@
 {
  "addedLast7Days": {
   "movie": 565,
-  "natok": 650,
+  "natok": 652,
   "series": 180
  },
- "addedLast7DaysTotal": 1395,
+ "addedLast7DaysTotal": 1397,
  "bugScan": {
-  "checkedAt": "2026-12-15T22:20:52.169972+00:00",
-  "entries": 4391,
+  "checkedAt": "2026-12-15T23:22:58.091946+00:00",
+  "entries": 4393,
   "counts": {
    "missing poster": 0,
    "missing year": 68,
@@ -626,11 +626,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v340",
     "statusAgeHours": 0.0,
-    "statusTitles": 4391,
+    "statusTitles": 4393,
     "appVersion": "v340",
     "manifestVersion": "v340",
     "sitemapLastmod": "2026-12-16",
-    "backupAgeHours": 5.6,
+    "backupAgeHours": 6.7,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-16",
     "daysSinceNewest": 0,
@@ -664,11 +664,11 @@
  },
  "byKind": {
   "movie": 1955,
-  "natok": 1991,
+  "natok": 1993,
   "series": 445
  },
  "complaints": {
-  "checkedAt": "2026-12-15T22:20:42.909834+00:00",
+  "checkedAt": "2026-12-15T23:22:49.136341+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -744,22 +744,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 5.6,
+   "ageHours": 6.7,
    "entries": 4376,
    "present": true
   },
   "checkedDate": "2026-12-16",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4391,
+  "feedEntries": 4393,
   "hosts": [
    {
-    "feedEntries": 4390,
+    "feedEntries": 4391,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4390,
+    "feedEntries": 4391,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -895,7 +895,17 @@
   {
    "addedDate": "2026-12-16",
    "kind": "natok",
+   "name": "Boss I Hate You"
+  },
+  {
+   "addedDate": "2026-12-16",
+   "kind": "natok",
    "name": "Biyer Ful"
+  },
+  {
+   "addedDate": "2026-12-16",
+   "kind": "natok",
+   "name": "Are Amrana Emoni"
   },
   {
    "addedDate": "2026-12-15",
@@ -941,16 +951,6 @@
    "addedDate": "2026-12-15",
    "kind": "natok",
    "name": "দূরে যাওয়ার আগে"
-  },
-  {
-   "addedDate": "2026-12-15",
-   "kind": "natok",
-   "name": "তোমায় দিলাম ছুটি"
-  },
-  {
-   "addedDate": "2026-12-15",
-   "kind": "natok",
-   "name": "ঝগড়াটে জামাই"
   }
  ],
  "selfDiagnosis": {
@@ -963,6 +963,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4391,
+ "totalTitles": 4393,
  "windowDays": 7
 }
