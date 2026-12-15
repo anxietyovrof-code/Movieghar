@@ -65,6 +65,20 @@ class PeerTubeValidationTests(unittest.TestCase):
             [{"playlistUrl":"https://evil.example/watch.m3u8","files":[{"resolution":{"id":1080,"label":"1080p"}}]}],
             "https://peer.tube"))
 
+    def test_media_probe_never_follows_redirects(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        response = SimpleNamespace(
+            url="https://peer.tube/download/redirect",
+            status_code=302,
+            headers={"Content-Type":"video/mp4","Content-Length":"123"},
+            close=lambda: None,
+        )
+        with patch.object(hunt.core, "requests", SimpleNamespace(
+            head=lambda *args, **kwargs: (self.assertIs(kwargs.get("allow_redirects"), False), response)[1]
+        )):
+            self.assertFalse(hunt._head("https://peer.tube/download/file.mp4", "https://peer.tube"))
+
     def test_year_and_runtime_gates(self):
         self.assertEqual(hunt._year({"originallyPublishedAt":"2021-01-01T00:00:00Z"}),2021)
         self.assertEqual(hunt._year({"publishedAt":"2018-01-01T00:00:00Z"}),0)
