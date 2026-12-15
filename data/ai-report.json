@@ -1,13 +1,13 @@
 {
  "addedLast7Days": {
   "movie": 1121,
-  "natok": 1885,
-  "series": 364
+  "natok": 1886,
+  "series": 365
  },
- "addedLast7DaysTotal": 3370,
+ "addedLast7DaysTotal": 3372,
  "bugScan": {
-  "checkedAt": "2026-12-15T10:25:53.976980+00:00",
-  "entries": 4317,
+  "checkedAt": "2026-12-15T11:42:27.846399+00:00",
+  "entries": 4319,
   "counts": {
    "missing poster": 0,
    "missing year": 68,
@@ -22,7 +22,7 @@
    "swVersion": "v330",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 38,
+   "singleEpisodeSeries": 39,
    "singleEpisodeSample": [
     "Takar Kache Bikri (টাকার কাছে বিক্রি)",
     "Nokkhotrer Jalana (নক্ষত্রের জানালা)",
@@ -37,9 +37,9 @@
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 439,
-    "episodes": 21090,
-    "singleEpisodeSeries": 38,
+    "series": 440,
+    "episodes": 21093,
+    "singleEpisodeSeries": 39,
     "gappedSeries": 79,
     "reminderQueue": [
      {
@@ -351,6 +351,20 @@
       ]
      },
      {
+      "name": "Mere Meherbaan",
+      "providerName": "HUM Classics (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-15",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
       "name": "Morichika",
       "providerName": "Chorki (Official)",
       "episodes": 1,
@@ -475,25 +489,11 @@
        "recently active (running?)",
        "new series"
       ]
-     },
-     {
-      "name": "ZOMBIE LAND SAGA REVENGE Anime Times",
-      "providerName": "Anime Times India (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-13",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 21090,
+   "totalEpisodes": 21093,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -510,11 +510,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v330",
     "statusAgeHours": 0.0,
-    "statusTitles": 4317,
+    "statusTitles": 4319,
     "appVersion": "v330",
     "manifestVersion": "v330",
     "sitemapLastmod": "2026-12-15",
-    "backupAgeHours": 0.0,
+    "backupAgeHours": 1.3,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-15",
     "daysSinceNewest": 0,
@@ -528,8 +528,8 @@
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
-   "38 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 38 single-episode + 79 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "39 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 39 single-episode + 79 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
@@ -548,11 +548,11 @@
  },
  "byKind": {
   "movie": 1912,
-  "natok": 1966,
-  "series": 439
+  "natok": 1967,
+  "series": 440
  },
  "complaints": {
-  "checkedAt": "2026-12-15T10:25:47.675584+00:00",
+  "checkedAt": "2026-12-15T11:42:16.990294+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -628,22 +628,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 0.0,
+   "ageHours": 1.3,
    "entries": 4317,
    "present": true
   },
   "checkedDate": "2026-12-15",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4317,
+  "feedEntries": 4319,
   "hosts": [
    {
-    "feedEntries": 4311,
+    "feedEntries": 4317,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4311,
+    "feedEntries": 4317,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -764,6 +764,11 @@
   {
    "addedDate": "2026-12-15",
    "kind": "natok",
+   "name": "দূরে যাওয়ার আগে"
+  },
+  {
+   "addedDate": "2026-12-15",
+   "kind": "natok",
    "name": "তোমায় দিলাম ছুটি"
   },
   {
@@ -830,11 +835,6 @@
    "addedDate": "2026-12-15",
    "kind": "movie",
    "name": "The Dark Goddess: The Ziegfeld Follies - May Leslie And Her Men"
-  },
-  {
-   "addedDate": "2026-12-15",
-   "kind": "movie",
-   "name": "The Dark Goddess: Sexy Videos, Part 4"
   }
  ],
  "selfDiagnosis": {
@@ -847,6 +847,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4317,
+ "totalTitles": 4319,
  "windowDays": 7
 }
