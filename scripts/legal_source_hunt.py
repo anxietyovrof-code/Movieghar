@@ -133,29 +133,33 @@ def _catalog_license_code(license_url):
     return patterns.get(str(license_url or ""), "")
 
 
-def _file_choice(files):
+def _file_details(files):
     candidates = []
     for item in files if isinstance(files, list) else []:
         if not isinstance(item, dict):
             continue
-        name = str(item.get("name") or "")
-        fmt = str(item.get("format") or "").casefold()
+        name = str(item.get('name') or '')
+        fmt = str(item.get('format') or '').casefold()
         try:
-            height = int(item.get("height") or 0)
-            width = int(item.get("width") or 0)
-            size = int(item.get("size") or 0)
+            height = int(item.get('height') or 0)
+            width = int(item.get('width') or 0)
+            size = int(item.get('size') or 0)
         except (TypeError, ValueError):
             continue
-        if (not name.lower().endswith(".mp4") or "/" in name or "\\" in name or
-                fmt not in ("mpeg4", "mpeg-4", "mp4") or
+        if (not name.lower().endswith('.mp4') or '/' in name or chr(92) in name or
+                fmt not in ('mpeg4', 'mpeg-4', 'mp4') or
                 height < 720 or width < 1280 or size <= 0):
             continue
-        candidates.append((height, size, name))
+        candidates.append((height, width, size, name))
     if not candidates:
         return None
-    candidates.sort(reverse=True)
-    return candidates[0][2]
+    height, width, size, name = max(candidates)
+    return {'name': name, 'height': height, 'width': width, 'size': size}
 
+
+def _file_choice(files):
+    details = _file_details(files)
+    return details['name'] if details else None
 
 def _search_url():
     licenses = sorted(LICENSES)
@@ -224,12 +228,12 @@ def run(root, limit=5, dry_run=False):
         if runtime < core.MIN_DURATION_S:
             core.log(f"[ia-cc] skip {title[:60]} — full runtime unverifiable/too short.")
             continue
-        filename = _file_choice((metadata_payload or {}).get("files"))
-        if not filename:
+        media = _file_details((metadata_payload or {}).get("files"))
+        if not media:
             core.log(f"[ia-cc] skip {title[:60]} — no MP4 with verified 720p dimensions.")
             continue
         video_url = (IA_ROOT + "/download/" + urllib.parse.quote(identifier, safe="") +
-                     "/" + urllib.parse.quote(filename, safe=""))
+                     "/" + urllib.parse.quote(media["name"], safe=""))
         if video_url in existing_urls or not _head_ok(video_url, video=True):
             core.log(f"[ia-cc] skip {title[:60]} — MP4 HEAD/redirect check failed.")
             continue
@@ -252,9 +256,9 @@ def run(root, limit=5, dry_run=False):
             "sourceType": "creative_commons",
             "sourceLicense": _catalog_license_code(license_url),
             "licenseUrl": license_url,
-            "width": 1280,
-            "height": 720,
-            "resolution": "720p",
+            "width": media["width"],
+            "height": media["height"],
+            "resolution": str(media["height"]) + "p",
             "videoUrl": video_url,
             "year": int(year_text),
         }
