@@ -81,7 +81,7 @@ def _head_ok(url, video=False):
         response.close()
         if not (good_host and status_ok):
             return False
-        if video and ("video/mp4" not in content_type or size <= 0):
+        if video and (not any(t in content_type for t in ("video/mp4", "application/octet-stream")) or size <= 0):
             return False
         if not video and not content_type.startswith("image/"):
             return False
