@@ -91,6 +91,10 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python3 scripts/free_ai_hunt.py --limit-per-channel 10
 
+      - name: Compile ChatGPT legal-source adapter
+        timeout-minutes: 2
+        run: python3 -m py_compile scripts/legal_source_hunt.py
+
       - name: ChatGPT independent legal-source hunt (Internet Archive CC)
         id: chatgpt-ia-cc
         timeout-minutes: 8
