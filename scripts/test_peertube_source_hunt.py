@@ -94,6 +94,9 @@ class PeerTubeValidationTests(unittest.TestCase):
         writer.assert_called_once()
         self.assertEqual(writer.call_args.args[1][0]["year"],2021)
         self.assertEqual(writer.call_args.args[1][0]["addedBy"],"ChatGPT")
+        search_queries = [u for u in calls if "/api/v1/search/videos?" in u]
+        self.assertTrue(any("hasWebVideoFiles=true" in u for u in search_queries))
+        self.assertTrue(any("hasHLSFiles=true" in u for u in search_queries))
 
     def test_failed_direct_media_validation_never_writes(self):
         from unittest.mock import patch
