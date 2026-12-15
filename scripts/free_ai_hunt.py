@@ -7523,7 +7523,7 @@ DOWNLOADABLE_MP4_20261214 = True
 DOWNLOAD_QUALITY_V321 = True  # owner 2026-12-14: real download, gold button, honest 480p-4K renditions (guide ch. AA)
 TRENDING_LAYOUT_V318 = True  # v319 owner screenshot: Trending header wraps (no View-all overlap); pre-2000 never surfaces; Trending/Recently Added = addedDate newest + year>=2010 only (no 1928/1954 classics from cloud/local seeds). Guide ch. Y.
 ROADMAP_MISSING_V313 = True  # v313: missing points round 2 (owner 2026-12-14)  # v312: remaining roadmap points, static alternatives (owner 2026-12-14)  # v310: 120-point roadmap (owner 2026-12-14 "এগুলো করো" + "এআই কে ও শিখাও")  # v299: canonical relative (./ + player.html) so each host is its own canonical; hosts stay separate, never hardcode one host (owner 2026-12-14)  # v298: 4K app icon 3840x3840 vector icons/icon.svg + manifest sizes 3840x3840 (owner 2026-12-14 "4k icon site app e lagaw")
-LEGAL_FREE_SOURCES = ("upload.wikimedia.org", "images-assets.nasa.gov",
+LEGAL_FREE_SOURCES = ("archive.org", "upload.wikimedia.org", "images-assets.nasa.gov",
                       "download.blender.org", "cdn.eso.org", "www.eso.org",
                       "www.esa.int", "www.loc.gov", "tile.loc.gov",
                       "catalog.archives.gov")  # ALL_LEGAL_SOURCES_V315
@@ -7550,6 +7550,8 @@ FRESH_CODE_MARKERS = {
     "player.html": ("og:title", "canonical", "মুভিঘর", "rel=\"icon\"", "icons/icon.svg"),
     "robots.txt": ("Sitemap:",),
     "docs/FREE_AI_GUIDE.md": ("AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "PROBLEM_FIX_V325", "ADULT_LEGAL_SOURCES_V328", "ADULT_NEW_FIRST_V329", "ADULT_PLAY_FIX_V330", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332", "ALL_EPISODES_COMPLETE_V333", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337"),
+    "scripts/legal_source_hunt.py": ("IA_CC_HUNT_V1",),
+    "scripts/peertube_source_hunt.py": ("PEERTUBE_CC_HUNT_V1",),
     "scripts/free_ai_hunt.py": ("GOOD_MOVIE_MIN_RATING",
                                 "_good_movie_block",  # v284 good-movie gate
                                 "BUG_FIX_LOOP_MAX",
