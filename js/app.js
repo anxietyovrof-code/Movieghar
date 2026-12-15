@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v328'; /* ADULT_LEGAL_SOURCES_V328 NBC_REFRESH_V326 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v329'; /* ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -802,9 +802,10 @@ function adultQuery(q, page) {
 // future ones. Search matches the same fields as the main search.
 function feedAdultItems(query) {
   const list = (S.library || []).filter(it => it.adult);
-  // v170: browse view — newest feed movies first (addedDate desc; same
-  // date keeps feed order — sort is stable). Search keeps its own path.
-  if (!query) return list.slice().sort((a, b) => String(b.addedDate || '').localeCompare(String(a.addedDate || '')));
+  // v170/v329 ADULT_NEW_FIRST_V329: browse view — newest 18+ movies
+  // FIRST (addedDate desc; same date = later feed entry first, so a
+  // just-added title always tops the 18+ tab). Search keeps its path.
+  if (!query) return list.map((it, ix) => [it, ix]).sort((x, y) => String(y[0].addedDate || '').localeCompare(String(x[0].addedDate || '')) || y[1] - x[1]).map(x => x[0]);
   const nq = norm(query);
   return list.filter(it => norm(it.name).includes(nq) || norm(it.description || '').includes(nq) || norm(it.genre || '').includes(nq) || norm(it.language || '').includes(nq) || norm(it.industry || '').includes(nq) || norm(String(it.year || '')).includes(nq) || norm((it.cast || []).join(' ')).includes(nq));
 }
