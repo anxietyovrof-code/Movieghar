@@ -5,11 +5,11 @@ import peertube_source_hunt as hunt
 
 class PeerTubeValidationTests(unittest.TestCase):
     def test_only_explicit_reusable_builtin_licences(self):
-        self.assertEqual(hunt._license({"licence":{"id":1}})[0], "CC-BY-3.0")
-        self.assertEqual(hunt._license({"licence":{"id":2}})[0], "CC-BY-SA-3.0")
-        self.assertEqual(hunt._license({"licence":{"id":7}})[0], "CC0")
-        for value in (0, 3, 4, 5, 6, 8, "unknown"):
-            self.assertIsNone(hunt._license({"licence":{"id":value}}))
+        self.assertIn("Attribution", hunt._license({"licence":{"label":"Attribution"}})[0])
+        self.assertIn("ShareAlike", hunt._license({"licence":{"label":"Attribution - Share Alike"}})[0])
+        self.assertIn("Public Domain", hunt._license({"licence":{"label":"Public Domain"}})[0])
+        for label in ("", "Attribution - NonCommercial", "Attribution - NoDerivatives", "unknown"):
+            self.assertIsNone(hunt._license({"licence":{"label":label}}))
 
     def test_rejects_unapproved_instances(self):
         self.assertEqual(hunt._instance("https://peer.tube"), "https://peer.tube")
@@ -25,15 +25,15 @@ class PeerTubeValidationTests(unittest.TestCase):
         self.assertFalse(hunt._safe_url("http://peer.tube/file.mp4", "https://peer.tube"))
 
     def test_requires_hd_downloadable_video(self):
-        valid = {"files":[{"width":1920,"height":1080,"size":1234,
-                           "fileDownloadUrl":"https://peer.tube/download/abc"}]}
-        self.assertEqual(hunt._video_url(valid,"https://peer.tube")["height"],1080)
-        for f in (
+        valid = {"width":1920,"height":1080,"size":1234,
+                 "fileDownloadUrl":"https://peer.tube/download/abc"}
+        self.assertEqual(hunt._source_file(valid,"https://peer.tube")["height"],1080)
+        for source in (
             {"width":640,"height":360,"size":1234,"fileDownloadUrl":"https://peer.tube/x"},
             {"width":1920,"height":1080,"size":0,"fileDownloadUrl":"https://peer.tube/x"},
             {"width":1920,"height":1080,"size":1234,"fileDownloadUrl":"https://evil.example/x"},
         ):
-            self.assertIsNone(hunt._video_url({"files":[f]},"https://peer.tube"))
+            self.assertIsNone(hunt._source_file(source,"https://peer.tube"))
 
     def test_year_and_runtime_gates(self):
         self.assertEqual(hunt._year({"originallyPublishedAt":"2021-01-01T00:00:00Z"}),2021)
@@ -45,13 +45,15 @@ class PeerTubeValidationTests(unittest.TestCase):
         from unittest.mock import patch
         video = {"uuid":"id-1","name":"Sample feature film","originallyPublishedAt":"2021-01-01",
                  "duration":5400,"isLive":False,"downloadEnabled":True}
-        detail = {"downloadEnabled":True,"licence":{"id":1},"files":[{"width":1920,"height":1080,"size":1000,
-                  "fileDownloadUrl":"https://peer.tube/download/id-1"}]}
+        detail = {"downloadEnabled":True,"licence":{"label":"Attribution"}}
+        source = {"width":1920,"height":1080,"size":1000,
+                  "fileDownloadUrl":"https://peer.tube/download/id-1"}
         calls=[]
         def fake_json(url, instance):
             calls.append(url)
             if "/api/v1/search/videos?" in url: return {"data":[video]}
-            if "/api/v1/videos/id-1" in url: return detail
+            if url.endswith("/api/v1/videos/id-1"): return detail
+            if url.endswith("/api/v1/videos/id-1/source"): return source
             return None
         with patch.object(hunt.core,"requests",object()), \
              patch.object(hunt.core,"load_feed",return_value=([],set(),set())), \
@@ -67,11 +69,13 @@ class PeerTubeValidationTests(unittest.TestCase):
     def test_failed_direct_media_validation_never_writes(self):
         from unittest.mock import patch
         video = {"uuid":"id-2","name":"Feature film","originallyPublishedAt":"2021-01-01","duration":5400}
-        detail = {"downloadEnabled":True,"licence":{"id":1},"files":[{"width":640,"height":360,"size":1000,
-                  "fileDownloadUrl":"https://peer.tube/download/id-2"}]}
+        detail = {"downloadEnabled":True,"licence":{"label":"Attribution"}}
+        source = {"width":640,"height":360,"size":1000,
+                  "fileDownloadUrl":"https://peer.tube/download/id-2"}
         def fake_json(url, instance):
             if "/api/v1/search/videos?" in url: return {"data":[video]}
-            if "/api/v1/videos/id-2" in url: return detail
+            if url.endswith("/api/v1/videos/id-2"): return detail
+            if url.endswith("/api/v1/videos/id-2/source"): return source
             return None
         with patch.object(hunt.core,"requests",object()), \
              patch.object(hunt.core,"load_feed",return_value=([],set(),set())), \
