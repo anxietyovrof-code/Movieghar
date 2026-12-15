@@ -1,13 +1,13 @@
 {
  "addedLast7Days": {
   "movie": 1136,
-  "natok": 1891,
-  "series": 365
+  "natok": 1894,
+  "series": 368
  },
- "addedLast7DaysTotal": 3392,
+ "addedLast7DaysTotal": 3398,
  "bugScan": {
-  "checkedAt": "2026-12-15T13:42:19.430525+00:00",
-  "entries": 4339,
+  "checkedAt": "2026-12-15T14:44:23.565723+00:00",
+  "entries": 4345,
   "counts": {
    "missing poster": 0,
    "missing year": 68,
@@ -22,7 +22,7 @@
    "swVersion": "v337",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 19,
+   "singleEpisodeSeries": 22,
    "singleEpisodeSample": [
     "Takar Kache Bikri (টাকার কাছে বিক্রি)",
     "Nokkhotrer Jalana (নক্ষত্রের জানালা)",
@@ -37,9 +37,9 @@
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 440,
-    "episodes": 21832,
-    "singleEpisodeSeries": 15,
+    "series": 443,
+    "episodes": 21835,
+    "singleEpisodeSeries": 18,
     "gappedSeries": 75,
     "reminderQueue": [
      {
@@ -141,6 +141,34 @@
       ]
      },
      {
+      "name": "The Innocents",
+      "providerName": "tabii watch (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-15",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "The Shadow Team",
+      "providerName": "tabii watch (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-15",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
       "name": "Tomb Raider King SUBDUB",
       "providerName": "Crunchyroll (Official)",
       "episodes": 1,
@@ -203,6 +231,19 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-13",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
+     },
+     {
+      "name": "Fatih Sultan of Conquests",
+      "providerName": "tabii watch (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-15",
       "reasons": [
        "single-episode",
        "recently active (running?)"
@@ -566,89 +607,11 @@
        "44 missing episode(s)",
        "recently active (running?)"
       ]
-     },
-     {
-      "name": "Bantul The Great",
-      "providerName": "Zee Bangla (Official)",
-      "episodes": 20,
-      "maxEpisode": 540,
-      "missingCount": 520,
-      "missingSample": [
-       1,
-       2,
-       3,
-       4,
-       5,
-       6,
-       7,
-       8,
-       9,
-       10,
-       11,
-       12
-      ],
-      "lastAdded": "2026-12-15",
-      "reasons": [
-       "520 missing episode(s)",
-       "recently active (running?)"
-      ]
-     },
-     {
-      "name": "Bishesh Drashtabba (বিশেষ দ্রষ্টব্য)",
-      "providerName": "SATV Natok (Official)",
-      "episodes": 23,
-      "maxEpisode": 48,
-      "missingCount": 25,
-      "missingSample": [
-       1,
-       2,
-       3,
-       5,
-       6,
-       7,
-       11,
-       12,
-       14,
-       20,
-       21,
-       22
-      ],
-      "lastAdded": "2026-12-07",
-      "reasons": [
-       "25 missing episode(s)",
-       "recently active (running?)"
-      ]
-     },
-     {
-      "name": "Bokulpur S2 (বকুলপুর সিজন ২)",
-      "providerName": "Deepto TV (Official)",
-      "episodes": 788,
-      "maxEpisode": 841,
-      "missingCount": 53,
-      "missingSample": [
-       708,
-       789,
-       790,
-       791,
-       792,
-       793,
-       794,
-       795,
-       796,
-       797,
-       798,
-       799
-      ],
-      "lastAdded": "2026-12-13",
-      "reasons": [
-       "53 missing episode(s)",
-       "recently active (running?)"
-      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 21832,
+   "totalEpisodes": 21835,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -665,11 +628,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v337",
     "statusAgeHours": 0.0,
-    "statusTitles": 4339,
+    "statusTitles": 4345,
     "appVersion": "v337",
     "manifestVersion": "v337",
     "sitemapLastmod": "2026-12-15",
-    "backupAgeHours": 3.3,
+    "backupAgeHours": 4.3,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-15",
     "daysSinceNewest": 0,
@@ -683,19 +646,18 @@
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
-   "19 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 15 single-episode + 75 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "22 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 18 single-episode + 75 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
    "rule": "অনবরত বাগ ফিক্স: প্রতি ঘণ্টায় স্ক্যান→নিরাপদ ফিক্স→আবার স্ক্যান, বলতে হবে না; কোড/প্লেয়ার বাগ জোরে রিপোর্টে থাকবে যতক্ষণ না ঠিক হয় (v286)",
    "rounds": 2,
    "fixed": [
-    "totalEpisodes->74: Pyar Ka Fasana",
     "az-maintain: status/sitemap/version refreshed",
     "az-maintain: status/sitemap/version refreshed"
    ],
-   "fixedCount": 3,
+   "fixedCount": 2,
    "remainingBugs": [
     "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club"
    ],
@@ -704,11 +666,11 @@
  },
  "byKind": {
   "movie": 1927,
-  "natok": 1972,
-  "series": 440
+  "natok": 1975,
+  "series": 443
  },
  "complaints": {
-  "checkedAt": "2026-12-15T13:42:09.741987+00:00",
+  "checkedAt": "2026-12-15T14:44:13.991977+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -784,22 +746,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 3.3,
+   "ageHours": 4.3,
    "entries": 4317,
    "present": true
   },
   "checkedDate": "2026-12-15",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4339,
+  "feedEntries": 4345,
   "hosts": [
    {
-    "feedEntries": 4336,
+    "feedEntries": 4339,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4336,
+    "feedEntries": 4339,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -925,6 +887,11 @@
   {
    "addedDate": "2026-12-15",
    "kind": "natok",
+   "name": "পোড়া কপাল"
+  },
+  {
+   "addedDate": "2026-12-15",
+   "kind": "natok",
    "name": "দূরে যাওয়ার আগে"
   },
   {
@@ -959,6 +926,11 @@
   },
   {
    "addedDate": "2026-12-15",
+   "kind": "natok",
+   "name": "অগ্নি"
+  },
+  {
+   "addedDate": "2026-12-15",
    "kind": "series",
    "name": "Yeh Dil"
   },
@@ -981,16 +953,6 @@
    "addedDate": "2026-12-15",
    "kind": "movie",
    "name": "Tiyaan"
-  },
-  {
-   "addedDate": "2026-12-15",
-   "kind": "movie",
-   "name": "The Sexual Torture Chamber of Doctor Josefel"
-  },
-  {
-   "addedDate": "2026-12-15",
-   "kind": "natok",
-   "name": "The Mirror"
   }
  ],
  "selfDiagnosis": {
@@ -1003,6 +965,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4339,
+ "totalTitles": 4345,
  "windowDays": 7
 }
