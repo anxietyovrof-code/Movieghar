@@ -284,5 +284,18 @@
     "addedDate": "2026-12-15",
     "provider": "blender-open-movies",
     "providerName": "Blender Studio Official (CC BY 4.0)"
+  },
+  {
+    "name": "WING IT! — Full Movie",
+    "kind": "movie",
+    "genre": "Animation / Comedy",
+    "year": 2023,
+    "language": "English",
+    "description": "Blender Studio-এর অফিসিয়াল ওপেন মুভি। Creative Commons Attribution 4.0 (CC BY 4.0); Wikimedia Commons-এর 720p WebM ভিডিও। কৃতিত্ব: Blender Studio.",
+    "rating": null,
+    "videoUrl": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/38/WING_IT%21_-_Blender_Open_Movie-full_movie.webm/WING_IT%21_-_Blender_Open_Movie-full_movie.webm.720p.vp9.webm",
+    "addedDate": "2026-12-15",
+    "provider": "blender-open-movies",
+    "providerName": "Blender Studio Official / Wikimedia Commons (CC BY 4.0)"
   }
 ]
