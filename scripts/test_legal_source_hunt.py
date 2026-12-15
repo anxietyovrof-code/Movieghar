@@ -1,0 +1,57 @@
+"""Offline unit tests for the bounded legal-source adapter."""
+import unittest
+
+import legal_source_hunt as hunt
+
+
+class LicenseTests(unittest.TestCase):
+    def test_accepts_explicit_cc_by(self):
+        self.assertEqual(
+            hunt._license({"licenseurl": "https://creativecommons.org/licenses/by/4.0/"}),
+            "https://creativecommons.org/licenses/by/4.0/")
+
+    def test_rejects_nc_nd_and_unknown_licenses(self):
+        for url in (
+            "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+            "https://creativecommons.org/licenses/by-nc/4.0/",
+            "https://example.com/license",
+            "https://creativecommons.org/licenses/by/4.0/?redirect=1",
+        ):
+            with self.subTest(url=url):
+                self.assertEqual(hunt._license({"licenseurl": url}), "")
+
+    def test_rejects_non_archive_urls(self):
+        for url in (
+            "http://archive.org/metadata/x",
+            "https://archive.org.evil.example/metadata/x",
+            "https://user:pass@archive.org/metadata/x",
+            "https://127.0.0.1/metadata/x",
+        ):
+            with self.subTest(url=url):
+                self.assertFalse(hunt._safe_archive_url(url))
+
+    def test_accepts_archive_subdomain(self):
+        self.assertTrue(hunt._safe_archive_url("https://ia801.archive.org/metadata/x"))
+
+    def test_only_selects_verified_720p_mp4(self):
+        files = [
+            {"name": "low.mp4", "format": "MPEG4", "width": "640", "height": "360", "size": "1000"},
+            {"name": "high.mkv", "format": "Matroska", "width": "1920", "height": "1080", "size": "2000"},
+            {"name": "high.mp4", "format": "MPEG4", "width": "1920", "height": "1080", "size": "3000"},
+            {"name": "nested/path.mp4", "format": "MPEG4", "width": "1920", "height": "1080", "size": "4000"},
+        ]
+        self.assertEqual(hunt._file_choice(files), "high.mp4")
+
+    def test_duration_parser(self):
+        self.assertEqual(hunt._duration_seconds("01:20:30"), 4830)
+        self.assertEqual(hunt._duration_seconds(""), 0)
+        self.assertEqual(hunt._duration_seconds("unknown"), 0)
+
+    def test_search_range_is_2010_plus(self):
+        from urllib.parse import parse_qs, urlparse
+        query = parse_qs(urlparse(hunt._search_url()).query)["q"][0]
+        self.assertIn("year:[2010 TO", query)
+
+
+if __name__ == "__main__":
+    unittest.main()
