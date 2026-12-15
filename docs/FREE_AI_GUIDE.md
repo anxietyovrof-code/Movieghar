@@ -1071,3 +1071,15 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - একটা খারাপ poster host পুরো feed write/hourly run আটকাবে না:
   poster বদলে YouTube thumbnail বা বাদ, write চলবে; খারাপ URL
   কখনো publish নয়।
+
+## AF. 18+ বৈধ সোর্স (মালিক 2026-12-15)
+- Marker `ADULT_LEGAL_SOURCES_V328` হারালে প্রতি ঘণ্টার bug-scan-এ বাগ।
+- 18+ মুভি শুধু বৈধ সোর্স থেকে: অফিসিয়াল স্টুডিও YouTube
+  (embeddable, oEmbed 200, ফুল মুভি) অথবা নির্মাতার নিজের
+  Creative Commons / public-domain লাইসেন্স প্রমাণসহ ফাইল
+  (যেমন David Bruce-এর Dark Goddess, CC BY-NC)। IA user-upload
+  মানেই বৈধ নয় — লাইসেন্স/নির্মাতা প্রমাণ ছাড়া যোগ নয়।
+- সব 18+ এন্ট্রি `adult: true`, কমপক্ষে 720p যাচাই করা,
+  শুধু 18+ ট্যাবে — Home/search/hero/watchlist/favorites/history-তে নয়।
+- অনানুষ্ঠানিক আপলোড, pirated কপি, tube-site ডাউনলোড কখনো নয়;
+  tube সাইট শুধু লিংক কার্ড হিসেবে 18+ ফোল্ডারে থাকতে পারে।
