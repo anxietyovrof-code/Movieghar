@@ -313,7 +313,7 @@ const IDB = {
 };
 
 /* ---------------- URL allowlist & validation ---------------- */
-const VIDEO_HOSTS = ['archive.org', 'media.w3.org', 'vjs.zencdn.net', 'interactive-examples.mdn.mozilla.net', 'download.blender.org', 'upload.wikimedia.org', 'images-assets.nasa.gov', 'streaming.madanichannel.tv' /* v288 legal free sources beyond YouTube/Archive: Wikimedia Commons CC + NASA public domain */, 'ekusheyserver.com', 'live.alarabiya.net', 'cdn.eso.org', 'www.eso.org', 'www.esa.int', 'www.loc.gov', 'tile.loc.gov', 'catalog.archives.gov' /* ALL_LEGAL_SOURCES_V315: ESO/ESA/Library of Congress/National Archives official public files */];
+const VIDEO_HOSTS = ['archive.org', 'media.w3.org', 'vjs.zencdn.net', 'interactive-examples.mdn.mozilla.net', 'download.blender.org', 'upload.wikimedia.org', 'images-assets.nasa.gov', 'streaming.madanichannel.tv' /* v288 legal free sources beyond YouTube/Archive: Wikimedia Commons CC + NASA public domain */, 'ekusheyserver.com', 'live.alarabiya.net', 'cdn.eso.org', 'www.eso.org', 'www.esa.int', 'www.loc.gov', 'tile.loc.gov', 'catalog.archives.gov'];
 function isAllowedVideoUrl(u) {
   try {
     const url = new URL(u, location.href);
@@ -322,7 +322,7 @@ function isAllowedVideoUrl(u) {
     if (url.hostname === location.hostname) return true; // same-origin relative assets
     const host = url.hostname.toLowerCase();
     if (VIDEO_HOSTS.includes(host)) return true;
-    if (host.endsWith('.archive.org') || host.endsWith('.w3.org') || host.endsWith('.blender.org') || host.endsWith('.wikimedia.org') || host.endsWith('.nasa.gov') || host.endsWith('.eso.org') || host.endsWith('.esa.int') || host.endsWith('.loc.gov') || host.endsWith('.archives.gov')) return true; /* ALL_LEGAL_SOURCES_V315 */
+    if (host === 'archive.org' || host.endsWith('.archive.org') || host.endsWith('.w3.org') || host.endsWith('.blender.org') || host.endsWith('.wikimedia.org') || host.endsWith('.nasa.gov') || host.endsWith('.eso.org') || host.endsWith('.esa.int') || host.endsWith('.loc.gov') || host.endsWith('.archives.gov')) return true; /* ALL_LEGAL_SOURCES_V315 */
     return false;
   } catch (e) { return false; }
 }
@@ -436,6 +436,8 @@ function feedItemToTitle(m, i, providerId) {
     country: m.country || '', industry: m.industry || '',
     description: m.description || '', rating: typeof m.rating === 'number' ? m.rating : null,
     addedDate: m.addedDate || '', /* v130: hunt stamps this ("2026-12-07"); it was dropped here, so 'newest' sort + Trending saw undefined */
+    addedBy: m.addedBy || '', sourceType: m.sourceType || '',
+    sourceLicense: m.sourceLicense || m.license || '', licenseUrl: m.licenseUrl || '',
     videoUrl: m.videoUrl || '', poster: m.poster || null,
     youtubeId: m.youtubeId || '',
     episodes: (m.episodes || []).map(ep => ({ title: ep.title || '', youtubeId: ep.youtubeId || '', video: ep.video || '', videoUrl: ep.videoUrl || '', poster: ep.poster || (ep.youtubeId ? 'https://i.ytimg.com/vi/' + ep.youtubeId + '/maxresdefault.jpg' : ''), note: ep.note || '' })), /* v295: derivable maxres ep posters stripped from feed (413), rebuilt here */
