@@ -2804,6 +2804,33 @@ def _series_season(name):
     return None
 
 
+def _clean_series_base(name):
+    """Clean search/match base from a messy feed series name
+    (ALL_EPISODES_COMPLETE_V333). Search hunts seeded junk names like
+    'Jama Taqseem CC - 10 September 2025 Mawra Hocane ... - HUM TV' or
+    'WITCH WATCH Anime Times'; searching that verbatim on the official
+    channel finds nothing, so the series stayed at 1 episode forever.
+    Cut sponsor/date/cast/channel junk, keep the real title."""
+    t = re.sub(r"\s*\([^)]*\)\s*", " ", name or "")
+    t = re.sub(r"\s*[—-]\s*(Season|সিজন)\s*\d+.*$", "", t, flags=re.I)
+    for pat in (r"\s*[-–]\s*Eng\s*Sub\b.*$", r"\s+Eng\s*Sub\b.*$",
+                r"\s*[-–]\s*CC\b.*$", r"\s+CC\s*[-–].*$",
+                r"\s*[-–]\s*Digitally Presented.*$",
+                r"\s+Digitally Presented.*$",
+                r"\s*[-–]\s*Presented by\b.*$",
+                r"\s+Presented by\b.*$",
+                r"\s+Anime Times\b.*$", r"\s+Full SUBDUB\b.*$",
+                r"\s+SUBDUB\b.*$",
+                r"\s*[-–]\s*\d{1,2}(st|nd|rd|th)?\s+"
+                r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)"
+                r"[a-z]*\s+\d{4}.*$",
+                r"\s+\d{1,2}(st|nd|rd|th)?\s+"
+                r"(January|February|March|April|May|June|July|August|"
+                r"September|October|November|December)\s+\d{4}.*$"):
+        t = re.sub(pat, "", t, flags=re.I)
+    return re.sub(r"\s+", " ", t).strip(" -–—:·•") or (name or "")
+
+
 def _series_meta_for(entry):
     """Matching keys for one feed series entry: the full name (season
     kept), the base name (season stripped, so 'Bachelor Point' matches
@@ -2820,6 +2847,11 @@ def _series_meta_for(entry):
     base = re.sub(r"\s+s\d+\s*$", "", base)
     base = re.sub(r"\s+সিজন\s*\d+.*$", "", base).strip()
     keys = {k for k in (full, base) if k and len(k) >= 3}
+    # ALL_EPISODES_COMPLETE_V333: junk-named entries also match by
+    # their clean title ('jama taqseem'), else no upload ever matches.
+    clean_key = _match_norm(_clean_series_base(name))
+    if clean_key and len(clean_key) >= 3:
+        keys.add(clean_key)
     m = re.search(r"\(([^)]*)\)", name)
     if m:
         bk = _match_norm(m.group(1))
@@ -2882,11 +2914,17 @@ def _series_index(feed):
 def _extract_episode(title):
     """(start, end|None) from 'Episode 12', 'EP 81-82', 'Episodes 01-05',
     'পর্ব ৫', 'Part 3' (Bengali digits folded). None if no number."""
-    m = EP_RE2.search(_latin_digits(title or ""))
+    t = _latin_digits(title or "")
+    m = EP_RE2.search(t)
     if not m:
         return None
     start = int(m.group(1))
     end = int(m.group(2)) if m.group(2) else None
+    # ALL_EPISODES_COMPLETE_V333: 'Episode 1-2-3' covers 1..3.
+    if end is not None:
+        tail = re.match(r"\s*[-–]\s*(\d+)", t[m.end():])
+        if tail and int(tail.group(1)) > end:
+            end = int(tail.group(1))
     if end is not None and end <= start:
         end = None
     return (start, end)
@@ -3047,25 +3085,38 @@ def _episode_watch(feed):
         except (ValueError, TypeError):
             pass
         score, reasons = 0, []
-        if len(eps) == 1:
+        # ALL_EPISODES_COMPLETE_V333: one entry that IS the whole
+        # series ('Full Series', 'Episodes 1–4') is complete, not a
+        # 1-episode stub — never chase it hourly forever.
+        bundle = len(eps) == 1 and (
+            "full series" in str(eps[0].get("title") or "").lower()
+            or (have and max(have) > 1 and not missing))
+        if len(eps) == 1 and not bundle:
             single += 1
             score += 100
             reasons.append("single-episode")
+        elif bundle:
+            reasons.append("bundle-complete")
         if missing:
             gapped += 1
             score += 50 + min(len(missing), 20)
             reasons.append(f"{len(missing)} missing episode(s)")
         total = e.get("totalEpisodes")
-        if isinstance(total, int) and total > len(eps):
+        # Range entries cover many episodes: compare against the
+        # highest covered episode number, not the entry count.
+        if isinstance(total, int) and total > max(len(eps), mx):
             score += 30
             reasons.append("totalEpisodes>present")
-        if age_days is not None and age_days <= 14:
+        if bundle:
+            score = 0
+        elif age_days is not None and age_days <= 14:
             score += 40
             reasons.append("recently active (running?)")
-        elif age_days is not None and age_days <= 45:
+        elif not bundle and age_days is not None and age_days <= 45:
             score += 20
             reasons.append("active last 45d (running?)")
-        if isinstance(e.get("year"), int) and e["year"] >= 2025:
+        if not bundle and isinstance(e.get("year"), int) \
+                and e["year"] >= 2025:
             score += 10
             reasons.append("new series")
         queue.append({
@@ -3095,9 +3146,9 @@ def _backfill_series(entry, ch, existing_ids, cap=120):
     if _is_news_provider(entry.get("providerName")) or \
             _is_news_provider(ch.get("label")):
         return 0
-    base = re.sub(r"\s*[—-]\s*(Season|সিজন)\s*\d+.*$", "", name,
-                  flags=re.I).strip() or name
-    base = _strip_parens(base).strip() or base
+    # ALL_EPISODES_COMPLETE_V333: search the CLEAN title, never the
+    # junk seeded name (sponsor/date/cast suffix finds nothing).
+    base = _clean_series_base(name) or name
     hits, seen_hit = [], set()
     for query in (f"{base} Episode", f"{base} পর্ব",
                   f"{base} EP", f"{base} Full Episode"):
@@ -3113,6 +3164,31 @@ def _backfill_series(entry, ch, existing_ids, cap=120):
             break
         if query.endswith("পর্ব") and len(hits) >= 20:
             break  # two query shapes already found plenty
+    # ALL_EPISODES_COMPLETE_V333: channel-search ranking hides old/
+    # middle episodes; official 'All Episodes' PLAYLISTS do not.
+    # Expand any playlist hit from the same channel search.
+    for v in list(hits):
+        if not str(v["id"]).startswith("PL"):
+            continue
+        args = ["--quiet", "--no-warnings", "--flat-playlist",
+                "--playlist-end", "600",
+                "--print", "%(id)s\t%(title)s",
+                f"https://www.youtube.com/playlist?list={v['id']}"]
+        try:
+            rc, out, _err = run_ytdlp(args)
+        except Exception:  # noqa: BLE001
+            continue
+        if rc != 0:
+            continue
+        for line in (out or "").splitlines():
+            if "\t" not in line:
+                continue
+            vid, title = line.split("\t", 1)
+            vid = vid.strip()
+            if vid and not vid.startswith("PL") \
+                    and vid not in seen_hit:
+                seen_hit.add(vid)
+                hits.append({"id": vid, "title": title.strip()})
     if not hits:
         return 0
     have = _episode_numbers(entry)
@@ -3242,9 +3318,25 @@ def _episode_watch_phase(feed, existing_ids, known_channels):
     watch = _episode_watch(feed)
     queue = watch["queue"]
     picked, seen_names = [], set()
-    for q in queue[:12]:
-        picked.append(q)
-        seen_names.add(q["name"])
+    # ALL_EPISODES_COMPLETE_V333: ROTATE the priority pool. The old
+    # fixed top-12 (score, then alphabetical) re-checked the same
+    # A-names every hour; a single-episode series late in the
+    # alphabet was NEVER reached and stayed at 1 episode forever.
+    # Now 24 priority slots rotate by hour through every incomplete
+    # series (single/gapped/total-mismatch), so all are checked
+    # within ceil(pool/24) hours, every run, no misses.
+    now0 = datetime.now(timezone(timedelta(hours=6)))
+    seed0 = now0.toordinal() * 24 + now0.hour
+    pool = [q for q in queue
+            if q["missingCount"] or "single-episode" in q["reasons"]
+            or "totalEpisodes>present" in q["reasons"]]
+    if pool:
+        start0 = (seed0 * 24) % len(pool)
+        for i in range(min(24, len(pool))):
+            q = pool[(start0 + i) % len(pool)]
+            if q["name"] not in seen_names:
+                picked.append(q)
+                seen_names.add(q["name"])
     # Running dramas first-class: most recently active series get a
     # slot every run even when complete-looking, so a just-released
     # episode is picked up on the next hourly run, not by rotation.
@@ -7413,6 +7505,7 @@ ROADMAP_REMAINING_V312 = True
 AZ_COMPLETE_20261214 = True  # owner 2026-12-14: teach free AI everything A-Z (guide ch. V)
 SUPABASE_ADMIN_20261214 = True  # Supabase Auth admin + allowlist; AI never touches auth/secrets
 ALL_LEGAL_SOURCES_V315 = True
+ALL_EPISODES_COMPLETE_V333 = True  # owner 2026-12-15 "অল এপিসোড এড করতে হবে": EVERY series complete — all free official episodes, fill middle gaps, running new ep next hourly run; priority queue ROTATES hourly through ALL incomplete series (no alphabetical starvation), clean-title channel search for junk-named entries, bundle-complete (Full Series/range) exempt, totalEpisodes vs covered max (guide ch. AK)
 ALL_HOURLY_EVERYTHING_V332 = True  # owner 2026-12-15: "শুধু এগুলো নয় অল মানে সব কিছু" — EVERY hourly run hunts ALL content types (dubbed + BD/Hindi/Kolkata-regional/Urdu/world movies, natok, telefilm, series, web series, cartoon/anime, Islamic, documentary, A-rated, open-license/downloadable) from ALL legal sources; channel movie/natok/series + episode-watch + Live TV replace/sports + replace-dead + complaints + bug-scan + rating/director/cast/genre/poster fills ride the same hourly job (guide ch. AJ)
 DUB_HOURLY_ALL_SOURCES_V331 = True  # owner 2026-12-15: every hourly run hunts Bengali+Hindi+Urdu dubbed FIRST from all legal sources (guide ch. AI)  # owner 2026-12-14: movies/series from ALL legal source types worldwide (guide ch. W)
 BEST_MOVIE_HUNT_20261214 = True  # best-movie hunt gates: IMDb desc, runtime 85%, caption for foreign (owner 2026-12-14)
@@ -7453,7 +7546,7 @@ FRESH_CODE_MARKERS = {
     "css/app.css": ("LIVE_TV_ONLY_V324", "PERF_DEEP_V323", "PERF_NO_HANG_V322", "DOWNLOAD_QUALITY_V321", "dl-badge", "dl-main", "TRENDING_LAYOUT_V318", "mgTrendCountry", "mgShimmer", "mg-sub-safe", "::cue", "imdb-rating-badge", "mg-roadmap", "mg-kids", "mg-fav-star", "ROADMAP_MISSING_V313", "mg313-toast"),  # v289
     "player.html": ("og:title", "canonical", "মুভিঘর", "rel=\"icon\"", "icons/icon.svg"),
     "robots.txt": ("Sitemap:",),
-    "docs/FREE_AI_GUIDE.md": ("AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "PROBLEM_FIX_V325", "ADULT_LEGAL_SOURCES_V328", "ADULT_NEW_FIRST_V329", "ADULT_PLAY_FIX_V330", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332"),
+    "docs/FREE_AI_GUIDE.md": ("AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "PROBLEM_FIX_V325", "ADULT_LEGAL_SOURCES_V328", "ADULT_NEW_FIRST_V329", "ADULT_PLAY_FIX_V330", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332", "ALL_EPISODES_COMPLETE_V333"),
     "scripts/free_ai_hunt.py": ("GOOD_MOVIE_MIN_RATING",
                                 "_good_movie_block",  # v284 good-movie gate
                                 "BUG_FIX_LOOP_MAX",
@@ -7462,7 +7555,7 @@ FRESH_CODE_MARKERS = {
                                 "RATING_FILL_MAX_FILLS",
                                 "RATING_BULK_V295",
                                 "cinemeta-live.strem.io", "AZ_MASTER_V296", "APP_ICON_V297", "APP_ICON_4K_V298", "SELF_CANONICAL_V299", "ROADMAP_V300_V310", "ROADMAP_REMAINING_V312", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "run_director_fill", "ai-control.json", "AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "ALL_LEGAL_SOURCES_V315",
-                                "FEED-SIZE", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324"),  # v296 A-to-Z master
+                                "FEED-SIZE", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332", "ALL_EPISODES_COMPLETE_V333", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324"),  # v296 A-to-Z master
 }
 
 def _age_hours(iso, now):
