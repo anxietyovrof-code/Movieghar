@@ -83,7 +83,9 @@ def _head(url, instance):
 
 
 def _year(video):
-    raw = str(video.get("originallyPublishedAt") or video.get("publishedAt") or "")[:4]
+    # Upload/publication date is not proof of a film's release year.
+    # Require PeerTube's explicit original publication date; unknown means reject.
+    raw = str(video.get("originallyPublishedAt") or "")[:4]
     return int(raw) if raw.isdigit() else 0
 
 
