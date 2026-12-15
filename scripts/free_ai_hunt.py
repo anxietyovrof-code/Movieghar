@@ -5904,8 +5904,8 @@ def _self_repair_sweep(args):
 # Caps keep runtime bounded: <= 10 queries, <= 40 results each,
 # <= 70 metadata checks, <= 25 adds, ~13 min phase budget.
 
-SEARCH_MAX_ADDS = 25
-SEARCH_MAX_CHECKS = 96
+SEARCH_MAX_ADDS = 35  # DUB_HOURLY_ALL_SOURCES_V331
+SEARCH_MAX_CHECKS = 140  # DUB_HOURLY_ALL_SOURCES_V331
 SEARCH_TIME_BUDGET_S = 900
 SEARCH_RESULTS_PER_QUERY = 40
 SEARCH_TIER_A_MIN_FOLLOWERS = 100_000
@@ -5940,7 +5940,7 @@ SEARCH_INSTITUTION_TOKENS = (
 # over days. Tags are defaults only — dubbed detection and the
 # Wikipedia language refine them inside verify_and_build.
 SEARCH_QUERY_POOLS = [
-    ("hindi-dubbed", 2, [
+    ("hindi-dubbed", 3, [
         ("south indian hindi dubbed full movie action 2024", "movie", "হিন্দি ডাবড", "বলিউড", "ভারত"),
         ("hindi dubbed full movie thriller 2023", "movie", "হিন্দি ডাবড", "বলিউড", "ভারত"),
         ("new hindi dubbed full movie 2025 south", "movie", "হিন্দি ডাবড", "বলিউড", "ভারত"),
@@ -5953,20 +5953,34 @@ SEARCH_QUERY_POOLS = [
         ("korean hindi dubbed full movie", "movie", "হিন্দি ডাবড", "কোরিয়ান", "দক্ষিণ কোরিয়া"),
         ("chinese hindi dubbed full movie action", "movie", "হিন্দি ডাবড", "চীনা", "চীন"),
         ("hindi dubbed horror full movie 2023", "movie", "হিন্দি ডাবড", "বলিউড", "ভারত"),
+        ("japanese hindi dubbed full movie official", "movie", "হিন্দি ডাবড", "জাপানি", "জাপান"),
+        ("turkish hindi dubbed full movie official", "movie", "হিন্দি ডাবড", "তুর্কি", "তুরস্ক"),
+        ("hindi dubbed web series episode 1 official", "series", "হিন্দি ডাবড", "বলিউড", "ভারত"),
+        ("south hindi dubbed full movie 2026 new", "movie", "হিন্দি ডাবড", "টলিউড", "ভারত"),
     ]),
-    ("bengali-dubbed", 2, [
+    ("bengali-dubbed", 3, [
         ("bangla dubbed full movie south indian", "movie", "বাংলা ডাবড", "টলিউড", "ভারত"),
         ("bengali dubbed full movie 2024", "movie", "বাংলা ডাবড", "বলিউড", "ভারত"),
         ("bangla dubbed turkish full movie", "movie", "বাংলা ডাবড", "তুর্কি", "তুরস্ক"),
         ("bangla dubbed korean full movie", "movie", "বাংলা ডাবড", "কোরিয়ান", "দক্ষিণ কোরিয়া"),
         ("bangla dubbed chinese full movie", "movie", "বাংলা ডাবড", "চীনা", "চীন"),
         ("hindi movie bangla dubbed full", "movie", "বাংলা ডাবড", "বলিউড", "ভারত"),
+        ("hollywood bangla dubbed full movie official", "movie", "বাংলা ডাবড", "হলিউড", "আমেরিকা"),
+        ("bangla dubbed animated full movie official", "movie", "বাংলা ডাবড", "হলিউড", "আমেরিকা"),
+        ("bangla dubbed series episode 1 official deepto", "series", "বাংলা ডাবড", "তুর্কি", "তুরস্ক"),
+        ("south indian bangla dubbed full movie 2025", "movie", "বাংলা ডাবড", "টলিউড", "ভারত"),
     ]),
-    ("urdu-dubbed", 1, [
+    ("urdu-dubbed", 3, [
         ("urdu dubbed full movie turkish", "movie", "উর্দু ডাবড", "তুর্কি", "তুরস্ক"),
         ("chinese movie urdu dubbed full", "movie", "উর্দু ডাবড", "চীনা", "চীন"),
         ("korean movie urdu dubbed full", "movie", "উর্দু ডাবড", "কোরিয়ান", "দক্ষিণ কোরিয়া"),
         ("hollywood urdu dubbed full movie", "movie", "উর্দু ডাবড", "হলিউড", "আমেরিকা"),
+        ("south indian urdu dubbed full movie official", "movie", "উর্দু ডাবড", "টলিউড", "ভারত"),
+        ("urdu dubbed full movie 2024 official", "movie", "উর্দু ডাবড", "বলিউড", "ভারত"),
+        ("turkish movie urdu dubbed full official", "movie", "উর্দু ডাবড", "তুর্কি", "তুরস্ক"),
+        ("urdu dubbed animated full movie official", "movie", "উর্দু ডাবড", "হলিউড", "আমেরিকা"),
+        ("urdu dubbed series episode 1 official tabii", "series", "উর্দু ডাবড", "তুর্কি", "তুরস্ক"),
+        ("chinese drama urdu dubbed episode 1 official", "series", "উর্দু ডাবড", "চীনা", "চীন"),
     ]),
     ("bangladeshi-movie", 1, [
         ("bangla full movie bangladeshi cinema 2024", "movie", "বাংলা", "ঢালিউড", "বাংলাদেশ"),
@@ -6033,10 +6047,13 @@ def _search_seed():
 # Search category priority (owner: Islamic + Bengali-dub first,
 # then natok/series so they are never starved by movie pools).
 _SEARCH_CAT_PRIORITY = ("request", "islamic-priority",
-                        "bengali-dubbed", "natok", "series",
-                        "cartoon-animation", "hindi-dubbed",
-                        "urdu-dubbed", "bangladeshi-movie",
-                        "hindi-movie")
+                        "bengali-dubbed", "hindi-dubbed",
+                        "urdu-dubbed", "natok", "series",
+                        "cartoon-animation",
+                        "bangladeshi-movie", "hindi-movie")
+# DUB_HOURLY_ALL_SOURCES_V331: dubbed categories get a bigger
+# per-query check share so the cap never starves them.
+DUBBED_CATEGORIES = ("bengali-dubbed", "hindi-dubbed", "urdu-dubbed")
 
 
 def _search_queries_for_run(seed=None):
@@ -6393,7 +6410,7 @@ def run_search_phase(feed, existing_ids, existing_titles, api_key,
         cat_checks = 0  # reserved share/query (was 8): every category gets checks
         for row in rows:
             if len(summaries) >= SEARCH_MAX_ADDS or \
-                    checks >= SEARCH_MAX_CHECKS or cat_checks >= 4 or \
+                    checks >= SEARCH_MAX_CHECKS or cat_checks >= (6 if cat in DUBBED_CATEGORIES else 4) or \
                     time.time() - started > SEARCH_TIME_BUDGET_S:
                 break
             vid, title = row["id"], row["title"]
@@ -7330,7 +7347,8 @@ ROADMAP_V300_V310 = True
 ROADMAP_REMAINING_V312 = True
 AZ_COMPLETE_20261214 = True  # owner 2026-12-14: teach free AI everything A-Z (guide ch. V)
 SUPABASE_ADMIN_20261214 = True  # Supabase Auth admin + allowlist; AI never touches auth/secrets
-ALL_LEGAL_SOURCES_V315 = True  # owner 2026-12-14: movies/series from ALL legal source types worldwide (guide ch. W)
+ALL_LEGAL_SOURCES_V315 = True
+DUB_HOURLY_ALL_SOURCES_V331 = True  # owner 2026-12-15: every hourly run hunts Bengali+Hindi+Urdu dubbed FIRST from all legal sources (guide ch. AI)  # owner 2026-12-14: movies/series from ALL legal source types worldwide (guide ch. W)
 BEST_MOVIE_HUNT_20261214 = True  # best-movie hunt gates: IMDb desc, runtime 85%, caption for foreign (owner 2026-12-14)
 # DOWNLOADABLE_MP4_20261214 (owner 2026-12-14): hunt MORE downloadable
 # titles every run -- direct MP4/Archive/Wikimedia/Blender/NASA files
@@ -7369,7 +7387,7 @@ FRESH_CODE_MARKERS = {
     "css/app.css": ("LIVE_TV_ONLY_V324", "PERF_DEEP_V323", "PERF_NO_HANG_V322", "DOWNLOAD_QUALITY_V321", "dl-badge", "dl-main", "TRENDING_LAYOUT_V318", "mgTrendCountry", "mgShimmer", "mg-sub-safe", "::cue", "imdb-rating-badge", "mg-roadmap", "mg-kids", "mg-fav-star", "ROADMAP_MISSING_V313", "mg313-toast"),  # v289
     "player.html": ("og:title", "canonical", "মুভিঘর", "rel=\"icon\"", "icons/icon.svg"),
     "robots.txt": ("Sitemap:",),
-    "docs/FREE_AI_GUIDE.md": ("AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "PROBLEM_FIX_V325", "ADULT_LEGAL_SOURCES_V328", "ADULT_NEW_FIRST_V329"),
+    "docs/FREE_AI_GUIDE.md": ("AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "PROBLEM_FIX_V325", "ADULT_LEGAL_SOURCES_V328", "ADULT_NEW_FIRST_V329", "ADULT_PLAY_FIX_V330", "DUB_HOURLY_ALL_SOURCES_V331"),
     "scripts/free_ai_hunt.py": ("GOOD_MOVIE_MIN_RATING",
                                 "_good_movie_block",  # v284 good-movie gate
                                 "BUG_FIX_LOOP_MAX",
@@ -7378,7 +7396,7 @@ FRESH_CODE_MARKERS = {
                                 "RATING_FILL_MAX_FILLS",
                                 "RATING_BULK_V295",
                                 "cinemeta-live.strem.io", "AZ_MASTER_V296", "APP_ICON_V297", "APP_ICON_4K_V298", "SELF_CANONICAL_V299", "ROADMAP_V300_V310", "ROADMAP_REMAINING_V312", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "run_director_fill", "ai-control.json", "AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "ALL_LEGAL_SOURCES_V315",
-                                "FEED-SIZE", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324"),  # v296 A-to-Z master
+                                "FEED-SIZE", "DUB_HOURLY_ALL_SOURCES_V331", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324"),  # v296 A-to-Z master
 }
 
 def _age_hours(iso, now):
