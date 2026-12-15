@@ -8440,6 +8440,9 @@
   "youtubeId": "rNIgRRYsjwM"
  },
  {
+  "cast": [
+   "শহীদুজ্জামান সেলিম"
+  ],
   "country": "বাংলাদেশ",
   "description": "Channel i Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
   "director": [
@@ -8456,10 +8459,7 @@
    "Tauquir Ahmed"
   ],
   "year": 2016,
-  "youtubeId": "5HrefbREpXI",
-  "cast": [
-   "শহীদুজ্জামান সেলিম"
-  ]
+  "youtubeId": "5HrefbREpXI"
  },
  {
   "country": "ভারত",
@@ -63228,6 +63228,7 @@
   "addedDate": "2026-12-09",
   "country": "বাংলাদেশ",
   "description": "CINEMAWALA-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল নাটক — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "episodes": [],
   "genre": "Drama",
   "industry": "ঢালিউড",
   "kind": "natok",
@@ -63236,8 +63237,7 @@
   "poster": "https://i.ytimg.com/vi/S7pOjrTpMGA/maxresdefault.jpg",
   "providerName": "CINEMAWALA (Official)",
   "year": 2022,
-  "youtubeId": "S7pOjrTpMGA",
-  "episodes": []
+  "youtubeId": "S7pOjrTpMGA"
  },
  {
   "addedDate": "2026-12-09",
@@ -95330,6 +95330,7 @@
   "addedDate": "2026-12-09",
   "country": "বাংলাদেশ",
   "description": "Banglavision DRAMA-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল নাটক — সরাসরি সাইটের প্লেয়ারেই চলবে।",
+  "episodes": [],
   "genre": "Drama",
   "industry": "ঢালিউড",
   "kind": "natok",
@@ -95338,8 +95339,7 @@
   "poster": "https://i.ytimg.com/vi/eGFjbvxUJgQ/maxresdefault.jpg",
   "providerName": "Banglavision DRAMA (Official)",
   "year": 2025,
-  "youtubeId": "eGFjbvxUJgQ",
-  "episodes": []
+  "youtubeId": "eGFjbvxUJgQ"
  },
  {
   "addedDate": "2026-12-09",
@@ -101248,6 +101248,7 @@
   "addedDate": "2026-12-09",
   "country": "বাংলাদেশ",
   "description": "Maasranga Drama-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল নাটক — সরাসরি সাইটের প্লেয়ারেই চলবে।",
+  "episodes": [],
   "genre": "Drama",
   "industry": "ঢালিউড",
   "kind": "natok",
@@ -101256,8 +101257,7 @@
   "poster": "https://i.ytimg.com/vi/gvsqjHfGOm0/maxresdefault.jpg",
   "providerName": "Maasranga Drama (Official)",
   "year": 2024,
-  "youtubeId": "gvsqjHfGOm0",
-  "episodes": []
+  "youtubeId": "gvsqjHfGOm0"
  },
  {
   "addedDate": "2026-12-09",
@@ -154214,21 +154214,21 @@
  },
  {
   "addedDate": "2026-12-15",
+  "cast": [
+   "Diganth"
+  ],
   "country": "ভারত",
   "description": "Star Studios-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Romance",
   "industry": "বলিউড",
   "kind": "movie",
   "language": "হিন্দি",
   "name": "Barfi",
   "poster": "https://i.ytimg.com/vi/OQJDNUUZhxk/maxresdefault.jpg",
   "providerName": "Star Studios (Official)",
-  "year": 2013,
-  "youtubeId": "OQJDNUUZhxk",
-  "cast": [
-   "Diganth"
-  ],
   "rating": 6.5,
-  "genre": "Romance"
+  "year": 2013,
+  "youtubeId": "OQJDNUUZhxk"
  },
  {
   "addedDate": "2026-12-15",
@@ -155124,8 +155124,16 @@
  },
  {
   "addedDate": "2026-12-15",
+  "cast": [
+   "Puneeth Rajkumar",
+   "Priya Anand",
+   "Anant Nag"
+  ],
   "country": "ভারত",
   "description": "Shemaroo Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি সাইটের প্লেয়ারেই চলবে। IMDb রেটিং 7.9। হিন্দি ডাবড অডিও।",
+  "director": [
+   "Santhosh Ananddram"
+  ],
   "genre": "Action",
   "industry": "কন্নড়",
   "kind": "movie",
@@ -155133,22 +155141,22 @@
   "name": "Raajakumara",
   "poster": "https://i.ytimg.com/vi/wFLVWvu7IMw/maxresdefault.jpg",
   "providerName": "Shemaroo Movies (Official)",
+  "rating": 7.9,
   "year": 2017,
-  "youtubeId": "wFLVWvu7IMw",
-  "cast": [
-   "Puneeth Rajkumar",
-   "Priya Anand",
-   "Anant Nag"
-  ],
-  "director": [
-   "Santhosh Ananddram"
-  ],
-  "rating": 7.9
+  "youtubeId": "wFLVWvu7IMw"
  },
  {
   "addedDate": "2026-12-15",
+  "cast": [
+   "Chiranjeevi Sarja",
+   "Meghana Raj",
+   "Parul Yadav"
+  ],
   "country": "ভারত",
   "description": "Shemaroo-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি সাইটের প্লেয়ারেই চলবে। IMDb রেটিং 7.8। হিন্দি ডাবড অডিও।",
+  "director": [
+   "K. M. Chaitanya"
+  ],
   "genre": "Mystery",
   "industry": "কন্নড়",
   "kind": "movie",
@@ -155156,22 +155164,22 @@
   "name": "Aatagara",
   "poster": "https://i.ytimg.com/vi/lq_lkZogMTU/maxresdefault.jpg",
   "providerName": "Shemaroo (Official)",
+  "rating": 7.8,
   "year": 2015,
-  "youtubeId": "lq_lkZogMTU",
-  "cast": [
-   "Chiranjeevi Sarja",
-   "Meghana Raj",
-   "Parul Yadav"
-  ],
-  "director": [
-   "K. M. Chaitanya"
-  ],
-  "rating": 7.8
+  "youtubeId": "lq_lkZogMTU"
  },
  {
   "addedDate": "2026-12-15",
+  "cast": [
+   "Mohanlal",
+   "Puneeth Rajkumar",
+   "Atul Kulkarni"
+  ],
   "country": "ভারত",
   "description": "Rajshri-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি সাইটের প্লেয়ারেই চলবে। IMDb রেটিং 7.3। হিন্দি ডাবড অডিও।",
+  "director": [
+   "B. M. Giriraj"
+  ],
   "genre": "Drama",
   "industry": "কন্নড়",
   "kind": "movie",
@@ -155179,22 +155187,21 @@
   "name": "Mythri",
   "poster": "https://i.ytimg.com/vi/GKa_BnZ4_cs/maxresdefault.jpg",
   "providerName": "Rajshri (Official)",
+  "rating": 7.3,
   "year": 2015,
-  "youtubeId": "GKa_BnZ4_cs",
-  "cast": [
-   "Mohanlal",
-   "Puneeth Rajkumar",
-   "Atul Kulkarni"
-  ],
-  "director": [
-   "B. M. Giriraj"
-  ],
-  "rating": 7.3
+  "youtubeId": "GKa_BnZ4_cs"
  },
  {
   "addedDate": "2026-12-15",
+  "cast": [
+   "Mohanlal",
+   "Amala Paul"
+  ],
   "country": "ভারত",
   "description": "Rajshri-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি সাইটের প্লেয়ারেই চলবে। IMDb রেটিং 6.6। হিন্দি ডাবড অডিও।",
+  "director": [
+   "Joshiy"
+  ],
   "genre": "Thriller",
   "industry": "মলিউড",
   "kind": "movie",
@@ -155202,21 +155209,22 @@
   "name": "Run Baby Run",
   "poster": "https://i.ytimg.com/vi/KYb00ZqtdTE/maxresdefault.jpg",
   "providerName": "Rajshri (Official)",
+  "rating": 6.6,
   "year": 2012,
-  "youtubeId": "KYb00ZqtdTE",
-  "cast": [
-   "Mohanlal",
-   "Amala Paul"
-  ],
-  "director": [
-   "Joshiy"
-  ],
-  "rating": 6.6
+  "youtubeId": "KYb00ZqtdTE"
  },
  {
   "addedDate": "2026-12-15",
+  "cast": [
+   "Lutfor Rahman George",
+   "Moushumi Hamid",
+   "Arnab Antu"
+  ],
   "country": "বাংলাদেশ",
   "description": "Channel i Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি সাইটের প্লেয়ারেই চলবে।",
+  "director": [
+   "Proshanto Adhikary"
+  ],
   "genre": "Drama",
   "industry": "ঢালিউড",
   "kind": "movie",
@@ -155225,20 +155233,21 @@
   "poster": "https://i.ytimg.com/vi/y7WNcO2q0Pw/maxresdefault.jpg",
   "providerName": "Channel i Movies (Official)",
   "year": 2022,
-  "youtubeId": "y7WNcO2q0Pw",
-  "cast": [
-   "Lutfor Rahman George",
-   "Moushumi Hamid",
-   "Arnab Antu"
-  ],
-  "director": [
-   "Proshanto Adhikary"
-  ]
+  "youtubeId": "y7WNcO2q0Pw"
  },
  {
   "addedDate": "2026-12-15",
+  "cast": [
+   "Saraf Ahmed Zibon",
+   "Sushoma Sarkar",
+   "Twink Carol",
+   "Shahed Ali"
+  ],
   "country": "বাংলাদেশ",
   "description": "Bongo-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল নাটক — সরাসরি সাইটের প্লেয়ারেই চলবে।",
+  "director": [
+   "Riyad Mahmud"
+  ],
   "genre": "Drama",
   "industry": "ঢালিউড",
   "kind": "natok",
@@ -155247,19 +155256,16 @@
   "poster": "https://i.ytimg.com/vi/b88IqXsG3HQ/maxresdefault.jpg",
   "providerName": "Bongo (Official)",
   "year": 2026,
-  "youtubeId": "b88IqXsG3HQ",
-  "cast": [
-   "Saraf Ahmed Zibon",
-   "Sushoma Sarkar",
-   "Twink Carol",
-   "Shahed Ali"
-  ],
-  "director": [
-   "Riyad Mahmud"
-  ]
+  "youtubeId": "b88IqXsG3HQ"
  },
  {
   "addedDate": "2026-12-15",
+  "cast": [
+   "Saraf Ahmed Zibon",
+   "Sallha Khanam Nadia",
+   "Adiath Zaman Ayan",
+   "Anwar Shahi"
+  ],
   "country": "বাংলাদেশ",
   "description": "Bongo-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল নাটক — সরাসরি সাইটের প্লেয়ারেই চলবে।",
   "genre": "Drama",
@@ -155270,18 +155276,20 @@
   "poster": "https://i.ytimg.com/vi/GavY9cTe-VU/maxresdefault.jpg",
   "providerName": "Bongo (Official)",
   "year": 2026,
-  "youtubeId": "GavY9cTe-VU",
-  "cast": [
-   "Saraf Ahmed Zibon",
-   "Sallha Khanam Nadia",
-   "Adiath Zaman Ayan",
-   "Anwar Shahi"
-  ]
+  "youtubeId": "GavY9cTe-VU"
  },
  {
   "addedDate": "2026-12-15",
+  "cast": [
+   "Hrishikesh Joshi",
+   "Bhalchandra Kadam",
+   "Priyadarshan Jadhav"
+  ],
   "country": "ভারত",
   "description": "Star Studios Premiere-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি সাইটের প্লেয়ারেই চলবে। IMDb রেটিং 8.0। ইংরেজি সাবটাইটেলসহ।",
+  "director": [
+   "Prakash Kunte"
+  ],
   "genre": "Comedy",
   "industry": "মারাঠি",
   "kind": "movie",
@@ -155289,22 +155297,22 @@
   "name": "Cycle",
   "poster": "https://i.ytimg.com/vi/QmUUNv5Gqrs/maxresdefault.jpg",
   "providerName": "Star Studios Premiere (Official)",
+  "rating": 8.0,
   "year": 2018,
-  "youtubeId": "QmUUNv5Gqrs",
-  "cast": [
-   "Hrishikesh Joshi",
-   "Bhalchandra Kadam",
-   "Priyadarshan Jadhav"
-  ],
-  "director": [
-   "Prakash Kunte"
-  ],
-  "rating": 8.0
+  "youtubeId": "QmUUNv5Gqrs"
  },
  {
   "addedDate": "2026-12-15",
+  "cast": [
+   "Sagar Deshmukh",
+   "Iravati Harshe",
+   "Satish Alekar"
+  ],
   "country": "ভারত",
   "description": "Star Studios Premiere-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি সাইটের প্লেয়ারেই চলবে। IMDb রেটিং 8.0। ইংরেজি সাবটাইটেলসহ।",
+  "director": [
+   "Mahesh Manjrekar"
+  ],
   "genre": "Drama",
   "industry": "মারাঠি",
   "kind": "movie",
@@ -155312,22 +155320,22 @@
   "name": "Bhaai - Vyakti Ki Valli – Poorvardha",
   "poster": "https://i.ytimg.com/vi/LpVJyUvDg18/maxresdefault.jpg",
   "providerName": "Star Studios Premiere (Official)",
+  "rating": 8.0,
   "year": 2019,
-  "youtubeId": "LpVJyUvDg18",
-  "cast": [
-   "Sagar Deshmukh",
-   "Iravati Harshe",
-   "Satish Alekar"
-  ],
-  "director": [
-   "Mahesh Manjrekar"
-  ],
-  "rating": 8.0
+  "youtubeId": "LpVJyUvDg18"
  },
  {
   "addedDate": "2026-12-15",
+  "cast": [
+   "Paresh Rawal",
+   "Manasi Parekh",
+   "Chetan Dhanani"
+  ],
   "country": "ভারত",
   "description": "Venus Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি সাইটের প্লেয়ারেই চলবে। IMDb রেটিং 7.6। ইংরেজি সাবটাইটেলসহ।",
+  "director": [
+   "Umang Vyas"
+  ],
   "genre": "Mystery",
   "industry": "গুজরাটি",
   "kind": "movie",
@@ -155335,22 +155343,22 @@
   "name": "Dear Father",
   "poster": "https://i.ytimg.com/vi/yIYqnp3Kv1Y/maxresdefault.jpg",
   "providerName": "Venus Movies (Official)",
+  "rating": 7.6,
   "year": 2022,
-  "youtubeId": "yIYqnp3Kv1Y",
-  "cast": [
-   "Paresh Rawal",
-   "Manasi Parekh",
-   "Chetan Dhanani"
-  ],
-  "director": [
-   "Umang Vyas"
-  ],
-  "rating": 7.6
+  "youtubeId": "yIYqnp3Kv1Y"
  },
  {
   "addedDate": "2026-12-15",
+  "cast": [
+   "Zhu Yilong",
+   "Yang Enyou",
+   "Wang Ge"
+  ],
   "country": "চীন",
   "description": "Free Movies By Cineverse-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি সাইটের প্লেয়ারেই চলবে। IMDb রেটিং 7.5। ইংরেজি সাবটাইটেলসহ।",
+  "director": [
+   "Liu Jiangjiang"
+  ],
   "genre": "Family",
   "industry": "চীনা",
   "kind": "movie",
@@ -155358,22 +155366,22 @@
   "name": "Lighting Up the Stars",
   "poster": "https://i.ytimg.com/vi/Dka-sg5bWZk/maxresdefault.jpg",
   "providerName": "Free Movies By Cineverse (Official)",
+  "rating": 7.5,
   "year": 2022,
-  "youtubeId": "Dka-sg5bWZk",
-  "cast": [
-   "Zhu Yilong",
-   "Yang Enyou",
-   "Wang Ge"
-  ],
-  "director": [
-   "Liu Jiangjiang"
-  ],
-  "rating": 7.5
+  "youtubeId": "Dka-sg5bWZk"
  },
  {
   "addedDate": "2026-12-15",
+  "cast": [
+   "George Pullar",
+   "Ashlyn Louden-Gamble",
+   "Aaron Jeffery"
+  ],
   "country": "অস্ট্রেলিয়া",
   "description": "Free Movies By Cineverse-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি সাইটের প্লেয়ারেই চলবে। IMDb রেটিং 6.5।",
+  "director": [
+   "Kurt Martin"
+  ],
   "genre": "Adventure",
   "industry": "হলিউড",
   "kind": "movie",
@@ -155381,22 +155389,23 @@
   "name": "Moon Rock for Monday",
   "poster": "https://i.ytimg.com/vi/RO4J_Z40oI4/maxresdefault.jpg",
   "providerName": "Free Movies By Cineverse (Official)",
+  "rating": 6.5,
   "year": 2020,
-  "youtubeId": "RO4J_Z40oI4",
-  "cast": [
-   "George Pullar",
-   "Ashlyn Louden-Gamble",
-   "Aaron Jeffery"
-  ],
-  "director": [
-   "Kurt Martin"
-  ],
-  "rating": 6.5
+  "youtubeId": "RO4J_Z40oI4"
  },
  {
   "addedDate": "2026-12-15",
+  "cast": [
+   "Brie Larson",
+   "John Gallagher Jr.",
+   "Kaitlyn Dever",
+   "Rami Malek"
+  ],
   "country": "আমেরিকা",
   "description": "Free Movies By Cineverse-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি সাইটের প্লেয়ারেই চলবে। IMDb রেটিং 7.9।",
+  "director": [
+   "Destin Daniel Cretton"
+  ],
   "genre": "Drama",
   "industry": "হলিউড",
   "kind": "movie",
@@ -155404,23 +155413,23 @@
   "name": "Short Term 12",
   "poster": "https://i.ytimg.com/vi/XITp-v23wdw/maxresdefault.jpg",
   "providerName": "Free Movies By Cineverse (Official)",
+  "rating": 7.9,
   "year": 2013,
-  "youtubeId": "XITp-v23wdw",
-  "cast": [
-   "Brie Larson",
-   "John Gallagher Jr.",
-   "Kaitlyn Dever",
-   "Rami Malek"
-  ],
-  "director": [
-   "Destin Daniel Cretton"
-  ],
-  "rating": 7.9
+  "youtubeId": "XITp-v23wdw"
  },
  {
+  "aRated": true,
   "addedDate": "2026-12-15",
+  "cast": [
+   "Sharwanand",
+   "Sai Kumar",
+   "Sundeep Kishan"
+  ],
   "country": "ভারত",
   "description": "Shemaroo Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি সাইটের প্লেয়ারেই চলবে। IMDb রেটিং 8.4। হিন্দি ডাবড অডিও।",
+  "director": [
+   "Deva Katta"
+  ],
   "genre": "Action",
   "industry": "টলিউড",
   "kind": "movie",
@@ -155428,23 +155437,22 @@
   "name": "Prasthanam",
   "poster": "https://i.ytimg.com/vi/JapIvl1v0iw/maxresdefault.jpg",
   "providerName": "Shemaroo Movies (Official)",
-  "year": 2010,
-  "youtubeId": "JapIvl1v0iw",
-  "cast": [
-   "Sharwanand",
-   "Sai Kumar",
-   "Sundeep Kishan"
-  ],
-  "director": [
-   "Deva Katta"
-  ],
   "rating": 8.4,
-  "aRated": true
+  "year": 2010,
+  "youtubeId": "JapIvl1v0iw"
  },
  {
   "addedDate": "2026-12-15",
+  "cast": [
+   "Diljit Dosanjh",
+   "Neeru Bajwa",
+   "Jaswinder Bhalla"
+  ],
   "country": "ভারত",
   "description": "Shemaroo Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি সাইটের প্লেয়ারেই চলবে। IMDb রেটিং 7.5। হিন্দি ডাবড অডিও।",
+  "director": [
+   "Anurag Singh"
+  ],
   "genre": "Romantic Comedy",
   "industry": "পাঞ্জাবি",
   "kind": "movie",
@@ -155452,22 +155460,21 @@
   "name": "Jatt & Juliet",
   "poster": "https://i.ytimg.com/vi/yc09OY2_BB4/maxresdefault.jpg",
   "providerName": "Shemaroo Movies (Official)",
+  "rating": 7.5,
   "year": 2012,
-  "youtubeId": "yc09OY2_BB4",
-  "cast": [
-   "Diljit Dosanjh",
-   "Neeru Bajwa",
-   "Jaswinder Bhalla"
-  ],
-  "director": [
-   "Anurag Singh"
-  ],
-  "rating": 7.5
+  "youtubeId": "yc09OY2_BB4"
  },
  {
   "addedDate": "2026-12-15",
+  "cast": [
+   "Vidyut Jammwal",
+   "Shivaleeka Oberoi"
+  ],
   "country": "ভারত",
   "description": "Shemaroo-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি সাইটের প্লেয়ারেই চলবে। IMDb রেটিং 7.1।",
+  "director": [
+   "Faruk Kabir"
+  ],
   "genre": "Action Thriller",
   "industry": "বলিউড",
   "kind": "movie",
@@ -155475,21 +155482,22 @@
   "name": "Khuda Haafiz",
   "poster": "https://i.ytimg.com/vi/3lBF_i_qnwI/maxresdefault.jpg",
   "providerName": "Shemaroo (Official)",
+  "rating": 7.1,
   "year": 2020,
-  "youtubeId": "3lBF_i_qnwI",
-  "cast": [
-   "Vidyut Jammwal",
-   "Shivaleeka Oberoi"
-  ],
-  "director": [
-   "Faruk Kabir"
-  ],
-  "rating": 7.1
+  "youtubeId": "3lBF_i_qnwI"
  },
  {
   "addedDate": "2026-12-15",
+  "cast": [
+   "Shweta Tripathi",
+   "Jitendra Kumar",
+   "Vipin Sharma"
+  ],
   "country": "ভারত",
   "description": "Shemaroo Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি সাইটের প্লেয়ারেই চলবে। IMDb রেটিং 6.8।",
+  "director": [
+   "Qasim Khallow"
+  ],
   "genre": "Comedy",
   "industry": "বলিউড",
   "kind": "movie",
@@ -155497,22 +155505,22 @@
   "name": "Gone Kesh",
   "poster": "https://i.ytimg.com/vi/8UlIkxjlE_o/maxresdefault.jpg",
   "providerName": "Shemaroo Movies (Official)",
+  "rating": 6.8,
   "year": 2019,
-  "youtubeId": "8UlIkxjlE_o",
-  "cast": [
-   "Shweta Tripathi",
-   "Jitendra Kumar",
-   "Vipin Sharma"
-  ],
-  "director": [
-   "Qasim Khallow"
-  ],
-  "rating": 6.8
+  "youtubeId": "8UlIkxjlE_o"
  },
  {
   "addedDate": "2026-12-15",
+  "cast": [
+   "Sanjay Mishra",
+   "Rajat Kapoor",
+   "Seema Pahwa"
+  ],
   "country": "ভারত",
   "description": "Shemaroo Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি সাইটের প্লেয়ারেই চলবে। IMDb রেটিং 7.9।",
+  "director": [
+   "Rajat Kapoor"
+  ],
   "genre": "Drama",
   "industry": "বলিউড",
   "kind": "movie",
@@ -155520,22 +155528,22 @@
   "name": "Ankhon Dekhi",
   "poster": "https://i.ytimg.com/vi/rCjoJlHX0cY/maxresdefault.jpg",
   "providerName": "Shemaroo Movies (Official)",
+  "rating": 7.9,
   "year": 2014,
-  "youtubeId": "rCjoJlHX0cY",
-  "cast": [
-   "Sanjay Mishra",
-   "Rajat Kapoor",
-   "Seema Pahwa"
-  ],
-  "director": [
-   "Rajat Kapoor"
-  ],
-  "rating": 7.9
+  "youtubeId": "rCjoJlHX0cY"
  },
  {
   "addedDate": "2026-12-15",
+  "cast": [
+   "Ali Fazal",
+   "Melanie Chandra",
+   "Gaurav Dwivedi"
+  ],
   "country": "ভারত",
   "description": "Shemaroo Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি সাইটের প্লেয়ারেই চলবে। IMDb রেটিং 6.7।",
+  "director": [
+   "Rucha Humnabadkar"
+  ],
   "genre": "Comedy",
   "industry": "বলিউড",
   "kind": "movie",
@@ -155543,22 +155551,22 @@
   "name": "For Here or to Go?",
   "poster": "https://i.ytimg.com/vi/mYkBAWzaERo/maxresdefault.jpg",
   "providerName": "Shemaroo Movies (Official)",
+  "rating": 6.7,
   "year": 2015,
-  "youtubeId": "mYkBAWzaERo",
-  "cast": [
-   "Ali Fazal",
-   "Melanie Chandra",
-   "Gaurav Dwivedi"
-  ],
-  "director": [
-   "Rucha Humnabadkar"
-  ],
-  "rating": 6.7
+  "youtubeId": "mYkBAWzaERo"
  },
  {
   "addedDate": "2026-12-15",
+  "cast": [
+   "Harshvardhan Rane",
+   "Mawra Hocane"
+  ],
   "country": "ভারত",
   "description": "Shemaroo Movies-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি সাইটের প্লেয়ারেই চলবে। IMDb রেটিং 7.6।",
+  "director": [
+   "Radhika Rao",
+   "Vinay Sapru"
+  ],
   "genre": "Romance",
   "industry": "বলিউড",
   "kind": "movie",
@@ -155566,22 +155574,21 @@
   "name": "Sanam Teri Kasam",
   "poster": "https://i.ytimg.com/vi/zPAi6ZXoPQ4/maxresdefault.jpg",
   "providerName": "Shemaroo Movies (Official)",
+  "rating": 7.6,
   "year": 2016,
-  "youtubeId": "zPAi6ZXoPQ4",
-  "cast": [
-   "Harshvardhan Rane",
-   "Mawra Hocane"
-  ],
-  "director": [
-   "Radhika Rao",
-   "Vinay Sapru"
-  ],
-  "rating": 7.6
+  "youtubeId": "zPAi6ZXoPQ4"
  },
  {
   "addedDate": "2026-12-15",
+  "cast": [
+   "Tawsif Mahbub",
+   "Tanjin Tisha"
+  ],
   "country": "বাংলাদেশ",
   "description": "CMV-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি সাইটের প্লেয়ারেই চলবে। গোলাপী — ফুল টেলিফিল্ম।",
+  "director": [
+   "Rubel Hasan"
+  ],
   "genre": "Telefilm",
   "industry": "ঢালিউড",
   "kind": "natok",
@@ -155590,19 +155597,20 @@
   "poster": "https://i.ytimg.com/vi/PSQ5DgnphGs/maxresdefault.jpg",
   "providerName": "CMV (Official)",
   "year": 2026,
-  "youtubeId": "PSQ5DgnphGs",
-  "cast": [
-   "Tawsif Mahbub",
-   "Tanjin Tisha"
-  ],
-  "director": [
-   "Rubel Hasan"
-  ]
+  "youtubeId": "PSQ5DgnphGs"
  },
  {
   "addedDate": "2026-12-15",
+  "cast": [
+   "Leland Orser",
+   "Mary Elizabeth Winstead",
+   "Lance Reddick"
+  ],
   "country": "আমেরিকা",
   "description": "Popcornflix-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি সাইটের প্লেয়ারেই চলবে। IMDb রেটিং 6.7।",
+  "director": [
+   "Riley Stearns"
+  ],
   "genre": "Mystery",
   "industry": "হলিউড",
   "kind": "movie",
@@ -155610,22 +155618,22 @@
   "name": "Faults",
   "poster": "https://i.ytimg.com/vi/kipIXjIgWFc/maxresdefault.jpg",
   "providerName": "Popcornflix (Official)",
+  "rating": 6.7,
   "year": 2014,
-  "youtubeId": "kipIXjIgWFc",
-  "cast": [
-   "Leland Orser",
-   "Mary Elizabeth Winstead",
-   "Lance Reddick"
-  ],
-  "director": [
-   "Riley Stearns"
-  ],
-  "rating": 6.7
+  "youtubeId": "kipIXjIgWFc"
  },
  {
   "addedDate": "2026-12-15",
+  "cast": [
+   "Sandy Collora",
+   "Clark Bartram",
+   "Neal Adams"
+  ],
   "country": "আমেরিকা",
   "description": "Popcornflix-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি সাইটের প্লেয়ারেই চলবে। IMDb রেটিং 7.1।",
+  "director": [
+   "Eric Dow"
+  ],
   "genre": "Documentary",
   "industry": "হলিউড",
   "kind": "movie",
@@ -155633,22 +155641,23 @@
   "name": "Behind the Mask: The Batman Dead End Story",
   "poster": "https://i.ytimg.com/vi/gyIiHnwa4c4/maxresdefault.jpg",
   "providerName": "Popcornflix (Official)",
+  "rating": 7.1,
   "year": 2015,
-  "youtubeId": "gyIiHnwa4c4",
-  "cast": [
-   "Sandy Collora",
-   "Clark Bartram",
-   "Neal Adams"
-  ],
-  "director": [
-   "Eric Dow"
-  ],
-  "rating": 7.1
+  "youtubeId": "gyIiHnwa4c4"
  },
  {
   "addedDate": "2026-12-15",
+  "cast": [
+   "Kacey Rohl",
+   "Amber Anderson",
+   "Martin Donovan"
+  ],
   "country": "কানাডা",
   "description": "Movie Central-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি সাইটের প্লেয়ারেই চলবে। IMDb রেটিং 6.6।",
+  "director": [
+   "Yonah Lewis",
+   "Calvin Thomas"
+  ],
   "genre": "Drama",
   "industry": "হলিউড",
   "kind": "movie",
@@ -155656,23 +155665,21 @@
   "name": "White Lie",
   "poster": "https://i.ytimg.com/vi/rvpyqOy7KXo/maxresdefault.jpg",
   "providerName": "Movie Central (Official)",
+  "rating": 6.6,
   "year": 2019,
-  "youtubeId": "rvpyqOy7KXo",
-  "cast": [
-   "Kacey Rohl",
-   "Amber Anderson",
-   "Martin Donovan"
-  ],
-  "director": [
-   "Yonah Lewis",
-   "Calvin Thomas"
-  ],
-  "rating": 6.6
+  "youtubeId": "rvpyqOy7KXo"
  },
  {
   "addedDate": "2026-12-15",
+  "cast": [
+   "Lazar Ristovski",
+   "Nina Janković"
+  ],
   "country": "সার্বিয়া",
   "description": "Popcornflix-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি সাইটের প্লেয়ারেই চলবে। IMDb রেটিং 7.1। ইংরেজি সাবটাইটেলসহ।",
+  "director": [
+   "Miloš Radović"
+  ],
   "genre": "Drama",
   "industry": "ইউরোপীয়",
   "kind": "movie",
@@ -155680,21 +155687,22 @@
   "name": "Train Driver's Diary",
   "poster": "https://i.ytimg.com/vi/dwMuEUuJ3ns/sddefault.jpg",
   "providerName": "Popcornflix (Official)",
+  "rating": 7.1,
   "year": 2016,
-  "youtubeId": "dwMuEUuJ3ns",
-  "cast": [
-   "Lazar Ristovski",
-   "Nina Janković"
-  ],
-  "director": [
-   "Miloš Radović"
-  ],
-  "rating": 7.1
+  "youtubeId": "dwMuEUuJ3ns"
  },
  {
   "addedDate": "2026-12-15",
+  "cast": [
+   "A'Keyah Dasia Williams",
+   "Shamar Philippe",
+   "Tamir Elbassir"
+  ],
   "country": "আমেরিকা",
   "description": "Movie Central-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি সাইটের প্লেয়ারেই চলবে। IMDb রেটিং 7.5।",
+  "director": [
+   "Elizabeth Ayiku"
+  ],
   "genre": "Drama",
   "industry": "হলিউড",
   "kind": "movie",
@@ -155702,17 +155710,9 @@
   "name": "Me Little Me",
   "poster": "https://i.ytimg.com/vi/ckD_qgd1CTk/maxresdefault.jpg",
   "providerName": "Movie Central (Official)",
+  "rating": 7.5,
   "year": 2022,
-  "youtubeId": "ckD_qgd1CTk",
-  "cast": [
-   "A'Keyah Dasia Williams",
-   "Shamar Philippe",
-   "Tamir Elbassir"
-  ],
-  "director": [
-   "Elizabeth Ayiku"
-  ],
-  "rating": 7.5
+  "youtubeId": "ckD_qgd1CTk"
  },
  {
   "addedDate": "2026-12-15",
@@ -155777,5 +155777,210 @@
   "totalEpisodes": 1,
   "year": 2026,
   "youtubeId": "M_PvaV7tGdE"
+ },
+ {
+  "addedDate": "2026-12-15",
+  "adult": true,
+  "cast": [
+   "Ali Fazal"
+  ],
+  "country": "ভারত",
+  "description": "Star Studios-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল A-rated মুভি — শুধু 18+ ট্যাবে, সরাসরি সাইটের প্লেয়ারেই চলবে।",
+  "genre": "Thriller",
+  "industry": "বলিউড",
+  "kind": "movie",
+  "language": "হিন্দি",
+  "name": "Khamoshiyan",
+  "poster": "https://i.ytimg.com/vi/pUe6ryQ-w0Q/maxresdefault.jpg",
+  "providerName": "Star Studios (Official)",
+  "videoUrl": "",
+  "year": 2015,
+  "youtubeId": "pUe6ryQ-w0Q"
+ },
+ {
+  "addedDate": "2026-12-15",
+  "adult": true,
+  "cast": [
+   "Sunny Leone"
+  ],
+  "country": "ভারত",
+  "description": "T-Series-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল A-rated মুভি — শুধু 18+ ট্যাবে, সরাসরি সাইটের প্লেয়ারেই চলবে।",
+  "genre": "Drama",
+  "industry": "বলিউড",
+  "kind": "movie",
+  "language": "হিন্দি",
+  "name": "Ek Paheli Leela",
+  "poster": "https://i.ytimg.com/vi/sQzAIwOULyA/maxresdefault.jpg",
+  "providerName": "T-Series (Official)",
+  "videoUrl": "",
+  "year": 2015,
+  "youtubeId": "sQzAIwOULyA"
+ },
+ {
+  "addedDate": "2026-12-15",
+  "adult": true,
+  "cast": [
+   "Gaurav Arora"
+  ],
+  "country": "ভারত",
+  "description": "T-Series-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল A-rated মুভি — শুধু 18+ ট্যাবে, সরাসরি সাইটের প্লেয়ারেই চলবে।",
+  "genre": "Thriller",
+  "industry": "বলিউড",
+  "kind": "movie",
+  "language": "হিন্দি",
+  "name": "Love Games",
+  "poster": "https://i.ytimg.com/vi/lf_3IKQ208g/maxresdefault.jpg",
+  "providerName": "T-Series (Official)",
+  "videoUrl": "",
+  "year": 2016,
+  "youtubeId": "lf_3IKQ208g"
+ },
+ {
+  "addedDate": "2026-12-15",
+  "adult": true,
+  "cast": [
+   "Rajeev Khandelwal"
+  ],
+  "country": "ভারত",
+  "description": "Rajshri-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল A-rated মুভি — শুধু 18+ ট্যাবে, সরাসরি সাইটের প্লেয়ারেই চলবে।",
+  "genre": "Thriller",
+  "industry": "বলিউড",
+  "kind": "movie",
+  "language": "হিন্দি",
+  "name": "Fever",
+  "poster": "https://i.ytimg.com/vi/FYCyVKTQjxw/maxresdefault.jpg",
+  "providerName": "Rajshri (Official)",
+  "videoUrl": "",
+  "year": 2016,
+  "youtubeId": "FYCyVKTQjxw"
+ },
+ {
+  "addedDate": "2026-12-15",
+  "adult": true,
+  "cast": [
+   "Imran Abbas"
+  ],
+  "country": "ভারত",
+  "description": "T-Series-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল A-rated মুভি — শুধু 18+ ট্যাবে, সরাসরি সাইটের প্লেয়ারেই চলবে।",
+  "genre": "Horror",
+  "industry": "বলিউড",
+  "kind": "movie",
+  "language": "হিন্দি",
+  "name": "Creature 3D",
+  "poster": "https://i.ytimg.com/vi/w-FaL-kHWu8/maxresdefault.jpg",
+  "providerName": "T-Series (Official)",
+  "videoUrl": "",
+  "year": 2014,
+  "youtubeId": "w-FaL-kHWu8"
+ },
+ {
+  "addedDate": "2026-12-15",
+  "adult": true,
+  "cast": [
+   "Radhika Apte"
+  ],
+  "country": "ভারত",
+  "description": "Wolfe Video-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল A-rated মুভি — শুধু 18+ ট্যাবে, সরাসরি সাইটের প্লেয়ারেই চলবে।",
+  "genre": "Drama",
+  "industry": "বলিউড",
+  "kind": "movie",
+  "language": "হিন্দি",
+  "name": "Parched",
+  "poster": "https://i.ytimg.com/vi/UBARNzHh9Wo/maxresdefault.jpg",
+  "providerName": "Wolfe Video (Official)",
+  "videoUrl": "",
+  "year": 2015,
+  "youtubeId": "UBARNzHh9Wo"
+ },
+ {
+  "addedDate": "2026-12-15",
+  "adult": true,
+  "description": "নির্মাতা David Bruce-এর Creative Commons BY-NC 3.0 লাইসেন্সে প্রকাশিত প্রাপ্তবয়স্ক ডকুমেন্টারি — Internet Archive থেকে সরাসরি 720p, শুধু 18+ ট্যাবে চলবে।",
+  "genre": "Documentary",
+  "kind": "movie",
+  "language": "ইংরেজি",
+  "name": "The Dark Goddess: Sexy Videos, Part 1",
+  "poster": "https://archive.org/services/img/PA5778249",
+  "providerName": "David Bruce / Internet Archive (CC BY-NC 3.0)",
+  "videoUrl": "https://archive.org/download/PA5778249/PA_577_8249.mp4",
+  "year": 2016
+ },
+ {
+  "addedDate": "2026-12-15",
+  "adult": true,
+  "description": "নির্মাতা David Bruce-এর Creative Commons BY-NC 3.0 লাইসেন্সে প্রকাশিত প্রাপ্তবয়স্ক ডকুমেন্টারি — Internet Archive থেকে সরাসরি 720p, শুধু 18+ ট্যাবে চলবে।",
+  "genre": "Documentary",
+  "kind": "movie",
+  "language": "ইংরেজি",
+  "name": "The Dark Goddess: Sexy Videos, Part 4",
+  "poster": "https://archive.org/services/img/PA5778252",
+  "providerName": "David Bruce / Internet Archive (CC BY-NC 3.0)",
+  "videoUrl": "https://archive.org/download/PA5778252/PA_577_8252.mp4",
+  "year": 2016
+ },
+ {
+  "addedDate": "2026-12-15",
+  "adult": true,
+  "description": "নির্মাতা David Bruce-এর Creative Commons BY-NC 3.0 লাইসেন্সে প্রকাশিত প্রাপ্তবয়স্ক ডকুমেন্টারি — Internet Archive থেকে সরাসরি 720p, শুধু 18+ ট্যাবে চলবে।",
+  "genre": "Documentary",
+  "kind": "movie",
+  "language": "ইংরেজি",
+  "name": "The Dark Goddess: Hedy Lamarr's Ecstasy",
+  "poster": "https://archive.org/services/img/PA5778255",
+  "providerName": "David Bruce / Internet Archive (CC BY-NC 3.0)",
+  "videoUrl": "https://archive.org/download/PA5778255/PA_577_8255.mp4",
+  "year": 2016
+ },
+ {
+  "addedDate": "2026-12-15",
+  "adult": true,
+  "description": "নির্মাতা David Bruce-এর Creative Commons BY-NC 4.0 লাইসেন্সে প্রকাশিত প্রাপ্তবয়স্ক ডকুমেন্টারি — Internet Archive থেকে সরাসরি 720p, শুধু 18+ ট্যাবে চলবে।",
+  "genre": "Documentary",
+  "kind": "movie",
+  "language": "ইংরেজি",
+  "name": "The Dark Goddess: The Ziegfeld Follies - The Girl In The Red Mask",
+  "poster": "https://archive.org/services/img/PA5779547",
+  "providerName": "David Bruce / Internet Archive (CC BY-NC 4.0)",
+  "videoUrl": "https://archive.org/download/PA5779547/PA_577_9547.mpeg4",
+  "year": 2018
+ },
+ {
+  "addedDate": "2026-12-15",
+  "adult": true,
+  "description": "নির্মাতা David Bruce-এর Creative Commons BY-NC-ND 4.0 লাইসেন্সে প্রকাশিত প্রাপ্তবয়স্ক ডকুমেন্টারি — Internet Archive থেকে সরাসরি 720p, শুধু 18+ ট্যাবে চলবে।",
+  "genre": "Documentary",
+  "kind": "movie",
+  "language": "ইংরেজি",
+  "name": "The Dark Goddess: The Ziegfeld Follies - May Leslie And Her Men",
+  "poster": "https://archive.org/services/img/PA5779517",
+  "providerName": "David Bruce / Internet Archive (CC BY-NC-ND 4.0)",
+  "videoUrl": "https://archive.org/download/PA5779517/PA_577_9517.mpeg4",
+  "year": 2018
+ },
+ {
+  "addedDate": "2026-12-15",
+  "adult": true,
+  "description": "নির্মাতা Jonathan Rodrigues-এর Creative Commons BY-NC-ND 4.0 লাইসেন্সে প্রকাশিত প্রাপ্তবয়স্ক শর্ট ফিল্ম (ইংরেজি সংস্করণ) — Internet Archive থেকে সরাসরি 1080p, শুধু 18+ ট্যাবে চলবে।",
+  "genre": "Horror",
+  "kind": "movie",
+  "language": "ইংরেজি",
+  "name": "The Sexual Torture Chamber of Doctor Josefel",
+  "poster": "https://archive.org/services/img/a-camara-de-torturas-sexuais-do-doutor-josefel_202503",
+  "providerName": "Jonathan Rodrigues / Internet Archive (CC BY-NC-ND 4.0)",
+  "videoUrl": "https://archive.org/download/a-camara-de-torturas-sexuais-do-doutor-josefel_202503/The%20Sexual%20Torture%20Chamber%20of%20Doctor%20Josefel%20-%20English%20Version.mp4",
+  "year": 2022
+ },
+ {
+  "addedDate": "2026-12-15",
+  "adult": true,
+  "description": "নির্মাতা Thibaut Mayolle-এর Creative Commons BY-NC-ND 4.0 লাইসেন্সে প্রকাশিত প্রাপ্তবয়স্ক হরর/সায়েন্স-ফিকশন ফিল্ম — Internet Archive থেকে সরাসরি 1080p, শুধু 18+ ট্যাবে চলবে।",
+  "genre": "Horror",
+  "kind": "movie",
+  "language": "ফরাসি",
+  "name": "Des Cris Dans Le Lointain",
+  "poster": "https://archive.org/services/img/des-cris-dans-le-lointain",
+  "providerName": "Thibaut Mayolle / Internet Archive (CC BY-NC-ND 4.0)",
+  "videoUrl": "https://archive.org/download/des-cris-dans-le-lointain/Des%20cris%20dans%20le%20lointain%20-%20Compress%C3%A9.mp4",
+  "year": 2022
  }
 ]
