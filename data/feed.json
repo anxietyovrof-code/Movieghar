@@ -712,16 +712,6 @@
   "description": "The Viral Fever-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ওয়েব সিরিজ — সিজন ১-এর সব ৫ পর্ব। IMDb রেটিং 9.0। English সাবটাইটেল থেকে অটো বাংলা সাবটাইটেল চালু হবে।",
   "episodes": [
    {
-    "addedDate": "2026-12-15",
-    "title": "Episode 2",
-    "youtubeId": "FpWnjhe67Qk"
-   },
-   {
-    "addedDate": "2026-12-15",
-    "title": "Episode 3",
-    "youtubeId": "bw3z77aeun4"
-   },
-   {
     "addedDate": "2026-12-13",
     "title": "S01 E01 - Inventory",
     "youtubeId": "JWbnEt3xuos"
@@ -745,6 +735,16 @@
     "addedDate": "2026-12-13",
     "title": "S01 E05 - Overhaul",
     "youtubeId": "923ks1pc0LQ"
+   },
+   {
+    "addedDate": "2026-12-15",
+    "title": "Episode 2",
+    "youtubeId": "FpWnjhe67Qk"
+   },
+   {
+    "addedDate": "2026-12-15",
+    "title": "Episode 3",
+    "youtubeId": "bw3z77aeun4"
    }
   ],
   "genre": "Comedy",
@@ -1370,26 +1370,6 @@
   "episodes": [
    {
     "addedDate": "2026-12-12",
-    "title": "Episode 2 - Gopal's Unique Narrative (Classic)",
-    "youtubeId": "Qpjmw9a4H4A"
-   },
-   {
-    "addedDate": "2026-12-12",
-    "title": "Episode 1134 - শয়তানের পাপ",
-    "youtubeId": "1J3mhmv0XBA"
-   },
-   {
-    "addedDate": "2026-12-12",
-    "title": "Episode 1265 - মন্ত্রীর ষড়যন্ত্র",
-    "youtubeId": "AB15elnFYQE"
-   },
-   {
-    "addedDate": "2026-12-12",
-    "title": "Episode 1268 - খাদ্যের অভাব",
-    "youtubeId": "0REA66Dxto0"
-   },
-   {
-    "addedDate": "2026-12-12",
     "title": "উড়ে গেলো মন্ত্রী",
     "youtubeId": "h30a8d18Z0s"
    },
@@ -1402,6 +1382,11 @@
     "addedDate": "2026-12-12",
     "title": "অমাবস্যার তামাশা",
     "youtubeId": "NzDKzxlmyWI"
+   },
+   {
+    "addedDate": "2026-12-12",
+    "title": "Episode 2 - Gopal's Unique Narrative (Classic)",
+    "youtubeId": "Qpjmw9a4H4A"
    },
    {
     "addedDate": "2026-12-13",
@@ -1424,6 +1409,11 @@
     "youtubeId": "qagux9Lf73o"
    },
    {
+    "addedDate": "2026-12-12",
+    "title": "Episode 1134 - শয়তানের পাপ",
+    "youtubeId": "1J3mhmv0XBA"
+   },
+   {
     "addedDate": "2026-12-13",
     "title": "নুপুরের ছলনা | Gopal Bhar | Episode - 1150",
     "youtubeId": "Y7VWtTgX0Rc"
@@ -1439,14 +1429,24 @@
     "youtubeId": "HYrVNGgdy2g"
    },
    {
-    "addedDate": "2026-12-14",
-    "title": "Episode 1343",
-    "youtubeId": "nv-ugN58HzE"
+    "addedDate": "2026-12-12",
+    "title": "Episode 1265 - মন্ত্রীর ষড়যন্ত্র",
+    "youtubeId": "AB15elnFYQE"
+   },
+   {
+    "addedDate": "2026-12-12",
+    "title": "Episode 1268 - খাদ্যের অভাব",
+    "youtubeId": "0REA66Dxto0"
    },
    {
     "addedDate": "2026-12-14",
     "title": "Episode 1342",
     "youtubeId": "zEGODQo9OI0"
+   },
+   {
+    "addedDate": "2026-12-14",
+    "title": "Episode 1343",
+    "youtubeId": "nv-ugN58HzE"
    }
   ],
   "genre": "Animation",
@@ -1472,9 +1472,19 @@
     "youtubeId": "jB0RlbiOkR8"
    },
    {
+    "addedDate": "2026-12-14",
+    "title": "Episode 559",
+    "youtubeId": "VFJ7CuApvtg"
+   },
+   {
     "addedDate": "2026-12-13",
     "title": "আসল ভূত নাকি কেলেঙ্কারি? | Nut Boltu | Bangla Cartoon | Episode - 642",
     "youtubeId": "8cfoEnyLBCk"
+   },
+   {
+    "addedDate": "2026-12-14",
+    "title": "Episode 645",
+    "youtubeId": "gEabevDz0d0"
    },
    {
     "addedDate": "2026-12-13",
@@ -1590,16 +1600,6 @@
     "addedDate": "2026-12-13",
     "title": "আমরণ অনশন | Nut Boltu | Bangla Cartoon | Episode - 835",
     "youtubeId": "ixVJRs7Q8XQ"
-   },
-   {
-    "addedDate": "2026-12-14",
-    "title": "Episode 559",
-    "youtubeId": "VFJ7CuApvtg"
-   },
-   {
-    "addedDate": "2026-12-14",
-    "title": "Episode 645",
-    "youtubeId": "gEabevDz0d0"
    }
   ],
   "genre": "Animation",
@@ -1773,24 +1773,9 @@
   "description": "Sony YAY! Bangla-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি কার্টুন সিরিজ — সরাসরি সাইটের প্লেয়ারেই চলবে। বাংলা ডাবড অডিও। এখন 4টি পর্ব এখানে, অটো-সিস্টেম প্রতি ঘণ্টায় আরও পর্ব খুঁজে যোগ করবে। দর্শক সাদমানের অনুরোধে যোগ করা।",
   "episodes": [
    {
-    "addedDate": "2026-12-14",
-    "title": "Episode 6",
-    "youtubeId": "SLXleLrLYSc"
-   },
-   {
-    "addedDate": "2026-12-14",
-    "title": "Episode 48",
-    "youtubeId": "wcZpqZcu8fk"
-   },
-   {
     "addedDate": "2026-12-12",
     "title": "চাঙ্কি কারে মান কি",
     "youtubeId": "pgMtL45R5aw"
-   },
-   {
-    "addedDate": "2026-12-12",
-    "title": "মধু খরগোশ এবং ক্যাটিসি উত্তরাধিকার (45-min special)",
-    "youtubeId": "FfpfzQ4qDuI"
    },
    {
     "addedDate": "2026-12-12",
@@ -1816,11 +1801,6 @@
     "addedDate": "2026-12-12",
     "title": "অনলাইন শপিং",
     "youtubeId": "jbfrlmxZJeA"
-   },
-   {
-    "addedDate": "2026-12-13",
-    "title": "অভিনেতা 420 | Full Episode in Bengali | Videos For Kids | HB",
-    "youtubeId": "SwIjBGw8Eo4"
    },
    {
     "addedDate": "2026-12-13",
@@ -1876,6 +1856,26 @@
     "addedDate": "2026-12-13",
     "title": "জিপিএস দিয়ে বিনামূল্যে ড্রাইভ করুন | Full Episode in Bengali | Videos For Kids | HB",
     "youtubeId": "zm-4p2n9hZ8"
+   },
+   {
+    "addedDate": "2026-12-14",
+    "title": "Episode 6",
+    "youtubeId": "SLXleLrLYSc"
+   },
+   {
+    "addedDate": "2026-12-12",
+    "title": "মধু খরগোশ এবং ক্যাটিসি উত্তরাধিকার (45-min special)",
+    "youtubeId": "FfpfzQ4qDuI"
+   },
+   {
+    "addedDate": "2026-12-14",
+    "title": "Episode 48",
+    "youtubeId": "wcZpqZcu8fk"
+   },
+   {
+    "addedDate": "2026-12-13",
+    "title": "অভিনেতা 420 | Full Episode in Bengali | Videos For Kids | HB",
+    "youtubeId": "SwIjBGw8Eo4"
    }
   ],
   "genre": "Animation",
@@ -2033,21 +2033,6 @@
    },
    {
     "addedDate": "2026-12-13",
-    "title": "Dangerous Seven Part 01 | Vir: The Robot Boy | Bengali stories | Bangla Cartoons | Wow Kidz Bangla",
-    "youtubeId": "uSV98H6GfDI"
-   },
-   {
-    "addedDate": "2026-12-13",
-    "title": "Dangerous Seven Part 02 | Vir: The Robot Boy | Bengali stories | Bangla Cartoons | Wow Kidz Bangla",
-    "youtubeId": "5egatvuSAXA"
-   },
-   {
-    "addedDate": "2026-12-13",
-    "title": "Diwali Part 02 |Vir: The Robot Boy | Bengali stories |Bangla Cartoons | Wow Kidz Bangla",
-    "youtubeId": "oDLhPDkyV1c"
-   },
-   {
-    "addedDate": "2026-12-13",
     "title": "Drama Competition | Vir: The Robot Boy | Bengali stories |Bangla Cartoons | Wow Kidz Bangla",
     "youtubeId": "UkhE1BKA0I8"
    },
@@ -2090,6 +2075,21 @@
     "addedDate": "2026-12-13",
     "title": "Vir: The Robot Boy In Bengali | Bahroopia | Bangla Cartoons For Kids | Wow Kidz Bangla",
     "youtubeId": "cFCSTyLJ-hY"
+   },
+   {
+    "addedDate": "2026-12-13",
+    "title": "Dangerous Seven Part 01 | Vir: The Robot Boy | Bengali stories | Bangla Cartoons | Wow Kidz Bangla",
+    "youtubeId": "uSV98H6GfDI"
+   },
+   {
+    "addedDate": "2026-12-13",
+    "title": "Dangerous Seven Part 02 | Vir: The Robot Boy | Bengali stories | Bangla Cartoons | Wow Kidz Bangla",
+    "youtubeId": "5egatvuSAXA"
+   },
+   {
+    "addedDate": "2026-12-13",
+    "title": "Diwali Part 02 |Vir: The Robot Boy | Bengali stories |Bangla Cartoons | Wow Kidz Bangla",
+    "youtubeId": "oDLhPDkyV1c"
    }
   ],
   "genre": "Animation",
@@ -4668,6 +4668,10 @@
   "description": "Eagle Web Series-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে।",
   "episodes": [
    {
+    "title": "শেষ পর্ব",
+    "youtubeId": "Pk4209r1bHo"
+   },
+   {
     "title": "EP 01",
     "youtubeId": "Fbmv65D3WUg"
    },
@@ -4678,10 +4682,6 @@
    {
     "title": "EP 03",
     "youtubeId": "Eb9UHvQnwaI"
-   },
-   {
-    "title": "শেষ পর্ব",
-    "youtubeId": "Pk4209r1bHo"
    }
   ],
   "genre": "Action",
@@ -4700,12 +4700,12 @@
   "description": "Eagle Web Series-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে।",
   "episodes": [
    {
-    "title": "EP 01",
-    "youtubeId": "_wSP5JaYM4g"
-   },
-   {
     "title": "শেষ পর্ব",
     "youtubeId": "8z9dDG4TWgs"
+   },
+   {
+    "title": "EP 01",
+    "youtubeId": "_wSP5JaYM4g"
    }
   ],
   "genre": "Comedy",
@@ -62137,6 +62137,14 @@
   "description": "CINEMAWALA-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে। মোট 50 পর্ব + 2টি বিশেষ পর্ব, সবগুলো এখানে।",
   "episodes": [
    {
+    "title": "Mega Episode",
+    "youtubeId": "vGm9rMecHRw"
+   },
+   {
+    "title": "Last Chapter",
+    "youtubeId": "LXCgMx-Tjr0"
+   },
+   {
     "title": "Episode 1",
     "youtubeId": "3Frmok2atIU"
    },
@@ -62335,14 +62343,6 @@
    {
     "title": "Episode 50",
     "youtubeId": "9Iv4m99VZ44"
-   },
-   {
-    "title": "Mega Episode",
-    "youtubeId": "vGm9rMecHRw"
-   },
-   {
-    "title": "Last Chapter",
-    "youtubeId": "LXCgMx-Tjr0"
    }
   ],
   "genre": "Drama",
@@ -63236,7 +63236,8 @@
   "poster": "https://i.ytimg.com/vi/S7pOjrTpMGA/maxresdefault.jpg",
   "providerName": "CINEMAWALA (Official)",
   "year": 2022,
-  "youtubeId": "S7pOjrTpMGA"
+  "youtubeId": "S7pOjrTpMGA",
+  "episodes": []
  },
  {
   "addedDate": "2026-12-09",
@@ -92110,6 +92111,10 @@
   "description": "My TV Natok-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে। 8 পর্বের ধারাবাহিক।",
   "episodes": [
    {
+    "title": "Full Serial",
+    "youtubeId": "UMjQZxlZWd4"
+   },
+   {
     "title": "Episodes 8–9",
     "youtubeId": "Q84IfuNRK2E"
    },
@@ -92136,10 +92141,6 @@
    {
     "title": "Episodes 21–23",
     "youtubeId": "6D0Y9W5E1dU"
-   },
-   {
-    "title": "Full Serial",
-    "youtubeId": "UMjQZxlZWd4"
    }
   ],
   "genre": "Drama",
@@ -95337,7 +95338,8 @@
   "poster": "https://i.ytimg.com/vi/eGFjbvxUJgQ/maxresdefault.jpg",
   "providerName": "Banglavision DRAMA (Official)",
   "year": 2025,
-  "youtubeId": "eGFjbvxUJgQ"
+  "youtubeId": "eGFjbvxUJgQ",
+  "episodes": []
  },
  {
   "addedDate": "2026-12-09",
@@ -99644,6 +99646,11 @@
    },
    {
     "addedDate": "2026-12-15",
+    "title": "Episode 75",
+    "youtubeId": "4jxmqf8S2ZU"
+   },
+   {
+    "addedDate": "2026-12-15",
     "title": "Episode 81",
     "youtubeId": "pjvwylZ-q2o"
    },
@@ -99699,6 +99706,11 @@
    },
    {
     "addedDate": "2026-12-15",
+    "title": "Episode 103",
+    "youtubeId": "yzB2f_0BKXs"
+   },
+   {
+    "addedDate": "2026-12-15",
     "title": "Episode 104",
     "youtubeId": "c1f2Odmw9kc"
    },
@@ -99706,6 +99718,11 @@
     "addedDate": "2026-12-15",
     "title": "Episode 105",
     "youtubeId": "9ukuZg2nRf8"
+   },
+   {
+    "addedDate": "2026-12-15",
+    "title": "Episode 106",
+    "youtubeId": "DE1lAs2z3sk"
    },
    {
     "addedDate": "2026-12-15",
@@ -99721,6 +99738,11 @@
     "addedDate": "2026-12-15",
     "title": "Episode 132",
     "youtubeId": "-5MREqS4JUk"
+   },
+   {
+    "addedDate": "2026-12-15",
+    "title": "Episode 134",
+    "youtubeId": "tHGPSInAfo0"
    },
    {
     "addedDate": "2026-12-15",
@@ -99756,6 +99778,11 @@
     "addedDate": "2026-12-15",
     "title": "Episode 150",
     "youtubeId": "_LIhUnbg5lA"
+   },
+   {
+    "addedDate": "2026-12-15",
+    "title": "Episode 151",
+    "youtubeId": "OIQ7AoWU3pQ"
    },
    {
     "addedDate": "2026-12-15",
@@ -99849,6 +99876,11 @@
    },
    {
     "addedDate": "2026-12-15",
+    "title": "Episode 187",
+    "youtubeId": "pBr6kKMTqMw"
+   },
+   {
+    "addedDate": "2026-12-15",
     "title": "Episode 188",
     "youtubeId": "vb8Hzc1Xn_I"
    },
@@ -99901,6 +99933,11 @@
     "addedDate": "2026-12-15",
     "title": "Episode 216",
     "youtubeId": "Z03YQVI_xwA"
+   },
+   {
+    "addedDate": "2026-12-15",
+    "title": "Episode 219",
+    "youtubeId": "90zvaPoE5gc"
    },
    {
     "addedDate": "2026-12-15",
@@ -101219,7 +101256,8 @@
   "poster": "https://i.ytimg.com/vi/gvsqjHfGOm0/maxresdefault.jpg",
   "providerName": "Maasranga Drama (Official)",
   "year": 2024,
-  "youtubeId": "gvsqjHfGOm0"
+  "youtubeId": "gvsqjHfGOm0",
+  "episodes": []
  },
  {
   "addedDate": "2026-12-09",
@@ -121087,14 +121125,14 @@
     "youtubeId": "u1ehzCsq6s0"
    },
    {
-    "addedDate": "2026-12-13",
-    "title": "Episode 85",
-    "youtubeId": "15sNQtMLXQU"
-   },
-   {
     "addedDate": "2026-12-14",
     "title": "Episode 38",
     "youtubeId": "d1fVXG2LRow"
+   },
+   {
+    "addedDate": "2026-12-13",
+    "title": "Episode 85",
+    "youtubeId": "15sNQtMLXQU"
    }
   ],
   "genre": "Drama",
@@ -129162,9 +129200,19 @@
     "youtubeId": "ha0X90l8Uf0"
    },
    {
+    "addedDate": "2026-12-14",
+    "title": "Episode 22",
+    "youtubeId": "PStpH3zddOM"
+   },
+   {
     "addedDate": "2026-12-13",
     "title": "Episode 33",
     "youtubeId": "ULxkEN8Nyj8"
+   },
+   {
+    "addedDate": "2026-12-14",
+    "title": "Episode 34",
+    "youtubeId": "dbSx1fO7lb8"
    },
    {
     "addedDate": "2026-12-13",
@@ -129173,18 +129221,8 @@
    },
    {
     "addedDate": "2026-12-14",
-    "title": "Episode 34",
-    "youtubeId": "dbSx1fO7lb8"
-   },
-   {
-    "addedDate": "2026-12-14",
     "title": "Episode 204",
     "youtubeId": "qQ3CeFRPx5E"
-   },
-   {
-    "addedDate": "2026-12-14",
-    "title": "Episode 22",
-    "youtubeId": "PStpH3zddOM"
    }
   ],
   "genre": "Drama",
@@ -131029,6 +131067,11 @@
   "description": "Binge-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল সিরিজ — সরাসরি সাইটের প্লেয়ারেই চলবে।",
   "episodes": [
    {
+    "addedDate": "2026-12-12",
+    "title": "Full Series",
+    "youtubeId": "O_i4AITd-4k"
+   },
+   {
     "addedDate": "2026-12-14",
     "title": "Episode 1",
     "youtubeId": "uA3JGa9hQwM"
@@ -131052,11 +131095,6 @@
     "addedDate": "2026-12-14",
     "title": "Episode 5",
     "youtubeId": "GJxlF_GaFHg"
-   },
-   {
-    "addedDate": "2026-12-12",
-    "title": "Full Series",
-    "youtubeId": "O_i4AITd-4k"
    }
   ],
   "genre": "Drama",
@@ -131103,6 +131141,11 @@
   "description": "Binge-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল সিরিজ — সরাসরি সাইটের প্লেয়ারেই চলবে।",
   "episodes": [
    {
+    "addedDate": "2026-12-12",
+    "title": "Full Series",
+    "youtubeId": "rRlqCPudCOA"
+   },
+   {
     "addedDate": "2026-12-14",
     "title": "Episode 1",
     "youtubeId": "xoVSBmU1zP4"
@@ -131126,11 +131169,6 @@
     "addedDate": "2026-12-14",
     "title": "Episode 5",
     "youtubeId": "UdBdQWw5bhU"
-   },
-   {
-    "addedDate": "2026-12-12",
-    "title": "Full Series",
-    "youtubeId": "rRlqCPudCOA"
    }
   ],
   "genre": "Drama",
@@ -131197,6 +131235,11 @@
   "description": "Binge-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল সিরিজ — সরাসরি সাইটের প্লেয়ারেই চলবে।",
   "episodes": [
    {
+    "addedDate": "2026-12-12",
+    "title": "Full Series",
+    "youtubeId": "51ZU51pbJP4"
+   },
+   {
     "addedDate": "2026-12-14",
     "title": "Episode 1",
     "youtubeId": "O7_XXJbKigk"
@@ -131215,11 +131258,6 @@
     "addedDate": "2026-12-14",
     "title": "Episode 4",
     "youtubeId": "h-LIw6Ndkbg"
-   },
-   {
-    "addedDate": "2026-12-12",
-    "title": "Full Series",
-    "youtubeId": "51ZU51pbJP4"
    }
   ],
   "genre": "Drama",
@@ -131238,6 +131276,11 @@
   "country": "বাংলাদেশ",
   "description": "Binge-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল সিরিজ — সরাসরি সাইটের প্লেয়ারেই চলবে।",
   "episodes": [
+   {
+    "addedDate": "2026-12-12",
+    "title": "Full Series",
+    "youtubeId": "aaSUxR8MI94"
+   },
    {
     "addedDate": "2026-12-14",
     "title": "Episode 1",
@@ -131262,11 +131305,6 @@
     "addedDate": "2026-12-14",
     "title": "Episode 5",
     "youtubeId": "YtcsvRz-5bU"
-   },
-   {
-    "addedDate": "2026-12-12",
-    "title": "Full Series",
-    "youtubeId": "aaSUxR8MI94"
    }
   ],
   "genre": "Drama",
@@ -131285,6 +131323,11 @@
   "country": "বাংলাদেশ",
   "description": "Binge-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল সিরিজ — সরাসরি সাইটের প্লেয়ারেই চলবে।",
   "episodes": [
+   {
+    "addedDate": "2026-12-12",
+    "title": "Full Series",
+    "youtubeId": "ubEl2KWNI48"
+   },
    {
     "addedDate": "2026-12-14",
     "title": "Episode 1",
@@ -131319,11 +131362,6 @@
     "addedDate": "2026-12-14",
     "title": "Episode 7",
     "youtubeId": "bSpLzNte9N8"
-   },
-   {
-    "addedDate": "2026-12-12",
-    "title": "Full Series",
-    "youtubeId": "ubEl2KWNI48"
    }
   ],
   "genre": "Drama",
@@ -131371,6 +131409,11 @@
   "description": "Binge-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল সিরিজ — সরাসরি সাইটের প্লেয়ারেই চলবে।",
   "episodes": [
    {
+    "addedDate": "2026-12-12",
+    "title": "Full Series",
+    "youtubeId": "uh1EYcX35Qc"
+   },
+   {
     "addedDate": "2026-12-14",
     "title": "Episode 1",
     "youtubeId": "_L3ARs6pmgM"
@@ -131384,11 +131427,6 @@
     "addedDate": "2026-12-14",
     "title": "Episode 3",
     "youtubeId": "vLc8WdqWlew"
-   },
-   {
-    "addedDate": "2026-12-12",
-    "title": "Full Series",
-    "youtubeId": "uh1EYcX35Qc"
    }
   ],
   "genre": "Drama",
@@ -131407,6 +131445,11 @@
   "country": "বাংলাদেশ",
   "description": "Binge-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল সিরিজ — সরাসরি সাইটের প্লেয়ারেই চলবে।",
   "episodes": [
+   {
+    "addedDate": "2026-12-12",
+    "title": "Full Series",
+    "youtubeId": "HTwZG_NqX9M"
+   },
    {
     "addedDate": "2026-12-13",
     "title": "Episode 1",
@@ -131446,11 +131489,6 @@
     "addedDate": "2026-12-13",
     "title": "Episode 8",
     "youtubeId": "5MzYpVQPo4E"
-   },
-   {
-    "addedDate": "2026-12-12",
-    "title": "Full Series",
-    "youtubeId": "HTwZG_NqX9M"
    }
   ],
   "genre": "Drama",
@@ -133115,61 +133153,6 @@
    },
    {
     "addedDate": "2026-12-13",
-    "title": "Episode 2025",
-    "youtubeId": "_sNren2Y7R0"
-   },
-   {
-    "addedDate": "2026-12-13",
-    "title": "Episode 2023",
-    "youtubeId": "q9vqMMOiOc4"
-   },
-   {
-    "addedDate": "2026-12-13",
-    "title": "Episode 2026",
-    "youtubeId": "mMMkAKEuH68"
-   },
-   {
-    "addedDate": "2026-12-13",
-    "title": "Episode 206",
-    "youtubeId": "Vf0tn_JWE-4"
-   },
-   {
-    "addedDate": "2026-12-13",
-    "title": "Episode 2024",
-    "youtubeId": "ZnhukUBi0eg"
-   },
-   {
-    "addedDate": "2026-12-13",
-    "title": "Noman Ka  Phone Call |  New Ghulam Rasool Episode  | 3D Animation Cartoon | Kids Land",
-    "youtubeId": "JEL9gMAPco0"
-   },
-   {
-    "addedDate": "2026-12-13",
-    "title": "10 Second Ka Muqabla | New Epsiode | Ghulam Rasool Cartoon Series | 3D Animation Cartoon | Kids Land",
-    "youtubeId": "CEepmMpSdzU"
-   },
-   {
-    "addedDate": "2026-12-13",
-    "title": "Ghulam Rasool New Episode 2022 | Mission Compass  | Islamic Cartoon | 3D Animation",
-    "youtubeId": "zJ_ZrZd48U4"
-   },
-   {
-    "addedDate": "2026-12-13",
-    "title": "Ghulam Rasool New Episode 2023 | Importance Of Quran |  Islamic Cartoon  Series  | 3D Animation",
-    "youtubeId": "KRVzJ3h7Z7A"
-   },
-   {
-    "addedDate": "2026-12-13",
-    "title": "Bablo , Khel Aur Exam - New Episode 2025  | Ghulam Rasool Cartoon Series | Islamic Cartoon",
-    "youtubeId": "QjloA6DDxqw"
-   },
-   {
-    "addedDate": "2026-12-13",
-    "title": "Bablo Ka New Fish Aquarium | New Episode 2026 |  Ghulam Rasool Cartoon Series  | Kids Land",
-    "youtubeId": "GsCRdUHH9s4"
-   },
-   {
-    "addedDate": "2026-12-13",
     "title": "Bablo Se Sab Pareshan | Ghulam Rasool Cartoon Series | Islamic Cartoon | Kids Land",
     "youtubeId": "1zcsMrISV0s"
    },
@@ -133197,6 +133180,61 @@
     "addedDate": "2026-12-13",
     "title": "Sab ko Surprise Milgaya (Rabi ul Awwal Special ) | Gulam Rasool Cartoon Series | Islamic Cartoon",
     "youtubeId": "rI8nZePZKHE"
+   },
+   {
+    "addedDate": "2026-12-13",
+    "title": "Noman Ka  Phone Call |  New Ghulam Rasool Episode  | 3D Animation Cartoon | Kids Land",
+    "youtubeId": "JEL9gMAPco0"
+   },
+   {
+    "addedDate": "2026-12-13",
+    "title": "10 Second Ka Muqabla | New Epsiode | Ghulam Rasool Cartoon Series | 3D Animation Cartoon | Kids Land",
+    "youtubeId": "CEepmMpSdzU"
+   },
+   {
+    "addedDate": "2026-12-13",
+    "title": "Episode 206",
+    "youtubeId": "Vf0tn_JWE-4"
+   },
+   {
+    "addedDate": "2026-12-13",
+    "title": "Ghulam Rasool New Episode 2022 | Mission Compass  | Islamic Cartoon | 3D Animation",
+    "youtubeId": "zJ_ZrZd48U4"
+   },
+   {
+    "addedDate": "2026-12-13",
+    "title": "Episode 2023",
+    "youtubeId": "q9vqMMOiOc4"
+   },
+   {
+    "addedDate": "2026-12-13",
+    "title": "Ghulam Rasool New Episode 2023 | Importance Of Quran |  Islamic Cartoon  Series  | 3D Animation",
+    "youtubeId": "KRVzJ3h7Z7A"
+   },
+   {
+    "addedDate": "2026-12-13",
+    "title": "Episode 2024",
+    "youtubeId": "ZnhukUBi0eg"
+   },
+   {
+    "addedDate": "2026-12-13",
+    "title": "Episode 2025",
+    "youtubeId": "_sNren2Y7R0"
+   },
+   {
+    "addedDate": "2026-12-13",
+    "title": "Bablo , Khel Aur Exam - New Episode 2025  | Ghulam Rasool Cartoon Series | Islamic Cartoon",
+    "youtubeId": "QjloA6DDxqw"
+   },
+   {
+    "addedDate": "2026-12-13",
+    "title": "Episode 2026",
+    "youtubeId": "mMMkAKEuH68"
+   },
+   {
+    "addedDate": "2026-12-13",
+    "title": "Bablo Ka New Fish Aquarium | New Episode 2026 |  Ghulam Rasool Cartoon Series  | Kids Land",
+    "youtubeId": "GsCRdUHH9s4"
    }
   ],
   "genre": "Animation",
@@ -133605,6 +133643,11 @@
   "episodes": [
    {
     "addedDate": "2026-12-13",
+    "title": "রুদ্র - সবুজ জাদুকর লেগা রুদ্র সে বদলা | Rudra | Full Episode",
+    "youtubeId": "p74NDAzJsm4"
+   },
+   {
+    "addedDate": "2026-12-13",
     "title": "রুদ্র ট্র্যাপ অফ সাকাল|  Rudra Trap of shakaal | (Full Episode 1)",
     "youtubeId": "WMV-JZdWn3I"
    },
@@ -133678,11 +133721,6 @@
     "addedDate": "2026-12-13",
     "title": "ভয়ংকর ড্যাংগ্রিনার ফাঁদে সবাই! রুদ্র কি বাঁচাতে পারবে শহর? | Rudra Ep 343 | The Dangerous Dangrina",
     "youtubeId": "yL3N33HtOyE"
-   },
-   {
-    "addedDate": "2026-12-13",
-    "title": "রুদ্র - সবুজ জাদুকর লেগা রুদ্র সে বদলা | Rudra | Full Episode",
-    "youtubeId": "p74NDAzJsm4"
    }
   ],
   "genre": "Animation",
@@ -134294,6 +134332,11 @@
   "episodes": [
    {
     "addedDate": "2026-12-12",
+    "title": "এক্সপ্যানশন",
+    "youtubeId": "vLxVniU9Atc"
+   },
+   {
+    "addedDate": "2026-12-12",
     "title": "পর্ব 1",
     "youtubeId": "tUrxAO14USg"
    },
@@ -134326,11 +134369,6 @@
     "addedDate": "2026-12-12",
     "title": "পর্ব 7",
     "youtubeId": "EuYLvFbavi0"
-   },
-   {
-    "addedDate": "2026-12-12",
-    "title": "এক্সপ্যানশন",
-    "youtubeId": "vLxVniU9Atc"
    }
   ],
   "genre": "Animation",
@@ -134382,6 +134420,26 @@
    },
    {
     "addedDate": "2026-12-13",
+    "title": "Future Time Machine | Ghulam Rasool Bangla Cartoon | ইসলামিক বাংলা কার্টুন | Madani Channel Bangla",
+    "youtubeId": "9Z93hIi669A"
+   },
+   {
+    "addedDate": "2026-12-13",
+    "title": "Golam Rasool Bangla - Monster Tree - গোলাম রাসূল বাংলা - Golam Rasool Animation Series",
+    "youtubeId": "62GogFLfLUI"
+   },
+   {
+    "addedDate": "2026-12-13",
+    "title": "Golam Rasool Bangla┆কানা ভুত┆Kana Bhoot┆Madani Phool┆Madani Channel Bangla",
+    "youtubeId": "739l_CFF4_A"
+   },
+   {
+    "addedDate": "2026-12-13",
+    "title": "Golam Rasool Bangla┆গোলাম রাসূলের মাদানী ফুল┆Rager Porinam┆রাগের পরিণাম┆Golam Rasooler Madani Phool",
+    "youtubeId": "bu2Gnds-BSo"
+   },
+   {
+    "addedDate": "2026-12-13",
     "title": "Golam Rasool Bangla - ইফতার আনতে কেন দেরি হলো? | New Epsiode | 3D Animation Cartoon",
     "youtubeId": "O1yFp4M-rJg"
    },
@@ -134419,26 +134477,6 @@
     "addedDate": "2026-12-13",
     "title": "Golam Rasool Bangla┆জঙ্গলে পিকনিক┆গোলাম রাসূল বাংলা┆Islamic 3D Cartoon",
     "youtubeId": "dtOLD7soEes"
-   },
-   {
-    "addedDate": "2026-12-13",
-    "title": "Future Time Machine | Ghulam Rasool Bangla Cartoon | ইসলামিক বাংলা কার্টুন | Madani Channel Bangla",
-    "youtubeId": "9Z93hIi669A"
-   },
-   {
-    "addedDate": "2026-12-13",
-    "title": "Golam Rasool Bangla - Monster Tree - গোলাম রাসূল বাংলা - Golam Rasool Animation Series",
-    "youtubeId": "62GogFLfLUI"
-   },
-   {
-    "addedDate": "2026-12-13",
-    "title": "Golam Rasool Bangla┆কানা ভুত┆Kana Bhoot┆Madani Phool┆Madani Channel Bangla",
-    "youtubeId": "739l_CFF4_A"
-   },
-   {
-    "addedDate": "2026-12-13",
-    "title": "Golam Rasool Bangla┆গোলাম রাসূলের মাদানী ফুল┆Rager Porinam┆রাগের পরিণাম┆Golam Rasooler Madani Phool",
-    "youtubeId": "bu2Gnds-BSo"
    }
   ],
   "genre": "Animation",
@@ -155675,5 +155713,69 @@
    "Elizabeth Ayiku"
   ],
   "rating": 7.5
+ },
+ {
+  "addedDate": "2026-12-15",
+  "country": "বাংলাদেশ",
+  "description": "Rtv Drama-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল নাটক — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Drama",
+  "industry": "ঢালিউড",
+  "kind": "natok",
+  "language": "বাংলা",
+  "name": "Khal Kete Kumir",
+  "poster": "https://i.ytimg.com/vi/4HgdNnJUwL0/maxresdefault.jpg",
+  "providerName": "Rtv Drama (Official)",
+  "year": 2025,
+  "youtubeId": "4HgdNnJUwL0"
+ },
+ {
+  "addedDate": "2026-12-15",
+  "country": "বাংলাদেশ",
+  "description": "Nagorik Multimedia-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল নাটক — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Drama",
+  "industry": "ঢালিউড",
+  "kind": "natok",
+  "language": "বাংলা",
+  "name": "Dimlight",
+  "poster": "https://i.ytimg.com/vi/I46ZyWRobvs/maxresdefault.jpg",
+  "providerName": "Nagorik Multimedia (Official)",
+  "year": 2026,
+  "youtubeId": "I46ZyWRobvs"
+ },
+ {
+  "addedDate": "2026-12-15",
+  "country": "বাংলাদেশ",
+  "description": "Bluebell Films-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল নাটক — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "genre": "Drama",
+  "industry": "ঢালিউড",
+  "kind": "natok",
+  "language": "বাংলা",
+  "name": "Probashi Kashem",
+  "poster": "https://i.ytimg.com/vi/nHo_cmTgYwU/maxresdefault.jpg",
+  "providerName": "Bluebell Films (Official)",
+  "year": 2026,
+  "youtubeId": "nHo_cmTgYwU"
+ },
+ {
+  "addedDate": "2026-12-15",
+  "country": "জাপান",
+  "description": "Anime Times India-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল এপিসোড — সরাসরি YouTube প্লেয়ারেই চলবে।",
+  "episodes": [
+   {
+    "addedDate": "2026-12-15",
+    "title": "Episode 1",
+    "youtubeId": "M_PvaV7tGdE"
+   }
+  ],
+  "genre": "Drama",
+  "industry": "জাপানি",
+  "kind": "series",
+  "language": "হিন্দি ডাবড",
+  "name": "Cells at Work Anime Times",
+  "poster": "https://i.ytimg.com/vi/M_PvaV7tGdE/maxresdefault.jpg",
+  "providerName": "Anime Times India (Official)",
+  "totalEpisodes": 1,
+  "year": 2026,
+  "youtubeId": "M_PvaV7tGdE"
  }
 ]
