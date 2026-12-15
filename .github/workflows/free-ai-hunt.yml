@@ -91,6 +91,14 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python3 scripts/free_ai_hunt.py --limit-per-channel 10
 
+      - name: ChatGPT independent legal-source hunt (Internet Archive CC)
+        id: chatgpt-ia-cc
+        timeout-minutes: 8
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/legal_source_hunt.py --limit 5
+
       - name: Run the free AI natok hunt
         id: natok
         timeout-minutes: 20
@@ -283,7 +291,7 @@ jobs:
         run: bash scripts/free_ai_commit.sh
 
       - name: Fail loudly if any free AI mode failed
-        if: ${{ always() && (steps.self-repair.outcome == 'failure' || steps.movie.outcome == 'failure' || steps.natok.outcome == 'failure' || steps.series.outcome == 'failure' || steps.replace-dead.outcome == 'failure' || steps.livetv-replace.outcome == 'failure' || steps.cast-fill.outcome == 'failure' || steps.genre-fill.outcome == 'failure' || steps.poster-upgrade.outcome == 'failure' || steps.dup-check.outcome == 'failure' || steps.weekly-report.outcome == 'failure' || steps.backup.outcome == 'failure' || steps.health-check.outcome == 'failure' || steps.az-maintain.outcome == 'failure' || steps.gate.outcome == 'failure') }}
+        if: ${{ always() && (steps.self-repair.outcome == 'failure' || steps.movie.outcome == 'failure' || steps.chatgpt-ia-cc.outcome == 'failure' || steps.natok.outcome == 'failure' || steps.series.outcome == 'failure' || steps.replace-dead.outcome == 'failure' || steps.livetv-replace.outcome == 'failure' || steps.cast-fill.outcome == 'failure' || steps.genre-fill.outcome == 'failure' || steps.poster-upgrade.outcome == 'failure' || steps.dup-check.outcome == 'failure' || steps.weekly-report.outcome == 'failure' || steps.backup.outcome == 'failure' || steps.health-check.outcome == 'failure' || steps.az-maintain.outcome == 'failure' || steps.gate.outcome == 'failure') }}
         timeout-minutes: 5
         run: |
           echo "::error::One or more free AI modes failed (see step outcomes above)"
