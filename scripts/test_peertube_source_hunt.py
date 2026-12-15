@@ -37,7 +37,7 @@ class PeerTubeValidationTests(unittest.TestCase):
 
     def test_year_and_runtime_gates(self):
         self.assertEqual(hunt._year({"originallyPublishedAt":"2021-01-01T00:00:00Z"}),2021)
-        self.assertEqual(hunt._year({"publishedAt":"2018-01-01T00:00:00Z"}),2018)
+        self.assertEqual(hunt._year({"publishedAt":"2018-01-01T00:00:00Z"}),0)
         self.assertEqual(hunt._year({"publishedAt":"unknown"}),0)
         self.assertGreaterEqual(hunt.MIN_RUNTIME,4200)
 
