@@ -133,7 +133,7 @@ def _file_choice(files):
             size = int(item.get("size") or 0)
         except (TypeError, ValueError):
             continue
-        if (not name.lower().endswith(".mp4") or
+        if (not name.lower().endswith(".mp4") or "/" in name or "\\\\" in name or
                 fmt not in ("mpeg4", "mpeg-4", "mp4") or
                 height < 720 or width < 1280 or size <= 0):
             continue
