@@ -7,7 +7,7 @@ class PeerTubeValidationTests(unittest.TestCase):
     def test_only_explicit_reusable_builtin_licences(self):
         self.assertEqual(hunt._license({"licence":{"id":1}})[0], "CC-BY-3.0")
         self.assertEqual(hunt._license({"licence":{"id":2}})[0], "CC-BY-SA-3.0")
-        self.assertEqual(hunt._license({"licence":{"id":7}})[0], "public-domain")
+        self.assertEqual(hunt._license({"licence":{"id":7}})[0], "CC0")
         for value in (0, 3, 4, 5, 6, 8, "unknown"):
             self.assertIsNone(hunt._license({"licence":{"id":value}}))
 
