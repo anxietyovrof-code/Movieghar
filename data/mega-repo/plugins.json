@@ -1,1 +1,92 @@
-{"plugins":[]}
+{
+  "plugins": [
+    {
+      "id": "tmdb-discover",
+      "name": "TMDb Discover",
+      "type": "metadata",
+      "cost": "free",
+      "status": "stable",
+      "description": "Worldwide movie and TV metadata from The Movie Database: trending, search, details, cast, seasons, posters and ratings. Metadata only — no video playback. Requires a free TMDb API key (themoviedb.org → Settings → API).",
+      "requiresApiKey": true,
+      "version": "1.0.0",
+      "minAppVersion": "1.0.0",
+      "categories": [
+        "movie",
+        "series",
+        "anime",
+        "documentary"
+      ],
+      "languages": [
+        "bn",
+        "hi",
+        "en",
+        "ko",
+        "ja",
+        "zh",
+        "multi"
+      ],
+      "license": "TMDb API Terms of Use",
+      "updatedAt": "2026-11-29",
+      "adapter": {
+        "kind": "tmdb-v3",
+        "apiBase": "https://api.themoviedb.org/3",
+        "auth": "api_key query parameter (v3 key) or Bearer Read Access Token (v4)",
+        "embedding": "none",
+        "formats": [],
+        "endpoints": {
+          "detailsMovie": "/movie/{id}",
+          "detailsTv": "/tv/{id}",
+          "searchMovie": "/search/movie",
+          "searchTv": "/search/tv",
+          "trending": "/trending/{media_type}/week",
+          "watchProviders": "/movie/{id}/watch/providers"
+        }
+      },
+      "healthCheck": {
+        "type": "http-get",
+        "url": "https://api.themoviedb.org/3/configuration"
+      }
+    },
+    {
+      "id": "youtube-official",
+      "name": "YouTube Official Embeds",
+      "type": "embed",
+      "cost": "free",
+      "status": "stable",
+      "description": "Official YouTube embeds: trailers and public videos from official channels, played through YouTube's own embed player. No downloads from YouTube and no third-party streams.",
+      "requiresApiKey": false,
+      "version": "1.0.0",
+      "minAppVersion": "1.0.0",
+      "categories": [
+        "movie",
+        "series",
+        "anime",
+        "documentary"
+      ],
+      "languages": [
+        "bn",
+        "hi",
+        "en",
+        "ko",
+        "ja",
+        "zh",
+        "multi"
+      ],
+      "license": "YouTube Terms of Service (official embeds only)",
+      "updatedAt": "2026-11-29",
+      "adapter": {
+        "kind": "youtube-embed",
+        "apiBase": "https://www.youtube.com/oembed",
+        "auth": "none (public oEmbed)",
+        "embedding": "iframe",
+        "formats": [
+          "youtube-embed"
+        ]
+      },
+      "healthCheck": {
+        "type": "http-head",
+        "url": "https://www.youtube.com/oembed"
+      }
+    }
+  ]
+}
