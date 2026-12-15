@@ -70,11 +70,17 @@ def _head(url, instance):
         return False
     try:
         r = core.requests.head(url, headers=core.UA, timeout=18, allow_redirects=True)
-        final = r.url
-        h = (urllib.parse.urlparse(final).hostname or "").lower()
+        final = urllib.parse.urlparse(r.url)
+        h = (final.hostname or "").lower()
+        base_host = urllib.parse.urlparse(instance).hostname
         ctype = (r.headers.get("Content-Type") or "").lower()
         size = int(r.headers.get("Content-Length") or 0)
-        ok = r.status_code in (200, 206) and (h == urllib.parse.urlparse(instance).hostname or h.endswith("." + urllib.parse.urlparse(instance).hostname))
+        # Redirects are allowed only when they remain HTTPS on this instance
+        # (or one of its subdomains); a same-host HTTP downgrade is rejected.
+        safe_final = (final.scheme == "https" and final.port in (None, 443) and
+                      not final.username and not final.password and
+                      (h == base_host or h.endswith("." + base_host)))
+        ok = r.status_code in (200, 206) and safe_final
         r.close()
         return bool(ok and size > 0 and ("video/" in ctype or "application/octet-stream" in ctype))
     except Exception:
