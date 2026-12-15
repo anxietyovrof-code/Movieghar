@@ -1,13 +1,13 @@
 {
  "addedLast7Days": {
   "movie": 565,
-  "natok": 644,
+  "natok": 649,
   "series": 180
  },
- "addedLast7DaysTotal": 1389,
+ "addedLast7DaysTotal": 1394,
  "bugScan": {
-  "checkedAt": "2026-12-15T20:22:30.201868+00:00",
-  "entries": 4385,
+  "checkedAt": "2026-12-15T21:21:40.544457+00:00",
+  "entries": 4390,
   "counts": {
    "missing poster": 0,
    "missing year": 68,
@@ -626,11 +626,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v340",
     "statusAgeHours": 0.0,
-    "statusTitles": 4385,
+    "statusTitles": 4390,
     "appVersion": "v340",
     "manifestVersion": "v340",
     "sitemapLastmod": "2026-12-16",
-    "backupAgeHours": 3.7,
+    "backupAgeHours": 4.6,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-16",
     "daysSinceNewest": 0,
@@ -664,11 +664,11 @@
  },
  "byKind": {
   "movie": 1955,
-  "natok": 1985,
+  "natok": 1990,
   "series": 445
  },
  "complaints": {
-  "checkedAt": "2026-12-15T20:22:19.809613+00:00",
+  "checkedAt": "2026-12-15T21:21:29.964229+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -744,13 +744,13 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 3.7,
+   "ageHours": 4.6,
    "entries": 4376,
    "present": true
   },
   "checkedDate": "2026-12-16",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4385,
+  "feedEntries": 4390,
   "hosts": [
    {
     "feedEntries": 4385,
@@ -855,12 +855,37 @@
   {
    "addedDate": "2026-12-16",
    "kind": "natok",
+   "name": "ফুল টাইম ভিক্ষুক পার্ট টাইম চেয়ারম্যান"
+  },
+  {
+   "addedDate": "2026-12-16",
+   "kind": "natok",
+   "name": "অব্যক্তো"
+  },
+  {
+   "addedDate": "2026-12-16",
+   "kind": "natok",
+   "name": "Sweeper Man"
+  },
+  {
+   "addedDate": "2026-12-16",
+   "kind": "natok",
    "name": "Nil Noyona"
   },
   {
    "addedDate": "2026-12-16",
    "kind": "natok",
+   "name": "Moner Arale"
+  },
+  {
+   "addedDate": "2026-12-16",
+   "kind": "natok",
    "name": "Jora Shalik"
+  },
+  {
+   "addedDate": "2026-12-16",
+   "kind": "natok",
+   "name": "Ekai 100"
   },
   {
    "addedDate": "2026-12-16",
@@ -926,31 +951,6 @@
    "addedDate": "2026-12-15",
    "kind": "natok",
    "name": "কে তুমি Ke Tumi"
-  },
-  {
-   "addedDate": "2026-12-15",
-   "kind": "natok",
-   "name": "কে আপন ২"
-  },
-  {
-   "addedDate": "2026-12-15",
-   "kind": "natok",
-   "name": "এভাবে চলে যেতে নেই"
-  },
-  {
-   "addedDate": "2026-12-15",
-   "kind": "natok",
-   "name": "আমাদের বিশ্বকাপ"
-  },
-  {
-   "addedDate": "2026-12-15",
-   "kind": "natok",
-   "name": "অসময়ের লাল গোলাপ"
-  },
-  {
-   "addedDate": "2026-12-15",
-   "kind": "natok",
-   "name": "অগ্নি"
   }
  ],
  "selfDiagnosis": {
@@ -963,6 +963,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4385,
+ "totalTitles": 4390,
  "windowDays": 7
 }
