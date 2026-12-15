@@ -1195,3 +1195,11 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
   থাকলেও সেখানেই সরবে।
 - প্লেয়ার ফ্রিজ অপরিবর্তিত: এটা শুধু মালিকের চাওয়া সাবটাইটেল
   জায়গা বদল — টপ বার/বটম রো/জেসচার কিছুই বদলাবে না।
+
+
+## ChatGPT independent legal-source movie hunt (2026-12-15)
+- Separate adapters: `scripts/legal_source_hunt.py` (Internet Archive) and `scripts/peertube_source_hunt.py` (approved PeerTube instances). Both run sequentially in the existing hourly job; no second schedule or parallel feed writer is created.
+- Only 2010+ full-length films with explicit reusable CC BY / CC BY-SA / CC0 terms, direct downloadable MP4 metadata at 720p+, positive file size, and successful media checks are eligible. Unknown, NC, ND, low-resolution, live, duplicate, or unverifiable items are rejected.
+- New entries retain `addedBy: "ChatGPT"`, source type, license code and license URL. Existing entries and Muse AI attribution are not relabeled.
+- The adapters use the existing guarded atomic feed writer. Each run is bounded; failures are visible in the workflow and cannot bypass the existing integrity gate.
+- Live source availability and playback are not guaranteed by offline tests; an adapter adds nothing when it cannot fully verify a candidate. Marker: `IA_CC_HUNT_V1` / `PEERTUBE_CC_HUNT_V1`.
