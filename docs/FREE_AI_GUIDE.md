@@ -962,6 +962,14 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
   TPB AFK (2013, IMDb 7.4, CC BY-NC-ND), ESOcast 65 Chilean
   Sky (2014, ESO CC-BY 4.0, 720p)। Marker হারালে জোরে বাগ।
 
+## ChatGPT independent Internet Archive CC adapter (2026-12-15)
+- Separate file: `scripts/legal_source_hunt.py`; separate hourly workflow step. Muse AI code/settings are not called or changed by this adapter.
+- Searches Internet Archive metadata for 2010+ feature films only. Accepts explicit CC BY 3.0/4.0, CC BY-SA 3.0/4.0, or CC0 1.0 metadata URLs only; an Archive.org location alone is never treated as a license.
+- Per run: at most 10 candidates checked and 3 records added. Requires 70-minute runtime, an MP4 whose metadata reports at least 1280x720, positive file size, successful MP4 HEAD/redirect check, and a working image poster. Only exact title duplicates and video URL duplicates are skipped.
+- Adds `addedBy: "ChatGPT"`, source/license attribution, `videoUrl`, and `addedDate`. Uses the existing guarded atomic feed writer; a refused write leaves the prior feed untouched.
+- Conservative limitations: this adapter does not claim all Archive films are available; only accepted license metadata and verified direct media qualify. No unverified public-domain, NC/ND, commercial reuploads, or pre-2010 films.
+- Marker: `IA_CC_HUNT_V1`. Workflow step is sequential in the existing hourly job; Muse workflows and schedules remain unchanged.
+
 ## X. ডাউনলোডযোগ্য MP4/Archive টাইটেল বেশি (মালিক 2026-12-14)
 - মালিকের নির্দেশ: "যেসব মুভি ডাওনলোড করা যাবে সেগুলো বেশি
   করে এড করবা" — প্রতি হান্টে YouTube-এর পাশাপাশি সরাসরি
