@@ -22,7 +22,7 @@ MAX_RESULTS = 25
 LICENSES = {
     1: ("CC-BY-3.0", "https://creativecommons.org/licenses/by/3.0/"),
     2: ("CC-BY-SA-3.0", "https://creativecommons.org/licenses/by-sa/3.0/"),
-    7: ("CC0", "https://creativecommons.org/publicdomain/zero/1.0/"),
+    7: ("public-domain", "https://creativecommons.org/publicdomain/mark/1.0/"),
 }
 ID_RE = re.compile(r"^[A-Za-z0-9-]{1,100}$")
 
@@ -96,7 +96,7 @@ def _files(video):
             width, height, size = int(f.get("width") or 0), int(f.get("height") or 0), int(f.get("size") or 0)
         except (TypeError, ValueError):
             continue
-        url = f.get("fileDownloadUrl") or f.get("fileUrl")
+        url = f.get("fileDownloadUrl")
         if width >= 1280 and height >= 720 and size > 0 and url:
             choices.append((height, width, size, str(url)))
     if not choices:
@@ -188,7 +188,7 @@ def run(root=".", limit=5, dry_run=False, instances=None):
                 continue
             lic = _license(detail)
             media = _video_url(detail, instance)
-            if not lic or not media:
+            if detail.get("downloadEnabled") is not True or not lic or not media:
                 continue
             if media["url"] in existing_urls or not _head(media["url"], instance):
                 continue
