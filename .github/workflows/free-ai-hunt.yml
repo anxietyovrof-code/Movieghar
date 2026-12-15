@@ -201,6 +201,23 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/free_ai_hunt.py --kind health-check --apply
 
+      # Publish verified movie/natok and maintenance changes before the slower
+      # series hunt. If series stalls, the already-collected catalog still ships.
+      - name: Publish movie and natok checkpoint before series hunt
+        id: publish-checkpoint
+        timeout-minutes: 10
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -m json.tool data/feed.json > /dev/null
+          pattern='(AIza[0-9A-Za-z_-]{20,}|gsk_[0-9A-Za-z_-]{20,}|sk-or-v1-[0-9A-Za-z_-]{20,}|gh[pousr]_[0-9A-Za-z]{20,}|github_pat_[0-9A-Za-z_]{20,}|xox[baprs]-[0-9A-Za-z-]{10,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----)'
+          if git diff -- data/feed.json js/app.js sw.js data/ai-report.json data/feed-backup.json data/feed-backup.meta.json data/status.json sitemap.xml | grep -E '^\\+' | grep -Ev '^\\+\\+\\+' | grep -Eq "$pattern"; then
+            echo "::error::Possible secret found in checkpoint changes; refusing to publish"
+            exit 1
+          fi
+          bash scripts/free_ai_commit.sh
+
       - name: Run the free AI series hunt
         id: series
         timeout-minutes: 20
