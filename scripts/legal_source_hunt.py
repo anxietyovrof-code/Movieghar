@@ -120,6 +120,19 @@ def _license(metadata):
         return ""
 
 
+def _catalog_license_code(license_url):
+    """Map canonical Creative Commons URL to the app's strict feed schema."""
+    if license_url == "https://creativecommons.org/publicdomain/zero/1.0/":
+        return "CC0"
+    patterns = {
+        "https://creativecommons.org/licenses/by/3.0/": "CC-BY-3.0",
+        "https://creativecommons.org/licenses/by/4.0/": "CC-BY-4.0",
+        "https://creativecommons.org/licenses/by-sa/3.0/": "CC-BY-SA-3.0",
+        "https://creativecommons.org/licenses/by-sa/4.0/": "CC-BY-SA-4.0",
+    }
+    return patterns.get(str(license_url or ""), "")
+
+
 def _file_choice(files):
     candidates = []
     for item in files if isinstance(files, list) else []:
@@ -237,7 +250,11 @@ def run(root, limit=5, dry_run=False):
             "poster": poster_url,
             "providerName": "Internet Archive (CC licensed)",
             "sourceType": "creative_commons",
-            "sourceLicense": license_url,
+            "sourceLicense": _catalog_license_code(license_url),
+            "licenseUrl": license_url,
+            "width": 1280,
+            "height": 720,
+            "resolution": "720p",
             "videoUrl": video_url,
             "year": int(year_text),
         }
