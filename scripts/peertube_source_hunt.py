@@ -16,10 +16,13 @@ MIN_YEAR = 2010
 MAX_ADDS = 3
 MIN_RUNTIME = 70 * 60
 MAX_RESULTS = 25
+# PeerTube built-in IDs: 1=Attribution, 2=Attribution-ShareAlike,
+# 7=Public Domain Dedication. The built-in catalogue has no version field;
+# use conservative 3.0 deeds and reject unknown/plugin-specific IDs.
 LICENSES = {
-    2: ("CC-BY-SA-4.0", "https://creativecommons.org/licenses/by-sa/4.0/"),
-    3: ("CC-BY-4.0", "https://creativecommons.org/licenses/by/4.0/"),
-    8: ("CC0", "https://creativecommons.org/publicdomain/zero/1.0/"),
+    1: ("CC-BY-3.0", "https://creativecommons.org/licenses/by/3.0/"),
+    2: ("CC-BY-SA-3.0", "https://creativecommons.org/licenses/by-sa/3.0/"),
+    7: ("CC0", "https://creativecommons.org/publicdomain/zero/1.0/"),
 }
 ID_RE = re.compile(r"^[A-Za-z0-9-]{1,100}$")
 
@@ -113,7 +116,10 @@ def _license(video):
     licence = video.get("licence") or {}
     if not isinstance(licence, dict):
         return None
-    return LICENSES.get(int(licence.get("id") or 0))
+    try:
+        return LICENSES.get(int(licence.get("id") or 0))
+    except (TypeError, ValueError):
+        return None
 
 
 def _poster(video, instance):
@@ -142,19 +148,24 @@ def run(root=".", limit=5, dry_run=False, instances=None):
     existing_urls = {str(x.get("videoUrl") or "").strip() for x in feed if isinstance(x, dict)}
     additions, checked = [], 0
     for instance in hosts:
-        params = urllib.parse.urlencode({
-            "count": str(min(MAX_RESULTS, limit * 5)), "start": "0",
-            "sort": "-publishedAt", "nsfw": "false", "isLive": "false",
-            "hasWebVideoFiles": "true", "include": "8",
-        })
-        payload = _json(instance + "/api/v1/videos?" + params, instance)
-        videos = (payload or {}).get("data") or []
-        if not isinstance(videos, list):
-            continue
-        core.log("[peertube] " + instance + " returned " + str(len(videos)) + " records.")
+        videos = []
+        for term in ("feature film", "full movie", "long-metrage"):
+            params = urllib.parse.urlencode({
+                "search": term, "count": str(min(MAX_RESULTS, limit * 5)),
+                "start": "0", "sort": "-publishedAt", "nsfw": "false",
+                "isLive": "false", "hasWebVideoFiles": "true",
+            })
+            payload = _json(instance + "/api/v1/search/videos?" + params, instance)
+            found = (payload or {}).get("data") or []
+            if isinstance(found, list):
+                videos.extend(found)
+        core.log("[peertube] " + instance + " returned " + str(len(videos)) + " search records.")
+        seen_video_ids = set()
         for video in videos:
-            if checked >= limit or len(additions) >= MAX_ADDS:
-                break
+            vid = str(video.get("uuid") or video.get("id") or "") if isinstance(video, dict) else ""
+            if not vid or vid in seen_video_ids:
+                continue
+            seen_video_ids.add(vid)
             if not isinstance(video, dict):
                 continue
             checked += 1
