@@ -139,7 +139,7 @@ def _best_public_stream(playlists, instance):
             except (TypeError, ValueError):
                 height = 0
             if not height and isinstance(resolution, dict):
-                match = re.search(r"(\\d{3,4})\\s*p", str(resolution.get("label") or ""), re.I)
+                match = re.search(r"(\d{3,4})\s*p", str(resolution.get("label") or ""), re.I)
                 if match:
                     height = int(match.group(1))
             if height >= 720:
