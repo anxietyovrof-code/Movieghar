@@ -1,25 +1,25 @@
 {
  "addedLast7Days": {
-  "movie": 1088,
-  "natok": 1864,
+  "movie": 1100,
+  "natok": 1865,
   "series": 357
  },
- "addedLast7DaysTotal": 3309,
+ "addedLast7DaysTotal": 3322,
  "bugScan": {
-  "checkedAt": "2026-12-15T05:30:38.410861+00:00",
-  "entries": 4256,
+  "checkedAt": "2026-12-15T06:27:52.527896+00:00",
+  "entries": 4269,
   "counts": {
    "missing poster": 0,
    "missing year": 68,
    "missing genre": 71,
-   "missing cast": 587,
+   "missing cast": 589,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
    "series no episodes": 0,
    "statusAgeHours": 0.0,
    "swPrefix": "movieghar",
-   "swVersion": "v326",
+   "swVersion": "v327",
    "brandMovieghar": 30,
    "brandLegacy": 0,
    "singleEpisodeSeries": 36,
@@ -38,9 +38,9 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 432,
-    "episodes": 20806,
+    "episodes": 20812,
     "singleEpisodeSeries": 36,
-    "gappedSeries": 77,
+    "gappedSeries": 78,
     "reminderQueue": [
      {
       "name": "Aap Ki Izzat - Eng Sub 17 July 2026 Urwa Hocane Ahsan Khan Saif Ali Khan HUM TV",
@@ -506,7 +506,7 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 20806,
+   "totalEpisodes": 20812,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -518,20 +518,20 @@
    "freshness": {
     "rule": "কোড/ডেটা পুরনো হলেই দ্রুত আপডেট; সবকিছু সবসময় নতুন রাখতে হবে (guide rules 11-13)",
     "bugs": [
-     "stale: manifest version v325 != sw v326"
+     "stale: manifest version v325 != sw v327"
     ],
     "proposals": [],
     "autoFixable": [
      "manifest.webmanifest version"
     ],
     "swPrefix": "movieghar",
-    "swVersion": "v326",
+    "swVersion": "v327",
     "statusAgeHours": 0.0,
-    "statusTitles": 4256,
-    "appVersion": "v326",
+    "statusTitles": 4269,
+    "appVersion": "v327",
     "manifestVersion": "v325",
     "sitemapLastmod": "2026-12-15",
-    "backupAgeHours": 14.0,
+    "backupAgeHours": 0.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-15",
     "daysSinceNewest": 0,
@@ -541,13 +541,13 @@
   },
   "bugs": [
    "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
-   "stale: manifest version v325 != sw v326"
+   "stale: manifest version v325 != sw v327"
   ],
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "36 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 36 single-episode + 77 gapped series on the hourly watch queue (see counts.episodeWatch)",
+   "episode-watch reminder: 36 single-episode + 78 gapped series on the hourly watch queue (see counts.episodeWatch)",
    "az-maintain auto-refreshes stale derived files this run: manifest.webmanifest version"
   ],
   "note": "code/player never auto-edited; proposals need review",
@@ -561,18 +561,18 @@
    "fixedCount": 2,
    "remainingBugs": [
     "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
-    "stale: manifest version v325 != sw v326"
+    "stale: manifest version v325 != sw v327"
    ],
    "converged": false
   }
  },
  "byKind": {
-  "movie": 1879,
-  "natok": 1945,
+  "movie": 1891,
+  "natok": 1946,
   "series": 432
  },
  "complaints": {
-  "checkedAt": "2026-12-15T05:30:27.108855+00:00",
+  "checkedAt": "2026-12-15T06:27:44.053822+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -648,22 +648,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 14.0,
-   "entries": 4221,
+   "ageHours": 0.0,
+   "entries": 4269,
    "present": true
   },
   "checkedDate": "2026-12-15",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4256,
+  "feedEntries": 4269,
   "hosts": [
    {
-    "feedEntries": 4252,
+    "feedEntries": 4282,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4252,
+    "feedEntries": 4282,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -686,7 +686,7 @@
   "site": "Movieghar",
   "status": "ok",
   "swPrefix": "movieghar",
-  "swVersion": 326,
+  "swVersion": 327,
   "verdict": "ok"
  },
  "lastRestore": {
@@ -752,9 +752,9 @@
   }
  ],
  "mergeProposalsDate": "2026-12-15",
- "moviesTotal": 1879,
- "moviesWithCast": 1292,
- "moviesWithGenre": 1809,
+ "moviesTotal": 1891,
+ "moviesWithCast": 1302,
+ "moviesWithGenre": 1821,
  "newestTitles": [
   {
    "addedDate": "2026-12-15",
@@ -769,7 +769,22 @@
   {
    "addedDate": "2026-12-15",
    "kind": "movie",
+   "name": "White Lie"
+  },
+  {
+   "addedDate": "2026-12-15",
+   "kind": "movie",
+   "name": "Train Driver's Diary"
+  },
+  {
+   "addedDate": "2026-12-15",
+   "kind": "movie",
    "name": "Short Term 12"
+  },
+  {
+   "addedDate": "2026-12-15",
+   "kind": "movie",
+   "name": "Sanam Teri Kasam"
   },
   {
    "addedDate": "2026-12-15",
@@ -785,6 +800,11 @@
    "addedDate": "2026-12-15",
    "kind": "natok",
    "name": "Probashi Kashem"
+  },
+  {
+   "addedDate": "2026-12-15",
+   "kind": "movie",
+   "name": "Prasthanam"
   },
   {
    "addedDate": "2026-12-15",
@@ -809,12 +829,22 @@
   {
    "addedDate": "2026-12-15",
    "kind": "movie",
+   "name": "Me Little Me"
+  },
+  {
+   "addedDate": "2026-12-15",
+   "kind": "movie",
    "name": "Lighting Up the Stars"
   },
   {
    "addedDate": "2026-12-15",
    "kind": "series",
    "name": "Khushi - Eng Sub - 13th Sep 2026 Sumaiyya Bukhsh Mariam Ejaz Arslan Khan - HUM TV"
+  },
+  {
+   "addedDate": "2026-12-15",
+   "kind": "movie",
+   "name": "Khuda Haafiz"
   },
   {
    "addedDate": "2026-12-15",
@@ -825,36 +855,6 @@
    "addedDate": "2026-12-15",
    "kind": "natok",
    "name": "Kata 2"
-  },
-  {
-   "addedDate": "2026-12-15",
-   "kind": "series",
-   "name": "Kaisa Yeh Ishq Eng Sub Zoha Tauqeer - Hashaam Khan"
-  },
-  {
-   "addedDate": "2026-12-15",
-   "kind": "movie",
-   "name": "Hodsoner Bonduk"
-  },
-  {
-   "addedDate": "2026-12-15",
-   "kind": "natok",
-   "name": "Gyani Goni 2"
-  },
-  {
-   "addedDate": "2026-12-15",
-   "kind": "series",
-   "name": "Grift"
-  },
-  {
-   "addedDate": "2026-12-15",
-   "kind": "natok",
-   "name": "Feel My Love"
-  },
-  {
-   "addedDate": "2026-12-15",
-   "kind": "series",
-   "name": "Ek Haseen Intiqam"
   }
  ],
  "selfDiagnosis": {
@@ -867,6 +867,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4256,
+ "totalTitles": 4269,
  "windowDays": 7
 }
