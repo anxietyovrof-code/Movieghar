@@ -219,5 +219,44 @@
     "addedDate": "2026-12-14",
     "provider": "cinemaghar-feed",
     "providerName": "Cinema Ghor Open Movies & Public-Domain Classics"
+  },
+  {
+    "name": "Tears of Steel — Full Movie",
+    "kind": "movie",
+    "genre": "Sci-Fi",
+    "year": 2012,
+    "language": "English",
+    "description": "Blender Institute-এর ওপেন-লাইসেন্সড সায়েন্স-ফিকশন শর্ট ফিল্ম। CC BY 3.0; নির্মাতার প্রকাশিত 720p MP4 ডাউনলোড। কৃতিত্ব: Blender Institute.",
+    "rating": null,
+    "videoUrl": "https://video.blender.org/download/web-videos/8533ea43-4271-4a57-9694-e9d0b35e1aa1-720.mp4",
+    "addedDate": "2026-12-15",
+    "provider": "blender-open-movies",
+    "providerName": "Blender Institute (Official, CC BY 3.0)"
+  },
+  {
+    "name": "Cosmos Laundromat — Full Movie",
+    "kind": "movie",
+    "genre": "Fantasy",
+    "year": 2015,
+    "language": "English",
+    "description": "Blender Institute-এর ওপেন অ্যানিমেশন পাইলট। CC BY 3.0; নির্মাতার প্রকাশিত 720p MP4 ডাউনলোড। কৃতিত্ব: Blender Institute.",
+    "rating": null,
+    "videoUrl": "https://video.blender.org/download/web-videos/f507dfdc-e73e-45a4-9778-d758cbe1ce96-720.mp4",
+    "addedDate": "2026-12-15",
+    "provider": "blender-open-movies",
+    "providerName": "Blender Institute (Official, CC BY 3.0)"
+  },
+  {
+    "name": "Spring — Full Movie",
+    "kind": "movie",
+    "genre": "Fantasy",
+    "year": 2019,
+    "language": "English",
+    "description": "Blender Studio-এর ফ্যান্টাসি অ্যানিমেশন শর্ট ফিল্ম। CC BY 3.0; নির্মাতার প্রকাশিত 720p MP4 ডাউনলোড। কৃতিত্ব: Blender Studio.",
+    "rating": null,
+    "videoUrl": "https://video.blender.org/download/web-videos/3d95fb3d-c866-42c8-9db1-fe82f48ccb95-720.mp4",
+    "addedDate": "2026-12-15",
+    "provider": "blender-open-movies",
+    "providerName": "Blender Studio (Official, CC BY 3.0)"
   }
 ]
