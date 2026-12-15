@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v333'; /* ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v334'; /* NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -2317,7 +2317,8 @@ const LIVE_CHANNELS = [
   // v232: ID refreshed 2026-12-12 05:00 sweep — j5pD7l8uHC8 ended (is_live False); new _JtO0FyJJE8 verified live, oEmbed author "NBC News", channelId matches, playableInEmbed, started 2026-12-11T22:58:59Z, "LIVE: NBC News NOW - Dec. 11".
   // v316: ID refreshed 2026-12-14 17:45 sweep — _JtO0FyJJE8 dead (recording not available); new PeqgSUcNwXo verified live, oEmbed author "NBC News", channelId matches, playableInEmbed, isLiveContent/isLive true, started 2026-12-14T11:41:39Z, "LIVE: NBC News NOW - Dec. 14".
   // v326: ID refreshed 2026-12-15 05:00 sweep — PeqgSUcNwXo ended (is_live False); new xZEcWK5nezA verified live, oEmbed author "NBC News", channelId matches, playableInEmbed, isLiveContent/isLive true, started 2026-12-14T22:59:26Z, "LIVE: NBC News NOW - Dec. 14".
-  { name: 'NBC News NOW', nameBn: 'এনবিসি নিউজ নাউ', cat: 'intl', youtubeId: 'xZEcWK5nezA', liveChannel: 'UCeY0bbntWzzVIaj2z3QigXg' },
+  // v334 NBC_REFRESH_V334: ID refreshed 2026-12-15 18:15 sweep — xZEcWK5nezA ended (is_live False); new p2UYWjuci6g verified live (/live resolves, oEmbed 200 author "NBC News", watch-page isLiveContent/isLive true, playableInEmbed, channelId matches, 1080p, started 2026-12-15T11:33:35Z, "LIVE: NBC News NOW - Dec. 15").
+  { name: 'NBC News NOW', nameBn: 'এনবিসি নিউজ নাউ', cat: 'intl', youtubeId: 'p2UYWjuci6g', liveChannel: 'UCeY0bbntWzzVIaj2z3QigXg' },
   // v53: CBC News + Fox Weather + CBS News 24/7 — verified 2026-12-05
   // 22:00 sweep (re-verified from 21:45 queue): CBC oEmbed "CBC News",
   // isLiveNow:true, 1080p, unbroken since 2025-04-10; Fox Weather
