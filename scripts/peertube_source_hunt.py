@@ -181,18 +181,23 @@ def run(root=".", limit=5, dry_run=False, instances=None):
                     core.norm_title(title) in existing_titles or
                     any(w in core._fold_title(title) for w in core.BLOCKED_TITLES)):
                 continue
-            lic = _license(video)
-            media = _video_url(video, instance)
+            # Public search responses may omit file metadata; fetch the full
+            # public video detail before evaluating its licence and files.
+            detail = _json(instance + "/api/v1/videos/" + urllib.parse.quote(vid, safe=""), instance)
+            if not detail:
+                continue
+            lic = _license(detail)
+            media = _video_url(detail, instance)
             if not lic or not media:
                 continue
             if media["url"] in existing_urls or not _head(media["url"], instance):
                 continue
-            poster = _poster(video, instance)
+            poster = _poster(detail, instance)
             entry = {
                 "addedBy": "ChatGPT", "addedDate": core.today_dhaka(),
                 "country": "আন্তর্জাতিক", "description": "PeerTube-এ প্রকাশিত পূর্ণদৈর্ঘ্য ভিডিও; ঘোষিত পুনর্ব্যবহার লাইসেন্স: " + lic[1],
                 "genre": "", "industry": "বিশ্ব সিনেমা", "kind": "movie",
-                "language": str((video.get("language") or {}).get("label") or "অজানা")[:40],
+                "language": str((detail.get("language") or {}).get("label") or "অজানা")[:40],
                 "name": title, "poster": poster, "providerName": "PeerTube (" + urllib.parse.urlparse(instance).hostname + ")",
                 "sourceType": "creative_commons", "sourceLicense": lic[0], "licenseUrl": lic[1],
                 "width": media["width"], "height": media["height"],
