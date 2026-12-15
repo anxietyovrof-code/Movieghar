@@ -7,7 +7,7 @@ class PeerTubeValidationTests(unittest.TestCase):
     def test_only_explicit_reusable_builtin_licences(self):
         self.assertEqual(hunt._license({"licence":{"id":1}})[0], "CC-BY-3.0")
         self.assertEqual(hunt._license({"licence":{"id":2}})[0], "CC-BY-SA-3.0")
-        self.assertEqual(hunt._license({"licence":{"id":7}})[0], "CC0")
+        self.assertEqual(hunt._license({"licence":{"id":7}})[0], "public-domain")
         for value in (0, 3, 4, 5, 6, 8, "unknown"):
             self.assertIsNone(hunt._license({"licence":{"id":value}}))
 
@@ -44,8 +44,8 @@ class PeerTubeValidationTests(unittest.TestCase):
     def test_search_video_requires_direct_details(self):
         from unittest.mock import patch
         video = {"uuid":"id-1","name":"Sample feature film","originallyPublishedAt":"2021-01-01",
-                 "duration":5400,"isLive":False}
-        detail = {"licence":{"id":1},"files":[{"width":1920,"height":1080,"size":1000,
+                 "duration":5400,"isLive":False,"downloadEnabled":True}
+        detail = {"downloadEnabled":True,"licence":{"id":1},"files":[{"width":1920,"height":1080,"size":1000,
                   "fileDownloadUrl":"https://peer.tube/download/id-1"}]}
         calls=[]
         def fake_json(url, instance):
@@ -67,7 +67,7 @@ class PeerTubeValidationTests(unittest.TestCase):
     def test_failed_direct_media_validation_never_writes(self):
         from unittest.mock import patch
         video = {"uuid":"id-2","name":"Feature film","originallyPublishedAt":"2021-01-01","duration":5400}
-        detail = {"licence":{"id":1},"files":[{"width":640,"height":360,"size":1000,
+        detail = {"downloadEnabled":True,"licence":{"id":1},"files":[{"width":640,"height":360,"size":1000,
                   "fileDownloadUrl":"https://peer.tube/download/id-2"}]}
         def fake_json(url, instance):
             if "/api/v1/search/videos?" in url: return {"data":[video]}
