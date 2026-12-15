@@ -93,6 +93,8 @@ jobs:
 
       - name: Compile ChatGPT legal-source adapter
         timeout-minutes: 2
+        env:
+          PYTHONPYCACHEPREFIX: /tmp/movieghar-pycache
         run: python3 -m py_compile scripts/legal_source_hunt.py
 
       - name: ChatGPT independent legal-source hunt (Internet Archive CC)
