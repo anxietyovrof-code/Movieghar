@@ -5904,8 +5904,8 @@ def _self_repair_sweep(args):
 # Caps keep runtime bounded: <= 10 queries, <= 40 results each,
 # <= 70 metadata checks, <= 25 adds, ~13 min phase budget.
 
-SEARCH_MAX_ADDS = 35  # DUB_HOURLY_ALL_SOURCES_V331
-SEARCH_MAX_CHECKS = 140  # DUB_HOURLY_ALL_SOURCES_V331
+SEARCH_MAX_ADDS = 40  # ALL_HOURLY_EVERYTHING_V332 (was 35, DUB_HOURLY_ALL_SOURCES_V331)
+SEARCH_MAX_CHECKS = 170  # ALL_HOURLY_EVERYTHING_V332 (was 140): every category below gets its round-1 query + checks, caps never starve a type
 SEARCH_TIME_BUDGET_S = 900
 SEARCH_RESULTS_PER_QUERY = 40
 SEARCH_TIER_A_MIN_FOLLOWERS = 100_000
@@ -6034,6 +6034,65 @@ SEARCH_QUERY_POOLS = [
         ("bangla drama serial episode ntv", "series", "বাংলা", "ঢালিউড", "বাংলাদেশ"),
         ("korean drama hindi dubbed episode 1", "series", "হিন্দি ডাবড", "কোরিয়ান", "দক্ষিণ কোরিয়া"),
     ]),
+    # ALL_HOURLY_EVERYTHING_V332 (owner 2026-12-15: "শুধু এগুলো নয়
+    # অল মানে সব কিছু" — not only dubbed, ALL means everything).
+    # Every category below runs EVERY hourly run (round-robin first
+    # round = one query per category), so no content type is ever
+    # starved by the dubbed/movie pools. Same strict gates.
+    ("world-movie", 2, [
+        ("hollywood full movie english official 2023 thriller", "movie", "ইংরেজি", "হলিউড", "আমেরিকা"),
+        ("korean full movie english subtitles official 2022", "movie", "কোরিয়ান", "কোরিয়ান", "দক্ষিণ কোরিয়া"),
+        ("turkish full movie english subtitles official", "movie", "তুর্কি", "তুর্কি", "তুরস্ক"),
+        ("chinese full movie english subtitles official action", "movie", "চীনা", "চীনা", "চীন"),
+        ("japanese full movie english subtitles official", "movie", "জাপানি", "জাপানি", "জাপান"),
+        ("iranian full movie english subtitles official", "movie", "ফারসি", "ইরানি", "ইরান"),
+        ("french full movie english subtitles official", "movie", "ফরাসি", "ফরাসি", "ফ্রান্স"),
+        ("spanish full movie english subtitles official thriller", "movie", "স্প্যানিশ", "স্প্যানিশ", "স্পেন"),
+        ("indonesian full movie english subtitles official horror", "movie", "ইন্দোনেশীয়", "ইন্দোনেশীয়", "ইন্দোনেশিয়া"),
+        ("thai full movie english subtitles official action", "movie", "থাই", "থাই", "থাইল্যান্ড"),
+    ]),
+    ("kolkata-regional", 1, [
+        ("bengali full movie kolkata tollywood 2023 official", "movie", "বাংলা", "টালিগঞ্জ", "ভারত"),
+        ("marathi full movie official 2023", "movie", "মারাঠি", "মারাঠি", "ভারত"),
+        ("gujarati full movie official 2023", "movie", "গুজরাটি", "গুজরাটি", "ভারত"),
+        ("punjabi full movie official 2024 comedy", "movie", "পাঞ্জাবি", "পাঞ্জাবি", "ভারত"),
+        ("assamese full movie official", "movie", "অসমীয়া", "অসমীয়া", "ভারত"),
+        ("bhojpuri full movie official 2024", "movie", "ভোজপুরি", "ভোজপুরি", "ভারত"),
+        ("odia full movie official 2023", "movie", "ওড়িয়া", "ওড়িয়া", "ভারত"),
+    ]),
+    ("urdu-movie", 1, [
+        ("pakistani urdu full movie official lollywood", "movie", "উর্দু", "ললিউড", "পাকিস্তান"),
+        ("urdu full movie pakistan official 2022", "movie", "উর্দু", "ললিউড", "পাকিস্তান"),
+        ("pakistani comedy full movie urdu official", "movie", "উর্দু", "ললিউড", "পাকিস্তান"),
+    ]),
+    ("documentary", 1, [
+        ("documentary full film official nature 2023", "movie", "ইংরেজি", "হলিউড", "আমেরিকা"),
+        ("space documentary full movie official nasa", "movie", "ইংরেজি", "হলিউড", "আমেরিকা"),
+        ("bangla documentary full film official", "movie", "বাংলা", "ঢালিউড", "বাংলাদেশ"),
+        ("history documentary full film official", "movie", "ইংরেজি", "হলিউড", "আমেরিকা"),
+        ("wildlife documentary full movie official", "movie", "ইংরেজি", "হলিউড", "আমেরিকা"),
+    ]),
+    ("a-rated", 1, [
+        ("a rated hindi full movie official studio thriller", "movie", "হিন্দি", "বলিউড", "ভারত"),
+        ("bollywood erotic thriller full movie official", "movie", "হিন্দি", "বলিউড", "ভারত"),
+        ("hindi dubbed a rated full movie official", "movie", "হিন্দি ডাবড", "বলিউড", "ভারত"),
+    ]),
+    ("open-license", 1, [
+        ("creative commons full movie official film", "movie", "ইংরেজি", "হলিউড", "আমেরিকা"),
+        ("blender open movie full film official", "movie", "ইংরেজি", "হলিউড", "আমেরিকা"),
+        ("cc by full feature film official release", "movie", "ইংরেজি", "হলিউড", "আমেরিকা"),
+    ]),
+    ("web-series", 1, [
+        ("bangla web series episode 1 official hoichoi bongo", "series", "বাংলা", "ঢালিউড", "বাংলাদেশ"),
+        ("hindi web series episode 1 official full", "series", "হিন্দি", "বলিউড", "ভারত"),
+        ("urdu web series episode 1 official", "series", "উর্দু", "ললিউড", "পাকিস্তান"),
+        ("bangladeshi web series episode 1 official", "series", "বাংলা", "ঢালিউড", "বাংলাদেশ"),
+    ]),
+    ("telefilm", 1, [
+        ("bangla telefilm full official 2024", "natok", "বাংলা", "ঢালিউড", "বাংলাদেশ"),
+        ("eid telefilm bangla full official", "natok", "বাংলা", "ঢালিউড", "বাংলাদেশ"),
+        ("bangla telefilm full movie official channel", "natok", "বাংলা", "ঢালিউড", "বাংলাদেশ"),
+    ]),
 ]
 
 
@@ -6046,11 +6105,17 @@ def _search_seed():
 
 # Search category priority (owner: Islamic + Bengali-dub first,
 # then natok/series so they are never starved by movie pools).
+# ALL_HOURLY_EVERYTHING_V332: ALL types in the priority list —
+# round-robin gives every category its first query before any
+# category gets a second, so dubbed can never starve the rest.
 _SEARCH_CAT_PRIORITY = ("request", "islamic-priority",
                         "bengali-dubbed", "hindi-dubbed",
-                        "urdu-dubbed", "natok", "series",
-                        "cartoon-animation",
-                        "bangladeshi-movie", "hindi-movie")
+                        "urdu-dubbed", "natok", "telefilm", "series",
+                        "web-series", "cartoon-animation",
+                        "bangladeshi-movie", "hindi-movie",
+                        "kolkata-regional", "urdu-movie",
+                        "world-movie", "documentary", "a-rated",
+                        "open-license")
 # DUB_HOURLY_ALL_SOURCES_V331: dubbed categories get a bigger
 # per-query check share so the cap never starves them.
 DUBBED_CATEGORIES = ("bengali-dubbed", "hindi-dubbed", "urdu-dubbed")
@@ -7348,6 +7413,7 @@ ROADMAP_REMAINING_V312 = True
 AZ_COMPLETE_20261214 = True  # owner 2026-12-14: teach free AI everything A-Z (guide ch. V)
 SUPABASE_ADMIN_20261214 = True  # Supabase Auth admin + allowlist; AI never touches auth/secrets
 ALL_LEGAL_SOURCES_V315 = True
+ALL_HOURLY_EVERYTHING_V332 = True  # owner 2026-12-15: "শুধু এগুলো নয় অল মানে সব কিছু" — EVERY hourly run hunts ALL content types (dubbed + BD/Hindi/Kolkata-regional/Urdu/world movies, natok, telefilm, series, web series, cartoon/anime, Islamic, documentary, A-rated, open-license/downloadable) from ALL legal sources; channel movie/natok/series + episode-watch + Live TV replace/sports + replace-dead + complaints + bug-scan + rating/director/cast/genre/poster fills ride the same hourly job (guide ch. AJ)
 DUB_HOURLY_ALL_SOURCES_V331 = True  # owner 2026-12-15: every hourly run hunts Bengali+Hindi+Urdu dubbed FIRST from all legal sources (guide ch. AI)  # owner 2026-12-14: movies/series from ALL legal source types worldwide (guide ch. W)
 BEST_MOVIE_HUNT_20261214 = True  # best-movie hunt gates: IMDb desc, runtime 85%, caption for foreign (owner 2026-12-14)
 # DOWNLOADABLE_MP4_20261214 (owner 2026-12-14): hunt MORE downloadable
@@ -7387,7 +7453,7 @@ FRESH_CODE_MARKERS = {
     "css/app.css": ("LIVE_TV_ONLY_V324", "PERF_DEEP_V323", "PERF_NO_HANG_V322", "DOWNLOAD_QUALITY_V321", "dl-badge", "dl-main", "TRENDING_LAYOUT_V318", "mgTrendCountry", "mgShimmer", "mg-sub-safe", "::cue", "imdb-rating-badge", "mg-roadmap", "mg-kids", "mg-fav-star", "ROADMAP_MISSING_V313", "mg313-toast"),  # v289
     "player.html": ("og:title", "canonical", "মুভিঘর", "rel=\"icon\"", "icons/icon.svg"),
     "robots.txt": ("Sitemap:",),
-    "docs/FREE_AI_GUIDE.md": ("AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "PROBLEM_FIX_V325", "ADULT_LEGAL_SOURCES_V328", "ADULT_NEW_FIRST_V329", "ADULT_PLAY_FIX_V330", "DUB_HOURLY_ALL_SOURCES_V331"),
+    "docs/FREE_AI_GUIDE.md": ("AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "PROBLEM_FIX_V325", "ADULT_LEGAL_SOURCES_V328", "ADULT_NEW_FIRST_V329", "ADULT_PLAY_FIX_V330", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332"),
     "scripts/free_ai_hunt.py": ("GOOD_MOVIE_MIN_RATING",
                                 "_good_movie_block",  # v284 good-movie gate
                                 "BUG_FIX_LOOP_MAX",
@@ -7396,7 +7462,7 @@ FRESH_CODE_MARKERS = {
                                 "RATING_FILL_MAX_FILLS",
                                 "RATING_BULK_V295",
                                 "cinemeta-live.strem.io", "AZ_MASTER_V296", "APP_ICON_V297", "APP_ICON_4K_V298", "SELF_CANONICAL_V299", "ROADMAP_V300_V310", "ROADMAP_REMAINING_V312", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "run_director_fill", "ai-control.json", "AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "ALL_LEGAL_SOURCES_V315",
-                                "FEED-SIZE", "DUB_HOURLY_ALL_SOURCES_V331", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324"),  # v296 A-to-Z master
+                                "FEED-SIZE", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324"),  # v296 A-to-Z master
 }
 
 def _age_hours(iso, now):
