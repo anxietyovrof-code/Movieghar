@@ -19,6 +19,7 @@ IA_ROOT = "https://archive.org"
 MAX_RESULTS = 40
 MAX_ADDS = 3
 MIN_YEAR = 2010
+CURRENT_YEAR = datetime.now(timezone.utc).year
 MAX_JSON_BYTES = 4 * 1024 * 1024
 IA_CC_HUNT_V1 = True
 LICENSES = {
@@ -147,7 +148,7 @@ def _search_url():
     licenses = sorted(LICENSES)
     license_query = " OR ".join(
         'licenseurl:"' + item + '"' for item in licenses)
-    query = ("mediatype:movies AND year:[2010 TO 2026] AND (" +
+    query = (f"mediatype:movies AND year:[{MIN_YEAR} TO {CURRENT_YEAR}] AND (" +
              license_query + ")")
     params = {
         "q": query,
