@@ -1298,3 +1298,8 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
   static shell (js/css/icons) stale-while-revalidate।
 - Player চেহারা frozen — পারফরম্যান্স কাজে player বদল নয়।
 - ভারী নতুন স্ক্রিপ্ট head-এ বসাবে না; lazy/idle লোড।
+
+## AS. অভিযোগ বক্স ফিক্স (মালিক 2026-12-16)
+
+<!-- COMPLAINT_FIX_V349 -->
+- Marker `COMPLAINT_FIX_V349` হারালে bug-scan-এ বাগ। FormSubmit HTTP 200 হলেও `success:false` হলে ইমেইল পৌঁছায়নি (`complaintEmailOk`), pending retry হবে, মিথ্যা সফল বলা যাবে না। খালি Send ট্যাপ rate-limit খরচ করবে না। তাৎক্ষণিক Bengali reply থাকবে।

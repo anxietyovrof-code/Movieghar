@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v347'; /* PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v349'; /* COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -8121,6 +8121,8 @@ window.addEventListener('hashchange', () => { try { handlePlayHash(); } catch (e
     const b = document.getElementById(id);
     if (b) b.addEventListener('click', () => { closeModal('guideModal'); open(); });
   });
+  // v349 COMPLAINT_FIX_V349: FormSubmit can return HTTP 200 with success:false.
+  const complaintEmailOk = async (r) => { if (!r || !r.ok) return false; try { const j = await r.json(); return j && (j.success === true || j.success === 'true'); } catch (e) { return false; } };
   // v251: retry queued complaints whose email failed last time.
   (async () => {
     const pend = LS.get('pendingComplaints', []);
@@ -8130,9 +8132,9 @@ window.addEventListener('hashchange', () => { try { handlePlayHash(); } catch (e
       try {
         const r = await fetch('https://formsubmit.co/ajax/anxietyovrof@gmail.com', {
           method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({ _subject: 'মুভিঘর অভিযোগ (আবার পাঠানো): ' + e.cat, _template: 'table', category: e.cat, message: e.msg, name_contact: e.name || '(দেওয়া হয়নি)', page: location.href, time: e.at })
+          body: JSON.stringify({ _subject: 'মুভিঘর অভিযোগ (আবার পাঠানো): ' + e.cat, _template: 'table', _captcha: 'false', category: e.cat, message: e.msg, name_contact: e.name || '(দেওয়া হয়নি)', page: location.href, time: e.at })
         });
-        if (!r.ok) left.push(e);
+        if (!(await complaintEmailOk(r))) left.push(e);
       } catch (err) { left.push(e); }
     }
     LS.set('pendingComplaints', left);
@@ -8200,13 +8202,13 @@ window.addEventListener('hashchange', () => { try { handlePlayHash(); } catch (e
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({
             _subject: 'মুভিঘর অভিযোগ: ' + cat,
-            _template: 'table',
+            _template: 'table', _captcha: 'false',
             category: cat, message: msg, name_contact: name || '(দেওয়া হয়নি)',
             page: location.href, time: entry.at
           })
         });
         clearTimeout(timer);
-        emailed = r.ok;
+        emailed = await complaintEmailOk(r);
       } catch (e) { emailed = false; }
       if (!emailed) {
         // v251 honest failure: email did NOT reach us. Keep it queued on
@@ -8392,6 +8394,7 @@ if ('serviceWorker' in navigator) {
      slows guessing on this device (server limit impossible on static). */
   const cs=$('complaintSend');
   if(cs)cs.addEventListener('click',e=>{
+    if(!(($('complaintMsg')||{}).value||'').trim())return;
     const now=Date.now(),day=new Date().toISOString().slice(0,10);
     const r=ls('mgRate',{day,count:0,last:0}); if(r.day!==day){r.day=day;r.count=0}
     if(now-r.last<60000||r.count>=5){e.stopImmediatePropagation();e.preventDefault();
