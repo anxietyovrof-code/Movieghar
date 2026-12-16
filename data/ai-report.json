@@ -1,13 +1,13 @@
 {
  "addedLast7Days": {
   "movie": 570,
-  "natok": 661,
-  "series": 186
+  "natok": 664,
+  "series": 192
  },
- "addedLast7DaysTotal": 1417,
+ "addedLast7DaysTotal": 1426,
  "bugScan": {
-  "checkedAt": "2026-12-16T05:20:22.616284+00:00",
-  "entries": 4413,
+  "checkedAt": "2026-12-16T06:21:46.500468+00:00",
+  "entries": 4422,
   "counts": {
    "missing poster": 0,
    "missing year": 68,
@@ -22,7 +22,7 @@
    "swVersion": "v343",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 25,
+   "singleEpisodeSeries": 28,
    "singleEpisodeSample": [
     "Takar Kache Bikri (টাকার কাছে বিক্রি)",
     "Nokkhotrer Jalana (নক্ষত্রের জানালা)",
@@ -37,10 +37,10 @@
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 450,
-    "episodes": 22064,
-    "singleEpisodeSeries": 21,
-    "gappedSeries": 76,
+    "series": 456,
+    "episodes": 22143,
+    "singleEpisodeSeries": 24,
+    "gappedSeries": 75,
     "reminderQueue": [
      {
       "name": "Betrothed to my Sisters Ex Anime Times",
@@ -57,8 +57,8 @@
       ]
      },
      {
-      "name": "Captain Isfandyar Shaheed Eng Sub Presented by Vince Nuvex Shampoo Happilac Paints",
-      "providerName": "HAR PAL GEO (Official)",
+      "name": "CO-ED Full",
+      "providerName": "MX Player by Prime Video (Official)",
       "episodes": 1,
       "maxEpisode": 1,
       "missingCount": 0,
@@ -78,20 +78,6 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-15",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "Danyal Zafar",
-      "providerName": "Green Best Dramas (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-16",
       "reasons": [
        "single-episode",
        "recently active (running?)",
@@ -251,19 +237,6 @@
       ]
      },
      {
-      "name": "Ehsaan Faramosh",
-      "providerName": "ARY Digital HD (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-16",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)"
-      ]
-     },
-     {
       "name": "Fatih Sultan of Conquests",
       "providerName": "tabii watch (Official)",
       "episodes": 1,
@@ -277,8 +250,47 @@
       ]
      },
      {
+      "name": "Highway Love Full",
+      "providerName": "MX Player by Prime Video (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-16",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
+     },
+     {
+      "name": "Jamtara",
+      "providerName": "Netflix India (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-16",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
+     },
+     {
       "name": "Kuch Ankahi 7th Jan 2023",
       "providerName": "ARY Digital HD (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-16",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
+     },
+     {
+      "name": "Mismatched",
+      "providerName": "Netflix India (Official)",
       "episodes": 1,
       "maxEpisode": 1,
       "missingCount": 0,
@@ -316,6 +328,19 @@
       ]
      },
      {
+      "name": "Paatal Lok पाताल लोक",
+      "providerName": "Prime Video India (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-16",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
+     },
+     {
       "name": "Wistoria: Wand and Sword (Hindi Dubbed)",
       "providerName": "Crunchyroll India (Official)",
       "episodes": 1,
@@ -323,6 +348,19 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-12",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
+     },
+     {
+      "name": "Yeh Kaali Kaali Ankhein",
+      "providerName": "Netflix India (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-16",
       "reasons": [
        "single-episode",
        "recently active (running?)"
@@ -489,91 +527,11 @@
        "recently active (running?)",
        "new series"
       ]
-     },
-     {
-      "name": "Woh Pagal Si",
-      "providerName": "ARY Zindagi (Official)",
-      "episodes": 38,
-      "maxEpisode": 206,
-      "missingCount": 168,
-      "missingSample": [
-       34,
-       37,
-       38,
-       40,
-       41,
-       42,
-       43,
-       44,
-       45,
-       46,
-       47,
-       48
-      ],
-      "lastAdded": "2026-12-14",
-      "reasons": [
-       "168 missing episode(s)",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "ভালোবাসার অলিগলি (Valobashar Oligoli)",
-      "providerName": "NTV Natok (Official)",
-      "episodes": 22,
-      "maxEpisode": 44,
-      "missingCount": 19,
-      "missingSample": [
-       2,
-       4,
-       6,
-       8,
-       10,
-       12,
-       14,
-       16,
-       18,
-       20,
-       22,
-       24
-      ],
-      "lastAdded": "2026-12-15",
-      "reasons": [
-       "19 missing episode(s)",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "Pyar Ka Fasana",
-      "providerName": "Urdu 1 Official (Official)",
-      "episodes": 74,
-      "maxEpisode": 85,
-      "missingCount": 11,
-      "missingSample": [
-       4,
-       31,
-       57,
-       68,
-       73,
-       74,
-       75,
-       80,
-       82,
-       83,
-       84
-      ],
-      "lastAdded": "2026-12-15",
-      "reasons": [
-       "11 missing episode(s)",
-       "recently active (running?)",
-       "new series"
-      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 22064,
+   "totalEpisodes": 22143,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -594,11 +552,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v343",
     "statusAgeHours": 0.0,
-    "statusTitles": 4413,
+    "statusTitles": 4422,
     "appVersion": "v343",
     "manifestVersion": "v340",
     "sitemapLastmod": "2026-12-16",
-    "backupAgeHours": 12.6,
+    "backupAgeHours": 0.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-16",
     "daysSinceNewest": 0,
@@ -613,8 +571,8 @@
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
-   "25 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 21 single-episode + 76 gapped series on the hourly watch queue (see counts.episodeWatch)",
+   "28 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 24 single-episode + 75 gapped series on the hourly watch queue (see counts.episodeWatch)",
    "az-maintain auto-refreshes stale derived files this run: manifest.webmanifest version"
   ],
   "note": "code/player never auto-edited; proposals need review",
@@ -635,11 +593,11 @@
  },
  "byKind": {
   "movie": 1960,
-  "natok": 2003,
-  "series": 450
+  "natok": 2006,
+  "series": 456
  },
  "complaints": {
-  "checkedAt": "2026-12-16T05:20:14.812374+00:00",
+  "checkedAt": "2026-12-16T06:21:39.762563+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -715,22 +673,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 12.6,
-   "entries": 4376,
+   "ageHours": 0.0,
+   "entries": 4422,
    "present": true
   },
   "checkedDate": "2026-12-16",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4413,
+  "feedEntries": 4422,
   "hosts": [
    {
-    "feedEntries": 4411,
+    "feedEntries": 4413,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4411,
+    "feedEntries": 4413,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -836,6 +794,11 @@
   {
    "addedDate": "2026-12-16",
    "kind": "natok",
+   "name": "জমজ প্রেমিক"
+  },
+  {
+   "addedDate": "2026-12-16",
+   "kind": "natok",
    "name": "কোটিপতি ব্যাবসায়ী"
   },
   {
@@ -846,7 +809,17 @@
   {
    "addedDate": "2026-12-16",
    "kind": "series",
+   "name": "Yeh Kaali Kaali Ankhein"
+  },
+  {
+   "addedDate": "2026-12-16",
+   "kind": "series",
    "name": "Yahya - Eng Sub - Madiha Imam - Khushhal Khan - 1st November 2024 - HAR PAL GEO"
+  },
+  {
+   "addedDate": "2026-12-16",
+   "kind": "natok",
+   "name": "Tumi Amar"
   },
   {
    "addedDate": "2026-12-16",
@@ -875,6 +848,11 @@
   },
   {
    "addedDate": "2026-12-16",
+   "kind": "series",
+   "name": "Paatal Lok पाताल लोक"
+  },
+  {
+   "addedDate": "2026-12-16",
    "kind": "movie",
    "name": "Operation Alamelamma"
   },
@@ -886,42 +864,22 @@
   {
    "addedDate": "2026-12-16",
    "kind": "natok",
+   "name": "Neel Pori"
+  },
+  {
+   "addedDate": "2026-12-16",
+   "kind": "natok",
    "name": "Moner Arale"
+  },
+  {
+   "addedDate": "2026-12-16",
+   "kind": "series",
+   "name": "Mismatched"
   },
   {
    "addedDate": "2026-12-16",
    "kind": "natok",
    "name": "MANNAY KI SHADI"
-  },
-  {
-   "addedDate": "2026-12-16",
-   "kind": "movie",
-   "name": "Live Shakib Khan New Bangla Movie"
-  },
-  {
-   "addedDate": "2026-12-16",
-   "kind": "natok",
-   "name": "LUCKY LAILA"
-  },
-  {
-   "addedDate": "2026-12-16",
-   "kind": "series",
-   "name": "Kuch Ankahi 7th Jan 2023"
-  },
-  {
-   "addedDate": "2026-12-16",
-   "kind": "natok",
-   "name": "Ke Bole Prem Nei"
-  },
-  {
-   "addedDate": "2026-12-16",
-   "kind": "movie",
-   "name": "Kanchana Returns Horror Movie"
-  },
-  {
-   "addedDate": "2026-12-16",
-   "kind": "natok",
-   "name": "Jora Shalik"
   }
  ],
  "selfDiagnosis": {
@@ -934,6 +892,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4413,
+ "totalTitles": 4422,
  "windowDays": 7
 }
