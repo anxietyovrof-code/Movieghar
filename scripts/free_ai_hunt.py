@@ -1659,7 +1659,7 @@ def _wiki_summary_extract(page_title):
     for pat in (r"is a (\d{4})", r"\((\d{4}) film\)",
                 r"released (?:in|on)[^0-9]{0,20}(\d{4})"):
         m = re.search(pat, extract)
-        if m and 1900 <= int(m.group(1)) <= 2026:
+        if m and 1900 <= int(m.group(1)) <= CURRENT_YEAR:
             year = int(m.group(1))
             break
     lang = None
@@ -8229,7 +8229,7 @@ def run_az_maintain(args):
         tried+=1
         try: y,_lang,_x=wiki_lookup(e.get("name",""))
         except Exception: y=None
-        if y and 2000<=y<=2026:
+        if y and 2000<=y<=CURRENT_YEAR:
             if args.apply and not args.dry_run: e["year"]=y
             filled+=1; log(f"[az] year {e.get('name')} -> {y}")
     if filled and args.apply and not args.dry_run: _write_feed(args.root,feed)
