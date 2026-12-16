@@ -1318,3 +1318,8 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
   বাজেটে clamp (`_clamp_timeout`)। Deadline পেরোলে যোগ হওয়া
   জিনিস লিখে সবুজ শেষ, বাকি পরের ঘণ্টার rotating queue-তে।
 - Workflow step timeout বাড়িয়ে সমাধান করা যাবে না; বাজেটই নিয়ম।
+
+- Bokulpur শিক্ষা (`BOKULPUR_SEASON_GUARD_V350`): Season 2+ entry-তে
+  শুধু স্পষ্ট season-marker-ওয়ালা title ঢুকবে। Marker ছাড়া পুরনো
+  season-এর episode (Bokulpur 2019 S1 EP77–116) S3-তে ঢুকেছিল;
+  আবার ঢোকানো যাবে না। সন্দেহ হলে queue-তে থাকবে, ভুল season নয়।

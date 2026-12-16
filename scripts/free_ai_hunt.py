@@ -2985,6 +2985,9 @@ def _match_series(title, series_meta):
     top = max(h for h, _ in best)
     cands = [m for h, m in best if h == top]
     if len(cands) == 1:
+        cs = cands[0].get("season")
+        if cs is not None and cs >= 2 and season != cs:
+            return None, "ambiguous", cands[0]["entry"].get("name", "?")
         return cands[0]["entry"], "match", None
     if season is not None:
         by_season = [m for m in cands if m["season"] == season]
@@ -3224,6 +3227,11 @@ def _backfill_series(entry, ch, existing_ids, cap=120):
         if season is not None:
             vs = _extract_season(v["title"])
             if vs is not None and vs != season:
+                continue
+            # BOKULPUR_SEASON_GUARD_V350: Season 2+ only accepts
+            # titles explicitly carrying that season (Bokulpur S3
+            # was filled with 40 unmarked 2019 S1 episodes).
+            if season >= 2 and vs != season:
                 continue
         title_norm = _match_norm(v["title"])
         if not any(k in title_norm for k in keys if len(k) >= 3):
@@ -7573,7 +7581,8 @@ SUBTITLE_BLACK_V335 = True  # owner 2026-12-15: subtitles in the black area belo
 SUBTITLE_HIGHER_V336 = True  # owner 2026-12-15 evening: a little higher still (guide ch. AL)
 AI_IMPORT_V339 = True  # owner 2026-12-15: paste JSON/list from ANY other AI in Admin and add (docs/AI_IMPORT_GUIDE.md); owner imports are his decision, Muse/free AI stay legal-only (guide ch. AN)
 CHATGPT_ANY_AI_V346 = True
-FREE_AI_TIMEOUT_FIX2_V350 = True  # series budget 720s, in-loop deadline, call timeouts clamped (guide ch. AT)
+FREE_AI_TIMEOUT_FIX2_V350 = True
+BOKULPUR_SEASON_GUARD_V350 = True  # S2+ only explicitly season-marked titles (guide ch. AT)  # series budget 720s, in-loop deadline, call timeouts clamped (guide ch. AT)
 # owner 2026-12-16: ChatGPT/any-AI owner lane isolated (ownerAdded, never delete/hide/rewrite, duplicates skipped at import); Muse/free-AI lane stays legal-only, never preload import box (guide ch. AQ)
 OWNER_ADD_ANYTHING_V338 = True  # owner 2026-12-15: owner adds ANYTHING himself via Admin owner-add tool (any link he brings); Muse/free AI stay LEGAL-ONLY, never preload piracy, never delete/hide ownerAdded titles (guide ch. AM)
 SUBTITLE_BELOW_PICTURE_V337 = True  # owner 2026-12-15 evening: subtitle just below the video picture, not at the very bottom (portrait frame 56.25vw+192px centred, wide frame +160px, native mgSubLinePct); player freeze otherwise unchanged (guide ch. AL)
