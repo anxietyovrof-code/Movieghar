@@ -738,6 +738,13 @@ function renderAll() {
 }
 
 /* ---------- M3U ---------- */
+function isSafeMediaUrl(value) {
+  try {
+    const u = new URL(String(value || '').trim());
+    return (u.protocol === 'https:' || u.protocol === 'http:') &&
+      !!u.hostname && !u.username && !u.password;
+  } catch (e) { return false; }
+}
 function parseM3U(text) {
   const lines = text.split(/\r?\n/); const out = [];
   for (let i = 0; i < lines.length; i++) {
@@ -752,7 +759,7 @@ function parseM3U(text) {
       if (u.startsWith('#')) continue;
       url = u; break;
     }
-    if (url) out.push({ id: 'm3u:' + hash(url), kind: 'url', src: url, title: name, group: gm ? gm[1] : '', thumb: '' });
+    if (url && isSafeMediaUrl(url)) out.push({ id: 'm3u:' + hash(url), kind: 'url', src: url, title: name.slice(0, 180), group: gm ? gm[1].slice(0, 100) : '', thumb: '' });
   }
   return out;
 }
