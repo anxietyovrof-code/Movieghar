@@ -3152,6 +3152,8 @@ def _backfill_series(entry, ch, existing_ids, cap=120):
     hits, seen_hit = [], set()
     for query in (f"{base} Episode", f"{base} পর্ব",
                   f"{base} EP", f"{base} Full Episode"):
+        if _deadline_hit():
+            break
         try:
             found = channel_search_videos(ch, query, limit=120)
         except Exception:  # noqa: BLE001
@@ -3168,6 +3170,8 @@ def _backfill_series(entry, ch, existing_ids, cap=120):
     # middle episodes; official 'All Episodes' PLAYLISTS do not.
     # Expand any playlist hit from the same channel search.
     for v in list(hits):
+        if _deadline_hit():
+            break
         if not str(v["id"]).startswith("PL"):
             continue
         args = ["--quiet", "--no-warnings", "--flat-playlist",
@@ -3213,6 +3217,8 @@ def _backfill_series(entry, ch, existing_ids, cap=120):
         cands.append((ep[0], ep[1], v))
     added = 0
     for start, end, v in sorted(cands, key=lambda c: c[0]):
+        if _deadline_hit():
+            break
         if added >= cap or start in have:
             continue
         meta = video_metadata(v["id"])
@@ -3363,6 +3369,9 @@ def _episode_watch_phase(feed, existing_ids, known_channels):
         f"this run (priority + rotating)")
     added_total, summaries = 0, []
     for q in picked:
+        if _deadline_hit():
+            log("  [episode-watch] time budget reached; rest next hour")
+            break
         if added_total >= 300:
             log("  [episode-watch] per-run add cap 300 reached; "
                 "rest stays on reminder queue for next hour")
@@ -5008,6 +5017,8 @@ def _run_enrich(args, field):
         f"cap {ENRICH_MAX_FILLS} fills / {ENRICH_MAX_ATTEMPTS} attempts")
     filled, attempts = [], 0
     for e in todo:
+        if _deadline_hit():
+            break
         if (len(filled) >= ENRICH_MAX_FILLS
                 or attempts >= ENRICH_MAX_ATTEMPTS):
             break
@@ -5071,7 +5082,13 @@ def run_rating_fill(args):
     changed = []
     rated = [e for e in feed if e.get("kind") in ("movie", "series")
              and isinstance(e.get("rating"), (int, float))]
+    if len(rated) > 40:  # FREE_AI_TIMEOUT_FIX_V342: rotate+cap
+        _slot = int(time.time() // 3600)
+        _start = (_slot * 40) % len(rated)
+        rated = (rated[_start:] + rated[:_start])[:40]
     for e in rated:
+        if _deadline_hit():
+            break
         try:
             r = _enrich_imdb(e, allow_series=e.get("kind") == "series")
         except Exception as ex:  # noqa: BLE001
@@ -5999,6 +6016,16 @@ def _self_repair_sweep(args):
 SEARCH_MAX_ADDS = 40  # ALL_HOURLY_EVERYTHING_V332 (was 35, DUB_HOURLY_ALL_SOURCES_V331)
 SEARCH_MAX_CHECKS = 170  # ALL_HOURLY_EVERYTHING_V332 (was 140): every category below gets its round-1 query + checks, caps never starve a type
 SEARCH_TIME_BUDGET_S = 900
+# FREE_AI_TIMEOUT_FIX_V342: soft deadlines safely under the 20m
+# workflow step timeout. On deadline, break to the existing
+# summary/write path and return 0 so adds are SAVED and the run
+# goes green; unfinished work stays on next hour's rotating queue.
+SERIES_TIME_BUDGET_S = 900
+EPISODE_WATCH_BUDGET_S = 480
+HEALTH_TIME_BUDGET_S = 900
+_DEADLINE = [None]
+def _deadline_hit():
+    return _DEADLINE[0] is not None and time.time() >= _DEADLINE[0]
 SEARCH_RESULTS_PER_QUERY = 40
 SEARCH_TIER_A_MIN_FOLLOWERS = 100_000
 SEARCH_TIER_B_MIN_FOLLOWERS = 1_000_000
@@ -7157,25 +7184,24 @@ def _main():
     if args.kind == "bug-scan":
         return run_bug_scan(args)
     if args.kind == "health-check":
+        _h_started = time.time()  # FREE_AI_TIMEOUT_FIX_V342
+        _DEADLINE[0] = _h_started + HEALTH_TIME_BUDGET_S
         rc = run_health_check(args)
-        try:
-            run_complaints(args)  # complaint solving rides health-check
-        except Exception as e:  # noqa: BLE001
-            log(f"[complaints] skipped safely: {e}")
-        try:
-            run_bug_scan(args)  # hourly bug scan rides health-check
-        except Exception as e:  # noqa: BLE001
-            log(f"[bug-scan] skipped safely: {e}")
-        try:
-            _ra = argparse.Namespace(**vars(args))
-            _ra.apply = not args.dry_run
-            run_rating_fill(_ra)  # v292 correct IMDb ratings hourly
-        except Exception as e:  # noqa: BLE001
-            log(f"[rating-fill] skipped safely: {e}")
-        try:
-            run_director_fill(_ra)  # v313 director/writer fill hourly
-        except Exception as e:  # noqa: BLE001
-            log(f"[director-fill] skipped safely: {e}")
+        _ra = argparse.Namespace(**vars(args))
+        _ra.apply = not args.dry_run
+        for _name, _fn, _limit in (
+                ("complaints", run_complaints, 600),
+                ("bug-scan", run_bug_scan, 660),
+                ("rating-fill", run_rating_fill, 780),
+                ("director-fill", run_director_fill, 840)):
+            if time.time() - _h_started >= _limit:
+                log(f"[{_name}] time budget — skipped, next hour")
+                continue
+            try:
+                _fn(_ra if _name in ("rating-fill", "director-fill")
+                    else args)
+            except Exception as e:  # noqa: BLE001
+                log(f"[{_name}] skipped safely: {e}")
         return rc
     if args.kind == "self-repair":
         return run_self_repair(args)
@@ -7250,13 +7276,26 @@ def _main():
         ordered = sorted(CHANNELS, key=_tier)
 
     watch_added, watch_summaries = 0, []
+    _hunt_started = time.time()
     if is_series:
+        # FREE_AI_TIMEOUT_FIX_V342: rotate channels hourly so the
+        # tail is not starved by the time budget.
+        if ordered:
+            _now = datetime.now(timezone(timedelta(hours=6)))
+            _r = ((_now.toordinal() * 24 + _now.hour) * 7) % len(ordered)
+            ordered = ordered[_r:] + ordered[:_r]
+        _DEADLINE[0] = _hunt_started + EPISODE_WATCH_BUDGET_S
         _ok, _watch = _safe_call("episode-watch phase",
                                  _episode_watch_phase, feed,
                                  existing_ids, ordered)
         if _ok and _watch:
             watch_added, watch_summaries = _watch
+        _DEADLINE[0] = _hunt_started + SERIES_TIME_BUDGET_S
     for ch in ordered:
+        if is_series and _deadline_hit():
+            log("Series time budget reached — writing adds, "
+                "rest next hour")
+            break
         log(f"\n== {ch['label']} ({ch['url']})")
         ok, videos = _safe_call(
             f"channel {ch.get('label')}", channel_recent_videos,

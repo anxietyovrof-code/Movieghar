@@ -1249,3 +1249,18 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
   সব gate অপরিবর্তিত), মালিকের টুল/ইমপোর্ট বক্সে কিছু ভরে
   দেবে না। Admin-এর "➕ নিজে যোগ" ও "🤖 অন্য AI থেকে যোগ"
   অংশে এই নিয়মের লেখা দেখা যায় — লেখাটা মুছবে/বদলাবে না।
+
+## AP. সময়-বাজেট — টাইমআউটে রান লাল হবে না (2026-12-16)
+
+<!-- FREE_AI_TIMEOUT_FIX_V342 -->
+- Series ও health-check ধাপের workflow timeout ২০ মিনিট।
+  স্ক্রিপ্টের ভেতরে soft deadline ১৫ মিনিট
+  (`SERIES_TIME_BUDGET_S`/`HEALTH_TIME_BUDGET_S=900`,
+  episode-watch অংশ ৪৮০ সেকেন্ড): deadline এলে loop থামিয়ে
+  summary/write পথে গিয়ে যোগ হওয়া জিনিস সেভ হবে, রান সবুজ
+  থাকবে, বাকি কাজ পরের ঘণ্টার rotating queue-তে যাবে।
+- Rating-fill-এ pre-rated যাচাই প্রতি রানে সর্বোচ্চ ৪০টা,
+  ঘণ্টা অনুযায়ী rotate হবে; সব loop-এ `_deadline_hit()` চেক।
+- Series channel order প্রতি ঘণ্টায় rotate হবে যাতে শেষের
+  channel গুলো কখনো বাদ না পড়ে।
+- Timeout বাড়িয়ে সমাধান করা যাবে না; বাজেটই স্থায়ী নিয়ম।
