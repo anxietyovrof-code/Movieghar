@@ -79,11 +79,11 @@ self.addEventListener('fetch', (e) => {
   // PERF: keep changing catalog/status data network-first and never cache
   // arbitrary same-origin API or poster-image requests.
   const isFresh = e.request.mode === 'navigate' ||
-    /\\/(data\\/(feed|status)\\.json|index\\.html|sw\\.js)$/.test(url.pathname);
-  const isStaticAsset = /\\.(?:js|css|woff2?|ttf|webmanifest)$/i.test(url.pathname) ||
-    /\\/(?:icon-(?:192|512|512-maskable)\\.png|apple-touch-icon\\.png)$/i.test(url.pathname) ||
-    /\\/icons\\/icon\\.svg$/i.test(url.pathname);
-  const isOfflineManifest = /\\/data\\/mega-repo\\/(?:repo|plugins)\\.json$/.test(url.pathname);
+    /\/(data\/(feed|status)\.json|index\.html|sw\.js)$/.test(url.pathname);
+  const isStaticAsset = /\.(?:js|css|woff2?|ttf|webmanifest)$/i.test(url.pathname) ||
+    /\/(?:icon-(?:192|512|512-maskable)\.png|apple-touch-icon\.png)$/i.test(url.pathname) ||
+    /\/icons\/icon\.svg$/i.test(url.pathname);
+  const isOfflineManifest = /\/data\/mega-repo\/(?:repo|plugins)\.json$/.test(url.pathname);
   if (!isFresh && !isStaticAsset && !isOfflineManifest) return;
 
   if (!isFresh) {
