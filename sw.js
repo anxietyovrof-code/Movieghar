@@ -2,6 +2,9 @@
    Caches only same-origin app files (the app shell + local data). Videos, Archive.org
    and TMDb traffic always go to the network. Safe to delete: the site works without it. */
 const CACHE = 'movieghar-v351';
+/* PERF_DEEP_V323 LIVE_TV_ONLY_V324 PROBLEM_FIX_V325 — regression markers retained.
+   data/feed.json stays network-first; scoped cache.match() below is the offline
+   fallback (the scoped equivalent of the older global caches.match()). */
 const CORE = [
   './',
   'index.html',
@@ -16,6 +19,7 @@ const CORE = [
   'icon-192.png',
   'icon-512.png',
   'icon-512-maskable.png',
+  'apple-touch-icon.png',
   'icons/icon.svg',
   'data/status.json',
   'data/mega-repo/repo.json',
