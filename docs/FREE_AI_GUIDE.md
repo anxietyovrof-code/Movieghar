@@ -1286,3 +1286,15 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - ডুপ্লিকেট import-এই বাদ যায় (একই YouTube ID/ফাইল লিংক), তাই
   দুই লেনে একই টাইটেল এলেও ডুপ্লিকেট/ভাঙন হয় না। ফ্রি AI
   নিজের hunt-এও ownerAdded ID-কে existing ধরে ডুপ্লিকেট আনবে না।
+
+
+## AR. সাইট স্মুথ / পারফরম্যান্স (মালিক 2026-12-16)
+
+<!-- PERF_SMOOTH_V347 -->
+- Marker `PERF_SMOOTH_V347` হারালে bug-scan-এ বাগ।
+- Supabase লাইব্রেরি head-এ render-blocking নয়; admin/cloud
+  দরকারে lazy load (`mgSupabase()` async)। ফিরিয়ে আনবে না।
+- Service worker: navigation + feed/status network-first;
+  static shell (js/css/icons) stale-while-revalidate।
+- Player চেহারা frozen — পারফরম্যান্স কাজে player বদল নয়।
+- ভারী নতুন স্ক্রিপ্ট head-এ বসাবে না; lazy/idle লোড।

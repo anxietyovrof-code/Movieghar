@@ -735,3 +735,11 @@ body.mg-datasaver .hero-media img{filter:none}
 .ai-steps{margin:.4rem 0 .2rem;padding-left:1.2rem;line-height:1.6}
 .ai-import-row{cursor:pointer}
 .ai-import-check{width:24px;height:24px;flex:none}
+
+/* PERF_SMOOTH_V347: instant taps, no tap-flash, no hover-lift jank on touch, cheap compositing */
+html{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body{overscroll-behavior-y:contain}
+button,a,.card,.tab{touch-action:manipulation}
+@media (hover:none){.card:hover{transform:none;box-shadow:none}}
+.row,.grid{scroll-behavior:auto;-webkit-overflow-scrolling:touch}
+img{content-visibility:auto}

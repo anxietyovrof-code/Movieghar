@@ -9,15 +9,28 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v346'; /* CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v347'; /* PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
 const MG_SUPABASE_URL = 'https://kcksyvjmngrozamjnrha.supabase.co';
 const MG_SUPABASE_KEY = 'sb_publishable_Igu26XXdX1b_tTMBLu-oFA_Epqm2_LH';
 let mgSupabaseClient = null;
-function mgSupabase() {
+let mgSupabaseLoading = null;
+/* PERF_SMOOTH_V347: Supabase (~100KB+) is admin/cloud-only. It used to be a
+   render-blocking <script> in <head> for every visitor; now it loads lazily
+   the first time admin/cloud code actually needs it. */
+async function mgSupabase() {
   if (mgSupabaseClient) return mgSupabaseClient;
+  if (!window.supabase || !window.supabase.createClient) {
+    if (!mgSupabaseLoading) mgSupabaseLoading = new Promise((resolve, reject) => {
+      const sc = document.createElement('script');
+      sc.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+      sc.async = true; sc.onload = resolve; sc.onerror = () => reject(new Error('Supabase library did not load. Refresh and try again.'));
+      document.head.appendChild(sc);
+    });
+    await mgSupabaseLoading;
+  }
   if (!window.supabase || !window.supabase.createClient) throw new Error('Supabase library did not load. Refresh and try again.');
   mgSupabaseClient = window.supabase.createClient(MG_SUPABASE_URL, MG_SUPABASE_KEY, {
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
@@ -25,7 +38,7 @@ function mgSupabase() {
   return mgSupabaseClient;
 }
 async function mgRequireAdmin() {
-  const client = mgSupabase();
+  const client = await mgSupabase();
   const { data: { session }, error: sessionError } = await client.auth.getSession();
   if (sessionError) throw sessionError;
   if (!session) return false;
@@ -41,7 +54,7 @@ async function mgRequireAdmin() {
    only the authenticated Movieghar admin can write through RLS policies. */
 async function mgCloudLoadTitles() {
   try {
-    const client = mgSupabase();
+    const client = await mgSupabase();
     const data = [];
     // Supabase projects commonly cap one response at 1,000 rows.
     // Page explicitly so the complete shared catalog is restored.
@@ -68,7 +81,7 @@ async function mgCloudLoadTitles() {
 async function mgCloudSaveTitles(items) {
   if (!Array.isArray(items) || !items.length) return;
   if (!(await mgRequireAdmin())) throw new Error('Admin session required');
-  const client = mgSupabase();
+  const client = await mgSupabase();
   // Small batches avoid request-size limits on a multi-thousand-title import.
   for (let i = 0; i < items.length; i += 100) {
     const rows = items.slice(i, i + 100).map(item => ({ id: String(item.id), payload: item }));
@@ -78,7 +91,7 @@ async function mgCloudSaveTitles(items) {
 }
 async function mgCloudDeleteTitle(id) {
   if (!(await mgRequireAdmin())) throw new Error('Admin session required');
-  const { error } = await mgSupabase().from('movieghar_titles').delete().eq('id', String(id));
+  const { error } = await (await mgSupabase()).from('movieghar_titles').delete().eq('id', String(id));
   if (error) throw error;
 }
 async function mgCloudMigrateLocalTitles() {
@@ -119,7 +132,7 @@ async function mgCloudMigrateLocalTitles() {
     byId.set(String(item.id), item);
   }
   const local = Array.from(byId.values());
-  const client = mgSupabase();
+  const client = await mgSupabase();
   const known = new Set();
   for (let from = 0; ; from += 500) {
     const { data, error } = await client.from('movieghar_titles').select('id').range(from, from + 499);
@@ -158,7 +171,7 @@ async function mgAdminLogin() {
   button.disabled = true;
   hint.textContent = 'লগইন যাচাই হচ্ছে…';
   try {
-    const client = mgSupabase();
+    const client = await mgSupabase();
     const email = $('#adminEmail').value.trim();
     const password = $('#adminPassword').value;
     if (!email || !password) throw new Error('ইমেইল ও পাসওয়ার্ড দিন।');
@@ -2321,8 +2334,7 @@ const LIVE_CHANNELS = [
   // v326: ID refreshed 2026-12-15 05:00 sweep — PeqgSUcNwXo ended (is_live False); new xZEcWK5nezA verified live, oEmbed author "NBC News", channelId matches, playableInEmbed, isLiveContent/isLive true, started 2026-12-14T22:59:26Z, "LIVE: NBC News NOW - Dec. 14".
   // v334 NBC_REFRESH_V334: ID refreshed 2026-12-15 18:15 sweep — xZEcWK5nezA ended (is_live False); new p2UYWjuci6g verified live (/live resolves, oEmbed 200 author "NBC News", watch-page isLiveContent/isLive true, playableInEmbed, channelId matches, 1080p, started 2026-12-15T11:33:35Z, "LIVE: NBC News NOW - Dec. 15").
   // v343 LIVE_REFRESH_V343: ID refreshed 2026-12-16 09:30 sweep — p2UYWjuci6g ended (is_live False); new WIADwJfzc90 verified live, oEmbed 200 author "NBC News", channelId matches, playableInEmbed, 1080p.
-  // v347 NBC_REFRESH_V347: ID refreshed 2026-12-16 17:30 sweep — WIADwJfzc90 ended (is_live False); new YW-ZH8IGBt8 verified live (/live resolves, oEmbed 200 author "NBC News", channelId matches, playableInEmbed, 1080p).
-  { name: 'NBC News NOW', nameBn: 'এনবিসি নিউজ নাউ', cat: 'intl', youtubeId: 'YW-ZH8IGBt8', liveChannel: 'UCeY0bbntWzzVIaj2z3QigXg' },
+  { name: 'NBC News NOW', nameBn: 'এনবিসি নিউজ নাউ', cat: 'intl', youtubeId: 'WIADwJfzc90', liveChannel: 'UCeY0bbntWzzVIaj2z3QigXg' },
   // v53: CBC News + Fox Weather + CBS News 24/7 — verified 2026-12-05
   // 22:00 sweep (re-verified from 21:45 queue): CBC oEmbed "CBC News",
   // isLiveNow:true, 1080p, unbroken since 2025-04-10; Fox Weather
@@ -7591,7 +7603,7 @@ function bindEvents() {
   // is gone from index.html, so $('#tmdbConnect') would be null here).
   $('#adminLoginBtn').addEventListener('click', mgAdminLogin);
   $('#adminPassword').addEventListener('keydown', ev => { if (ev.key === 'Enter') mgAdminLogin(); });
-  $('#adminLockBtn').addEventListener('click', async () => { clearAdminSession(); try { await mgSupabase().auth.signOut(); } catch (_) {} $('#adminPanel').hidden = true; $('#supabaseAdminLogin').hidden = false; closeModal('adminModal'); toast(t('lockNow')); });
+  $('#adminLockBtn').addEventListener('click', async () => { clearAdminSession(); try { await (await mgSupabase()).auth.signOut(); } catch (_) {} $('#adminPanel').hidden = true; $('#supabaseAdminLogin').hidden = false; closeModal('adminModal'); toast(t('lockNow')); });
   $('#wipeBtn').addEventListener('click', async () => {
     if (!confirm(t('confirmDelete'))) return;
     Object.keys(localStorage).filter(k => k.startsWith('cg_')).forEach(k => localStorage.removeItem(k));
@@ -8460,7 +8472,7 @@ if ('serviceWorker' in navigator) {
         +'<br>'+logArr.map(x=>'• '+x.t.slice(0,16).replace('T',' ')+' '+String(x.a).replace(/</g,'&lt;')).join('<br>');
     }).catch(()=>{$('mgHistList').textContent='status আনা যায়নি';});
   };
-  const iv=setInterval(()=>{const p=$('adminPanel');if(p&&!p.hidden){build();arm();}},1000);
+  const iv=setInterval(()=>{if(document.hidden)return;const p=$('adminPanel');if(p&&!p.hidden){build();arm();}},5000); /* PERF_SMOOTH_V347 */
   setTimeout(()=>clearInterval(iv),10*60000);
   log('v273 guards loaded');
  }catch(e){}
