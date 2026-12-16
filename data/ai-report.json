@@ -6,13 +6,13 @@
  },
  "addedLast7DaysTotal": 1467,
  "bugScan": {
-  "checkedAt": "2026-12-16T10:21:17.313453+00:00",
+  "checkedAt": "2026-12-16T11:20:31.254530+00:00",
   "entries": 4463,
   "counts": {
    "missing poster": 1,
    "missing year": 68,
    "missing genre": 81,
-   "missing cast": 590,
+   "missing cast": 589,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
@@ -22,7 +22,7 @@
    "swVersion": "v346",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 27,
+   "singleEpisodeSeries": 26,
    "singleEpisodeSample": [
     "Takar Kache Bikri (টাকার কাছে বিক্রি)",
     "Nokkhotrer Jalana (নক্ষত্রের জানালা)",
@@ -38,9 +38,9 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 458,
-    "episodes": 22329,
-    "singleEpisodeSeries": 23,
-    "gappedSeries": 75,
+    "episodes": 22451,
+    "singleEpisodeSeries": 22,
+    "gappedSeries": 74,
     "reminderQueue": [
      {
       "name": "Betrothed to my Sisters Ex Anime Times",
@@ -106,20 +106,6 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-15",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "Fatma Gul",
-      "providerName": "Urdu 1 Official (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-16",
       "reasons": [
        "single-episode",
        "recently active (running?)",
@@ -383,6 +369,33 @@
       ]
      },
      {
+      "name": "Fatma Gul",
+      "providerName": "Urdu 1 Official (Official)",
+      "episodes": 121,
+      "maxEpisode": 216,
+      "missingCount": 95,
+      "missingSample": [
+       9,
+       17,
+       19,
+       23,
+       32,
+       34,
+       35,
+       37,
+       41,
+       42,
+       43,
+       53
+      ],
+      "lastAdded": "2026-12-16",
+      "reasons": [
+       "95 missing episode(s)",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
       "name": "Ghulam Rasool Cartoon Series",
       "providerName": "Kids Land (Official)",
       "episodes": 21,
@@ -547,7 +560,7 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 22329,
+   "totalEpisodes": 22451,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -568,7 +581,7 @@
     "appVersion": "v346",
     "manifestVersion": "v346",
     "sitemapLastmod": "2026-12-16",
-    "backupAgeHours": 4.0,
+    "backupAgeHours": 5.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-16",
     "daysSinceNewest": 0,
@@ -583,8 +596,8 @@
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "poster-upgrade mode repairs posters hourly",
-   "27 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 23 single-episode + 75 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "26 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 22 single-episode + 74 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
@@ -607,7 +620,7 @@
   "series": 458
  },
  "complaints": {
-  "checkedAt": "2026-12-16T10:21:11.789665+00:00",
+  "checkedAt": "2026-12-16T11:20:23.787416+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -683,7 +696,7 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 4.0,
+   "ageHours": 5.0,
    "entries": 4422,
    "present": true
   },
@@ -692,13 +705,13 @@
   "feedEntries": 4463,
   "hosts": [
    {
-    "feedEntries": 4461,
+    "feedEntries": 4463,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4461,
+    "feedEntries": 4463,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -788,7 +801,7 @@
  ],
  "mergeProposalsDate": "2026-12-16",
  "moviesTotal": 1985,
- "moviesWithCast": 1395,
+ "moviesWithCast": 1396,
  "moviesWithGenre": 1905,
  "newestTitles": [
   {
