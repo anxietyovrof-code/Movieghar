@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v345'; /* RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v346'; /* CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -6355,10 +6355,17 @@ function mgOwnerEditItem(it) {
    through ANY other AI of his choice (not Muse's free AI) is
    entirely his decision; Muse/free AI never delete or hide it.
    Muse and its free AI themselves stay legal-only and preload
-   nothing into the owner tools. */
+   nothing into the owner tools.
+   CHATGPT_ANY_AI_V346 (owner 2026-12-16): ChatGPT named explicitly
+   alongside ANY other AI. Two isolated lanes, never mixed:
+   (1) Muse/free-AI lane = legal-only hunting, own gates;
+   (2) owner lane = whatever the owner brings himself or through
+   ChatGPT/any AI via this box, saved ownerAdded, never deleted,
+   hidden or rewritten by Muse/free AI. Duplicates are skipped
+   at import so the lanes cannot collide or break the feed. */
 const MG_AI_IMPORT_PROMPT = [
-  'আমার মুভিঘর সাইটের জন্য মুভি/সিরিজ/নাটকের লিস্ট দাও।',
-  'শুধু নিচের JSON ফরম্যাটে উত্তর দাও, অন্য কোনো লেখা নয়:',
+  'তুমি ChatGPT বা যেকোনো AI — আমার মুভিঘর সাইটের জন্য মুভি/সিরিজ/নাটকের লিস্ট দাও। আমি যা চাইবো, ঠিক সেগুলোই দাও।',
+  'শুধু নিচের JSON ফরম্যাটে উত্তর দাও — আগে-পরে কোনো ব্যাখ্যা, ভূমিকা বা markdown লেখা নয়, শুধু JSON array:',
   '[',
   '  {',
   '    "name": "মুভির নাম",',
@@ -6383,7 +6390,9 @@ const MG_AI_IMPORT_PROMPT = [
   '- link: সরাসরি চলবে এমন লিংক — YouTube ভিডিও, MP4/WebM ফাইল, HLS (.m3u8) বা Archive.org লিংক। শুধু ওয়েবসাইটের পেজের লিংক দিও না।',
   '- সিরিজ হলে episodes-এ সব পর্বের লিংক দাও, একটা পর্ব দিয়ে রেখে দিও না।',
   '- 18+ হলে "adult": true দাও।',
-  '- যা জানো না তা বাদ দাও, বানিয়ে দিও না। name আর link অবশ্যই লাগবে।'
+  '- যা জানো না তা বাদ দাও, বানিয়ে দিও না — ভুয়া/অনুমান করা লিংক দিও না। name আর link অবশ্যই লাগবে।',
+  '- একবারে সর্বোচ্চ ৫০০টা। একই টাইটেল দুইবার দিও না।',
+  '- A-rated হলে "aRated": true, কার্টুন/অ্যানিমে হলে genre: "Animation" দাও।'
 ].join('\n');
 function mgAiPick(o, keys) {
   for (const k of keys) if (o && o[k] !== undefined && o[k] !== null && o[k] !== '') return o[k];
@@ -7691,7 +7700,7 @@ function bindEvents() {
   /* AI_IMPORT_V339 bindings */
   const aiPrompt = $('#aiPromptBtn');
   if (aiPrompt) aiPrompt.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(MG_AI_IMPORT_PROMPT); toast('✅ কপি হয়েছে — অন্য AI-কে পাঠান'); }
+    try { await navigator.clipboard.writeText(MG_AI_IMPORT_PROMPT); toast('✅ কপি হয়েছে — ChatGPT / যেকোনো AI-কে পাঠান'); }
     catch (e) { $('#aiImportText').value = MG_AI_IMPORT_PROMPT; toast('লেখাটা বক্সে দিয়েছি — কপি করে নিন'); }
   });
   const aiPaste = $('#aiPasteBtn');
