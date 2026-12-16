@@ -452,7 +452,7 @@ function feedItemToTitle(m, i, providerId) {
     addedDate: m.addedDate || '', /* v130: hunt stamps this ("2026-12-07"); it was dropped here, so 'newest' sort + Trending saw undefined */
     videoUrl: m.videoUrl || '', poster: m.poster || null,
     youtubeId: m.youtubeId || '',
-    episodes: (m.episodes || []).map(ep => ({ title: ep.title || '', youtubeId: ep.youtubeId || '', video: ep.video || '', videoUrl: ep.videoUrl || '', poster: ep.poster || (ep.youtubeId ? 'https://i.ytimg.com/vi/' + ep.youtubeId + '/maxresdefault.jpg' : ''), note: ep.note || '' })), /* v295: derivable maxres ep posters stripped from feed (413), rebuilt here */
+    episodes: (m.episodes || []).map(ep => ({ title: ep.title || '', youtubeId: ep.youtubeId || '', video: ep.video || '', videoUrl: ep.videoUrl || '', poster: ep.poster || '', note: ep.note || '' })), /* PERF_V353: defer derivable episode poster URLs until the episode list/player is opened */
     cast: Array.isArray(m.cast) ? m.cast : [], aRated: !!m.aRated, totalEpisodes: m.totalEpisodes || null, /* v242: were dropped — actor search/chips, A-rated badge, episode counts never worked */
     provider: providerId, providerName: m.providerName || providerName(providerId),
     iaId: iaIdFromUrl(m.videoUrl)
@@ -3263,7 +3263,8 @@ function openDetail(item) {
     eps.append(h('h3', { text: t('episodes') + ' (' + item.episodes.length + (item.totalEpisodes ? ' of ' + item.totalEpisodes : '') + ')' })); /* v135: show the total when known */
     item.episodes.forEach((ep, i) => {
       const b = h('button', { class: 'episode', type: 'button' });
-      if (ep.poster) b.append(h('img', { src: ep.poster, alt: '', loading: 'lazy' }));
+      const epPoster = episodePoster(ep);
+      if (epPoster) b.append(h('img', { src: epPoster, alt: '', loading: 'lazy', decoding: 'async' }));
       const tx = h('div', {});
       tx.append(h('div', { class: 'ep-n', text: t('season') + ' ' + (i + 1) }));
       tx.append(h('div', { class: 'ep-t', text: ep.title }));
@@ -3924,11 +3925,16 @@ function stopPlayer() {
   clearTimeout(P.ctrlTimer); P.ctrlTimer = null;
   const pw = $('#playerWrap'); if (pw) pw.classList.remove('hide-ctrl');
 }
+function episodePoster(ep) {
+  if (!ep) return '';
+  if (ep.poster) return ep.poster;
+  return ep.youtubeId ? 'https://i.ytimg.com/vi/' + ep.youtubeId + '/maxresdefault.jpg' : '';
+}
 function currentEpItem() {
   const it = P.item; if (!it) return null;
   if (it.episodes && it.episodes.length) {
     const ep = it.episodes[P.epIndex] || it.episodes[0];
-    return Object.assign({}, it, { youtubeId: ep.youtubeId || it.youtubeId, videoUrl: ep.video || ep.videoUrl || it.videoUrl, poster: ep.poster || it.poster, name: it.name + ' — ' + ep.title, episodeTitle: ep.title });
+    return Object.assign({}, it, { youtubeId: ep.youtubeId || it.youtubeId, videoUrl: ep.video || ep.videoUrl || it.videoUrl, poster: episodePoster(ep) || it.poster, name: it.name + ' — ' + ep.title, episodeTitle: ep.title });
   }
   return it;
 }
