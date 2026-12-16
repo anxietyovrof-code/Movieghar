@@ -6,7 +6,7 @@
  },
  "addedLast7DaysTotal": 1467,
  "bugScan": {
-  "checkedAt": "2026-12-16T11:20:31.254530+00:00",
+  "checkedAt": "2026-12-16T12:22:45.886069+00:00",
   "entries": 4463,
   "counts": {
    "missing poster": 1,
@@ -38,7 +38,7 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 458,
-    "episodes": 22451,
+    "episodes": 22455,
     "singleEpisodeSeries": 22,
     "gappedSeries": 74,
     "reminderQueue": [
@@ -425,9 +425,9 @@
      {
       "name": "Grift",
       "providerName": "Geo Kahani (Official)",
-      "episodes": 75,
-      "maxEpisode": 108,
-      "missingCount": 33,
+      "episodes": 78,
+      "maxEpisode": 242,
+      "missingCount": 164,
       "missingSample": [
        75,
        76,
@@ -444,7 +444,7 @@
       ],
       "lastAdded": "2026-12-16",
       "reasons": [
-       "33 missing episode(s)",
+       "164 missing episode(s)",
        "recently active (running?)",
        "new series"
       ]
@@ -560,7 +560,7 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 22451,
+   "totalEpisodes": 22455,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -581,7 +581,7 @@
     "appVersion": "v346",
     "manifestVersion": "v346",
     "sitemapLastmod": "2026-12-16",
-    "backupAgeHours": 5.0,
+    "backupAgeHours": 6.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-16",
     "daysSinceNewest": 0,
@@ -620,7 +620,7 @@
   "series": 458
  },
  "complaints": {
-  "checkedAt": "2026-12-16T11:20:23.787416+00:00",
+  "checkedAt": "2026-12-16T12:22:37.302784+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -696,7 +696,7 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 5.0,
+   "ageHours": 6.0,
    "entries": 4422,
    "present": true
   },
