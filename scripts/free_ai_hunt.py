@@ -383,6 +383,7 @@ LANG_MAP = {
 
 MIN_DURATION_S = 70 * 60  # full movie: at least 70 minutes
 MIN_YEAR = 2010
+CURRENT_YEAR = datetime.now(timezone.utc).year  # future releases become eligible automatically
 
 # ---------------------------------------------------------------- natoks
 # Watched natok channels (official only, verified 2026-12-10 by channel ID —
@@ -1938,7 +1939,7 @@ def _judge_prompt(title, channel_label, description):
     return (
         "You check a YouTube upload for a movie site. Reply with JSON only, "
         "no other text, exactly this shape: "
-        '{"full_movie": true/false, "original_year": 2007-2026 or null, '
+        '{"full_movie": true/false, "original_year": 2007-' + str(CURRENT_YEAR) + ' or null, '
         '"genre": "Action"/"Drama"/"Thriller"/"Comedy"/"Romance"/"Horror"/'
         '"Sci-Fi"/"Documentary"/"Family"/"Animation"/"Mystery"/"Fantasy"/'
         '"War"/"Western"/"Crime" or "", "clean_title": "film name" or "", '
@@ -2539,7 +2540,7 @@ def verify_and_build(vid, title, ch, meta, existing_ids, existing_titles,
         if judge.get("full_movie") is False:
             return None, f"{judge.get('_source', 'gemini')}: not a full movie"
         y = judge.get("original_year")
-        if isinstance(y, int) and not isinstance(y, bool) and 2007 <= y <= 2026:
+        if isinstance(y, int) and not isinstance(y, bool) and 2007 <= y <= CURRENT_YEAR:
             year, year_src = y, judge.get("_source", "gemini")
         g = _text(judge.get("genre"))
         if g in GENRE_VOCAB:
@@ -2565,7 +2566,7 @@ def verify_and_build(vid, title, ch, meta, existing_ids, existing_titles,
             wiki_lang = wlang
     if year is None:
         ry = meta.get("release_year")
-        if isinstance(ry, int) and MIN_YEAR <= ry <= 2026:
+        if isinstance(ry, int) and MIN_YEAR <= ry <= CURRENT_YEAR:
             year, year_src = ry, "youtube release_year"
     if year is None:
         return None, "year unverifiable (>= 2010 film year not found)"
@@ -2716,7 +2717,7 @@ def verify_and_build_natok(vid, title, ch, meta, existing_ids,
         year = int(ud[:4])
     if year is None:
         ry = meta.get("release_year")
-        if isinstance(ry, int) and 1900 <= ry <= 2026:
+        if isinstance(ry, int) and 1900 <= ry <= CURRENT_YEAR:
             year = ry
     if year is None:
         return None, "upload year unverifiable"
@@ -3510,7 +3511,7 @@ def verify_and_build_series(vid, title, ch, meta, existing_ids, series_meta):
         year = int(ud[:4])
     if year is None:
         ry = meta.get("release_year")
-        if isinstance(ry, int) and 1900 <= ry <= 2026:
+        if isinstance(ry, int) and 1900 <= ry <= CURRENT_YEAR:
             year = ry
     if year is None:
         return None, "new series, upload year unverifiable"
@@ -4956,7 +4957,7 @@ def _enrich_lookup(entry, want_rating=False, allow_series=False):
     second. A source that verifies identity but lacks one field still
     supplies the other; the second source fills whatever is missing."""
     year = entry.get("year")
-    if not isinstance(year, int) or not (2000 <= year <= 2026):
+    if not isinstance(year, int) or not (2000 <= year <= CURRENT_YEAR):
         # No trustworthy year = identity cannot be verified (a
         # same-name film from another year would pass the title gate).
         return {"cast": None, "genre": None, "source": "none",
