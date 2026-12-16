@@ -1,18 +1,18 @@
 {
  "addedLast7Days": {
-  "movie": 565,
-  "natok": 653,
-  "series": 183
+  "movie": 566,
+  "natok": 657,
+  "series": 184
  },
- "addedLast7DaysTotal": 1401,
+ "addedLast7DaysTotal": 1407,
  "bugScan": {
-  "checkedAt": "2026-12-16T00:20:46.258654+00:00",
-  "entries": 4397,
+  "checkedAt": "2026-12-16T01:23:12.984388+00:00",
+  "entries": 4403,
   "counts": {
    "missing poster": 0,
    "missing year": 68,
-   "missing genre": 77,
-   "missing cast": 594,
+   "missing genre": 78,
+   "missing cast": 595,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
@@ -22,7 +22,7 @@
    "swVersion": "v340",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 25,
+   "singleEpisodeSeries": 26,
    "singleEpisodeSample": [
     "Takar Kache Bikri (টাকার কাছে বিক্রি)",
     "Nokkhotrer Jalana (নক্ষত্রের জানালা)",
@@ -37,9 +37,9 @@
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 448,
-    "episodes": 21886,
-    "singleEpisodeSeries": 21,
+    "series": 449,
+    "episodes": 21887,
+    "singleEpisodeSeries": 22,
     "gappedSeries": 76,
     "reminderQueue": [
      {
@@ -134,6 +134,20 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-10",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "SYNDICATE",
+      "providerName": "Chorki (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-16",
       "reasons": [
        "single-episode",
        "recently active (running?)",
@@ -541,37 +555,11 @@
        "recently active (running?)",
        "new series"
       ]
-     },
-     {
-      "name": "Pyar Ka Fasana",
-      "providerName": "Urdu 1 Official (Official)",
-      "episodes": 74,
-      "maxEpisode": 85,
-      "missingCount": 11,
-      "missingSample": [
-       4,
-       31,
-       57,
-       68,
-       73,
-       74,
-       75,
-       80,
-       82,
-       83,
-       84
-      ],
-      "lastAdded": "2026-12-15",
-      "reasons": [
-       "11 missing episode(s)",
-       "recently active (running?)",
-       "new series"
-      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 21886,
+   "totalEpisodes": 21887,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -588,11 +576,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v340",
     "statusAgeHours": 0.0,
-    "statusTitles": 4397,
+    "statusTitles": 4403,
     "appVersion": "v340",
     "manifestVersion": "v340",
     "sitemapLastmod": "2026-12-16",
-    "backupAgeHours": 7.6,
+    "backupAgeHours": 8.7,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-16",
     "daysSinceNewest": 0,
@@ -606,8 +594,8 @@
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
-   "25 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 21 single-episode + 76 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "26 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 22 single-episode + 76 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
@@ -625,12 +613,12 @@
   }
  },
  "byKind": {
-  "movie": 1955,
-  "natok": 1994,
-  "series": 448
+  "movie": 1956,
+  "natok": 1998,
+  "series": 449
  },
  "complaints": {
-  "checkedAt": "2026-12-16T00:20:39.341574+00:00",
+  "checkedAt": "2026-12-16T01:23:04.115394+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -706,22 +694,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 7.6,
+   "ageHours": 8.7,
    "entries": 4376,
    "present": true
   },
   "checkedDate": "2026-12-16",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4397,
+  "feedEntries": 4403,
   "hosts": [
    {
-    "feedEntries": 4393,
+    "feedEntries": 4397,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4393,
+    "feedEntries": 4397,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -810,7 +798,7 @@
   }
  ],
  "mergeProposalsDate": "2026-12-16",
- "moviesTotal": 1955,
+ "moviesTotal": 1956,
  "moviesWithCast": 1361,
  "moviesWithGenre": 1879,
  "newestTitles": [
@@ -836,8 +824,23 @@
   },
   {
    "addedDate": "2026-12-16",
+   "kind": "movie",
+   "name": "Teddy South Indian"
+  },
+  {
+   "addedDate": "2026-12-16",
    "kind": "natok",
    "name": "Sweeper Man"
+  },
+  {
+   "addedDate": "2026-12-16",
+   "kind": "series",
+   "name": "SYNDICATE"
+  },
+  {
+   "addedDate": "2026-12-16",
+   "kind": "natok",
+   "name": "RISHTA PAKKA"
   },
   {
    "addedDate": "2026-12-16",
@@ -848,6 +851,16 @@
    "addedDate": "2026-12-16",
    "kind": "natok",
    "name": "Moner Arale"
+  },
+  {
+   "addedDate": "2026-12-16",
+   "kind": "natok",
+   "name": "MANNAY KI SHADI"
+  },
+  {
+   "addedDate": "2026-12-16",
+   "kind": "natok",
+   "name": "LUCKY LAILA"
   },
   {
    "addedDate": "2026-12-16",
@@ -887,32 +900,7 @@
   {
    "addedDate": "2026-12-16",
    "kind": "natok",
-   "name": "Are Amrana Emoni"
-  },
-  {
-   "addedDate": "2026-12-15",
-   "kind": "natok",
-   "name": "স্বার্থের দুনিয়া"
-  },
-  {
-   "addedDate": "2026-12-15",
-   "kind": "natok",
-   "name": "সেদিন ছিলো শুক্রবার Sedin Chilo Shukrobar"
-  },
-  {
-   "addedDate": "2026-12-15",
-   "kind": "natok",
-   "name": "সুবিধাবাদী"
-  },
-  {
-   "addedDate": "2026-12-15",
-   "kind": "natok",
-   "name": "সুখ দুঃখ"
-  },
-  {
-   "addedDate": "2026-12-15",
-   "kind": "natok",
-   "name": "শেষের পাতা"
+   "name": "Bhaag Sunny Bhaag"
   }
  ],
  "selfDiagnosis": {
@@ -925,6 +913,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4397,
+ "totalTitles": 4403,
  "windowDays": 7
 }
