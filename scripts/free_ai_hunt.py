@@ -789,8 +789,20 @@ def find_ytdlp():
     return None
 
 
+def _clamp_timeout(timeout):
+    """FREE_AI_TIMEOUT_FIX2_V350: never let one call block past the
+    soft deadline (defined later in the module; looked up at call
+    time). Minimum 5s so a call already starting can finish/fail."""
+    dl = globals().get("_DEADLINE") or [None]
+    if dl[0] is not None:
+        remaining = dl[0] - time.time()
+        timeout = min(timeout, max(5, remaining))
+    return timeout
+
+
 def run_ytdlp(args, timeout=180):
     """Run yt-dlp, return (returncode, stdout, stderr)."""
+    timeout = _clamp_timeout(timeout)
     base = find_ytdlp()
     if not base:
         return None, "", "yt-dlp not found"
@@ -816,6 +828,7 @@ _HTTP_RETRY_DELAYS = (0.5, 1.5)  # max 2 retries, transient errors only
 
 
 def _http_request(method, url, timeout=20):
+    timeout = _clamp_timeout(timeout)  # FREE_AI_TIMEOUT_FIX2_V350
     """GET/HEAD with bounded retry on TRANSIENT failures only
     (timeout, connection reset, HTTP 5xx). 4xx is never retried —
     it is a definitive answer. Returns the response (the last 5xx
@@ -899,7 +912,7 @@ def channel_recent_videos(ch, limit):
                 ["--print", fmt, ch["url"]])
         return run_ytdlp(args)
     rc, out, err = _read([])
-    if rc != 0 or not out.strip():
+    if (rc != 0 or not out.strip()) and not _deadline_hit():
         # Retry once with the Android player client (often bypasses blocks).
         rc, out, err = _read(["--extractor-args",
                               "youtube:player_client=android"])
@@ -6021,8 +6034,14 @@ SEARCH_TIME_BUDGET_S = 900
 # workflow step timeout. On deadline, break to the existing
 # summary/write path and return 0 so adds are SAVED and the run
 # goes green; unfinished work stays on next hour's rotating queue.
-SERIES_TIME_BUDGET_S = 900
-EPISODE_WATCH_BUDGET_S = 480
+# FREE_AI_TIMEOUT_FIX2_V350: run #129 (15:43 Dhaka mail) and #132
+# still timed out at exactly 20m in series despite the 900s budget:
+# deadline was only checked at channel-loop top, and one yt-dlp call
+# could block 180s past it. Budget now 720s + deadline checks inside
+# the per-video loop + every subprocess/HTTP timeout clamped to the
+# remaining budget, so the step always ends by ~13m and writes adds.
+SERIES_TIME_BUDGET_S = 720
+EPISODE_WATCH_BUDGET_S = 420
 HEALTH_TIME_BUDGET_S = 900
 _DEADLINE = [None]
 def _deadline_hit():
@@ -7333,6 +7352,10 @@ def _main():
         _chan_checks = 0
         _chan_check_cap = 25 if is_series else 15
         for v in videos:
+            if is_series and _deadline_hit():
+                log("Series time budget reached inside channel — "
+                    "writing adds, rest next hour")
+                break
             vid, title = v["id"], v["title"]
             if vid in seen_this_run:
                 continue
@@ -7549,7 +7572,9 @@ ALL_EPISODES_COMPLETE_V333 = True  # owner 2026-12-15 "অল এপিসোড
 SUBTITLE_BLACK_V335 = True  # owner 2026-12-15: subtitles in the black area below the video, above the bottom controls (guide ch. AL)
 SUBTITLE_HIGHER_V336 = True  # owner 2026-12-15 evening: a little higher still (guide ch. AL)
 AI_IMPORT_V339 = True  # owner 2026-12-15: paste JSON/list from ANY other AI in Admin and add (docs/AI_IMPORT_GUIDE.md); owner imports are his decision, Muse/free AI stay legal-only (guide ch. AN)
-CHATGPT_ANY_AI_V346 = True  # owner 2026-12-16: ChatGPT/any-AI owner lane isolated (ownerAdded, never delete/hide/rewrite, duplicates skipped at import); Muse/free-AI lane stays legal-only, never preload import box (guide ch. AQ)
+CHATGPT_ANY_AI_V346 = True
+FREE_AI_TIMEOUT_FIX2_V350 = True  # series budget 720s, in-loop deadline, call timeouts clamped (guide ch. AT)
+# owner 2026-12-16: ChatGPT/any-AI owner lane isolated (ownerAdded, never delete/hide/rewrite, duplicates skipped at import); Muse/free-AI lane stays legal-only, never preload import box (guide ch. AQ)
 OWNER_ADD_ANYTHING_V338 = True  # owner 2026-12-15: owner adds ANYTHING himself via Admin owner-add tool (any link he brings); Muse/free AI stay LEGAL-ONLY, never preload piracy, never delete/hide ownerAdded titles (guide ch. AM)
 SUBTITLE_BELOW_PICTURE_V337 = True  # owner 2026-12-15 evening: subtitle just below the video picture, not at the very bottom (portrait frame 56.25vw+192px centred, wide frame +160px, native mgSubLinePct); player freeze otherwise unchanged (guide ch. AL)
 ALL_HOURLY_EVERYTHING_V332 = True  # owner 2026-12-15: "শুধু এগুলো নয় অল মানে সব কিছু" — EVERY hourly run hunts ALL content types (dubbed + BD/Hindi/Kolkata-regional/Urdu/world movies, natok, telefilm, series, web series, cartoon/anime, Islamic, documentary, A-rated, open-license/downloadable) from ALL legal sources; channel movie/natok/series + episode-watch + Live TV replace/sports + replace-dead + complaints + bug-scan + rating/director/cast/genre/poster fills ride the same hourly job (guide ch. AJ)

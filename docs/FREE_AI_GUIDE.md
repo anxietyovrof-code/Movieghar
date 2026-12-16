@@ -1303,3 +1303,18 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 
 <!-- COMPLAINT_FIX_V349 -->
 - Marker `COMPLAINT_FIX_V349` হারালে bug-scan-এ বাগ। FormSubmit HTTP 200 হলেও `success:false` হলে ইমেইল পৌঁছায়নি (`complaintEmailOk`), pending retry হবে, মিথ্যা সফল বলা যাবে না। খালি Send ট্যাপ rate-limit খরচ করবে না। তাৎক্ষণিক Bengali reply থাকবে।
+
+## AT. ফ্রি AI টাইমআউট ফিক্স ২ (মালিক 2026-12-16)
+
+<!-- FREE_AI_TIMEOUT_FIX2_V350 -->
+- Marker `FREE_AI_TIMEOUT_FIX2_V350` হারালে bug-scan-এ বাগ।
+- প্রমাণ: run #129 (15:43 Dhaka ব্যর্থ মেইল) ও #132-এ series ধাপ
+  ঠিক 20 মিনিটে timeout, যদিও কমিট উঠেছিল — fail-loudly ধাপ রান
+  লাল করেছে। কারণ: 900s soft budget শুধু channel-loop-এর শুরুতে
+  চেক হতো, আর একটা yt-dlp call 180s পর্যন্ত deadline পেরিয়ে
+  আটকে থাকতে পারতো।
+- নিয়ম: series budget 720s, episode-watch 420s; per-video loop-এর
+  ভেতরেও deadline চেক; প্রতিটা yt-dlp/HTTP call-এর timeout বাকি
+  বাজেটে clamp (`_clamp_timeout`)। Deadline পেরোলে যোগ হওয়া
+  জিনিস লিখে সবুজ শেষ, বাকি পরের ঘণ্টার rotating queue-তে।
+- Workflow step timeout বাড়িয়ে সমাধান করা যাবে না; বাজেটই নিয়ম।
