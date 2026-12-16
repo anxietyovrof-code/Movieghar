@@ -1,28 +1,28 @@
 {
  "addedLast7Days": {
-  "movie": 613,
-  "natok": 689,
+  "movie": 614,
+  "natok": 692,
   "series": 196
  },
- "addedLast7DaysTotal": 1498,
+ "addedLast7DaysTotal": 1502,
  "bugScan": {
-  "checkedAt": "2026-12-16T14:24:07.429780+00:00",
-  "entries": 4494,
+  "checkedAt": "2026-12-16T15:22:37.136681+00:00",
+  "entries": 4498,
   "counts": {
    "missing poster": 1,
    "missing year": 77,
-   "missing genre": 81,
-   "missing cast": 599,
+   "missing genre": 82,
+   "missing cast": 600,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
    "series no episodes": 0,
    "statusAgeHours": 0.0,
    "swPrefix": "movieghar",
-   "swVersion": "v350",
+   "swVersion": "v351",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 28,
+   "singleEpisodeSeries": 26,
    "singleEpisodeSample": [
     "Takar Kache Bikri (টাকার কাছে বিক্রি)",
     "Nokkhotrer Jalana (নক্ষত্রের জানালা)",
@@ -38,9 +38,9 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 460,
-    "episodes": 22422,
-    "singleEpisodeSeries": 24,
-    "gappedSeries": 74,
+    "episodes": 22507,
+    "singleEpisodeSeries": 22,
+    "gappedSeries": 75,
     "reminderQueue": [
      {
       "name": "Betrothed to my Sisters Ex Anime Times",
@@ -148,20 +148,6 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-10",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "Parwarish",
-      "providerName": "ARY Digital HD (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-16",
       "reasons": [
        "single-episode",
        "recently active (running?)",
@@ -332,19 +318,6 @@
      {
       "name": "Paatal Lok पाताल लोक",
       "providerName": "Prime Video India (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-16",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)"
-      ]
-     },
-     {
-      "name": "Sirf Tum - Eng Sub - Anmol Baloch - Hamza Sohail - Mohsin Abbas Haider - 19th July 2023",
-      "providerName": "HAR PAL GEO (Official)",
       "episodes": 1,
       "maxEpisode": 1,
       "missingCount": 0,
@@ -529,11 +502,65 @@
        "recently active (running?)",
        "new series"
       ]
+     },
+     {
+      "name": "Mohabbat",
+      "providerName": "HAR PAL GEO (Official)",
+      "episodes": 27,
+      "maxEpisode": 204,
+      "missingCount": 177,
+      "missingSample": [
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       35,
+       36,
+       37
+      ],
+      "lastAdded": "2026-12-15",
+      "reasons": [
+       "177 missing episode(s)",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Woh Pagal Si",
+      "providerName": "ARY Zindagi (Official)",
+      "episodes": 38,
+      "maxEpisode": 206,
+      "missingCount": 168,
+      "missingSample": [
+       34,
+       37,
+       38,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48
+      ],
+      "lastAdded": "2026-12-14",
+      "reasons": [
+       "168 missing episode(s)",
+       "recently active (running?)",
+       "new series"
+      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 22422,
+   "totalEpisodes": 22507,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -544,33 +571,39 @@
    ],
    "freshness": {
     "rule": "কোড/ডেটা পুরনো হলেই দ্রুত আপডেট; সবকিছু সবসময় নতুন রাখতে হবে (guide rules 11-13)",
-    "bugs": [],
+    "bugs": [
+     "stale: manifest version v350 != sw v351"
+    ],
     "proposals": [],
-    "autoFixable": [],
+    "autoFixable": [
+     "manifest.webmanifest version"
+    ],
     "swPrefix": "movieghar",
-    "swVersion": "v350",
+    "swVersion": "v351",
     "statusAgeHours": 0.0,
-    "statusTitles": 4494,
-    "appVersion": "v350",
+    "statusTitles": 4498,
+    "appVersion": "v351",
     "manifestVersion": "v350",
     "sitemapLastmod": "2026-12-16",
-    "backupAgeHours": 0.0,
+    "backupAgeHours": 1.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-16",
     "daysSinceNewest": 0,
-    "fresh": true
+    "fresh": false
    },
    "oembedSampleDead": []
   },
   "bugs": [
-   "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club"
+   "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
+   "stale: manifest version v350 != sw v351"
   ],
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "poster-upgrade mode repairs posters hourly",
-   "28 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 24 single-episode + 74 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "26 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 22 single-episode + 75 gapped series on the hourly watch queue (see counts.episodeWatch)",
+   "az-maintain auto-refreshes stale derived files this run: manifest.webmanifest version"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
@@ -582,18 +615,19 @@
    ],
    "fixedCount": 2,
    "remainingBugs": [
-    "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club"
+    "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
+    "stale: manifest version v350 != sw v351"
    ],
    "converged": false
   }
  },
  "byKind": {
-  "movie": 2003,
-  "natok": 2031,
+  "movie": 2004,
+  "natok": 2034,
   "series": 460
  },
  "complaints": {
-  "checkedAt": "2026-12-16T14:23:50.458328+00:00",
+  "checkedAt": "2026-12-16T15:22:24.624187+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -669,22 +703,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 0.0,
+   "ageHours": 1.0,
    "entries": 4494,
    "present": true
   },
   "checkedDate": "2026-12-16",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4494,
+  "feedEntries": 4498,
   "hosts": [
    {
-    "feedEntries": 4488,
+    "feedEntries": 4494,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4488,
+    "feedEntries": 4494,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -707,7 +741,7 @@
   "site": "Movieghar",
   "status": "ok",
   "swPrefix": "movieghar",
-  "swVersion": 350,
+  "swVersion": 351,
   "verdict": "ok"
  },
  "lastRestore": {
@@ -773,7 +807,7 @@
   }
  ],
  "mergeProposalsDate": "2026-12-16",
- "moviesTotal": 2003,
+ "moviesTotal": 2004,
  "moviesWithCast": 1404,
  "moviesWithGenre": 1923,
  "newestTitles": [
@@ -829,6 +863,11 @@
   },
   {
    "addedDate": "2026-12-16",
+   "kind": "natok",
+   "name": "অবশেষে তুমি এলে"
+  },
+  {
+   "addedDate": "2026-12-16",
    "kind": "series",
    "name": "Yeh Kaali Kaali Ankhein"
   },
@@ -871,11 +910,6 @@
    "addedDate": "2026-12-16",
    "kind": "movie",
    "name": "Titoo: Sangora Ka Dhindora"
-  },
-  {
-   "addedDate": "2026-12-16",
-   "kind": "natok",
-   "name": "Tithidor"
   }
  ],
  "selfDiagnosis": {
@@ -888,6 +922,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4494,
+ "totalTitles": 4498,
  "windowDays": 7
 }
