@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v344'; /* RECHECK_103_V344 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v345'; /* RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -2333,7 +2333,8 @@ const LIVE_CHANNELS = [
   // 12:55Z — liveChannel embed auto-follows when it starts, so CBS
   // is KEPT (tile loops the uploads playlist meanwhile). Re-check
   // after 2026-12-07 12:55Z.
-  { name: 'CBC News', nameBn: 'সিবিসি নিউজ', cat: 'intl', youtubeId: '5vfaDsMhCF4', liveChannel: 'UCuFFtHWoLl5fauMMD5Ww2jA' },
+  // v344 CBC_DEAD_ID_V344: stored ID 5vfaDsMhCF4 dead (live recording not available, 2026-12-16 12:15 sweep), channel not live then — dead fixed ID REMOVED; liveChannel embed follows next live.
+  { name: 'CBC News', nameBn: 'সিবিসি নিউজ', cat: 'intl', liveChannel: 'UCuFFtHWoLl5fauMMD5Ww2jA' },
   { name: 'Fox Weather', nameBn: 'ফক্স ওয়েদার', cat: 'intl', youtubeId: 'wt6SIE7BXS8', liveChannel: 'UC1FbPiXx59_ltnFVx7IxWow' },
   // v176: ID refreshed 2026-12-08 18:15 sweep — old 70YWHdZlO7I ended
   // 2026-12-08T11:56:49Z; new ep_R2F9KSvg verified: oEmbed author
