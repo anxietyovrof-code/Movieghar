@@ -1,18 +1,18 @@
 {
  "addedLast7Days": {
-  "movie": 498,
-  "natok": 690,
+  "movie": 499,
+  "natok": 692,
   "series": 200
  },
- "addedLast7DaysTotal": 1388,
+ "addedLast7DaysTotal": 1391,
  "bugScan": {
-  "checkedAt": "2026-12-16T20:25:11.949768+00:00",
-  "entries": 4544,
+  "checkedAt": "2026-12-16T21:21:49.049463+00:00",
+  "entries": 4547,
   "counts": {
    "missing poster": 2,
    "missing year": 77,
-   "missing genre": 84,
-   "missing cast": 624,
+   "missing genre": 85,
+   "missing cast": 614,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
@@ -22,7 +22,7 @@
    "swVersion": "v351",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 32,
+   "singleEpisodeSeries": 30,
    "singleEpisodeSample": [
     "Takar Kache Bikri (টাকার কাছে বিক্রি)",
     "Nokkhotrer Jalana (নক্ষত্রের জানালা)",
@@ -38,9 +38,9 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 466,
-    "episodes": 22805,
-    "singleEpisodeSeries": 27,
-    "gappedSeries": 75,
+    "episodes": 22894,
+    "singleEpisodeSeries": 25,
+    "gappedSeries": 74,
     "reminderQueue": [
      {
       "name": "Betrothed to my Sisters Ex Anime Times",
@@ -197,20 +197,6 @@
       ]
      },
      {
-      "name": "Sher",
-      "providerName": "ARY Digital HD (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-17",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
       "name": "Takar Kache Bikri (টাকার কাছে বিক্রি)",
       "providerName": "Eagle Web Series (Official)",
       "episodes": 1,
@@ -218,20 +204,6 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-13",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "Tapish Eng Sub Muneeb Butt - Laiba Khan - Saad Qureshi",
-      "providerName": "HAR PAL GEO (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-17",
       "reasons": [
        "single-episode",
        "recently active (running?)",
@@ -490,11 +462,65 @@
        "recently active (running?)",
        "new series"
       ]
+     },
+     {
+      "name": "Grift",
+      "providerName": "Geo Kahani (Official)",
+      "episodes": 78,
+      "maxEpisode": 242,
+      "missingCount": 164,
+      "missingSample": [
+       75,
+       76,
+       77,
+       78,
+       79,
+       80,
+       81,
+       82,
+       83,
+       84,
+       85,
+       86
+      ],
+      "lastAdded": "2026-12-16",
+      "reasons": [
+       "164 missing episode(s)",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Lagan Lagi (লগন লাগি)",
+      "providerName": "ARY Digital (Official)",
+      "episodes": 41,
+      "maxEpisode": 85,
+      "missingCount": 44,
+      "missingSample": [
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50,
+       51,
+       52
+      ],
+      "lastAdded": "2026-12-17",
+      "reasons": [
+       "44 missing episode(s)",
+       "recently active (running?)",
+       "new series"
+      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 22805,
+   "totalEpisodes": 22894,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -515,11 +541,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v351",
     "statusAgeHours": 0.0,
-    "statusTitles": 4544,
+    "statusTitles": 4547,
     "appVersion": "v351",
     "manifestVersion": "v350",
     "sitemapLastmod": "2026-12-17",
-    "backupAgeHours": 2.0,
+    "backupAgeHours": 3.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-17",
     "daysSinceNewest": 0,
@@ -535,8 +561,8 @@
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "poster-upgrade mode repairs posters hourly",
-   "32 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 27 single-episode + 75 gapped series on the hourly watch queue (see counts.episodeWatch)",
+   "30 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 25 single-episode + 74 gapped series on the hourly watch queue (see counts.episodeWatch)",
    "az-maintain auto-refreshes stale derived files this run: manifest.webmanifest version"
   ],
   "note": "code/player never auto-edited; proposals need review",
@@ -556,12 +582,12 @@
   }
  },
  "byKind": {
-  "movie": 2032,
-  "natok": 2046,
+  "movie": 2033,
+  "natok": 2048,
   "series": 466
  },
  "complaints": {
-  "checkedAt": "2026-12-16T20:24:59.210791+00:00",
+  "checkedAt": "2026-12-16T21:21:36.000696+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -637,22 +663,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 2.0,
+   "ageHours": 3.0,
    "entries": 4539,
    "present": true
   },
   "checkedDate": "2026-12-17",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4544,
+  "feedEntries": 4547,
   "hosts": [
    {
-    "feedEntries": 4540,
+    "feedEntries": 4544,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4540,
+    "feedEntries": 4544,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -741,8 +767,8 @@
   }
  ],
  "mergeProposalsDate": "2026-12-17",
- "moviesTotal": 2032,
- "moviesWithCast": 1408,
+ "moviesTotal": 2033,
+ "moviesWithCast": 1419,
  "moviesWithGenre": 1949,
  "newestTitles": [
   {
@@ -777,8 +803,18 @@
   },
   {
    "addedDate": "2026-12-17",
+   "kind": "natok",
+   "name": "Prothom Bhalobasa"
+  },
+  {
+   "addedDate": "2026-12-17",
    "kind": "series",
    "name": "Munawwara Ka Khadim - Eng Sub Sehar Khan Hamza Sohail"
+  },
+  {
+   "addedDate": "2026-12-17",
+   "kind": "natok",
+   "name": "CHINNO"
   },
   {
    "addedDate": "2026-12-17",
@@ -789,6 +825,11 @@
    "addedDate": "2026-12-17",
    "kind": "natok",
    "name": "Akasher Megh"
+  },
+  {
+   "addedDate": "2026-12-17",
+   "kind": "movie",
+   "name": "A Thursday Suspense Thriller Bollywood Hindi Movie"
   },
   {
    "addedDate": "2026-12-16",
@@ -829,21 +870,6 @@
    "addedDate": "2026-12-16",
    "kind": "natok",
    "name": "গোলমাল ভিলা"
-  },
-  {
-   "addedDate": "2026-12-16",
-   "kind": "natok",
-   "name": "গুনবতী"
-  },
-  {
-   "addedDate": "2026-12-16",
-   "kind": "natok",
-   "name": "কোটিপতি ব্যাবসায়ী"
-  },
-  {
-   "addedDate": "2026-12-16",
-   "kind": "natok",
-   "name": "অব্যক্তো"
   }
  ],
  "selfDiagnosis": {
@@ -856,6 +882,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4544,
+ "totalTitles": 4547,
  "windowDays": 7
 }
