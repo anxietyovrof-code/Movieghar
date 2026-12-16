@@ -1,13 +1,13 @@
 {
  "addedLast7Days": {
   "movie": 499,
-  "natok": 692,
+  "natok": 693,
   "series": 200
  },
- "addedLast7DaysTotal": 1391,
+ "addedLast7DaysTotal": 1392,
  "bugScan": {
-  "checkedAt": "2026-12-16T21:21:49.049463+00:00",
-  "entries": 4547,
+  "checkedAt": "2026-12-16T22:22:43.655701+00:00",
+  "entries": 4548,
   "counts": {
    "missing poster": 2,
    "missing year": 77,
@@ -541,11 +541,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v351",
     "statusAgeHours": 0.0,
-    "statusTitles": 4547,
+    "statusTitles": 4548,
     "appVersion": "v351",
     "manifestVersion": "v350",
     "sitemapLastmod": "2026-12-17",
-    "backupAgeHours": 3.0,
+    "backupAgeHours": 4.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-17",
     "daysSinceNewest": 0,
@@ -583,11 +583,11 @@
  },
  "byKind": {
   "movie": 2033,
-  "natok": 2048,
+  "natok": 2049,
   "series": 466
  },
  "complaints": {
-  "checkedAt": "2026-12-16T21:21:36.000696+00:00",
+  "checkedAt": "2026-12-16T22:22:30.812525+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -663,22 +663,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 3.0,
+   "ageHours": 4.0,
    "entries": 4539,
    "present": true
   },
   "checkedDate": "2026-12-17",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4547,
+  "feedEntries": 4548,
   "hosts": [
    {
-    "feedEntries": 4544,
+    "feedEntries": 4547,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4544,
+    "feedEntries": 4547,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -814,6 +814,11 @@
   {
    "addedDate": "2026-12-17",
    "kind": "natok",
+   "name": "Dadi Ki Shadi"
+  },
+  {
+   "addedDate": "2026-12-17",
+   "kind": "natok",
    "name": "CHINNO"
   },
   {
@@ -865,11 +870,6 @@
    "addedDate": "2026-12-16",
    "kind": "natok",
    "name": "জমজ প্রেমিক"
-  },
-  {
-   "addedDate": "2026-12-16",
-   "kind": "natok",
-   "name": "গোলমাল ভিলা"
   }
  ],
  "selfDiagnosis": {
@@ -882,6 +882,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4547,
+ "totalTitles": 4548,
  "windowDays": 7
 }
