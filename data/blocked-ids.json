@@ -699,6 +699,13 @@
    "providerName": "New York Times Opinion (Official)",
    "reason": "news/opinion provider junk in Natok tab (removed 2026-12-13; do not re-add)",
    "youtubeId": "yTo6eRnMxuc"
+  },
+  {
+   "date": "2026-12-16",
+   "name": "রতন হিজড়া (Bangla New Movie 2026)",
+   "providerName": "Channel i Movies (Official)",
+   "reason": "owner asked to remove 2026-12-16; do not re-add",
+   "youtubeId": "RvAHgP4v2ac"
   }
  ],
  "note": "Tombstones: these YouTube IDs were deliberately removed. Union/3-way merges, hunts, backup restore and self-repair must never bring them back. To restore one, delete its entry here first, then re-add it to data/feed.json.",
