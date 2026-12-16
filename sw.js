@@ -75,7 +75,9 @@ self.addEventListener('fetch', (e) => {
   // Only cache app assets and the two intentionally pre-cached repository
   // manifests. Other same-origin requests bypass Cache Storage to prevent
   // unbounded growth from dynamic/API responses.
-  const isStaticAsset = /\.(?:js|css|svg|png|webp|jpe?g|woff2?|ttf|ico|webmanifest)$/i.test(url.pathname);
+  const isStaticAsset = /\.(?:js|css|woff2?|ttf|webmanifest)$/i.test(url.pathname) ||
+    /\/(?:icon-(?:192|512|512-maskable)\.png|apple-touch-icon\.png)$/i.test(url.pathname) ||
+    /\/icons\/icon\.svg$/i.test(url.pathname);
   const isOfflineManifest = /\/data\/mega-repo\/(?:repo|plugins)\.json$/.test(url.pathname);
   if (!isFresh && !isStaticAsset && !isOfflineManifest) return;
 
