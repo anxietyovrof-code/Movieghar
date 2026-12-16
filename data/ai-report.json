@@ -6,10 +6,10 @@
  },
  "addedLast7DaysTotal": 1410,
  "bugScan": {
-  "checkedAt": "2026-12-16T02:20:14.104707+00:00",
+  "checkedAt": "2026-12-16T03:22:42.238106+00:00",
   "entries": 4406,
   "counts": {
-   "missing poster": 0,
+   "missing poster": 1,
    "missing year": 68,
    "missing genre": 79,
    "missing cast": 592,
@@ -566,7 +566,7 @@
     "appVersion": "v340",
     "manifestVersion": "v340",
     "sitemapLastmod": "2026-12-16",
-    "backupAgeHours": 9.6,
+    "backupAgeHours": 10.7,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-16",
     "daysSinceNewest": 0,
@@ -580,6 +580,7 @@
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
+   "poster-upgrade mode repairs posters hourly",
    "27 single-episode series need full episode completion from official YouTube",
    "episode-watch reminder: 23 single-episode + 76 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
@@ -604,7 +605,7 @@
   "series": 450
  },
  "complaints": {
-  "checkedAt": "2026-12-16T02:20:06.857284+00:00",
+  "checkedAt": "2026-12-16T03:22:32.281555+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -680,7 +681,7 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 9.6,
+   "ageHours": 10.7,
    "entries": 4376,
    "present": true
   },
@@ -689,13 +690,13 @@
   "feedEntries": 4406,
   "hosts": [
    {
-    "feedEntries": 4403,
+    "feedEntries": 4406,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4403,
+    "feedEntries": 4406,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
