@@ -1692,7 +1692,8 @@ const LIVE_CHANNELS = [
   // "Ekattor TV", isLive:true, play OK, started 2026-12-07T06:50:53Z,
   // max 720p, embedding allowed, title "LIVE: EKATTOR TV LIVE".
   // v217: ID refreshed 2026-12-10 22:05 sweep — old _6Xi56ZKYks ended; new we-X2YVtiSk verified live, 1080p, oEmbed 200.
-  { name: 'Ekattor TV', nameBn: 'একাত্তর টিভি', cat: 'bd', youtubeId: 'we-X2YVtiSk', liveChannel: 'UCtqvtAVmad5zywaziN6CbfA' },
+  // v343 LIVE_REFRESH_V343: ID refreshed 2026-12-16 09:30 sweep — we-X2YVtiSk recording unavailable; new bDQCnQgRdeQ verified live, oEmbed 200 author "Ekattor TV", channelId matches, playableInEmbed, 1080p.
+  { name: 'Ekattor TV', nameBn: 'একাত্তর টিভি', cat: 'bd', youtubeId: 'bDQCnQgRdeQ', liveChannel: 'UCtqvtAVmad5zywaziN6CbfA' },
   // v331 LIVE_FIX_V331: stored ID 69li7Ocvx5A dead (live recording not available, 2026-12-15 17:00 sweep); /live top HfEpBQxpn4A oEmbed 200 author Channel 24 but watch-page check errored twice, so no fixed ID pinned — liveChannel embed follows current live.
   { name: 'Channel 24', nameBn: 'চ্যানেল ২৪', cat: 'bd', liveChannel: 'UCHLqIOMPk20w-6cFgkA90jw' },
   { name: 'Independent TV', nameBn: 'ইনডিপেনডেন্ট টিভি', cat: 'bd', youtubeId: '-GpTbaAbX5w', liveChannel: 'UCATUkaOHwO9EP_W87zCiPbA' },
@@ -2319,7 +2320,8 @@ const LIVE_CHANNELS = [
   // v316: ID refreshed 2026-12-14 17:45 sweep — _JtO0FyJJE8 dead (recording not available); new PeqgSUcNwXo verified live, oEmbed author "NBC News", channelId matches, playableInEmbed, isLiveContent/isLive true, started 2026-12-14T11:41:39Z, "LIVE: NBC News NOW - Dec. 14".
   // v326: ID refreshed 2026-12-15 05:00 sweep — PeqgSUcNwXo ended (is_live False); new xZEcWK5nezA verified live, oEmbed author "NBC News", channelId matches, playableInEmbed, isLiveContent/isLive true, started 2026-12-14T22:59:26Z, "LIVE: NBC News NOW - Dec. 14".
   // v334 NBC_REFRESH_V334: ID refreshed 2026-12-15 18:15 sweep — xZEcWK5nezA ended (is_live False); new p2UYWjuci6g verified live (/live resolves, oEmbed 200 author "NBC News", watch-page isLiveContent/isLive true, playableInEmbed, channelId matches, 1080p, started 2026-12-15T11:33:35Z, "LIVE: NBC News NOW - Dec. 15").
-  { name: 'NBC News NOW', nameBn: 'এনবিসি নিউজ নাউ', cat: 'intl', youtubeId: 'p2UYWjuci6g', liveChannel: 'UCeY0bbntWzzVIaj2z3QigXg' },
+  // v343 LIVE_REFRESH_V343: ID refreshed 2026-12-16 09:30 sweep — p2UYWjuci6g ended (is_live False); new WIADwJfzc90 verified live, oEmbed 200 author "NBC News", channelId matches, playableInEmbed, 1080p.
+  { name: 'NBC News NOW', nameBn: 'এনবিসি নিউজ নাউ', cat: 'intl', youtubeId: 'WIADwJfzc90', liveChannel: 'UCeY0bbntWzzVIaj2z3QigXg' },
   // v53: CBC News + Fox Weather + CBS News 24/7 — verified 2026-12-05
   // 22:00 sweep (re-verified from 21:45 queue): CBC oEmbed "CBC News",
   // isLiveNow:true, 1080p, unbroken since 2025-04-10; Fox Weather
