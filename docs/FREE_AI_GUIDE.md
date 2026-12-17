@@ -1434,3 +1434,10 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
   `mg_storage_notice_v369` সেভ হয়ে আর দেখাবে না।
 - Service-worker update-এর পর একবার "সাইট আপডেট হয়েছে" notice।
 - Marker `MASTER_PLAN_STAGE7_V369` হারালে bug-scan-এ বাগ।
+
+## অধ্যায় BC — Master Plan Stage 8 (v370, 2026-12-17)
+<!-- MASTER_PLAN_STAGE8_V370 -->
+- TV remote / keyboard arrow-key spatial navigation: visible card ও
+  control-এর মধ্যে focus যাবে; typing field ও খোলা player-এর নিজের
+  arrow behaviour (seek) বদলানো যাবে না। Enter/Space-এ card খুলবে।
+- Marker `MASTER_PLAN_STAGE8_V370` হারালে bug-scan-এ বাগ।

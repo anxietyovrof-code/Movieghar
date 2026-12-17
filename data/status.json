@@ -1,16 +1,16 @@
 {
- "checkedAt": "2026-12-17T19:07:36.571036+06:00",
+ "checkedAt": "2026-12-17T19:13:43.848291+06:00",
  "liveChannels": 101,
  "recentFixes": [
+  "Master plan stage 8: TV remote / keyboard arrow navigation (v370)",
   "Master plan stage 7: storage notice (no tracking cookies, no login) + update notice (v369)",
-  "Master plan stage 6: my rating & review note on detail (v368)",
-  "Master plan stage 5: natural-language smart search (v367)"
+  "Master plan stage 6: my rating & review note on detail (v368)"
  ],
  "titles": {
-  "total": 4619,
-  "movies": 2076,
-  "series": 470,
-  "natoks": 2073
+  "total": 4624,
+  "movies": 2081,
+  "series": 469,
+  "natoks": 2074
  },
- "version": "v369"
+ "version": "v370"
 }

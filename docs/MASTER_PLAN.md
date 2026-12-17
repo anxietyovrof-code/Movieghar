@@ -66,6 +66,12 @@ MASTER_PLAN_STAGE7_V369.
   one-time "site updated" notice shows.
 - Free-AI guide ch. BB + bug-scan marker MASTER_PLAN_STAGE7_V369
 
+## Stage 8 done (v370, 2026-12-17)
+- TV-remote / keyboard spatial navigation (§17/§15): arrow keys move
+  focus between visible cards/controls; typing fields and the open
+  player keep their own arrow behaviour; Enter/Space opens the card.
+- Free-AI guide ch. BC + bug-scan marker MASTER_PLAN_STAGE8_V370
+
 ## Already existed before this plan (verified in audit)
 1 UI/UX: responsive, AMOLED dark, themes, skeleton, glass, touch effects,
   one-hand mobile. Light mode: theme exists in settings (verify on phone).
@@ -127,7 +133,8 @@ C. Radio (verified 24/7 only) + EPG if real data source found.
 D. DONE v364 maintenance + analytics export; DONE v365 Top Rated +
    report-broken-link + alt/aria; DONE v366 watchlist share + like/dislike;
    DONE v367 smart search; DONE v368 my rating/review note (local);
-   DONE v369 storage notice + update notice.
+   DONE v369 storage notice + update notice;
+   DONE v370 TV remote/keyboard arrow navigation.
    Radio/EPG still C.
 E. Code-splitting/minification only with full QA regression pass.
 F. Server-dependent: Google sign-in/public accounts, true sync, push

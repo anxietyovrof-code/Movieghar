@@ -850,3 +850,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 /* MASTER_PLAN_STAGE7_V369 */
 #mgStorageNotice{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));z-index:9997;background:#141414;color:#ffe9b8;border:1px solid rgba(212,175,55,.6);border-radius:14px;padding:.7rem .9rem;max-width:min(94vw,560px);display:flex;gap:.7rem;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.55);font-size:.9rem}
 #mgStorageNotice .sh-chip{flex:0 0 auto;background:#d4af37;color:#000;font-weight:700}
+
+
+/* MASTER_PLAN_STAGE8_V370: clear TV-remote focus on cards */
+.card[tabindex]:focus-visible{outline:3px solid #d4af37;outline-offset:3px;transform:translateY(-2px)}
+@media (min-width:1400px){.card[tabindex]:focus-visible{outline-width:4px}}
+@media (prefers-reduced-motion:reduce){.card[tabindex]:focus-visible{transform:none}}
