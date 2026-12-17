@@ -2276,6 +2276,10 @@ def load_blocked_ids(root):
     for e in entries or []:
         if isinstance(e, dict) and e.get("youtubeId"):
             out.add(str(e["youtubeId"]))
+        if isinstance(e, dict) and e.get("videoUrl"):
+            # REMOVE_CHARGE_SINGULARITY_V401: direct-file titles have no
+            # YouTube ID; tombstone by exact videoUrl too.
+            out.add(str(e["videoUrl"]))
         elif isinstance(e, str) and e:
             out.add(e)
     return out
@@ -2287,13 +2291,15 @@ def _strip_blocked(feed, blocked):
         return feed, 0
     out, removed = [], 0
     for e in feed:
-        if isinstance(e, dict) and e.get("youtubeId") in blocked:
+        if isinstance(e, dict) and (e.get("youtubeId") in blocked
+                                    or e.get("videoUrl") in blocked):
             removed += 1
             continue
         if isinstance(e, dict) and isinstance(e.get("episodes"), list):
             eps = [ep for ep in e["episodes"]
                    if not (isinstance(ep, dict)
-                           and ep.get("youtubeId") in blocked)]
+                           and (ep.get("youtubeId") in blocked
+                                or ep.get("videoUrl") in blocked))]
             if len(eps) != len(e["episodes"]):
                 removed += len(e["episodes"]) - len(eps)
                 e = dict(e, episodes=eps)
@@ -7987,6 +7993,7 @@ MASTER_PLAN_STAGE11_V373 = True  # stage11: My Stats local analytics (guide ch. 
 MASTER_PLAN_STAGE10_V372 = True  # owner 2026-12-17 master plan stage10: Live TV favorite channels star+chip (guide ch. BE)
 MASTER_PLAN_STAGE9_V371 = True  # owner 2026-12-17 master plan stage9: See All Home rows + downloadable-only filter (guide ch. BD)
 MASTER_PLAN_STAGE8_V370 = True  # owner 2026-12-17 master plan stage8: TV remote/keyboard arrow spatial navigation, player seek untouched (guide ch. BC)
+REMOVE_CHARGE_SINGULARITY_V401 = True  # owner 2026-12-17: Charge+Singularity did not play, removed; videoUrl tombstones in blocked-ids, never re-add (guide ch. CG)
 SMART_CHIPS_REMOVE_V400 = True  # owner screenshot: smart-search example chips row removed, never bring back; mgSmartParse typing stays (guide ch. CF)
 TOP_ACTORS_DEDUP_V399 = True  # owner: Top Actors Shakib Khan twice - merge Bengali/English person aliases in chips (guide ch. CE)
 TV_INTERFACE_V398 = True  # owner: TV tested first - modal arrow trap, remote Back/media keys, mg-tv clear focus, hover:none sofa size (guide ch. CD)
@@ -8032,7 +8039,7 @@ FRESH_CODE_MARKERS = {
                   "renderDiscovery", "detailSimilar", "mgBulkBox",
                   "mgFeedback", "mgRate", "BOOST_LEVELS",
                   "boostSafeSource", "isPakistaniDrama", "cc_load_policy",
-                  "ytEnableSubtitles", "ytSubAutoFrame", "mgSubCurrentId", "mg-sub-safe", "mgSubLinePct", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "CHATGPT_ANY_AI_V346", "mgAiParseImport", "mgAiNormalize", "MG_AI_IMPORT_PROMPT", "mgOwnerParseLink", "mgOwnerAutoFill", "ownerAdded", "DEAD_LINK_AUTO_RESTORE_V360", "mgDeadLinkSet", "MASTER_PLAN_STAGE1_V363", "MASTER_PLAN_STAGE2_V364", "MASTER_PLAN_STAGE3_V365", "MASTER_PLAN_STAGE4_V366", "MASTER_PLAN_STAGE5_V367", "MASTER_PLAN_STAGE6_V368", "MASTER_PLAN_STAGE7_V369", "MASTER_PLAN_STAGE8_V370", "MASTER_PLAN_STAGE9_V371", "MASTER_PLAN_STAGE10_V372", "MASTER_PLAN_STAGE11_V373", "MASTER_PLAN_STAGE12_V374", "MASTER_PLAN_STAGE13_V375", "MASTER_PLAN_STAGE14_V376", "MASTER_PLAN_STAGE15_V377", "MASTER_PLAN_STAGE16_V378", "MASTER_PLAN_STAGE17_V379", "MASTER_PLAN_STAGE18_V380", "MASTER_PLAN_STAGE19_V381", "MASTER_PLAN_STAGE20_V382", "MASTER_PLAN_STAGE21_V383", "MASTER_PLAN_STAGE22_V384", "MASTER_PLAN_STAGE23_V385", "MASTER_PLAN_STAGE24_V386", "MASTER_PLAN_STAGE25_V387", "MASTER_PLAN_STAGE26_V388", "MASTER_PLAN_STAGE27_V389", "MASTER_PLAN_STAGE28_V390", "MASTER_PLAN_STAGE29_V391", "MASTER_PLAN_STAGE30_V392", "STICKY_TABS_V393", "DUB_SEARCH_CHIPS_V394", "DESKTOP_CLEAR_SEARCH_V395", "INSTALL_ABOVE_CLEAN_V396", "mgDubBar", "comedySec", "horrorSec", "animationSec", "docuSec", "telefilmSec", "mgRow('telefilmSec'", "aRatedSec", "filterARated", "writerChipsSec", "mgRenderWriterChips", "directorChipsSec", "mgRenderDirectorChips", "actorChipsSec", "mgRenderActorChips", "studioChipsSec", "mgRenderStudioChips", "filterStudio", "ratingChipsSec", "mgRenderRatingChips", "kindChipsSec", "mgRenderKindChips", "yearChipsSec", "mgRenderYearChips", "countryChipsSec", "mgRenderCountryChips", "filterCountry", "languageChipsSec", "mgRenderLanguageChips", "industryChipsSec", "mgRenderIndustryChips", "genreChipsSec", "mgRenderGenreChips", "popularSec", "mgRenderPopular", "mgFavChannels", "cg_favChannels", "mgStorageNotice", "detailMyReview", "cg_myReviews", "mgSmartParse", "SMART_CHIPS_REMOVE_V400", "mgShareWlBtn", "topRatedSec", "Report broken link",  # v335 subtitle in black below video any-language Bengali sub auto
+                  "ytEnableSubtitles", "ytSubAutoFrame", "mgSubCurrentId", "mg-sub-safe", "mgSubLinePct", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "CHATGPT_ANY_AI_V346", "mgAiParseImport", "mgAiNormalize", "MG_AI_IMPORT_PROMPT", "mgOwnerParseLink", "mgOwnerAutoFill", "ownerAdded", "DEAD_LINK_AUTO_RESTORE_V360", "mgDeadLinkSet", "MASTER_PLAN_STAGE1_V363", "MASTER_PLAN_STAGE2_V364", "MASTER_PLAN_STAGE3_V365", "MASTER_PLAN_STAGE4_V366", "MASTER_PLAN_STAGE5_V367", "MASTER_PLAN_STAGE6_V368", "MASTER_PLAN_STAGE7_V369", "MASTER_PLAN_STAGE8_V370", "MASTER_PLAN_STAGE9_V371", "MASTER_PLAN_STAGE10_V372", "MASTER_PLAN_STAGE11_V373", "MASTER_PLAN_STAGE12_V374", "MASTER_PLAN_STAGE13_V375", "MASTER_PLAN_STAGE14_V376", "MASTER_PLAN_STAGE15_V377", "MASTER_PLAN_STAGE16_V378", "MASTER_PLAN_STAGE17_V379", "MASTER_PLAN_STAGE18_V380", "MASTER_PLAN_STAGE19_V381", "MASTER_PLAN_STAGE20_V382", "MASTER_PLAN_STAGE21_V383", "MASTER_PLAN_STAGE22_V384", "MASTER_PLAN_STAGE23_V385", "MASTER_PLAN_STAGE24_V386", "MASTER_PLAN_STAGE25_V387", "MASTER_PLAN_STAGE26_V388", "MASTER_PLAN_STAGE27_V389", "MASTER_PLAN_STAGE28_V390", "MASTER_PLAN_STAGE29_V391", "MASTER_PLAN_STAGE30_V392", "STICKY_TABS_V393", "DUB_SEARCH_CHIPS_V394", "DESKTOP_CLEAR_SEARCH_V395", "INSTALL_ABOVE_CLEAN_V396", "mgDubBar", "comedySec", "horrorSec", "animationSec", "docuSec", "telefilmSec", "mgRow('telefilmSec'", "aRatedSec", "filterARated", "writerChipsSec", "mgRenderWriterChips", "directorChipsSec", "mgRenderDirectorChips", "actorChipsSec", "mgRenderActorChips", "studioChipsSec", "mgRenderStudioChips", "filterStudio", "ratingChipsSec", "mgRenderRatingChips", "kindChipsSec", "mgRenderKindChips", "yearChipsSec", "mgRenderYearChips", "countryChipsSec", "mgRenderCountryChips", "filterCountry", "languageChipsSec", "mgRenderLanguageChips", "industryChipsSec", "mgRenderIndustryChips", "genreChipsSec", "mgRenderGenreChips", "popularSec", "mgRenderPopular", "mgFavChannels", "cg_favChannels", "mgStorageNotice", "detailMyReview", "cg_myReviews", "mgSmartParse", "REMOVE_CHARGE_SINGULARITY_V401", "SMART_CHIPS_REMOVE_V400", "mgShareWlBtn", "topRatedSec", "Report broken link",  # v335 subtitle in black below video any-language Bengali sub auto
                   "translationLanguage", "loadModule", "upload.wikimedia.org",  # v288 legal free sources
                   "imdb-rating-badge", "IMDb \u2605",
                   "ytFastStartQuality", "interleaveHome", "renderTrending",

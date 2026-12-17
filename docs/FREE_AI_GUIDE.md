@@ -1636,3 +1636,9 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - মালিকের নির্দেশ (স্ক্রিনশট দিয়ে): সার্চের নিচে ✨ উদাহরণ চিপের সারি ("2024 hindi dubbed action movie", "বাংলা ডাবড সিরিজ" ইত্যাদি) আর দেখাবে না। `mgSmartBar` পুরোপুরি সরানো।
 - স্মার্ট সার্চ নিজে থাকবে: লিখে "2024 hindi dubbed action movie" জাতীয় বাক্য দিলে `mgSmartParse` আগের মতোই কাজ করবে। Dub chips (`mgDubBar`, শুধু সার্চ focus-এ) ও search suggestions থাকবে।
 - এই চিপের সারি কোনোভাবেই ফেরত আনা যাবে না। Marker `SMART_CHIPS_REMOVE_V400` হারালে bug-scan-এ বাগ।
+
+<!-- REMOVE_CHARGE_SINGULARITY_V401 -->
+## অধ্যায় CG — Charge + Singularity সরানো (v401)
+- মালিকের নির্দেশ (2026-12-17): Charge (2022) ও Singularity (2026) Blender/Wikimedia মুভি দুটো তার ফোনে প্লে হয় না — সরিয়ে দিতে হবে, আর কখনো ফেরত আনা যাবে না।
+- দুটোরই YouTube ID নেই, তাই `data/blocked-ids.json`-এ exact `videoUrl` tombstone; `load_blocked_ids`/`_strip_blocked` এখন youtubeId-এর পাশাপাশি videoUrl tombstone-ও মানে (load/write/merge/backup/restore সব পথে)।
+- Marker `REMOVE_CHARGE_SINGULARITY_V401` হারালে bug-scan-এ বাগ।
