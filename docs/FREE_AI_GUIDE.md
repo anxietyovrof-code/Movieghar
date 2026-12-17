@@ -1623,3 +1623,10 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - Remote Back (Escape/GoBack/BrowserBack/Tizen 10009/webOS 461) উপরের modal বন্ধ করবে, সাইট থেকে বের করে দেবে না। Player-এ media keys (play/pause/ff/rewind) চলবে; player look freeze অপরিবর্তিত।
 - আসল TV (`hover:none`, >=1024px) sofa-size: বড় font/card/tab/search; desktop mouse layout বদলাবে না। Samsung TV-তে আলাদা Tizen app ছাড়া TV browser-এই চলবে — ভুয়া দাবি করা যাবে না।
 - Marker `TV_INTERFACE_V398` হারালে bug-scan-এ বাগ।
+
+<!-- TOP_ACTORS_DEDUP_V399 -->
+## অধ্যায় CE — Top Actors duplicate merge (v399)
+- মালিকের প্রশ্ন: Top Actors-এ শাকিব খান দুইবার কেন। কারণ: feed cast-এ একই মানুষ বাংলা (শাকিব খান) ও English (Shakib Khan) দুই বানানে ছিল, raw count দুই chip বানাতো।
+- `mgCanonPerson`/`mgPersonCounts`: known Bengali<->English alias, case, punctuation, "(অভিনেত্রী)" suffix মিলিয়ে এক মানুষ এক chip, প্রতি title-এ একবারই count। Actors/Directors/Writers তিন chip-এই।
+- Chip tap canonical নাম search করে; cross-script search (v257) দুই বানানই খুঁজে পায়, তাই merged count-ই ফলাফল।
+- নতুন alias পেলে MG_PERSON_ALIAS-এ যোগ করতে হবে, অনুমানে নয়। Marker `TOP_ACTORS_DEDUP_V399` হারালে bug-scan-এ বাগ।

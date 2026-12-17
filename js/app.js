@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v398'; /* TV_INTERFACE_V398 SEARCH_SUGGEST_V397 DESKTOP_CLEAR_SEARCH_V395 DUB_SEARCH_CHIPS_V394 STICKY_TABS_V393 MASTER_PLAN_STAGE30_V392 MASTER_PLAN_STAGE29_V391 MASTER_PLAN_STAGE28_V390 MASTER_PLAN_STAGE27_V389 MASTER_PLAN_STAGE26_V388 MASTER_PLAN_STAGE25_V387 MASTER_PLAN_STAGE24_V386 MASTER_PLAN_STAGE23_V385 MASTER_PLAN_STAGE22_V384 MASTER_PLAN_STAGE21_V383 MASTER_PLAN_STAGE20_V382 MASTER_PLAN_STAGE19_V381 MASTER_PLAN_STAGE18_V380 MASTER_PLAN_STAGE17_V379 MASTER_PLAN_STAGE16_V378 MASTER_PLAN_STAGE15_V377 MASTER_PLAN_STAGE14_V376 MASTER_PLAN_STAGE13_V375 MASTER_PLAN_STAGE12_V374 MASTER_PLAN_STAGE11_V373 MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v399'; /* TOP_ACTORS_DEDUP_V399 TV_INTERFACE_V398 SEARCH_SUGGEST_V397 DESKTOP_CLEAR_SEARCH_V395 DUB_SEARCH_CHIPS_V394 STICKY_TABS_V393 MASTER_PLAN_STAGE30_V392 MASTER_PLAN_STAGE29_V391 MASTER_PLAN_STAGE28_V390 MASTER_PLAN_STAGE27_V389 MASTER_PLAN_STAGE26_V388 MASTER_PLAN_STAGE25_V387 MASTER_PLAN_STAGE24_V386 MASTER_PLAN_STAGE23_V385 MASTER_PLAN_STAGE22_V384 MASTER_PLAN_STAGE21_V383 MASTER_PLAN_STAGE20_V382 MASTER_PLAN_STAGE19_V381 MASTER_PLAN_STAGE18_V380 MASTER_PLAN_STAGE17_V379 MASTER_PLAN_STAGE16_V378 MASTER_PLAN_STAGE15_V377 MASTER_PLAN_STAGE14_V376 MASTER_PLAN_STAGE13_V375 MASTER_PLAN_STAGE12_V374 MASTER_PLAN_STAGE11_V373 MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -1347,7 +1347,30 @@ function syncSectionVisibility() {
   show('#ratingChipsSec', !filtering && S.tab === 'home'); /* MASTER_PLAN_STAGE19_V381 */
   show('#kindChipsSec', !filtering && S.tab === 'home'); /* MASTER_PLAN_STAGE20_V382 */
   show('#studioChipsSec', !filtering && S.tab === 'home'); /* MASTER_PLAN_STAGE21_V383 */
-  show('#actorChipsSec', !filtering && S.tab === 'home'); /* MASTER_PLAN_STAGE22_V384 */
+  show('#actorChipsSec', !filtering && S.tab === 'home'); /* TOP_ACTORS_DEDUP_V399 (owner 2026-12-17: "টপ এক্টর এর ঐখানে শাকিব খান
+   দুইবার কেন"): same person appears in feed cast in Bengali AND English
+   (শাকিব খান 17 + Shakib Khan 19), so raw counting showed him twice.
+   Canonicalise person names (known Bengali<->English aliases, case,
+   punctuation, "(অভিনেত্রী)"-style suffixes) and count each person once
+   per title, for Top Actors/Directors/Writers chips. Chip tap searches
+   the canonical name; cross-script search (v257) still finds both
+   spellings, so merged count = titles the tap returns. */
+const MG_PERSON_ALIAS={'শাকিব খান':'Shakib Khan','রবি তেজা':'Ravi Teja','কার্তি':'Karthi','অল্লু অর্জুন':'Allu Arjun','বিজয় দেবরকোন্ডা':'Vijay Deverakonda','পবন কল্যাণ':'Pawan Kalyan','জয়ম রবি':'Jayam Ravi','অরবিন্দ স্বামী':'Arvind Swami',"ইলিয়ানা ডি'ক্রুজ":"Ileana D'Cruz",'নন্দমুরি বলকৃষ্ণ':'Nandamuri Balakrishna','প্রসেনজিৎ চট্টোপাধ্যায়':'Prosenjit Chatterjee','অনুপম খের':'Anupam Kher','জয়া আহসান':'Jaya Ahsan','নয়নতারা':'Nayanthara','ধনুষ':'Dhanush','শ্রুতি হাসান':'Shruti Haasan','মনোজ বাজপেয়ী':'Manoj Bajpayee','রাম পথিনেনি':'Ram Pothineni','সিয়াম আহমেদ':'Siam Ahmed','চঞ্চল চৌধুরী':'Chanchal Chowdhury','মিশা সওদাগর':'Misha Sawdagor','অনন্ত জলিল':'Ananta Jalil','সাইমন সাদিক':'Symon Sadik','আদর আজাদ':'Ador Azad','ফজলুর রহমান বাবু':'Fazlur Rahman Babu','তারিক আনাম খান':'Tariq Anam Khan'};
+function mgCanonPerson(name){
+  let g=String(name||'').trim().replace(/\s*\([^)]*\)\s*$/,'').replace(/\s+/g,' ');
+  if(MG_PERSON_ALIAS[g])return MG_PERSON_ALIAS[g];
+  return g.replace(/\b\w/g,c=>c.toUpperCase());
+}
+function mgPersonCounts(libAll,field){
+  const counts=new Map();
+  for(const it of libAll){
+    const raw=Array.isArray(it[field])?it[field]:String(it[field]||'').split(/[,;]/);
+    const seen=new Set();
+    for(const part of raw){ const g=mgCanonPerson(part); if(g.length>1&&!seen.has(g)){seen.add(g);counts.set(g,(counts.get(g)||0)+1);} }
+  }
+  return counts;
+}
+/* MASTER_PLAN_STAGE22_V384 */
   show('#directorChipsSec', !filtering && S.tab === 'home'); /* MASTER_PLAN_STAGE23_V385 */
   show('#writerChipsSec', !filtering && S.tab === 'home'); /* MASTER_PLAN_STAGE24_V386 */
   /* LIVE_TV_ONLY_V324 (owner 2026-12-14): Live TV tab = ONLY Live TV
@@ -4224,11 +4247,7 @@ function mgRenderStudioChips(libAll){
 function mgRenderActorChips(libAll){
   const sec=document.getElementById('actorChipsSec'),box=document.getElementById('actorChips');
   if(!sec||!box)return;
-  const counts=new Map();
-  for(const it of libAll){
-    const raw=Array.isArray(it.cast)?it.cast:String(it.cast||'').split(/[,;]/);
-    for(const part of raw){ const g=String(part||'').trim(); if(g.length>1)counts.set(g,(counts.get(g)||0)+1); }
-  }
+  const counts=mgPersonCounts(libAll,'cast'); /* TOP_ACTORS_DEDUP_V399 */
   const top=[...counts.entries()].filter(e=>e[1]>=3).sort((a,b)=>b[1]-a[1]).slice(0,12);
   if(top.length<3){sec.hidden=true;return;}
   box.textContent='';
@@ -4253,11 +4272,7 @@ function mgRenderActorChips(libAll){
 function mgRenderDirectorChips(libAll){
   const sec=document.getElementById('directorChipsSec'),box=document.getElementById('directorChips');
   if(!sec||!box)return;
-  const counts=new Map();
-  for(const it of libAll){
-    const raw=Array.isArray(it.director)?it.director:String(it.director||'').split(/[,;]/);
-    for(const part of raw){ const g=String(part||'').trim(); if(g.length>1)counts.set(g,(counts.get(g)||0)+1); }
-  }
+  const counts=mgPersonCounts(libAll,'director'); /* TOP_ACTORS_DEDUP_V399 */
   const top=[...counts.entries()].filter(e=>e[1]>=3).sort((a,b)=>b[1]-a[1]).slice(0,12);
   if(top.length<3){sec.hidden=true;return;}
   box.textContent='';
@@ -4282,11 +4297,7 @@ function mgRenderDirectorChips(libAll){
 function mgRenderWriterChips(libAll){
   const sec=document.getElementById('writerChipsSec'),box=document.getElementById('writerChips');
   if(!sec||!box)return;
-  const counts=new Map();
-  for(const it of libAll){
-    const raw=Array.isArray(it.writer)?it.writer:String(it.writer||'').split(/[,;]/);
-    for(const part of raw){ const g=String(part||'').trim(); if(g.length>1)counts.set(g,(counts.get(g)||0)+1); }
-  }
+  const counts=mgPersonCounts(libAll,'writer'); /* TOP_ACTORS_DEDUP_V399 */
   const top=[...counts.entries()].filter(e=>e[1]>=3).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,12);
   if(top.length<3){sec.hidden=true;return;}
   box.textContent='';
