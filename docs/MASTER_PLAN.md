@@ -79,6 +79,12 @@ MASTER_PLAN_STAGE7_V369.
   in the grid, no fake rows.
 - Free-AI guide ch. BD + bug-scan marker MASTER_PLAN_STAGE9_V371
 
+## Stage 10 done (v372, 2026-12-17)
+- Favorite Live TV channels (§8): star on channel card, saved on
+  device (cg_favChannels), favorites first + ⭐ chip; no login.
+- APP_VERSION aligned v370->v372 (sw was v371).
+- Free-AI guide ch. BE + bug-scan marker MASTER_PLAN_STAGE10_V372
+
 ## Already existed before this plan (verified in audit)
 1 UI/UX: responsive, AMOLED dark, themes, skeleton, glass, touch effects,
   one-hand mobile. Light mode: theme exists in settings (verify on phone).
@@ -142,7 +148,8 @@ D. DONE v364 maintenance + analytics export; DONE v365 Top Rated +
    DONE v367 smart search; DONE v368 my rating/review note (local);
    DONE v369 storage notice + update notice;
    DONE v370 TV remote/keyboard arrow navigation;
-   DONE v371 See All rows + downloadable filter.
+   DONE v371 See All rows + downloadable filter;
+   DONE v372 favorite Live TV channels.
    Radio/EPG still C.
 E. Code-splitting/minification only with full QA regression pass.
 F. Server-dependent: Google sign-in/public accounts, true sync, push

@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v370'; /* MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v372'; /* MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -2983,7 +2983,7 @@ function customChannels() {
 }
 /* Channel switching (v21): the Live TV list in tab order (current category
    filter applied), so prev/next and the picker match what the user sees. */
-function liveListNow() { return [...LIVE_CHANNELS, ...customChannels()].filter(ch => S.liveCat === 'all' || ch.cat === S.liveCat); }
+function liveListNow() { return [...LIVE_CHANNELS, ...customChannels()].filter(ch => S.liveCat === 'all' || (S.liveCat === 'fav' ? mgIsFavChannel(ch) : ch.cat === S.liveCat)).sort((a,b)=>(mgIsFavChannel(b)?1:0)-(mgIsFavChannel(a)?1:0)); } /* MASTER_PLAN_STAGE10_V372 */
 function liveItemFor(ch) {
   if (ch.hlsUrl) return { id: 'live-hls-' + ch.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), name: ch.name + ' — ' + t('live'), videoUrl: ch.hlsUrl };
   // Channel-based live embed (v23/v32): every YouTube channel now carries
@@ -3130,6 +3130,12 @@ function liveAgainMap() { try { return LS.get(LIVE_AGAIN_KEY, {}) || {}; } catch
 function isMarkedLiveAgain(ch) { const id = ch && (ch.liveChannel || ch.youtubeId); if (!id) return false; return !!liveAgainMap()[id]; }
 function markLiveAgain(id) { if (!id) return; try { const m = notLiveMap(); if (m[id]) { delete m[id]; LS.set(NOT_LIVE_KEY, m); } const a = liveAgainMap(); a[id] = Date.now(); LS.set(LIVE_AGAIN_KEY, a); } catch (e) {} }
 function isShownNotLive(ch) { return (ch.noLive || isMarkedNotLive(ch)) && !isMarkedLiveAgain(ch); }
+/* MASTER_PLAN_STAGE10_V372 (master plan §8 favorite channels):
+   star on a Live TV card saves it on this device (cg_favChannels);
+   favorites sort first and get their own ⭐ chip. No server, no login. */
+function mgFavChannels(){ try{ const v=JSON.parse(localStorage.getItem('cg_favChannels')||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
+function mgIsFavChannel(ch){ return mgFavChannels().includes(ch.name); }
+function mgToggleFavChannel(ch){ const a=mgFavChannels(); const i=a.indexOf(ch.name); if(i>=0)a.splice(i,1); else a.push(ch.name); try{localStorage.setItem('cg_favChannels',JSON.stringify(a));}catch(e){} renderLiveTv(); }
 function liveCardEl(ch) {
   const play = () => {
     const list = liveListNow();
@@ -3150,6 +3156,9 @@ function liveCardEl(ch) {
   } else {
     poster.append(h('span', { class: 'ph-title', text: ch.name }));
   }
+  const favBtn = h('button', { class: 'fav-star' + (mgIsFavChannel(ch) ? ' on' : ''), type: 'button', text: mgIsFavChannel(ch) ? '★' : '☆', 'aria-label': 'Favorite channel', 'aria-pressed': mgIsFavChannel(ch) ? 'true' : 'false' }); /* MASTER_PLAN_STAGE10_V372 */
+  favBtn.addEventListener('click', ev => { ev.stopPropagation(); mgToggleFavChannel(ch); });
+  poster.append(favBtn);
   poster.append(h('span', { class: 'live-badge', text: '● ' + (isShownNotLive(ch) ? t('notLiveBadge') : t('live')) }));
   card.append(poster);
   const body = h('div', { class: 'card-body' });
@@ -3186,8 +3195,10 @@ function renderLiveTv() {
   // old code eventually put all ~1,290 in the DOM); "আরও দেখাও" adds 50 more.
   const lq = norm(S.query || ''); /* LIVE_TV_ONLY_V324 */
   const chMatch = ch => !lq || norm(ch.name).includes(lq) || norm(ch.nameBn || '').includes(lq) || norm(ch.cat || '').includes(lq);
-  const builtIn = LIVE_CHANNELS.filter(ch => (S.liveCat === 'all' || ch.cat === S.liveCat) && chMatch(ch));
-  const own = customChannels().filter(ch => (S.liveCat === 'all' || ch.cat === S.liveCat) && chMatch(ch));
+  const catOk = ch => S.liveCat === 'all' || (S.liveCat === 'fav' ? mgIsFavChannel(ch) : ch.cat === S.liveCat); /* MASTER_PLAN_STAGE10_V372 */
+  const favFirst = (a,b) => (mgIsFavChannel(b)?1:0) - (mgIsFavChannel(a)?1:0); /* MASTER_PLAN_STAGE10_V372 */
+  const builtIn = LIVE_CHANNELS.filter(ch => catOk(ch) && chMatch(ch)).sort(favFirst);
+  const own = customChannels().filter(ch => catOk(ch) && chMatch(ch)).sort(favFirst);
   const list = [...builtIn, ...own.slice(0, S.liveCustomShown)];
   const gen = ++liveRenderGen;
   const FIRST = 12, CHUNK = 12;
@@ -3258,10 +3269,11 @@ function renderLiveCats() {
   // the 'ent' chip went empty when its last channels were deleted, and
   // an empty chip is a dead end. Owner-added custom channels count too.
   const allCh = [...LIVE_CHANNELS, ...customChannels()];
-  for (const c of ['all', 'sports', 'bd', 'pk', 'in', 'intl', 'rel', 'ent', 'music', 'kids']) {
-    if (c !== 'all' && !allCh.some(ch => ch.cat === c)) continue;
-    const key = c === 'all' ? 'catAll' : c === 'bd' ? 'catBd' : c === 'pk' ? 'catPk' : c === 'in' ? 'catIn' : c === 'intl' ? 'catIntl' : c === 'ent' ? 'catEnt' : c === 'music' ? 'catMusic' : c === 'kids' ? 'catKids' : c === 'sports' ? 'catSports' : 'catRel';
-    const b = h('button', { class: 'live-cat' + (S.liveCat === c ? ' active' : ''), type: 'button', text: t(key) });
+  for (const c of ['all', 'fav', 'sports', 'bd', 'pk', 'in', 'intl', 'rel', 'ent', 'music', 'kids']) { /* MASTER_PLAN_STAGE10_V372 */
+    if (c === 'fav' && !mgFavChannels().length) continue;
+    if (c !== 'all' && c !== 'fav' && !allCh.some(ch => ch.cat === c)) continue;
+    const key = c === 'fav' ? null : c === 'all' ? 'catAll' : c === 'bd' ? 'catBd' : c === 'pk' ? 'catPk' : c === 'in' ? 'catIn' : c === 'intl' ? 'catIntl' : c === 'ent' ? 'catEnt' : c === 'music' ? 'catMusic' : c === 'kids' ? 'catKids' : c === 'sports' ? 'catSports' : 'catRel';
+    const b = h('button', { class: 'live-cat' + (S.liveCat === c ? ' active' : ''), type: 'button', text: c === 'fav' ? '⭐ ' + (S.settings.lang === 'bn' ? 'প্রিয়' : 'Favorites') : t(key) }); /* MASTER_PLAN_STAGE10_V372 */
     b.addEventListener('click', () => { S.liveCat = c; S.liveCustomShown = 50; renderLiveTv(); });
     row.append(b);
   }

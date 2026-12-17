@@ -1448,3 +1448,9 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
   Downloadable=শুধু সত্যিকারের file-backed downloadable ফিল্টার,
   Top Rated=rating sort, Hidden Gems=year sort। ভুয়া তালিকা নয়।
 - Marker `MASTER_PLAN_STAGE9_V371` হারালে bug-scan-এ বাগ।
+
+## অধ্যায় BE — Master Plan Stage 10 (v372, 2026-12-17)
+<!-- MASTER_PLAN_STAGE10_V372 -->
+- Live TV প্রিয় চ্যানেল: কার্ডে ⭐ star, এই ডিভাইসে সেভ
+  (cg_favChannels), প্রিয়গুলো আগে + ⭐ chip। Login/server নয়।
+- Marker `MASTER_PLAN_STAGE10_V372` হারালে bug-scan-এ বাগ।
