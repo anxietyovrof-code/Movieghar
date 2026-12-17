@@ -1,16 +1,16 @@
 {
- "checkedAt": "2026-12-17T21:46:00+06:00",
+ "checkedAt": "2026-12-17T21:52:00+06:00",
  "liveChannels": 101,
  "recentFixes": [
+  "Downloadable Movies fixed v404: 13 unverified/non-playing IA uploads removed (tombstoned), only original CC-verified downloadable titles remain; Decay/Agent 327/Caminandes 3 lighter fast-start files, Wikimedia 720p-first playback with 1080p fallback",
   "Bug-fix scan: free-AI fresh-code markers aligned (no false bug flags), dead guideStatusBox code removed, versions aligned v403",
-  "Dub Collections restored below (Hindi/Bengali/Urdu Dubbed + Pakistani Drama); top dub chips stay removed, search dub chips remain (v402)",
-  "A-Z test: status version/counts corrected to match live v401 catalog"
+  "Dub Collections restored below (Hindi/Bengali/Urdu Dubbed + Pakistani Drama); top dub chips stay removed, search dub chips remain (v402)"
  ],
  "titles": {
-  "total": 4633,
-  "movies": 2084,
+  "total": 4620,
+  "movies": 2071,
   "series": 469,
   "natoks": 2080
  },
- "version": "v403"
+ "version": "v404"
 }

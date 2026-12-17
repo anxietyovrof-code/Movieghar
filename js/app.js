@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v403'; /* BUGFIX_SCAN_V403 INSTALL_ABOVE_CLEAN_V396 RESTORE_DUB_COLLECTIONS_V402 REMOVE_CHARGE_SINGULARITY_V401 SMART_CHIPS_REMOVE_V400 TOP_ACTORS_DEDUP_V399 TV_INTERFACE_V398 SEARCH_SUGGEST_V397 DESKTOP_CLEAR_SEARCH_V395 DUB_SEARCH_CHIPS_V394 STICKY_TABS_V393 MASTER_PLAN_STAGE30_V392 MASTER_PLAN_STAGE29_V391 MASTER_PLAN_STAGE28_V390 MASTER_PLAN_STAGE27_V389 MASTER_PLAN_STAGE26_V388 MASTER_PLAN_STAGE25_V387 MASTER_PLAN_STAGE24_V386 MASTER_PLAN_STAGE23_V385 MASTER_PLAN_STAGE22_V384 MASTER_PLAN_STAGE21_V383 MASTER_PLAN_STAGE20_V382 MASTER_PLAN_STAGE19_V381 MASTER_PLAN_STAGE18_V380 MASTER_PLAN_STAGE17_V379 MASTER_PLAN_STAGE16_V378 MASTER_PLAN_STAGE15_V377 MASTER_PLAN_STAGE14_V376 MASTER_PLAN_STAGE13_V375 MASTER_PLAN_STAGE12_V374 MASTER_PLAN_STAGE11_V373 MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v404'; /* DOWNLOADABLE_ORIGINAL_V404 BUGFIX_SCAN_V403 INSTALL_ABOVE_CLEAN_V396 RESTORE_DUB_COLLECTIONS_V402 REMOVE_CHARGE_SINGULARITY_V401 SMART_CHIPS_REMOVE_V400 TOP_ACTORS_DEDUP_V399 TV_INTERFACE_V398 SEARCH_SUGGEST_V397 DESKTOP_CLEAR_SEARCH_V395 DUB_SEARCH_CHIPS_V394 STICKY_TABS_V393 MASTER_PLAN_STAGE30_V392 MASTER_PLAN_STAGE29_V391 MASTER_PLAN_STAGE28_V390 MASTER_PLAN_STAGE27_V389 MASTER_PLAN_STAGE26_V388 MASTER_PLAN_STAGE25_V387 MASTER_PLAN_STAGE24_V386 MASTER_PLAN_STAGE23_V385 MASTER_PLAN_STAGE22_V384 MASTER_PLAN_STAGE21_V383 MASTER_PLAN_STAGE20_V382 MASTER_PLAN_STAGE19_V381 MASTER_PLAN_STAGE18_V380 MASTER_PLAN_STAGE17_V379 MASTER_PLAN_STAGE16_V378 MASTER_PLAN_STAGE15_V377 MASTER_PLAN_STAGE14_V376 MASTER_PLAN_STAGE13_V375 MASTER_PLAN_STAGE12_V374 MASTER_PLAN_STAGE11_V373 MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -1262,16 +1262,22 @@ async function resolveIaCandidates(iaId) {
    exact file's size are sub-720p derivatives (Josefel .ia.mp4 is 480p,
    Ziegfeld h.264 is 360p) and are never offered — 720p floor holds. */
 function mergeExactCandidate(exactUrl, cached) {
-  const stem = u => { try { return decodeURIComponent(String(u).split('/').pop() || '').replace(/\.ia\.mp4$/i, '').replace(/\.(mp4|mpeg4)$/i, ''); } catch (e) { return ''; } };
+  // DOWNLOADABLE_ORIGINAL_V404: same-stem variants only (never another
+  // language/cut), smallest first so a phone starts fast; the exact
+  // verified file stays as fallback. Sub-40% MP4 derivatives are
+  // sub-720p and stay excluded (720p floor); WebM is exempt from the
+  // size ratio because VP8/VP9 is far smaller at the same resolution.
+  const stem = u => { try { return decodeURIComponent(String(u).split('/').pop() || '').replace(/\.ia\.mp4$/i, '').replace(/\.(mp4|mpeg4|webm)$/i, ''); } catch (e) { return ''; } };
   const exactStem = stem(exactUrl);
   const exactHit = (cached || []).find(c => c.url === exactUrl);
   const out = [{ label: exactHit ? exactHit.label : 'Original', url: exactUrl, size: exactHit ? exactHit.size || 0 : 0 }];
   if (!exactHit || !exactHit.size) return out;
   for (const c of cached || []) {
     if (c.url === exactUrl || stem(c.url) !== exactStem) continue;
-    if ((c.size || 0) < exactHit.size * 0.4) continue;
+    if ((c.size || 0) < exactHit.size * 0.4 && !/\.webm(\?|$)/i.test(c.url)) continue;
     out.push(c);
   }
+  out.sort((x, y) => (x.size || Infinity) - (y.size || Infinity));
   return out;
 }
 async function resolveCandidates(item) {
@@ -1286,8 +1292,28 @@ async function resolveCandidates(item) {
   // expired). Cached same-stem variants ride along as stall fallback;
   // metadata warms in the background for the next open.
   if (item.videoUrl && (item.custom || isAllowedVideoUrl(item.videoUrl))) {
+    // DOWNLOADABLE_ORIGINAL_V404: Wikimedia 1080p VP9 files are heavy
+    // on a phone/BD net and sat on Loading… — start on the real 720p
+    // derivative (720p floor kept), 1080p stays in Quality/fallback.
+    const wm = item.videoUrl.match(/^(https:\/\/upload\.wikimedia\.org\/.+)\.1080p\.vp9\.webm$/i);
+    if (wm) {
+      const u720 = wm[1] + '.720p.vp9.webm';
+      // Not every Commons file has a 720p derivative (Glass Half/Hero
+      // 404) — verify with a 1-byte range fetch (CORS *) first, never
+      // hand the player a dead first candidate.
+      try {
+        const r = await withTimeout(fetch(u720, { headers: { Range: 'bytes=0-0' } }), 2500, 'wm720');
+        if (r && (r.status === 206 || r.ok)) return [{ label: '720p', url: u720, size: 0 }, { label: '1080p', url: item.videoUrl, size: 0 }];
+      } catch (e) { /* fall through to exact 1080p */ }
+      return [{ label: '1080p', url: item.videoUrl, size: 0 }];
+    }
     const iaId = item.iaId || iaIdFromUrl(item.videoUrl);
-    if (iaId && !iaCandCache.has(iaId)) prewarmIaCandidates([iaId]);
+    if (iaId && !iaCandCache.has(iaId)) {
+      // Short wait so same-stem fast-start variants are available on
+      // the FIRST open too (was: exact heavy file only, variants only
+      // on a later retry). Timeout keeps the exact file path.
+      try { await withTimeout(resolveIaCandidates(iaId), 3500, 'ia-variants'); } catch (e) { prewarmIaCandidates([iaId]); }
+    }
     return mergeExactCandidate(item.videoUrl, iaId ? iaCandCache.get(iaId) : null);
   }
   if (item.iaId) return resolveIaCandidates(item.iaId);
@@ -5432,7 +5458,7 @@ function startWatchdog(epItem) {
     // never answers — and the old `if (v.paused) return` skipped the
     // whole check. Only fire when nothing is arriving at all (no
     // progress recently); a slow-but-moving download is left alone.
-    if (v.paused && !v.duration && P.loadStart && Date.now() - P.loadStart > 25000 && (!P.lastProgress || Date.now() - P.lastProgress > 20000)) {
+    if (v.paused && !v.duration && P.loadStart && Date.now() - P.loadStart > 14000 && (!P.lastProgress || Date.now() - P.lastProgress > 12000)) {
       clearInterval(P.watchTimer);
       if (!P.retried) { P.retried = true; const next = P.candIdx + 1; if (next < P.candidates.length) { loadCandidate(next); return; } }
       if (P.liveList && surfNextLiveChannel()) return; /* v243: dead HLS channel shifts on */
@@ -5441,7 +5467,7 @@ function startWatchdog(epItem) {
       return;
     }
     if (v.paused || v.ended) return;
-    if (P.stallStart && Date.now() - P.stallStart > 80000) {
+    if (P.stallStart && Date.now() - P.stallStart > 35000) {
       clearInterval(P.watchTimer);
       if (!P.retried) { P.retried = true; const next = P.candIdx + 1; if (next < P.candidates.length) { loadCandidate(next); return; } }
       if (P.liveList && surfNextLiveChannel()) return; /* v243 */
