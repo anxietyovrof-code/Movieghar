@@ -2130,6 +2130,12 @@ const LIVE_CHANNELS = [
   // (unbroken run), embedding allowed. Main channel @boishakhitvbd has
   // no live — the news channel carries the live broadcast.
   { name: 'Boishakhi TV', nameBn: 'বৈশাখী টিভি', cat: 'bd', liveChannel: 'UCTSvHZkOStz5Ak2J_q6YRlA' },
+  // v352 STAR_NEWS_V352: Star News (BD) added 2026-12-17 00:00 sweep —
+  // official channel UC2HXZuHFLddZib4gDl1m6cA, /live resolves to
+  // TQjW4LXchXc, oEmbed author "Star News", is_live true, embedding
+  // allowed, 1080p, same stream unbroken since ~2026-11-24 (22+ days,
+  // watched every sweep 2026-12-16) — genuine 24/7.
+  { name: 'Star News', nameBn: 'স্টার নিউজ', cat: 'bd', youtubeId: 'TQjW4LXchXc', liveChannel: 'UC2HXZuHFLddZib4gDl1m6cA' },
   // v87: T Sports — added at the user's request ("টি-স্পোর্টস থেকে শুরু
   // করে সব"). Verified 2026-12-06 20:45: oEmbed author "T Sports",
   // isLiveContent:true, live now (ILT20 match sQCHL0FNb68). The match
