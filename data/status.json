@@ -1,10 +1,10 @@
 {
- "checkedAt": "2026-12-17T21:29:45+06:00",
+ "checkedAt": "2026-12-17T21:31:40+06:00",
  "liveChannels": 101,
  "recentFixes": [
+  "Dub Collections restored below (Hindi/Bengali/Urdu Dubbed + Pakistani Drama); top dub chips stay removed, search dub chips remain (v402)",
   "A-Z test: status version/counts corrected to match live v401 catalog",
-  "Remove Charge + Singularity at owner order (v401)",
-  "Smart search example chips row removed at owner's order (v400)"
+  "Remove Charge + Singularity at owner order (v401)"
  ],
  "titles": {
   "total": 4633,
@@ -12,5 +12,5 @@
   "series": 469,
   "natoks": 2080
  },
- "version": "v401"
+ "version": "v402"
 }

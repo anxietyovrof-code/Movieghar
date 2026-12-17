@@ -1642,3 +1642,10 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - মালিকের নির্দেশ (2026-12-17): Charge (2022) ও Singularity (2026) Blender/Wikimedia মুভি দুটো তার ফোনে প্লে হয় না — সরিয়ে দিতে হবে, আর কখনো ফেরত আনা যাবে না।
 - দুটোরই YouTube ID নেই, তাই `data/blocked-ids.json`-এ exact `videoUrl` tombstone; `load_blocked_ids`/`_strip_blocked` এখন youtubeId-এর পাশাপাশি videoUrl tombstone-ও মানে (load/write/merge/backup/restore সব পথে)।
 - Marker `REMOVE_CHARGE_SINGULARITY_V401` হারালে bug-scan-এ বাগ।
+
+<!-- RESTORE_DUB_COLLECTIONS_V402 -->
+## অধ্যায় CH — Dub Collections নিচে ফেরত (v402)
+- মালিকের সংশোধন (2026-12-17): উপরের ডাব লেখা/চিপ সরাতে বলেছিলেন, নিচের Collections নয়। v394-এ Collections tile-ও সরিয়ে ফেলা ভুল ছিল।
+- Collections-এ Hindi Dubbed, Bengali Dubbed আর Urdu Dubbed + Pakistani Drama (উর্দু ডাব + পাকিস্তানি ড্রামা) tile ফেরত; tap করলে আসল lang filter, সব kind, Urdu-তে Pakistani drama-সহ (v280)।
+- উপরে Home top/Languages chips-এ ডাব আসবে না (DUB_SEARCH_CHIPS_V394 অপরিবর্তিত); সার্চ focus-এ mgDubBar চিপ থাকবে।
+- Marker `RESTORE_DUB_COLLECTIONS_V402` হারালে bug-scan-এ বাগ।
