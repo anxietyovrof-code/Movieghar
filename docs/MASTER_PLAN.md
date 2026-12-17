@@ -260,3 +260,7 @@ G. Google indexing + custom domain (owner money decision).
   only (93 at v388, kind natok), newest first, no row repeats,
   18+ excluded, See All sets the real genre filter.
 - Free-AI guide ch. BU + bug-scan marker MASTER_PLAN_STAGE26_V388.
+
+## Stage 27 (v389, 2026-12-17)
+- Home Documentaries row (§2): real genre==='Documentary' titles, newest first, no repeats, 18+ excluded; See All sets real genre filter. No login/mail wall.
+- Free-AI guide ch. BV + bug-scan marker MASTER_PLAN_STAGE27_V389.

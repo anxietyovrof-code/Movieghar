@@ -1560,3 +1560,8 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - Home-এ 📺 Telefilms সারি: শুধু আসল `genre==='Telefilm'` feed টাইটেল, newest first, 18+ বাদ, row repeat নয়।
 - See All = আসল genre filter `Telefilm` বসবে; telefilm kind `natok`-ই থাকবে, Movies tab-এ যাবে না।
 - Marker `MASTER_PLAN_STAGE26_V388` হারালে bug-scan-এ বাগ।
+
+<!-- MASTER_PLAN_STAGE27_V389 -->
+## Chapter BV — Stage 27 Documentaries row (v389)
+- Home `docuSec`/`docuRow`: real Documentary genre titles only, newest first, no row repeats, 18+ excluded; See All sets genre filter. Never remove; no visitor login/mail wall.
+- Marker `MASTER_PLAN_STAGE27_V389` হারালে bug-scan-এ বাগ।
