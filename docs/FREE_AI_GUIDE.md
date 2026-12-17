@@ -1488,3 +1488,9 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 ## অধ্যায় BJ — Home industry chips (v377)
 - Home-এ 🌍 Industries chips: আসল feed industry count (top 12), 18+ বাদ।
 - Tap = আসল industry filter বসে। Marker `MASTER_PLAN_STAGE15_V377` হারালে bug-scan-এ বাগ।
+
+<!-- MASTER_PLAN_STAGE16_V378 -->
+## অধ্যায় BK — Home language chips (v378)
+- Home-এ 🗣️ Languages chips: আসল feed language count (top 12), 18+ বাদ,
+  English label দেখাবে (labelEn), tap = আসল language filter (raw value)।
+- Marker `MASTER_PLAN_STAGE16_V378` হারালে bug-scan-এ বাগ।

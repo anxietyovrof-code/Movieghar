@@ -1,10 +1,10 @@
 {
- "checkedAt": "2026-12-17T19:35:00+06:00",
+ "checkedAt": "2026-12-17T19:40:00+06:00",
  "liveChannels": 101,
  "recentFixes": [
+  "Master plan stage 16: Home language chips, real counts (v378)",
   "Master plan stage 15: Home industry chips, real counts (v377)",
-  "Master plan stage 14: Home genre chips, real counts (v376)",
-  "Master plan stage 13: Most Popular row, real view counts (v375)"
+  "Master plan stage 14: Home genre chips, real counts (v376)"
  ],
  "titles": {
   "total": 4625,
@@ -12,5 +12,5 @@
   "series": 469,
   "natoks": 2075
  },
- "version": "v377"
+ "version": "v378"
 }
