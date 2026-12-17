@@ -1,10 +1,10 @@
 {
- "checkedAt": "2026-12-17T19:48:34+06:00",
+ "checkedAt": "2026-12-17T19:52:24+06:00",
  "liveChannels": 101,
  "recentFixes": [
+  "Master plan stage 21: Home Studios chips + Studio filter, real counts (v383)",
   "Master plan stage 20: Home Browse kind chips, real counts (v382)",
-  "Master plan stage 19: Home IMDb rating chips, real counts (v381)",
-  "Master plan stage 18: Home year chips, real counts (v380)"
+  "Master plan stage 19: Home IMDb rating chips, real counts (v381)"
  ],
  "titles": {
   "total": 4625,
@@ -12,5 +12,5 @@
   "series": 469,
   "natoks": 2075
  },
- "version": "v382"
+ "version": "v383"
 }

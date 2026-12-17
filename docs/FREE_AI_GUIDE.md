@@ -1520,3 +1520,9 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - Home-এ 🎬 Browse chips: আসল feed kind count (Movies/Series/Natoks), 18+ বাদ।
 - Tap = আসল Movies/Series/Natok tab খুলবে (setTab)।
 - Live TV/18+ অবস্থায় section লুকানো থাকবে। Marker `MASTER_PLAN_STAGE20_V382` হারালে bug-scan-এ বাগ।
+
+<!-- MASTER_PLAN_STAGE21_V383 -->
+## অধ্যায় BP — Home Studios chips + Studio filter (v383)
+- Home-এ 🏢 Studios chips: আসল feed providerName count (top 12), 18+ বাদ।
+- Tap = আসল studio filter বসবে; filters-এ Studio select-ও আছে (top 60)।
+- Live TV/18+ অবস্থায় section লুকানো থাকবে। Marker `MASTER_PLAN_STAGE21_V383` হারালে bug-scan-এ বাগ।
