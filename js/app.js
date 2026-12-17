@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v356'; /* CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v357'; /* NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -2341,8 +2341,8 @@ const LIVE_CHANNELS = [
   // v334 NBC_REFRESH_V334: ID refreshed 2026-12-15 18:15 sweep — xZEcWK5nezA ended (is_live False); new p2UYWjuci6g verified live (/live resolves, oEmbed 200 author "NBC News", watch-page isLiveContent/isLive true, playableInEmbed, channelId matches, 1080p, started 2026-12-15T11:33:35Z, "LIVE: NBC News NOW - Dec. 15").
   // v343 LIVE_REFRESH_V343: ID refreshed 2026-12-16 09:30 sweep — p2UYWjuci6g ended (is_live False); new WIADwJfzc90 verified live, oEmbed 200 author "NBC News", channelId matches, playableInEmbed, 1080p.
   // v348 NBC_REFRESH_V348: re-applied after concurrent v347 smooth push clobbered v347 NBC refresh; WIADwJfzc90 ended, YW-ZH8IGBt8 verified live, oEmbed 200 author "NBC News", channelId matches, playableInEmbed, 1080p (17:30 sweep).
-  // v353 NBC_REFRESH_V353: ID refreshed 2026-12-17 08:45 sweep — YW-ZH8IGBt8 ended (is_live False); new Mfm4BU605KA verified live (/live resolves, oEmbed 200 author "NBC News", channelId matches, watch-page isLiveContent/isLive true, playableInEmbed, 1080p, started 2026-12-16T22:59:06Z).
-  { name: 'NBC News NOW', nameBn: 'এনবিসি নিউজ নাউ', cat: 'intl', youtubeId: 'Mfm4BU605KA', liveChannel: 'UCeY0bbntWzzVIaj2z3QigXg' },
+  // v357 NBC_REFRESH_V357: ID refreshed 2026-12-17 17:30 sweep — Mfm4BU605KA ended (post_live); new xjkCRAqEJ0Y verified live (/live resolves, oEmbed 200 author "NBC News").
+  { name: 'NBC News NOW', nameBn: 'এনবিসি নিউজ নাউ', cat: 'intl', youtubeId: 'xjkCRAqEJ0Y', liveChannel: 'UCeY0bbntWzzVIaj2z3QigXg' },
   // v53: CBC News + Fox Weather + CBS News 24/7 — verified 2026-12-05
   // 22:00 sweep (re-verified from 21:45 queue): CBC oEmbed "CBC News",
   // isLiveNow:true, 1080p, unbroken since 2025-04-10; Fox Weather
