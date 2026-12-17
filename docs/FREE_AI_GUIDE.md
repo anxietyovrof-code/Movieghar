@@ -1441,3 +1441,10 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
   control-এর মধ্যে focus যাবে; typing field ও খোলা player-এর নিজের
   arrow behaviour (seek) বদলানো যাবে না। Enter/Space-এ card খুলবে।
 - Marker `MASTER_PLAN_STAGE8_V370` হারালে bug-scan-এ বাগ।
+
+## অধ্যায় BD — Master Plan Stage 9 (v371, 2026-12-17)
+<!-- MASTER_PLAN_STAGE9_V371 -->
+- Home-এর প্রতিটি সারিতে See All: Recently=newest sort,
+  Downloadable=শুধু সত্যিকারের file-backed downloadable ফিল্টার,
+  Top Rated=rating sort, Hidden Gems=year sort। ভুয়া তালিকা নয়।
+- Marker `MASTER_PLAN_STAGE9_V371` হারালে bug-scan-এ বাগ।

@@ -1330,7 +1330,7 @@ const DUB_LANGS = ['বাংলা ডাবড', 'হিন্দি ডাব
    Pakistani drama series, nothing else. */
 function isPakistaniDrama(it) { return it.kind === 'series' && it.industry === 'ললিউড' && it.language === 'উর্দু'; }
 function langMatches(it, lang) { return it.language === lang || (lang === 'উর্দু ডাবড' && isPakistaniDrama(it)); }
-function anyFilterActive() { const f = S.filters; return !!(S.query || f.genre || f.lang || f.industry || f.year || f.provider); }
+function anyFilterActive() { const f = S.filters; return !!(S.query || f.genre || f.lang || f.industry || f.year || f.provider || f.downloadable); } /* MASTER_PLAN_STAGE9_V371 */
 function syncSectionVisibility() {
   const filtering = anyFilterActive();
   const show = (sel, on) => { const el = $(sel); if (el) el.style.display = on ? '' : 'none'; };
@@ -1426,6 +1426,7 @@ function filteredItems() {
   if (f.industry) items = items.filter(it => it.industry === f.industry);
   if (f.year) items = items.filter(it => String(it.year) === f.year);
   if (f.provider) items = items.filter(it => it.provider === f.provider);
+  if (f.downloadable) items = items.filter(it => isDownloadableItem(it)); /* MASTER_PLAN_STAGE9_V371: real file-backed only */
   if (_smart) items = items.filter(it => mgSmartMatch(it, _smart)); /* MASTER_PLAN_STAGE5_V367 */
   if (!q && !(_smart && _smart.kind)) {
     if (S.tab === 'movies') items = items.filter(it => it.kind === 'movie');
@@ -7995,6 +7996,15 @@ function bindEvents() {
   const showAll = (id, fn) => { const b = $(id); if (b) b.addEventListener('click', fn); };
   showAll('#trendingShowAll', () => { S.filters.sort = 'newest'; $('#filterSort').value = 'newest'; setTab('movies'); });
   showAll('#continueShowAll', () => setTab('history'));
+  /* MASTER_PLAN_STAGE9_V371 (master plan §2 See All for every Home row):
+     each pill opens the real full list — Recently = newest sort,
+     Downloadable = real downloadable-only filter, Top Rated = rating
+     sort, Hidden Gems = year sort. No fake lists. */
+  const mgSeeAll=(sort,dl)=>{S.filters.downloadable=!!dl;if(sort){S.filters.sort=sort;const fs=$('#filterSort');if(fs)fs.value=sort;}S.gridShown=48;renderAll();const g=$('#gridSec')||$('#grid');if(g)g.scrollIntoView({behavior:'smooth',block:'start'});};
+  showAll('#recentShowAll', () => mgSeeAll('newest',false));
+  showAll('#downloadShowAll', () => mgSeeAll('newest',true));
+  showAll('#topRatedShowAll', () => mgSeeAll('rating',false));
+  showAll('#gemsShowAll', () => mgSeeAll('year',false));
   showAll('#gridShowAll', () => { S.gridShown = filteredItems().length; renderGrid(); });
   const ps = $('#providerSearch'); if (ps) ps.addEventListener('input', ev => { S.providerQuery = ev.target.value.trim(); renderProviders(); });
   $('#settingsBtn').addEventListener('click', () => { buildSettingsModal(); showModal('settingsModal'); });

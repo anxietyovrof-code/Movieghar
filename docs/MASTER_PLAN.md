@@ -72,6 +72,13 @@ MASTER_PLAN_STAGE7_V369.
   player keep their own arrow behaviour; Enter/Space opens the card.
 - Free-AI guide ch. BC + bug-scan marker MASTER_PLAN_STAGE8_V370
 
+## Stage 9 done (v371, 2026-12-17)
+- See All on every Home row (§2): Recently Added (newest sort),
+  Downloadable (real downloadable-only filter, file-backed only),
+  Top Rated (rating sort), Hidden Gems (year sort) — full real lists
+  in the grid, no fake rows.
+- Free-AI guide ch. BD + bug-scan marker MASTER_PLAN_STAGE9_V371
+
 ## Already existed before this plan (verified in audit)
 1 UI/UX: responsive, AMOLED dark, themes, skeleton, glass, touch effects,
   one-hand mobile. Light mode: theme exists in settings (verify on phone).
@@ -134,7 +141,8 @@ D. DONE v364 maintenance + analytics export; DONE v365 Top Rated +
    report-broken-link + alt/aria; DONE v366 watchlist share + like/dislike;
    DONE v367 smart search; DONE v368 my rating/review note (local);
    DONE v369 storage notice + update notice;
-   DONE v370 TV remote/keyboard arrow navigation.
+   DONE v370 TV remote/keyboard arrow navigation;
+   DONE v371 See All rows + downloadable filter.
    Radio/EPG still C.
 E. Code-splitting/minification only with full QA regression pass.
 F. Server-dependent: Google sign-in/public accounts, true sync, push
