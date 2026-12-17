@@ -183,7 +183,9 @@ D. DONE v364 maintenance + analytics export; DONE v365 Top Rated +
     DONE v380 Home year chips (real feed year counts, newest first, tap = year filter);
     DONE v381 Home IMDb rating chips (real feed rating counts, tap = smart search imdb X+);
     DONE v382 Home Browse kind chips (real feed kind counts, tap = Movies/Series/Natok tab);
-    DONE v383 Home Studios chips + Studio filter (real providerName counts, tap/select = studio filter).
+    DONE v383 Home Studios chips + Studio filter (real providerName counts, tap/select = studio filter);
+    DONE v384 Home Top Actors chips (real cast counts, tap = actor search);
+    DONE v385 Home Top Directors chips (real director counts, tap = director search).
    Radio/EPG still C.
 E. Code-splitting/minification only with full QA regression pass.
 F. Server-dependent: Google sign-in/public accounts, true sync, push
@@ -227,3 +229,9 @@ G. Google indexing + custom domain (owner money decision).
 - Home 🎭 Top Actors chips (§2/§3): real feed cast counts
   top 12 (min 3 titles), 18+ excluded; tap runs real actor search.
 - Free-AI guide ch. BQ + bug-scan marker MASTER_PLAN_STAGE22_V384.
+
+## Stage 23 done (v385, 2026-12-17)
+- Home 🎬 Top Directors chips (§2/§3): real feed director counts
+  top 12 (min 3 titles), 18+ excluded; tap runs real director search.
+  Verified director data only, never guessed.
+- Free-AI guide ch. BR + bug-scan marker MASTER_PLAN_STAGE23_V385.

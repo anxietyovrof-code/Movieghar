@@ -1532,3 +1532,10 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - Home-এ 🎭 Top Actors chips: আসল feed cast count (top 12, কমপক্ষে ৩ টাইটেল), 18+ বাদ।
 - Tap = আসল actor search চলবে; Live TV/18+ অবস্থায় section লুকানো থাকবে।
 - Marker `MASTER_PLAN_STAGE22_V384` হারালে bug-scan-এ বাগ।
+
+<!-- MASTER_PLAN_STAGE23_V385 -->
+## অধ্যায় BR — Home Top Directors chips (v385)
+- Home-এ 🎬 Top Directors chips: আসল feed director count (top 12, কমপক্ষে ৩ টাইটেল), 18+ বাদ।
+- Tap = আসল director search চলবে; Live TV/18+ অবস্থায় section লুকানো থাকবে।
+- Director তথ্য যাচাই করা হলেই; অনুমানে নাম বসানো যাবে না।
+- Marker `MASTER_PLAN_STAGE23_V385` হারালে bug-scan-এ বাগ।
