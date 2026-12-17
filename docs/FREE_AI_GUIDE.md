@@ -1656,3 +1656,11 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - পাওয়া বাগ: `FRESH_CODE_MARKERS` ভুল ফাইলে marker খুঁজতো (`DESKTOP_CLEAR_SEARCH_V395` index-এ, `INSTALL_ABOVE_CLEAN_V396` app/css-এ ছিল না) — hourly bug-scan প্রতি ঘণ্টায় ভুয়া বাগ দেখাতো। Marker আসল ফাইলে বসানো + `SEARCH_SUGGEST_V397`/`TV_INTERFACE_V398`/`TOP_ACTORS_DEDUP_V399` bug-scan-এ যোগ।
 - v396-এ সরানো `guideStatusBox`-এর মৃত কোড app.js থেকে বাদ। Version সব জায়গায় সমান (app/sw/manifest/status v403) — একটা বদলালে সব বদলাতে হবে।
 - Marker `BUGFIX_SCAN_V403` হারালে bug-scan-এ বাগ।
+
+<!-- DOWNLOADABLE_ORIGINAL_V404 -->
+## অধ্যায় CJ — Downloadable Movies শুধু original verified (v404)
+- মালিকের নির্দেশ (2026-12-17): Downloadable Movies-এর মুভি চলে না; না-চলাগুলো সরাও, শুধু original verified downloadable মুভি রাখো/যোগ করো।
+- পরীক্ষা: ৩১টা non-adult file title-এর প্রতিটা range/ffprobe যাচাই। ১৩টা `347movies / Internet Archive` আপলোড (Myyrän Aarre, Wyspa R.O., Chrysanthemum Inspiration, Agitated Screams Of Maggots, Liushui Cao, Wonderful Days, Le Direct, Reincarnation, Warau Kumo, Jeom, Rinkaku, 663114, Com Rade Zhi Ni Hao) original/CC license যাচাই হয়নি (Wonderful Days-এ audio-ই নেই, Agitated probe timeout) — সরানো + exact videoUrl tombstone, কখনো ফেরত নয়।
+- থাকে ১৮টা original CC-verified: Blender Studio/Foundation open movies, ESOcast (CC-BY), TPB AFK (CC BY-NC-ND), Decay (CC BY-NC), The Internet's Own Boy (CC BY-NC-SA)। নতুন downloadable যোগ করতে হলে original/CC license + 720p+ + ffprobe (video+audio) + range 206 যাচাই বাধ্যতামূলক; IA user upload-এর self-claimed license যথেষ্ট নয়। Charge/Singularity tombstone অপরিবর্তিত।
+- Playback fix: Decay 4.4GB ফাইলের বদলে একই 1280x640 `Decay_2012_Low.mp4` (985MB), Agent 327 faststart `.ia.mp4`, Caminandes 3 ছোট 1080p WebM; Wikimedia 1080p VP9-এর বদলে 720p derivative দিয়ে শুরু (1080p Quality/fallback-এ থাকে); IA same-stem variant প্রথম open-এই (3.5s wait), ছোট ফাইল আগে; stall fallback 25s/80s থেকে 14s/35s। Player look freeze অপরিবর্তিত।
+- Marker `DOWNLOADABLE_ORIGINAL_V404` হারালে bug-scan-এ বাগ।
