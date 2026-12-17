@@ -3,7 +3,8 @@
 Owner plan 2026-12-17. Rule: audit first, staged small steps, preserve all
 working features + player freeze, no demo/fake buttons, backup + test before
 every push, truthful remaining list. Markers MASTER_PLAN_STAGE1_V363, MASTER_PLAN_STAGE2_V364,
-MASTER_PLAN_STAGE3_V365.
+MASTER_PLAN_STAGE3_V365,
+MASTER_PLAN_STAGE4_V366.
 
 ## Stage 1 done (v363, 2026-12-17)
 - Search history chips (localStorage, click-to-search, clear button)
@@ -29,6 +30,13 @@ MASTER_PLAN_STAGE3_V365.
   search-result count aria-live region, search input aria-label,
   duplicate <main> id fixed, hero image fetchpriority=high (§9)
 - Free-AI guide ch. AX + bug-scan marker MASTER_PLAN_STAGE3_V365
+
+## Stage 4 done (v366, 2026-12-17)
+- Public watchlist sharing (§13): Settings share-link button encodes
+  watchlist keys (?wl=); opening imports matching titles, URL cleaned
+- Like/dislike on detail (§13): real local preference (cg_likes), toggle,
+  aria-pressed; not presented as server votes
+- Free-AI guide ch. AY + bug-scan marker MASTER_PLAN_STAGE4_V366
 
 ## Already existed before this plan (verified in audit)
 1 UI/UX: responsive, AMOLED dark, themes, skeleton, glass, touch effects,
@@ -88,7 +96,8 @@ A. Phone confirmation: smoothness, search history chips, offline notice.
 B. Metadata gaps (director/cast/rating/trailer/backdrop) — fill verified only.
 C. Radio (verified 24/7 only) + EPG if real data source found.
 D. DONE v364 maintenance + analytics export; DONE v365 Top Rated +
-   report-broken-link + alt/aria. Radio/EPG still C.
+   report-broken-link + alt/aria; DONE v366 watchlist share + like/dislike.
+   Radio/EPG still C.
 E. Code-splitting/minification only with full QA regression pass.
 F. Server-dependent: Google sign-in/public accounts, true sync, push
    notifications, comments/reviews, server rate limiting.

@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v365'; /* MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v366'; /* MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -3331,7 +3331,26 @@ function openDetail(item) {
       const r = document.getElementById('complaintReply'); if (r) r.hidden = true;
       showModal('complaintModal');
     });
-    row.append(h('span', { text: t('share') + ':', style: 'color:var(--muted);font-size:.88rem;font-weight:600' }), wa, fb, cp, rep);
+    /* MASTER_PLAN_STAGE4_V366 (master plan §13 like/dislike): real local
+       preference, stored on this device only; feeds nothing fake. */
+    const _lk = stableKey(item);
+    const _likes = LS.get('likes', {});
+    const mkVote = (val, label) => {
+      const b = h('button', { class: 'share-btn', type: 'button', text: label, style: pill, 'aria-pressed': String(_likes[_lk] === val) });
+      const paint = () => { b.style.outline = (_likes[_lk] === val) ? '2px solid var(--gold,#d4af37)' : ''; b.setAttribute('aria-pressed', String(_likes[_lk] === val)); };
+      paint();
+      b.addEventListener('click', () => {
+        if (_likes[_lk] === val) delete _likes[_lk]; else _likes[_lk] = val;
+        LS.set('likes', _likes);
+        row.querySelectorAll('[data-vote]').forEach(x => x.dispatchEvent(new Event('mg-paint')));
+        toast(_likes[_lk] === 1 ? '👍 পছন্দ হয়েছে' : _likes[_lk] === -1 ? '👎 পছন্দ হয়নি' : 'ভোট সরানো হয়েছে');
+      });
+      b.dataset.vote = String(val);
+      b.addEventListener('mg-paint', paint);
+      return b;
+    };
+    const likeBtn = mkVote(1, '👍 Like'), dislikeBtn = mkVote(-1, '👎 Dislike');
+    row.append(h('span', { text: t('share') + ':', style: 'color:var(--muted);font-size:.88rem;font-weight:600' }), wa, fb, cp, rep, likeBtn, dislikeBtn);
     shareRow.append(row);
   } else shareRow.hidden = true;
   $('#detailWatch').onclick = () => toggleWatchlist(item);
@@ -8249,6 +8268,18 @@ async function init() {
   await loadBakedCatalog();
   await loadUploads();
   LS.set('repos', S.customRepos); // persist the owner's pre-loaded repos
+  /* MASTER_PLAN_STAGE4_V366: import a shared watchlist link (?wl=...). */
+  try{
+    const _wl=new URLSearchParams(location.search).get('wl');
+    if(_wl){
+      const dec=decodeURIComponent(escape(atob(_wl.replace(/-/g,'+').replace(/_/g,'/'))));
+      const keys=dec.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,200);
+      let added=0;
+      for(const k of keys){ if(!S.watchlist.has(k)){S.watchlist.add(k);added++} }
+      if(added){LS.set('watchlist',[...S.watchlist]);toast('🔗 Shared watchlist থেকে '+added+'টি যোগ হয়েছে')}
+      history.replaceState(null,'',location.pathname+location.hash);
+    }
+  }catch(e){}
   renderAll();
   restartHeroTimer();
   const _idle=window.requestIdleCallback?cb=>requestIdleCallback(cb,{timeout:4000}):cb=>setTimeout(cb,1500);
@@ -8831,6 +8862,7 @@ if ('serviceWorker' in navigator) {
   +'<label class="field"><span>Favourite genre</span><input id="mgFavGenre" type="text" placeholder="e.g. Thriller"></label>'
   +'<div class="detail-actions"><button class="btn" id="mgHealthBtn" type="button">🩺 Health dashboard</button>'
   +'<button class="btn" id="mgExportBtn" type="button">💾 Backup watchlist/settings</button>'
+  +'<button class="btn" id="mgShareWlBtn" type="button">🔗 Share watchlist link</button>'
   +'<label class="btn">♻ Restore<input id="mgImportFile" type="file" accept=".json" hidden></label></div>'
   +'<p class="hint" id="mgHealthOut" aria-live="polite"></p>';
   card.appendChild(d);
@@ -8844,6 +8876,17 @@ if ('serviceWorker' in navigator) {
   document.getElementById('mgExportBtn').onclick=()=>{const data={t:new Date().toISOString(),version:'v312',store:{}};
    for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^(mg|settings|watch|hist|fav)/i.test(k))data.store[k]=localStorage.getItem(k)}
    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='movieghar-backup.json';a.click()};
+  /* MASTER_PLAN_STAGE4_V366 (master plan §13 public watchlist sharing):
+     encodes this device's watchlist keys into a link; opening it imports
+     matching titles into the opener's watchlist. No server, no fake. */
+  document.getElementById('mgShareWlBtn').onclick=async()=>{
+    const keys=[...S.watchlist].slice(0,200);
+    if(!keys.length){toast('Watchlist খালি — আগে কিছু যোগ করুন');return}
+    const enc=btoa(unescape(encodeURIComponent(keys.join('\n')))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+    const url=location.origin+location.pathname+'?wl='+enc;
+    try{ if(navigator.share){await navigator.share({title:'মুভিঘর Watchlist',url});return} throw 0 }
+    catch(e){ try{await navigator.clipboard.writeText(url);toast('🔗 Watchlist লিংক কপি হয়েছে')}catch(_){toast(url)} }
+  };
   document.getElementById('mgImportFile').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const data=JSON.parse(t);
    Object.entries(data.store||{}).forEach(([k,v])=>{if(/^(mg|settings|watch|hist|fav)/i.test(k))localStorage.setItem(k,v)});
    document.getElementById('mgHealthOut').textContent='✅ Restore done — reopen the site.'}catch(err){document.getElementById('mgHealthOut').textContent='❌ Bad backup file'}})};};

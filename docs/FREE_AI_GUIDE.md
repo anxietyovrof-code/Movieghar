@@ -1399,3 +1399,9 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
   (category notPlaying, টাইটেল+সাল prefilled) — ভুয়া বাটন নয়।
 - Poster/channel/detail ছবির alt-এ টাইটেল+সাল থাকবে; search result
   count aria-live-এ জানাবে। Player freeze অপরিবর্তিত।
+
+## অধ্যায় AY — Master Plan Stage 4 (v366, 2026-12-17)
+<!-- MASTER_PLAN_STAGE4_V366 -->
+- Watchlist share link: Settings-এ 🔗 Share watchlist link বাটন (`mgShareWlBtn`) watchlist keys `?wl=` লিংকে encode করে; লিংক খুললে matching titles opener-এর watchlist-এ import হয়, URL পরিষ্কার হয়। 18+ কখনো watchlist-এ নয়।
+- Detail-এ 👍 Like / 👎 Dislike: localStorage `cg_likes`-এ এই ডিভাইসেই থাকে, toggle হয়; সার্ভার-ভোট বলে ভান করা যাবে না।
+- Marker `MASTER_PLAN_STAGE4_V366` হারালে bug-scan-এ বাগ।

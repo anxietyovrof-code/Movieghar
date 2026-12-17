@@ -1,10 +1,10 @@
 {
- "checkedAt": "2026-12-17T18:19:58.911001+06:00",
+ "checkedAt": "2026-12-17T18:23:44.150977+06:00",
  "liveChannels": 101,
  "recentFixes": [
+  "Master plan stage 4: watchlist share link, like/dislike (v366)",
   "Master plan stage 3: Top Rated row, report broken link, poster alt (v365)",
-  "Master plan stage 2: maintenance mode, analytics export, focus (v364)",
-  "Master plan stage 1: search history, offline notice, Terms (v363)"
+  "Master plan stage 2: maintenance mode, analytics export, focus (v364)"
  ],
  "titles": {
   "total": 4618,
@@ -12,5 +12,5 @@
   "series": 470,
   "natoks": 2072
  },
- "version": "v365"
+ "version": "v366"
 }
