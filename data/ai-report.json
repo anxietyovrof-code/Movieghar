@@ -1,18 +1,18 @@
 {
  "addedLast7Days": {
-  "movie": 504,
-  "natok": 701,
+  "movie": 527,
+  "natok": 703,
   "series": 203
  },
- "addedLast7DaysTotal": 1408,
+ "addedLast7DaysTotal": 1433,
  "bugScan": {
-  "checkedAt": "2026-12-17T05:21:50.359760+00:00",
-  "entries": 4564,
+  "checkedAt": "2026-12-17T06:22:36.331342+00:00",
+  "entries": 4589,
   "counts": {
    "missing poster": 2,
    "missing year": 77,
    "missing genre": 86,
-   "missing cast": 614,
+   "missing cast": 613,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
@@ -496,11 +496,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v354",
     "statusAgeHours": 0.0,
-    "statusTitles": 4564,
+    "statusTitles": 4589,
     "appVersion": "v354",
     "manifestVersion": "v354",
     "sitemapLastmod": "2026-12-17",
-    "backupAgeHours": 11.0,
+    "backupAgeHours": 0.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-17",
     "daysSinceNewest": 0,
@@ -534,12 +534,12 @@
   }
  },
  "byKind": {
-  "movie": 2038,
-  "natok": 2057,
+  "movie": 2061,
+  "natok": 2059,
   "series": 469
  },
  "complaints": {
-  "checkedAt": "2026-12-17T05:21:40.129998+00:00",
+  "checkedAt": "2026-12-17T06:22:23.294499+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -615,22 +615,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 11.0,
-   "entries": 4539,
+   "ageHours": 0.0,
+   "entries": 4589,
    "present": true
   },
   "checkedDate": "2026-12-17",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4564,
+  "feedEntries": 4589,
   "hosts": [
    {
-    "feedEntries": 4564,
+    "feedEntries": 4588,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4564,
+    "feedEntries": 4588,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -719,9 +719,9 @@
   }
  ],
  "mergeProposalsDate": "2026-12-17",
- "moviesTotal": 2038,
- "moviesWithCast": 1424,
- "moviesWithGenre": 1953,
+ "moviesTotal": 2061,
+ "moviesWithCast": 1448,
+ "moviesWithGenre": 1976,
  "newestTitles": [
   {
    "addedDate": "2026-12-17",
@@ -745,6 +745,11 @@
   },
   {
    "addedDate": "2026-12-17",
+   "kind": "movie",
+   "name": "Ziddi Mama"
+  },
+  {
+   "addedDate": "2026-12-17",
    "kind": "series",
    "name": "Ye Dil Mera"
   },
@@ -755,13 +760,48 @@
   },
   {
    "addedDate": "2026-12-17",
+   "kind": "movie",
+   "name": "What We Left Behind: Looking Back at Star Trek: Deep Space Nine"
+  },
+  {
+   "addedDate": "2026-12-17",
    "kind": "natok",
    "name": "Viral Abba"
   },
   {
    "addedDate": "2026-12-17",
+   "kind": "movie",
+   "name": "Valobasar Uttap"
+  },
+  {
+   "addedDate": "2026-12-17",
+   "kind": "movie",
+   "name": "Valobasar Rajkonna"
+  },
+  {
+   "addedDate": "2026-12-17",
    "kind": "natok",
    "name": "Uneducated Boy"
+  },
+  {
+   "addedDate": "2026-12-17",
+   "kind": "movie",
+   "name": "Unbranded"
+  },
+  {
+   "addedDate": "2026-12-17",
+   "kind": "movie",
+   "name": "Ulidavaru Kandanthe"
+  },
+  {
+   "addedDate": "2026-12-17",
+   "kind": "movie",
+   "name": "Tread"
+  },
+  {
+   "addedDate": "2026-12-17",
+   "kind": "movie",
+   "name": "To Be Continued"
   },
   {
    "addedDate": "2026-12-17",
@@ -780,48 +820,8 @@
   },
   {
    "addedDate": "2026-12-17",
-   "kind": "series",
-   "name": "Sher"
-  },
-  {
-   "addedDate": "2026-12-17",
-   "kind": "series",
-   "name": "Sampurna"
-  },
-  {
-   "addedDate": "2026-12-17",
    "kind": "movie",
-   "name": "SHER"
-  },
-  {
-   "addedDate": "2026-12-17",
-   "kind": "movie",
-   "name": "Rudhramadevi - Allu Arjun New Released South Action Hindi Movie 2026"
-  },
-  {
-   "addedDate": "2026-12-17",
-   "kind": "natok",
-   "name": "Prothom Bhalobasa"
-  },
-  {
-   "addedDate": "2026-12-17",
-   "kind": "movie",
-   "name": "Ondhokarer Gaan"
-  },
-  {
-   "addedDate": "2026-12-17",
-   "kind": "series",
-   "name": "Munawwara Ka Khadim - Eng Sub Sehar Khan Hamza Sohail"
-  },
-  {
-   "addedDate": "2026-12-17",
-   "kind": "natok",
-   "name": "Khoobsurat Moti Hogayi"
-  },
-  {
-   "addedDate": "2026-12-17",
-   "kind": "natok",
-   "name": "Good Morning Pakistan"
+   "name": "Sour Grapes"
   }
  ],
  "selfDiagnosis": {
@@ -834,6 +834,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4564,
+ "totalTitles": 4589,
  "windowDays": 7
 }
