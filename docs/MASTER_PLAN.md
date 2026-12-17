@@ -7,7 +7,8 @@ MASTER_PLAN_STAGE3_V365,
 MASTER_PLAN_STAGE4_V366,
 MASTER_PLAN_STAGE5_V367,
 MASTER_PLAN_STAGE6_V368,
-MASTER_PLAN_STAGE7_V369.
+MASTER_PLAN_STAGE7_V369,
+MASTER_PLAN_STAGE17_V379.
 
 ## Stage 1 done (v363, 2026-12-17)
 - Search history chips (localStorage, click-to-search, clear button)
@@ -177,9 +178,18 @@ D. DONE v364 maintenance + analytics export; DONE v365 Top Rated +
     DONE v375 Most Popular row (real view counts, 6h cache);
     DONE v376 Home genre chips (real feed genre counts, tap = genre filter);
     DONE v377 Home industry chips (real feed industry counts, tap = industry filter);
-    DONE v378 Home language chips (real feed language counts, English label, tap = language filter).
+    DONE v378 Home language chips (real feed language counts, English label, tap = language filter);
+    DONE v379 Home country chips + Country filter (real feed country counts, English label, tap/select = country filter).
    Radio/EPG still C.
 E. Code-splitting/minification only with full QA regression pass.
 F. Server-dependent: Google sign-in/public accounts, true sync, push
    notifications, comments/reviews, server rate limiting.
 G. Google indexing + custom domain (owner money decision).
+
+## Stage 17 done (v379, 2026-12-17)
+- Home 🌏 Countries chips (§2 country sections): real feed country
+  counts top 12, 18+ excluded, English labels; tap sets real filter.
+- Advanced Filters (§3) now include Country select wired through
+  S.filters.country, filteredItems, anyFilterActive, collections reset,
+  Live TV/18+ section hiding. No login/mail wall, player untouched.
+- Free-AI guide ch. BL + bug-scan marker MASTER_PLAN_STAGE17_V379.

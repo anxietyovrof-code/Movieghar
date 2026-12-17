@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v378'; /* MASTER_PLAN_STAGE16_V378 MASTER_PLAN_STAGE15_V377 MASTER_PLAN_STAGE14_V376 MASTER_PLAN_STAGE13_V375 MASTER_PLAN_STAGE12_V374 MASTER_PLAN_STAGE11_V373 MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v379'; /* MASTER_PLAN_STAGE17_V379 MASTER_PLAN_STAGE16_V378 MASTER_PLAN_STAGE15_V377 MASTER_PLAN_STAGE14_V376 MASTER_PLAN_STAGE13_V375 MASTER_PLAN_STAGE12_V374 MASTER_PLAN_STAGE11_V373 MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -346,7 +346,7 @@ function ensureUserRepos(saved) {
 }
 const S = {
   settings: Object.assign({ lang: 'en', theme: 'lux', density: 'comfortable', hero: true, autoNext: true }, LS.get('settings', {})),
-  tab: 'home', query: '', liveCat: 'all', filters: { genre: '', lang: '', year: '', provider: '', industry: '', sort: 'newest' }, /* v130: default sort is 'newest' — new movies must open at the top, not sink under rated titles */
+  tab: 'home', query: '', liveCat: 'all', filters: { genre: '', lang: '', year: '', provider: '', industry: '', country: '', sort: 'newest' } /* MASTER_PLAN_STAGE17_V379 */, /* v130: default sort is 'newest' — new movies must open at the top, not sink under rated titles */
   catalog: [], iaItems: [], iaPage: 0, iaTotal: 0, iaLoading: false, iaDone: false, iaQuery: '',
   adultItems: [], adultPage: 0, adultTotal: 0, adultLoading: false, adultDone: false, adultQuery: '',
   providers: [], syncLog: [], syncState: 'saved',
@@ -1330,7 +1330,7 @@ const DUB_LANGS = ['বাংলা ডাবড', 'হিন্দি ডাব
    Pakistani drama series, nothing else. */
 function isPakistaniDrama(it) { return it.kind === 'series' && it.industry === 'ললিউড' && it.language === 'উর্দু'; }
 function langMatches(it, lang) { return it.language === lang || (lang === 'উর্দু ডাবড' && isPakistaniDrama(it)); }
-function anyFilterActive() { const f = S.filters; return !!(S.query || f.genre || f.lang || f.industry || f.year || f.provider || f.downloadable); } /* MASTER_PLAN_STAGE9_V371 */
+function anyFilterActive() { const f = S.filters; return !!(S.query || f.genre || f.lang || f.industry || f.country || f.year || f.provider || f.downloadable); /* MASTER_PLAN_STAGE17_V379 */ } /* MASTER_PLAN_STAGE9_V371 */
 function syncSectionVisibility() {
   const filtering = anyFilterActive();
   const show = (sel, on) => { const el = $(sel); if (el) el.style.display = on ? '' : 'none'; };
@@ -1342,13 +1342,14 @@ function syncSectionVisibility() {
   show('#genreChipsSec', !filtering && S.tab === 'home'); /* MASTER_PLAN_STAGE14_V376 */
   show('#industryChipsSec', !filtering && S.tab === 'home'); /* MASTER_PLAN_STAGE15_V377 */
   show('#languageChipsSec', !filtering && S.tab === 'home'); /* MASTER_PLAN_STAGE16_V378 */
+  show('#countryChipsSec', !filtering && S.tab === 'home'); /* MASTER_PLAN_STAGE17_V379 */
   /* LIVE_TV_ONLY_V324 (owner 2026-12-14): Live TV tab = ONLY Live TV
      channels. No hero, filters, Trending/Continue/Collections/discovery
      rows, Providers/Mega Repo or any movie option there (18+ same). */
   const liveOnly = (S.tab === 'livetv' || S.tab === 'adult');
   show('#providersSec', !liveOnly);
   show('#filters', !liveOnly);
-  if (liveOnly) { for (const id of ['#hero','#trendingSec','#continueSec','#collectionsSec','#statusStripSec','#recentSec','#downloadSec','#topRatedSec','#popularSec','#gemsSec','#forYouSec','#viewedSec','#genreChipsSec','#industryChipsSec','#languageChipsSec']) show(id, false); clearInterval(S.heroTimer); return; }
+  if (liveOnly) { for (const id of ['#hero','#trendingSec','#continueSec','#collectionsSec','#statusStripSec','#recentSec','#downloadSec','#topRatedSec','#popularSec','#gemsSec','#forYouSec','#viewedSec','#genreChipsSec','#industryChipsSec','#languageChipsSec','#countryChipsSec']) /* MASTER_PLAN_STAGE17_V379 */ show(id, false); clearInterval(S.heroTimer); return; }
   if (filtering) { const hero = $('#hero'); if (hero) hero.style.display = 'none'; clearInterval(S.heroTimer); }
   else renderHero();
 }
@@ -1427,6 +1428,7 @@ function filteredItems() {
   if (f.genre) items = items.filter(it => it.genre === f.genre);
   if (f.lang) items = items.filter(it => langMatches(it, f.lang)); /* v280 */
   if (f.industry) items = items.filter(it => it.industry === f.industry);
+  if (f.country) items = items.filter(it => it.country === f.country); /* MASTER_PLAN_STAGE17_V379 */
   if (f.year) items = items.filter(it => String(it.year) === f.year);
   if (f.provider) items = items.filter(it => it.provider === f.provider);
   if (f.downloadable) items = items.filter(it => isDownloadableItem(it)); /* MASTER_PLAN_STAGE9_V371: real file-backed only */
@@ -1471,7 +1473,7 @@ function filteredItems() {
      Home, weave natoks evenly through the rest so movies and natoks
      alternate down the page. Other tabs keep their own kind; search,
      filters and other sorts are untouched. */
-  if (!q && S.tab === 'home' && s === 'newest' && !f.genre && !f.lang && !f.industry && !f.year && !f.provider) items = interleaveHome(items);
+  if (!q && S.tab === 'home' && s === 'newest' && !f.genre && !f.lang && !f.industry && !f.country && !f.year && !f.provider) /* MASTER_PLAN_STAGE17_V379 */ items = interleaveHome(items);
   return items;
 }
 function interleaveHome(items) {
@@ -1683,11 +1685,11 @@ function renderCollections() {
     b.append(h('span', { class: 'c-count', text: n + ' ' + t('titles') }));
     b.append(h('span', { class: 'c-go', text: '›' }));
     b.addEventListener('click', () => {
-      Object.assign(S.filters, { genre: '', lang: '', industry: '', year: '', provider: '' });
+      Object.assign(S.filters, { genre: '', lang: '', industry: '', country: '', year: '', provider: '' }); /* MASTER_PLAN_STAGE17_V379 */
       S.filters[c.key] = c.value;
       const si = $('#searchInput'); if (si) si.value = '';
       S.query = '';
-      for (const [sel, k] of [['#filterGenre', 'genre'], ['#filterLang', 'lang'], ['#filterIndustry', 'industry'], ['#filterYear', 'year'], ['#filterProvider', 'provider'], ['#filterSort', 'sort']]) {
+      for (const [sel, k] of [['#filterGenre', 'genre'], ['#filterLang', 'lang'], ['#filterIndustry', 'industry'], ['#filterCountry', 'country'], ['#filterYear', 'year'], ['#filterProvider', 'provider'], ['#filterSort', 'sort']]) { /* MASTER_PLAN_STAGE17_V379 */
         const el = $(sel); if (el) el.value = S.filters[k] || '';
       }
       setTab(c.kind === 'series' ? 'series' : c.kind === 'all' ? 'home' : 'movies'); /* v277 dub all-kinds */
@@ -1718,7 +1720,13 @@ const DATA_LABEL_EN = {
   'হিন্দি': 'Hindi', 'হিন্দি ডাবড': 'Hindi Dubbed',
   'ইংরেজি': 'English', 'উর্দু': 'Urdu', 'জাপানি': 'Japanese',
   'পোলিশ': 'Polish', 'ফিনিশ': 'Finnish', 'ডাচ': 'Dutch', 'ফরাসি': 'French', /* v135 */
-  'উর্দু ডাবড': 'Urdu Dubbed', 'নেপালি': 'Nepali', 'মালায়ালাম': 'Malayalam', 'মালয়ালম': 'Malayalam', 'স্প্যানিশ': 'Spanish', 'ইতালীয়': 'Italian', 'ভোজপুরি ডাবড': 'Bhojpuri Dubbed', 'চেক': 'Czech', 'আইসল্যান্ডীয়': 'Icelandic', 'তেলুগু': 'Telugu', 'চীন': 'China', 'ইতালি': 'Italy', 'হংকং': 'Hong Kong', 'স্যান্ডালউড': 'Sandalwood', 'মেক্সিকো': 'Mexico', 'কানাডা': 'Canada', 'চেক প্রজাতন্ত্র': 'Czech Republic', 'আইসল্যান্ড': 'Iceland' /* v242 */
+  'উর্দু ডাবড': 'Urdu Dubbed', 'নেপালি': 'Nepali', 'মালায়ালাম': 'Malayalam', 'মালয়ালম': 'Malayalam', 'স্প্যানিশ': 'Spanish', 'ইতালীয়': 'Italian', 'ভোজপুরি ডাবড': 'Bhojpuri Dubbed', 'চেক': 'Czech', 'আইসল্যান্ডীয়': 'Icelandic', 'তেলুগু': 'Telugu', 'চীন': 'China', 'ইতালি': 'Italy', 'হংকং': 'Hong Kong', 'স্যান্ডালউড': 'Sandalwood', 'মেক্সিকো': 'Mexico', 'কানাডা': 'Canada', 'চেক প্রজাতন্ত্র': 'Czech Republic', 'আইসল্যান্ড': 'Iceland', /* v242 */
+  /* country (MASTER_PLAN_STAGE17_V379) */
+  'বাংলাদেশ': 'Bangladesh', 'ভারত': 'India', 'আমেরিকা': 'USA', 'যুক্তরাষ্ট্র': 'USA',
+  'পাকিস্তান': 'Pakistan', 'তুরস্ক': 'Turkey', 'জাপান': 'Japan', 'যুক্তরাজ্য': 'United Kingdom',
+  'নেদারল্যান্ডস': 'Netherlands', 'নেপাল': 'Nepal', 'অস্ট্রেলিয়া': 'Australia',
+  'কোরিয়া': 'Korea', 'দক্ষিণ কোরিয়া': 'South Korea', 'ফ্রান্স': 'France',
+  'দক্ষিণ আফ্রিকা': 'South Africa', 'স্পেন': 'Spain', 'জার্মানি': 'Germany', 'থাইল্যান্ড': 'Thailand'
 };
 const labelEn = v => DATA_LABEL_EN[v] || v;
 function buildFilterOptions() {
@@ -1726,6 +1734,7 @@ function buildFilterOptions() {
   const genres = [...new Set(lib.map(x => x.genre).filter(Boolean))].sort();
   const langs = [...new Set(lib.map(x => x.language).filter(Boolean))].sort();
   const industries = [...new Set(lib.map(x => x.industry).filter(Boolean))].sort();
+  const countries = [...new Set(lib.map(x => x.country).filter(Boolean))].sort(); /* MASTER_PLAN_STAGE17_V379 */
   const years = [...new Set(lib.map(x => x.year).filter(Boolean))].sort((a, b) => b - a);
   const fill = (sel, list, allLabel, labelFn) => {
     const el = $(sel); const cur = el.value;
@@ -1739,6 +1748,7 @@ function buildFilterOptions() {
   fill('#filterGenre', genres, 'Genre');
   fill('#filterLang', langs, 'Language', labelEn);
   fill('#filterIndustry', industries, 'Industry', labelEn);
+  fill('#filterCountry', countries, 'Country', labelEn); /* MASTER_PLAN_STAGE17_V379 */
   fill('#filterYear', years, 'Year');
   const provSel = $('#filterProvider'); const provCur = provSel.value;
   provSel.textContent = ''; provSel.append(h('option', { value: '', text: 'Provider' }));
@@ -3908,6 +3918,7 @@ function renderDiscovery(){
     mgRenderGenreChips(libAll); /* MASTER_PLAN_STAGE14_V376 */
     mgRenderIndustryChips(libAll); /* MASTER_PLAN_STAGE15_V377 */
     mgRenderLanguageChips(libAll); /* MASTER_PLAN_STAGE16_V378 */
+    mgRenderCountryChips(libAll); /* MASTER_PLAN_STAGE17_V379 */
   }catch(e){}
   syncSectionVisibility(); /* v277 */
 }
@@ -4017,6 +4028,32 @@ function mgRenderLanguageChips(libAll){
     b.textContent=labelEn(g)+' · '+n;b.setAttribute('aria-label','Language '+labelEn(g)+', '+n+' titles');
     b.addEventListener('click',()=>{
       const sel=document.getElementById('filterLang');if(!sel)return;
+      const opt=[...sel.options].find(o=>o.value.toLowerCase()===g.toLowerCase());
+      if(!opt)return; sel.value=opt.value; sel.dispatchEvent(new Event('change',{bubbles:true}));
+      document.getElementById('gridTitle')?.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+    box.append(b);
+  }
+  sec.hidden=false;
+}
+
+/* MASTER_PLAN_STAGE17_V379 (master plan §2 country sections / §3
+   advanced filters): Home country chips from REAL feed country counts
+   (18+ excluded via visibleLibrary upstream); English display label,
+   tap sets the real country filter with the raw feed value. */
+function mgRenderCountryChips(libAll){
+  const sec=document.getElementById('countryChipsSec'),box=document.getElementById('countryChips');
+  if(!sec||!box)return;
+  const counts=new Map();
+  for(const it of libAll){ const g=(it.country||'').trim(); if(g)counts.set(g,(counts.get(g)||0)+1); }
+  const top=[...counts.entries()].sort((a,b)=>b[1]-a[1]).slice(0,12);
+  if(top.length<3){sec.hidden=true;return;}
+  box.textContent='';
+  for(const [g,n] of top){
+    const b=document.createElement('button');b.type='button';b.className='genre-chip';
+    b.textContent=labelEn(g)+' · '+n;b.setAttribute('aria-label','Country '+labelEn(g)+', '+n+' titles');
+    b.addEventListener('click',()=>{
+      const sel=document.getElementById('filterCountry');if(!sel)return;
       const opt=[...sel.options].find(o=>o.value.toLowerCase()===g.toLowerCase());
       if(!opt)return; sel.value=opt.value; sel.dispatchEvent(new Event('change',{bubbles:true}));
       document.getElementById('gridTitle')?.scrollIntoView({behavior:'smooth',block:'start'});
@@ -8119,7 +8156,7 @@ function bindEvents() {
     lmObs.observe(btn);
   }
   armInfiniteScroll();
-  [['#filterGenre', 'genre'], ['#filterLang', 'lang'], ['#filterIndustry', 'industry'], ['#filterYear', 'year'], ['#filterProvider', 'provider'], ['#filterSort', 'sort']].forEach(([sel, key]) => {
+  [['#filterGenre', 'genre'], ['#filterLang', 'lang'], ['#filterIndustry', 'industry'], ['#filterCountry', 'country'], ['#filterYear', 'year'], ['#filterProvider', 'provider'], ['#filterSort', 'sort']].forEach /* MASTER_PLAN_STAGE17_V379 */(([sel, key]) => {
     $(sel).addEventListener('change', ev => { S.filters[key] = ev.target.value; S.gridShown = 24; renderGrid(); });
   });
   $('#filterSort').value = S.filters.sort; // v130: default sort is 'newest' — show it in the dropdown, not the HTML first option ('rating')

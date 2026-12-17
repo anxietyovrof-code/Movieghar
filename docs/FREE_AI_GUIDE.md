@@ -1494,3 +1494,11 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - Home-এ 🗣️ Languages chips: আসল feed language count (top 12), 18+ বাদ,
   English label দেখাবে (labelEn), tap = আসল language filter (raw value)।
 - Marker `MASTER_PLAN_STAGE16_V378` হারালে bug-scan-এ বাগ।
+
+<!-- MASTER_PLAN_STAGE17_V379 -->
+## অধ্যায় BL — Home country chips + country filter (v379)
+- Home-এ 🌏 Countries chips: আসল feed country count (top 12), 18+ বাদ,
+  English label দেখাবে (labelEn), tap = আসল country filter (raw value)।
+- Filters-এ Country select-ও থাকবে; `S.filters.country` filtering,
+  anyFilterActive, collections reset ও Live TV/18+ hide list-এ থাকতে হবে।
+- Marker `MASTER_PLAN_STAGE17_V379` হারালে bug-scan-এ বাগ।
