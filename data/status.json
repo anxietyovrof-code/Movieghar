@@ -1,16 +1,16 @@
 {
- "checkedAt": "2026-12-17T23:01:46+06:00",
+ "checkedAt": "2026-12-17T23:35:14+06:00",
  "liveChannels": 101,
  "recentFixes": [
-  "স্বাস্থ্য যাচাই সম্পন্ন: দুই হোস্ট ঠিক আছে, স্ট্যাটাস v406-এ হালনাগাদ করা হয়েছে",
+  "Subtitle + page-link name fix v407: সাবটাইটেল সাদা ছবির ঠিক নিচে কালো অংশে একটু উপরে; পেজ লিংকে গিবারিশ নাম বসবে না, 18+ হলে 18+ ট্যাবেই দেখাবে",
   "Owner page-link v406: ওয়েবসাইটের পেজ লিংকও সেভ হবে, সোর্স খুলুন + লিংক টেস্ট, নাম নিজে বসবে",
-  "Downloadable Movies fixed v404: 13 unverified/non-playing IA uploads removed (tombstoned), only original CC-verified downloadable titles remain; Decay/Agent 327/Caminandes 3 lighter fast-start files, Wikimedia 720p-first playback with 1080p fallback"
+  "Downloadable Movies fixed v404: only original CC-verified downloadable titles remain"
  ],
  "titles": {
-  "movies": 2071,
-  "natoks": 2081,
+  "total": 4631,
+  "movies": 2080,
   "series": 469,
-  "total": 4621
+  "natoks": 2082
  },
- "version": "v406"
+ "version": "v407"
 }

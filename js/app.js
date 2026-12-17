@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v406'; /* OWNER_PAGE_LINK_V406 OWNER_ANY_SITE_LINK_V405 DOWNLOADABLE_ORIGINAL_V404 BUGFIX_SCAN_V403 INSTALL_ABOVE_CLEAN_V396 RESTORE_DUB_COLLECTIONS_V402 REMOVE_CHARGE_SINGULARITY_V401 SMART_CHIPS_REMOVE_V400 TOP_ACTORS_DEDUP_V399 TV_INTERFACE_V398 SEARCH_SUGGEST_V397 DESKTOP_CLEAR_SEARCH_V395 DUB_SEARCH_CHIPS_V394 STICKY_TABS_V393 MASTER_PLAN_STAGE30_V392 MASTER_PLAN_STAGE29_V391 MASTER_PLAN_STAGE28_V390 MASTER_PLAN_STAGE27_V389 MASTER_PLAN_STAGE26_V388 MASTER_PLAN_STAGE25_V387 MASTER_PLAN_STAGE24_V386 MASTER_PLAN_STAGE23_V385 MASTER_PLAN_STAGE22_V384 MASTER_PLAN_STAGE21_V383 MASTER_PLAN_STAGE20_V382 MASTER_PLAN_STAGE19_V381 MASTER_PLAN_STAGE18_V380 MASTER_PLAN_STAGE17_V379 MASTER_PLAN_STAGE16_V378 MASTER_PLAN_STAGE15_V377 MASTER_PLAN_STAGE14_V376 MASTER_PLAN_STAGE13_V375 MASTER_PLAN_STAGE12_V374 MASTER_PLAN_STAGE11_V373 MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v407'; /* OWNER_PAGE_LINK_NAME_FIX_V407 SUBTITLE_BELOW_WHITE_V407 OWNER_PAGE_LINK_V406 OWNER_ANY_SITE_LINK_V405 DOWNLOADABLE_ORIGINAL_V404 BUGFIX_SCAN_V403 INSTALL_ABOVE_CLEAN_V396 RESTORE_DUB_COLLECTIONS_V402 REMOVE_CHARGE_SINGULARITY_V401 SMART_CHIPS_REMOVE_V400 TOP_ACTORS_DEDUP_V399 TV_INTERFACE_V398 SEARCH_SUGGEST_V397 DESKTOP_CLEAR_SEARCH_V395 DUB_SEARCH_CHIPS_V394 STICKY_TABS_V393 MASTER_PLAN_STAGE30_V392 MASTER_PLAN_STAGE29_V391 MASTER_PLAN_STAGE28_V390 MASTER_PLAN_STAGE27_V389 MASTER_PLAN_STAGE26_V388 MASTER_PLAN_STAGE25_V387 MASTER_PLAN_STAGE24_V386 MASTER_PLAN_STAGE23_V385 MASTER_PLAN_STAGE22_V384 MASTER_PLAN_STAGE21_V383 MASTER_PLAN_STAGE20_V382 MASTER_PLAN_STAGE19_V381 MASTER_PLAN_STAGE18_V380 MASTER_PLAN_STAGE17_V379 MASTER_PLAN_STAGE16_V378 MASTER_PLAN_STAGE15_V377 MASTER_PLAN_STAGE14_V376 MASTER_PLAN_STAGE13_V375 MASTER_PLAN_STAGE12_V374 MASTER_PLAN_STAGE11_V373 MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -4530,6 +4530,7 @@ function resetVideoElement() {
   v.style.filter = ''; // v201: brightness swipe reset
   if (P.metaHandler) { try { v.removeEventListener('loadedmetadata', P.metaHandler); } catch (e) {} P.metaHandler = null; }
   if (P.subTrack) { try { P.subTrack.remove(); } catch (e) {} P.subTrack = null; }
+  { const w = $('#playerWrap'); if (w) w.classList.remove('mg-sub-safe'); } /* SUBTITLE_BELOW_WHITE_V407 */
   try { v.load(); } catch (e) {}
   setTimeout(() => { P.resetting = false; }, 0);
   P.candidates = [];
@@ -5210,13 +5211,11 @@ function playYoutube(epItem) {
     if (P.ytFrame) { P.ytFrame.remove(); P.ytFrame = null; }
     const fr = h('iframe', { allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture', allowfullscreen: 'true', title: epItem.name });
     fr.id = 'ytPlayerFrame';
-    // SUBTITLE_BELOW_PICTURE_V337 (owner 2026-12-15): captions
-    // just below the video picture, not at the very bottom. CSS
-    // sizes/centres the mg-sub-safe frame so the picture stays
-    // put and YouTube's caption lands in the black right under
-    // it (portrait), or raised higher above the controls (wide).
-    // Player look/rules otherwise unchanged; class
-    // drops when user turns CC off.
+    // SUBTITLE_BELOW_WHITE_V407 (owner 2026-12-17): captions in
+    // the black just below the white picture, a little up.
+    // mgSubFrameSize() + CSS centre a picture+caption-strip frame
+    // in portrait and landscape. Player look/rules otherwise
+    // unchanged; class drops when user turns CC off.
     if (mgEnglishMovie && P.ytSubOffFor !== (epItem.youtubeId || '')) { fr.classList.add('mg-sub-safe'); wrap.classList.add('mg-sub-safe'); } else wrap.classList.remove('mg-sub-safe');
     fr.setAttribute('referrerpolicy', 'unsafe-url');
     // v201 (Vega-style): the frame fills the ENTIRE wrap (top:0,
@@ -5239,6 +5238,7 @@ function playYoutube(epItem) {
     fr.addEventListener('error', onYtFail);
     P.ytFrame = fr;
     wrap.append(fr);
+    mgSubFrameSize(); /* SUBTITLE_BELOW_WHITE_V407 */
     fr.src = mode === 'channel' ? ytSrcChannel : mode === 'playlist' ? ytSrcPlaylist : ytSrcVideo; // set AFTER the listeners — no load-before-listen race
     armYtWatchdog(fr, mode); // v92: armed at load, not at done() — a frame that never loads must still hit the deadline
     clearTimeout(P.ytTimer);
@@ -5735,6 +5735,7 @@ function ytSetCaption(lang) {
   P.ytSubOffFor = '';
   const w = $('#playerWrap'); if (w) w.classList.add('mg-sub-safe');
   if (P.ytFrame) P.ytFrame.classList.add('mg-sub-safe');
+  mgSubFrameSize(); /* SUBTITLE_BELOW_WHITE_V407 */
   try { if (P.ytPlayer.loadModule) P.ytPlayer.loadModule('captions'); } catch (e) {}
   let tracks = null; try { tracks = P.ytPlayer.getOption('captions', 'tracklist'); } catch (e) {}
   const find = c => (tracks || []).find(x => x && String(x.languageCode || '').toLowerCase().startsWith(c));
@@ -5834,6 +5835,7 @@ function setPlayerLock(on, silent) {
 // fullscreen. P.fitMode is always what is RENDERED now, so the Fit label
 // and the picture always agree.
 function applyFit() {
+  mgSubFrameSize(); /* SUBTITLE_BELOW_WHITE_V407: rotation/resize/fullscreen */
   const mode = P.fitMode || 'fit';
   const v = video();
   const frame = P.ytFrame || P.embedFrame; /* OWNER_ANY_SITE_LINK_V405 */
@@ -5962,10 +5964,10 @@ function openPlayerMenu(kind) {
         add('English subtitle', curLang === 'en' && !(curTrack && curTrack.translationLanguage), () => { P.ytSubManualFor = (P.item && P.item.youtubeId) || ''; ytSetCaption('en'); });
       }
       let tracks = null; try { tracks = P.ytPlayer.getOption('captions', 'tracklist'); } catch (e) {}
-      if (tracks && tracks.length) tracks.forEach(tr => add(tr.languageName || tr.languageCode, curLang === tr.languageCode && !(curTrack && curTrack.translationLanguage), () => { P.ytSubManualFor = (P.item && P.item.youtubeId) || ''; try { P.ytPlayer.setOption('captions', 'track', { languageCode: tr.languageCode }); } catch (e) {} setSubsLabel(tr.languageName || tr.languageCode); }));
-      else add('English', curLang === 'en', () => { try { P.ytPlayer.setOption('captions', 'track', { languageCode: 'en' }); } catch (e) {} setSubsLabel('English'); });
+      if (tracks && tracks.length) tracks.forEach(tr => add(tr.languageName || tr.languageCode, curLang === tr.languageCode && !(curTrack && curTrack.translationLanguage), () => { P.ytSubManualFor = (P.item && P.item.youtubeId) || ''; const w = $('#playerWrap'); if (w) w.classList.add('mg-sub-safe'); if (P.ytFrame) P.ytFrame.classList.add('mg-sub-safe'); mgSubFrameSize(); try { P.ytPlayer.setOption('captions', 'track', { languageCode: tr.languageCode }); } catch (e) {} setSubsLabel(tr.languageName || tr.languageCode); })); /* SUBTITLE_BELOW_WHITE_V407 */
+      else add('English', curLang === 'en', () => { const w = $('#playerWrap'); if (w) w.classList.add('mg-sub-safe'); if (P.ytFrame) P.ytFrame.classList.add('mg-sub-safe'); mgSubFrameSize(); try { P.ytPlayer.setOption('captions', 'track', { languageCode: 'en' }); } catch (e) {} setSubsLabel('English'); }); /* SUBTITLE_BELOW_WHITE_V407 */
     } else {
-      add(t('noSubs'), !P.subTrack, () => { if (P.subTrack) { P.subTrack.remove(); P.subTrack = null; } setSubsLabel(t('noSubs')); });
+      add(t('noSubs'), !P.subTrack, () => { if (P.subTrack) { P.subTrack.remove(); P.subTrack = null; } const w = $('#playerWrap'); if (w) w.classList.remove('mg-sub-safe'); setSubsLabel(t('noSubs')); }); /* SUBTITLE_BELOW_WHITE_V407 */
       add('＋ Upload .srt / .vtt…', false, () => pickSubtitleFile());
       const it = P.item;
       if (it && it.subs) it.subs.forEach(s => add(s.label || 'Subtitle', false, () => { attachSubtitle(s.text, s.label); setSubsLabel(s.label || 'Subtitle'); }));
@@ -6015,20 +6017,47 @@ function openPlayerMenu(kind) {
   }
   menu.hidden = false;
 }
-function mgSubLinePct() {
-  // SUBTITLE_BELOW_PICTURE_V337: native cue line sits just below
-  // the picture (letterbox bottom + ~30px), not at the very
-  // bottom of the screen. Wide/landscape (picture fills height)
-  // clamps to 85%, above the bottom controls.
+function mgSubFrameSize() {
+  // SUBTITLE_BELOW_WHITE_V407 (owner 2026-12-17): size the frame
+  // as picture + black caption strip, centred in the wrap, so the
+  // subtitle sits in the black just below the white picture area,
+  // a little up — portrait and landscape. Portrait strip 128px
+  // total (64 above + 64 below the picture), wide 112px total.
   try {
-    const w = $('#playerWrap'); const r = w && w.getBoundingClientRect();
+    const w = $('#playerWrap'); if (!w || !w.classList.contains('mg-sub-safe')) return;
+    const r = w.getBoundingClientRect();
+    if (!r || r.width <= 0 || r.height <= 0) return;
+    let aspect = 16 / 9;
+    const v = video();
+    if (P.subTrack && v && v.videoWidth > 0 && v.videoHeight > 0) aspect = v.videoWidth / v.videoHeight;
+    const wide = r.width / r.height >= aspect;
+    const strip = wide ? Math.max(64, Math.min(112, r.height * 0.28))
+                       : Math.max(72, Math.min(128, r.height * 0.22));
+    const picH = Math.max(80, Math.min(r.width / aspect, r.height - strip));
+    const frameW = Math.min(r.width, picH * aspect);
+    const frameH = Math.min(r.height, picH + strip);
+    w.style.setProperty('--mg-sub-frame-w', Math.round(frameW) + 'px');
+    w.style.setProperty('--mg-sub-frame-h', Math.round(frameH) + 'px');
+  } catch (e) {}
+}
+function mgSubLinePct() {
+  // SUBTITLE_BELOW_WHITE_V407: native cue line just below the
+  // white picture (picture bottom + 12px, a little up), inside
+  // the black strip mgSubFrameSize() reserved — never on the
+  // picture, never at the very bottom.
+  try {
+    mgSubFrameSize();
+    const v = video(); const r = v && v.getBoundingClientRect();
     if (r && r.width > 0 && r.height > 0) {
-      const ph = Math.min(r.height, r.width * 9 / 16);
-      const pct = (((r.height + ph) / 2 + 30) / r.height) * 100;
-      return Math.max(60, Math.min(85, Math.round(pct)));
+      let aspect = 16 / 9;
+      if (v.videoWidth > 0 && v.videoHeight > 0) aspect = v.videoWidth / v.videoHeight;
+      const picH = (P.fitMode === 'crop' || P.fitMode === 'stretch')
+        ? r.height : Math.min(r.height, r.width / aspect);
+      const pct = (((r.height + picH) / 2 + 12) / r.height) * 100;
+      return Math.max(80, Math.min(97, Math.round(pct)));
     }
   } catch (e) {}
-  return 78;
+  return 92;
 }
 function srtToVtt(text) {
   const mgLine = 'line:' + mgSubLinePct() + '%';
@@ -6041,6 +6070,9 @@ function srtToVtt(text) {
 function attachSubtitle(text, label) {
   const v = video();
   if (P.subTrack) P.subTrack.remove();
+  const w = $('#playerWrap'); if (w) w.classList.add('mg-sub-safe'); /* SUBTITLE_BELOW_WHITE_V407 */
+  mgSubFrameSize();
+  if (v && !(v.videoWidth > 0)) v.addEventListener('loadedmetadata', mgSubFrameSize, { once: true });
   const vtt = srtToVtt(text);
   const url = URL.createObjectURL(new Blob([vtt], { type: 'text/vtt' }));
   const track = h('track', { kind: 'subtitles', label: label || 'Subtitle', srclang: 'bn', src: url });
@@ -7051,7 +7083,12 @@ function mgOwnerNameFromLink(parsed, raw) {
     last = last.replace(/\.(mp4|webm|mov|ogv|mkv|m4v|m3u8|html?|php)$/i, '').replace(/[._-]+/g, ' ')
       .replace(/\b(720p|1080p|2160p|4k|hd|full movie|webrip|bluray|x264|x265|hevc)\b/gi, ' ')
       .replace(/\s+/g, ' ').trim();
-    if (last && last.length > 2 && !/^[a-z0-9]{8,}$/i.test(last)) return last.replace(/\b\w/g, c => c.toUpperCase());
+    /* OWNER_PAGE_LINK_NAME_FIX_V407: token-like last segments (long gibberish
+       words from download-page URLs) are NOT a movie name — fall through
+       to the hostname label so the card is findable, and the owner can
+       type the real name. Legit file names keep working. */
+    const tokenLike = last.split(' ').some(w => w.length > 20) || (last.length > 60 && /[0-9]/.test(last));
+    if (last && last.length > 2 && !tokenLike && !/^[a-z0-9]{8,}$/i.test(last)) return last.replace(/\b\w/g, c => c.toUpperCase());
   } catch (e) {}
   try { const u2 = new URL(mgOwnerExtractLink(raw)); if (parsed && parsed.pageLink) return 'ওয়েবসাইট লিংক — ' + u2.hostname.replace(/^www\./,''); } catch (e) {} /* OWNER_PAGE_LINK_V406: page link never blocked for missing name */
   return '';
@@ -8712,7 +8749,9 @@ function bindEvents() {
     if (res.dup) { if (msg) msg.textContent = 'ℹ️ এটা আগেই যোগ করা আছে: ' + res.dup.name; toast('আগেই আছে'); return; }
     mgOwnerResetForm();
     toast('✅ যোগ হয়েছে: ' + item.name);
-    if (msg && item.pageLink) msg.textContent = '✅ পেজ লিংক সেভ হয়েছে — Home-এর Recently Added-এ দেখাবে। ভেতরে না চললে মুভিতে টাপ করে সোর্স খুলুন।';
+    if (msg && item.pageLink) msg.textContent = item.adult
+      ? '✅ পেজ লিংক সেভ হয়েছে — 🔞 18+ ট্যাবে সবার আগে দেখাবে (Recently Added-এ আসবে না)। Admin-এর নিচের তালিকায় ✏️ চেপে আসল নাম লিখে দিলে খুঁজে পাওয়া সহজ হবে।'
+      : '✅ পেজ লিংক সেভ হয়েছে — Home-এর Recently Added-এ সবার আগে দেখাবে। নামটা ঠিক না থাকলে Admin-এর নিচের তালিকায় ✏️ চেপে আসল নাম লিখে দিন। ভেতরে না চললে মুভিতে টাপ করে সোর্স খুলুন।'; /* OWNER_PAGE_LINK_NAME_FIX_V407 */
     else if (msg) msg.textContent = res.cloud
       ? '✅ সাইটে যোগ হয়েছে, সবার জন্য সেভ হয়েছে। Home-এর Recently Added-এ সবার আগে দেখাবে, নিচের তালিকায় ▶ চাপলেই চলবে।'
       : '✅ এই ফোনে যোগ হয়েছে — Home-এর Recently Added-এ সবার আগে দেখাবে। সবার জন্য যেতে Admin লগইন লাগবে — লগইন করে আবার সেভ করুন।';

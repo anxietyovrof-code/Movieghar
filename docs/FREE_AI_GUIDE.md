@@ -1680,3 +1680,17 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 ## CL. Owner page links (v406)
 - Admin owner-add accepts website PAGE links gracefully: saved/shown, source-open + link-test, auto name; embed-blocked pages open source. Owner lane only; Muse/free AI never preload piracy/unofficial links, never delete/hide ownerAdded.
 - Marker `OWNER_PAGE_LINK_V406` হারালে bug-scan-এ বাগ।
+
+<!-- SUBTITLE_BELOW_WHITE_V407 -->
+## অধ্যায় CM — সাবটাইটেল সাদা ছবির নিচে কালোতে (v407)
+- মালিকের নির্দেশ (2026-12-17): "ভিডিও এর সাদা অংশের নিচে" — সাবটাইটেল সাদা ছবির ঠিক নিচে কালো অংশে, একটু উপরে থাকবে; ছবির উপরে নয়, একদম নিচেও নয়।
+- `mgSubFrameSize()` ফ্রেমকে picture + black caption strip হিসেবে মাপে (portrait মোট 128px, wide/landscape মোট 112px, মাঝখানে centred; `--mg-sub-frame-w/h`), তাই YouTube caption পোর্ট্রেট ও ল্যান্ডস্কেপ দুটোতেই ছবির নিচের কালোতে পড়ে। Rotation/resize/fullscreen-এ `applyFit()` আবার মাপে।
+- Native subtitle: `mgSubLinePct()` আসল video aspect ধরে picture bottom + 12px (80–97% clamp), `attachSubtitle` mg-sub-safe চালু করে; CC off/reset-এ class সরে ফ্রেম full size ফিরে আসে।
+- Player look freeze অপরিবর্তিত — এটা শুধু মালিকের চাওয়া subtitle-position ব্যতিক্রম। Marker `SUBTITLE_BELOW_WHITE_V407` হারালে bug-scan-এ বাগ।
+
+<!-- OWNER_PAGE_LINK_NAME_FIX_V407 -->
+## অধ্যায় CN — পেজ লিংকের নাম গিবারিশ হবে না (v407)
+- মালিকের অভিযোগ (2026-12-17): পেজ লিংক যোগ করলে "আসে না" — কারণ লিংকের শেষের লম্বা token কোডটাই নাম হয়ে বসতো, কার্ড চেনা যেত না, নাম দিয়ে সার্চেও আসতো না।
+- Token-like শেষ অংশ (কোনো শব্দ ২০ অক্ষরের বেশি, বা ৬০+ অক্ষর ও সংখ্যা থাকলে) নাম নয় — "ওয়েবসাইট লিংক — hostname" বসবে; আসল ফাইল নাম (যেমন The Dark Knight Rises 2012) আগের মতোই নাম পাবে।
+- 🔞 18+ পেজ লিংক সেভ হলে মেসেজে 18+ ট্যাবের কথা বলতে হবে, Recently Added-এর নয় (18+ ওখানে আসে না)।
+- কোনো লিংক preload করা যাবে না — বক্স খালি, মালিক নিজে যা বসাবেন সেটাই। Marker `OWNER_PAGE_LINK_NAME_FIX_V407` হারালে bug-scan-এ বাগ।
