@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v385'; /* MASTER_PLAN_STAGE23_V385 MASTER_PLAN_STAGE22_V384 MASTER_PLAN_STAGE21_V383 MASTER_PLAN_STAGE20_V382 MASTER_PLAN_STAGE19_V381 MASTER_PLAN_STAGE18_V380 MASTER_PLAN_STAGE17_V379 MASTER_PLAN_STAGE16_V378 MASTER_PLAN_STAGE15_V377 MASTER_PLAN_STAGE14_V376 MASTER_PLAN_STAGE13_V375 MASTER_PLAN_STAGE12_V374 MASTER_PLAN_STAGE11_V373 MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v386'; /* MASTER_PLAN_STAGE24_V386 MASTER_PLAN_STAGE23_V385 MASTER_PLAN_STAGE22_V384 MASTER_PLAN_STAGE21_V383 MASTER_PLAN_STAGE20_V382 MASTER_PLAN_STAGE19_V381 MASTER_PLAN_STAGE18_V380 MASTER_PLAN_STAGE17_V379 MASTER_PLAN_STAGE16_V378 MASTER_PLAN_STAGE15_V377 MASTER_PLAN_STAGE14_V376 MASTER_PLAN_STAGE13_V375 MASTER_PLAN_STAGE12_V374 MASTER_PLAN_STAGE11_V373 MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -513,7 +513,7 @@ function feedItemToTitle(m, i, providerId) {
     videoUrl: m.videoUrl || '', poster: m.poster || null,
     youtubeId: m.youtubeId || '',
     episodes: (m.episodes || []).map(ep => ({ title: ep.title || '', youtubeId: ep.youtubeId || '', video: ep.video || '', videoUrl: ep.videoUrl || '', poster: ep.poster || (ep.youtubeId ? 'https://i.ytimg.com/vi/' + ep.youtubeId + '/maxresdefault.jpg' : ''), note: ep.note || '' })), /* v295: derivable maxres ep posters stripped from feed (413), rebuilt here */
-    cast: Array.isArray(m.cast) ? m.cast : [], aRated: !!m.aRated, totalEpisodes: m.totalEpisodes || null, /* v242: were dropped — actor search/chips, A-rated badge, episode counts never worked */
+    cast: Array.isArray(m.cast) ? m.cast : [], director: m.director || '', writer: m.writer || '', /* MASTER_PLAN_STAGE24_V386: director/writer were dropped here, so director/writer chips+search+detail never saw feed data */ aRated: !!m.aRated, totalEpisodes: m.totalEpisodes || null, /* v242: were dropped — actor search/chips, A-rated badge, episode counts never worked */
     provider: providerId, providerName: m.providerName || providerName(providerId),
     iaId: iaIdFromUrl(m.videoUrl)
   };
@@ -1349,13 +1349,14 @@ function syncSectionVisibility() {
   show('#studioChipsSec', !filtering && S.tab === 'home'); /* MASTER_PLAN_STAGE21_V383 */
   show('#actorChipsSec', !filtering && S.tab === 'home'); /* MASTER_PLAN_STAGE22_V384 */
   show('#directorChipsSec', !filtering && S.tab === 'home'); /* MASTER_PLAN_STAGE23_V385 */
+  show('#writerChipsSec', !filtering && S.tab === 'home'); /* MASTER_PLAN_STAGE24_V386 */
   /* LIVE_TV_ONLY_V324 (owner 2026-12-14): Live TV tab = ONLY Live TV
      channels. No hero, filters, Trending/Continue/Collections/discovery
      rows, Providers/Mega Repo or any movie option there (18+ same). */
   const liveOnly = (S.tab === 'livetv' || S.tab === 'adult');
   show('#providersSec', !liveOnly);
   show('#filters', !liveOnly);
-  if (liveOnly) { for (const id of ['#hero','#trendingSec','#continueSec','#collectionsSec','#statusStripSec','#recentSec','#downloadSec','#topRatedSec','#popularSec','#gemsSec','#forYouSec','#viewedSec','#genreChipsSec','#industryChipsSec','#languageChipsSec','#countryChipsSec','#yearChipsSec','#ratingChipsSec','#kindChipsSec','#studioChipsSec','#actorChipsSec','#directorChipsSec']) /* MASTER_PLAN_STAGE23_V385 */ show(id, false); clearInterval(S.heroTimer); return; }
+  if (liveOnly) { for (const id of ['#hero','#trendingSec','#continueSec','#collectionsSec','#statusStripSec','#recentSec','#downloadSec','#topRatedSec','#popularSec','#gemsSec','#forYouSec','#viewedSec','#genreChipsSec','#industryChipsSec','#languageChipsSec','#countryChipsSec','#yearChipsSec','#ratingChipsSec','#kindChipsSec','#studioChipsSec','#actorChipsSec','#directorChipsSec','#writerChipsSec']) /* MASTER_PLAN_STAGE24_V386 */ show(id, false); clearInterval(S.heroTimer); return; }
   if (filtering) { const hero = $('#hero'); if (hero) hero.style.display = 'none'; clearInterval(S.heroTimer); }
   else renderHero();
 }
@@ -3934,6 +3935,7 @@ function renderDiscovery(){
     mgRenderStudioChips(libAll); /* MASTER_PLAN_STAGE21_V383 */
     mgRenderActorChips(libAll); /* MASTER_PLAN_STAGE22_V384 */
     mgRenderDirectorChips(libAll); /* MASTER_PLAN_STAGE23_V385 */
+    mgRenderWriterChips(libAll); /* MASTER_PLAN_STAGE24_V386 */
   }catch(e){}
   syncSectionVisibility(); /* v277 */
 }
@@ -4225,6 +4227,35 @@ function mgRenderDirectorChips(libAll){
   for(const [g,n] of top){
     const b=document.createElement('button');b.type='button';b.className='genre-chip';
     b.textContent=g+' · '+n;b.setAttribute('aria-label','Director '+g+', '+n+' titles');
+    b.addEventListener('click',()=>{
+      const inp=document.getElementById('searchInput');if(!inp)return;
+      inp.value=g; inp.dispatchEvent(new Event('input',{bubbles:true}));
+      document.getElementById('gridTitle')?.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+    box.append(b);
+  }
+  sec.hidden=false;
+}
+
+/* MASTER_PLAN_STAGE24_V386 (master plan §2/§3 writer sections):
+   Home Top Writers chips from REAL feed writer counts (18+ excluded
+   via visibleLibrary upstream); tap runs the real writer search.
+   Verified writer data only, never guessed. No login/mail wall,
+   player untouched. */
+function mgRenderWriterChips(libAll){
+  const sec=document.getElementById('writerChipsSec'),box=document.getElementById('writerChips');
+  if(!sec||!box)return;
+  const counts=new Map();
+  for(const it of libAll){
+    const raw=Array.isArray(it.writer)?it.writer:String(it.writer||'').split(/[,;]/);
+    for(const part of raw){ const g=String(part||'').trim(); if(g.length>1)counts.set(g,(counts.get(g)||0)+1); }
+  }
+  const top=[...counts.entries()].filter(e=>e[1]>=3).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,12);
+  if(top.length<3){sec.hidden=true;return;}
+  box.textContent='';
+  for(const [g,n] of top){
+    const b=document.createElement('button');b.type='button';b.className='genre-chip';
+    b.textContent=g+' · '+n;b.setAttribute('aria-label','Writer '+g+', '+n+' titles');
     b.addEventListener('click',()=>{
       const inp=document.getElementById('searchInput');if(!inp)return;
       inp.value=g; inp.dispatchEvent(new Event('input',{bubbles:true}));

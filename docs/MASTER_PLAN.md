@@ -185,7 +185,8 @@ D. DONE v364 maintenance + analytics export; DONE v365 Top Rated +
     DONE v382 Home Browse kind chips (real feed kind counts, tap = Movies/Series/Natok tab);
     DONE v383 Home Studios chips + Studio filter (real providerName counts, tap/select = studio filter);
     DONE v384 Home Top Actors chips (real cast counts, tap = actor search);
-    DONE v385 Home Top Directors chips (real director counts, tap = director search).
+    DONE v385 Home Top Directors chips (real director counts, tap = director search);
+    DONE v386 Home Top Writers chips + director/writer feed preservation fix.
    Radio/EPG still C.
 E. Code-splitting/minification only with full QA regression pass.
 F. Server-dependent: Google sign-in/public accounts, true sync, push
@@ -235,3 +236,10 @@ G. Google indexing + custom domain (owner money decision).
   top 12 (min 3 titles), 18+ excluded; tap runs real director search.
   Verified director data only, never guessed.
 - Free-AI guide ch. BR + bug-scan marker MASTER_PLAN_STAGE23_V385.
+
+## Stage 24 done (v386, 2026-12-17)
+- Home ✍️ Top Writers chips (§2/§3): real feed writer counts
+  top 12 (min 3 titles), 18+ excluded; tap runs real writer search.
+- Fixed feedItemToTitle dropping director/writer, so director and
+  writer chips, search and detail credits now see verified feed data.
+- Free-AI guide ch. BS + bug-scan marker MASTER_PLAN_STAGE24_V386.

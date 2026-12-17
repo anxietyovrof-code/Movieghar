@@ -1539,3 +1539,11 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - Tap = আসল director search চলবে; Live TV/18+ অবস্থায় section লুকানো থাকবে।
 - Director তথ্য যাচাই করা হলেই; অনুমানে নাম বসানো যাবে না।
 - Marker `MASTER_PLAN_STAGE23_V385` হারালে bug-scan-এ বাগ।
+
+<!-- MASTER_PLAN_STAGE24_V386 -->
+## অধ্যায় BS — Home Top Writers chips (v386)
+- Home-এ ✍️ Top Writers chips: আসল feed writer count (top 12, কমপক্ষে ৩ টাইটেল), 18+ বাদ।
+- Tap = আসল writer search চলবে; Live TV/18+ অবস্থায় section লুকানো থাকবে।
+- feedItemToTitle-এ director/writer অবশ্যই রাখতে হবে, নাহলে director/writer chips, search ও detail credit ফাঁকা হবে।
+- Writer তথ্য যাচাই করা হলেই; অনুমানে নাম বসানো যাবে না।
+- Marker `MASTER_PLAN_STAGE24_V386` হারালে bug-scan-এ বাগ।
