@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v372'; /* MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v373'; /* MASTER_PLAN_STAGE11_V373 MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -8991,6 +8991,7 @@ if ('serviceWorker' in navigator) {
   +'<div class="detail-actions"><button class="btn" id="mgHealthBtn" type="button">🩺 Health dashboard</button>'
   +'<button class="btn" id="mgExportBtn" type="button">💾 Backup watchlist/settings</button>'
   +'<button class="btn" id="mgShareWlBtn" type="button">🔗 Share watchlist link</button>'
+  +'<button class="btn" id="mgMyStatsBtn" type="button">📊 My stats</button>' /* MASTER_PLAN_STAGE11_V373 */
   +'<label class="btn">♻ Restore<input id="mgImportFile" type="file" accept=".json" hidden></label></div>'
   +'<p class="hint" id="mgHealthOut" aria-live="polite"></p>';
   card.appendChild(d);
@@ -9014,6 +9015,20 @@ if ('serviceWorker' in navigator) {
     const url=location.origin+location.pathname+'?wl='+enc;
     try{ if(navigator.share){await navigator.share({title:'মুভিঘর Watchlist',url});return} throw 0 }
     catch(e){ try{await navigator.clipboard.writeText(url);toast('🔗 Watchlist লিংক কপি হয়েছে')}catch(_){toast(url)} }
+  };
+  /* MASTER_PLAN_STAGE11_V373 (master plan §17/§12 advanced analytics, honest local version):
+     real counts from this device only — watchlist, favorites, history, likes,
+     my reviews, favorite channels. No server, no fake visitor numbers. */
+  document.getElementById('mgMyStatsBtn').onclick=()=>{
+    const cnt=v=>{try{const x=typeof v==='string'?JSON.parse(localStorage.getItem(v)||'null'):v;return Array.isArray(x)?x.length:(x&&typeof x==='object'?Object.keys(x).length:0)}catch(e){return 0}};
+    const likes=(()=>{try{return JSON.parse(localStorage.getItem('cg_likes')||'{}')}catch(e){return{}}})();
+    const lv=Object.values(likes);
+    document.getElementById('mgHealthOut').innerHTML='<b>📊 My stats (this device)</b><br>'
+     +'Watchlist: '+(S.watchlist?S.watchlist.size:0)+' · Favorites: '+(S.favorites?S.favorites.size:0)+'<br>'
+     +'History: '+cnt(S.history)+' · Continue watching: '+cnt(S.progress||S.resume||{})+'<br>'
+     +'👍 '+lv.filter(x=>x===1||x==='like').length+' · 👎 '+lv.filter(x=>x===-1||x==='dislike').length
+     +' · My reviews: '+cnt('cg_myReviews')+'<br>'
+     +'⭐ Favorite channels: '+cnt('cg_favChannels')+' · Recent channels: '+cnt('mgRecentChannels');
   };
   document.getElementById('mgImportFile').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const data=JSON.parse(t);
    Object.entries(data.store||{}).forEach(([k,v])=>{if(/^(mg|settings|watch|hist|fav)/i.test(k))localStorage.setItem(k,v)});

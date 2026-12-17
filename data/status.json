@@ -2,9 +2,9 @@
  "checkedAt": "2026-12-17T19:19:42.953737+06:00",
  "liveChannels": 101,
  "recentFixes": [
+  "Master plan stage 11: My Stats local analytics (v373)",
   "Master plan stage 10: Live TV favorite channels star + chip (v372)",
-  "Master plan stage 9: See All on Home rows + downloadable-only filter (v371)",
-  "Master plan stage 8: TV remote / keyboard arrow navigation (v370)"
+  "Master plan stage 9: See All on Home rows + downloadable-only filter (v371)"
  ],
  "titles": {
   "total": 4624,
@@ -12,5 +12,5 @@
   "series": 469,
   "natoks": 2074
  },
- "version": "v372"
+ "version": "v373"
 }

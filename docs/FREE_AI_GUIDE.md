@@ -1454,3 +1454,10 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - Live TV প্রিয় চ্যানেল: কার্ডে ⭐ star, এই ডিভাইসে সেভ
   (cg_favChannels), প্রিয়গুলো আগে + ⭐ chip। Login/server নয়।
 - Marker `MASTER_PLAN_STAGE10_V372` হারালে bug-scan-এ বাগ।
+
+## অধ্যায় BF — Master Plan Stage 11 (v373, 2026-12-17)
+<!-- MASTER_PLAN_STAGE11_V373 -->
+- Settings-এ 📊 My stats: এই ডিভাইসের আসল কাউন্ট (watchlist,
+  favorites, history, continue, like/dislike, my reviews, প্রিয়/
+  recent চ্যানেল)। Server/fake visitor সংখ্যা কখনো নয়।
+- Marker `MASTER_PLAN_STAGE11_V373` হারালে bug-scan-এ বাগ।

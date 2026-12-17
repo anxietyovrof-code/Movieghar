@@ -85,6 +85,12 @@ MASTER_PLAN_STAGE7_V369.
 - APP_VERSION aligned v370->v372 (sw was v371).
 - Free-AI guide ch. BE + bug-scan marker MASTER_PLAN_STAGE10_V372
 
+## Stage 11 done (v373, 2026-12-17)
+- My Stats (§17/§12): Settings button shows real on-device counts —
+  watchlist, favorites, history, continue watching, likes/dislikes,
+  my reviews, favorite/recent channels. No server/fake numbers.
+- Free-AI guide ch. BF + bug-scan marker MASTER_PLAN_STAGE11_V373
+
 ## Already existed before this plan (verified in audit)
 1 UI/UX: responsive, AMOLED dark, themes, skeleton, glass, touch effects,
   one-hand mobile. Light mode: theme exists in settings (verify on phone).
@@ -149,7 +155,8 @@ D. DONE v364 maintenance + analytics export; DONE v365 Top Rated +
    DONE v369 storage notice + update notice;
    DONE v370 TV remote/keyboard arrow navigation;
    DONE v371 See All rows + downloadable filter;
-   DONE v372 favorite Live TV channels.
+   DONE v372 favorite Live TV channels;
+   DONE v373 My Stats (local analytics).
    Radio/EPG still C.
 E. Code-splitting/minification only with full QA regression pass.
 F. Server-dependent: Google sign-in/public accounts, true sync, push
