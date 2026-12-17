@@ -1,16 +1,16 @@
 {
- "checkedAt": "2026-12-17T19:24:50.318456+06:00",
+ "checkedAt": "2026-12-17T19:30:03.846342+06:00",
  "liveChannels": 101,
  "recentFixes": [
+  "Master plan stage 13: Most Popular row, real view counts (v375)",
   "Master plan stage 12: new-since-last-visit notice (v374)",
-  "Master plan stage 11: My Stats local analytics (v373)",
-  "Master plan stage 10: Live TV favorite channels star + chip (v372)"
+  "Master plan stage 11: My Stats local analytics (v373)"
  ],
  "titles": {
-  "total": 4624,
+  "total": 4625,
   "movies": 2081,
   "series": 469,
-  "natoks": 2074
+  "natoks": 2075
  },
- "version": "v374"
+ "version": "v375"
 }

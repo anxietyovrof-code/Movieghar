@@ -99,6 +99,13 @@ MASTER_PLAN_STAGE7_V369.
 
 - Free-AI guide ch. BG + bug-scan marker MASTER_PLAN_STAGE12_V374
 
+## Stage 13 done (v375, 2026-12-17)
+- Most Popular Home row (§2): real Abacus per-title view counts,
+  bounded candidates, 6h local cache, shows only with >=3 viewed
+  titles; 18+ excluded, Home-only, no login/mail.
+- Free-AI guide ch. BH + bug-scan marker MASTER_PLAN_STAGE13_V375
+  (stage11/12 markers also added to bug-scan lists).
+
 ## Already existed before this plan (verified in audit)
 1 UI/UX: responsive, AMOLED dark, themes, skeleton, glass, touch effects,
   one-hand mobile. Light mode: theme exists in settings (verify on phone).
@@ -166,7 +173,8 @@ D. DONE v364 maintenance + analytics export; DONE v365 Top Rated +
    DONE v372 favorite Live TV channels;
    DONE v373 My Stats (local analytics);
 
-    DONE v374 new-since-last-visit notice (local).
+    DONE v374 new-since-last-visit notice (local);
+    DONE v375 Most Popular row (real view counts, 6h cache).
    Radio/EPG still C.
 E. Code-splitting/minification only with full QA regression pass.
 F. Server-dependent: Google sign-in/public accounts, true sync, push

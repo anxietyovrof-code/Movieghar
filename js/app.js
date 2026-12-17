@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v374'; /* MASTER_PLAN_STAGE12_V374 MASTER_PLAN_STAGE11_V373 MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v375'; /* MASTER_PLAN_STAGE13_V375 MASTER_PLAN_STAGE12_V374 MASTER_PLAN_STAGE11_V373 MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -1338,14 +1338,14 @@ function syncSectionVisibility() {
   show('#continueSec', !filtering && S.tab === 'home');
   show('#collectionsSec', !filtering && S.tab === 'home');
   show('#statusStripSec', !filtering && S.tab === 'home');
-  for (const id of ['#recentSec', '#downloadSec', '#topRatedSec', '#gemsSec', '#forYouSec', '#viewedSec']) show(id, !filtering && S.tab === 'home'); /* MASTER_PLAN_STAGE3_V365 */
+  for (const id of ['#recentSec', '#downloadSec', '#topRatedSec', '#popularSec', '#gemsSec', '#forYouSec', '#viewedSec']) show(id, !filtering && S.tab === 'home'); /* MASTER_PLAN_STAGE3_V365 */
   /* LIVE_TV_ONLY_V324 (owner 2026-12-14): Live TV tab = ONLY Live TV
      channels. No hero, filters, Trending/Continue/Collections/discovery
      rows, Providers/Mega Repo or any movie option there (18+ same). */
   const liveOnly = (S.tab === 'livetv' || S.tab === 'adult');
   show('#providersSec', !liveOnly);
   show('#filters', !liveOnly);
-  if (liveOnly) { for (const id of ['#hero','#trendingSec','#continueSec','#collectionsSec','#statusStripSec','#recentSec','#downloadSec','#topRatedSec','#gemsSec','#forYouSec','#viewedSec']) show(id, false); clearInterval(S.heroTimer); return; }
+  if (liveOnly) { for (const id of ['#hero','#trendingSec','#continueSec','#collectionsSec','#statusStripSec','#recentSec','#downloadSec','#topRatedSec','#popularSec','#gemsSec','#forYouSec','#viewedSec']) show(id, false); clearInterval(S.heroTimer); return; }
   if (filtering) { const hero = $('#hero'); if (hero) hero.style.display = 'none'; clearInterval(S.heroTimer); }
   else renderHero();
 }
@@ -3901,8 +3901,49 @@ function renderDiscovery(){
       const seen=new Set(viewed.map(x=>x.id));
       mgRow('forYouSec','forYouRow',_fresh(lib.filter(x=>genres.has(x.genre)&&!seen.has(x.id)))); /* PROBLEM_FIX_V325 */
     }
+    mgRenderPopular(libAll,_seen); /* MASTER_PLAN_STAGE13_V375 */
   }catch(e){}
   syncSectionVisibility(); /* v277 */
+}
+/* MASTER_PLAN_STAGE13_V375 (master plan §2 Most Popular): REAL per-title
+   view counts (same privacy-friendly Abacus counter as the detail 👁),
+   never fake numbers. Candidates are bounded (this device's seen
+   registry + newest catalog titles), counts are cached 6h in
+   localStorage so repeat visits make zero extra requests, and the row
+   only appears when at least 3 titles really have views. 18+ excluded
+   via visibleLibrary; Home-only via syncSectionVisibility. */
+let _mgPopularBusy=false;
+function mgRenderPopular(libAll,seenIds){
+  const sec=document.getElementById('popularSec'),row=document.getElementById('popularRow');
+  if(!sec||!row||_mgPopularBusy)return;
+  const byYt=new Map();libAll.forEach(it=>{if(it.youtubeId)byYt.set('t-'+it.youtubeId,it);});
+  const show=counts=>{
+    const items=counts.filter(c=>c.v>0&&byYt.has(c.k)&&!(seenIds&&seenIds.has(byYt.get(c.k).id))).sort((a,b)=>b.v-a.v).slice(0,24).map(c=>byYt.get(c.k));
+    if(items.length<3){sec.hidden=true;sec.style.display='none';return;}
+    row.textContent='';items.forEach(it=>row.append(cardEl(it)));
+    sec.hidden=false;sec.style.display='';
+    if(S.tab!=='home'||anyFilterActive())sec.style.display='none';
+  };
+  try{
+    const cached=LS.get('popularCache',null);
+    if(cached&&cached.at&&Date.now()-cached.at<6*3600*1000&&Array.isArray(cached.counts)){show(cached.counts);return;}
+  }catch(e){}
+  const cand=new Set();
+  try{Object.keys(JSON.parse(localStorage.getItem('cg_vc_seen')||'{}')).slice(0,40).forEach(k=>cand.add(k));}catch(e){}
+  libAll.filter(it=>it.youtubeId).slice(0,20).forEach(it=>cand.add('t-'+it.youtubeId));
+  const keys=[...cand].filter(k=>byYt.has(k)).slice(0,60);
+  if(keys.length<3)return;
+  _mgPopularBusy=true;
+  const idle=window.requestIdleCallback?cb=>requestIdleCallback(cb,{timeout:2500}):cb=>setTimeout(cb,800);
+  idle(async()=>{
+    try{
+      const counts=await Promise.all(keys.map(async k=>{
+        try{const r=await fetch('https://abacus.jasoncameron.dev/get/cinemajhuli-ovro-2026/'+k);if(!r.ok)return{k,v:0};const j=await r.json();return{k,v:(j&&typeof j.value==='number')?j.value:0};}catch(e){return{k,v:0};}
+      }));
+      try{LS.set('popularCache',{at:Date.now(),counts});}catch(e){}
+      if(S.tab==='home')show(counts);
+    }catch(e){}finally{_mgPopularBusy=false;}
+  });
 }
 function renderSimilar(item){
   const box=document.getElementById('detailSimilar');if(!box)return;box.textContent='';

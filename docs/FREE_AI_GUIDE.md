@@ -1469,3 +1469,12 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
   non-adult নতুন টাইটেলের সংখ্যা toast-এ জানাবে; প্রথম visit-এ শুধু
   seed হবে। Server push/login/mail wall বলে ভান করা যাবে না।
 - Marker `MASTER_PLAN_STAGE12_V374` হারালে bug-scan-এ বাগ।
+
+## অধ্যায় BH — Master Plan Stage 13 (v375, 2026-12-17)
+<!-- MASTER_PLAN_STAGE13_V375 -->
+- Home-এ 🔥 Most Popular সারি: আসল per-title view count (Abacus,
+  detail-এর 👁 একই counter) — ভুয়া সংখ্যা কখনো নয়। Candidate
+  সীমিত (seen registry + newest), count ৬ ঘণ্টা localStorage cache,
+  কমপক্ষে ৩টা viewed টাইটেল থাকলেই সারি দেখাবে। 18+ বাইরে,
+  Home-only, login/mail লাগবে না।
+- Marker `MASTER_PLAN_STAGE13_V375` হারালে bug-scan-এ বাগ।
