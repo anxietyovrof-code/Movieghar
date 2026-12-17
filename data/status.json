@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-17T07:34:06.866413+06:00",
+ "checkedAt": "2026-12-17T08:22:27.362455+06:00",
  "liveChannels": 100,
  "recentFixes": [
   "M3U প্লেলিস্ট ইমপোর্টে HTTP(S) URL যাচাই",
@@ -7,10 +7,10 @@
   "ChatGPT / যেকোনো AI থেকে যোগ: কপি-প্রম্পট ও নিয়ম পরিষ্কার (v346)"
  ],
  "titles": {
-  "total": 4558,
+  "total": 4559,
   "movies": 2034,
   "series": 469,
-  "natoks": 2055
+  "natoks": 2056
  },
  "version": "v351"
 }
