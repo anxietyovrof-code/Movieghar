@@ -1,13 +1,13 @@
 {
  "addedLast7Days": {
-  "movie": 500,
+  "movie": 504,
   "natok": 700,
   "series": 203
  },
- "addedLast7DaysTotal": 1403,
+ "addedLast7DaysTotal": 1407,
  "bugScan": {
-  "checkedAt": "2026-12-17T02:22:28.089367+00:00",
-  "entries": 4559,
+  "checkedAt": "2026-12-17T03:21:10.182201+00:00",
+  "entries": 4563,
   "counts": {
    "missing poster": 2,
    "missing year": 77,
@@ -19,7 +19,7 @@
    "series no episodes": 0,
    "statusAgeHours": 0.0,
    "swPrefix": "movieghar",
-   "swVersion": "v351",
+   "swVersion": "v353",
    "brandMovieghar": 30,
    "brandLegacy": 0,
    "singleEpisodeSeries": 33,
@@ -38,7 +38,7 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 469,
-    "episodes": 22968,
+    "episodes": 22975,
     "singleEpisodeSeries": 28,
     "gappedSeries": 74,
     "reminderQueue": [
@@ -479,7 +479,7 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 22968,
+   "totalEpisodes": 22975,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -491,20 +491,20 @@
    "freshness": {
     "rule": "কোড/ডেটা পুরনো হলেই দ্রুত আপডেট; সবকিছু সবসময় নতুন রাখতে হবে (guide rules 11-13)",
     "bugs": [
-     "stale: manifest version v350 != sw v351"
+     "stale: manifest version v350 != sw v353"
     ],
     "proposals": [],
     "autoFixable": [
      "manifest.webmanifest version"
     ],
     "swPrefix": "movieghar",
-    "swVersion": "v351",
+    "swVersion": "v353",
     "statusAgeHours": 0.0,
-    "statusTitles": 4559,
-    "appVersion": "v351",
+    "statusTitles": 4563,
+    "appVersion": "v353",
     "manifestVersion": "v350",
     "sitemapLastmod": "2026-12-17",
-    "backupAgeHours": 8.0,
+    "backupAgeHours": 9.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-17",
     "daysSinceNewest": 0,
@@ -514,7 +514,7 @@
   },
   "bugs": [
    "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
-   "stale: manifest version v350 != sw v351"
+   "stale: manifest version v350 != sw v353"
   ],
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
@@ -535,18 +535,18 @@
    "fixedCount": 2,
    "remainingBugs": [
     "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
-    "stale: manifest version v350 != sw v351"
+    "stale: manifest version v350 != sw v353"
    ],
    "converged": false
   }
  },
  "byKind": {
-  "movie": 2034,
+  "movie": 2038,
   "natok": 2056,
   "series": 469
  },
  "complaints": {
-  "checkedAt": "2026-12-17T02:22:14.881502+00:00",
+  "checkedAt": "2026-12-17T03:21:02.291434+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -622,22 +622,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 8.0,
+   "ageHours": 9.0,
    "entries": 4539,
    "present": true
   },
   "checkedDate": "2026-12-17",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4559,
+  "feedEntries": 4563,
   "hosts": [
    {
-    "feedEntries": 4558,
+    "feedEntries": 4563,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4558,
+    "feedEntries": 4563,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -660,7 +660,7 @@
   "site": "Movieghar",
   "status": "ok",
   "swPrefix": "movieghar",
-  "swVersion": 351,
+  "swVersion": 353,
   "verdict": "ok"
  },
  "lastRestore": {
@@ -726,9 +726,9 @@
   }
  ],
  "mergeProposalsDate": "2026-12-17",
- "moviesTotal": 2034,
- "moviesWithCast": 1420,
- "moviesWithGenre": 1949,
+ "moviesTotal": 2038,
+ "moviesWithCast": 1424,
+ "moviesWithGenre": 1953,
  "newestTitles": [
   {
    "addedDate": "2026-12-17",
@@ -812,6 +812,11 @@
   },
   {
    "addedDate": "2026-12-17",
+   "kind": "movie",
+   "name": "Ondhokarer Gaan"
+  },
+  {
+   "addedDate": "2026-12-17",
    "kind": "series",
    "name": "Munawwara Ka Khadim - Eng Sub Sehar Khan Hamza Sohail"
   },
@@ -824,11 +829,6 @@
    "addedDate": "2026-12-17",
    "kind": "natok",
    "name": "Good Morning Pakistan"
-  },
-  {
-   "addedDate": "2026-12-17",
-   "kind": "natok",
-   "name": "Dadi Ki Shadi"
   }
  ],
  "selfDiagnosis": {
@@ -841,6 +841,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4559,
+ "totalTitles": 4563,
  "windowDays": 7
 }
