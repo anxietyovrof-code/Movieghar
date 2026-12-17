@@ -1572,3 +1572,9 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - See All = আসল genre filter `Animation` বসবে। Telefilms/Documentaries/Animation সারি filtering বা Home-এর বাইরে গেলে লুকানো থাকবে (`syncSectionVisibility`), Live TV/18+ অবস্থায়ও লুকানো।
 - Visitor-দের login/mail wall কখনো নয়; player freeze ছোঁয়া যাবে না।
 - Marker `MASTER_PLAN_STAGE28_V390` হারালে bug-scan-এ বাগ।
+
+<!-- MASTER_PLAN_STAGE29_V391 -->
+## অধ্যায় BX — Home Horror row (v391)
+- Home-এ 👻 Horror সারি: শুধু আসল genre==='Horror' টাইটেল, newest first, repeat নয়, 18+ বাইরে, Kids Mode-এ লুকানো; See All আসল genre filter বসাবে।
+- Visitor-দের Google/mail login wall কখনো নয় (মালিকের নির্দেশ)।
+- Marker `MASTER_PLAN_STAGE29_V391` হারালে bug-scan-এ বাগ।

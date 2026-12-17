@@ -1,10 +1,10 @@
 {
- "checkedAt": "2026-12-17T20:20:39+06:00",
+ "checkedAt": "2026-12-17T20:25:00+06:00",
  "liveChannels": 101,
  "recentFixes": [
+  "Master plan stage 29: Home Horror row, real genre filter (v391)",
   "Master plan stage 28: Home Animation row, real genre filter (v390)",
-  "Master plan stage 27: Home Documentaries row, real genre filter (v389)",
-  "Master plan stage 26: Home Telefilms row, real genre filter (v388)"
+  "Master plan stage 27: Home Documentaries row, real genre filter (v389)"
  ],
  "titles": {
   "total": 4625,
@@ -12,5 +12,5 @@
   "series": 469,
   "natoks": 2075
  },
- "version": "v390"
+ "version": "v391"
 }

@@ -273,3 +273,10 @@ G. Google indexing + custom domain (owner money decision).
   Documentaries and Animation rows hide while filtering / off Home
   (previously only hidden on Live TV/18+).
 - Free-AI guide ch. BW + bug-scan marker MASTER_PLAN_STAGE28_V390.
+
+## Stage 29 done (v391, 2026-12-17)
+- Home 👻 Horror row (§2): real genre==='Horror' feed titles only
+  (110 non-adult), newest first, no row repeats, 18+ excluded,
+  hidden in Kids Mode, See All sets the real genre filter.
+  No Google/mail login wall for visitors (owner instruction).
+- Free-AI guide ch. BX + bug-scan marker MASTER_PLAN_STAGE29_V391.
