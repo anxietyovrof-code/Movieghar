@@ -706,6 +706,22 @@
    "providerName": "Channel i Movies (Official)",
    "reason": "owner asked to remove 2026-12-16; do not re-add",
    "youtubeId": "RvAHgP4v2ac"
+  },
+  {
+   "date": "2026-12-17",
+   "name": "Charge",
+   "providerName": "Blender Studio / Wikimedia Commons (CC-BY)",
+   "reason": "owner order 2026-12-17: does not play on his phone, remove and never re-add (videoUrl tombstone)",
+   "videoUrl": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7a/Charge_-_Blender_Open_Movie-full_movie.webm/Charge_-_Blender_Open_Movie-full_movie.webm.1080p.vp9.webm",
+   "year": 2022
+  },
+  {
+   "date": "2026-12-17",
+   "name": "Singularity",
+   "providerName": "Blender Studio / Wikimedia Commons (CC-BY)",
+   "reason": "owner order 2026-12-17: does not play on his phone, remove and never re-add (videoUrl tombstone)",
+   "videoUrl": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f2/SINGULARITY_-_Blender_Open_Movie-full_movie.webm/SINGULARITY_-_Blender_Open_Movie-full_movie.webm.1080p.vp9.webm",
+   "year": 2026
   }
  ],
  "note": "Tombstones: these YouTube IDs were deliberately removed. Union/3-way merges, hunts, backup restore and self-repair must never bring them back. To restore one, delete its entry here first, then re-add it to data/feed.json.",
