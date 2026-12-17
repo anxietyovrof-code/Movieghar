@@ -37,7 +37,7 @@
 <link rel="shortcut icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; frame-src https://www.youtube-nocookie.com; script-src 'self' https://cdn.jsdelivr.net https://www.gstatic.com https://www.youtube.com https://cdn.dashjs.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https: https://archive.org https://*.archive.org https://image.tmdb.org https://i.ytimg.com https://*.ytimg.com https://commondatastorage.googleapis.com https://upload.wikimedia.org https://www.google.com; media-src 'self' blob: https:; connect-src 'self' https:;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; frame-src https://www.youtube-nocookie.com https:; script-src 'self' https://cdn.jsdelivr.net https://www.gstatic.com https://www.youtube.com https://cdn.dashjs.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https: https://archive.org https://*.archive.org https://image.tmdb.org https://i.ytimg.com https://*.ytimg.com https://commondatastorage.googleapis.com https://upload.wikimedia.org https://www.google.com; media-src 'self' blob: https:; connect-src 'self' https:;">
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preconnect" href="https://s.ytimg.com">
 <link rel="preconnect" href="https://www.youtube-nocookie.com">
@@ -529,14 +529,14 @@
   </div>
 </div>
 
-<!-- Admin modal OWNER_ADD_ANYTHING_V338 AI_IMPORT_V339 -->
+<!-- Admin modal OWNER_ADD_ANYTHING_V338 AI_IMPORT_V339 OWNER_ANY_SITE_LINK_V405 -->
 <div class="modal" id="adminModal" hidden role="dialog" aria-modal="true" aria-labelledby="adminTitle">
   <div class="modal-backdrop" data-close="adminModal"></div>
   <div class="modal-card wide">
     <button class="icon-btn close-x" type="button" data-close="adminModal" aria-label="Close">✕</button>
     <h2 id="adminTitle">🔒 <span data-i18n="admin">Admin</span></h2>
     <div id="supabaseAdminLogin">
-      <p>Admin লগইন করতে আপনার Supabase Auth ইমেইল ও পাসওয়ার্ড দিন।</p>
+      <p>Admin লগইন করতে আপনার Supabase Auth ইমেইল ও পাসওয়ার্ড দিন। লগইন করলেই <strong>➕ নিজে যোগ</strong> খুলবে — বিভিন্ন সাইট থেকে লিংক কপি করে পেস্ট করে যোগ করতে পারবেন।</p>
       <input id="adminEmail" type="email" maxlength="254" autocomplete="username" placeholder="Admin email">
       <input id="adminPassword" type="password" maxlength="256" autocomplete="current-password" placeholder="Password">
       <button id="adminLoginBtn" class="btn primary" type="button">Admin Login</button>
@@ -555,11 +555,11 @@
       <div id="adminTitles" class="admin-pane">
         <div class="oa-head">
           <h3>➕ নিজের মতো করে যোগ করুন</h3>
-          <p class="hint">যেকোনো জায়গা থেকে আনা লিংক পেস্ট করুন — YouTube, MP4/WebM, HLS (.m3u8), Archive.org। নাম আর পোস্টার নিজে আসবে, চাইলে বদলাতে পারবেন। সেভ হলে সাইটে দেখাবে, Admin লগইন থাকলে সবার জন্যও যাবে। 📜 <strong>নিয়ম:</strong> অফিশিয়াল হোক বা আনঅফিশিয়াল — আপনি নিজে, কিংবা ChatGPT বা অন্য যেকোনো AI দিয়ে (Muse-এর ফ্রি AI নয়, আপনার পছন্দের যেকোনো AI) যা আনবেন, তা সম্পূর্ণ আপনার সিদ্ধান্ত; কেউ মুছবে না, লুকাবে না। Muse আর তার ফ্রি AI নিজেরা শুধু বৈধ সোর্স থেকেই আনবে, এই বক্সে কিছু ভরে দেবে না।</p>
+          <p class="hint">বিভিন্ন সাইট থেকে লিংক কপি করে পেস্ট করুন — YouTube, Facebook, Vimeo, Dailymotion, Instagram, TikTok, Google Drive, Twitch, Streamable, PeerTube, Archive.org, MP4/WebM, HLS (.m3u8), এমনকি embed code বা অন্য ওয়েবসাইটের লিংকও। নাম, পোস্টার আর ডিটেইলস নিজে আসবে, চাইলে বদলাতে পারবেন। কিছু সাইট embed বন্ধ রাখে — সেগুলো ▶ লিংক টেস্টে দেখা যাবে। সেভ হলে সাইটে দেখাবে, Admin লগইন থাকলে সবার জন্যও যাবে। 📜 <strong>নিয়ম:</strong> অফিশিয়াল হোক বা আনঅফিশিয়াল — আপনি নিজে, কিংবা ChatGPT বা অন্য যেকোনো AI দিয়ে (Muse-এর ফ্রি AI নয়, আপনার পছন্দের যেকোনো AI) যা আনবেন, তা সম্পূর্ণ আপনার সিদ্ধান্ত; কেউ মুছবে না, লুকাবে না। Muse আর তার ফ্রি AI নিজেরা শুধু বৈধ সোর্স থেকেই আনবে, এই বক্সে কিছু ভরে দেবে না।</p>
         </div>
         <form id="titleForm" class="form-grid oa-form">
           <label class="field oa-wide"><span>ভিডিও লিংক *</span>
-            <span class="oa-row"><input id="tfVideo" type="text" inputmode="url" autocomplete="off" placeholder="লিংক পেস্ট করুন — youtube.com/… বা ….mp4 বা ….m3u8">
+            <span class="oa-row"><input id="tfVideo" type="text" inputmode="url" autocomplete="off" placeholder="যেকোনো সাইটের লিংক পেস্ট করুন — YouTube / Facebook / Vimeo / Drive / .mp4 / .m3u8">
             <button id="tfPasteBtn" class="btn ghost" type="button">📋 পেস্ট</button></span>
           </label>
           <div id="oaPreview" class="oa-preview oa-wide" hidden>

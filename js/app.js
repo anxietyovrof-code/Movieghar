@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v404'; /* DOWNLOADABLE_ORIGINAL_V404 BUGFIX_SCAN_V403 INSTALL_ABOVE_CLEAN_V396 RESTORE_DUB_COLLECTIONS_V402 REMOVE_CHARGE_SINGULARITY_V401 SMART_CHIPS_REMOVE_V400 TOP_ACTORS_DEDUP_V399 TV_INTERFACE_V398 SEARCH_SUGGEST_V397 DESKTOP_CLEAR_SEARCH_V395 DUB_SEARCH_CHIPS_V394 STICKY_TABS_V393 MASTER_PLAN_STAGE30_V392 MASTER_PLAN_STAGE29_V391 MASTER_PLAN_STAGE28_V390 MASTER_PLAN_STAGE27_V389 MASTER_PLAN_STAGE26_V388 MASTER_PLAN_STAGE25_V387 MASTER_PLAN_STAGE24_V386 MASTER_PLAN_STAGE23_V385 MASTER_PLAN_STAGE22_V384 MASTER_PLAN_STAGE21_V383 MASTER_PLAN_STAGE20_V382 MASTER_PLAN_STAGE19_V381 MASTER_PLAN_STAGE18_V380 MASTER_PLAN_STAGE17_V379 MASTER_PLAN_STAGE16_V378 MASTER_PLAN_STAGE15_V377 MASTER_PLAN_STAGE14_V376 MASTER_PLAN_STAGE13_V375 MASTER_PLAN_STAGE12_V374 MASTER_PLAN_STAGE11_V373 MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v405'; /* OWNER_ANY_SITE_LINK_V405 DOWNLOADABLE_ORIGINAL_V404 BUGFIX_SCAN_V403 INSTALL_ABOVE_CLEAN_V396 RESTORE_DUB_COLLECTIONS_V402 REMOVE_CHARGE_SINGULARITY_V401 SMART_CHIPS_REMOVE_V400 TOP_ACTORS_DEDUP_V399 TV_INTERFACE_V398 SEARCH_SUGGEST_V397 DESKTOP_CLEAR_SEARCH_V395 DUB_SEARCH_CHIPS_V394 STICKY_TABS_V393 MASTER_PLAN_STAGE30_V392 MASTER_PLAN_STAGE29_V391 MASTER_PLAN_STAGE28_V390 MASTER_PLAN_STAGE27_V389 MASTER_PLAN_STAGE26_V388 MASTER_PLAN_STAGE25_V387 MASTER_PLAN_STAGE24_V386 MASTER_PLAN_STAGE23_V385 MASTER_PLAN_STAGE22_V384 MASTER_PLAN_STAGE21_V383 MASTER_PLAN_STAGE20_V382 MASTER_PLAN_STAGE19_V381 MASTER_PLAN_STAGE18_V380 MASTER_PLAN_STAGE17_V379 MASTER_PLAN_STAGE16_V378 MASTER_PLAN_STAGE15_V377 MASTER_PLAN_STAGE14_V376 MASTER_PLAN_STAGE13_V375 MASTER_PLAN_STAGE12_V374 MASTER_PLAN_STAGE11_V373 MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -444,7 +444,7 @@ function dedupe(items) {
   const seen = new Set(); const out = [];
   for (const it of items) {
     const k = (norm(it.name) || String(it.name || '').toLowerCase()) + '|' + (it.year || '') + '|' + (it.kind || '') + '|' + (it.language || ''); /* v242: unicode-bold names norm to '' and collided; language variants (Bengali/Hindi dub of same film) were hidden */
-    if (seen.has(k)) continue; seen.add(k); out.push(it);
+    if (seen.has(k) && !it.ownerAdded) continue; seen.add(k); out.push(it); /* OWNER_ANY_SITE_LINK_V405: owner-added link must always show, never deduped away */
   }
   return out;
 }
@@ -1337,7 +1337,7 @@ function visibleLibrary() {
      library surface (all tabs' grids, search, Trending, Continue Watching,
      hero, Collections, filter options). They live only in the 18+ folder
      (S.adultItems, see feedAdultItems). */
-  const _hid=mgHiddenSet();const _dead=mgDeadLinkSet();return S.library.filter(it => providerEnabled(it.provider) && !_dead.has(it.youtubeId) && !_dead.has(it.videoUrl) && !it.adult && !(Number(it.year) > 0 && Number(it.year) < 2000 && !it.ownerAdded) /* OWNER_ADD_ANYTHING_V338: owner's own adds always surface */ && !_hid.has(it.youtubeId) && !_hid.has(it.name)); /* v319: pre-2000 never surfaces (cloud/local seeds included) */
+  const _hid=mgHiddenSet();const _dead=mgDeadLinkSet();return S.library.filter(it => providerEnabled(it.provider) && !_dead.has(it.youtubeId) && !_dead.has(it.videoUrl) && !it.adult && !(Number(it.year) > 0 && Number(it.year) < 2000 && !it.ownerAdded) /* OWNER_ADD_ANYTHING_V338: owner's own adds always surface */ && (it.ownerAdded || (!_hid.has(it.youtubeId) && !_hid.has(it.name)))); /* v319 + OWNER_ANY_SITE_LINK_V405: owner-added always surfaces */
 }
 /* v277 (user 2026-12-13 22:46): dub purity — tapping Bengali/Hindi/Urdu
    Dubbed must show ONLY that dub, nothing else. The grid already filtered
@@ -3557,8 +3557,8 @@ function openDetail(item) {
   dlBtn.hidden = !canDl; dlBtn.classList.toggle('dl-main', canDl);
   dlBtn.onclick = () => onDetailDownload(item);
   const src = $('#detailSource');
-  src.textContent = item.videoUrl || item.providerName || '';
-  src.href = item.videoUrl && isAllowedVideoUrl(item.videoUrl) ? item.videoUrl : '#';
+  src.textContent = item.videoUrl || item.sourceUrl || item.providerName || ''; /* OWNER_ANY_SITE_LINK_V405 */
+  src.href = (item.videoUrl && isAllowedVideoUrl(item.videoUrl)) ? item.videoUrl : (item.sourceUrl || item.embedUrl || '#');
   const prov = $('#detailProviders');
   prov.textContent = '';
   prov.append(h('span', { text: t('providers') + ': ' + (item.providerName || item.provider || '') + ' · ' + t('localOnly') }));
@@ -3960,7 +3960,7 @@ function renderDiscovery(){
        No kind/year filter and no Trending exclusion — this row has first
        claim on the newest 24; later Home rows skip them (no repeats). */
     const _seen=new Set(); const _fresh=arr=>{const out=[];for(const it of arr){if(_seen.has(it.id))continue;_seen.add(it.id);out.push(it);if(out.length>=24)break;}return out;};
-    const byDate=libAll.map((it,i)=>({it,i})).filter(x=>x.it.addedDate).sort((a,b)=>String(b.it.addedDate).localeCompare(String(a.it.addedDate))||((b.it.addedAt||0)-(a.it.addedAt||0))||(b.i-a.i)).map(x=>x.it);
+    const byDate=libAll.map((it,i)=>({it,i,d:it.addedDate||(it.addedAt?new Date(it.addedAt).toISOString().slice(0,10):'')})).filter(x=>x.d||x.it.ownerAdded).sort((a,b)=>String(b.d).localeCompare(String(a.d))||((b.it.addedAt||0)-(a.it.addedAt||0))||(b.i-a.i)).map(x=>x.it); /* OWNER_ANY_SITE_LINK_V405: owner add shows in Recently Added immediately */
     const _recent=_fresh(byDate); mgRow('recentSec','recentRow',_recent,24);
     mgRow('downloadSec','downloadRow',_fresh(lib.filter(isDownloadableItem).sort((a,b)=>String(b.addedDate||'').localeCompare(String(a.addedDate||''))||(b.year||0)-(a.year||0)))); /* DOWNLOAD_QUALITY_V321 */
     /* MASTER_PLAN_STAGE3_V365 (master plan §2 Top Rated): real verified
@@ -4431,7 +4431,7 @@ function setTab(tab) {
    all: the only failure UI is #playerNotice, a small bar in normal
    flow BELOW the video area (it can never cover the video), shown only
    after a genuine playback failure. */
-const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, candFor: null, resetting: false, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0, openFallbackTimer: null, openAt: null, stuckNotified: false, stuckWatch: null, loadError: false, ytWatchdog: null, ytDeadline: 0, ytPlaylistGraceUntil: 0, ytConfirmed: false, ytOnError: null, ytShiftMsg: false, ytRetried: false, ytFrameReady: false, ytApiSeen: false, ytBlindRearms: 0, ytLastPlayhead: -1, ytLastPlayheadAt: 0, noticeAutoTimer: null, noticeAutoForOpen: 0, noticeAutoCount: 0, ytResumeDone: false, ytProgressTimer: null, ytStallTimer: null, ytQuality: '', ytQualityManual: false, ytSubOffFor: '', ytSubAutoFor: '', ytSubAutoFrame: null, ytSubManualFor: '', ytUiTimer: null, uiTapHideAt: 0, boostCtx: null, boostNodes: null, boostLevel: 0, playerHistory: false, returnDetail: null, locked: false, fitMode: 'fit', bright: 1, ctrlTimer: null, ytWasPlaying: false, zoom: 1, panX: 0, panY: 0 };
+const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, candFor: null, resetting: false, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, embedFrame: null, embedTimer: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0, openFallbackTimer: null, openAt: null, stuckNotified: false, stuckWatch: null, loadError: false, ytWatchdog: null, ytDeadline: 0, ytPlaylistGraceUntil: 0, ytConfirmed: false, ytOnError: null, ytShiftMsg: false, ytRetried: false, ytFrameReady: false, ytApiSeen: false, ytBlindRearms: 0, ytLastPlayhead: -1, ytLastPlayheadAt: 0, noticeAutoTimer: null, noticeAutoForOpen: 0, noticeAutoCount: 0, ytResumeDone: false, ytProgressTimer: null, ytStallTimer: null, ytQuality: '', ytQualityManual: false, ytSubOffFor: '', ytSubAutoFor: '', ytSubAutoFrame: null, ytSubManualFor: '', ytUiTimer: null, uiTapHideAt: 0, boostCtx: null, boostNodes: null, boostLevel: 0, playerHistory: false, returnDetail: null, locked: false, fitMode: 'fit', bright: 1, ctrlTimer: null, ytWasPlaying: false, zoom: 1, panX: 0, panY: 0 };
 const video = () => $('#playerVideo');
 function destroyHls() { if (P.hls) { try { P.hls.destroy(); } catch (e) {} P.hls = null; } }
 /* v23: hls.js (624KB) is no longer parsed on every visit — it loads on
@@ -4567,6 +4567,8 @@ function stopPlayer() {
   destroyHls();
   destroyYtPlayer();
   if (P.ytFrame) { P.ytFrame.remove(); P.ytFrame = null; }
+  if (P.embedFrame) { P.embedFrame.remove(); P.embedFrame = null; } /* OWNER_ANY_SITE_LINK_V405 */
+  clearTimeout(P.embedTimer); P.embedTimer = null;
   resetZoom(); // v203: next video starts at normal size (clears native-video transform too)
   clearTimeout(P.ytTimer); P.ytTimer = null;
   clearInterval(P.ytWatchdog); P.ytWatchdog = null; P.ytOnError = null; P.ytConfirmed = false;
@@ -4602,7 +4604,7 @@ function currentEpItem() {
   const it = P.item; if (!it) return null;
   if (it.episodes && it.episodes.length) {
     const ep = it.episodes[P.epIndex] || it.episodes[0];
-    return Object.assign({}, it, { youtubeId: ep.youtubeId || it.youtubeId, videoUrl: ep.video || ep.videoUrl || it.videoUrl, poster: ep.poster || it.poster, name: it.name + ' — ' + ep.title, episodeTitle: ep.title });
+    return Object.assign({}, it, { youtubeId: ep.embedUrl ? '' : (ep.youtubeId || it.youtubeId), videoUrl: ep.embedUrl ? '' : (ep.video || ep.videoUrl || it.videoUrl), embedUrl: ep.embedUrl || '', sourceUrl: ep.sourceUrl || ep.embedUrl || '', poster: ep.poster || it.poster, name: it.name + ' — ' + ep.title, episodeTitle: ep.title }); /* OWNER_ANY_SITE_LINK_V405 */
   }
   return it;
 }
@@ -4621,7 +4623,7 @@ function currentEpItem() {
    alone. try/catch so it can never die silently. */
 function maybeShowStuckNotice() {
   try {
-    if ($('#playerModal').hidden || P.ytFrame) return false;
+    if ($('#playerModal').hidden || P.ytFrame || P.embedFrame) return false; /* OWNER_ANY_SITE_LINK_V405 */
     if (P.stuckNotified) return false;
     if (!P.openAt || Date.now() - P.openAt < 22000) return false;
     if (video().duration) return false; // something loaded — not stuck
@@ -4676,6 +4678,8 @@ async function openPlayer(item, opts) {
   // of the new stream (YouTube -> HLS/MP4), and vice versa.
   destroyYtPlayer();
   if (P.ytFrame) { P.ytFrame.remove(); P.ytFrame = null; }
+  if (P.embedFrame) { P.embedFrame.remove(); P.embedFrame = null; } /* OWNER_ANY_SITE_LINK_V405 */
+  clearTimeout(P.embedTimer); P.embedTimer = null;
   // v188: unhide the MP4-only buttons (playYoutube hides them for YouTube).
   $('#ctrlPip').style.display = ''; $('#ctrlAudio').style.display = '';
   // Live channel switching state (v21): null for VOD movies / MP4 titles —
@@ -4756,6 +4760,7 @@ async function openPlayer(item, opts) {
   document.body.style.overflow = 'hidden';
   recordHistory(item);
   if (epItem.youtubeId || epItem.liveChannel) { clearTimeout(P.openFallbackTimer); P.openFallbackTimer = null; playYoutube(epItem); return; }
+  if (epItem.embedUrl) { clearTimeout(P.openFallbackTimer); P.openFallbackTimer = null; playEmbed(epItem); return; } /* OWNER_ANY_SITE_LINK_V405 */
   const v = video();
   v.style.display = '';
   $('#playerGesture').style.display = '';
@@ -4775,6 +4780,65 @@ async function openPlayer(item, opts) {
   } catch (e) { if (myOpen !== P.openSeq) return; P.candidates = []; }
   if (!P.candidates.length) { $('#playerLoading').style.display = 'none'; showPlayerNotice(epItem); return; }
   loadCandidate(0, epItem);
+}
+/* OWNER_ANY_SITE_LINK_V405 (owner 2026-12-17: "আমি বিভিন্ন সাইট থেকে
+   লিংক কপি করে ও এড করতে পারবো"). Owner-added links from other
+   sites (Vimeo/Dailymotion/Facebook/Instagram/TikTok/Drive/Twitch/
+   Streamable/PeerTube/any web page) play as an embed frame inside
+   the site player. Player look/rules otherwise unchanged (freeze):
+   same wrap, same top bar; the gesture layer is OFF for embeds so
+   the provider's own play button can be tapped (no API to drive
+   it from site controls). Unknown web pages get a restrictive
+   sandbox (no top-navigation/popups/forms). */
+function playEmbed(epItem) {
+  const v = video(); v.style.display = 'none';
+  try { v.pause(); } catch (e) {}
+  v.removeAttribute('src');
+  const wrap = $('#playerWrap');
+  if (P.ytFrame) { P.ytFrame.remove(); P.ytFrame = null; }
+  if (P.embedFrame) { P.embedFrame.remove(); P.embedFrame = null; }
+  destroyYtPlayer(); destroyHls();
+  clearInterval(P.watchTimer); P.watchTimer = null;
+  clearTimeout(P.ytTimer); P.ytTimer = null;
+  clearInterval(P.ytWatchdog); P.ytWatchdog = null; P.ytOnError = null;
+  clearInterval(P.ytProgressTimer); P.ytProgressTimer = null;
+  clearInterval(P.ytStallTimer); P.ytStallTimer = null;
+  clearInterval(P.ytUiTimer); P.ytUiTimer = null;
+  hideNotice();
+  $('#playerGesture').style.display = 'none'; /* provider play button must be tappable */
+  $('#playerControls').style.display = '';
+  $('#ctrlPip').style.display = 'none';
+  $('#ctrlAudio').style.display = 'none';
+  $('#playerLoading').style.display = '';
+  $('#playerLoadingText').textContent = t('loading');
+  let src = String(epItem.embedUrl || '');
+  src = src.replace('__MG_PARENT__', encodeURIComponent(location.hostname || 'localhost')); /* Twitch parent */
+  const fr = h('iframe', { allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen', allowfullscreen: 'true', title: epItem.name });
+  fr.id = 'embedPlayerFrame';
+  fr.style.cssText = 'position:absolute;left:0;right:0;top:0;width:100%;height:100%;border:0;z-index:2;background:#000';
+  fr.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+  let host = '';
+  try { host = new URL(src).hostname.toLowerCase(); } catch (e) {}
+  const known = /(^|\.)(player\.vimeo\.com|dailymotion\.com|facebook\.com|instagram\.com|tiktok\.com|drive\.google\.com|streamable\.com|twitch\.tv|ok\.ru|vk\.com|bilibili\.com)$/.test(host);
+  if (!known) fr.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation');
+  let settled = false;
+  fr.addEventListener('load', () => {
+    if (settled || P.embedFrame !== fr) return; settled = true;
+    clearTimeout(P.embedTimer); P.embedTimer = null;
+    $('#playerLoading').style.display = 'none';
+    showControls(); applyFit();
+  });
+  P.embedFrame = fr;
+  wrap.append(fr);
+  fr.src = src;
+  showControls(); applyFit();
+  clearTimeout(P.embedTimer);
+  P.embedTimer = setTimeout(() => {
+    P.embedTimer = null;
+    if (settled || P.embedFrame !== fr || $('#playerModal').hidden) return;
+    $('#playerLoading').style.display = 'none';
+    showPlayerNotice(epItem); /* honest bar below: Retry / Open source */
+  }, 15000);
 }
 function playYoutube(epItem) {
   const v = video(); v.style.display = 'none';
@@ -5504,6 +5568,7 @@ function showPlayerNotice(epItem) {
     hideNotice(); P.retried = false; P.ytRestricted = false; P.ytFellBack = false; P.ytPlaylistTried = false; P.ytVideoTried = false; P.ytSurfHops = 0; P.ytReloadedOnce = false;
     const it = epItem || currentEpItem();
     if (it && (it.youtubeId || it.liveChannel)) { playYoutube(it); return; }
+    if (it && it.embedUrl) { playEmbed(it); return; } /* OWNER_ANY_SITE_LINK_V405 */
     // v63: re-run the whole open (fresh resolve) — the old loadCandidate(0)
     // was useless when the resolve itself had stalled and P.candidates was
     // empty (it just re-showed the notice). A late resolve still lands in
@@ -5516,6 +5581,7 @@ function showPlayerNotice(epItem) {
     if (it && it.youtubeId) { window.open('https://www.youtube.com/watch?v=' + encodeURIComponent(it.youtubeId), '_blank', 'noopener'); return; }
     if (it && it.liveChannel) { window.open('https://www.youtube.com/channel/' + encodeURIComponent(it.liveChannel) + '/live', '_blank', 'noopener'); return; }
     const url = (P.candidates[P.candIdx] && P.candidates[P.candIdx].url) || (epItem && epItem.videoUrl) || '';
+    if (it && (it.sourceUrl || it.embedUrl)) { window.open(it.sourceUrl || it.embedUrl, '_blank', 'noopener'); return; } /* OWNER_ANY_SITE_LINK_V405 */
     if (url && isAllowedVideoUrl(url)) window.open(url, '_blank', 'noopener');
     // v74: seeds carry no videoUrl, so with no candidates this link was
     // dead (it opened nothing). Fall back to the item's Archive page,
@@ -5624,10 +5690,12 @@ function ytEnsurePlayer() {
   return false;
 }
 function togglePlay() {
+  if (P.embedFrame) { toast('এই সাইটের প্লেয়ারেই ▶ চাপুন'); return; } /* OWNER_ANY_SITE_LINK_V405 */
   if (P.ytFrame) { if (ytEnsurePlayer()) { try { const st = P.ytPlayer.getPlayerState(); if (st === 1) P.ytPlayer.pauseVideo(); else P.ytPlayer.playVideo(); } catch (e) {} updateYtTimeUI(); } return; }
   const v = video(); if (v.paused) v.play().catch(() => {}); else v.pause();
 }
 function skipBy(sec) {
+  if (P.embedFrame) { toast('এই সাইটের প্লেয়ারেই সিক করুন'); return; } /* OWNER_ANY_SITE_LINK_V405 */
   if (P.ytFrame) { if (ytEnsurePlayer()) { try { const cur = P.ytPlayer.getCurrentTime() || 0; const d = P.ytPlayer.getDuration() || 0; P.ytPlayer.seekTo(Math.max(0, d && isFinite(d) ? Math.min(d, cur + sec) : cur + sec), true); } catch (e) {} } return; }
   const v = video();
   // v262: before metadata loads duration is 0/NaN — the old clamp
@@ -5768,10 +5836,11 @@ function setPlayerLock(on, silent) {
 function applyFit() {
   const mode = P.fitMode || 'fit';
   const v = video();
-  if (P.ytFrame) {
+  const frame = P.ytFrame || P.embedFrame; /* OWNER_ANY_SITE_LINK_V405 */
+  if (frame) {
     // v201: measure unscaled — getBoundingClientRect includes any old scale.
-    P.ytFrame.style.transform = '';
-    const r = P.ytFrame.getBoundingClientRect();
+    frame.style.transform = '';
+    const r = frame.getBoundingClientRect();
     if (r.width > 0 && r.height > 0) {
       const a = 16 / 9;
       // v203: free pinch zoom (P.zoom) + pan compose on top of the Fit preset.
@@ -5779,11 +5848,11 @@ function applyFit() {
       const tr = (px || py) ? 'translate(' + px + 'px, ' + py + 'px) ' : '';
       if (mode === 'crop') {
         const s = Math.max(r.width / (r.height * a), (r.height * a) / r.width);
-        P.ytFrame.style.transform = tr + 'scale(' + (s * z).toFixed(3) + ')';
+        frame.style.transform = tr + 'scale(' + (s * z).toFixed(3) + ')';
       } else if (mode === 'stretch') {
         const vw = Math.min(r.width, r.height * a), vh = Math.min(r.height, r.width / a);
-        P.ytFrame.style.transform = tr + 'scale(' + ((r.width / vw) * z).toFixed(3) + ', ' + ((r.height / vh) * z).toFixed(3) + ')';
-      } else P.ytFrame.style.transform = (z === 1 && !px && !py) ? '' : tr + 'scale(' + z + ')';
+        frame.style.transform = tr + 'scale(' + ((r.width / vw) * z).toFixed(3) + ', ' + ((r.height / vh) * z).toFixed(3) + ')';
+      } else frame.style.transform = (z === 1 && !px && !py) ? '' : tr + 'scale(' + z + ')';
     }
   } else if (v) v.style.objectFit = mode === 'crop' ? 'cover' : mode === 'stretch' ? 'fill' : 'contain';
   setFitLabel();
@@ -5815,7 +5884,7 @@ function adjustVolume(deltaPct) {
 }
 function adjustBrightness(deltaPct) {
   P.bright = Math.max(0.3, Math.min(2, (P.bright || 1) + deltaPct / 100));
-  const el = P.ytFrame || video();
+  const el = P.ytFrame || P.embedFrame || video(); /* OWNER_ANY_SITE_LINK_V405 */
   if (el) el.style.filter = P.bright === 1 ? '' : 'brightness(' + P.bright.toFixed(2) + ')';
   showGesture('☀ ' + Math.round(P.bright * 100) + '%');
 }
@@ -6758,7 +6827,7 @@ function importJsonText(text) {
   }
   LS.set('titles', S.customTitles);
   mgCloudSaveTitles(S.customTitles.slice(-added)).catch(error => toast('Cloud save failed: ' + (error.message || error)));
-  refreshLibrary(); renderAdminTitles();
+  refreshLibrary(); renderAll(); renderAdminTitles(); /* OWNER_ANY_SITE_LINK_V405: show on Home/Recently Added at once, no reload needed */
   toast(t('importOk') + ' — ' + added);
 }
 
@@ -6852,51 +6921,134 @@ async function unlockPin() {
    legal-only: they never preload piracy sources/links, never add
    unauthorized content, and never delete or hide ownerAdded titles.
    Nothing is preloaded here; the form starts empty. */
-function mgOwnerParseLink(raw) {
-  let s = String(raw || '').trim();
-  if (!s) return null;
+function mgOwnerExtractLink(raw) {
+  let s = String(raw || '').trim().replace(/&amp;/gi, '&');
+  if (!s) return '';
+  const iframe = s.match(/<iframe[^>]*\ssrc\s*=\s*["']([^"']+)["']/i); /* OWNER_ANY_SITE_LINK_V405: pasted embed code */
+  if (iframe) return iframe[1].trim();
   const urlInText = s.match(/https?:\/\/[^\s"'<>]+/i);
-  if (urlInText) s = urlInText[0].replace(/[),.]+$/, '');
+  if (urlInText) return urlInText[0].replace(/[),.]+$/, '');
+  if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s; /* bare YouTube ID */
+  if (/^(www\.|m\.)?[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(s)) return 'https://' + s; /* bare link, no https:// */
+  return s;
+}
+function mgOwnerParseLink(raw) {
+  /* OWNER_ANY_SITE_LINK_V405 (owner 2026-12-17): copy a link from
+     ANY site and add it. Known video sites become their official
+     embed; direct files/HLS play natively; any other web page is
+     accepted as a webpage embed (some sites block framing — the
+     label + test button say so honestly). Owner lane only: Muse/
+     free AI never preload anything here and stay legal-only. */
+  const s = mgOwnerExtractLink(raw);
+  if (!s) return null;
   if (/^[A-Za-z0-9_-]{11}$/.test(s)) {
-    return { type: 'youtube', youtubeId: s, videoUrl: '', poster: 'https://i.ytimg.com/vi/' + s + '/maxresdefault.jpg', label: '▶ YouTube ভিডিও' };
+    return { type: 'youtube', youtubeId: s, videoUrl: '', embedUrl: '', sourceUrl: 'https://www.youtube.com/watch?v=' + s, poster: 'https://i.ytimg.com/vi/' + s + '/maxresdefault.jpg', label: '▶ YouTube ভিডিও' };
   }
   let u = null;
   try { u = new URL(s); } catch (e) { return null; }
   if (u.protocol !== 'https:' && u.protocol !== 'http:') return null;
   const host = u.hostname.toLowerCase().replace(/^(www\.|m\.|music\.)/, '');
+  const path = u.pathname;
+  const embed = (provider, embedUrl, label) => ({ type: 'embed', provider, youtubeId: '', videoUrl: '', embedUrl, sourceUrl: s, poster: '', label });
   if (host === 'youtu.be' || host === 'youtube.com' || host === 'youtube-nocookie.com') {
     let id = u.searchParams.get('v') || '';
     if (!/^[A-Za-z0-9_-]{11}$/.test(id)) {
-      const m = u.pathname.match(/\/(?:shorts|live|embed|v)\/([A-Za-z0-9_-]{11})/) || u.pathname.match(/^\/([A-Za-z0-9_-]{11})(?:\/|$)/);
+      const m = path.match(/\/(?:shorts|live|embed|v)\/([A-Za-z0-9_-]{11})/) || path.match(/^\/([A-Za-z0-9_-]{11})(?:\/|$)/);
       id = m ? m[1] : '';
     }
     if (/^[A-Za-z0-9_-]{11}$/.test(id)) {
-      return { type: 'youtube', youtubeId: id, videoUrl: '', poster: 'https://i.ytimg.com/vi/' + id + '/maxresdefault.jpg', label: '▶ YouTube ভিডিও' };
+      return { type: 'youtube', youtubeId: id, videoUrl: '', embedUrl: '', sourceUrl: s, poster: 'https://i.ytimg.com/vi/' + id + '/maxresdefault.jpg', label: '▶ YouTube ভিডিও' };
     }
-    return { type: 'unknown', youtubeId: '', videoUrl: '', poster: '', label: '⚠ YouTube লিংক থেকে ভিডিও পাওয়া যায়নি — ভিডিওর লিংক দিন' };
+    const list = u.searchParams.get('list') || '';
+    if (/^[A-Za-z0-9_-]{10,}$/.test(list)) return embed('youtube-playlist', 'https://www.youtube-nocookie.com/embed/videoseries?list=' + encodeURIComponent(list) + '&autoplay=1&rel=0&playsinline=1', '▶ YouTube প্লেলিস্ট');
+    return { type: 'unknown', youtubeId: '', videoUrl: '', embedUrl: '', sourceUrl: s, poster: '', label: '⚠ YouTube লিংক থেকে ভিডিও পাওয়া যায়নি — ভিডিওর লিংক দিন' };
   }
   if (host === 'archive.org' || host.endsWith('.archive.org')) {
-    const dm = u.pathname.match(/\/details\/([^/]+)/);
-    const dl = u.pathname.match(/\/download\/([^/]+)\/(.+)/);
+    const dm = path.match(/\/(?:details|embed)\/([^/]+)/);
+    const dl = path.match(/\/download\/([^/]+)\/(.+)/);
     if (dl) {
       const iaId = decodeURIComponent(dl[1]);
-      return { type: 'file', youtubeId: '', videoUrl: s, iaId, poster: 'https://archive.org/services/img/' + encodeURIComponent(iaId), label: '🎬 সরাসরি ভিডিও ফাইল (Archive.org)' };
+      return { type: 'file', youtubeId: '', videoUrl: s, embedUrl: '', sourceUrl: s, iaId, poster: 'https://archive.org/services/img/' + encodeURIComponent(iaId), label: '🎬 সরাসরি ভিডিও ফাইল (Archive.org)' };
     }
     if (dm) {
       const iaId = decodeURIComponent(dm[1]);
-      return { type: 'archive', youtubeId: '', videoUrl: '', iaId, poster: 'https://archive.org/services/img/' + encodeURIComponent(iaId), label: '🎬 Archive.org মুভি' };
+      return { type: 'archive', youtubeId: '', videoUrl: '', embedUrl: '', sourceUrl: s, iaId, poster: 'https://archive.org/services/img/' + encodeURIComponent(iaId), label: '🎬 Archive.org মুভি' };
     }
   }
-  if (/\.m3u8(\?|#|$)/i.test(s)) return { type: 'hls', youtubeId: '', videoUrl: s, poster: '', label: '📡 HLS স্ট্রিম (.m3u8)' };
-  if (/\.(mp4|webm|mov|ogv|mkv)(\?|#|$)/i.test(s)) return { type: 'file', youtubeId: '', videoUrl: s, poster: '', label: '🎬 সরাসরি ভিডিও ফাইল' };
-  return { type: 'unknown', youtubeId: '', videoUrl: s, poster: '', label: '⚠ এই লিংক সাইটের প্লেয়ারে চলবে কিনা নিশ্চিত নয় — YouTube / MP4 / .m3u8 লিংক সবচেয়ে ভালো চলে' };
+  if (host === 'vimeo.com' || host === 'player.vimeo.com') {
+    const m = path.match(/(\d{6,})(?:\/([A-Za-z0-9]+))?\/?$/);
+    if (m) {
+      const h = u.searchParams.get('h') || (m[2] && !/^\d+$/.test(m[2]) ? m[2] : '');
+      return embed('vimeo', 'https://player.vimeo.com/video/' + m[1] + '?autoplay=1&title=0&byline=0' + (h ? '&h=' + encodeURIComponent(h) : ''), '▶ Vimeo ভিডিও');
+    }
+  }
+  if (host === 'dailymotion.com' || host === 'dai.ly' || host === 'geo.dailymotion.com') {
+    const m = path.match(/\/(?:video|embed\/video)\/([A-Za-z0-9]+)/) || (host === 'dai.ly' ? path.match(/^\/([A-Za-z0-9]+)/) : null);
+    const id = (m && m[1]) || u.searchParams.get('video') || '';
+    if (/^[A-Za-z0-9]{5,}$/.test(id)) return embed('dailymotion', 'https://www.dailymotion.com/embed/video/' + id + '?autoplay=1', '▶ Dailymotion ভিডিও');
+  }
+  if (host === 'facebook.com' || host === 'fb.watch' || host === 'fb.com' || host === 'facebook.watch') {
+    return embed('facebook', 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(s) + '&show_text=false&autoplay=true', '▶ Facebook ভিডিও');
+  }
+  if (host === 'instagram.com') {
+    const m = path.match(/\/(reel|reels|p|tv)\/([A-Za-z0-9_-]+)/);
+    if (m) return embed('instagram', 'https://www.instagram.com/' + (m[1] === 'reels' ? 'reel' : m[1]) + '/' + m[2] + '/embed/', '▶ Instagram ভিডিও');
+  }
+  if (host === 'tiktok.com' || host === 'vm.tiktok.com' || host === 'vt.tiktok.com') {
+    const m = path.match(/\/video\/(\d{10,})/) || path.match(/\/embed\/v2\/(\d{10,})/);
+    if (m) return embed('tiktok', 'https://www.tiktok.com/embed/v2/' + m[1], '▶ TikTok ভিডিও');
+    return embed('tiktok', s, '▶ TikTok লিংক — embed বন্ধ থাকলে টেস্টে দেখা যাবে');
+  }
+  if (host === 'drive.google.com' || host === 'docs.google.com') {
+    const m = path.match(/\/file\/d\/([A-Za-z0-9_-]{10,})/);
+    const id = (m && m[1]) || u.searchParams.get('id') || '';
+    if (/^[A-Za-z0-9_-]{10,}$/.test(id)) return embed('drive', 'https://drive.google.com/file/d/' + id + '/preview', '▶ Google Drive ভিডিও');
+  }
+  if (host === 'streamable.com') {
+    const m = path.match(/\/(?:e\/)?([A-Za-z0-9]{4,})\/?$/);
+    if (m) return embed('streamable', 'https://streamable.com/e/' + m[1] + '?autoplay=1', '▶ Streamable ভিডিও');
+  }
+  if (host === 'twitch.tv' || host === 'clips.twitch.tv' || host === 'player.twitch.tv') {
+    const clip = path.match(/\/clip\/([A-Za-z0-9_-]+)/) || (host === 'clips.twitch.tv' ? path.match(/^\/([A-Za-z0-9_-]+)/) : null);
+    if (clip && clip[1] !== 'embed') return embed('twitch', 'https://clips.twitch.tv/embed?clip=' + encodeURIComponent(clip[1]) + '&parent=__MG_PARENT__&autoplay=true', '▶ Twitch ক্লিপ');
+    const vid = path.match(/\/videos\/(\d+)/);
+    if (vid) return embed('twitch', 'https://player.twitch.tv/?video=' + vid[1] + '&parent=__MG_PARENT__&autoplay=true', '▶ Twitch ভিডিও');
+    const ch = path.match(/^\/([A-Za-z0-9_]{3,})\/?$/);
+    if (ch) return embed('twitch', 'https://player.twitch.tv/?channel=' + encodeURIComponent(ch[1]) + '&parent=__MG_PARENT__&autoplay=true', '▶ Twitch লাইভ');
+  }
+  if (host === 'ok.ru') {
+    const m = path.match(/\/(?:video|videoembed)\/(\d+)/);
+    if (m) return embed('okru', 'https://ok.ru/videoembed/' + m[1] + '?autoplay=1', '▶ OK.ru ভিডিও');
+  }
+  if (host === 'vk.com' || host === 'vkvideo.ru') {
+    const m = path.match(/\/video(-?\d+)_(\d+)/);
+    if (m) return embed('vk', 'https://vk.com/video_ext.php?oid=' + m[1] + '&id=' + m[2] + '&autoplay=1', '▶ VK ভিডিও');
+  }
+  if (host === 'bilibili.com' || host === 'player.bilibili.com') {
+    const bv = path.match(/\/(BV[A-Za-z0-9]{8,})/) || [null, u.searchParams.get('bvid') || ''];
+    if (bv[1]) return embed('bilibili', 'https://player.bilibili.com/player.html?bvid=' + encodeURIComponent(bv[1]) + '&autoplay=1', '▶ Bilibili ভিডিও');
+    const av = path.match(/\/av(\d+)/);
+    if (av) return embed('bilibili', 'https://player.bilibili.com/player.html?aid=' + av[1] + '&autoplay=1', '▶ Bilibili ভিডিও');
+  }
+  if (host === 'commons.wikimedia.org') {
+    const m = path.match(/\/wiki\/File:(.+)$/);
+    if (m) {
+      const file = decodeURIComponent(m[1]);
+      return { type: 'file', provider: 'wikimedia', youtubeId: '', videoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(file), embedUrl: '', sourceUrl: s, poster: '', label: '🎬 Wikimedia Commons ভিডিও' };
+    }
+  }
+  const pt = path.match(/\/(?:videos\/embed|videos\/watch|w)\/([0-9a-fA-F-]{36}|[A-Za-z0-9_-]{20,})\/?$/); /* PeerTube instance (uuid/short-uuid only) */
+  if (pt) return embed('peertube', u.origin + '/videos/embed/' + pt[1] + '?autoplay=1', '▶ PeerTube ভিডিও');
+  if (/\.m3u8(\?|#|$)/i.test(s)) return { type: 'hls', youtubeId: '', videoUrl: s, embedUrl: '', sourceUrl: s, poster: '', label: '📡 HLS স্ট্রিম (.m3u8)' };
+  if (/\.(mp4|webm|mov|ogv|mkv|m4v)(\?|#|$)/i.test(s)) return { type: 'file', youtubeId: '', videoUrl: s, embedUrl: '', sourceUrl: s, poster: '', label: '🎬 সরাসরি ভিডিও ফাইল' };
+  return embed('webpage', s, '🌐 ওয়েবসাইট লিংক — কিছু সাইট embed বন্ধ রাখে, ▶ লিংক টেস্ট করে দেখুন');
 }
 function mgOwnerNameFromLink(parsed, raw) {
   if (!parsed || parsed.type === 'youtube') return ''; /* OWNER_ADD_ANYTHING_V338: YT name comes from noembed, never 'Watch' */
   try {
-    const u = new URL(String(raw || '').trim().match(/https?:\/\/[^\s"'<>]+/i)[0]);
+    const u = new URL(mgOwnerExtractLink(raw)); /* OWNER_ANY_SITE_LINK_V405 */
     let last = decodeURIComponent(u.pathname.split('/').filter(Boolean).pop() || '');
-    last = last.replace(/\.(mp4|webm|mov|ogv|mkv|m3u8)$/i, '').replace(/[._-]+/g, ' ')
+    last = last.replace(/\.(mp4|webm|mov|ogv|mkv|m4v|m3u8|html?|php)$/i, '').replace(/[._-]+/g, ' ')
       .replace(/\b(720p|1080p|2160p|4k|hd|full movie|webrip|bluray|x264|x265|hevc)\b/gi, ' ')
       .replace(/\s+/g, ' ').trim();
     if (last && last.length > 2 && !/^[a-z0-9]{8,}$/i.test(last)) return last.replace(/\b\w/g, c => c.toUpperCase());
@@ -7036,6 +7188,42 @@ async function mgOwnerFetchMeta(parsed) {
       if (g) out.genre = g;
       const wiki = out.name ? await mgOwnerWikiMeta(out.name, out.year) : null;
       if (wiki) for (const k of ['year', 'genre', 'language', 'country', 'industry', 'cast', 'description']) if (wiki[k] && !out[k]) out[k] = wiki[k];
+    } else {
+      /* OWNER_ANY_SITE_LINK_V405: any-site links auto-fill too —
+         noembed title/thumbnail where the site offers it (Vimeo,
+         Dailymotion, Facebook…), Wikimedia Commons API for file
+         pages, then Wikipedia details by the cleaned name. */
+      const src = parsed.sourceUrl || parsed.embedUrl || parsed.videoUrl || '';
+      if (parsed.provider === 'wikimedia' && src) {
+        try {
+          const file = decodeURIComponent(new URL(src).pathname.split('/wiki/')[1] || '');
+          const api = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=url|size|mime&iiurlwidth=1280&titles=' + encodeURIComponent(file);
+          const d = await fetchJSON(api, 9000);
+          const pg = d && d.query && d.query.pages ? Object.values(d.query.pages)[0] : null;
+          const ii = pg && pg.imageinfo && pg.imageinfo[0];
+          if (ii) { if (ii.thumburl) out.poster = ii.thumburl; out.name = file.replace(/^File:/, '').replace(/\.[a-z0-9]+$/i, '').replace(/[_-]+/g, ' ').trim(); }
+        } catch (e) {}
+      }
+      if (src && parsed.type === 'embed') {
+        const d = await fetch('https://noembed.com/embed?url=' + encodeURIComponent(src)).then(r => r.json()).catch(() => null);
+        if (d && d.title && !d.error) {
+          out.rawTitle = String(d.title).slice(0, 200);
+          const hints = mgOwnerTitleHints(out.rawTitle);
+          Object.assign(out, hints);
+          out.name = hints.cleanName || out.rawTitle;
+          if (d.thumbnail_url && isAllowedImageUrl(d.thumbnail_url)) out.poster = d.thumbnail_url;
+          if (d.author_name && !out.description) out.description = '';
+        }
+      }
+      if (!out.name) out.name = mgOwnerNameFromLink(parsed, src);
+      if (out.name) {
+        const wiki = await mgOwnerWikiMeta(out.name, out.year);
+        if (wiki) {
+          for (const k of ['year', 'genre', 'country', 'industry', 'cast', 'description']) if (wiki[k] && !out[k]) out[k] = wiki[k];
+          if (wiki.language && !/ডাবড/.test(out.language || '')) out.language = wiki.language;
+          if (wiki.poster && !out.poster) out.poster = wiki.poster;
+        }
+      }
     }
   } catch (e) { /* auto-fill never blocks the owner */ }
   return out;
@@ -7118,7 +7306,7 @@ function mgOwnerEpisodes(text) {
     if (bar > 0) { title = t.slice(0, bar).trim(); link = t.slice(bar + 1).trim(); }
     const p = mgOwnerParseLink(link);
     if (!p || p.type === 'unknown') continue;
-    eps.push({ title: title || ('Episode ' + (eps.length + 1)), youtubeId: p.youtubeId || '', videoUrl: p.videoUrl || '', poster: p.poster || '' });
+    eps.push({ title: title || ('Episode ' + (eps.length + 1)), youtubeId: p.youtubeId || '', videoUrl: p.videoUrl || '', embedUrl: p.embedUrl || '', sourceUrl: p.sourceUrl || '', poster: p.poster || '' }); /* OWNER_ANY_SITE_LINK_V405 */
   }
   return eps;
 }
@@ -7144,6 +7332,8 @@ function mgOwnerBuildItem(parsed, eps) {
     aRated: !!($('#tfARated') && $('#tfARated').checked),
     youtubeId: parsed.youtubeId || (eps[0] && eps[0].youtubeId) || '',
     videoUrl: parsed.videoUrl || (eps[0] && eps[0].videoUrl) || '',
+    embedUrl: parsed.embedUrl || (eps[0] && eps[0].embedUrl) || '', /* OWNER_ANY_SITE_LINK_V405 */
+    sourceUrl: parsed.sourceUrl || (eps[0] && eps[0].sourceUrl) || '',
     iaId: parsed.iaId || '',
     poster: $('#tfPoster').value.trim() || window.__oaAutoPoster || parsed.poster || (eps[0] && eps[0].poster) || null, /* OWNER_AUTOFILL_V359 */
     episodes: eps.length ? eps : undefined,
@@ -7157,12 +7347,13 @@ function mgOwnerBuildItem(parsed, eps) {
 }
 async function mgOwnerSaveItem(item) {
   const dup = S.customTitles.find(x => x.id !== item.id &&
-    ((item.youtubeId && x.youtubeId === item.youtubeId) || (item.videoUrl && x.videoUrl === item.videoUrl)));
+    ((item.youtubeId && x.youtubeId === item.youtubeId) || (item.videoUrl && x.videoUrl === item.videoUrl) ||
+     (item.embedUrl && x.embedUrl === item.embedUrl) || (item.sourceUrl && x.sourceUrl === item.sourceUrl))); /* OWNER_ANY_SITE_LINK_V405 */
   if (dup && !window.__oaEditId) return { dup };
   const ix = S.customTitles.findIndex(x => x.id === item.id);
   if (ix >= 0) S.customTitles[ix] = item; else S.customTitles.unshift(item);
   LS.set('titles', S.customTitles);
-  refreshLibrary(); renderAdminTitles();
+  refreshLibrary(); renderAll(); renderAdminTitles(); /* OWNER_ANY_SITE_LINK_V405: show on Home/Recently Added at once, no reload needed */
   let cloud = true;
   try { await mgCloudSaveTitles([item]); } catch (e) { cloud = false; }
   return { cloud };
@@ -7176,7 +7367,7 @@ function mgOwnerResetForm() {
 }
 function mgOwnerEditItem(it) {
   window.__oaEditId = it.id;
-  $('#tfVideo').value = it.youtubeId ? ('https://www.youtube.com/watch?v=' + it.youtubeId) : (it.videoUrl || (it.iaId ? 'https://archive.org/details/' + it.iaId : ''));
+  $('#tfVideo').value = it.sourceUrl || (it.youtubeId ? ('https://www.youtube.com/watch?v=' + it.youtubeId) : (it.videoUrl || it.embedUrl || (it.iaId ? 'https://archive.org/details/' + it.iaId : ''))); /* OWNER_ANY_SITE_LINK_V405 */
   $('#tfName').value = it.name || ''; $('#tfKind').value = it.kind || 'movie';
   $('#tfYear').value = it.year || ''; $('#tfPoster').value = (it.poster && !/^data:/.test(it.poster)) ? it.poster : '';
   $('#tfLang').value = it.language || ''; $('#tfGenre').value = it.genre || '';
@@ -7185,7 +7376,7 @@ function mgOwnerEditItem(it) {
   $('#tfAdult').checked = !!it.adult; $('#tfARated').checked = !!it.aRated;
   $('#tfCartoon').checked = it.genre === 'Animation';
   $('#tfDesc').value = it.description || '';
-  $('#tfEpisodes').value = (it.episodes || []).map(ep => ep.title + ' | ' + (ep.youtubeId ? 'https://www.youtube.com/watch?v=' + ep.youtubeId : (ep.videoUrl || ''))).join('\n');
+  $('#tfEpisodes').value = (it.episodes || []).map(ep => ep.title + ' | ' + (ep.sourceUrl || (ep.youtubeId ? 'https://www.youtube.com/watch?v=' + ep.youtubeId : (ep.videoUrl || ep.embedUrl || '')))).join('\n'); /* OWNER_ANY_SITE_LINK_V405 */
   $('#tfSubmitBtn').textContent = '💾 বদল সেভ করুন';
   $('#tfCancelEditBtn').hidden = false;
   mgOwnerAutoFill();
@@ -7237,7 +7428,7 @@ const MG_AI_IMPORT_PROMPT = [
   ']',
   'নিয়ম:',
   '- kind: movie / series / natok (টেলিফিল্ম হলে natok, কার্টুন হলে genre: Animation)',
-  '- link: সরাসরি চলবে এমন লিংক — YouTube ভিডিও, MP4/WebM ফাইল, HLS (.m3u8) বা Archive.org লিংক। শুধু ওয়েবসাইটের পেজের লিংক দিও না।',
+  '- link: যেকোনো সাইটের চলবে এমন লিংক — YouTube, Facebook, Vimeo, Dailymotion, Instagram, TikTok, Google Drive, Twitch, Streamable, PeerTube, Archive.org, MP4/WebM ফাইল বা HLS (.m3u8)।', /* OWNER_ANY_SITE_LINK_V405 */
   '- সিরিজ হলে episodes-এ সব পর্বের লিংক দাও, একটা পর্ব দিয়ে রেখে দিও না।',
   '- 18+ হলে "adult": true দাও।',
   '- যা জানো না তা বাদ দাও, বানিয়ে দিও না — ভুয়া/অনুমান করা লিংক দিও না। name আর link অবশ্যই লাগবে।',
@@ -7264,12 +7455,12 @@ function mgAiEpisodes(raw) {
   for (const e of raw.slice(0, 2000)) {
     if (typeof e === 'string') {
       const p = mgOwnerParseLink(e);
-      if (p && p.type !== 'unknown') eps.push({ title: 'Episode ' + (eps.length + 1), youtubeId: p.youtubeId || '', videoUrl: p.videoUrl || '', poster: p.poster || '' });
+      if (p && p.type !== 'unknown') eps.push({ title: 'Episode ' + (eps.length + 1), youtubeId: p.youtubeId || '', videoUrl: p.videoUrl || '', embedUrl: p.embedUrl || '', sourceUrl: p.sourceUrl || '', poster: p.poster || '' }); /* OWNER_ANY_SITE_LINK_V405 */
     } else if (e && typeof e === 'object') {
       const link = String(mgAiPick(e, ['link', 'url', 'video', 'videoUrl', 'video_url', 'youtube', 'href']) || '');
       const yt = String(mgAiPick(e, ['youtubeId', 'youtube_id', 'ytId']) || '');
       const p = mgOwnerParseLink(/^[A-Za-z0-9_-]{11}$/.test(yt) ? yt : link);
-      if (p && p.type !== 'unknown') eps.push({ title: String(mgAiPick(e, ['title', 'name']) || ('Episode ' + (eps.length + 1))).slice(0, 200), youtubeId: p.youtubeId || '', videoUrl: p.videoUrl || '', poster: p.poster || '' });
+      if (p && p.type !== 'unknown') eps.push({ title: String(mgAiPick(e, ['title', 'name']) || ('Episode ' + (eps.length + 1))).slice(0, 200), youtubeId: p.youtubeId || '', videoUrl: p.videoUrl || '', embedUrl: p.embedUrl || '', sourceUrl: p.sourceUrl || '', poster: p.poster || '' }); /* OWNER_ANY_SITE_LINK_V405 */
     }
   }
   return eps;
@@ -7285,7 +7476,7 @@ function mgAiNormalize(raw, idx) {
   const eps = mgAiEpisodes(mgAiPick(raw, ['episodes', 'episode', 'parts']));
   let parsed = link ? mgOwnerParseLink(link) : null;
   if ((!parsed || parsed.type === 'unknown') && eps.length) {
-    parsed = { type: eps[0].youtubeId ? 'youtube' : 'file', youtubeId: eps[0].youtubeId, videoUrl: eps[0].videoUrl, poster: eps[0].poster, iaId: '' };
+    parsed = { type: eps[0].youtubeId ? 'youtube' : 'file', youtubeId: eps[0].youtubeId, videoUrl: eps[0].videoUrl, embedUrl: eps[0].embedUrl || '', sourceUrl: eps[0].sourceUrl || '', poster: eps[0].poster, iaId: '' }; /* OWNER_ANY_SITE_LINK_V405 */
   }
   if (!parsed || parsed.type === 'unknown') return { error: 'লিংক চেনা যায়নি: ' + String(mgAiPick(raw, ['name', 'title']) || link || ('#' + (idx + 1))).slice(0, 80) };
   const rawKind = String(mgAiPick(raw, ['kind', 'type', 'category']) || '');
@@ -7318,6 +7509,8 @@ function mgAiNormalize(raw, idx) {
     aRated: mgAiBool(mgAiPick(raw, ['aRated', 'a_rated', 'arated'])),
     youtubeId: parsed.youtubeId || (eps[0] && eps[0].youtubeId) || '',
     videoUrl: parsed.videoUrl || (eps[0] && eps[0].videoUrl) || '',
+    embedUrl: parsed.embedUrl || (eps[0] && eps[0].embedUrl) || '', /* OWNER_ANY_SITE_LINK_V405 */
+    sourceUrl: parsed.sourceUrl || (eps[0] && eps[0].sourceUrl) || '',
     iaId: parsed.iaId || ia || '',
     poster: poster || parsed.poster || (eps[0] && eps[0].poster) || null,
     episodes: eps.length ? eps : undefined,
@@ -7384,8 +7577,8 @@ async function mgAiPreviewImport() {
   const { items, errors } = mgAiParseImport($('#aiImportText').value);
   for (const it of items) {
     /* OWNER_AUTOFILL_V359: imported titles missing details get them auto-filled */
-    if (it.youtubeId && (!it.name || !it.year || !it.genre || !it.description || !it.poster)) {
-      const meta = await mgOwnerFetchMeta({ type: 'youtube', youtubeId: it.youtubeId, poster: it.poster });
+    if ((it.youtubeId || it.embedUrl) && (!it.name || !it.year || !it.genre || !it.description || !it.poster)) { /* OWNER_ANY_SITE_LINK_V405 */
+      const meta = await mgOwnerFetchMeta(it.youtubeId ? { type: 'youtube', youtubeId: it.youtubeId, poster: it.poster } : { type: 'embed', embedUrl: it.embedUrl, sourceUrl: it.sourceUrl, poster: it.poster });
       if (meta.name && !it.name) it.name = meta.name;
       if (meta.year && !it.year) it.year = meta.year;
       if (meta.language && !it.language) it.language = meta.language;
@@ -7439,10 +7632,10 @@ async function mgAiRunImport() {
     : items;
   if (!chosen.length) { if (msg) msg.textContent = '⚠ অন্তত একটায় টিক দিন।'; return; }
   const seen = new Set();
-  for (const x of (S.library || [])) { if (x.youtubeId) seen.add('yt:' + x.youtubeId); if (x.videoUrl) seen.add('url:' + x.videoUrl); }
+  for (const x of (S.library || [])) { if (x.youtubeId) seen.add('yt:' + x.youtubeId); if (x.videoUrl) seen.add('url:' + x.videoUrl); if (x.embedUrl) seen.add('url:' + x.embedUrl); if (x.sourceUrl) seen.add('url:' + x.sourceUrl); } /* OWNER_ANY_SITE_LINK_V405 */
   const added = []; let dup = 0;
   for (const it of chosen) {
-    const key = it.youtubeId ? 'yt:' + it.youtubeId : (it.videoUrl ? 'url:' + it.videoUrl : '');
+    const key = it.youtubeId ? 'yt:' + it.youtubeId : (it.videoUrl ? 'url:' + it.videoUrl : (it.embedUrl ? 'url:' + it.embedUrl : (it.sourceUrl ? 'url:' + it.sourceUrl : ''))); /* OWNER_ANY_SITE_LINK_V405 */
     if (key && seen.has(key)) { dup++; continue; }
     if (key) seen.add(key);
     added.push(it);
@@ -7450,7 +7643,7 @@ async function mgAiRunImport() {
   if (!added.length) { if (msg) msg.textContent = 'ℹ️ সবগুলোই আগেই সাইটে আছে (' + dup + 'টা)।'; return; }
   S.customTitles = [...added, ...S.customTitles];
   LS.set('titles', S.customTitles);
-  refreshLibrary(); renderAdminTitles();
+  refreshLibrary(); renderAll(); renderAdminTitles(); /* OWNER_ANY_SITE_LINK_V405: show on Home/Recently Added at once, no reload needed */
   let cloud = true;
   try { await mgCloudSaveTitles(added); } catch (e) { cloud = false; }
   window.__aiImportItems = null;
@@ -7484,7 +7677,7 @@ function renderAdminTitles() {
     del.addEventListener('click', async () => {
       if (!confirm(t('confirmDelete'))) return;
       if (it.uploadId) { await IDB.del(it.uploadId); await loadUploads(); }
-      else { S.customTitles = S.customTitles.filter(x => x.id !== it.id); LS.set('titles', S.customTitles); try { await mgCloudDeleteTitle(it.id); } catch (error) { toast('Cloud delete failed: ' + (error.message || error)); } refreshLibrary(); }
+      else { S.customTitles = S.customTitles.filter(x => x.id !== it.id); LS.set('titles', S.customTitles); try { await mgCloudDeleteTitle(it.id); } catch (error) { toast('Cloud delete failed: ' + (error.message || error)); } refreshLibrary(); renderAll(); } /* OWNER_ANY_SITE_LINK_V405 */
       renderAdminTitles(); renderUploadList();
       toast(t('titleDeleted'));
     });
@@ -8500,11 +8693,11 @@ function bindEvents() {
     const parsed = mgOwnerParseLink($('#tfVideo').value);
     const eps = mgOwnerEpisodes($('#tfEpisodes').value);
     if ((!parsed || parsed.type === 'unknown') && !eps.length) {
-      if (msg) msg.textContent = '⚠ লিংকটা চেনা যায়নি — YouTube / MP4 / .m3u8 / Archive.org লিংক দিন।';
+      if (msg) msg.textContent = '⚠ লিংকটা চেনা যায়নি — যেকোনো সাইটের ভিডিও লিংক পেস্ট করুন (YouTube / Facebook / Vimeo / Drive / MP4 / .m3u8)।'; /* OWNER_ANY_SITE_LINK_V405 */
       toast('লিংকটা ঠিক করুন'); return;
     }
     const base = (parsed && parsed.type !== 'unknown') ? parsed
-      : { type: eps[0].youtubeId ? 'youtube' : 'file', youtubeId: eps[0].youtubeId, videoUrl: eps[0].videoUrl, poster: eps[0].poster };
+      : { type: eps[0].youtubeId ? 'youtube' : 'file', youtubeId: eps[0].youtubeId, videoUrl: eps[0].videoUrl, embedUrl: eps[0].embedUrl || '', sourceUrl: eps[0].sourceUrl || '', poster: eps[0].poster }; /* OWNER_ANY_SITE_LINK_V405 */
     await mgOwnerAutoFill(); if (!$('#tfVideo').value.trim()) await mgOwnerNameAutoFill(); /* OWNER_AUTOFILL_V359 */
     if (!$('#tfName').value.trim()) { if (msg) msg.textContent = '⚠ নামটা লিখুন।'; $('#tfName').focus(); return; }
     if (eps.length && $('#tfKind').value === 'movie') $('#tfKind').value = 'series';
@@ -8514,8 +8707,8 @@ function bindEvents() {
     mgOwnerResetForm();
     toast('✅ যোগ হয়েছে: ' + item.name);
     if (msg) msg.textContent = res.cloud
-      ? '✅ সাইটে যোগ হয়েছে, সবার জন্য সেভ হয়েছে। নিচের তালিকায় ▶ চাপলেই চলবে।'
-      : '✅ এই ফোনে যোগ হয়েছে। সবার জন্য যেতে Admin লগইন লাগবে — লগইন করে আবার সেভ করুন।';
+      ? '✅ সাইটে যোগ হয়েছে, সবার জন্য সেভ হয়েছে। Home-এর Recently Added-এ সবার আগে দেখাবে, নিচের তালিকায় ▶ চাপলেই চলবে।'
+      : '✅ এই ফোনে যোগ হয়েছে — Home-এর Recently Added-এ সবার আগে দেখাবে। সবার জন্য যেতে Admin লগইন লাগবে — লগইন করে আবার সেভ করুন।';
   });
   /* OWNER_ADD_ANYTHING_V338 bindings */
   let oaDebounce = null;
@@ -8564,7 +8757,7 @@ function bindEvents() {
     const eps = mgOwnerEpisodes($('#tfEpisodes').value);
     if ((!parsed || parsed.type === 'unknown') && !eps.length) { toast('আগে ঠিক লিংক দিন'); return; }
     const base = (parsed && parsed.type !== 'unknown') ? parsed
-      : { type: 'file', youtubeId: eps[0].youtubeId, videoUrl: eps[0].videoUrl, poster: eps[0].poster };
+      : { type: 'file', youtubeId: eps[0].youtubeId, videoUrl: eps[0].videoUrl, embedUrl: eps[0].embedUrl || '', sourceUrl: eps[0].sourceUrl || '', poster: eps[0].poster }; /* OWNER_ANY_SITE_LINK_V405 */
     if (!$('#tfName').value.trim()) $('#tfName').value = 'টেস্ট';
     openPlayer(mgOwnerBuildItem(base, eps));
   });

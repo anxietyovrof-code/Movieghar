@@ -1664,3 +1664,14 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - থাকে ১৮টা original CC-verified: Blender Studio/Foundation open movies, ESOcast (CC-BY), TPB AFK (CC BY-NC-ND), Decay (CC BY-NC), The Internet's Own Boy (CC BY-NC-SA)। নতুন downloadable যোগ করতে হলে original/CC license + 720p+ + ffprobe (video+audio) + range 206 যাচাই বাধ্যতামূলক; IA user upload-এর self-claimed license যথেষ্ট নয়। Charge/Singularity tombstone অপরিবর্তিত।
 - Playback fix: Decay 4.4GB ফাইলের বদলে একই 1280x640 `Decay_2012_Low.mp4` (985MB), Agent 327 faststart `.ia.mp4`, Caminandes 3 ছোট 1080p WebM; Wikimedia 1080p VP9-এর বদলে 720p derivative দিয়ে শুরু (1080p Quality/fallback-এ থাকে); IA same-stem variant প্রথম open-এই (3.5s wait), ছোট ফাইল আগে; stall fallback 25s/80s থেকে 14s/35s। Player look freeze অপরিবর্তিত।
 - Marker `DOWNLOADABLE_ORIGINAL_V404` হারালে bug-scan-এ বাগ।
+
+<!-- OWNER_ANY_SITE_LINK_V405 -->
+## অধ্যায় CK — বিভিন্ন সাইটের লিংক পেস্ট করে যোগ (v405)
+- মালিকের নির্দেশ (2026-12-17): "আমি বিভিন্ন সাইট থেকে লিংক কপি করে ও এড করতে পারবো" — Admin ➕ নিজে যোগ-এ যেকোনো সাইটের লিংক পেস্ট করলেই যোগ হবে।
+- `mgOwnerExtractLink`/`mgOwnerParseLink`: YouTube (video/shorts/live/playlist/bare ID), Facebook, Vimeo, Dailymotion, Instagram, TikTok, Google Drive, Twitch, Streamable, OK.ru, VK, Bilibili, PeerTube, Archive.org, Wikimedia Commons, সরাসরি MP4/WebM/MOV/MKV/M4V, HLS (.m3u8), embed code (`<iframe src>`), `https://` ছাড়া bare লিংক, share-text-এর ভিতরের লিংক, আর অন্য যেকোনো ওয়েবসাইটের লিংক (webpage embed; কিছু সাইট embed বন্ধ রাখে — label/টেস্টে সৎভাবে বলা থাকে)।
+- একই নিয়ম bulk (একসাথে অনেক লিংক), সিরিজের পর্বের লাইন, আর ChatGPT/যেকোনো AI import-এও। Item/episode-এ `embedUrl`+`sourceUrl` সেভ হয় (local + cloud), duplicate embed/source দিয়েও ধরা পড়ে।
+- Autofill: noembed title/thumbnail (যে সাইট দেয়), Wikimedia API, নাম থেকে Wikipedia ডিটেইলস+পোস্টার; মালিকের লেখা field কখনো overwrite নয়।
+- Player: `playEmbed` সাইটের প্লেয়ারেই embed frame চালায় (look freeze অপরিবর্তিত, gesture layer off যাতে provider-এর ▶ টাপ করা যায়, অজানা ওয়েবপেজে restrictive sandbox, CSP `frame-src https:`)। Embed ডাউনলোডেবল নয় — ভুয়া Download বাটন নয়।
+- Owner lane-ই শুধু: Muse/free AI এই বক্সে কিছু preload করবে না, নিজেরা legal-only থাকবে, ownerAdded কখনো মুছবে/লুকাবে না।
+- যোগের সঙ্গে সঙ্গে Home-এ দেখাবে: save/import/delete-এর পর `renderAll()` (আগে শুধু refreshLibrary ছিল বলে reload ছাড়া Recently Added-এ দেখাতো না — মালিকের অভিযোগে ঠিক করা), ownerAdded dedupe/hidden-list-এ কখনো আটকাবে না, addedDate না থাকলেও Recently Added-এ আসবে।
+- Marker `OWNER_ANY_SITE_LINK_V405` হারালে bug-scan-এ বাগ।

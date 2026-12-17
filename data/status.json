@@ -1,16 +1,16 @@
 {
- "checkedAt": "2026-12-17T22:16:46+06:00",
+ "checkedAt": "2026-12-17T22:20:00+06:00",
  "liveChannels": 101,
  "recentFixes": [
+  "Owner any-site link v405: paste links from various sites (YouTube, Facebook, Vimeo, Dailymotion, Instagram, TikTok, Google Drive, Twitch, Streamable, PeerTube, Archive.org, MP4/WebM/HLS, embed code, bare links, other web pages) in Admin owner-add/bulk/episodes/ChatGPT-any-AI import; name/poster/details auto-fill; embed plays in site player; owner add shows on Home Recently Added immediately (renderAll + dedupe/hidden exemption)",
   "Downloadable Movies fixed v404: 13 unverified/non-playing IA uploads removed (tombstoned), only original CC-verified downloadable titles remain; Decay/Agent 327/Caminandes 3 lighter fast-start files, Wikimedia 720p-first playback with 1080p fallback",
-  "Bug-fix scan: free-AI fresh-code markers aligned (no false bug flags), dead guideStatusBox code removed, versions aligned v403",
-  "Dub Collections restored below (Hindi/Bengali/Urdu Dubbed + Pakistani Drama); top dub chips stay removed, search dub chips remain (v402)"
+  "Bug-fix scan: free-AI fresh-code markers aligned (no false bug flags), dead guideStatusBox code removed, versions aligned v403"
  ],
  "titles": {
+  "total": 4620,
   "movies": 2071,
-  "natoks": 2080,
   "series": 469,
-  "total": 4620
+  "natoks": 2080
  },
- "version": "v404"
+ "version": "v405"
 }
