@@ -1526,3 +1526,9 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - Home-এ 🏢 Studios chips: আসল feed providerName count (top 12), 18+ বাদ।
 - Tap = আসল studio filter বসবে; filters-এ Studio select-ও আছে (top 60)।
 - Live TV/18+ অবস্থায় section লুকানো থাকবে। Marker `MASTER_PLAN_STAGE21_V383` হারালে bug-scan-এ বাগ।
+
+<!-- MASTER_PLAN_STAGE22_V384 -->
+## অধ্যায় BQ — Home Top Actors chips (v384)
+- Home-এ 🎭 Top Actors chips: আসল feed cast count (top 12, কমপক্ষে ৩ টাইটেল), 18+ বাদ।
+- Tap = আসল actor search চলবে; Live TV/18+ অবস্থায় section লুকানো থাকবে।
+- Marker `MASTER_PLAN_STAGE22_V384` হারালে bug-scan-এ বাগ।

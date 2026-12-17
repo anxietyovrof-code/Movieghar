@@ -222,3 +222,8 @@ G. Google indexing + custom domain (owner money decision).
   anyFilterActive, collections reset, Live TV/18+ hiding.
   No login/mail wall, player untouched.
 - Free-AI guide ch. BP + bug-scan marker MASTER_PLAN_STAGE21_V383.
+
+## Stage 22 done (v384, 2026-12-17)
+- Home 🎭 Top Actors chips (§2/§3): real feed cast counts
+  top 12 (min 3 titles), 18+ excluded; tap runs real actor search.
+- Free-AI guide ch. BQ + bug-scan marker MASTER_PLAN_STAGE22_V384.
