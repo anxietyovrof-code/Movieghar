@@ -2,12 +2,12 @@
  "addedLast7Days": {
   "movie": 446,
   "natok": 666,
-  "series": 180
+  "series": 181
  },
- "addedLast7DaysTotal": 1292,
+ "addedLast7DaysTotal": 1293,
  "bugScan": {
-  "checkedAt": "2026-12-17T18:24:57.816031+00:00",
-  "entries": 4631,
+  "checkedAt": "2026-12-17T19:22:57.962714+00:00",
+  "entries": 4632,
   "counts": {
    "missing poster": 0,
    "missing year": 77,
@@ -22,7 +22,7 @@
    "swVersion": "v407",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 32,
+   "singleEpisodeSeries": 33,
    "singleEpisodeSample": [
     "Takar Kache Bikri (টাকার কাছে বিক্রি)",
     "Nokkhotrer Jalana (নক্ষত্রের জানালা)",
@@ -37,10 +37,10 @@
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 469,
-    "episodes": 23419,
-    "singleEpisodeSeries": 27,
-    "gappedSeries": 73,
+    "series": 470,
+    "episodes": 23426,
+    "singleEpisodeSeries": 28,
+    "gappedSeries": 74,
     "reminderQueue": [
      {
       "name": "Betrothed to my Sisters Ex Anime Times",
@@ -317,6 +317,19 @@
       ]
      },
      {
+      "name": "Iqtidar Anmol Baloch",
+      "providerName": "Green TV Entertainment (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-18",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
+     },
+     {
       "name": "Mismatched",
       "providerName": "Netflix India (Official)",
       "episodes": 1,
@@ -460,38 +473,11 @@
        "recently active (running?)",
        "new series"
       ]
-     },
-     {
-      "name": "Grift",
-      "providerName": "Geo Kahani (Official)",
-      "episodes": 78,
-      "maxEpisode": 242,
-      "missingCount": 164,
-      "missingSample": [
-       75,
-       76,
-       77,
-       78,
-       79,
-       80,
-       81,
-       82,
-       83,
-       84,
-       85,
-       86
-      ],
-      "lastAdded": "2026-12-16",
-      "reasons": [
-       "164 missing episode(s)",
-       "recently active (running?)",
-       "new series"
-      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 23419,
+   "totalEpisodes": 23426,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -508,14 +494,14 @@
     "swPrefix": "movieghar",
     "swVersion": "v407",
     "statusAgeHours": 0.0,
-    "statusTitles": 4631,
+    "statusTitles": 4632,
     "appVersion": "v407",
     "manifestVersion": "v407",
     "sitemapLastmod": "2026-12-18",
-    "backupAgeHours": 3.0,
+    "backupAgeHours": 4.0,
     "aiReportAgeHours": 0.0,
-    "newestAddedDate": "2026-12-17",
-    "daysSinceNewest": 1,
+    "newestAddedDate": "2026-12-18",
+    "daysSinceNewest": 0,
     "fresh": true
    },
    "oembedSampleDead": []
@@ -526,20 +512,18 @@
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
-   "32 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 27 single-episode + 73 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "33 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 28 single-episode + 74 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
    "rule": "অনবরত বাগ ফিক্স: প্রতি ঘণ্টায় স্ক্যান→নিরাপদ ফিক্স→আবার স্ক্যান, বলতে হবে না; কোড/প্লেয়ার বাগ জোরে রিপোর্টে থাকবে যতক্ষণ না ঠিক হয় (v286)",
    "rounds": 2,
    "fixed": [
-    "totalEpisodes->12: AI Junior (এআই জুনিয়র)",
-    "totalEpisodes->40: Khafa Eng Sub Mikaal Zulfiqar - Hira Mani - Saif Ali Khan",
     "az-maintain: status/sitemap/version refreshed",
     "az-maintain: status/sitemap/version refreshed"
    ],
-   "fixedCount": 4,
+   "fixedCount": 2,
    "remainingBugs": [
     "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club"
    ],
@@ -549,10 +533,10 @@
  "byKind": {
   "movie": 2080,
   "natok": 2082,
-  "series": 469
+  "series": 470
  },
  "complaints": {
-  "checkedAt": "2026-12-17T18:24:45.235210+00:00",
+  "checkedAt": "2026-12-17T19:22:48.501924+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -661,13 +645,13 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 3.0,
+   "ageHours": 4.0,
    "entries": 4635,
    "present": true
   },
   "checkedDate": "2026-12-18",
-  "daysSinceNewestAddition": 1,
-  "feedEntries": 4631,
+  "daysSinceNewestAddition": 0,
+  "feedEntries": 4632,
   "hosts": [
    {
     "feedEntries": 4631,
@@ -687,7 +671,7 @@
    "entries": 3978,
    "reason": "feed count 4016 implausibly low vs backup 4078"
   },
-  "newestAddedDate": "2026-12-17",
+  "newestAddedDate": "2026-12-18",
   "problems": [],
   "reasons": [],
   "selfDiagnosis": {
@@ -769,6 +753,11 @@
  "moviesWithCast": 1479,
  "moviesWithGenre": 1995,
  "newestTitles": [
+  {
+   "addedDate": "2026-12-18",
+   "kind": "series",
+   "name": "Iqtidar Anmol Baloch"
+  },
   {
    "addedDate": "2026-12-17",
    "kind": "natok",
@@ -863,11 +852,6 @@
    "addedDate": "2026-12-17",
    "kind": "movie",
    "name": "Vaadu Evadu"
-  },
-  {
-   "addedDate": "2026-12-17",
-   "kind": "movie",
-   "name": "Ustad Hotel"
   }
  ],
  "selfDiagnosis": {
@@ -880,6 +864,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4631,
+ "totalTitles": 4632,
  "windowDays": 7
 }
