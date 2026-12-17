@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v360'; /* DEAD_LINK_AUTO_RESTORE_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v360'; /* OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -68,15 +68,75 @@ async function mgCloudLoadTitles() {
     if (data.length) {
       const cloudItems = data.map(row => row && row.payload).filter(item => item && typeof item.id === 'string' && typeof item.name === 'string');
       const merged = new Map((Array.isArray(S.customTitles) ? S.customTitles : []).filter(item => item && item.id).map(item => [String(item.id), item]));
-      for (const item of cloudItems) merged.set(String(item.id), item);
+      for (const item of cloudItems) {
+        const local = merged.get(String(item.id));
+        if (local) { /* OWNER_DETAILS_BACKFILL_V360: locally enriched details survive a blank cloud copy */
+          for (const k of ['genre','language','industry','country','description','poster','rating']) if (!item[k] && local[k]) item[k] = local[k];
+          if (!(item.cast || []).length && (local.cast || []).length) item.cast = local.cast;
+        }
+        merged.set(String(item.id), item);
+      }
       const _prev=(S.customTitles||[]).length; S.customTitles = Array.from(merged.values());
       if(S.customTitles.length!==_prev){try{LS.set('titles', S.customTitles)}catch(e){}} /* PERF_DEEP_V323: no MB localStorage write on every entry */
     }
+    mgOwnerBackfillDetails(); /* OWNER_DETAILS_BACKFILL_V360: fill blanks on owner adds (e.g. PK) */
     return data.length;
   } catch (error) {
     console.warn('[Movieghar] Cloud catalog unavailable; keeping this device catalog.', error);
     return -1;
   }
+}
+/* OWNER_DETAILS_BACKFILL_V360: owner-added titles saved before auto-fill
+   (or with blanks) get their missing details + clearest poster filled in
+   automatically on load. Only blanks are filled; owner-typed values are
+   never overwritten. If the owner is signed in as admin, the enriched
+   entry is also saved back to the cloud so it stays complete everywhere. */
+const MG_VERIFIED_RATINGS = { 'In_JueGWPg8': 8.1 }; /* PK (2014) IMDb 8.1, checked 2026-12-17 */
+let mgBackfillRunning = false;
+async function mgOwnerBackfillDetails() {
+  if (mgBackfillRunning) return;
+  const normMap = { 'Bollywood': 'বলিউড', 'Dhallywood': 'ঢালিউড', 'Hollywood': 'হলিউড', 'India': 'ভারত', 'Bangladesh': 'বাংলাদেশ', 'Hindi': 'হিন্দি', 'Bengali': 'বাংলা', 'Urdu': 'উর্দু', 'English': 'ইংরেজি' };
+  const need = (Array.isArray(S.customTitles) ? S.customTitles : []).filter(it => it && it.ownerAdded &&
+    (!it.genre || !it.description || !it.language || !(it.cast || []).length || !it.poster ||
+     /hqdefault|mqdefault/.test(it.poster || '') || normMap[it.industry] || normMap[it.country] || normMap[it.language] ||
+     (!it.rating && MG_VERIFIED_RATINGS[it.youtubeId]))).slice(0, 20);
+  if (!need.length) return;
+  mgBackfillRunning = true;
+  const changed = [];
+  try {
+    for (const it of need) {
+      let dirty = false;
+      for (const k of ['industry', 'country', 'language']) if (normMap[it[k]]) { it[k] = normMap[it[k]]; dirty = true; }
+      if (!it.rating && MG_VERIFIED_RATINGS[it.youtubeId]) { it.rating = MG_VERIFIED_RATINGS[it.youtubeId]; dirty = true; }
+      let meta = null;
+      try { /* exact name+year first (PK 2014), link metadata only as fallback */
+        meta = it.name ? await mgOwnerWikiMeta(it.name, it.year) : null;
+        if (!meta && it.youtubeId) meta = await mgOwnerFetchMeta({ type: 'youtube', youtubeId: it.youtubeId, poster: it.poster });
+        if (it.youtubeId && (!it.poster || /hqdefault|mqdefault/.test(it.poster))) {
+          const poster = await mgOwnerProbePoster(it.youtubeId);
+          if (poster) { meta = meta || {}; if (!/maxresdefault|sddefault/.test(meta.poster || '')) meta.poster = poster; }
+        }
+      } catch (e) { meta = meta || null; }
+      if (meta) {
+        for (const k of ['year', 'genre', 'language', 'industry', 'country', 'description']) if (meta[k] && !it[k]) { it[k] = meta[k]; dirty = true; }
+        if (meta.cast && !(it.cast || []).length) { it.cast = meta.cast; dirty = true; }
+        if (meta.poster && (!it.poster || /hqdefault|mqdefault/.test(it.poster))) { it.poster = meta.poster; dirty = true; }
+      }
+      if (dirty) changed.push(it);
+    }
+    if (changed.length) {
+      try { LS.set('titles', S.customTitles); } catch (e) {}
+      refreshLibrary(); renderAll();
+      try { /* persist to cloud only when already signed in as admin */
+        const client = await mgSupabase();
+        const { data: { session } } = await client.auth.getSession();
+        if (session) {
+          const { data: isAdmin } = await client.rpc('is_movieghar_admin');
+          if (isAdmin === true) await mgCloudSaveTitles(changed);
+        }
+      } catch (e) { /* local enrichment already applied */ }
+    }
+  } finally { mgBackfillRunning = false; }
 }
 async function mgCloudSaveTitles(items) {
   if (!Array.isArray(items) || !items.length) return;
@@ -815,7 +875,7 @@ function adultQuery(q, page) {
 // The live feed currently has 0 adult entries; this is the guard for
 // future ones. Search matches the same fields as the main search.
 function feedAdultItems(query) {
-  const _dead=mgDeadLinkSet();const list = (S.library || []).filter(it => it.adult && !_dead.has(it.youtubeId) && !_dead.has(it.videoUrl)); /* DEAD_LINK_AUTO_RESTORE_V360 */
+  const list = (S.library || []).filter(it => it.adult);
   // v170/v329 ADULT_NEW_FIRST_V329: browse view — newest 18+ movies
   // FIRST (addedDate desc; same date = later feed entry first, so a
   // just-added title always tops the 18+ tab). Search keeps its path.
@@ -1238,20 +1298,12 @@ async function resolveCandidates(item) {
 function providerEnabled(id) { const p = S.providers.find(x => x.id === id); return !p || p.enabled; }
 let _mgHidCache=null,_mgHidAt=0;
 function mgHiddenSet(){const n=Date.now();if(_mgHidCache&&n-_mgHidAt<5000)return _mgHidCache;try{_mgHidCache=new Set(JSON.parse(localStorage.getItem('mgHiddenTitles')||'[]'))}catch(e){_mgHidCache=new Set()}_mgHidAt=n;return _mgHidCache} /* PERF_DEEP_V323 */
-/* DEAD_LINK_AUTO_RESTORE_V360 (owner 2026-12-17): confirmed-dead links
-   are archived by the free AI in data/ai-report.json deadLinks and
-   hidden here (feed + owner cloud titles alike; nothing is ever
-   permanently deleted). When the link revives, the free AI removes
-   the archive record and the title reappears automatically. */
-let _mgDeadSet=new Set();
-function mgDeadLinkSet(){return _mgDeadSet}
-async function mgLoadDeadLinks(){try{const r=await fetch('data/ai-report.json?v='+Date.now());if(!r.ok)return;const d=await r.json();const entries=(d&&d.deadLinks&&d.deadLinks.entries)||[];const next=new Set();for(const e of entries){if(e.youtubeId)next.add(e.youtubeId);if(e.videoUrl)next.add(e.videoUrl)}const changed=next.size!==_mgDeadSet.size||[...next].some(x=>!_mgDeadSet.has(x));_mgDeadSet=next;if(changed){refreshLibrary();renderAll()}}catch(e){}}
 function visibleLibrary() {
   /* v162: 18+ guard — feed entries flagged adult: true NEVER appear in any
      library surface (all tabs' grids, search, Trending, Continue Watching,
      hero, Collections, filter options). They live only in the 18+ folder
      (S.adultItems, see feedAdultItems). */
-  const _hid=mgHiddenSet();const _dead=mgDeadLinkSet();return S.library.filter(it => providerEnabled(it.provider) && !_dead.has(it.youtubeId) && !_dead.has(it.videoUrl) && !it.adult && !(Number(it.year) > 0 && Number(it.year) < 2000 && !it.ownerAdded) /* OWNER_ADD_ANYTHING_V338: owner's own adds always surface */ && !_hid.has(it.youtubeId) && !_hid.has(it.name)); /* v319: pre-2000 never surfaces (cloud/local seeds included) */
+  const _hid=mgHiddenSet();return S.library.filter(it => providerEnabled(it.provider) && !it.adult && !(Number(it.year) > 0 && Number(it.year) < 2000 && !it.ownerAdded) /* OWNER_ADD_ANYTHING_V338: owner's own adds always surface */ && !_hid.has(it.youtubeId) && !_hid.has(it.name)); /* v319: pre-2000 never surfaces (cloud/local seeds included) */
 }
 /* v277 (user 2026-12-13 22:46): dub purity — tapping Bengali/Hindi/Urdu
    Dubbed must show ONLY that dub, nothing else. The grid already filtered
@@ -3278,7 +3330,6 @@ function openDetail(item) {
     eps.hidden = false; eps.textContent = '';
     eps.append(h('h3', { text: t('episodes') + ' (' + item.episodes.length + (item.totalEpisodes ? ' of ' + item.totalEpisodes : '') + ')' })); /* v135: show the total when known */
     item.episodes.forEach((ep, i) => {
-      if (mgDeadLinkSet().has(ep.youtubeId)) return; /* DEAD_LINK_AUTO_RESTORE_V360 */
       const b = h('button', { class: 'episode', type: 'button' });
       if (ep.poster) b.append(h('img', { src: ep.poster, alt: '', loading: 'lazy' }));
       const tx = h('div', {});
@@ -6315,7 +6366,8 @@ async function mgOwnerWikiMeta(name, year) {
       const ex = String(pg.extract || '');
       if (!/film|movie|television series|web series/i.test(ex)) continue;
       if (year && !ex.includes(String(year)) && !String(pg.title || '').includes(String(year))) continue;
-      const score = (pt === target ? 3 : (pt.includes(target) || target.includes(pt) ? 2 : 0));
+      let score = (pt === target ? 3 : (pt.includes(target) || target.includes(pt) ? 2 : 0));
+      if (/\((soundtrack|album|song|novel|book|disambiguation)\)/i.test(pg.title || '')) score = 0; /* OWNER_DETAILS_BACKFILL_V360: PK (film), not PK (soundtrack) */
       if (score && (!best || score > best.score)) best = { pg, score };
     }
     if (!best) return null;
@@ -8176,7 +8228,7 @@ async function init() {
   restartHeroTimer();
   const _idle=window.requestIdleCallback?cb=>requestIdleCallback(cb,{timeout:4000}):cb=>setTimeout(cb,1500);
   _idle(()=>{ /* PERF_DEEP_V323: heavy background loads only when phone is idle */
-    loadOpenMoviesFeed(); mgLoadDeadLinks(); /* DEAD_LINK_AUTO_RESTORE_V360 */
+    loadOpenMoviesFeed();
     mgCloudLoadTitles().then((count)=>{if(count>0){refreshLibrary();renderAll()}}).catch(()=>{});
     syncMegaRepo(true);
     loadCustomRepos();
