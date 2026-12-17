@@ -1,10 +1,10 @@
 {
- "checkedAt": "2026-12-17T20:01:07+06:00",
+ "checkedAt": "2026-12-17T20:10:35+06:00",
  "liveChannels": 101,
  "recentFixes": [
+  "Master plan stage 25: Home A-Rated Movies row + A-Rated filter/smart search (v387)",
   "Master plan stage 24: Home Top Writers chips + director/writer preservation (v386)",
-  "Master plan stage 23: Home Top Directors chips, real director counts (v385)",
-  "Master plan stage 22: Home Top Actors chips, real cast counts (v384)"
+  "Master plan stage 23: Home Top Directors chips, real director counts (v385)"
  ],
  "titles": {
   "total": 4625,
@@ -12,5 +12,5 @@
   "series": 469,
   "natoks": 2075
  },
- "version": "v386"
+ "version": "v387"
 }

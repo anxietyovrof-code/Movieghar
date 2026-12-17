@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v386'; /* MASTER_PLAN_STAGE24_V386 MASTER_PLAN_STAGE23_V385 MASTER_PLAN_STAGE22_V384 MASTER_PLAN_STAGE21_V383 MASTER_PLAN_STAGE20_V382 MASTER_PLAN_STAGE19_V381 MASTER_PLAN_STAGE18_V380 MASTER_PLAN_STAGE17_V379 MASTER_PLAN_STAGE16_V378 MASTER_PLAN_STAGE15_V377 MASTER_PLAN_STAGE14_V376 MASTER_PLAN_STAGE13_V375 MASTER_PLAN_STAGE12_V374 MASTER_PLAN_STAGE11_V373 MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v387'; /* MASTER_PLAN_STAGE25_V387 MASTER_PLAN_STAGE24_V386 MASTER_PLAN_STAGE23_V385 MASTER_PLAN_STAGE22_V384 MASTER_PLAN_STAGE21_V383 MASTER_PLAN_STAGE20_V382 MASTER_PLAN_STAGE19_V381 MASTER_PLAN_STAGE18_V380 MASTER_PLAN_STAGE17_V379 MASTER_PLAN_STAGE16_V378 MASTER_PLAN_STAGE15_V377 MASTER_PLAN_STAGE14_V376 MASTER_PLAN_STAGE13_V375 MASTER_PLAN_STAGE12_V374 MASTER_PLAN_STAGE11_V373 MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -346,7 +346,7 @@ function ensureUserRepos(saved) {
 }
 const S = {
   settings: Object.assign({ lang: 'en', theme: 'lux', density: 'comfortable', hero: true, autoNext: true }, LS.get('settings', {})),
-  tab: 'home', query: '', liveCat: 'all', filters: { genre: '', lang: '', year: '', provider: '', studio: '', industry: '', country: '', sort: 'newest' } /* MASTER_PLAN_STAGE21_V383 */ /* MASTER_PLAN_STAGE17_V379 */, /* v130: default sort is 'newest' — new movies must open at the top, not sink under rated titles */
+  tab: 'home', query: '', liveCat: 'all', filters: { genre: '', lang: '', year: '', provider: '', studio: '', industry: '', country: '', downloadable: false, aRated: false, sort: 'newest' } /* MASTER_PLAN_STAGE25_V387 */ /* MASTER_PLAN_STAGE21_V383 */ /* MASTER_PLAN_STAGE17_V379 */, /* v130: default sort is 'newest' — new movies must open at the top, not sink under rated titles */
   catalog: [], iaItems: [], iaPage: 0, iaTotal: 0, iaLoading: false, iaDone: false, iaQuery: '',
   adultItems: [], adultPage: 0, adultTotal: 0, adultLoading: false, adultDone: false, adultQuery: '',
   providers: [], syncLog: [], syncState: 'saved',
@@ -1330,7 +1330,7 @@ const DUB_LANGS = ['বাংলা ডাবড', 'হিন্দি ডাব
    Pakistani drama series, nothing else. */
 function isPakistaniDrama(it) { return it.kind === 'series' && it.industry === 'ললিউড' && it.language === 'উর্দু'; }
 function langMatches(it, lang) { return it.language === lang || (lang === 'উর্দু ডাবড' && isPakistaniDrama(it)); }
-function anyFilterActive() { const f = S.filters; return !!(S.query || f.genre || f.lang || f.industry || f.country || f.year || f.provider || f.studio || f.downloadable); /* MASTER_PLAN_STAGE21_V383 */ /* MASTER_PLAN_STAGE17_V379 */ } /* MASTER_PLAN_STAGE9_V371 */
+function anyFilterActive() { const f = S.filters; return !!(S.query || f.genre || f.lang || f.industry || f.country || f.year || f.provider || f.studio || f.downloadable || f.aRated); /* MASTER_PLAN_STAGE25_V387 */ /* MASTER_PLAN_STAGE21_V383 */ /* MASTER_PLAN_STAGE17_V379 */ } /* MASTER_PLAN_STAGE9_V371 */
 function syncSectionVisibility() {
   const filtering = anyFilterActive();
   const show = (sel, on) => { const el = $(sel); if (el) el.style.display = on ? '' : 'none'; };
@@ -1338,7 +1338,7 @@ function syncSectionVisibility() {
   show('#continueSec', !filtering && S.tab === 'home');
   show('#collectionsSec', !filtering && S.tab === 'home');
   show('#statusStripSec', !filtering && S.tab === 'home');
-  for (const id of ['#recentSec', '#downloadSec', '#topRatedSec', '#popularSec', '#gemsSec', '#forYouSec', '#viewedSec']) show(id, !filtering && S.tab === 'home'); /* MASTER_PLAN_STAGE3_V365 */
+  for (const id of ['#recentSec', '#downloadSec', '#topRatedSec', '#popularSec', '#aRatedSec', '#gemsSec', '#forYouSec', '#viewedSec']) /* MASTER_PLAN_STAGE25_V387 */ show(id, !filtering && S.tab === 'home'); /* MASTER_PLAN_STAGE3_V365 */
   show('#genreChipsSec', !filtering && S.tab === 'home'); /* MASTER_PLAN_STAGE14_V376 */
   show('#industryChipsSec', !filtering && S.tab === 'home'); /* MASTER_PLAN_STAGE15_V377 */
   show('#languageChipsSec', !filtering && S.tab === 'home'); /* MASTER_PLAN_STAGE16_V378 */
@@ -1356,7 +1356,7 @@ function syncSectionVisibility() {
   const liveOnly = (S.tab === 'livetv' || S.tab === 'adult');
   show('#providersSec', !liveOnly);
   show('#filters', !liveOnly);
-  if (liveOnly) { for (const id of ['#hero','#trendingSec','#continueSec','#collectionsSec','#statusStripSec','#recentSec','#downloadSec','#topRatedSec','#popularSec','#gemsSec','#forYouSec','#viewedSec','#genreChipsSec','#industryChipsSec','#languageChipsSec','#countryChipsSec','#yearChipsSec','#ratingChipsSec','#kindChipsSec','#studioChipsSec','#actorChipsSec','#directorChipsSec','#writerChipsSec']) /* MASTER_PLAN_STAGE24_V386 */ show(id, false); clearInterval(S.heroTimer); return; }
+  if (liveOnly) { for (const id of ['#hero','#trendingSec','#continueSec','#collectionsSec','#statusStripSec','#recentSec','#downloadSec','#topRatedSec','#popularSec','#aRatedSec','#gemsSec','#forYouSec','#viewedSec','#genreChipsSec' /* MASTER_PLAN_STAGE25_V387 */,'#industryChipsSec','#languageChipsSec','#countryChipsSec','#yearChipsSec','#ratingChipsSec','#kindChipsSec','#studioChipsSec','#actorChipsSec','#directorChipsSec','#writerChipsSec']) /* MASTER_PLAN_STAGE24_V386 */ show(id, false); clearInterval(S.heroTimer); return; }
   if (filtering) { const hero = $('#hero'); if (hero) hero.style.display = 'none'; clearInterval(S.heroTimer); }
   else renderHero();
 }
@@ -1369,8 +1369,9 @@ function syncSectionVisibility() {
    title/actor fuzzy search. No cue words = old search untouched. */
 function mgSmartParse(raw){
   let s=' '+String(raw||'').toLowerCase()+' ';
-  const out={rest:'',year:0,genre:'',lang:'',kind:'',industry:'',country:'',minRating:0,best:false,cues:0};
+  const out={rest:'',year:0,genre:'',lang:'',kind:'',industry:'',country:'',minRating:0,best:false,aRated:false,cues:0}; /* MASTER_PLAN_STAGE25_V387 */
   const take=(re,fn)=>{const m=s.match(re);if(m){fn(m);s=s.replace(re,' ');out.cues++;return true}return false};
+  take(/(?:\ba[- ]?rated\b|এ[- ]?রেটেড)/,()=>{out.aRated=true;out.kind=out.kind||'movie'}); /* MASTER_PLAN_STAGE25_V387 */
   take(/(?:imdb|rating|রেটিং)\s*([0-9](?:\.[0-9])?)\+?/,m=>out.minRating=parseFloat(m[1]));
   take(/([0-9](?:\.[0-9])?)\+\s*(?:imdb|rating|রেটিং)/,m=>out.minRating=parseFloat(m[1]));
   take(/\b(20[0-2][0-9])\b/,m=>out.year=+m[1]);
@@ -1389,12 +1390,13 @@ function mgSmartParse(raw){
     else take(/মুভি|সিনেমা|\bmovies?\b|\bfilms?\b/,()=>out.kind='movie');
   }
   if(/(সেরা|ভালো|\bbest\b|\btop\b)/.test(s)){out.best=true;s=s.replace(/সেরা|ভালো|\bbest\b|\btop\b/g,' ')}
+  if(out.kind)s=s.replace(/\b(movies?|films?|series|serial|natok)\b|মুভি|সিনেমা|সিরিজ|নাটক/g,' '); /* MASTER_PLAN_STAGE25_V387: kind cue must not remain as title text */
   s=s.replace(/\b(new|latest|good|please|show|watch|want|the|a|an|of|in|with)\b/g,' ')
      .replace(/নতুন|দেখতে\s*চাই|দেখাও|গুলো|গুলা|এর|একটা|কিছু/g,' ');
   out.rest=s.replace(/\s+/g,' ').trim();
   /* A lone kind word ("movie") or lone year keeps old behaviour unless
      another cue/filler made it a sentence; genre/lang/etc always count. */
-  const strong=out.genre||out.lang||out.industry||out.country||out.minRating;
+  const strong=out.genre||out.lang||out.industry||out.country||out.minRating||out.aRated; /* MASTER_PLAN_STAGE25_V387 */
   if(!strong && !(out.year&&out.kind) && !out.best) return null;
   if(out.best&&!strong&&!out.year&&!out.kind) return null;
   return out;
@@ -1407,6 +1409,7 @@ function mgSmartMatch(it,sm){
   if(sm.industry&&it.industry!==sm.industry)return false;
   if(sm.country&&it.country!==sm.country&&!(sm.country==='পাকিস্তান'&&isPakistaniDrama(it)))return false;
   if(sm.minRating&&!(typeof it.rating==='number'&&it.rating>=sm.minRating))return false;
+  if(sm.aRated&&!it.aRated)return false; /* MASTER_PLAN_STAGE25_V387 */
   return true;
 }
 
@@ -1440,6 +1443,7 @@ function filteredItems() {
   if (f.provider) items = items.filter(it => it.provider === f.provider);
   if (f.studio) items = items.filter(it => (it.providerName || '').trim() === f.studio); /* MASTER_PLAN_STAGE21_V383 */
   if (f.downloadable) items = items.filter(it => isDownloadableItem(it)); /* MASTER_PLAN_STAGE9_V371: real file-backed only */
+  if (f.aRated) items = items.filter(it => it.aRated && !it.adult); /* MASTER_PLAN_STAGE25_V387: A-rated is normal catalog, never 18+ */
   if (_smart) items = items.filter(it => mgSmartMatch(it, _smart)); /* MASTER_PLAN_STAGE5_V367 */
   if (!q && !(_smart && _smart.kind)) {
     if (S.tab === 'movies') items = items.filter(it => it.kind === 'movie');
@@ -1594,7 +1598,7 @@ function renderGrid() {
   { const rl = document.getElementById('resultsLive'); if (rl) rl.textContent = items.length + ' titles'; } /* MASTER_PLAN_STAGE3_V365 */
   $('#loadMore').textContent = t('loadMore');
   $('#loadMore').style.display = items.length > S.gridShown ? '' : 'none';
-  $('#gridTitle').textContent = (S.filters.lang && S.tab !== 'watchlist' && S.tab !== 'history') ? (S.filters.lang === 'উর্দু ডাবড' ? 'Urdu Dubbed + Pakistani Drama' : labelEn(S.filters.lang)) + ' · ' + items.length : /* v280 */ S.tab === 'watchlist' ? t('watchlist') : S.tab === 'history' ? t('history') : S.tab === 'movies' ? t('movies') : S.tab === 'series' ? t('series') : S.tab === 'natok' ? t('natok') : S.tab === 'cartoon' ? t('cartoon') : t('allTitles'); /* v277 dub page named + true count */
+  $('#gridTitle').textContent = S.filters.aRated ? 'A-Rated Movies · ' + items.length : /* MASTER_PLAN_STAGE25_V387 */ (S.filters.lang && S.tab !== 'watchlist' && S.tab !== 'history') ? (S.filters.lang === 'উর্দু ডাবড' ? 'Urdu Dubbed + Pakistani Drama' : labelEn(S.filters.lang)) + ' · ' + items.length : /* v280 */ S.tab === 'watchlist' ? t('watchlist') : S.tab === 'history' ? t('history') : S.tab === 'movies' ? t('movies') : S.tab === 'series' ? t('series') : S.tab === 'natok' ? t('natok') : S.tab === 'cartoon' ? t('cartoon') : t('allTitles'); /* v277 dub page named + true count */
   // v148: while searching, hide the Home-only sections (Trending, Continue,
   // Collections) — they render unfiltered content, so during a search the
   // page looked like search did nothing. The filtered grid below is the
@@ -3915,6 +3919,14 @@ function renderDiscovery(){
     const day=Math.floor(Date.now()/86400000);
     const older=lib.filter(it=>it.year&&it.year>=2010&&it.year<=2022); /* PROBLEM_FIX_V325: no pre-2010 gems on Home */
     const gems=[];for(let i=0;i<older.length&&gems.length<48;i++){gems.push(older[(day*37+i*101)%older.length]);}
+    /* MASTER_PLAN_STAGE25_V387 (master plan §2/§3 A-Rated): real
+       aRated feed flag only (73 non-adult movies at v387), best
+       verified rating first, no row repeats, 18+ excluded via
+       visibleLibrary, hidden in Kids Mode. See All uses the real
+       A-Rated filter below; smart search "a rated movie" too. */
+    let _kids=false; try{_kids=!!(JSON.parse(localStorage.getItem('mgRoadmapV310')||'{}').kids)}catch(e){}
+    if(_kids){const _as=document.getElementById('aRatedSec');if(_as){_as.hidden=true;_as.style.display='none'}}
+    else mgRow('aRatedSec','aRatedRow',_fresh(libAll.filter(it=>it.aRated&&it.kind==='movie').sort((a,b)=>((b.rating||0)-(a.rating||0))||String(b.addedDate||'').localeCompare(String(a.addedDate||''))||((b.year||0)-(a.year||0)))),24);
     mgRow('gemsSec','gemsRow',_fresh([...new Set(gems)]));
     const hist=LS.get('history',[]);const byId=new Map(lib.map(x=>[x.id,x]));const byKey=new Map(lib.map(x=>[stableKey(x),x]));
     const viewed=hist.map(id=>byId.get(id)||byKey.get(id)).filter(Boolean);
@@ -8362,6 +8374,7 @@ function bindEvents() {
   [['#filterGenre', 'genre'], ['#filterLang', 'lang'], ['#filterIndustry', 'industry'], ['#filterCountry', 'country'], ['#filterYear', 'year'], ['#filterProvider', 'provider'], ['#filterStudio', 'studio'], ['#filterSort', 'sort']].forEach /* MASTER_PLAN_STAGE21_V383 */(([sel, key]) => {
     $(sel).addEventListener('change', ev => { S.filters[key] = ev.target.value; S.gridShown = 24; renderGrid(); });
   });
+  const _fa=$('#filterARated'); if(_fa)_fa.addEventListener('change',ev=>{S.filters.aRated=ev.target.value==='1';S.gridShown=24;renderAll();}); /* MASTER_PLAN_STAGE25_V387 */
   $('#filterSort').value = S.filters.sort; // v130: default sort is 'newest' — show it in the dropdown, not the HTML first option ('rating')
   // v317 TRENDING_LABEL_V317: "সব দেখুন / View all ›" premium pills (was odd "Show All" even in Bengali)
   // v110: section pills on the section headers — Trending opens the
@@ -8374,11 +8387,12 @@ function bindEvents() {
      each pill opens the real full list — Recently = newest sort,
      Downloadable = real downloadable-only filter, Top Rated = rating
      sort, Hidden Gems = year sort. No fake lists. */
-  const mgSeeAll=(sort,dl)=>{S.filters.downloadable=!!dl;if(sort){S.filters.sort=sort;const fs=$('#filterSort');if(fs)fs.value=sort;}S.gridShown=48;renderAll();const g=$('#gridSec')||$('#grid');if(g)g.scrollIntoView({behavior:'smooth',block:'start'});};
+  const mgSeeAll=(sort,dl,ar)=>{S.filters.downloadable=!!dl;S.filters.aRated=!!ar;const fa=$('#filterARated');if(fa)fa.value=ar?'1':'';if(sort){S.filters.sort=sort;const fs=$('#filterSort');if(fs)fs.value=sort;}S.gridShown=48;renderAll();const g=$('#gridSec')||$('#grid');if(g)g.scrollIntoView({behavior:'smooth',block:'start'});}; /* MASTER_PLAN_STAGE25_V387 */
   showAll('#recentShowAll', () => mgSeeAll('newest',false));
   showAll('#downloadShowAll', () => mgSeeAll('newest',true));
   showAll('#topRatedShowAll', () => mgSeeAll('rating',false));
   showAll('#gemsShowAll', () => mgSeeAll('year',false));
+  showAll('#aRatedShowAll', () => mgSeeAll('rating',false,true)); /* MASTER_PLAN_STAGE25_V387 */
   showAll('#gridShowAll', () => { S.gridShown = filteredItems().length; renderGrid(); });
   const ps = $('#providerSearch'); if (ps) ps.addEventListener('input', ev => { S.providerQuery = ev.target.value.trim(); renderProviders(); });
   $('#settingsBtn').addEventListener('click', () => { buildSettingsModal(); showModal('settingsModal'); });

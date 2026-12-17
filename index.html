@@ -114,6 +114,7 @@
     <select id="filterYear" aria-label="Year"></select>
     <select id="filterProvider" aria-label="Provider"></select>
     <select id="filterStudio" aria-label="Studio"></select> <!-- MASTER_PLAN_STAGE21_V383 -->
+    <select id="filterARated" aria-label="A-Rated"><option value="">All ratings</option><option value="1">A-Rated only</option></select> <!-- MASTER_PLAN_STAGE25_V387 -->
     <select id="filterSort" aria-label="Sort">
       <option value="rating" data-i18n="sortRating">By rating</option>
       <option value="year" data-i18n="sortYear">By year</option>
@@ -154,6 +155,7 @@
   <section id="downloadSec" class="row-sec"><div class="row-head"><h2 class="row-title">⬇ Downloadable Movies</h2><button class="show-all" id="downloadShowAll" type="button">See All ›</button></div><div class="row" id="downloadRow"></div></section>
   <section id="topRatedSec" class="row-sec" hidden><div class="row-head"><h2 class="row-title">⭐ Top Rated</h2><button class="show-all" id="topRatedShowAll" type="button">See All ›</button></div><div class="row" id="topRatedRow"></div></section>
   <section id="popularSec" class="row-sec" hidden><div class="row-head"><h2 class="row-title">🔥 Most Popular</h2></div><div class="row" id="popularRow"></div></section>
+  <section id="aRatedSec" class="row-sec" hidden><div class="row-head"><h2 class="row-title">🎞️ A-Rated Movies</h2><button class="show-all" id="aRatedShowAll" type="button">See All ›</button></div><div id="aRatedRow" class="row"></div></section> <!-- MASTER_PLAN_STAGE25_V387 -->
    <section id="gemsSec" class="row-sec"><div class="row-head"><h2 class="row-title">💎 Hidden Gems</h2><button class="show-all" id="gemsShowAll" type="button">See All ›</button></div><div class="row" id="gemsRow"></div></section>
   <section id="forYouSec" class="row-sec" hidden><div class="row-head"><h2 class="row-title">✨ For You</h2></div><div class="row" id="forYouRow"></div></section>
   <section id="viewedSec" class="row-sec" hidden><div class="row-head"><h2 class="row-title">👁 Recently Viewed</h2></div><div class="row" id="viewedRow"></div></section>

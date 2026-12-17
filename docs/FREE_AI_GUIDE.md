@@ -1547,3 +1547,10 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - feedItemToTitle-এ director/writer অবশ্যই রাখতে হবে, নাহলে director/writer chips, search ও detail credit ফাঁকা হবে।
 - Writer তথ্য যাচাই করা হলেই; অনুমানে নাম বসানো যাবে না।
 - Marker `MASTER_PLAN_STAGE24_V386` হারালে bug-scan-এ বাগ।
+
+<!-- MASTER_PLAN_STAGE25_V387 -->
+## অধ্যায় BT — Home A-Rated Movies row + filter (v387)
+- Home-এ 🎞️ A-Rated Movies সারি: শুধু আসল `aRated:true` non-adult মুভি, verified rating অনুযায়ী সেরা আগে, 18+ বাদ, Kids Mode-এ লুকানো।
+- See All, Filters-এর A-Rated select আর smart search "a rated movie" — তিনটাই আসল `S.filters.aRated` / `mgSmartMatch` দিয়ে চলবে।
+- A-rated মানে normal catalog (Home/search-এ থাকবে), 18+ নয়; অনুমানে aRated বসানো যাবে না।
+- Marker `MASTER_PLAN_STAGE25_V387` হারালে bug-scan-এ বাগ।

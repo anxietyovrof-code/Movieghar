@@ -186,7 +186,8 @@ D. DONE v364 maintenance + analytics export; DONE v365 Top Rated +
     DONE v383 Home Studios chips + Studio filter (real providerName counts, tap/select = studio filter);
     DONE v384 Home Top Actors chips (real cast counts, tap = actor search);
     DONE v385 Home Top Directors chips (real director counts, tap = director search);
-    DONE v386 Home Top Writers chips + director/writer feed preservation fix.
+    DONE v386 Home Top Writers chips + director/writer feed preservation fix;
+    DONE v387 Home A-Rated Movies row + A-Rated filter/smart search.
    Radio/EPG still C.
 E. Code-splitting/minification only with full QA regression pass.
 F. Server-dependent: Google sign-in/public accounts, true sync, push
@@ -243,3 +244,12 @@ G. Google indexing + custom domain (owner money decision).
 - Fixed feedItemToTitle dropping director/writer, so director and
   writer chips, search and detail credits now see verified feed data.
 - Free-AI guide ch. BS + bug-scan marker MASTER_PLAN_STAGE24_V386.
+
+## Stage 25 done (v387, 2026-12-17)
+- Home 🎞️ A-Rated Movies row (§2): real aRated feed flag only
+  (73 non-adult movies), best verified rating first, no row repeats,
+  18+ excluded, hidden in Kids Mode, See All opens full real list.
+- Advanced Filters (§3) A-Rated select + smart search "a rated movie"
+  wired through S.filters.aRated / mgSmartMatch; no login/mail wall,
+  player untouched. Manifest version aligned v380 -> v387.
+- Free-AI guide ch. BT + bug-scan marker MASTER_PLAN_STAGE25_V387.
