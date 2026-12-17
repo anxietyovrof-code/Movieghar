@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v357'; /* NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v358'; /* RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -449,7 +449,7 @@ function feedItemToTitle(m, i, providerId) {
     genre: m.genre || '', year: m.year || null, language: m.language || '',
     country: m.country || '', industry: m.industry || '',
     description: m.description || '', rating: typeof m.rating === 'number' ? m.rating : null,
-    addedDate: m.addedDate || '', /* v130: hunt stamps this ("2026-12-07"); it was dropped here, so 'newest' sort + Trending saw undefined */
+    addedDate: m.addedDate || '', addedAt: m.addedAt || 0, ownerAdded: !!m.ownerAdded, /* RECENTLY_ALL_NEW_V358: preserve exact add time/owner flag for newest-first ordering */
     videoUrl: m.videoUrl || '', poster: m.poster || null,
     youtubeId: m.youtubeId || '',
     episodes: (m.episodes || []).map(ep => ({ title: ep.title || '', youtubeId: ep.youtubeId || '', video: ep.video || '', videoUrl: ep.videoUrl || '', poster: ep.poster || (ep.youtubeId ? 'https://i.ytimg.com/vi/' + ep.youtubeId + '/maxresdefault.jpg' : ''), note: ep.note || '' })), /* v295: derivable maxres ep posters stripped from feed (413), rebuilt here */
@@ -1502,9 +1502,10 @@ function renderTrending() {
   const y = new Date(now); y.setDate(y.getDate() - 1);
   const yestStr = fmt(y);
   const idx = new Map(lib.map((it, i) => [it, i]));
-  let items = lib.filter(it => it.kind === 'movie' && Number(it.year) >= 2010 && (it.addedDate === todayStr || it.addedDate === yestStr)) /* v319: Trending = newly added AND modern (no 1928/1954 classics) */
-    .sort((a, b) => (b.addedDate || '').localeCompare(a.addedDate || '') || (idx.get(b) - idx.get(a)));
-  if (!items.length) items = lib.filter(it => it.kind === 'movie' && Number(it.year) >= 2010 && it.addedDate).sort((a, b) => (b.addedDate || '').localeCompare(a.addedDate || '') || (idx.get(b) - idx.get(a))).slice(0, 20);
+  const _recentIds = new Set(lib.filter(it => it.addedDate).sort((a, b) => String(b.addedDate).localeCompare(String(a.addedDate)) || (b.addedAt || 0) - (a.addedAt || 0) || (idx.get(b) - idx.get(a))).slice(0, 24).map(it => it.id)); /* RECENTLY_ALL_NEW_V358 */
+  let items = lib.filter(it => it.kind === 'movie' && Number(it.year) >= 2010 && (it.addedDate === todayStr || it.addedDate === yestStr) && !_recentIds.has(it.id)) /* v319: Trending = newly added AND modern; v358: Recently Added keeps the newest 24 first */
+    .sort((a, b) => (b.addedDate || '').localeCompare(a.addedDate || '') || (b.addedAt || 0) - (a.addedAt || 0) || (idx.get(b) - idx.get(a)));
+  if (!items.length) items = lib.filter(it => it.kind === 'movie' && Number(it.year) >= 2010 && it.addedDate && !_recentIds.has(it.id)).sort((a, b) => (b.addedDate || '').localeCompare(a.addedDate || '') || (b.addedAt || 0) - (a.addedAt || 0) || (idx.get(b) - idx.get(a))).slice(0, 20);
   S._homeSeen = new Set(items.slice(0, 12).map(it => it.id)); /* PROBLEM_FIX_V325: home rows never repeat a title */
   for (const it of items.slice(0, 12)) row.append(cardEl(it)); /* PERF_NO_HANG_V322 */
 }
@@ -3649,18 +3650,20 @@ function cycleBoost() {
 
 /* v271 Phase1 (9-28): Recently Added, Hidden Gems, Random, For You,
    Recently Viewed, Similar. Additive only; 18+ excluded via visibleLibrary. */
-function mgRow(secId,rowId,items){const sec=document.getElementById(secId),row=document.getElementById(rowId);if(!sec||!row)return;row.textContent='';items.slice(0,12).forEach(it=>row.append(cardEl(it))) /* PERF_NO_HANG_V322: fewer cards per row */;sec.hidden=!items.length;sec.style.display=items.length?'':'none';}
+function mgRow(secId,rowId,items,limit){const sec=document.getElementById(secId),row=document.getElementById(rowId);if(!sec||!row)return;row.textContent='';items.slice(0,limit||12).forEach(it=>row.append(cardEl(it))) /* PERF_NO_HANG_V322: fewer cards per row */;sec.hidden=!items.length;sec.style.display=items.length?'':'none';}
 function renderDiscovery(){
   if (S.tab !== 'home') { syncSectionVisibility(); return; } /* LIVE_TV_ONLY_V324: discovery rows Home-only, never Live TV */
   try{
-    const lib=visibleLibrary().filter(it=>it.kind!=='natok');
-    /* v318 RECENTLY_ADDED_NEWEST_FIRST: newest addedDate first; within the
-       same day newer release year first, then latest feed entry first, so
-       old-year titles added earlier that day never bury fresh titles.
-       Titles without addedDate are excluded (not recently added). */
-    const _seen=new Set(S._homeSeen||[]); const _fresh=arr=>{const out=[];for(const it of arr){if(_seen.has(it.id))continue;_seen.add(it.id);out.push(it);if(out.length>=24)break;}return out;}; /* PROBLEM_FIX_V325 */
-    const byDate=lib.map((it,i)=>({it,i})).filter(x=>x.it.addedDate&&Number(x.it.year)>=2010).sort((a,b)=>String(b.it.addedDate).localeCompare(String(a.it.addedDate))||(b.i-a.i)).map(x=>x.it); /* v319: Recently Added modern only */
-    mgRow('recentSec','recentRow',_fresh(byDate));
+    const libAll=visibleLibrary(); /* RECENTLY_ALL_NEW_V358: every kind (movie/series/natok/telefilm), any release year; 18+ stays out via visibleLibrary */
+    const lib=libAll.filter(it=>it.kind!=='natok');
+    /* RECENTLY_ALL_NEW_V358 (user 2026-12-17: সব নতুন এড রিসেন্টলিতে রাখো):
+       ALL newly added titles land in Recently Added, newest first
+       (addedDate desc, exact addedAt desc, latest feed entry first).
+       No kind/year filter and no Trending exclusion — this row has first
+       claim on the newest 24; later Home rows skip them (no repeats). */
+    const _seen=new Set(); const _fresh=arr=>{const out=[];for(const it of arr){if(_seen.has(it.id))continue;_seen.add(it.id);out.push(it);if(out.length>=24)break;}return out;};
+    const byDate=libAll.map((it,i)=>({it,i})).filter(x=>x.it.addedDate).sort((a,b)=>String(b.it.addedDate).localeCompare(String(a.it.addedDate))||((b.it.addedAt||0)-(a.it.addedAt||0))||(b.i-a.i)).map(x=>x.it);
+    const _recent=_fresh(byDate); mgRow('recentSec','recentRow',_recent,24);
     mgRow('downloadSec','downloadRow',_fresh(lib.filter(isDownloadableItem).sort((a,b)=>String(b.addedDate||'').localeCompare(String(a.addedDate||''))||(b.year||0)-(a.year||0)))); /* DOWNLOAD_QUALITY_V321 */
     /* Hidden gems: older, less-recent titles, deterministic daily rotation */
     const day=Math.floor(Date.now()/86400000);
