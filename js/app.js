@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v360'; /* OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v362'; /* DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -875,7 +875,7 @@ function adultQuery(q, page) {
 // The live feed currently has 0 adult entries; this is the guard for
 // future ones. Search matches the same fields as the main search.
 function feedAdultItems(query) {
-  const list = (S.library || []).filter(it => it.adult);
+  const _dead=mgDeadLinkSet();const list = (S.library || []).filter(it => it.adult && !_dead.has(it.youtubeId) && !_dead.has(it.videoUrl)); /* DEAD_LINK_AUTO_RESTORE_V360 */
   // v170/v329 ADULT_NEW_FIRST_V329: browse view — newest 18+ movies
   // FIRST (addedDate desc; same date = later feed entry first, so a
   // just-added title always tops the 18+ tab). Search keeps its path.
@@ -1298,12 +1298,20 @@ async function resolveCandidates(item) {
 function providerEnabled(id) { const p = S.providers.find(x => x.id === id); return !p || p.enabled; }
 let _mgHidCache=null,_mgHidAt=0;
 function mgHiddenSet(){const n=Date.now();if(_mgHidCache&&n-_mgHidAt<5000)return _mgHidCache;try{_mgHidCache=new Set(JSON.parse(localStorage.getItem('mgHiddenTitles')||'[]'))}catch(e){_mgHidCache=new Set()}_mgHidAt=n;return _mgHidCache} /* PERF_DEEP_V323 */
+/* DEAD_LINK_AUTO_RESTORE_V360 (owner 2026-12-17): confirmed-dead links
+   are archived by the free AI in data/ai-report.json deadLinks and
+   hidden here (feed + owner cloud titles alike; nothing is ever
+   permanently deleted). When the link revives, the free AI removes
+   the archive record and the title reappears automatically. */
+let _mgDeadSet=new Set();
+function mgDeadLinkSet(){return _mgDeadSet}
+async function mgLoadDeadLinks(){try{const r=await fetch('data/ai-report.json?v='+Date.now());if(!r.ok)return;const d=await r.json();const entries=(d&&d.deadLinks&&d.deadLinks.entries)||[];const next=new Set();for(const e of entries){if(e.youtubeId)next.add(e.youtubeId);if(e.videoUrl)next.add(e.videoUrl)}const changed=next.size!==_mgDeadSet.size||[...next].some(x=>!_mgDeadSet.has(x));_mgDeadSet=next;if(changed){refreshLibrary();renderAll()}}catch(e){}}
 function visibleLibrary() {
   /* v162: 18+ guard — feed entries flagged adult: true NEVER appear in any
      library surface (all tabs' grids, search, Trending, Continue Watching,
      hero, Collections, filter options). They live only in the 18+ folder
      (S.adultItems, see feedAdultItems). */
-  const _hid=mgHiddenSet();return S.library.filter(it => providerEnabled(it.provider) && !it.adult && !(Number(it.year) > 0 && Number(it.year) < 2000 && !it.ownerAdded) /* OWNER_ADD_ANYTHING_V338: owner's own adds always surface */ && !_hid.has(it.youtubeId) && !_hid.has(it.name)); /* v319: pre-2000 never surfaces (cloud/local seeds included) */
+  const _hid=mgHiddenSet();const _dead=mgDeadLinkSet();return S.library.filter(it => providerEnabled(it.provider) && !_dead.has(it.youtubeId) && !_dead.has(it.videoUrl) && !it.adult && !(Number(it.year) > 0 && Number(it.year) < 2000 && !it.ownerAdded) /* OWNER_ADD_ANYTHING_V338: owner's own adds always surface */ && !_hid.has(it.youtubeId) && !_hid.has(it.name)); /* v319: pre-2000 never surfaces (cloud/local seeds included) */
 }
 /* v277 (user 2026-12-13 22:46): dub purity — tapping Bengali/Hindi/Urdu
    Dubbed must show ONLY that dub, nothing else. The grid already filtered
@@ -3330,6 +3338,7 @@ function openDetail(item) {
     eps.hidden = false; eps.textContent = '';
     eps.append(h('h3', { text: t('episodes') + ' (' + item.episodes.length + (item.totalEpisodes ? ' of ' + item.totalEpisodes : '') + ')' })); /* v135: show the total when known */
     item.episodes.forEach((ep, i) => {
+      if (mgDeadLinkSet().has(ep.youtubeId)) return; /* DEAD_LINK_AUTO_RESTORE_V360 */
       const b = h('button', { class: 'episode', type: 'button' });
       if (ep.poster) b.append(h('img', { src: ep.poster, alt: '', loading: 'lazy' }));
       const tx = h('div', {});
@@ -8228,7 +8237,7 @@ async function init() {
   restartHeroTimer();
   const _idle=window.requestIdleCallback?cb=>requestIdleCallback(cb,{timeout:4000}):cb=>setTimeout(cb,1500);
   _idle(()=>{ /* PERF_DEEP_V323: heavy background loads only when phone is idle */
-    loadOpenMoviesFeed();
+    loadOpenMoviesFeed(); mgLoadDeadLinks(); /* DEAD_LINK_AUTO_RESTORE_V360 */
     mgCloudLoadTitles().then((count)=>{if(count>0){refreshLibrary();renderAll()}}).catch(()=>{});
     syncMegaRepo(true);
     loadCustomRepos();
