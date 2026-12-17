@@ -1372,3 +1372,17 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - সার্ভার লাগে এমন জিনিস (true account sync, push notification, EPG,
   comments server) static site-এ ভুয়া বানানো যাবে না — remaining-এ
   সৎভাবে থাকবে যতক্ষণ সার্ভার/অ্যাকাউন্ট সত্যিই না হয়।
+
+
+## AW. Master Plan Stage 2 (মালিক 2026-12-17)
+
+<!-- MASTER_PLAN_STAGE2_V364 -->
+- Marker `MASTER_PLAN_STAGE2_V364` হারালে bug-scan-এ বাগ।
+- Maintenance mode: `data/ai-control.json`-এ `maintenanceMode:true` +
+  `maintenanceMessage` দিলে visitor maintenance পর্দা দেখবে; Admin
+  প্রবেশ বাটন শুধু ওই session-এর bypass। ফ্রি AI নিজে maintenance
+  চালু/বন্ধ করবে না — মালিকের switch।
+- Analytics export বাটন view stats-এর পাশে থাকবে; ভুয়া সংখ্যা নয়,
+  লোড হওয়া আসল stats-ই download হবে।
+- Radio/EPG: verified official stream/programme data ছাড়া ভুয়া
+  বসানো যাবে না।

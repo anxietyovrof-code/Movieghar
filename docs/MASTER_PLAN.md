@@ -2,7 +2,7 @@
 
 Owner plan 2026-12-17. Rule: audit first, staged small steps, preserve all
 working features + player freeze, no demo/fake buttons, backup + test before
-every push, truthful remaining list. Marker MASTER_PLAN_STAGE1_V363.
+every push, truthful remaining list. Markers MASTER_PLAN_STAGE1_V363, MASTER_PLAN_STAGE2_V364.
 
 ## Stage 1 done (v363, 2026-12-17)
 - Search history chips (localStorage, click-to-search, clear button)
@@ -10,6 +10,14 @@ every push, truthful remaining list. Marker MASTER_PLAN_STAGE1_V363.
 - Terms notice beside Privacy in guide panel
 - This point-by-point account + free-AI guide ch. AV + bug-scan marker
 - Backup of v362 files kept before edit; JS syntax checked
+
+## Stage 2 done (v364, 2026-12-17)
+- Maintenance mode: owner switch data/ai-control.json maintenanceMode +
+  message; visitor overlay, Admin bypass button (session only)
+- Analytics export button beside view stats (downloads real loaded stats)
+- Stronger keyboard focus outline (3px gold) all controls
+- Radio checked: no verified official BD stream with clear reuse terms
+  found this stage — not faked; EPG still needs real programme data
 
 ## Already existed before this plan (verified in audit)
 1 UI/UX: responsive, AMOLED dark, themes, skeleton, glass, touch effects,
@@ -68,7 +76,7 @@ every push, truthful remaining list. Marker MASTER_PLAN_STAGE1_V363.
 A. Phone confirmation: smoothness, search history chips, offline notice.
 B. Metadata gaps (director/cast/rating/trailer/backdrop) — fill verified only.
 C. Radio (verified 24/7 only) + EPG if real data source found.
-D. Maintenance mode + admin analytics polish.
+D. DONE v364 maintenance + analytics export. Radio/EPG still C.
 E. Code-splitting/minification only with full QA regression pass.
 F. Server-dependent: Google sign-in/public accounts, true sync, push
    notifications, comments/reviews, server rate limiting.

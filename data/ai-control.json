@@ -1,4 +1,6 @@
 {
  "holdAutoPush": false,
- "note": "Owner switch (v313): true করলে ফ্রি এআই শুধু report করবে, feed বদলাবে না। GitHub-এ এই ফাইল edit করলেই হবে।"
+ "note": "Owner switch (v313): true করলে ফ্রি এআই শুধু report করবে, feed বদলাবে না। GitHub-এ এই ফাইল edit করলেই হবে। maintenanceMode true করলে visitor-রা maintenance পর্দা দেখবে (Admin প্রবেশ বাটনে মালিক ঢুকতে পারবে)।",
+ "maintenanceMode": false,
+ "maintenanceMessage": "সাইট আপডেট হচ্ছে, একটু পরে আবার আসুন।"
 }

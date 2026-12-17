@@ -839,3 +839,8 @@ html{scroll-behavior:smooth}
 .sh-chip:active{transform:scale(.97)}
 .sh-label{flex:0 0 auto;opacity:.8}
 .mg-offline-notice{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));z-index:9998;background:#1a1a1a;color:#ffe9b8;border:1px solid #d4af37;border-radius:12px;padding:.6rem 1rem;max-width:92vw;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+
+/* MASTER_PLAN_STAGE2_V364 */
+#mgMaintenance{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:1rem}
+.mg-maint-card{background:#111;border:1px solid #d4af37;border-radius:16px;padding:1.5rem;max-width:420px;text-align:center;color:#ffe9b8}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #d4af37;outline-offset:2px}

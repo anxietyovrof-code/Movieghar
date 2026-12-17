@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v363'; /* MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v364'; /* MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -9316,6 +9316,35 @@ if ('serviceWorker' in navigator) {
       var t=document.createElement('p');t.className='hint';t.id='termsNotice';
       t.textContent='📜 Terms / শর্ত: মুভিঘর শুধু অফিসিয়াল/অনুমোদিত ফ্রি সোর্সের লিংক দেখায়; ভিডিওর অধিকার মূল মালিকের। 18+ অংশ শুধু প্রাপ্তবয়স্কদের জন্য। ভাঙা লিংক বা অভিযোগ থাকলে অভিযোগ বক্সে জানান — যাচাই করে ঠিক করা হবে।';
       priv.parentNode.insertBefore(t,priv.nextSibling);
+    }
+  }catch(e){}
+})();
+
+/* MASTER_PLAN_STAGE2_V364 (owner 2026-12-17): maintenance mode (owner
+   switch in data/ai-control.json), analytics export in ? panel.
+   Real features only, player untouched. */
+(function(){
+  try{
+    fetch('data/ai-control.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(c){
+      if(!c||c.maintenanceMode!==true)return;
+      if(sessionStorage.getItem('mg_maint_bypass')==='1')return;
+      var o=document.createElement('div');o.id='mgMaintenance';o.setAttribute('role','alertdialog');o.setAttribute('aria-label','Maintenance');
+      var card=document.createElement('div');card.className='mg-maint-card';
+      var h=document.createElement('h2');h.textContent='🛠️ রক্ষণাবেক্ষণ চলছে / Maintenance';
+      var m=document.createElement('p');m.textContent=(typeof c.maintenanceMessage==='string'&&c.maintenanceMessage.trim())?c.maintenanceMessage:'সাইট আপডেট হচ্ছে, একটু পরে আবার আসুন। / Updating — please come back soon.';
+      var b=document.createElement('button');b.type='button';b.className='sh-chip';b.textContent='Admin প্রবেশ';
+      b.onclick=function(){try{sessionStorage.setItem('mg_maint_bypass','1')}catch(e){}o.remove();};
+      card.append(h,m,b);o.appendChild(card);document.body.appendChild(o);
+    }).catch(function(){});
+    var statsBtn=document.getElementById('viewStatsBtn');
+    if(statsBtn&&!document.getElementById('mgStatsExportBtn')){
+      var eb=document.createElement('button');eb.type='button';eb.id='mgStatsExportBtn';eb.className='sh-chip';eb.textContent='⬇ Analytics export';
+      eb.onclick=function(){
+        var box=document.getElementById('viewStatsBox');
+        var text='Movieghar analytics '+new Date().toISOString()+'\n'+((box&&box.textContent.trim())||'No stats loaded yet — open view stats first.');
+        var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download='movieghar-analytics.txt';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+      };
+      statsBtn.parentNode.insertBefore(eb,statsBtn.nextSibling);
     }
   }catch(e){}
 })();
