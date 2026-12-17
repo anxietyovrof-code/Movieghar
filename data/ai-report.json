@@ -6,13 +6,13 @@
  },
  "addedLast7DaysTotal": 1293,
  "bugScan": {
-  "checkedAt": "2026-12-17T19:22:57.962714+00:00",
+  "checkedAt": "2026-12-17T20:24:28.399244+00:00",
   "entries": 4632,
   "counts": {
    "missing poster": 0,
    "missing year": 77,
    "missing genre": 86,
-   "missing cast": 601,
+   "missing cast": 596,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
@@ -38,9 +38,9 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 470,
-    "episodes": 23426,
+    "episodes": 23427,
     "singleEpisodeSeries": 28,
-    "gappedSeries": 74,
+    "gappedSeries": 73,
     "reminderQueue": [
      {
       "name": "Betrothed to my Sisters Ex Anime Times",
@@ -477,7 +477,7 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 23426,
+   "totalEpisodes": 23427,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -498,7 +498,7 @@
     "appVersion": "v407",
     "manifestVersion": "v407",
     "sitemapLastmod": "2026-12-18",
-    "backupAgeHours": 4.0,
+    "backupAgeHours": 5.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-18",
     "daysSinceNewest": 0,
@@ -513,7 +513,7 @@
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "33 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 28 single-episode + 74 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "episode-watch reminder: 28 single-episode + 73 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
@@ -536,7 +536,7 @@
   "series": 470
  },
  "complaints": {
-  "checkedAt": "2026-12-17T19:22:48.501924+00:00",
+  "checkedAt": "2026-12-17T20:24:15.895859+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -645,7 +645,7 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 4.0,
+   "ageHours": 5.0,
    "entries": 4635,
    "present": true
   },
@@ -654,13 +654,13 @@
   "feedEntries": 4632,
   "hosts": [
    {
-    "feedEntries": 4631,
+    "feedEntries": 4632,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4631,
+    "feedEntries": 4632,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -750,7 +750,7 @@
  ],
  "mergeProposalsDate": "2026-12-18",
  "moviesTotal": 2080,
- "moviesWithCast": 1479,
+ "moviesWithCast": 1484,
  "moviesWithGenre": 1995,
  "newestTitles": [
   {
