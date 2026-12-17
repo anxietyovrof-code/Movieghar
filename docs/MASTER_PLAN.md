@@ -174,7 +174,8 @@ D. DONE v364 maintenance + analytics export; DONE v365 Top Rated +
    DONE v373 My Stats (local analytics);
 
     DONE v374 new-since-last-visit notice (local);
-    DONE v375 Most Popular row (real view counts, 6h cache).
+    DONE v375 Most Popular row (real view counts, 6h cache);
+    DONE v376 Home genre chips (real feed genre counts, tap = genre filter).
    Radio/EPG still C.
 E. Code-splitting/minification only with full QA regression pass.
 F. Server-dependent: Google sign-in/public accounts, true sync, push

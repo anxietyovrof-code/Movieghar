@@ -860,3 +860,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 /* MASTER_PLAN_STAGE10_V372 favorite channel star */
 .fav-star{position:absolute;top:.35rem;left:.35rem;z-index:3;width:2.1rem;height:2.1rem;border-radius:50%;border:1px solid rgba(255,215,0,.55);background:rgba(0,0,0,.55);color:#ffd700;font-size:1.15rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .fav-star.on{background:rgba(255,215,0,.9);color:#000}
+
+/* MASTER_PLAN_STAGE14_V376 genre chips */
+.genre-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}.genre-chips::-webkit-scrollbar{display:none}.genre-chip{flex:0 0 auto;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid rgba(212,175,55,.45);background:rgba(212,175,55,.08);color:inherit;font:inherit;cursor:pointer}.genre-chip:active{transform:scale(.97)}

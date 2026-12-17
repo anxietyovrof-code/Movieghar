@@ -1478,3 +1478,8 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
   কমপক্ষে ৩টা viewed টাইটেল থাকলেই সারি দেখাবে। 18+ বাইরে,
   Home-only, login/mail লাগবে না।
 - Marker `MASTER_PLAN_STAGE13_V375` হারালে bug-scan-এ বাগ।
+
+<!-- MASTER_PLAN_STAGE14_V376 -->
+## অধ্যায় BI — Home genre chips (v376)
+- Home-এ 🎭 Genres chips: আসল feed genre count (top 12), 18+ বাদ।
+- Tap = আসল genre filter বসে। Marker `MASTER_PLAN_STAGE14_V376` হারালে bug-scan-এ বাগ।
