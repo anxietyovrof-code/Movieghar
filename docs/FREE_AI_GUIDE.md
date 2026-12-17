@@ -1413,7 +1413,7 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
   "imdb 8+ thriller") থেকে year/genre/language/kind/industry/country/
   rating constraint বের করে verified feed field-এই মেলায়; বাকি শব্দে
   আগের title/actor fuzzy search চলে। Cue না থাকলে পুরনো search-ই।
-- Search box-এর নিচে ✨ smart example chips (`mgSmartBar`) থাকবে।
+- ~~Search box-এর নিচে ✨ smart example chips~~ — মালিকের নির্দেশে v400-এ সরানো হয়েছে, ফেরত আনা যাবে না (অধ্যায় CF)।
 - Marker `MASTER_PLAN_STAGE5_V367` হারালে bug-scan-এ বাগ।
 
 ## অধ্যায় BA — Master Plan Stage 6 (v368, 2026-12-17)
@@ -1630,3 +1630,9 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - `mgCanonPerson`/`mgPersonCounts`: known Bengali<->English alias, case, punctuation, "(অভিনেত্রী)" suffix মিলিয়ে এক মানুষ এক chip, প্রতি title-এ একবারই count। Actors/Directors/Writers তিন chip-এই।
 - Chip tap canonical নাম search করে; cross-script search (v257) দুই বানানই খুঁজে পায়, তাই merged count-ই ফলাফল।
 - নতুন alias পেলে MG_PERSON_ALIAS-এ যোগ করতে হবে, অনুমানে নয়। Marker `TOP_ACTORS_DEDUP_V399` হারালে bug-scan-এ বাগ।
+
+<!-- SMART_CHIPS_REMOVE_V400 -->
+## অধ্যায় CF — Smart search example chips সরানো (v400)
+- মালিকের নির্দেশ (স্ক্রিনশট দিয়ে): সার্চের নিচে ✨ উদাহরণ চিপের সারি ("2024 hindi dubbed action movie", "বাংলা ডাবড সিরিজ" ইত্যাদি) আর দেখাবে না। `mgSmartBar` পুরোপুরি সরানো।
+- স্মার্ট সার্চ নিজে থাকবে: লিখে "2024 hindi dubbed action movie" জাতীয় বাক্য দিলে `mgSmartParse` আগের মতোই কাজ করবে। Dub chips (`mgDubBar`, শুধু সার্চ focus-এ) ও search suggestions থাকবে।
+- এই চিপের সারি কোনোভাবেই ফেরত আনা যাবে না। Marker `SMART_CHIPS_REMOVE_V400` হারালে bug-scan-এ বাগ।
