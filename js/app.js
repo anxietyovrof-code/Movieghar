@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v358'; /* RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v359'; /* OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -6239,22 +6239,185 @@ function mgOwnerNameFromLink(parsed, raw) {
   } catch (e) {}
   return '';
 }
+/* OWNER_AUTOFILL_V359 (owner 2026-12-17: "আমি মুভি এড করলে বাদ বাকি
+   ডিটেইলস তুমি এড করে দিবা অটোমেটিক, 4k ক্লিয়ার থাম্বনেইল পোস্টার
+   অটোমেটেড এড হয়ে যাবে" + "শুধু মুভির নাম দিলেই সব ডিটেইলস").
+   Link OR name alone -> name/year/language/genre/industry/country/
+   cast/description + clearest poster auto-fill. Sources, verified
+   only, never guessed: noembed title (explicit year/dub/genre words
+   in the title itself), Wikipedia (exact title + film/year match),
+   Archive.org metadata. Poster: YouTube maxresdefault 1280x720 is
+   the clearest YouTube gives — true 4K posters do not exist there;
+   we probe maxres->sd->hq and keep the largest that really exists
+   (a missing size serves a 120x90 placeholder, rejected). Name-only
+   adds use the Wikipedia poster when found. Owner-typed fields are
+   never overwritten (only empty or previously auto-filled fields). */
+function mgOwnerProbePoster(id) {
+  return new Promise(resolve => {
+    const sizes = ['maxresdefault', 'sddefault', 'hqdefault'];
+    let i = 0;
+    const tryNext = () => {
+      if (i >= sizes.length) { resolve('https://i.ytimg.com/vi/' + id + '/hqdefault.jpg'); return; }
+      const url = 'https://i.ytimg.com/vi/' + id + '/' + sizes[i++] + '.jpg';
+      const img = new Image();
+      const to = setTimeout(() => { img.onload = img.onerror = null; tryNext(); }, 6000);
+      img.onload = () => { clearTimeout(to); if (img.naturalWidth > 120) resolve(url); else tryNext(); };
+      img.onerror = () => { clearTimeout(to); tryNext(); };
+      img.src = url;
+    };
+    tryNext();
+  });
+}
+function mgOwnerTitleHints(title) {
+  const t = String(title || '');
+  const out = {};
+  const ym = t.match(/\((19|20)\d{2}\)/) || t.match(/\b(19|20)\d{2}\b/);
+  if (ym) { const y = parseInt(ym[0].replace(/[()]/g, ''), 10); if (y >= 1900 && y <= 2100) out.year = y; }
+  if (/বাংলা\s*ডাব|bengali\s*dub|bangla\s*dub/i.test(t)) out.language = 'বাংলা ডাবড';
+  else if (/হিন্দি\s*ডাব|hindi\s*dub/i.test(t)) out.language = 'হিন্দি ডাবড';
+  else if (/উর্দু\s*ডাব|urdu\s*dub/i.test(t)) out.language = 'উর্দু ডাবড';
+  const genres = ['Action', 'Comedy', 'Drama', 'Thriller', 'Horror', 'Romance', 'Animation', 'Documentary', 'Adventure', 'Fantasy', 'Mystery', 'Crime', 'Family'];
+  const found = genres.filter(g => new RegExp('\\b' + g + '\\b', 'i').test(t));
+  if (found.length && /movie|film|মুভি/i.test(t)) out.genre = found.slice(0, 2).join(', ');
+  if (/telefilm|টেলিফিল্ম/i.test(t)) { out.genre = 'Telefilm'; out.kind = 'natok'; }
+  if (/natok|নাটক/i.test(t) && !/movie|film/i.test(t)) out.kind = 'natok';
+  /* clean display name: drop year/dub/full-movie noise after separators */
+  let name = t.split('|')[0].trim();
+  name = name.replace(/\((19|20)\d{2}\)/g, ' ')
+    .replace(/\b(new released|full movie|hindi dubbed|bengali dubbed|bangla dubbed|urdu dubbed|action movie|comedy movie|drama movie|thriller movie|horror movie|romantic movie|movie|film)\b/gi, ' ')
+    .replace(/[-–—:]\s*$/, '').replace(/\s+/g, ' ').trim();
+  if (name.length >= 2) out.cleanName = name.slice(0, 120);
+  return out;
+}
+async function mgOwnerWikiMeta(name, year) {
+  const clean = String(name || '').trim();
+  if (clean.length < 2) return null;
+  try {
+    const q = clean + (year ? ' ' + year : '') + ' film';
+    const url = 'https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrsearch=' +
+      encodeURIComponent(q) + '&gsrlimit=5&prop=extracts|pageimages&exintro=1&explaintext=1&exsentences=4&piprop=original|thumbnail&pithumbsize=1000';
+    const d = await fetchJSON(url, 9000);
+    const pages = Object.values((d && d.query && d.query.pages) || {});
+    const normT = x => String(x || '').toLowerCase().replace(/[^a-z0-9\u0980-\u09ff]+/g, ' ').trim();
+    const target = normT(clean);
+    let best = null;
+    for (const pg of pages) {
+      const pt = normT(String(pg.title || '').replace(/\([^)]*\)/g, ''));
+      const ex = String(pg.extract || '');
+      if (!/film|movie|television series|web series/i.test(ex)) continue;
+      if (year && !ex.includes(String(year)) && !String(pg.title || '').includes(String(year))) continue;
+      const score = (pt === target ? 3 : (pt.includes(target) || target.includes(pt) ? 2 : 0));
+      if (score && (!best || score > best.score)) best = { pg, score };
+    }
+    if (!best) return null;
+    const pg = best.pg, ex = String(pg.extract || '').replace(/\s+/g, ' ').trim();
+    const out = { description: ex.slice(0, 1200) };
+    const ym = ex.match(/\bis an? ((?:19|20)\d{2})\b/) || String(pg.title || '').match(/\(((?:19|20)\d{2})/);
+    if (ym) out.year = parseInt(ym[1], 10);
+    const langM = ex.match(/\b(Hindi|Bengali|Urdu|Tamil|Telugu|Malayalam|Kannada|Marathi|Punjabi|English|Korean|Turkish|Japanese|Chinese)-language\b/i);
+    const langMap = { hindi: 'হিন্দি', bengali: 'বাংলা', urdu: 'উর্দু', english: 'English' };
+    if (langM) out.language = langMap[langM[1].toLowerCase()] || langM[1];
+    const countryM = ex.match(/\bis an? (?:(?:19|20)\d{2} )?(Indian|Bangladeshi|American|British|Pakistani|South Korean|Turkish|Japanese|Chinese|French|Spanish)\b/i);
+    const countryMap = { indian: 'ভারত', bangladeshi: 'বাংলাদেশ', american: 'আমেরিকা', british: 'ব্রিটেন', pakistani: 'পাকিস্তান', 'south korean': 'দক্ষিণ কোরিয়া', turkish: 'তুরস্ক', japanese: 'জাপান', chinese: 'চীন', french: 'ফ্রান্স', spanish: 'স্পেন' };
+    if (countryM) out.country = countryMap[countryM[1].toLowerCase()] || countryM[1];
+    if (out.country === 'বাংলাদেশ') out.industry = 'ঢালিউড';
+    else if (out.language === 'হিন্দি' && out.country === 'ভারত') out.industry = 'বলিউড';
+    else if (out.country === 'আমেরিকা') out.industry = 'হলিউড';
+    const genreWords = ['action', 'comedy', 'drama', 'thriller', 'horror', 'romance', 'romantic', 'animation', 'animated', 'documentary', 'adventure', 'fantasy', 'mystery', 'crime', 'family', 'science fiction', 'war', 'western', 'musical', 'biographical'];
+    const lead = ex.slice(0, 220).toLowerCase().replace(/-/g, ' ');
+    const gs = genreWords.filter(g => lead.includes(g)).map(g => g === 'animated' ? 'Animation' : g === 'romantic' ? 'Romance' : g === 'science fiction' ? 'Sci-Fi' : g.replace(/\b\w/g, c => c.toUpperCase()));
+    if (gs.length) out.genre = [...new Set(gs)].slice(0, 2).join(', ');
+    const castM = ex.match(/starring ([^.]+)\./i) || ex.match(/stars ([^.]+)\./i);
+    if (castM) {
+      const cast = castM[1].replace(/^an ensemble cast of /i, '').replace(/\([^)]*\)/g, '').replace(/\band\b/g, ',').split(',').map(x => x.trim()).filter(x => x && x.length < 60 && !/directed|produced/i.test(x)).slice(0, 6);
+      if (cast.length) out.cast = cast;
+    }
+    const img = (pg.original && pg.original.source) || (pg.thumbnail && pg.thumbnail.source) || '';
+    if (img && isAllowedImageUrl(img)) out.poster = img;
+    return out;
+  } catch (e) { return null; }
+}
 async function mgOwnerFetchMeta(parsed) {
   const out = { name: '', poster: parsed.poster || '', year: null };
   try {
     if (parsed.type === 'youtube') {
-      const r = await fetch('https://noembed.com/embed?url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + parsed.youtubeId));
-      const d = await r.json();
-      if (d && d.title) out.name = String(d.title).slice(0, 200);
+      const [d, poster] = await Promise.all([
+        fetch('https://noembed.com/embed?url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + parsed.youtubeId)).then(r => r.json()).catch(() => null),
+        mgOwnerProbePoster(parsed.youtubeId)
+      ]);
+      if (poster) out.poster = poster;
+      if (d && d.title) {
+        out.rawTitle = String(d.title).slice(0, 200);
+        const hints = mgOwnerTitleHints(out.rawTitle);
+        Object.assign(out, hints);
+        out.name = hints.cleanName || out.rawTitle;
+        const wiki = await mgOwnerWikiMeta(out.name, out.year);
+        if (wiki) {
+          for (const k of ['year', 'genre', 'country', 'industry', 'cast', 'description']) if (wiki[k] && !out[k]) out[k] = wiki[k];
+          if (wiki.language && !/ডাবড/.test(out.language || '')) out.language = wiki.language;
+          /* YouTube maxres stays primary (clearest, 1280x720); wiki poster only if YT thumb is small */
+          if (wiki.poster && !/maxresdefault|sddefault/.test(out.poster || '')) out.poster = wiki.poster;
+        }
+      }
     } else if (parsed.iaId) {
       const d = await fetchJSON('https://archive.org/metadata/' + encodeURIComponent(parsed.iaId), 9000);
       const md = (d && d.metadata) || {};
       if (md.title) out.name = String(Array.isArray(md.title) ? md.title[0] : md.title).slice(0, 200);
       const y = parseInt(String(md.year || md.date || '').slice(0, 4), 10);
       if (y >= 1900 && y <= 2100) out.year = y;
+      if (md.description) out.description = String(Array.isArray(md.description) ? md.description[0] : md.description).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 1200);
+      const subj = Array.isArray(md.subject) ? md.subject.join(', ') : String(md.subject || '');
+      const g = ['Action', 'Comedy', 'Drama', 'Thriller', 'Horror', 'Romance', 'Animation', 'Documentary'].find(x => new RegExp('\\b' + x + '\\b', 'i').test(subj));
+      if (g) out.genre = g;
+      const wiki = out.name ? await mgOwnerWikiMeta(out.name, out.year) : null;
+      if (wiki) for (const k of ['year', 'genre', 'language', 'country', 'industry', 'cast', 'description']) if (wiki[k] && !out[k]) out[k] = wiki[k];
     }
-  } catch (e) { /* name/poster stay manual — never block the owner */ }
+  } catch (e) { /* auto-fill never blocks the owner */ }
   return out;
+}
+function mgOwnerSetAuto(sel, value) {
+  const el = $(sel); if (!el || value == null || value === '') return false;
+  if (el.value.trim() && el.dataset.oaAuto !== '1') return false; /* never overwrite owner-typed */
+  el.value = Array.isArray(value) ? value.join(', ') : value;
+  el.dataset.oaAuto = '1';
+  return true;
+}
+function mgOwnerApplyMeta(meta) {
+  if (!meta) return 0;
+  let n = 0;
+  if (mgOwnerSetAuto('#tfName', meta.name)) n++;
+  if (mgOwnerSetAuto('#tfYear', meta.year)) n++;
+  if (mgOwnerSetAuto('#tfLang', meta.language)) n++;
+  if (mgOwnerSetAuto('#tfGenre', meta.genre)) n++;
+  if (mgOwnerSetAuto('#tfIndustry', meta.industry)) n++;
+  if (mgOwnerSetAuto('#tfCountry', meta.country)) n++;
+  if (mgOwnerSetAuto('#tfCast', meta.cast)) n++;
+  if (mgOwnerSetAuto('#tfDesc', meta.description)) n++;
+  if (meta.kind && $('#tfKind') && $('#tfKind').dataset.oaAuto !== 'owner') { $('#tfKind').value = meta.kind; }
+  if (meta.poster) {
+    window.__oaAutoPoster = meta.poster;
+    const img = $('#oaPosterPreview');
+    if (img && !$('#tfPoster').value.trim()) { $('#oaPreview').hidden = false; img.style.display = ''; img.src = meta.poster; }
+    const pEl = $('#tfPoster');
+    if (pEl && !pEl.value.trim()) pEl.placeholder = 'সবচেয়ে ক্লিয়ার পোস্টার নিজে এসেছে ✓ (YouTube সর্বোচ্চ 1280×720)';
+  }
+  return n;
+}
+/* Name alone: typing just the movie name auto-fills every detail +
+   poster from Wikipedia (verified match only). A playable link is
+   still needed to watch — details fill either way. */
+let mgOwnerNameSeq = 0;
+async function mgOwnerNameAutoFill() {
+  const nameEl = $('#tfName'); if (!nameEl) return;
+  const name = nameEl.value.trim();
+  if (name.length < 3) return;
+  const seq = ++mgOwnerNameSeq;
+  const year = parseInt($('#tfYear').value, 10) || null;
+  const wiki = await mgOwnerWikiMeta(name, year);
+  if (seq !== mgOwnerNameSeq || !wiki) return;
+  const filled = mgOwnerApplyMeta(Object.assign({}, wiki, { name: '' }));
+  const msg = $('#oaMsg');
+  if (filled && msg) msg.textContent = '✅ নাম থেকে ডিটেইলস + পোস্টার নিজে বসে গেছে — এখন শুধু ভিডিও লিংকটা দিলেই যোগ হবে।';
 }
 let mgOwnerAutoSeq = 0;
 async function mgOwnerAutoFill() {
@@ -6272,15 +6435,13 @@ async function mgOwnerAutoFill() {
   if (img) { img.style.display = poster ? '' : 'none'; if (poster) img.src = poster; }
   const meta = await mgOwnerFetchMeta(parsed);
   if (seq !== mgOwnerAutoSeq) return parsed;
-  const name = meta.name || mgOwnerNameFromLink(parsed, raw);
-  if (name && !$('#tfName').value.trim()) $('#tfName').value = name;
-  if (meta.year && !$('#tfYear').value) $('#tfYear').value = meta.year;
-  if (meta.poster && !$('#tfPoster').value.trim()) $('#tfPoster').placeholder = 'পোস্টার নিজে এসেছে ✓ (বদলাতে চাইলে লিংক দিন)';
+  if (!meta.name) meta.name = mgOwnerNameFromLink(parsed, raw);
+  mgOwnerApplyMeta(meta); /* OWNER_AUTOFILL_V359: every detail + clearest poster */
   $('#oaDetectTitle').textContent = $('#tfName').value.trim() || 'নামটা নিজে লিখুন';
   const p2 = $('#tfPoster').value.trim() || meta.poster || parsed.poster;
   if (img && p2) { img.style.display = ''; img.src = p2; }
   if (msg && parsed.type === 'unknown') msg.textContent = parsed.label;
-  else if (msg) msg.textContent = '✅ লিংক চেনা গেছে — নাম ঠিক থাকলে নিচের সবুজ বোতাম চাপুন।';
+  else if (msg) msg.textContent = '✅ ডিটেইলস + সবচেয়ে ক্লিয়ার পোস্টার নিজে বসে গেছে — নিচের সবুজ বোতাম চাপলেই যোগ হবে।';
   return parsed;
 }
 function mgOwnerEpisodes(text) {
@@ -6319,7 +6480,7 @@ function mgOwnerBuildItem(parsed, eps) {
     youtubeId: parsed.youtubeId || (eps[0] && eps[0].youtubeId) || '',
     videoUrl: parsed.videoUrl || (eps[0] && eps[0].videoUrl) || '',
     iaId: parsed.iaId || '',
-    poster: $('#tfPoster').value.trim() || parsed.poster || (eps[0] && eps[0].poster) || null,
+    poster: $('#tfPoster').value.trim() || window.__oaAutoPoster || parsed.poster || (eps[0] && eps[0].poster) || null, /* OWNER_AUTOFILL_V359 */
     episodes: eps.length ? eps : undefined,
     totalEpisodes: eps.length || null,
     custom: true, ownerAdded: true,
@@ -6557,9 +6718,30 @@ async function mgAiPreviewImport() {
   const msg = $('#aiImportMsg'), box = $('#aiImportPreview');
   const { items, errors } = mgAiParseImport($('#aiImportText').value);
   for (const it of items) {
-    if (!it.name && it.youtubeId) {
+    /* OWNER_AUTOFILL_V359: imported titles missing details get them auto-filled */
+    if (it.youtubeId && (!it.name || !it.year || !it.genre || !it.description || !it.poster)) {
       const meta = await mgOwnerFetchMeta({ type: 'youtube', youtubeId: it.youtubeId, poster: it.poster });
-      if (meta.name) it.name = meta.name;
+      if (meta.name && !it.name) it.name = meta.name;
+      if (meta.year && !it.year) it.year = meta.year;
+      if (meta.language && !it.language) it.language = meta.language;
+      if (meta.genre && !it.genre) it.genre = meta.genre;
+      if (meta.industry && !it.industry) it.industry = meta.industry;
+      if (meta.country && !it.country) it.country = meta.country;
+      if (meta.cast && !(it.cast || []).length) it.cast = meta.cast;
+      if (meta.description && !it.description) it.description = meta.description;
+      if (meta.poster && (!it.poster || /hqdefault|mqdefault/.test(it.poster))) it.poster = meta.poster;
+    } else if (it.name && (!it.year || !it.genre || !it.description)) {
+      const wiki = await mgOwnerWikiMeta(it.name, it.year);
+      if (wiki) {
+        if (wiki.year && !it.year) it.year = wiki.year;
+        if (wiki.genre && !it.genre) it.genre = wiki.genre;
+        if (wiki.language && !it.language) it.language = wiki.language;
+        if (wiki.country && !it.country) it.country = wiki.country;
+        if (wiki.industry && !it.industry) it.industry = wiki.industry;
+        if (wiki.cast && !(it.cast || []).length) it.cast = wiki.cast;
+        if (wiki.description && !it.description) it.description = wiki.description;
+        if (wiki.poster && !it.poster) it.poster = wiki.poster;
+      }
     }
     if (!it.name) it.name = 'নাম ছাড়া';
   }
@@ -7632,7 +7814,7 @@ function bindEvents() {
     }
     const base = (parsed && parsed.type !== 'unknown') ? parsed
       : { type: eps[0].youtubeId ? 'youtube' : 'file', youtubeId: eps[0].youtubeId, videoUrl: eps[0].videoUrl, poster: eps[0].poster };
-    if (!$('#tfName').value.trim()) await mgOwnerAutoFill();
+    await mgOwnerAutoFill(); if (!$('#tfVideo').value.trim()) await mgOwnerNameAutoFill(); /* OWNER_AUTOFILL_V359 */
     if (!$('#tfName').value.trim()) { if (msg) msg.textContent = '⚠ নামটা লিখুন।'; $('#tfName').focus(); return; }
     if (eps.length && $('#tfKind').value === 'movie') $('#tfKind').value = 'series';
     const item = mgOwnerBuildItem(base, eps);
@@ -7651,6 +7833,9 @@ function bindEvents() {
     oaLink.addEventListener('input', () => { clearTimeout(oaDebounce); oaDebounce = setTimeout(mgOwnerAutoFill, 450); });
     oaLink.addEventListener('paste', () => setTimeout(mgOwnerAutoFill, 60));
   }
+  const oaName = $('#tfName');
+  if (oaName) { let oaNameT = null; oaName.addEventListener('input', () => { oaName.dataset.oaAuto = ''; clearTimeout(oaNameT); oaNameT = setTimeout(mgOwnerNameAutoFill, 700); }); }
+  ['#tfYear', '#tfLang', '#tfGenre', '#tfIndustry', '#tfCountry', '#tfCast', '#tfDesc'].forEach(sel => { const el = $(sel); if (el) el.addEventListener('input', () => { el.dataset.oaAuto = ''; }); });
   const oaPoster = $('#tfPoster');
   if (oaPoster) oaPoster.addEventListener('input', () => {
     const img = $('#oaPosterPreview'); const v = oaPoster.value.trim();
@@ -7708,8 +7893,16 @@ function bindEvents() {
       const meta = await mgOwnerFetchMeta(parsed);
       $('#tfName').value = (meta.name || mgOwnerNameFromLink(parsed, line) || 'নাম ছাড়া').slice(0, 200);
       $('#tfVideo').value = line; $('#tfPoster').value = '';
-      if (meta.year && !$('#tfYear').value) $('#tfYear').value = meta.year;
       const item = mgOwnerBuildItem(parsed, []);
+      /* OWNER_AUTOFILL_V359: bulk adds get full details + clearest poster too */
+      if (meta.year) item.year = meta.year;
+      if (meta.language && !item.language) item.language = meta.language;
+      if (meta.genre && !item.genre) item.genre = meta.genre;
+      if (meta.industry && !item.industry) item.industry = meta.industry;
+      if (meta.country && !item.country) item.country = meta.country;
+      if (meta.cast && !(item.cast || []).length) item.cast = meta.cast;
+      if (meta.description && !item.description) item.description = meta.description;
+      if (meta.poster) item.poster = meta.poster;
       item.id = 'owner-' + Date.now() + '-' + added + '-' + Math.floor(Math.random() * 1e6);
       const res = await mgOwnerSaveItem(item);
       if (res.dup) dup++; else added++;
