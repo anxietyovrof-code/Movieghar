@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v366'; /* MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v367'; /* MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -1349,9 +1349,60 @@ function syncSectionVisibility() {
   if (filtering) { const hero = $('#hero'); if (hero) hero.style.display = 'none'; clearInterval(S.heroTimer); }
   else renderHero();
 }
+
+/* MASTER_PLAN_STAGE5_V367 (master plan §6/§3 natural-language smart
+   search): a plain sentence like "2024 hindi dubbed action movie",
+   "বাংলা ডাবড সিরিজ" or "imdb 8+ thriller" is parsed into real
+   year/genre/language/kind/industry/rating constraints over the
+   verified feed fields; leftover words still run the normal
+   title/actor fuzzy search. No cue words = old search untouched. */
+function mgSmartParse(raw){
+  let s=' '+String(raw||'').toLowerCase()+' ';
+  const out={rest:'',year:0,genre:'',lang:'',kind:'',industry:'',country:'',minRating:0,best:false,cues:0};
+  const take=(re,fn)=>{const m=s.match(re);if(m){fn(m);s=s.replace(re,' ');out.cues++;return true}return false};
+  take(/(?:imdb|rating|রেটিং)\s*([0-9](?:\.[0-9])?)\+?/,m=>out.minRating=parseFloat(m[1]));
+  take(/([0-9](?:\.[0-9])?)\+\s*(?:imdb|rating|রেটিং)/,m=>out.minRating=parseFloat(m[1]));
+  take(/\b(20[0-2][0-9])\b/,m=>out.year=+m[1]);
+  const langs=[[/বাংলা\s*ডাবড|bengali\s*dubbed|bangla\s*dubbed/,'বাংলা ডাবড'],[/হিন্দি\s*ডাবড|hindi\s*dubbed/,'হিন্দি ডাবড'],[/উর্দু\s*ডাবড|urdu\s*dubbed/,'উর্দু ডাবড']];
+  for(const [re,v] of langs) if(take(re,()=>out.lang=v)) break;
+  const genres=[[/science\s*fiction|sci-?fi|সাইফাই/,'Sci-Fi'],[/অ্যাকশন|\baction\b/,'Action'],[/কমেডি|\bcomedy\b|\bfunny\b/,'Comedy'],[/থ্রিলার|\bthriller\b/,'Thriller'],[/হরর|ভূতের|\bhorror\b/,'Horror'],[/রোমান্টিক|রোমান্স|\bromance\b|\bromantic\b/,'Romance'],[/অ্যানিমেশন|\banimation\b/,'Animation'],[/অ্যাডভেঞ্চার|\badventure\b/,'Adventure'],[/ক্রাইম|\bcrime\b/,'Crime'],[/মিস্ট্রি|রহস্য|\bmystery\b/,'Mystery'],[/ফ্যামিলি|\bfamily\b/,'Family'],[/ডকুমেন্টারি|\bdocumentary\b/,'Documentary'],[/ফ্যান্টাসি|\bfantasy\b/,'Fantasy'],[/যুদ্ধের|\bwar\b/,'War'],[/ওয়েস্টার্ন|\bwestern\b/,'Western'],[/টেলিফিল্ম|\btelefilm\b/,'Telefilm'],[/ড্রামা|\bdrama\b/,'Drama']];
+  for(const [re,v] of genres) if(take(re,()=>out.genre=v)) break;
+  if(out.genre==='Telefilm') out.kind='natok';
+  const inds=[[/বলিউড|\bbollywood\b/,'বলিউড'],[/হলিউড|\bhollywood\b/,'হলিউড'],[/ঢালিউড|\bdhallywood\b/,'ঢালিউড'],[/টলিউড|\btollywood\b/,'টলিউড'],[/টালিগঞ্জ|কলকাতা|\bkolkata\b/,'টালিগঞ্জ'],[/তুর্কি|\bturkish\b/,'তুর্কি'],[/কোরিয়ান|\bkorean\b/,'কোরিয়ান']];
+  for(const [re,v] of inds) if(take(re,()=>out.industry=v)) break;
+  take(/পাকিস্তানি|\bpakistani\b/,()=>out.country='পাকিস্তান');
+  if(!out.kind){
+    if(take(/কার্টুন|\bcartoon\b/,()=>{out.genre=out.genre||'Animation'})){}
+    else if(take(/ওয়েব\s*সিরিজ|সিরিজ|\bseries\b|\bserial\b/,()=>out.kind='series')){}
+    else if(take(/নাটক|\bnatok\b/,()=>out.kind='natok')){}
+    else take(/মুভি|সিনেমা|\bmovies?\b|\bfilms?\b/,()=>out.kind='movie');
+  }
+  if(/(সেরা|ভালো|\bbest\b|\btop\b)/.test(s)){out.best=true;s=s.replace(/সেরা|ভালো|\bbest\b|\btop\b/g,' ')}
+  s=s.replace(/\b(new|latest|good|please|show|watch|want|the|a|an|of|in|with)\b/g,' ')
+     .replace(/নতুন|দেখতে\s*চাই|দেখাও|গুলো|গুলা|এর|একটা|কিছু/g,' ');
+  out.rest=s.replace(/\s+/g,' ').trim();
+  /* A lone kind word ("movie") or lone year keeps old behaviour unless
+     another cue/filler made it a sentence; genre/lang/etc always count. */
+  const strong=out.genre||out.lang||out.industry||out.country||out.minRating;
+  if(!strong && !(out.year&&out.kind) && !out.best) return null;
+  if(out.best&&!strong&&!out.year&&!out.kind) return null;
+  return out;
+}
+function mgSmartMatch(it,sm){
+  if(sm.year&&+it.year!==sm.year)return false;
+  if(sm.genre&&!String(it.genre||'').toLowerCase().includes(sm.genre.toLowerCase()))return false;
+  if(sm.lang&&!langMatches(it,sm.lang))return false;
+  if(sm.kind&&it.kind!==sm.kind)return false;
+  if(sm.industry&&it.industry!==sm.industry)return false;
+  if(sm.country&&it.country!==sm.country&&!(sm.country==='পাকিস্তান'&&isPakistaniDrama(it)))return false;
+  if(sm.minRating&&!(typeof it.rating==='number'&&it.rating>=sm.minRating))return false;
+  return true;
+}
+
 function filteredItems() {
   let items = visibleLibrary();
-  const q = norm(S.query);
+  const _smart = S.query ? mgSmartParse(S.query) : null; /* MASTER_PLAN_STAGE5_V367 */
+  const q = norm(_smart ? _smart.rest : S.query);
   // v146: search matches more fields — name, description, genre,
   // language, industry, provider, year and cast (actor names, when the
   // entry carries them). A query also searches ACROSS kinds: on the
@@ -1365,7 +1416,7 @@ function filteredItems() {
        cast and "Shakib Khan" finds Bengali-only cast (transliterated fuzzy
        tokens over name+cast+genre), so an actor name returns ALL their
        titles, and a series/anime/character name returns all related. */
-    const qt = (typeof voiceTokens === 'function') ? voiceTokens(S.query) : [];
+    const qt = (typeof voiceTokens === 'function') ? voiceTokens(_smart ? _smart.rest : S.query) : [];
     items = items.filter(it => norm(it.name).includes(q) || norm(it.description).includes(q) || norm(it.genre).includes(q) || norm(it.language).includes(q) || norm(it.industry).includes(q) || norm(it.providerName).includes(q) || norm(it.director).includes(q) || norm(it.writer).includes(q) || norm(String(it.year || '')).includes(q) || norm((it.cast || []).join(' ')).includes(q)
       || (qt.length && qt.every(tok => hayTokens(it).some(ht => tokenSim(tok, ht) >= 0.85))));
   }
@@ -1375,7 +1426,8 @@ function filteredItems() {
   if (f.industry) items = items.filter(it => it.industry === f.industry);
   if (f.year) items = items.filter(it => String(it.year) === f.year);
   if (f.provider) items = items.filter(it => it.provider === f.provider);
-  if (!q) {
+  if (_smart) items = items.filter(it => mgSmartMatch(it, _smart)); /* MASTER_PLAN_STAGE5_V367 */
+  if (!q && !(_smart && _smart.kind)) {
     if (S.tab === 'movies') items = items.filter(it => it.kind === 'movie');
     if (S.tab === 'series') items = items.filter(it => it.kind === 'series');
     if (S.tab === 'natok') items = items.filter(it => it.kind === 'natok');
@@ -1396,7 +1448,7 @@ function filteredItems() {
       .filter(it => !(playedById.has(it.id) && it.youtubeId && feedYt.has(it.youtubeId)));
     if (q) items = items.filter(it => !playedById.has(it.id) || norm(it.name || '').includes(q));
   }
-  const s = f.sort;
+  const s = (_smart && (_smart.best || _smart.minRating) && f.sort === 'newest') ? 'rating' : f.sort; /* MASTER_PLAN_STAGE5_V367 */
   items = items.slice();
   if (S.tab === 'history') return items; /* v242: keep watched order */
   if (s === 'rating') items.sort((a, b) => (b.rating || 0) - (a.rating || 0));
@@ -9405,5 +9457,24 @@ if ('serviceWorker' in navigator) {
       };
       statsBtn.parentNode.insertBefore(eb,statsBtn.nextSibling);
     }
+  }catch(e){}
+})();
+
+/* MASTER_PLAN_STAGE5_V367: smart-search example chips under the search
+   box — tapping one runs that natural-language query for real. */
+(function(){
+  try{
+    var input=document.getElementById('searchInput');
+    if(!input||document.getElementById('mgSmartBar'))return;
+    var bar=document.createElement('div');bar.id='mgSmartBar';bar.className='search-history-bar';
+    bar.setAttribute('aria-label','Smart search examples');
+    var label=document.createElement('span');label.className='sh-label';label.textContent='✨';bar.appendChild(label);
+    ['2024 hindi dubbed action movie','বাংলা ডাবড সিরিজ','imdb 8+ thriller','2025 নাটক','সেরা কমেডি মুভি'].forEach(function(q){
+      var b=document.createElement('button');b.type='button';b.className='sh-chip';b.textContent=q;
+      b.onclick=function(){input.value=q;input.dispatchEvent(new Event('input',{bubbles:true}));};
+      bar.appendChild(b);
+    });
+    var wrap=input.closest('.search-wrap');
+    if(wrap&&wrap.parentNode)wrap.parentNode.insertBefore(bar,wrap.nextSibling);
   }catch(e){}
 })();

@@ -4,7 +4,8 @@ Owner plan 2026-12-17. Rule: audit first, staged small steps, preserve all
 working features + player freeze, no demo/fake buttons, backup + test before
 every push, truthful remaining list. Markers MASTER_PLAN_STAGE1_V363, MASTER_PLAN_STAGE2_V364,
 MASTER_PLAN_STAGE3_V365,
-MASTER_PLAN_STAGE4_V366.
+MASTER_PLAN_STAGE4_V366,
+MASTER_PLAN_STAGE5_V367.
 
 ## Stage 1 done (v363, 2026-12-17)
 - Search history chips (localStorage, click-to-search, clear button)
@@ -37,6 +38,15 @@ MASTER_PLAN_STAGE4_V366.
 - Like/dislike on detail (§13): real local preference (cg_likes), toggle,
   aria-pressed; not presented as server votes
 - Free-AI guide ch. AY + bug-scan marker MASTER_PLAN_STAGE4_V366
+
+## Stage 5 done (v367, 2026-12-17)
+- Natural-language smart search (§6/§3): plain sentences in Bangla or
+  English ("2024 hindi dubbed action movie", "বাংলা ডাবড সিরিজ",
+  "imdb 8+ thriller", "সেরা কমেডি মুভি") parse into real
+  year/genre/language/kind/industry/country/rating constraints over
+  verified feed fields; leftover words keep title/actor fuzzy search;
+  no cue words = old search untouched. Example chips under search box.
+- Free-AI guide ch. AZ + bug-scan marker MASTER_PLAN_STAGE5_V367
 
 ## Already existed before this plan (verified in audit)
 1 UI/UX: responsive, AMOLED dark, themes, skeleton, glass, touch effects,

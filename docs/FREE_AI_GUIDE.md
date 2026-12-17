@@ -1405,3 +1405,13 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - Watchlist share link: Settings-এ 🔗 Share watchlist link বাটন (`mgShareWlBtn`) watchlist keys `?wl=` লিংকে encode করে; লিংক খুললে matching titles opener-এর watchlist-এ import হয়, URL পরিষ্কার হয়। 18+ কখনো watchlist-এ নয়।
 - Detail-এ 👍 Like / 👎 Dislike: localStorage `cg_likes`-এ এই ডিভাইসেই থাকে, toggle হয়; সার্ভার-ভোট বলে ভান করা যাবে না।
 - Marker `MASTER_PLAN_STAGE4_V366` হারালে bug-scan-এ বাগ।
+
+## অধ্যায় AZ — Master Plan Stage 5 (v367, 2026-12-17)
+<!-- MASTER_PLAN_STAGE5_V367 -->
+- Natural-language smart search: `mgSmartParse` বাংলা/ইংরেজি বাক্য
+  ("2024 hindi dubbed action movie", "বাংলা ডাবড সিরিজ",
+  "imdb 8+ thriller") থেকে year/genre/language/kind/industry/country/
+  rating constraint বের করে verified feed field-এই মেলায়; বাকি শব্দে
+  আগের title/actor fuzzy search চলে। Cue না থাকলে পুরনো search-ই।
+- Search box-এর নিচে ✨ smart example chips (`mgSmartBar`) থাকবে।
+- Marker `MASTER_PLAN_STAGE5_V367` হারালে bug-scan-এ বাগ।
