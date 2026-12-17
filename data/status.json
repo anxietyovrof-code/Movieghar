@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-17T15:35:11.922763+06:00",
+ "checkedAt": "2026-12-17T16:22:52.404055+06:00",
  "liveChannels": 101,
  "recentFixes": [
   "Channel i-এর লাইভ আইডি বদলানো হয়েছে (v355)",
@@ -7,10 +7,10 @@
   "M3U প্লেলিস্ট ইমপোর্টে HTTP(S) URL যাচাই"
  ],
  "titles": {
-  "total": 4601,
+  "total": 4603,
   "movies": 2067,
   "series": 468,
-  "natoks": 2066
+  "natoks": 2068
  },
  "version": "v356"
 }
