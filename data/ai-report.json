@@ -1,18 +1,18 @@
 {
  "addedLast7Days": {
-  "movie": 527,
-  "natok": 703,
+  "movie": 531,
+  "natok": 707,
   "series": 203
  },
- "addedLast7DaysTotal": 1433,
+ "addedLast7DaysTotal": 1441,
  "bugScan": {
-  "checkedAt": "2026-12-17T06:22:36.331342+00:00",
-  "entries": 4589,
+  "checkedAt": "2026-12-17T07:22:06.208264+00:00",
+  "entries": 4597,
   "counts": {
    "missing poster": 2,
    "missing year": 77,
    "missing genre": 86,
-   "missing cast": 613,
+   "missing cast": 617,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
@@ -38,7 +38,7 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 469,
-    "episodes": 22981,
+    "episodes": 22983,
     "singleEpisodeSeries": 28,
     "gappedSeries": 74,
     "reminderQueue": [
@@ -452,11 +452,10 @@
      {
       "name": "Fatma Gul",
       "providerName": "Urdu 1 Official (Official)",
-      "episodes": 192,
+      "episodes": 193,
       "maxEpisode": 230,
-      "missingCount": 38,
+      "missingCount": 37,
       "missingSample": [
-       17,
        19,
        32,
        35,
@@ -467,11 +466,12 @@
        91,
        96,
        99,
-       102
+       102,
+       104
       ],
       "lastAdded": "2026-12-17",
       "reasons": [
-       "38 missing episode(s)",
+       "37 missing episode(s)",
        "recently active (running?)",
        "new series"
       ]
@@ -479,7 +479,7 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 22981,
+   "totalEpisodes": 22983,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -496,11 +496,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v354",
     "statusAgeHours": 0.0,
-    "statusTitles": 4589,
+    "statusTitles": 4597,
     "appVersion": "v354",
     "manifestVersion": "v354",
     "sitemapLastmod": "2026-12-17",
-    "backupAgeHours": 0.0,
+    "backupAgeHours": 1.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-17",
     "daysSinceNewest": 0,
@@ -534,12 +534,12 @@
   }
  },
  "byKind": {
-  "movie": 2061,
-  "natok": 2059,
+  "movie": 2065,
+  "natok": 2063,
   "series": 469
  },
  "complaints": {
-  "checkedAt": "2026-12-17T06:22:23.294499+00:00",
+  "checkedAt": "2026-12-17T07:21:52.403452+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -615,22 +615,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 0.0,
+   "ageHours": 1.0,
    "entries": 4589,
    "present": true
   },
   "checkedDate": "2026-12-17",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4589,
+  "feedEntries": 4597,
   "hosts": [
    {
-    "feedEntries": 4588,
+    "feedEntries": 4594,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4588,
+    "feedEntries": 4594,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -719,9 +719,9 @@
   }
  ],
  "mergeProposalsDate": "2026-12-17",
- "moviesTotal": 2061,
+ "moviesTotal": 2065,
  "moviesWithCast": 1448,
- "moviesWithGenre": 1976,
+ "moviesWithGenre": 1980,
  "newestTitles": [
   {
    "addedDate": "2026-12-17",
@@ -732,6 +732,11 @@
    "addedDate": "2026-12-17",
    "kind": "natok",
    "name": "ঢাকাইয়া ফুটবল"
+  },
+  {
+   "addedDate": "2026-12-17",
+   "kind": "natok",
+   "name": "ঠিকানা"
   },
   {
    "addedDate": "2026-12-17",
@@ -805,6 +810,11 @@
   },
   {
    "addedDate": "2026-12-17",
+   "kind": "movie",
+   "name": "The House of the Lost on the Cape"
+  },
+  {
+   "addedDate": "2026-12-17",
    "kind": "natok",
    "name": "Tere Naam Ka Tattoo"
   },
@@ -812,16 +822,6 @@
    "addedDate": "2026-12-17",
    "kind": "series",
    "name": "Tapish Eng Sub Muneeb Butt - Laiba Khan - Saad Qureshi"
-  },
-  {
-   "addedDate": "2026-12-17",
-   "kind": "series",
-   "name": "Srikanto"
-  },
-  {
-   "addedDate": "2026-12-17",
-   "kind": "movie",
-   "name": "Sour Grapes"
   }
  ],
  "selfDiagnosis": {
@@ -834,6 +834,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4589,
+ "totalTitles": 4597,
  "windowDays": 7
 }
