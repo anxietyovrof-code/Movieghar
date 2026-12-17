@@ -1613,3 +1613,13 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 
 ## অধ্যায় CC — Search suggestions (v397, marker SEARCH_SUGGEST_V397)
 সার্চে লিখলেই সার্চ বক্সের নিচে মিল থাকা টাইটেল (নাম+cast, fuzzy/transliterated) পোস্টারসহ দেখাবে; ট্যাপ করলেই openDetail খুলবে। Adult টাইটেল কখনো নয় (visibleLibrary)। এই আচরণ ভাঙা যাবে না।
+
+
+<!-- TV_INTERFACE_V398 -->
+## অধ্যায় CD — TV interface tested (v398)
+- মালিকের নির্দেশ: TV-তে কেমন হবে আগে পরীক্ষা করতে হবে। Android/Google TV + Samsung Tizen + webOS remote ধরে ঠিক করা।
+- Arrow spatial nav (v370) থাকবে; প্রথম arrow-তে `html.mg-tv` — focus সবসময় স্পষ্ট gold outline (Tizen-এ `:focus-visible` সবসময় আসে না)।
+- Modal খোলা থাকলে arrow modal-এর ভিতরেই আটকে থাকবে, পেছনের কার্ডে যাবে না। Search/select থেকে ArrowDown/Up দিয়ে বেরোনো যাবে (suggestion খোলা থাকলে suggestion-এরই Up/Down)।
+- Remote Back (Escape/GoBack/BrowserBack/Tizen 10009/webOS 461) উপরের modal বন্ধ করবে, সাইট থেকে বের করে দেবে না। Player-এ media keys (play/pause/ff/rewind) চলবে; player look freeze অপরিবর্তিত।
+- আসল TV (`hover:none`, >=1024px) sofa-size: বড় font/card/tab/search; desktop mouse layout বদলাবে না। Samsung TV-তে আলাদা Tizen app ছাড়া TV browser-এই চলবে — ভুয়া দাবি করা যাবে না।
+- Marker `TV_INTERFACE_V398` হারালে bug-scan-এ বাগ।

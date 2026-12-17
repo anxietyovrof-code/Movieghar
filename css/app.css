@@ -912,3 +912,28 @@ html{scroll-padding-top:9.5rem}
 .mg-suggest-text{display:flex;flex-direction:column;min-width:0}
 .mg-suggest-name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mg-suggest-meta{font-size:.8rem;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+
+/* TV_INTERFACE_V398: clear remote focus + sofa-size type on real TVs
+   (hover:none = TV browser, desktop mouse layout untouched). */
+html.mg-tv .card:focus,html.mg-tv button:focus,html.mg-tv a:focus,
+html.mg-tv input:focus,html.mg-tv select:focus,html.mg-tv textarea:focus,
+html.mg-tv [tabindex]:focus{outline:4px solid #d4af37!important;outline-offset:3px}
+html.mg-tv .card:focus{transform:translateY(-3px) scale(1.03);border-color:var(--gold-line-strong);box-shadow:0 16px 36px rgba(0,0,0,.7);z-index:2}
+html.mg-tv .card,html.mg-tv button,html.mg-tv .tab{scroll-margin-top:10.5rem;scroll-margin-bottom:2rem}
+@media (min-width:1024px) and (hover:none){
+  html{font-size:18px}
+  :root{--card-w:248px}
+  .tab{min-height:3.4rem;padding:.7rem 1.3rem;font-size:1.05rem}
+  .pill-btn{min-height:3.2rem}
+  .search-wrap input{min-height:3.6rem;font-size:1.1rem}
+  .row-title{font-size:1.7rem}
+  .card-name{font-size:1.05rem}
+  .filters select{min-height:3.4rem;font-size:1rem}
+  .modal-card{max-width:960px}
+  .detail-card{max-width:1020px}
+}
+@media (min-width:1600px) and (hover:none){
+  html{font-size:20px}
+  :root{--card-w:292px}
+}

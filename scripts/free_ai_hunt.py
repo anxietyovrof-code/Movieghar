@@ -7987,6 +7987,7 @@ MASTER_PLAN_STAGE11_V373 = True  # stage11: My Stats local analytics (guide ch. 
 MASTER_PLAN_STAGE10_V372 = True  # owner 2026-12-17 master plan stage10: Live TV favorite channels star+chip (guide ch. BE)
 MASTER_PLAN_STAGE9_V371 = True  # owner 2026-12-17 master plan stage9: See All Home rows + downloadable-only filter (guide ch. BD)
 MASTER_PLAN_STAGE8_V370 = True  # owner 2026-12-17 master plan stage8: TV remote/keyboard arrow spatial navigation, player seek untouched (guide ch. BC)
+TV_INTERFACE_V398 = True  # owner: TV tested first - modal arrow trap, remote Back/media keys, mg-tv clear focus, hover:none sofa size (guide ch. CD)
 DESKTOP_CLEAR_SEARCH_V395 = True
 INSTALL_ABOVE_CLEAN_V396 = True  # owner: remove items above Install app in guide panel (guide ch. CC)  # desktop shell + clear search placeholder/shortcut (guide ch. CB)
 DUB_SEARCH_CHIPS_V394 = True  # owner 2026-12-17: dub chips only under search on focus, not Home top (guide ch. CA)

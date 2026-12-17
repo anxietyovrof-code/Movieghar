@@ -2,15 +2,15 @@
  "checkedAt": "2026-12-17T20:47:39+06:00",
  "liveChannels": 101,
  "recentFixes": [
+  "TV interface tested+fixed: modal arrow trap, remote Back/media keys, clear TV focus, sofa-size TV type (v398)",
   "Search suggestions: typing shows similar titles under search, tap opens (v397)",
-  "Desktop layout + clear search: bigger labelled search, / shortcut, roomy filters (v395)",
-  "Dub chips moved under search only, removed from Home top (v394)"
+  "Desktop layout + clear search: bigger labelled search, / shortcut, roomy filters (v395)"
  ],
  "titles": {
-  "total": 4626,
-  "movies": 2081,
+  "total": 4632,
+  "movies": 2086,
   "series": 469,
-  "natoks": 2076
+  "natoks": 2077
  },
- "version": "v397"
+ "version": "v398"
 }

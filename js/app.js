@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v397'; /* SEARCH_SUGGEST_V397 DESKTOP_CLEAR_SEARCH_V395 DUB_SEARCH_CHIPS_V394 STICKY_TABS_V393 MASTER_PLAN_STAGE30_V392 MASTER_PLAN_STAGE29_V391 MASTER_PLAN_STAGE28_V390 MASTER_PLAN_STAGE27_V389 MASTER_PLAN_STAGE26_V388 MASTER_PLAN_STAGE25_V387 MASTER_PLAN_STAGE24_V386 MASTER_PLAN_STAGE23_V385 MASTER_PLAN_STAGE22_V384 MASTER_PLAN_STAGE21_V383 MASTER_PLAN_STAGE20_V382 MASTER_PLAN_STAGE19_V381 MASTER_PLAN_STAGE18_V380 MASTER_PLAN_STAGE17_V379 MASTER_PLAN_STAGE16_V378 MASTER_PLAN_STAGE15_V377 MASTER_PLAN_STAGE14_V376 MASTER_PLAN_STAGE13_V375 MASTER_PLAN_STAGE12_V374 MASTER_PLAN_STAGE11_V373 MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v398'; /* TV_INTERFACE_V398 SEARCH_SUGGEST_V397 DESKTOP_CLEAR_SEARCH_V395 DUB_SEARCH_CHIPS_V394 STICKY_TABS_V393 MASTER_PLAN_STAGE30_V392 MASTER_PLAN_STAGE29_V391 MASTER_PLAN_STAGE28_V390 MASTER_PLAN_STAGE27_V389 MASTER_PLAN_STAGE26_V388 MASTER_PLAN_STAGE25_V387 MASTER_PLAN_STAGE24_V386 MASTER_PLAN_STAGE23_V385 MASTER_PLAN_STAGE22_V384 MASTER_PLAN_STAGE21_V383 MASTER_PLAN_STAGE20_V382 MASTER_PLAN_STAGE19_V381 MASTER_PLAN_STAGE18_V380 MASTER_PLAN_STAGE17_V379 MASTER_PLAN_STAGE16_V378 MASTER_PLAN_STAGE15_V377 MASTER_PLAN_STAGE14_V376 MASTER_PLAN_STAGE13_V375 MASTER_PLAN_STAGE12_V374 MASTER_PLAN_STAGE11_V373 MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -10212,5 +10212,114 @@ if ('serviceWorker' in navigator) {
     });
     var clear=document.getElementById('searchClear');
     if(clear)clear.addEventListener('click',hide);
+  }catch(e){}
+})();
+
+
+/* TV_INTERFACE_V398 (owner 2026-12-17: test TV first): thorough TV-remote
+   pass on top of MASTER_PLAN_STAGE8_V370 spatial arrows.
+   - First arrow press adds html.mg-tv so focus is always clearly visible
+     (programmatic focus does not always trigger :focus-visible on Tizen).
+   - An open modal traps arrows inside it (background cards unreachable).
+   - Search/select: ArrowDown/Up leave the field (suggestions keep theirs).
+   - Remote Back: Escape / GoBack / BrowserBack / Tizen 10009 / webOS 461
+     closes the topmost modal instead of leaving the site.
+   - Media keys in the player: play/pause/stop/ff/rewind. Player look frozen. */
+(function(){
+  try{
+    var SEL='.card[tabindex],button:not([disabled]),a[href],input,select,textarea,[tabindex="0"]';
+    function visible(el){
+      if(!el||el.disabled||el.hidden)return false;
+      var r=el.getBoundingClientRect(); if(r.width<8||r.height<8)return false;
+      var st=getComputedStyle(el); return st.display!=='none'&&st.visibility!=='hidden';
+    }
+    function topModal(){
+      var ms=document.querySelectorAll('.modal:not([hidden])');
+      for(var i=ms.length-1;i>=0;i--){ if(visible(ms[i]))return ms[i]; }
+      return null;
+    }
+    function move(dir,scope){
+      var list=Array.prototype.slice.call((scope||document).querySelectorAll(SEL)).filter(visible);
+      if(!list.length)return false;
+      var cur=document.activeElement;
+      if(!cur||list.indexOf(cur)<0){
+        var first=scope?list[0]:(document.querySelector('.tab.active')||list[0]);
+        if(list.indexOf(first)<0)first=list[0];
+        first.focus({preventScroll:true});
+        first.scrollIntoView({block:'nearest',inline:'nearest'});
+        return true;
+      }
+      var c=cur.getBoundingClientRect(),cx=c.left+c.width/2,cy=c.top+c.height/2,best=null,bestScore=1e18;
+      list.forEach(function(el){
+        if(el===cur)return;
+        var r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,dx=x-cx,dy=y-cy;
+        var primary=(dir==='right')?dx:(dir==='left')?-dx:(dir==='down')?dy:-dy;
+        if(primary<=4)return;
+        var cross=(dir==='left'||dir==='right')?Math.abs(dy):Math.abs(dx);
+        var score=primary+cross*2.2;
+        if(score<bestScore){bestScore=score;best=el;}
+      });
+      if(!best)return false;
+      best.focus({preventScroll:true});
+      best.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
+      return true;
+    }
+    document.addEventListener('keydown',function(ev){
+      var key=ev.key||'',code=ev.keyCode||ev.which||0;
+      var dir={ArrowRight:'right',ArrowLeft:'left',ArrowDown:'down',ArrowUp:'up'}[key];
+      var modal=topModal();
+      var playerOpen=modal&&modal.id==='playerModal';
+      /* media keys (player only) */
+      if(playerOpen&&/^(MediaPlayPause|MediaPlay|MediaPause|MediaStop|MediaFastForward|MediaRewind)$/.test(key)){
+        ev.preventDefault();ev.stopPropagation();
+        try{
+          if(key==='MediaFastForward'&&typeof skipBy==='function')skipBy(10);
+          else if(key==='MediaRewind'&&typeof skipBy==='function')skipBy(-10);
+          else if(typeof togglePlay==='function')togglePlay();
+        }catch(e){}
+        return;
+      }
+      /* remote Back */
+      var isBack=(key==='GoBack'||key==='BrowserBack'||code===10009||code===461);
+      var isEsc=(key==='Escape'||code===27);
+      if(isBack||isEsc){
+        if(document.fullscreenElement||document.webkitFullscreenElement)return;
+        var t=ev.target;
+        if(isEsc&&!modal&&t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return; /* search-clear keeps Escape */
+        if(modal){
+          ev.preventDefault();ev.stopPropagation();
+          if(typeof closeModal==='function')closeModal(modal.id);
+          else modal.hidden=true;
+        }
+        return;
+      }
+      if(!dir||ev.altKey||ev.ctrlKey||ev.metaKey)return;
+      document.documentElement.classList.add('mg-tv');
+      if(playerOpen)return; /* player arrows: seek / live channel, untouched */
+      var t2=ev.target,tag=t2&&t2.tagName;
+      if(modal){
+        if(tag==='SELECT'||((tag==='INPUT'||tag==='TEXTAREA')&&(dir==='down'||dir==='up'))){
+          if(move(dir,modal)){ev.preventDefault();ev.stopPropagation();}
+          return;
+        }
+        if(tag==='INPUT'||tag==='TEXTAREA'||(t2&&t2.isContentEditable))return;
+        if(move(dir,modal)){ev.preventDefault();ev.stopPropagation();}
+        return;
+      }
+      if(tag==='SELECT'){
+        if(move(dir,null)){ev.preventDefault();ev.stopPropagation();}
+        return;
+      }
+      if(tag==='INPUT'||tag==='TEXTAREA'){
+        if(dir==='left'||dir==='right')return; /* text cursor */
+        var sug=document.getElementById('mgSuggest');
+        if(t2.id==='searchInput'&&sug&&!sug.hidden)return; /* suggestions own Up/Down */
+        if(move(dir,null)){ev.preventDefault();ev.stopPropagation();}
+        return;
+      }
+      /* plain page: if nothing focused yet, start on the active tab */
+      var cur=document.activeElement;
+      if(!cur||cur===document.body){ if(move(dir,null)){ev.preventDefault();ev.stopPropagation();} }
+    },true);
   }catch(e){}
 })();
