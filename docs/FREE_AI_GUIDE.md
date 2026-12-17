@@ -1502,3 +1502,9 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - Filters-এ Country select-ও থাকবে; `S.filters.country` filtering,
   anyFilterActive, collections reset ও Live TV/18+ hide list-এ থাকতে হবে।
 - Marker `MASTER_PLAN_STAGE17_V379` হারালে bug-scan-এ বাগ।
+
+<!-- MASTER_PLAN_STAGE18_V380 -->
+## অধ্যায় BM — Home year chips (v380)
+- Home-এ 📅 Years chips: আসল feed year count, নতুন সাল আগে (top 12), 18+ বাদ।
+- Tap = আসল year filter বসে; Live TV/18+ অবস্থায় section লুকানো থাকবে।
+- Marker `MASTER_PLAN_STAGE18_V380` হারালে bug-scan-এ বাগ।

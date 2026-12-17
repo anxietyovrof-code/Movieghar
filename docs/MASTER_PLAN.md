@@ -179,7 +179,8 @@ D. DONE v364 maintenance + analytics export; DONE v365 Top Rated +
     DONE v376 Home genre chips (real feed genre counts, tap = genre filter);
     DONE v377 Home industry chips (real feed industry counts, tap = industry filter);
     DONE v378 Home language chips (real feed language counts, English label, tap = language filter);
-    DONE v379 Home country chips + Country filter (real feed country counts, English label, tap/select = country filter).
+    DONE v379 Home country chips + Country filter (real feed country counts, English label, tap/select = country filter);
+    DONE v380 Home year chips (real feed year counts, newest first, tap = year filter).
    Radio/EPG still C.
 E. Code-splitting/minification only with full QA regression pass.
 F. Server-dependent: Google sign-in/public accounts, true sync, push
@@ -193,3 +194,8 @@ G. Google indexing + custom domain (owner money decision).
   S.filters.country, filteredItems, anyFilterActive, collections reset,
   Live TV/18+ section hiding. No login/mail wall, player untouched.
 - Free-AI guide ch. BL + bug-scan marker MASTER_PLAN_STAGE17_V379.
+
+## Stage 18 done (v380, 2026-12-17)
+- Home 📅 Years chips (§2/§3): real feed year counts, newest 12 years,
+  18+ excluded; tap sets the real existing year filter.
+- Free-AI guide ch. BM + bug-scan marker MASTER_PLAN_STAGE18_V380.
