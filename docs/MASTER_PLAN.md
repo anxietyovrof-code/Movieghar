@@ -5,7 +5,8 @@ working features + player freeze, no demo/fake buttons, backup + test before
 every push, truthful remaining list. Markers MASTER_PLAN_STAGE1_V363, MASTER_PLAN_STAGE2_V364,
 MASTER_PLAN_STAGE3_V365,
 MASTER_PLAN_STAGE4_V366,
-MASTER_PLAN_STAGE5_V367.
+MASTER_PLAN_STAGE5_V367,
+MASTER_PLAN_STAGE6_V368.
 
 ## Stage 1 done (v363, 2026-12-17)
 - Search history chips (localStorage, click-to-search, clear button)
@@ -48,6 +49,14 @@ MASTER_PLAN_STAGE5_V367.
   no cue words = old search untouched. Example chips under search box.
 - Free-AI guide ch. AZ + bug-scan marker MASTER_PLAN_STAGE5_V367
 
+## Stage 6 done (v368, 2026-12-17)
+- My rating & review note on detail (§13): 1–5 stars (tap again to
+  clear) + up to 500-char note, saved on this device only
+  (localStorage cg_myReviews), shown again on reopen, Clear button;
+  18+/Live TV excluded. Honest label: not public/server reviews —
+  those still need a server + moderation (remaining F).
+- Free-AI guide ch. BA + bug-scan marker MASTER_PLAN_STAGE6_V368
+
 ## Already existed before this plan (verified in audit)
 1 UI/UX: responsive, AMOLED dark, themes, skeleton, glass, touch effects,
   one-hand mobile. Light mode: theme exists in settings (verify on phone).
@@ -88,8 +97,9 @@ MASTER_PLAN_STAGE5_V367.
   export, bulk, metadata auto-fill, broken/dead-link auto-check + restore,
   backup/restore, activity log, roles. Maintenance mode: not yet.
 13 Community: rating, share, report broken link/complaint box, recently
-  popular. Reviews/comments/like-dislike/public watchlist sharing: not yet
-  (needs server + moderation; never fake).
+  popular, like/dislike + watchlist sharing (v366), my rating/review
+  note local-only (v368). Public reviews/comments: not yet (needs
+  server + moderation; never fake).
 14 SEO: Search Console verified, sitemap, robots, canonical, structured
   data, OG/Twitter, 404, favicon/branding. Google indexing: pending.
   Custom domain: needs money (~1000-1500 BDT/yr) — owner decision.
@@ -106,7 +116,8 @@ A. Phone confirmation: smoothness, search history chips, offline notice.
 B. Metadata gaps (director/cast/rating/trailer/backdrop) — fill verified only.
 C. Radio (verified 24/7 only) + EPG if real data source found.
 D. DONE v364 maintenance + analytics export; DONE v365 Top Rated +
-   report-broken-link + alt/aria; DONE v366 watchlist share + like/dislike.
+   report-broken-link + alt/aria; DONE v366 watchlist share + like/dislike;
+   DONE v367 smart search; DONE v368 my rating/review note (local).
    Radio/EPG still C.
 E. Code-splitting/minification only with full QA regression pass.
 F. Server-dependent: Google sign-in/public accounts, true sync, push

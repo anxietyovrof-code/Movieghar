@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v367'; /* MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v368'; /* MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -3405,6 +3405,60 @@ function openDetail(item) {
     row.append(h('span', { text: t('share') + ':', style: 'color:var(--muted);font-size:.88rem;font-weight:600' }), wa, fb, cp, rep, likeBtn, dislikeBtn);
     shareRow.append(row);
   } else shareRow.hidden = true;
+  /* MASTER_PLAN_STAGE6_V368 (master plan §13 my rating + review note):
+     real personal rating/review stored on THIS device only
+     (localStorage cg_myReviews) — never presented as server/public
+     reviews, which still need a server + moderation. 18+ excluded. */
+  try {
+    let revBox = $('#detailMyReview');
+    if (!revBox) { revBox = h('div', { id: 'detailMyReview', style: 'margin:.8rem 0 .2rem' }); shareRow.after(revBox); }
+    revBox.textContent = '';
+    if (!item.adult && item.kind !== 'livetv' && item.kind !== 'live') {
+      revBox.hidden = false;
+      const rk = stableKey(item);
+      const all = LS.get('myReviews', {}) || {};
+      const cur = all[rk] || {};
+      let stars = Number(cur.stars) || 0;
+      revBox.append(h('div', { text: '⭐ আমার রেটিং ও রিভিউ / My rating & review', style: 'color:var(--muted);font-size:.88rem;font-weight:600;margin-bottom:.35rem' }));
+      const starRow = h('div', { role: 'radiogroup', 'aria-label': 'My rating, 1 to 5 stars', style: 'display:flex;gap:.25rem;align-items:center' });
+      const paintStars = () => starRow.querySelectorAll('[data-star]').forEach(b => {
+        const on = Number(b.dataset.star) <= stars;
+        b.textContent = on ? '★' : '☆';
+        b.style.color = on ? 'var(--gold,#d4af37)' : 'var(--muted,#999)';
+        b.setAttribute('aria-checked', String(Number(b.dataset.star) === stars));
+      });
+      for (let n = 1; n <= 5; n++) {
+        const b = h('button', { type: 'button', role: 'radio', 'aria-label': n + ' star', text: '☆',
+          style: 'background:none;border:none;font-size:1.7rem;line-height:1;cursor:pointer;padding:.15rem .2rem;min-width:44px;min-height:44px' });
+        b.dataset.star = String(n);
+        b.addEventListener('click', () => { stars = (stars === n) ? 0 : n; paintStars(); });
+        starRow.append(b);
+      }
+      paintStars();
+      const note = h('textarea', { id: 'mgMyReviewNote', rows: '2', maxlength: '500',
+        placeholder: 'আপনার মতামত লিখুন… (শুধু এই ডিভাইসে থাকবে) / Your review — saved on this device only',
+        'aria-label': 'My review note',
+        style: 'width:100%;box-sizing:border-box;margin-top:.45rem;background:#000;color:inherit;border:1px solid var(--border,#333);border-radius:10px;padding:.6rem;font:inherit;font-size:.92rem' });
+      note.value = typeof cur.note === 'string' ? cur.note : '';
+      const btnRow = h('div', { style: 'display:flex;gap:.45rem;margin-top:.45rem;flex-wrap:wrap' });
+      const saveB = h('button', { type: 'button', text: '💾 সেভ করুন / Save', style: 'border:1px solid var(--gold-line-strong,#d4af37);color:var(--accent,#d4af37);background:#000;border-radius:999px;padding:.45rem .95rem;font-size:.88rem;font-weight:600;cursor:pointer;min-height:44px' });
+      saveB.addEventListener('click', () => {
+        const txt = note.value.trim().slice(0, 500);
+        if (!stars && !txt) { delete all[rk]; }
+        else all[rk] = { stars: stars, note: txt, name: item.name || '', year: item.year || null, at: Date.now() };
+        LS.set('myReviews', all);
+        toast(stars || txt ? '⭐ আপনার রেটিং সেভ হয়েছে' : 'রেটিং সরানো হয়েছে');
+      });
+      const clearB = h('button', { type: 'button', text: 'মুছুন / Clear', style: 'border:1px solid var(--border,#333);color:var(--muted,#999);background:transparent;border-radius:999px;padding:.45rem .95rem;font-size:.88rem;cursor:pointer;min-height:44px' });
+      clearB.addEventListener('click', () => {
+        stars = 0; note.value = ''; paintStars();
+        delete all[rk]; LS.set('myReviews', all);
+        toast('রেটিং ও রিভিউ মোছা হয়েছে');
+      });
+      btnRow.append(saveB, clearB);
+      revBox.append(starRow, note, btnRow);
+    } else revBox.hidden = true;
+  } catch (e) {}
   $('#detailWatch').onclick = () => toggleWatchlist(item);
   $('#detailFav').onclick = () => toggleFavorite(item);
   const dlBtn = $('#detailDl'); const canDl = isDownloadableItem(item); /* DOWNLOAD_QUALITY_V321: gold Download only where a real file exists */

@@ -1,10 +1,10 @@
 {
- "checkedAt": "2026-12-17T19:03:42.254071+06:00",
+ "checkedAt": "2026-12-17T19:07:36.571036+06:00",
  "liveChannels": 101,
  "recentFixes": [
+  "Master plan stage 6: my rating & review note on detail (v368)",
   "Master plan stage 5: natural-language smart search (v367)",
-  "Master plan stage 4: watchlist share link, like/dislike (v366)",
-  "Master plan stage 3: Top Rated row, report broken link, poster alt (v365)"
+  "Master plan stage 4: watchlist share link, like/dislike (v366)"
  ],
  "titles": {
   "total": 4619,
@@ -12,5 +12,5 @@
   "series": 470,
   "natoks": 2073
  },
- "version": "v367"
+ "version": "v368"
 }

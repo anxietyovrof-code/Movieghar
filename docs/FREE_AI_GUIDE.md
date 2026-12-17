@@ -1415,3 +1415,12 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
   আগের title/actor fuzzy search চলে। Cue না থাকলে পুরনো search-ই।
 - Search box-এর নিচে ✨ smart example chips (`mgSmartBar`) থাকবে।
 - Marker `MASTER_PLAN_STAGE5_V367` হারালে bug-scan-এ বাগ।
+
+## অধ্যায় BA — Master Plan Stage 6 (v368, 2026-12-17)
+<!-- MASTER_PLAN_STAGE6_V368 -->
+- Detail-এ ⭐ আমার রেটিং ও রিভিউ: ১–৫ তারা (আবার ট্যাপে মুছে যায়) +
+  ৫০০ অক্ষরের নোট, `localStorage cg_myReviews`-এ শুধু এই ডিভাইসে;
+  আবার খুললে দেখা যাবে, Clear বাটনে মুছবে। 18+/Live TV-তে নয়।
+- এটা public/server review নয় — সার্ভার+moderation ছাড়া ভান করা
+  যাবে না; label-এ সৎভাবে "শুধু এই ডিভাইসে" লেখা থাকবে।
+- Marker `MASTER_PLAN_STAGE6_V368` হারালে bug-scan-এ বাগ।
