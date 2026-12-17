@@ -1649,3 +1649,10 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - Collections-এ Hindi Dubbed, Bengali Dubbed আর Urdu Dubbed + Pakistani Drama (উর্দু ডাব + পাকিস্তানি ড্রামা) tile ফেরত; tap করলে আসল lang filter, সব kind, Urdu-তে Pakistani drama-সহ (v280)।
 - উপরে Home top/Languages chips-এ ডাব আসবে না (DUB_SEARCH_CHIPS_V394 অপরিবর্তিত); সার্চ focus-এ mgDubBar চিপ থাকবে।
 - Marker `RESTORE_DUB_COLLECTIONS_V402` হারালে bug-scan-এ বাগ।
+
+<!-- BUGFIX_SCAN_V403 -->
+## অধ্যায় CI — Bug-fix scan (v403)
+- মালিকের নির্দেশ (2026-12-17): বাগ ফিক্স স্ক্যান। QA regression PASS (0 fail), feed ৪,৬৩৩, duplicate ID ০, দুই হোস্ট 200।
+- পাওয়া বাগ: `FRESH_CODE_MARKERS` ভুল ফাইলে marker খুঁজতো (`DESKTOP_CLEAR_SEARCH_V395` index-এ, `INSTALL_ABOVE_CLEAN_V396` app/css-এ ছিল না) — hourly bug-scan প্রতি ঘণ্টায় ভুয়া বাগ দেখাতো। Marker আসল ফাইলে বসানো + `SEARCH_SUGGEST_V397`/`TV_INTERFACE_V398`/`TOP_ACTORS_DEDUP_V399` bug-scan-এ যোগ।
+- v396-এ সরানো `guideStatusBox`-এর মৃত কোড app.js থেকে বাদ। Version সব জায়গায় সমান (app/sw/manifest/status v403) — একটা বদলালে সব বদলাতে হবে।
+- Marker `BUGFIX_SCAN_V403` হারালে bug-scan-এ বাগ।
