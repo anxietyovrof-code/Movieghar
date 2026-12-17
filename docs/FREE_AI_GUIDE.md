@@ -1675,3 +1675,8 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - Owner lane-ই শুধু: Muse/free AI এই বক্সে কিছু preload করবে না, নিজেরা legal-only থাকবে, ownerAdded কখনো মুছবে/লুকাবে না।
 - যোগের সঙ্গে সঙ্গে Home-এ দেখাবে: save/import/delete-এর পর `renderAll()` (আগে শুধু refreshLibrary ছিল বলে reload ছাড়া Recently Added-এ দেখাতো না — মালিকের অভিযোগে ঠিক করা), ownerAdded dedupe/hidden-list-এ কখনো আটকাবে না, addedDate না থাকলেও Recently Added-এ আসবে।
 - Marker `OWNER_ANY_SITE_LINK_V405` হারালে bug-scan-এ বাগ।
+
+<!-- OWNER_PAGE_LINK_V406 -->
+## CL. Owner page links (v406)
+- Admin owner-add accepts website PAGE links gracefully: saved/shown, source-open + link-test, auto name; embed-blocked pages open source. Owner lane only; Muse/free AI never preload piracy/unofficial links, never delete/hide ownerAdded.
+- Marker `OWNER_PAGE_LINK_V406` হারালে bug-scan-এ বাগ।
