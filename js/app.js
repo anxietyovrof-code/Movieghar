@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v396'; /* INSTALL_ABOVE_CLEAN_V396 DESKTOP_CLEAR_SEARCH_V395 DUB_SEARCH_CHIPS_V394 STICKY_TABS_V393 MASTER_PLAN_STAGE30_V392 MASTER_PLAN_STAGE29_V391 MASTER_PLAN_STAGE28_V390 MASTER_PLAN_STAGE27_V389 MASTER_PLAN_STAGE26_V388 MASTER_PLAN_STAGE25_V387 MASTER_PLAN_STAGE24_V386 MASTER_PLAN_STAGE23_V385 MASTER_PLAN_STAGE22_V384 MASTER_PLAN_STAGE21_V383 MASTER_PLAN_STAGE20_V382 MASTER_PLAN_STAGE19_V381 MASTER_PLAN_STAGE18_V380 MASTER_PLAN_STAGE17_V379 MASTER_PLAN_STAGE16_V378 MASTER_PLAN_STAGE15_V377 MASTER_PLAN_STAGE14_V376 MASTER_PLAN_STAGE13_V375 MASTER_PLAN_STAGE12_V374 MASTER_PLAN_STAGE11_V373 MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v397'; /* SEARCH_SUGGEST_V397 DESKTOP_CLEAR_SEARCH_V395 DUB_SEARCH_CHIPS_V394 STICKY_TABS_V393 MASTER_PLAN_STAGE30_V392 MASTER_PLAN_STAGE29_V391 MASTER_PLAN_STAGE28_V390 MASTER_PLAN_STAGE27_V389 MASTER_PLAN_STAGE26_V388 MASTER_PLAN_STAGE25_V387 MASTER_PLAN_STAGE24_V386 MASTER_PLAN_STAGE23_V385 MASTER_PLAN_STAGE22_V384 MASTER_PLAN_STAGE21_V383 MASTER_PLAN_STAGE20_V382 MASTER_PLAN_STAGE19_V381 MASTER_PLAN_STAGE18_V380 MASTER_PLAN_STAGE17_V379 MASTER_PLAN_STAGE16_V378 MASTER_PLAN_STAGE15_V377 MASTER_PLAN_STAGE14_V376 MASTER_PLAN_STAGE13_V375 MASTER_PLAN_STAGE12_V374 MASTER_PLAN_STAGE11_V373 MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -10132,3 +10132,85 @@ if ('serviceWorker' in navigator) {
   if('requestIdleCallback' in window)requestIdleCallback(function(){setTimeout(run,1200)},{timeout:4000});
   else setTimeout(run,2500);
 }catch(e){}})();
+
+/* SEARCH_SUGGEST_V397 (owner 2026-12-17): typing in search shows similar
+   titles right under the search box; tapping one opens it directly.
+   Matches name + cast with the same fuzzy/transliterated tokens as voice
+   search, so Bengali typing finds English titles and small spelling
+   mistakes still match. Adult titles never appear (visibleLibrary). */
+(function(){
+  try{
+    var input=document.getElementById('searchInput');
+    if(!input||document.getElementById('mgSuggest'))return;
+    var box=document.createElement('div');box.id='mgSuggest';box.className='mg-suggest';
+    box.setAttribute('role','listbox');box.setAttribute('aria-label','Search suggestions');box.hidden=true;
+    var wrap=input.closest('.search-wrap');
+    if(wrap&&wrap.parentNode)wrap.parentNode.insertBefore(box,wrap.nextSibling);
+    input.setAttribute('aria-expanded','false');input.setAttribute('aria-controls','mgSuggest');
+    var items=[],active=-1,timer=null;
+    function hide(){box.hidden=true;box.textContent='';items=[];active=-1;input.setAttribute('aria-expanded','false');}
+    function score(it,q,qt){
+      var name=(it.name||'').toLowerCase(),cast=((it.cast||[]).join(' ')).toLowerCase(),best=0;
+      if(name.indexOf(q)===0)best=100;
+      else if(name.indexOf(q)>-1)best=80;
+      else if(cast.indexOf(q)>-1)best=60;
+      if(best<80&&qt.length&&typeof voiceTokens==='function'&&typeof tokenSim==='function'){
+        var hay=voiceTokens((it.name||'')+' '+((it.cast||[]).join(' ')));
+        var sim=0;qt.forEach(function(t){var m=0;hay.forEach(function(h){var v=tokenSim(t,h);if(v>m)m=v;});sim+=m;});
+        sim=sim/qt.length;
+        if(sim>=0.72)best=Math.max(best,Math.round(sim*70));
+      }
+      if(best&&it.rating)best+=Math.min(5,Number(it.rating)/2);
+      return best;
+    }
+    function render(){
+      var q=input.value.trim().toLowerCase();
+      if(q.length<2||typeof visibleLibrary!=='function'){hide();return;}
+      var qt=(typeof voiceTokens==='function')?voiceTokens(input.value.trim()):[];
+      var scored=[];
+      visibleLibrary().forEach(function(it){
+        if(!it||!it.name)return;
+        var s=score(it,q,qt);if(s>=50)scored.push([s,it]);
+      });
+      scored.sort(function(a,b){return b[0]-a[0]||String(b[1].year||'').localeCompare(String(a[1].year||''));});
+      items=scored.slice(0,8).map(function(x){return x[1];});
+      box.textContent='';active=-1;
+      if(!items.length){hide();return;}
+      items.forEach(function(it,idx){
+        var b=document.createElement('button');b.type='button';b.className='mg-suggest-row';
+        b.setAttribute('role','option');b.setAttribute('aria-selected','false');
+        var img=document.createElement('img');img.className='mg-suggest-thumb';img.alt='';img.loading='lazy';
+        var poster=(typeof posterFor==='function')?posterFor(it):(it.poster||'');
+        if(poster)img.src=poster;else img.style.visibility='hidden';
+        img.onerror=function(){img.style.visibility='hidden';};
+        var tx=document.createElement('span');tx.className='mg-suggest-text';
+        var nm=document.createElement('span');nm.className='mg-suggest-name';nm.textContent=it.name;
+        var meta=document.createElement('span');meta.className='mg-suggest-meta';
+        meta.textContent=[it.year||'',it.kind==='natok'?'Natok':it.kind==='series'?'Series':'Movie',it.genre||'',it.rating?'★'+it.rating:''].filter(Boolean).join(' · ');
+        tx.append(nm,meta);b.append(img,tx);
+        b.addEventListener('mousedown',function(ev){ev.preventDefault();});
+        b.onclick=function(){hide();input.blur();if(typeof openDetail==='function')openDetail(it);};
+        box.appendChild(b);
+      });
+      box.hidden=false;input.setAttribute('aria-expanded','true');
+    }
+    input.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(render,120);});
+    input.addEventListener('focus',function(){if(input.value.trim().length>=2)render();});
+    input.addEventListener('blur',function(){setTimeout(hide,180);});
+    input.addEventListener('keydown',function(ev){
+      if(box.hidden||!items.length)return;
+      if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){
+        ev.preventDefault();
+        active=ev.key==='ArrowDown'?Math.min(items.length-1,active+1):Math.max(0,active-1);
+        Array.prototype.forEach.call(box.children,function(el,i){
+          el.classList.toggle('active',i===active);el.setAttribute('aria-selected',i===active?'true':'false');
+        });
+      }else if(ev.key==='Enter'&&active>=0){
+        ev.preventDefault();var it=items[active];hide();input.blur();
+        if(typeof openDetail==='function')openDetail(it);
+      }else if(ev.key==='Escape'){hide();}
+    });
+    var clear=document.getElementById('searchClear');
+    if(clear)clear.addEventListener('click',hide);
+  }catch(e){}
+})();

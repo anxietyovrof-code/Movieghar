@@ -902,3 +902,13 @@ html{scroll-padding-top:9.5rem}
   .tab:hover,.pill-btn:hover{transform:translateY(-1px)}
 }
 @media (min-width:1600px){.row-sec,.grid-sec,.filters,.providers-sec,.discover-sec,.footer{max-width:1600px}}
+
+/* SEARCH_SUGGEST_V397 */
+.mg-suggest{display:flex;flex-direction:column;gap:.25rem;margin:.35rem .2rem;padding:.35rem;border:1px solid rgba(212,175,55,.45);border-radius:14px;background:rgba(20,16,8,.96);box-shadow:0 12px 32px rgba(0,0,0,.55);max-height:60vh;overflow-y:auto}
+.mg-suggest[hidden]{display:none}
+.mg-suggest-row{display:flex;align-items:center;gap:.7rem;width:100%;text-align:left;border:0;border-radius:10px;background:transparent;color:inherit;padding:.35rem .45rem;font:inherit;cursor:pointer;min-height:52px}
+.mg-suggest-row:hover,.mg-suggest-row.active{background:rgba(212,175,55,.16)}
+.mg-suggest-thumb{width:34px;height:48px;object-fit:cover;border-radius:6px;flex:0 0 auto;background:rgba(255,255,255,.06)}
+.mg-suggest-text{display:flex;flex-direction:column;min-width:0}
+.mg-suggest-name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mg-suggest-meta{font-size:.8rem;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

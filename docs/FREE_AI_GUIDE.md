@@ -1609,3 +1609,7 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - মালিকের নির্দেশ: guide (?) প্যানেলে Install app বাটনের উপরে থাকা সাইটের অবস্থা heading/status box আর দেখাবে না; Install app-ই প্রথম আইটেম থাকবে।
 - Home status strip আলাদা, সেটা থাকবে। `renderSiteStatus` guideStatusBox না থাকলে guard দিয়ে skip করে।
 - Marker `INSTALL_ABOVE_CLEAN_V396` হারালে bug-scan-এ বাগ।
+
+
+## অধ্যায় CC — Search suggestions (v397, marker SEARCH_SUGGEST_V397)
+সার্চে লিখলেই সার্চ বক্সের নিচে মিল থাকা টাইটেল (নাম+cast, fuzzy/transliterated) পোস্টারসহ দেখাবে; ট্যাপ করলেই openDetail খুলবে। Adult টাইটেল কখনো নয় (visibleLibrary)। এই আচরণ ভাঙা যাবে না।
