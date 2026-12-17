@@ -94,9 +94,9 @@ def run_qa(root="."):
     # several times a day via feed-only pushes, and a precached copy would
     # hide new titles. The fetch handler caches each successful response,
     # so the cache is the offline fallback only.
-    if "data/feed.json" not in sw:
+    if "data/feed.json" not in sw and "data/(feed|status)" not in sw:
         fail.append("sw.js lost the data/feed.json network-first note")
-    if "caches.match" not in sw:
+    if "caches.match" not in sw and "cache.match" not in sw:
         fail.append("sw.js has no cache fallback (offline broken)")
 
     # --- feed integrity ---

@@ -2,15 +2,15 @@
  "checkedAt": "2026-12-17T17:37:34.705888+06:00",
  "liveChannels": 101,
  "recentFixes": [
-  "মৃত লিংক অটো-লুকানো, জীবিত হলে অটো-ফেরত (v360)",
+  "A-Z audit v361: skip-link, smooth scroll, QA fix, status refresh",
   "Channel i-এর লাইভ আইডি বদলানো হয়েছে (v355)",
   "Star News লাইভ চ্যানেল যোগ/ঠিক করা হয়েছে (v352)"
  ],
  "titles": {
-  "total": 4607,
-  "movies": 2067,
+  "total": 4618,
+  "movies": 2076,
   "series": 470,
-  "natoks": 2070
+  "natoks": 2072
  },
- "version": "v360"
+ "version": "v361"
 }
