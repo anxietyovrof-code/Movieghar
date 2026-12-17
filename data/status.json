@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-17T18:24:44.052762+06:00",
+ "checkedAt": "2026-12-17T18:39:40.690175+06:00",
  "liveChannels": 101,
  "recentFixes": [
   "Master plan stage 1: search history, offline notice, Terms (v363)",
@@ -12,5 +12,5 @@
   "series": 470,
   "natoks": 2073
  },
- "version": "v363"
+ "version": "v366"
 }
