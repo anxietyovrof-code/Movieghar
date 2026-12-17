@@ -1,25 +1,25 @@
 {
  "addedLast7Days": {
-  "movie": 547,
-  "natok": 718,
+  "movie": 552,
+  "natok": 722,
   "series": 205
  },
- "addedLast7DaysTotal": 1470,
+ "addedLast7DaysTotal": 1479,
  "bugScan": {
-  "checkedAt": "2026-12-17T14:22:57.908084+00:00",
-  "entries": 4626,
+  "checkedAt": "2026-12-17T15:24:55.290618+00:00",
+  "entries": 4635,
   "counts": {
    "missing poster": 0,
    "missing year": 77,
    "missing genre": 86,
-   "missing cast": 627,
+   "missing cast": 604,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
    "series no episodes": 0,
    "statusAgeHours": 0.0,
    "swPrefix": "movieghar",
-   "swVersion": "v387",
+   "swVersion": "v400",
    "brandMovieghar": 30,
    "brandLegacy": 0,
    "singleEpisodeSeries": 34,
@@ -38,7 +38,7 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 469,
-    "episodes": 23199,
+    "episodes": 23204,
     "singleEpisodeSeries": 29,
     "gappedSeries": 73,
     "reminderQueue": [
@@ -465,7 +465,7 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 23199,
+   "totalEpisodes": 23204,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -476,32 +476,46 @@
    ],
    "freshness": {
     "rule": "কোড/ডেটা পুরনো হলেই দ্রুত আপডেট; সবকিছু সবসময় নতুন রাখতে হবে (guide rules 11-13)",
-    "bugs": [],
-    "proposals": [],
+    "bugs": [
+     "stale code: current marker 'DESKTOP_CLEAR_SEARCH_V395' missing in index.html",
+     "stale code: current marker 'INSTALL_ABOVE_CLEAN_V396' missing in js/app.js",
+     "stale code: current marker 'INSTALL_ABOVE_CLEAN_V396' missing in css/app.css"
+    ],
+    "proposals": [
+     "restore/update 'DESKTOP_CLEAR_SEARCH_V395' in index.html fast (code edit needs Muse/Ovro review)",
+     "restore/update 'INSTALL_ABOVE_CLEAN_V396' in js/app.js fast (code edit needs Muse/Ovro review)",
+     "restore/update 'INSTALL_ABOVE_CLEAN_V396' in css/app.css fast (code edit needs Muse/Ovro review)"
+    ],
     "autoFixable": [],
     "swPrefix": "movieghar",
-    "swVersion": "v387",
+    "swVersion": "v400",
     "statusAgeHours": 0.0,
-    "statusTitles": 4626,
-    "appVersion": "v387",
-    "manifestVersion": "v387",
+    "statusTitles": 4635,
+    "appVersion": "v400",
+    "manifestVersion": "v400",
     "sitemapLastmod": "2026-12-17",
-    "backupAgeHours": 8.0,
+    "backupAgeHours": 0.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-17",
     "daysSinceNewest": 0,
-    "fresh": true
+    "fresh": false
    },
    "oembedSampleDead": []
   },
   "bugs": [
-   "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club"
+   "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
+   "stale code: current marker 'DESKTOP_CLEAR_SEARCH_V395' missing in index.html",
+   "stale code: current marker 'INSTALL_ABOVE_CLEAN_V396' missing in js/app.js",
+   "stale code: current marker 'INSTALL_ABOVE_CLEAN_V396' missing in css/app.css"
   ],
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "34 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 29 single-episode + 73 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "episode-watch reminder: 29 single-episode + 73 gapped series on the hourly watch queue (see counts.episodeWatch)",
+   "restore/update 'DESKTOP_CLEAR_SEARCH_V395' in index.html fast (code edit needs Muse/Ovro review)",
+   "restore/update 'INSTALL_ABOVE_CLEAN_V396' in js/app.js fast (code edit needs Muse/Ovro review)",
+   "restore/update 'INSTALL_ABOVE_CLEAN_V396' in css/app.css fast (code edit needs Muse/Ovro review)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
@@ -513,18 +527,21 @@
    ],
    "fixedCount": 2,
    "remainingBugs": [
-    "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club"
+    "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
+    "stale code: current marker 'DESKTOP_CLEAR_SEARCH_V395' missing in index.html",
+    "stale code: current marker 'INSTALL_ABOVE_CLEAN_V396' missing in js/app.js",
+    "stale code: current marker 'INSTALL_ABOVE_CLEAN_V396' missing in css/app.css"
    ],
    "converged": false
   }
  },
  "byKind": {
-  "movie": 2081,
-  "natok": 2076,
+  "movie": 2086,
+  "natok": 2080,
   "series": 469
  },
  "complaints": {
-  "checkedAt": "2026-12-17T14:22:49.475917+00:00",
+  "checkedAt": "2026-12-17T15:24:43.615779+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -633,22 +650,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 8.0,
-   "entries": 4589,
+   "ageHours": 0.0,
+   "entries": 4635,
    "present": true
   },
   "checkedDate": "2026-12-17",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4626,
+  "feedEntries": 4635,
   "hosts": [
    {
-    "feedEntries": 4625,
+    "feedEntries": 4630,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4625,
+    "feedEntries": 4630,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -671,7 +688,7 @@
   "site": "Movieghar",
   "status": "ok",
   "swPrefix": "movieghar",
-  "swVersion": 387,
+  "swVersion": 400,
   "verdict": "ok"
  },
  "lastRestore": {
@@ -737,9 +754,9 @@
   }
  ],
  "mergeProposalsDate": "2026-12-17",
- "moviesTotal": 2081,
- "moviesWithCast": 1454,
- "moviesWithGenre": 1996,
+ "moviesTotal": 2086,
+ "moviesWithCast": 1482,
+ "moviesWithGenre": 2001,
  "newestTitles": [
   {
    "addedDate": "2026-12-17",
@@ -770,6 +787,11 @@
    "addedDate": "2026-12-17",
    "kind": "natok",
    "name": "ঠিকানা"
+  },
+  {
+   "addedDate": "2026-12-17",
+   "kind": "natok",
+   "name": "কেস স্যুটকেস"
   },
   {
    "addedDate": "2026-12-17",
@@ -835,11 +857,6 @@
    "addedDate": "2026-12-17",
    "kind": "movie",
    "name": "Ustad Hotel"
-  },
-  {
-   "addedDate": "2026-12-17",
-   "kind": "natok",
-   "name": "Uneducated Boy"
   }
  ],
  "selfDiagnosis": {
@@ -852,6 +869,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4626,
+ "totalTitles": 4635,
  "windowDays": 7
 }

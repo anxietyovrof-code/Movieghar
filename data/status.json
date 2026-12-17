@@ -1,16 +1,16 @@
 {
- "checkedAt": "2026-12-17T21:12:00+06:00",
+ "checkedAt": "2026-12-17T21:24:53.812771+06:00",
  "liveChannels": 101,
  "recentFixes": [
-  "Charge + Singularity removed at owner order (did not play), videoUrl tombstones (v401)",
   "Smart search example chips row removed at owner's order (v400)",
-  "Top Actors duplicate fixed: Shakib Khan Bengali+English merged into one chip (v399)"
+  "Top Actors duplicate fixed: Shakib Khan Bengali+English merged into one chip (v399)",
+  "TV interface tested+fixed: modal arrow trap, remote Back/media keys, clear TV focus, sofa-size TV type (v398)"
  ],
  "titles": {
-  "movies": 2084,
-  "natoks": 2077,
+  "total": 4635,
+  "movies": 2086,
   "series": 469,
-  "total": 4630
+  "natoks": 2080
  },
- "version": "v401"
+ "version": "v400"
 }
