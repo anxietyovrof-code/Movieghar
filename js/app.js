@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v368'; /* MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v369'; /* MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -9530,5 +9530,37 @@ if ('serviceWorker' in navigator) {
     });
     var wrap=input.closest('.search-wrap');
     if(wrap&&wrap.parentNode)wrap.parentNode.insertBefore(bar,wrap.nextSibling);
+  }catch(e){}
+})();
+
+
+/* MASTER_PLAN_STAGE7_V369 (master plan §11 cookie/storage consent +
+   §10 app-update notice): honest notice — no tracking cookies, only
+   this-device storage for watchlist/history/settings; OK dismisses
+   for good on this device. Update notice shows once after a service
+   worker update reload (flag set before reload). Player untouched,
+   no login/mail wall for visitors. */
+(function(){
+  try{
+    if(sessionStorage.getItem('mg_updated_notice')==='1'){
+      sessionStorage.removeItem('mg_updated_notice');
+      var u=document.createElement('div');u.className='mg-offline-notice';u.setAttribute('role','status');
+      u.textContent='✅ সাইট আপডেট হয়েছে / Site updated to the latest version';
+      document.body.appendChild(u);setTimeout(function(){u.remove()},4000);
+    }
+    if('serviceWorker' in navigator){
+      var had=!!navigator.serviceWorker.controller;
+      navigator.serviceWorker.addEventListener('controllerchange',function(){
+        if(had){try{sessionStorage.setItem('mg_updated_notice','1')}catch(e){}}
+      });
+    }
+    if(localStorage.getItem('mg_storage_notice_v369')==='1')return;
+    var bar=document.createElement('div');bar.id='mgStorageNotice';bar.setAttribute('role','region');
+    bar.setAttribute('aria-label','Storage notice');
+    var txt=document.createElement('span');
+    txt.textContent='🍪 আমরা tracking cookie ব্যবহার করি না। Watchlist, history আর settings শুধু এই ডিভাইসেই সেভ থাকে — লগইন/মেইল ছাড়াই সব দেখা যাবে। / No tracking cookies; your lists stay on this device. No login needed.';
+    var ok=document.createElement('button');ok.type='button';ok.className='sh-chip';ok.textContent='ঠিক আছে / OK';
+    ok.onclick=function(){try{localStorage.setItem('mg_storage_notice_v369','1')}catch(e){}bar.remove();};
+    bar.append(txt,ok);document.body.appendChild(bar);
   }catch(e){}
 })();

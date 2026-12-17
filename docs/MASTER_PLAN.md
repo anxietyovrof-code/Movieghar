@@ -6,7 +6,8 @@ every push, truthful remaining list. Markers MASTER_PLAN_STAGE1_V363, MASTER_PLA
 MASTER_PLAN_STAGE3_V365,
 MASTER_PLAN_STAGE4_V366,
 MASTER_PLAN_STAGE5_V367,
-MASTER_PLAN_STAGE6_V368.
+MASTER_PLAN_STAGE6_V368,
+MASTER_PLAN_STAGE7_V369.
 
 ## Stage 1 done (v363, 2026-12-17)
 - Search history chips (localStorage, click-to-search, clear button)
@@ -56,6 +57,14 @@ MASTER_PLAN_STAGE6_V368.
   18+/Live TV excluded. Honest label: not public/server reviews —
   those still need a server + moderation (remaining F).
 - Free-AI guide ch. BA + bug-scan marker MASTER_PLAN_STAGE6_V368
+
+## Stage 7 done (v369, 2026-12-17)
+- Storage/cookie notice (§11): honest banner — no tracking cookies,
+  watchlist/history/settings stay on this device, no login/mail wall
+  for visitors; OK dismisses permanently on that device.
+- App-update notice (§10): after a service-worker update reload, a
+  one-time "site updated" notice shows.
+- Free-AI guide ch. BB + bug-scan marker MASTER_PLAN_STAGE7_V369
 
 ## Already existed before this plan (verified in audit)
 1 UI/UX: responsive, AMOLED dark, themes, skeleton, glass, touch effects,
@@ -117,7 +126,8 @@ B. Metadata gaps (director/cast/rating/trailer/backdrop) — fill verified only.
 C. Radio (verified 24/7 only) + EPG if real data source found.
 D. DONE v364 maintenance + analytics export; DONE v365 Top Rated +
    report-broken-link + alt/aria; DONE v366 watchlist share + like/dislike;
-   DONE v367 smart search; DONE v368 my rating/review note (local).
+   DONE v367 smart search; DONE v368 my rating/review note (local);
+   DONE v369 storage notice + update notice.
    Radio/EPG still C.
 E. Code-splitting/minification only with full QA regression pass.
 F. Server-dependent: Google sign-in/public accounts, true sync, push

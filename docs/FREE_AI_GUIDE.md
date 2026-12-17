@@ -1424,3 +1424,13 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - এটা public/server review নয় — সার্ভার+moderation ছাড়া ভান করা
   যাবে না; label-এ সৎভাবে "শুধু এই ডিভাইসে" লেখা থাকবে।
 - Marker `MASTER_PLAN_STAGE6_V368` হারালে bug-scan-এ বাগ।
+
+
+## অধ্যায় BB — Master Plan Stage 7 (v369, 2026-12-17)
+<!-- MASTER_PLAN_STAGE7_V369 -->
+- Storage/cookie notice: tracking cookie নেই, watchlist/history/
+  settings শুধু এই ডিভাইসে, visitor-দের login/mail wall কখনো নয়
+  (owner 2026-12-17: মেইল দিয়ে ঢুকতে হলে boring হবে)। OK চাপলে
+  `mg_storage_notice_v369` সেভ হয়ে আর দেখাবে না।
+- Service-worker update-এর পর একবার "সাইট আপডেট হয়েছে" notice।
+- Marker `MASTER_PLAN_STAGE7_V369` হারালে bug-scan-এ বাগ।
