@@ -1,16 +1,16 @@
 {
- "checkedAt": "2026-12-17T20:26:00+06:00",
+ "checkedAt": "2026-12-17T20:31:01+06:00",
  "liveChannels": 101,
  "recentFixes": [
+  "A-Z check: Cloudflare microphone permission fixed for voice search; status count refreshed (v392)",
   "Master plan stage 30: Home Comedy row, real genre filter (v392)",
-  "Master plan stage 29: Home Horror row, real genre filter (v391)",
-  "Master plan stage 28: Home Animation row, real genre filter (v390)"
+  "Master plan stage 29: Home Horror row, real genre filter (v391)"
  ],
  "titles": {
-  "total": 4625,
+  "total": 4626,
   "movies": 2081,
   "series": 469,
-  "natoks": 2075
+  "natoks": 2076
  },
  "version": "v392"
 }
