@@ -64,7 +64,7 @@
   </button>
   <div class="search-wrap">
     <svg class="search-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
-    <input id="searchInput" type="search" autocomplete="off" spellcheck="false" data-i18n-ph="searchPh" placeholder="Search movies, actors…">
+    <input id="searchInput" type="search" aria-label="Search movies, series and natoks" autocomplete="off" spellcheck="false" data-i18n-ph="searchPh" placeholder="Search movies, actors…">
     <button id="voiceSearchBtn" class="icon-btn" type="button" aria-label="Voice search" aria-pressed="false" title="Voice search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><line x1="12" y1="17.5" x2="12" y2="21"/><line x1="8.5" y1="21" x2="15.5" y2="21"/></svg></button>
     <button id="searchClear" class="icon-btn" type="button" aria-label="Clear search">✕</button>
   </div>
@@ -88,9 +88,9 @@
   <button class="tab adult-tab" data-tab="adult" type="button">18+</button>
 </nav>
 
-<main id="mainContent" id="main">
+<main id="mainContent">
   <section id="hero" class="hero" aria-label="Featured">
-    <div class="hero-media"><img id="heroImg" alt="" referrerpolicy="no-referrer" decoding="async"></div>
+    <div class="hero-media"><img id="heroImg" alt="" referrerpolicy="no-referrer" decoding="async" fetchpriority="high"></div>
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="hero-body">
       <p class="hero-kicker" id="heroKicker"></p>
@@ -139,6 +139,7 @@
 
   <section id="recentSec" class="row-sec"><div class="row-head"><h2 class="row-title">🆕 Recently Added</h2><button class="show-all" id="randomBtn" type="button">🎲 Random</button></div><div class="row" id="recentRow"></div></section>
   <section id="downloadSec" class="row-sec"><div class="row-head"><h2 class="row-title">⬇ Downloadable Movies</h2></div><div class="row" id="downloadRow"></div></section>
+  <section id="topRatedSec" class="row-sec" hidden><div class="row-head"><h2 class="row-title">⭐ Top Rated</h2></div><div class="row" id="topRatedRow"></div></section>
    <section id="gemsSec" class="row-sec"><div class="row-head"><h2 class="row-title">💎 Hidden Gems</h2></div><div class="row" id="gemsRow"></div></section>
   <section id="forYouSec" class="row-sec" hidden><div class="row-head"><h2 class="row-title">✨ For You</h2></div><div class="row" id="forYouRow"></div></section>
   <section id="viewedSec" class="row-sec" hidden><div class="row-head"><h2 class="row-title">👁 Recently Viewed</h2></div><div class="row" id="viewedRow"></div></section>
@@ -164,6 +165,7 @@
       <button class="show-all" id="gridShowAll" type="button" data-i18n="showAll">View all</button>
     </div>
     <p class="hint" id="liveTvNote" hidden data-i18n="liveTvNote">Official YouTube live streams of the channels.</p>
+    <p id="resultsLive" class="sr-only" aria-live="polite"></p>
     <div class="grid" id="grid"></div>
     <p class="empty" id="gridEmpty" hidden data-i18n="emptyLibrary">No titles yet — add a repository to bring movies here.</p>
     <div class="load-more-wrap"><button id="loadMore" class="btn ghost" type="button" data-i18n="loadMore">Load more</button></div>

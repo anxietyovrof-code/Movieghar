@@ -1386,3 +1386,16 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
   লোড হওয়া আসল stats-ই download হবে।
 - Radio/EPG: verified official stream/programme data ছাড়া ভুয়া
   বসানো যাবে না।
+
+## AX. Master Plan Stage 3 (মালিক 2026-12-17)
+
+<!-- MASTER_PLAN_STAGE3_V365 -->
+- Marker `MASTER_PLAN_STAGE3_V365` হারালে bug-scan-এ বাগ।
+- Top Rated Home সারি: শুধু যাচাই করা `rating` ফিল্ড, 7.5+, সেরা আগে;
+  rating অনুমান করে বসানো যাবে না; 18+ কখনো এই সারিতে নয়;
+  Recently/Downloadable-এর সাথে ডুপ্লিকেট নয়; শুধু Home ট্যাবে,
+  Live TV/18+/search-filter অবস্থায় লুকানো থাকবে।
+- Detail-এ "Report broken link" বাটন আসল complaint box খুলবে
+  (category notPlaying, টাইটেল+সাল prefilled) — ভুয়া বাটন নয়।
+- Poster/channel/detail ছবির alt-এ টাইটেল+সাল থাকবে; search result
+  count aria-live-এ জানাবে। Player freeze অপরিবর্তিত।

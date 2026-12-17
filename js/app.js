@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v364'; /* MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v365'; /* MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -1338,14 +1338,14 @@ function syncSectionVisibility() {
   show('#continueSec', !filtering && S.tab === 'home');
   show('#collectionsSec', !filtering && S.tab === 'home');
   show('#statusStripSec', !filtering && S.tab === 'home');
-  for (const id of ['#recentSec', '#downloadSec', '#gemsSec', '#forYouSec', '#viewedSec']) show(id, !filtering && S.tab === 'home');
+  for (const id of ['#recentSec', '#downloadSec', '#topRatedSec', '#gemsSec', '#forYouSec', '#viewedSec']) show(id, !filtering && S.tab === 'home'); /* MASTER_PLAN_STAGE3_V365 */
   /* LIVE_TV_ONLY_V324 (owner 2026-12-14): Live TV tab = ONLY Live TV
      channels. No hero, filters, Trending/Continue/Collections/discovery
      rows, Providers/Mega Repo or any movie option there (18+ same). */
   const liveOnly = (S.tab === 'livetv' || S.tab === 'adult');
   show('#providersSec', !liveOnly);
   show('#filters', !liveOnly);
-  if (liveOnly) { for (const id of ['#hero','#trendingSec','#continueSec','#collectionsSec','#statusStripSec','#recentSec','#downloadSec','#gemsSec','#forYouSec','#viewedSec']) show(id, false); clearInterval(S.heroTimer); return; }
+  if (liveOnly) { for (const id of ['#hero','#trendingSec','#continueSec','#collectionsSec','#statusStripSec','#recentSec','#downloadSec','#topRatedSec','#gemsSec','#forYouSec','#viewedSec']) show(id, false); clearInterval(S.heroTimer); return; }
   if (filtering) { const hero = $('#hero'); if (hero) hero.style.display = 'none'; clearInterval(S.heroTimer); }
   else renderHero();
 }
@@ -1442,7 +1442,7 @@ function cardEl(item, opts) {
   const poster = h('div', { class: 'card-poster' });
   const p = posterFor(item, true); // v293 fast grid thumb
   if (p) {
-    const img = h('img', { alt: '', loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer' });
+    const img = h('img', { alt: (item.name || '') + (item.year ? ' (' + item.year + ')' : '') + ' poster', loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer' }); /* MASTER_PLAN_STAGE3_V365 */
     setPosterSrc(img, p, () => { poster.textContent = ''; poster.append(h('span', { class: 'ph-title', text: item.name })); });
     poster.append(img);
   } else poster.append(h('span', { class: 'ph-title', text: item.name }));
@@ -1525,6 +1525,7 @@ function renderGrid() {
     }
   }
   empty.hidden = items.length > 0 || iaShown.length > 0;
+  { const rl = document.getElementById('resultsLive'); if (rl) rl.textContent = items.length + ' titles'; } /* MASTER_PLAN_STAGE3_V365 */
   $('#loadMore').textContent = t('loadMore');
   $('#loadMore').style.display = items.length > S.gridShown ? '' : 'none';
   $('#gridTitle').textContent = (S.filters.lang && S.tab !== 'watchlist' && S.tab !== 'history') ? (S.filters.lang === 'উর্দু ডাবড' ? 'Urdu Dubbed + Pakistani Drama' : labelEn(S.filters.lang)) + ' · ' + items.length : /* v280 */ S.tab === 'watchlist' ? t('watchlist') : S.tab === 'history' ? t('history') : S.tab === 'movies' ? t('movies') : S.tab === 'series' ? t('series') : S.tab === 'natok' ? t('natok') : S.tab === 'cartoon' ? t('cartoon') : t('allTitles'); /* v277 dub page named + true count */
@@ -3090,7 +3091,7 @@ function liveCardEl(ch) {
     // on high-DPI phones the small thumb upscaled visibly; lazy loading
     // keeps the cost to visible cards only, and the chain steps down if
     // maxres does not exist for a channel.
-    const img = h('img', { alt: '', loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer' });
+    const img = h('img', { alt: (ch.name || 'Live TV channel') + ' live', loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer' }); /* MASTER_PLAN_STAGE3_V365 */
     setPosterSrc(img, 'https://i.ytimg.com/vi/' + ch.youtubeId + '/maxresdefault.jpg', () => { poster.textContent = ''; poster.append(h('span', { class: 'ph-title', text: ch.name })); });
     poster.append(img);
   } else {
@@ -3249,7 +3250,7 @@ function openDetail(item) {
   const m = $('#detailModal');
   $('#detailTitle').textContent = item.name;
   const poster = posterFor(item);
-  const img = $('#detailPoster');
+  const img = $('#detailPoster'); img.alt = (item.name || '') + (item.year ? ' (' + item.year + ')' : '') + ' poster';
   if (poster) { img.style.display = ''; setPosterSrc(img, poster, () => { img.style.display = 'none'; }); } else { img.style.display = 'none'; }
   $('#detailMeta').textContent = [item.year || '', item.genre || '', labelEn(item.language || ''), item.kind === 'series' ? t('series') : item.kind === 'natok' ? t('natok') : item.kind === 'other' ? t('other') : t('movies'), item.episodes && item.episodes.length ? (item.totalEpisodes ? item.episodes.length + ' of ' + item.totalEpisodes + ' ' : item.episodes.length + ' ') + t('episodes') : '', item.rating ? 'IMDb ★ ' + item.rating.toFixed(1) : '', item.providerName || ''].filter(Boolean).join(' · '); /* v135: episode count at the top of the detail view */
   $('#detailDesc').textContent = item.description || '';
@@ -3319,7 +3320,18 @@ function openDetail(item) {
       }
     });
     const row = h('div', { style: 'display:flex;flex-wrap:wrap;align-items:center;gap:.45rem' });
-    row.append(h('span', { text: t('share') + ':', style: 'color:var(--muted);font-size:.88rem;font-weight:600' }), wa, fb, cp);
+    /* MASTER_PLAN_STAGE3_V365 (master plan §13 report broken link):
+       opens the real complaint box prefilled with this title. */
+    const rep = h('button', { class: 'share-btn', type: 'button', text: '⚠ Report broken link', style: pill });
+    rep.addEventListener('click', () => {
+      closeModal('detailModal');
+      const cat = document.getElementById('complaintCat'); if (cat) cat.value = 'notPlaying';
+      const msg = document.getElementById('complaintMsg');
+      if (msg) msg.value = '"' + (item.name || '') + '"' + (item.year ? ' (' + item.year + ')' : '') + ' — লিংক চলছে না / broken link report';
+      const r = document.getElementById('complaintReply'); if (r) r.hidden = true;
+      showModal('complaintModal');
+    });
+    row.append(h('span', { text: t('share') + ':', style: 'color:var(--muted);font-size:.88rem;font-weight:600' }), wa, fb, cp, rep);
     shareRow.append(row);
   } else shareRow.hidden = true;
   $('#detailWatch').onclick = () => toggleWatchlist(item);
@@ -3734,6 +3746,10 @@ function renderDiscovery(){
     const byDate=libAll.map((it,i)=>({it,i})).filter(x=>x.it.addedDate).sort((a,b)=>String(b.it.addedDate).localeCompare(String(a.it.addedDate))||((b.it.addedAt||0)-(a.it.addedAt||0))||(b.i-a.i)).map(x=>x.it);
     const _recent=_fresh(byDate); mgRow('recentSec','recentRow',_recent,24);
     mgRow('downloadSec','downloadRow',_fresh(lib.filter(isDownloadableItem).sort((a,b)=>String(b.addedDate||'').localeCompare(String(a.addedDate||''))||(b.year||0)-(a.year||0)))); /* DOWNLOAD_QUALITY_V321 */
+    /* MASTER_PLAN_STAGE3_V365 (master plan §2 Top Rated): real verified
+       ratings only (rating field, never guessed), 7.5+, best first;
+       18+ excluded via visibleLibrary, no repeat of rows above. */
+    mgRow('topRatedSec','topRatedRow',_fresh(lib.filter(it=>typeof it.rating==='number'&&it.rating>=7.5&&(!it.year||it.year>=2000)).sort((a,b)=>(b.rating-a.rating)||((b.year||0)-(a.year||0)))),24);
     /* Hidden gems: older, less-recent titles, deterministic daily rotation */
     const day=Math.floor(Date.now()/86400000);
     const older=lib.filter(it=>it.year&&it.year>=2010&&it.year<=2022); /* PROBLEM_FIX_V325: no pre-2010 gems on Home */

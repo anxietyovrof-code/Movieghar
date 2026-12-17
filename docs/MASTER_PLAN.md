@@ -2,7 +2,8 @@
 
 Owner plan 2026-12-17. Rule: audit first, staged small steps, preserve all
 working features + player freeze, no demo/fake buttons, backup + test before
-every push, truthful remaining list. Markers MASTER_PLAN_STAGE1_V363, MASTER_PLAN_STAGE2_V364.
+every push, truthful remaining list. Markers MASTER_PLAN_STAGE1_V363, MASTER_PLAN_STAGE2_V364,
+MASTER_PLAN_STAGE3_V365.
 
 ## Stage 1 done (v363, 2026-12-17)
 - Search history chips (localStorage, click-to-search, clear button)
@@ -18,6 +19,16 @@ every push, truthful remaining list. Markers MASTER_PLAN_STAGE1_V363, MASTER_PLA
 - Stronger keyboard focus outline (3px gold) all controls
 - Radio checked: no verified official BD stream with clear reuse terms
   found this stage — not faked; EPG still needs real programme data
+
+## Stage 3 done (v365, 2026-12-17)
+- Top Rated Home row (§2): verified rating field only, 7.5+, best first,
+  no repeats vs Recently/Downloadable, 18+ excluded, Home-only
+- Report broken link button on every non-adult detail (§13): opens the
+  real complaint box prefilled (category notPlaying + title/year)
+- Poster/channel/detail image alt text with title+year (§14/15),
+  search-result count aria-live region, search input aria-label,
+  duplicate <main> id fixed, hero image fetchpriority=high (§9)
+- Free-AI guide ch. AX + bug-scan marker MASTER_PLAN_STAGE3_V365
 
 ## Already existed before this plan (verified in audit)
 1 UI/UX: responsive, AMOLED dark, themes, skeleton, glass, touch effects,
@@ -76,7 +87,8 @@ every push, truthful remaining list. Markers MASTER_PLAN_STAGE1_V363, MASTER_PLA
 A. Phone confirmation: smoothness, search history chips, offline notice.
 B. Metadata gaps (director/cast/rating/trailer/backdrop) — fill verified only.
 C. Radio (verified 24/7 only) + EPG if real data source found.
-D. DONE v364 maintenance + analytics export. Radio/EPG still C.
+D. DONE v364 maintenance + analytics export; DONE v365 Top Rated +
+   report-broken-link + alt/aria. Radio/EPG still C.
 E. Code-splitting/minification only with full QA regression pass.
 F. Server-dependent: Google sign-in/public accounts, true sync, push
    notifications, comments/reviews, server rate limiting.
