@@ -1565,3 +1565,10 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 ## Chapter BV — Stage 27 Documentaries row (v389)
 - Home `docuSec`/`docuRow`: real Documentary genre titles only, newest first, no row repeats, 18+ excluded; See All sets genre filter. Never remove; no visitor login/mail wall.
 - Marker `MASTER_PLAN_STAGE27_V389` হারালে bug-scan-এ বাগ।
+
+<!-- MASTER_PLAN_STAGE28_V390 -->
+## অধ্যায় BW — Home Animation row (v390)
+- Home-এ 🎨 Animation সারি: শুধু আসল `genre==='Animation'` feed টাইটেল, newest first, 18+ বাদ (visibleLibrary), row repeat নয়।
+- See All = আসল genre filter `Animation` বসবে। Telefilms/Documentaries/Animation সারি filtering বা Home-এর বাইরে গেলে লুকানো থাকবে (`syncSectionVisibility`), Live TV/18+ অবস্থায়ও লুকানো।
+- Visitor-দের login/mail wall কখনো নয়; player freeze ছোঁয়া যাবে না।
+- Marker `MASTER_PLAN_STAGE28_V390` হারালে bug-scan-এ বাগ।

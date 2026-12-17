@@ -264,3 +264,12 @@ G. Google indexing + custom domain (owner money decision).
 ## Stage 27 (v389, 2026-12-17)
 - Home Documentaries row (§2): real genre==='Documentary' titles, newest first, no repeats, 18+ excluded; See All sets real genre filter. No login/mail wall.
 - Free-AI guide ch. BV + bug-scan marker MASTER_PLAN_STAGE27_V389.
+
+## Stage 28 done (v390, 2026-12-17)
+- Home 🎨 Animation row (§2): real genre==='Animation' feed titles
+  only (101 in feed; the 1 adult entry stays out via visibleLibrary),
+  newest first, no row repeats, 18+ excluded, See All sets the real
+  genre filter. Also fixed syncSectionVisibility so Telefilms,
+  Documentaries and Animation rows hide while filtering / off Home
+  (previously only hidden on Live TV/18+).
+- Free-AI guide ch. BW + bug-scan marker MASTER_PLAN_STAGE28_V390.
