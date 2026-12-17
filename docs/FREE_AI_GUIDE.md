@@ -1461,3 +1461,11 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
   favorites, history, continue, like/dislike, my reviews, প্রিয়/
   recent চ্যানেল)। Server/fake visitor সংখ্যা কখনো নয়।
 - Marker `MASTER_PLAN_STAGE11_V373` হারালে bug-scan-এ বাগ।
+
+
+## অধ্যায় BG — Master Plan Stage 12 (v374, 2026-12-17)
+<!-- MASTER_PLAN_STAGE12_V374 -->
+- ফিরে আসা visitor-কে এই ডিভাইসের last-seen set-এর বাইরের আসল
+  non-adult নতুন টাইটেলের সংখ্যা toast-এ জানাবে; প্রথম visit-এ শুধু
+  seed হবে। Server push/login/mail wall বলে ভান করা যাবে না।
+- Marker `MASTER_PLAN_STAGE12_V374` হারালে bug-scan-এ বাগ।

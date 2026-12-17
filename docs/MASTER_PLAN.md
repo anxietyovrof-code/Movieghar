@@ -91,6 +91,14 @@ MASTER_PLAN_STAGE7_V369.
   my reviews, favorite/recent channels. No server/fake numbers.
 - Free-AI guide ch. BF + bug-scan marker MASTER_PLAN_STAGE11_V373
 
+## Stage 12 done (v374, 2026-12-17)
+
+- New-since-last-visit notice (§17): return visits count real non-adult
+  titles not in this device's last-seen set and toast the number;
+  first visit only seeds. No server/push/login — honest local version.
+
+- Free-AI guide ch. BG + bug-scan marker MASTER_PLAN_STAGE12_V374
+
 ## Already existed before this plan (verified in audit)
 1 UI/UX: responsive, AMOLED dark, themes, skeleton, glass, touch effects,
   one-hand mobile. Light mode: theme exists in settings (verify on phone).
@@ -156,7 +164,9 @@ D. DONE v364 maintenance + analytics export; DONE v365 Top Rated +
    DONE v370 TV remote/keyboard arrow navigation;
    DONE v371 See All rows + downloadable filter;
    DONE v372 favorite Live TV channels;
-   DONE v373 My Stats (local analytics).
+   DONE v373 My Stats (local analytics);
+
+    DONE v374 new-since-last-visit notice (local).
    Radio/EPG still C.
 E. Code-splitting/minification only with full QA regression pass.
 F. Server-dependent: Google sign-in/public accounts, true sync, push
