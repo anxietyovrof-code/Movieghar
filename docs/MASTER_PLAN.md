@@ -289,3 +289,9 @@ G. Google indexing + custom domain (owner money decision).
   See All sets the real genre filter. No Google/mail login wall
   for visitors (owner instruction).
 - Free-AI guide ch. BY + bug-scan marker MASTER_PLAN_STAGE30_V392.
+
+## Sticky tabs done (v393, 2026-12-17)
+- Owner request: top Home/Movies/Series/Natok/Live TV buttons always
+  visible while scrolling. Topbar + tabs wrapped in `.site-head`
+  (position:sticky; top:0; z-index:50); modals stay above (z 80).
+- Free-AI guide ch. BZ + bug-scan marker STICKY_TABS_V393.

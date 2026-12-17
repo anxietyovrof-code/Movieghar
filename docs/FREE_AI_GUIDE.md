@@ -1584,3 +1584,10 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - Home-এ 😂 Comedy সারি: শুধু আসল genre==='Comedy' টাইটেল, newest first, repeat নয়, 18+ বাইরে; See All আসল genre filter বসাবে।
 - Visitor-দের Google/mail login wall কখনো নয় (মালিকের নির্দেশ)।
 - Marker `MASTER_PLAN_STAGE30_V392` হারালে bug-scan-এ বাগ।
+
+<!-- STICKY_TABS_V393 -->
+## অধ্যায় BZ — Sticky top buttons/tabs (v393)
+- মালিকের নির্দেশ: উপরের Home/Movies/Series/Natok/Live TV বাটন স্ক্রল করলেও সবসময় দেখাবে।
+- `index.html`-এ topbar + tabs একসাথে `.site-head` wrapper-এ; CSS-এ `.site-head{position:sticky;top:0;z-index:50}`। আলাদা top offset অনুমান করা যাবে না, wrapper-ই exact height ধরে।
+- Modal z-index 80 header-এর উপরে থাকবে; player freeze ছোঁয়া যাবে না।
+- Marker `STICKY_TABS_V393` হারালে bug-scan-এ বাগ।
