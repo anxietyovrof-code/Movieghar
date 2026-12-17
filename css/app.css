@@ -869,5 +869,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .site-head{position:sticky;top:0;z-index:50;background:#000;box-shadow:0 10px 28px rgba(0,0,0,.45)}
 .site-head .topbar{position:static}
 .site-head .tabs{position:static;background:linear-gradient(180deg,#050403,#000)}
+/* DUB_SEARCH_CHIPS_V394: dub chips only under search, hidden until search focus */
+.mg-dub-bar[hidden]{display:none!important}
+.mg-dub-bar{order:3;flex:1 0 100%;width:100%}
 html{scroll-padding-top:9.5rem}
 @media (max-width:420px){html{scroll-padding-top:12.5rem}}

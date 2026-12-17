@@ -1,10 +1,10 @@
 {
- "checkedAt": "2026-12-17T20:33:33+06:00",
+ "checkedAt": "2026-12-17T20:42:00+06:00",
  "liveChannels": 101,
  "recentFixes": [
+  "Dub chips moved under search only, removed from Home top (v394)",
   "Sticky top buttons: Home/Movies/Series tabs always visible on scroll (v393)",
-  "Master plan stage 30: Home Comedy row, real genre filter (v392)",
-  "Master plan stage 29: Home Horror row, real genre filter (v391)"
+  "Master plan stage 30: Home Comedy row, real genre filter (v392)"
  ],
  "titles": {
   "total": 4625,
@@ -12,5 +12,5 @@
   "series": 469,
   "natoks": 2075
  },
- "version": "v393"
+ "version": "v394"
 }

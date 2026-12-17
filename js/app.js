@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v393'; /* STICKY_TABS_V393 MASTER_PLAN_STAGE30_V392 MASTER_PLAN_STAGE29_V391 MASTER_PLAN_STAGE28_V390 MASTER_PLAN_STAGE27_V389 MASTER_PLAN_STAGE26_V388 MASTER_PLAN_STAGE25_V387 MASTER_PLAN_STAGE24_V386 MASTER_PLAN_STAGE23_V385 MASTER_PLAN_STAGE22_V384 MASTER_PLAN_STAGE21_V383 MASTER_PLAN_STAGE20_V382 MASTER_PLAN_STAGE19_V381 MASTER_PLAN_STAGE18_V380 MASTER_PLAN_STAGE17_V379 MASTER_PLAN_STAGE16_V378 MASTER_PLAN_STAGE15_V377 MASTER_PLAN_STAGE14_V376 MASTER_PLAN_STAGE13_V375 MASTER_PLAN_STAGE12_V374 MASTER_PLAN_STAGE11_V373 MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v394'; /* DUB_SEARCH_CHIPS_V394 STICKY_TABS_V393 MASTER_PLAN_STAGE30_V392 MASTER_PLAN_STAGE29_V391 MASTER_PLAN_STAGE28_V390 MASTER_PLAN_STAGE27_V389 MASTER_PLAN_STAGE26_V388 MASTER_PLAN_STAGE25_V387 MASTER_PLAN_STAGE24_V386 MASTER_PLAN_STAGE23_V385 MASTER_PLAN_STAGE22_V384 MASTER_PLAN_STAGE21_V383 MASTER_PLAN_STAGE20_V382 MASTER_PLAN_STAGE19_V381 MASTER_PLAN_STAGE18_V380 MASTER_PLAN_STAGE17_V379 MASTER_PLAN_STAGE16_V378 MASTER_PLAN_STAGE15_V377 MASTER_PLAN_STAGE14_V376 MASTER_PLAN_STAGE13_V375 MASTER_PLAN_STAGE12_V374 MASTER_PLAN_STAGE11_V373 MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -1666,11 +1666,9 @@ const COLLECTIONS = [
      and Kolkata films. 'টলিউড' is Telugu, NOT Kolkata (all 149 titles are
      Telugu films dubbed into Hindi/Bengali), so it is NOT included. */
   { emoji: '🎬', key: 'industry', value: 'টালিগঞ্জ', name: 'Bengali', nameBn: 'বাংলা' },
-  /* v277: dub collections = ALL kinds of that dub only; Urdu Dubbed gets
-     its own option (29 of 30 are series, Movies-only tile hid them). */
-  { emoji: '🎥', key: 'lang', value: 'হিন্দি ডাবড', kind: 'all' },
-  { emoji: '🎭', key: 'lang', value: 'বাংলা ডাবড', kind: 'all' },
-  { emoji: '🌙', key: 'lang', value: 'উর্দু ডাবড', kind: 'all', name: 'Urdu Dubbed + Pakistani Drama', nameBn: 'উর্দু ডাব + পাকিস্তানি ড্রামা' }, /* v280 */
+  /* DUB_SEARCH_CHIPS_V394 (owner 2026-12-17): Hindi/Bengali/Urdu dub
+     chips no longer sit on Home top — they live under the search box
+     and appear only when search is opened/focused (mgDubBar below). */
   /* v132 (user): Turkish Series — Turkish Bengali-dubbed series, industry
      'তুর্কি'. Opens the Series tab (kind 'series'), not Movies. The option
      hides itself until Turkish series exist in the feed (zero-count rule). */
@@ -4075,7 +4073,7 @@ function mgRenderLanguageChips(libAll){
   const sec=document.getElementById('languageChipsSec'),box=document.getElementById('languageChips');
   if(!sec||!box)return;
   const counts=new Map();
-  for(const it of libAll){ const g=(it.language||'').trim(); if(g)counts.set(g,(counts.get(g)||0)+1); }
+  for(const it of libAll){ const g=(it.language||'').trim(); if(g&&!DUB_LANGS.includes(g))counts.set(g,(counts.get(g)||0)+1); /* DUB_SEARCH_CHIPS_V394: dub chips only under search, not Home top */ }
   const top=[...counts.entries()].sort((a,b)=>b[1]-a[1]).slice(0,12);
   if(top.length<3){sec.hidden=true;return;}
   box.textContent='';
@@ -9975,6 +9973,45 @@ if ('serviceWorker' in navigator) {
     });
     var wrap=input.closest('.search-wrap');
     if(wrap&&wrap.parentNode)wrap.parentNode.insertBefore(bar,wrap.nextSibling);
+  }catch(e){}
+})();
+
+
+
+/* DUB_SEARCH_CHIPS_V394 (owner 2026-12-17): Hindi/Bengali/Urdu dub
+   chips removed from Home top; they show only under the search box
+   when search is opened/focused. Tap applies the real language
+   filter (all kinds, Urdu includes Pakistani drama via langMatches
+   upstream) and clears the typed query. */
+(function(){
+  try{
+    var input=document.getElementById('searchInput');
+    if(!input||document.getElementById('mgDubBar'))return;
+    var bar=document.createElement('div');bar.id='mgDubBar';bar.className='search-history-bar mg-dub-bar';
+    bar.setAttribute('aria-label','Dubbed filters');bar.hidden=true;
+    var label=document.createElement('span');label.className='sh-label';label.textContent='🎙️';bar.appendChild(label);
+    [['হিন্দি ডাবড','🎥 Hindi Dubbed'],['বাংলা ডাবড','🎭 Bengali Dubbed'],['উর্দু ডাবড','🌙 Urdu Dubbed']].forEach(function(pair){
+      var b=document.createElement('button');b.type='button';b.className='sh-chip';b.textContent=pair[1];
+      b.setAttribute('aria-label','Show only '+pair[1]);
+      b.addEventListener('mousedown',function(ev){ev.preventDefault();});
+      b.onclick=function(){
+        Object.assign(S.filters,{genre:'',lang:pair[0],industry:'',country:'',year:'',provider:'',studio:''});
+        input.value='';S.query='';S.gridShown=24;
+        [['#filterGenre','genre'],['#filterLang','lang'],['#filterIndustry','industry'],['#filterCountry','country'],['#filterYear','year'],['#filterProvider','provider'],['#filterStudio','studio']].forEach(function(x){
+          var el=document.querySelector(x[0]);if(el)el.value=S.filters[x[1]]||'';
+        });
+        bar.hidden=true;input.blur();
+        setTab('home');
+        var g=document.getElementById('gridTitle');if(g)g.scrollIntoView({behavior:'smooth',block:'start'});
+      };
+      bar.appendChild(b);
+    });
+    var wrap=input.closest('.search-wrap');
+    if(wrap&&wrap.parentNode)wrap.parentNode.insertBefore(bar,wrap.nextSibling);
+    var hideTimer=null;
+    input.addEventListener('focus',function(){clearTimeout(hideTimer);bar.hidden=false;});
+    input.addEventListener('input',function(){bar.hidden=false;});
+    input.addEventListener('blur',function(){hideTimer=setTimeout(function(){bar.hidden=true;},180);});
   }catch(e){}
 })();
 

@@ -295,3 +295,9 @@ G. Google indexing + custom domain (owner money decision).
   visible while scrolling. Topbar + tabs wrapped in `.site-head`
   (position:sticky; top:0; z-index:50); modals stay above (z 80).
 - Free-AI guide ch. BZ + bug-scan marker STICKY_TABS_V393.
+
+## Dub chips under search (v394, 2026-12-17)
+- Owner request: Hindi/Bengali/Urdu dub chips removed from Home top;
+  they appear only under the search box on search focus, tap applies
+  the real language filter (all kinds). Free-AI guide ch. CA +
+  bug-scan marker DUB_SEARCH_CHIPS_V394.

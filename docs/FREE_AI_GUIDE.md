@@ -1591,3 +1591,9 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - `index.html`-এ topbar + tabs একসাথে `.site-head` wrapper-এ; CSS-এ `.site-head{position:sticky;top:0;z-index:50}`। আলাদা top offset অনুমান করা যাবে না, wrapper-ই exact height ধরে।
 - Modal z-index 80 header-এর উপরে থাকবে; player freeze ছোঁয়া যাবে না।
 - Marker `STICKY_TABS_V393` হারালে bug-scan-এ বাগ।
+
+<!-- DUB_SEARCH_CHIPS_V394 -->
+## অধ্যায় CA — Dub chips under search only (v394)
+- মালিকের নির্দেশ: হিন্দি/বাংলা/উর্দু ডাব চিপ হোমের উপরে থাকবে না; শুধু সার্চে গেলে (focus) সার্চের নিচে দেখাবে, ট্যাপে আসল language filter বসবে (সব kind, উর্দুতে পাকিস্তানি ড্রামাসহ)।
+- COLLECTIONS থেকে dub tile বাদ; Languages chips-এ DUB_LANGS বাদ; `#mgDubBar` search-wrap-এর পরে, hidden until focus।
+- Marker `DUB_SEARCH_CHIPS_V394` হারালে bug-scan-এ বাগ।
