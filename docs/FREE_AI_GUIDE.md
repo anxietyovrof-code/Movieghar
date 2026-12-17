@@ -1603,3 +1603,9 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - Desktop (>=1024px): centred 1440px shell, filters 4-column, chips wrap, row scrollbar visible, modal centred; phone layout বদলাবে না।
 - Search placeholder-এ movie/series/natok/actor স্পষ্ট থাকবে; / বা Ctrl/Cmd+K search focus, Escape clear, .search-kbd hint desktop-এ দেখাবে।
 - Marker `DESKTOP_CLEAR_SEARCH_V395` হারালে bug-scan-এ বাগ।
+
+<!-- INSTALL_ABOVE_CLEAN_V396 -->
+## অধ্যায় CC — Install app-এর উপরের আইটেম সরানো (v396)
+- মালিকের নির্দেশ: guide (?) প্যানেলে Install app বাটনের উপরে থাকা সাইটের অবস্থা heading/status box আর দেখাবে না; Install app-ই প্রথম আইটেম থাকবে।
+- Home status strip আলাদা, সেটা থাকবে। `renderSiteStatus` guideStatusBox না থাকলে guard দিয়ে skip করে।
+- Marker `INSTALL_ABOVE_CLEAN_V396` হারালে bug-scan-এ বাগ।
