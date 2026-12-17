@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v354'; /* RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v355'; /* CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -1735,11 +1735,11 @@ const LIVE_CHANNELS = [
   // OK, started 2026-12-07T09:00:04Z, max 1080p, embedding allowed,
   // title "NEWS24 সরাসরি সম্প্রচার | ... | 24/7 নিউজ স্ট্রিমিং".
   { name: 'News24', nameBn: 'নিউজ ২৪', cat: 'bd', liveChannel: 'UCb2O5Uo4a26CdTE7_2QA-jA' },
-  // v199: ID refreshed 2026-12-09 17:30 sweep — old XaFxLJiBpP8 ended
-  // 2026-12-08T18:03:16Z; new Ghyn1vqk2oo verified: /live top + oEmbed +
-  // watch-page isLiveNow:true, channelId matches, started
-  // 2026-12-07T09:33:29Z, "চ্যানেল আই নিউজ ভিউজ | LIVE STREAMING".
-  { name: 'Channel i', nameBn: 'চ্যানেল আই', cat: 'bd', youtubeId: 'Ghyn1vqk2oo', liveChannel: 'UCA9CI-VL_LzlIROr2_n4iqA' },
+  // v355: ID refreshed 2026-12-17 13:15 sweep — old Ghyn1vqk2oo dead
+  // ("live stream recording is not available"); new uhdm0-5w6NQ verified:
+  // /live top + oEmbed author "Channel i Live" + watch-page isLive:true,
+  // playableInEmbed, channelId matches, 1080p, started 2026-12-09T20:20:30Z.
+  { name: 'Channel i', nameBn: 'চ্যানেল আই', cat: 'bd', youtubeId: 'uhdm0-5w6NQ', liveChannel: 'UCA9CI-VL_LzlIROr2_n4iqA' },
   // v42: ID refreshed 2026-12-05 16:19 sweep — old zNYRUVQSNCs dead since
   // 2026-11-27 ("This live stream recording is not available"); new
   // tA5zFy1KJJU verified: oEmbed author "Desh TV LIVE", isLive:true,
