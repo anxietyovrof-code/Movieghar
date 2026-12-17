@@ -149,19 +149,21 @@ Usage:
                                    [--limit-per-channel N]
                                    [--kind {movie,natok,series,search-hunt,replace-dead,livetv-detect,livetv-replace,cast-fill,genre-fill,poster-upgrade,dup-check,weekly-report}]
                                    [--apply] [--report-out PATH]
-- Replace-dead (--kind replace-dead, movies only): BACKUP for the 15-minute
-  Live TV sweep, for when Muse tokens run out. Full oEmbed audit of every
-  movie youtubeId; a movie is "dead" ONLY when two independent checks agree
-  (oEmbed non-200 on retry AND yt-dlp says private/unavailable — a video
-  that is geo-blocked or unreadable on the runner is UNKNOWN, never dead).
-  A confirmed-dead movie is replaced by a verified same-title re-upload
-  from the same official channel (channel search), else by the newest
-  verified full movie from the same channel; it is removed ONLY when
-  confirmed dead and no verified replacement exists. REPORT-ONLY by
-  default: nothing is written unless --apply is passed (and --dry-run
-  always wins over --apply). Writes ONLY data/feed.json. The workflow
-  must run this in the same job/commit as the hunts and pull --rebase
-  before pushing, so it never fights the sweep.
+- Replace-dead (--kind replace-dead): DEAD_LINK_AUTO_RESTORE_V360
+  (owner 2026-12-17). Hourly: (1) RESTORE first — every archived
+  dead link is re-checked; alive again = exact entry auto re-added.
+  (2) AUDIT all movie/natok youtubeIds + direct-file links, a
+  rotating 1/24 slice of series episodes (full cycle daily), and
+  owner-added Supabase cloud titles. "Dead" ONLY when two checks
+  agree (oEmbed non-200 retried AND yt-dlp private/unavailable;
+  direct files: 404/410 twice). Geo-blocked/unknown is NEVER dead.
+  Confirmed-dead entries/episodes move to the reversible archive
+  (data/ai-report.json deadLinks) and vanish from the site — never
+  permanently deleted, ownerAdded included (cloud rows untouched,
+  only hidden). Movies still get a verified same-channel
+  replacement when one exists. Tombstones always win over restore.
+  REPORT-ONLY unless --apply (--dry-run wins). Writes data/feed.json
+  + data/ai-report.json only.
 - Live TV detect (--kind livetv-detect): DETECT-ONLY, never writes anything.
   Scans LIVE_CHANNELS in js/app.js, flags suspected-dead stored IDs with
   evidence (oEmbed, watch-page isLiveContent/endTimestamp, yt-dlp) and
@@ -2058,6 +2060,183 @@ class FeedGuardError(RuntimeError):
     """A feed read/write was refused to avoid corrupting data/feed.json."""
 
 
+
+# ------------------------------------------------- dead-link archive
+# DEAD_LINK_AUTO_RESTORE_V360 (owner 2026-12-17: "মুভি মরে গেছে আর
+# লিংক মৃত হয়ে গেছে তখন অটোমেটিক ডিলিট হয়ে যাবে আর যদি আবার লিংক
+# সচল হয় আবার অটো এড হয়ে যাবে"). Confirmed-dead titles/episodes are
+# NEVER permanently deleted: the exact entry moves to the reversible
+# archive in data/ai-report.json "deadLinks" (already allowlisted by
+# the workflow gate + commit script, so no workflow edit is needed),
+# disappears from the site, and is checked every hourly run. The
+# moment the same link verifies alive again, the exact entry is
+# restored automatically. ownerAdded titles (feed or Supabase cloud)
+# get the same reversible treatment ONLY for confirmed-dead links:
+# the cloud row is never deleted, the site just hides it via the
+# archive until it revives. Deliberate tombstones
+# (data/blocked-ids.json) always win over restore.
+DEAD_LINK_AUTO_RESTORE_V360 = True
+DEAD_LINKS_MAX_CONFIRM = 60      # yt-dlp confirmations per run
+DEAD_LINKS_MAX_TOP = 15          # feed entries archived per run
+DEAD_LINKS_MAX_EP = 15           # episodes archived per run
+DEAD_LINKS_MAX_EP_SERIES = 5     # per series (episode guard)
+DEAD_LINKS_MAX_CLOUD = 20        # cloud owner titles archived per run
+
+
+def _dead_now():
+    return datetime.now(timezone(timedelta(hours=6))).isoformat(
+        timespec="seconds")
+
+
+def load_dead_links(root):
+    """Archived dead-link records (list). Bad/missing -> []."""
+    try:
+        with open(os.path.join(root, "data", "ai-report.json"),
+                  encoding="utf-8") as f:
+            data = json.load(f)
+        entries = (data.get("deadLinks") or {}).get("entries")
+        return [e for e in entries if isinstance(e, dict)] \
+            if isinstance(entries, list) else []
+    except (OSError, ValueError, AttributeError):
+        return []
+
+
+def save_dead_links(root, entries, last_run=None):
+    """Merge the archive into data/ai-report.json (other sections
+    preserved), atomic write."""
+    path = os.path.join(root, "data", "ai-report.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        if not isinstance(data, dict):
+            data = {}
+    except (OSError, ValueError):
+        data = {}
+    data["deadLinks"] = {
+        "marker": "DEAD_LINK_AUTO_RESTORE_V360",
+        "updatedAt": _dead_now(),
+        "count": len(entries),
+        "lastRun": last_run or {},
+        "entries": entries,
+    }
+    _atomic_write_text(path, json.dumps(
+        data, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
+
+
+def _dead_key(rec):
+    return (rec.get("youtubeId") or rec.get("videoUrl") or "",
+            rec.get("parentName") or "", rec.get("source") or "")
+
+
+def _dead_ids(entries):
+    return {e["youtubeId"] for e in entries if e.get("youtubeId")}
+
+
+def _strip_dead(feed, dead_ids, allow_ids=frozenset()):
+    """Feed without archived-dead entries/episodes. Series entries
+    stay (their youtubeId is episode 1); only dead episodes go."""
+    ids = set(dead_ids) - set(allow_ids)
+    if not ids:
+        return feed, 0
+    out, removed = [], 0
+    for e in feed:
+        if not isinstance(e, dict):
+            out.append(e); continue
+        if e.get("kind") != "series" and e.get("youtubeId") in ids:
+            removed += 1; continue
+        if isinstance(e.get("episodes"), list):
+            eps = [ep for ep in e["episodes"]
+                   if not (isinstance(ep, dict)
+                           and ep.get("youtubeId") in ids)]
+            if len(eps) != len(e["episodes"]):
+                removed += len(e["episodes"]) - len(eps)
+                e = dict(e, episodes=eps)
+        out.append(e)
+    return out, removed
+
+
+def _archive_record(entry, source, evidence, parent=None, index=None):
+    rec = {
+        "name": entry.get("name") or entry.get("title") or "",
+        "kind": entry.get("kind") or (parent or {}).get("kind") or "",
+        "youtubeId": entry.get("youtubeId") or "",
+        "videoUrl": entry.get("videoUrl") or entry.get("video") or "",
+        "source": source,
+        "ownerAdded": bool(entry.get("ownerAdded")
+                           or (parent or {}).get("ownerAdded")),
+        "deadSince": _dead_now(),
+        "lastChecked": _dead_now(),
+        "evidence": evidence,
+        "entry": json.loads(json.dumps(entry)),
+    }
+    if parent is not None:
+        rec["parentName"] = parent.get("name") or ""
+        rec["parentKind"] = parent.get("kind") or ""
+        rec["episodeIndex"] = index
+    return rec
+
+
+def confirm_url_dead(url):
+    """Direct-file link check. 'dead' ONLY on 404/410 twice;
+    200/206 = alive; anything else = unknown (never hide)."""
+    if requests is None or not str(url).startswith(("http://", "https://")):
+        return "unknown", {"note": "no checker / bad url"}
+    codes = []
+    for _ in range(2):
+        try:
+            r = requests.get(url, headers={**UA, "Range": "bytes=0-0"},
+                             timeout=20, stream=True, allow_redirects=True)
+            codes.append(r.status_code)
+            r.close()
+        except Exception as e:  # noqa: BLE001
+            codes.append(str(e)[:80])
+    if all(c in (404, 410) for c in codes):
+        return "dead", {"http": codes}
+    if any(c in (200, 206) for c in codes):
+        return "alive", {"http": codes}
+    return "unknown", {"http": codes}
+
+
+def _cloud_owner_titles(root):
+    """Owner-added titles from the public Supabase catalog (read-only,
+    publishable key parsed from js/app.js, never logged). Failure ->
+    [] so nothing is ever hidden on a guess. Rows are NEVER deleted;
+    dead ones are only hidden via the archive until they revive."""
+    if requests is None:
+        return []
+    try:
+        src = open(os.path.join(root, "js", "app.js"),
+                   encoding="utf-8").read()
+        url = re.search(r"MG_SUPABASE_URL\s*=\s*'([^']+)'", src).group(1)
+        key = re.search(r"MG_SUPABASE_KEY\s*=\s*'([^']+)'", src).group(1)
+    except (OSError, AttributeError):
+        return []
+    out = []
+    try:
+        for offset in range(0, 10000, 1000):
+            r = requests.get(
+                url.rstrip("/") + "/rest/v1/movieghar_titles",
+                params={"select": "id,payload", "limit": 1000,
+                        "offset": offset},
+                headers={"apikey": key,
+                         "Authorization": "Bearer " + key},
+                timeout=30)
+            if r.status_code != 200:
+                log(f"  cloud owner check: HTTP {r.status_code}, skipped")
+                return []
+            rows = r.json()
+            for row in rows or []:
+                p = row.get("payload") if isinstance(row, dict) else None
+                if isinstance(p, dict) and p.get("ownerAdded"):
+                    out.append(p)
+            if not rows or len(rows) < 1000:
+                break
+    except Exception as e:  # noqa: BLE001
+        log(f"  cloud owner check failed ({str(e)[:80]}), skipped")
+        return []
+    return out
+
+
 # ---------------------------------------------------------- tombstones
 # Deliberate deletions (2026-12-13: 100 news/opinion-provider junk
 # natoks) kept coming back: a concurrent writer whose feed snapshot
@@ -2307,7 +2486,7 @@ def _atomic_write_text(path, text):
             os.unlink(tmp)
 
 
-def _write_feed(root, feed, style="repo"):
+def _write_feed(root, feed, style="repo", allow_dead_ids=frozenset()):
     """Guarded, atomic shared write path for every feed-writing mode.
 
     style='repo' preserves indent=1/sort_keys/no trailing newline;
@@ -2332,6 +2511,14 @@ def _write_feed(root, feed, style="repo"):
                     "data/feed.json changed since this run loaded it; "
                     "refusing to overwrite another writer's update")
         feed, _purged = _strip_blocked(feed, load_blocked_ids(root))
+        # DEAD_LINK_AUTO_RESTORE_V360: archived-dead links must not be
+        # resurrected by a stale snapshot; just-restored ids pass.
+        feed, _dead_purged = _strip_dead(
+            feed, _dead_ids(load_dead_links(root)), allow_dead_ids)
+        if _dead_purged:
+            log(f"  dead-link archive: stripped {_dead_purged} "
+                "archived-dead entr"
+                f"{'y' if _dead_purged == 1 else 'ies'} before write")
         if _purged:
             log(f"  tombstones: stripped {_purged} blocked "
                 f"entr{'y' if _purged == 1 else 'ies'} before write")
@@ -2447,6 +2634,12 @@ def load_feed(root):
     data, raw = _read_feed_file(path)
     blocked = load_blocked_ids(root)
     data, purged = _strip_blocked(data, blocked)
+    _dead = _dead_ids(load_dead_links(root))  # DEAD_LINK_AUTO_RESTORE_V360
+    data, _dead_purged = _strip_dead(data, _dead)
+    if _dead_purged:
+        log(f"  dead-link archive: {_dead_purged} archived-dead "
+            "entries/episodes filtered out (restore check hourly)")
+    blocked = blocked | _dead
     _news = [e for e in data if _is_news_provider(e.get("providerName"))]
     if _news:
         blocked = blocked | {e["youtubeId"] for e in _news
@@ -3567,7 +3760,7 @@ def verify_and_build_series(vid, title, ch, meta, existing_ids, series_meta):
 
 
 # ---------------------------------------------------------------- replace-dead
-# Movies-only dead-VOD replacement (backup for the 15-minute sweep).
+# DEAD_LINK_AUTO_RESTORE_V360 dead-VOD auto-hide/restore + replacement.
 # Detection accuracy (dry-run 2026-12-11): 1516/1516 live movies oEmbed 200
 # (0 false positives); the one genuinely dead VOD the sweep had flagged
 # (natok Ft8xyFIEvxc, oEmbed 403 x2) was confirmed dead by yt-dlp
@@ -3752,8 +3945,14 @@ def channel_for_provider(provider_name):
 
 
 def run_replace_dead(args):
-    """Movies-only dead-VOD audit + replacement. Report-only unless
-    --apply (and --dry-run always wins). Writes ONLY data/feed.json."""
+    """DEAD_LINK_AUTO_RESTORE_V360 hourly dead-link auto-hide/restore.
+
+    1) Restore archived links that verify alive again (exact entry).
+    2) Audit movie/natok IDs + direct files + rotating episode slice
+       + owner cloud titles; confirmed-dead (two checks) move to the
+       reversible archive and leave the site. Movies get a verified
+       same-channel replacement when one exists.
+    Report-only unless --apply (--dry-run wins)."""
     if requests is None:
         log("ERROR: the 'requests' package is required (pip install requests)")
         return 2
@@ -3763,108 +3962,308 @@ def run_replace_dead(args):
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     backup = _ai_backup_names()
     gemini_on = bool(api_key) or bool(backup)
-    log(f"Free AI replace-dead (movies only) — Gemini "
+    apply = bool(args.apply and not args.dry_run)
+    log("Free AI replace-dead DEAD_LINK_AUTO_RESTORE_V360 — Gemini "
         f"{'ON' if api_key else 'OFF'}"
         f"{' + backup ' + '/'.join(backup) if backup else ''} — "
-        f"{'APPLY' if args.apply and not args.dry_run else 'REPORT-ONLY'}")
+        f"{'APPLY' if apply else 'REPORT-ONLY'}")
     feed, existing_ids, existing_titles = load_feed(args.root)
-    movies = [e for e in feed if e.get("kind") == "movie"
-              and e.get("youtubeId")]
-    log(f"Feed loaded: {len(feed)} entries, {len(movies)} movies with "
-        f"YouTube IDs")
+    archive = load_dead_links(args.root)
+    blocked = load_blocked_ids(args.root)
+    report = {"checked": 0, "oembed_non200": 0, "dead": [],
+              "unknown": [], "alive_after_recheck": [], "replaced": [],
+              "archived": [], "restored": [], "kept_unknown": [],
+              "archive_total": len(archive)}
+    feed_dirty = False
+    archive_dirty = False
+    restored_ids = set()
+    restored_records = []
 
-    # --- step 1: full oEmbed audit (ThreadPool, retry inside _oembed_status)
-    ids = sorted({e["youtubeId"] for e in movies})
+    def alive_check(rec):
+        if rec.get("youtubeId"):
+            ok, res = _safe_call(f"restore-check {rec['youtubeId']}",
+                                 confirm_dead, rec["youtubeId"])
+            return res if ok else ("unknown", {"note": "check crashed"})
+        return confirm_url_dead(rec.get("videoUrl") or "")
+
+    # ---- step 1: restore archived links that are alive again ----
+    feed_ids_now = {e.get("youtubeId") for e in feed if e.get("youtubeId")}
+    feed_urls_now = {e.get("videoUrl") for e in feed if e.get("videoUrl")}
+    still_archived = []
+    for rec in archive:
+        rec["lastChecked"] = _dead_now()
+        vid = rec.get("youtubeId") or ""
+        if vid and vid in blocked:
+            still_archived.append(rec)  # tombstone always wins
+            continue
+        status, ev = alive_check(rec)
+        log(f"  archive {vid or rec.get('videoUrl')} "
+            f"({rec.get('name')}) -> {status}")
+        if status != "alive":
+            still_archived.append(rec)
+            continue
+        entry = rec.get("entry") or {}
+        if rec.get("source") == "cloud-owner":
+            # Cloud row was never deleted; dropping the archive record
+            # un-hides it on the site automatically.
+            report["restored"].append({"name": rec.get("name"),
+                                       "youtubeId": vid,
+                                       "source": "cloud-owner"})
+            archive_dirty = True
+            continue
+        if rec.get("parentName"):
+            parent = next((e for e in feed
+                           if e.get("name") == rec["parentName"]
+                           and e.get("kind") == rec.get("parentKind")),
+                          None)
+            if parent is None:
+                still_archived.append(rec)
+                continue
+            eps = parent.setdefault("episodes", [])
+            if vid and any(ep.get("youtubeId") == vid for ep in eps
+                           if isinstance(ep, dict)):
+                archive_dirty = True
+                continue
+            idx = rec.get("episodeIndex")
+            idx = idx if isinstance(idx, int) else len(eps)
+            if apply:
+                eps.insert(max(0, min(idx, len(eps))), entry)
+                feed_dirty = True
+            restored_ids.add(vid)
+            restored_records.append(rec)
+            report["restored"].append({"name": rec.get("name"),
+                                       "youtubeId": vid,
+                                       "parent": rec["parentName"]})
+            archive_dirty = True
+            continue
+        if (vid and vid in feed_ids_now) or \
+                (rec.get("videoUrl") and rec["videoUrl"] in feed_urls_now):
+            archive_dirty = True  # already back; archive record done
+            continue
+        same_title = [e for e in feed
+                      if e.get("kind") == entry.get("kind")
+                      and norm_title(e.get("name") or "")
+                      == norm_title(entry.get("name") or "")]
+        if same_title:
+            # A replacement already covers this title; keep the
+            # original archived (it restores if the replacement dies).
+            log(f"  restore held: {rec.get('name')} already covered "
+                "by a replacement")
+            still_archived.append(rec)
+            continue
+        if apply:
+            feed.append(entry)
+            feed_dirty = True
+        if vid:
+            restored_ids.add(vid)
+            existing_ids.add(vid)
+        existing_titles.add(norm_title(entry.get("name") or ""))
+        restored_records.append(rec)
+        report["restored"].append({"name": rec.get("name"),
+                                   "youtubeId": vid,
+                                   "source": rec.get("source")})
+        archive_dirty = True
+    archive = still_archived
+
+    # ---- step 2: audit scope ----
+    top = [e for e in feed if e.get("kind") in ("movie", "natok")]
+    hour = datetime.now(timezone.utc).hour
+    ep_scope = []  # (parent, index, episode)
+    for e in feed:
+        if e.get("kind") != "series":
+            continue
+        for i, ep in enumerate(e.get("episodes") or []):
+            vid = ep.get("youtubeId") if isinstance(ep, dict) else None
+            if vid and int(hashlib.md5(vid.encode()).hexdigest()[:8],
+                           16) % 24 == hour % 24:
+                ep_scope.append((e, i, ep))
+    cloud = [p for p in _cloud_owner_titles(args.root)
+             if (p.get("youtubeId") or p.get("videoUrl"))]
+    archived_keys = {_dead_key(r) for r in archive}
+    yt_ids = sorted({e["youtubeId"] for e in top if e.get("youtubeId")}
+                    | {ep["youtubeId"] for _, _, ep in ep_scope}
+                    | {p["youtubeId"] for p in cloud
+                       if p.get("youtubeId")})
+    log(f"Feed {len(feed)} entries; audit {len(top)} movie/natok, "
+        f"{len(ep_scope)} episodes (rotating slice {hour % 24}/24), "
+        f"{len(cloud)} cloud owner titles, archive {len(archive)}")
     with ThreadPoolExecutor(max_workers=16) as ex:
-        statuses = dict(zip(ids, ex.map(_oembed_status, ids)))
-    suspects = [v for v in ids if statuses[v] != 200]
-    log(f"oEmbed audit: {len(ids)} checked, {len(suspects)} non-200")
-    for v in suspects:
-        log(f"  suspect {v} oEmbed {statuses[v]}")
-
-    # --- step 2: two-check confirmation + replacement search
-    report = {"checked": len(ids), "oembed_non200": len(suspects),
-              "dead": [], "unknown": [], "alive_after_recheck": [],
-              "replaced": [], "removed": [], "kept_unknown": []}
-    by_id = {}
-    for e in movies:
-        by_id.setdefault(e["youtubeId"], e)
-    for vid in suspects:
-        entry = by_id[vid]
-        ok, confirmed = _safe_call(f"confirm-dead {vid}", confirm_dead, vid)
-        if not ok:
-            report["unknown"].append(
-                {"youtubeId": vid, "name": entry.get("name"),
-                 "evidence": "confirmation crashed; kept"})
-            report["kept_unknown"].append(entry.get("name"))
-            continue
-        status, ev = confirmed
-        log(f"  confirm {vid} ({entry.get('name')}) -> {status}: {ev}")
-        if status == "alive":
+        statuses = dict(zip(yt_ids, ex.map(_oembed_status, yt_ids)))
+    suspects = [v for v in yt_ids if statuses[v] != 200]
+    # Rotate confirmation order hourly so a suspect flood cannot
+    # starve the same tail every run.
+    suspects.sort(key=lambda v: int(hashlib.md5(
+        f"{hour}:{v}".encode()).hexdigest()[:8], 16))
+    report["checked"] = len(yt_ids)
+    report["oembed_non200"] = len(suspects)
+    log(f"oEmbed audit: {len(yt_ids)} checked, "
+        f"{len(suspects)} non-200")
+    confirmed_dead = {}
+    for vid in suspects[:DEAD_LINKS_MAX_CONFIRM]:
+        ok, res = _safe_call(f"confirm-dead {vid}", confirm_dead, vid)
+        status, ev = res if ok else ("unknown",
+                                     {"note": "confirmation crashed"})
+        log(f"  confirm {vid} -> {status}: {ev}")
+        if status == "dead":
+            confirmed_dead[vid] = ev
+            report["dead"].append({"youtubeId": vid, "evidence": ev})
+        elif status == "alive":
             report["alive_after_recheck"].append(
-                {"youtubeId": vid, "name": entry.get("name"), "evidence": ev})
+                {"youtubeId": vid, "evidence": ev})
+        else:
+            report["unknown"].append({"youtubeId": vid, "evidence": ev})
+            report["kept_unknown"].append(vid)
+    if len(suspects) > DEAD_LINKS_MAX_CONFIRM:
+        log(f"  {len(suspects) - DEAD_LINKS_MAX_CONFIRM} suspects "
+            "deferred to next hour (confirm cap)")
+
+    def add_archive(rec):
+        nonlocal archive_dirty
+        if _dead_key(rec) in archived_keys:
+            return False
+        archive.append(rec)
+        archived_keys.add(_dead_key(rec))
+        archive_dirty = True
+        report["archived"].append(
+            {"name": rec["name"], "youtubeId": rec["youtubeId"],
+             "videoUrl": rec["videoUrl"], "source": rec["source"],
+             "ownerAdded": rec["ownerAdded"]})
+        return True
+
+    # ---- step 3: archive dead top-level entries (+ movie replace) ----
+    archived_top = 0
+    for entry in list(top):
+        if archived_top >= DEAD_LINKS_MAX_TOP:
+            break
+        vid = entry.get("youtubeId") or ""
+        url = entry.get("videoUrl") or ""
+        ev = None
+        if vid and vid in confirmed_dead:
+            ev = confirmed_dead[vid]
+        elif not vid and url:
+            status, ev2 = confirm_url_dead(url)
+            if status == "dead":
+                ev = ev2
+                report["dead"].append({"videoUrl": url, "evidence": ev})
+        if ev is None:
             continue
-        if status == "unknown":
-            report["unknown"].append(
-                {"youtubeId": vid, "name": entry.get("name"), "evidence": ev})
-            report["kept_unknown"].append(entry.get("name"))
-            continue
-        report["dead"].append({"youtubeId": vid, "name": entry.get("name"),
-                               "evidence": ev})
-        # --- step 3: replacement (same provider channel only)
-        ch = channel_for_provider(entry.get("providerName") or "")
-        replacement, strategy = (None, "provider not a watched channel")
-        if ch:
-            ok, found = _safe_call(
-                f"replacement search {vid}", find_replacement,
-                entry, ch, existing_ids, existing_titles,
-                api_key, gemini_on)
-            if ok:
-                replacement, strategy = found
-            else:
-                replacement, strategy = None, "replacement search crashed"
+        replacement, strategy = (None, "no replacement search")
+        if entry.get("kind") == "movie" and vid:
+            ch = channel_for_provider(entry.get("providerName") or "")
+            if ch:
+                ok, found = _safe_call(
+                    f"replacement search {vid}", find_replacement,
+                    entry, ch, existing_ids, existing_titles,
+                    api_key, gemini_on)
+                replacement, strategy = found if ok else \
+                    (None, "replacement search crashed")
+        # Archive the EXACT original first — reversible, never lost.
+        add_archive(_archive_record(entry, "feed", ev))
+        archived_top += 1
         if replacement:
             report["replaced"].append(
                 {"dead": entry.get("name"), "dead_id": vid,
-                 "strategy": strategy, "replacement": replacement["name"],
+                 "strategy": strategy,
+                 "replacement": replacement["name"],
                  "replacement_id": replacement["youtubeId"]})
-            if args.apply and not args.dry_run:
+            if apply:
                 if strategy == "same-title re-upload":
                     entry["youtubeId"] = replacement["youtubeId"]
                     entry["poster"] = replacement["poster"]
                 else:
                     feed.remove(entry)
                     feed.append(replacement)
-                existing_ids.discard(vid)
-                existing_ids.add(replacement["youtubeId"])
-                existing_titles.add(norm_title(replacement["name"]))
-            log(f"  REPLACE {entry.get('name')} -> {replacement['name']} "
-                f"({strategy})")
+                feed_dirty = True
+            existing_ids.discard(vid)
+            existing_ids.add(replacement["youtubeId"])
+            existing_titles.add(norm_title(replacement["name"]))
+            log(f"  ARCHIVE+REPLACE {entry.get('name')} -> "
+                f"{replacement['name']} ({strategy})")
         else:
-            # Remove ONLY a confirmed-dead movie with no verified
-            # replacement — the same rule the sweep uses.
-            report["removed"].append(
-                {"youtubeId": vid, "name": entry.get("name"),
-                 "reason": f"confirmed dead, {strategy}"})
-            if args.apply and not args.dry_run:
+            if apply and entry in feed:
                 feed.remove(entry)
-                existing_ids.discard(vid)
-            log(f"  REMOVE {entry.get('name')} (confirmed dead, "
-                f"{strategy})")
+                feed_dirty = True
+            existing_ids.discard(vid)
+            log(f"  ARCHIVE {entry.get('name')} (confirmed dead, "
+                f"{strategy}; auto-restores if link revives)")
 
+    # ---- step 4: archive dead episodes ----
+    archived_ep = 0
+    per_series = {}
+    for parent, idx, ep in ep_scope:
+        if archived_ep >= DEAD_LINKS_MAX_EP:
+            break
+        vid = ep.get("youtubeId") or ""
+        if vid not in confirmed_dead:
+            continue
+        if per_series.get(parent.get("name"), 0) >= \
+                DEAD_LINKS_MAX_EP_SERIES:
+            continue
+        add_archive(_archive_record(ep, "episode",
+                                    confirmed_dead[vid],
+                                    parent=parent, index=idx))
+        archived_ep += 1
+        per_series[parent.get("name")] = \
+            per_series.get(parent.get("name"), 0) + 1
+        if apply:
+            eps = parent.get("episodes") or []
+            if ep in eps:
+                eps.remove(ep)
+                feed_dirty = True
+            # Series youtubeId is episode 1; point it at the first
+            # surviving episode so poster/play never use a dead ID.
+            if parent.get("youtubeId") == vid and eps:
+                parent["youtubeId"] = eps[0].get("youtubeId") or vid
+        log(f"  ARCHIVE EP {parent.get('name')} {ep.get('title')} "
+            f"({vid})")
+
+    # ---- step 5: hide dead cloud owner titles (row never deleted) ----
+    archived_cloud = 0
+    for p in cloud:
+        if archived_cloud >= DEAD_LINKS_MAX_CLOUD:
+            break
+        vid = p.get("youtubeId") or ""
+        url = p.get("videoUrl") or ""
+        ev = confirmed_dead.get(vid) if vid else None
+        if ev is None and not vid and url:
+            status, ev2 = confirm_url_dead(url)
+            ev = ev2 if status == "dead" else None
+        if ev is None:
+            continue
+        if add_archive(_archive_record(p, "cloud-owner", ev)):
+            archived_cloud += 1
+            log(f"  ARCHIVE CLOUD OWNER {p.get('name')} ({vid or url}) "
+                "— hidden until link revives, row kept")
+
+    report["archive_total"] = len(archive)
     log("\n==== REPLACE-DEAD REPORT (JSON) ====")
     log(json.dumps(report, ensure_ascii=False, indent=1))
-    if args.dry_run or not args.apply:
-        log("REPORT-ONLY — data/feed.json was NOT modified.")
+    if not apply:
+        log("REPORT-ONLY — nothing written.")
         return 0
-    if not report["replaced"] and not report["removed"]:
-        log("Nothing to replace or remove — feed unchanged.")
+    if not feed_dirty and not archive_dirty:
+        log("Nothing dead, nothing restored — unchanged.")
         return 0
-    _write_feed(args.root, feed, style="pretty")
-    log(f"Wrote {len(report['replaced'])} replacements + "
-        f"{len(report['removed'])} removals to data/feed.json "
-        f"(total now {len(feed)}).")
+    # Archive first (removals can never lose an entry), then feed;
+    # if the feed guard refuses, roll the archive back so restored
+    # entries are not lost either.
+    save_dead_links(args.root, archive, last_run={
+        "archived": len(report["archived"]),
+        "restored": len(report["restored"]),
+        "checked": report["checked"]})
+    if feed_dirty:
+        try:
+            _write_feed(args.root, feed, style="pretty",
+                        allow_dead_ids=restored_ids)
+        except FeedGuardError:
+            save_dead_links(args.root, archive + restored_records,
+                            last_run={"rollback": "feed guard refused"})
+            raise
+    log(f"Dead-link auto: archived {len(report['archived'])}, "
+        f"restored {len(report['restored'])}, archive total "
+        f"{len(archive)}, feed total {len(feed)}.")
     return 0
+
 
 
 # ---------------------------------------------------------------- livetv-detect
@@ -7582,6 +7981,7 @@ SUBTITLE_HIGHER_V336 = True  # owner 2026-12-15 evening: a little higher still (
 AI_IMPORT_V339 = True  # owner 2026-12-15: paste JSON/list from ANY other AI in Admin and add (docs/AI_IMPORT_GUIDE.md); owner imports are his decision, Muse/free AI stay legal-only (guide ch. AN)
 CHATGPT_ANY_AI_V346 = True
 FREE_AI_TIMEOUT_FIX2_V350 = True
+DEAD_LINK_AUTO_RESTORE_V360 = True  # owner 2026-12-17: dead link auto-hide (reversible archive in ai-report deadLinks), alive again = auto restore exact entry; ownerAdded cloud rows never deleted, only hidden; tombstones win (guide ch. AU)
 BOKULPUR_SEASON_GUARD_V350 = True  # S2+ only explicitly season-marked titles (guide ch. AT)  # series budget 720s, in-loop deadline, call timeouts clamped (guide ch. AT)
 # owner 2026-12-16: ChatGPT/any-AI owner lane isolated (ownerAdded, never delete/hide/rewrite, duplicates skipped at import); Muse/free-AI lane stays legal-only, never preload import box (guide ch. AQ)
 OWNER_ADD_ANYTHING_V338 = True  # owner 2026-12-15: owner adds ANYTHING himself via Admin owner-add tool (any link he brings); Muse/free AI stay LEGAL-ONLY, never preload piracy, never delete/hide ownerAdded titles (guide ch. AM)
@@ -7612,7 +8012,7 @@ FRESH_CODE_MARKERS = {
                   "renderDiscovery", "detailSimilar", "mgBulkBox",
                   "mgFeedback", "mgRate", "BOOST_LEVELS",
                   "boostSafeSource", "isPakistaniDrama", "cc_load_policy",
-                  "ytEnableSubtitles", "ytSubAutoFrame", "mgSubCurrentId", "mg-sub-safe", "mgSubLinePct", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "CHATGPT_ANY_AI_V346", "mgAiParseImport", "mgAiNormalize", "MG_AI_IMPORT_PROMPT", "mgOwnerParseLink", "mgOwnerAutoFill", "ownerAdded",  # v335 subtitle in black below video any-language Bengali sub auto
+                  "ytEnableSubtitles", "ytSubAutoFrame", "mgSubCurrentId", "mg-sub-safe", "mgSubLinePct", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "CHATGPT_ANY_AI_V346", "mgAiParseImport", "mgAiNormalize", "MG_AI_IMPORT_PROMPT", "mgOwnerParseLink", "mgOwnerAutoFill", "ownerAdded", "DEAD_LINK_AUTO_RESTORE_V360", "mgDeadLinkSet",  # v335 subtitle in black below video any-language Bengali sub auto
                   "translationLanguage", "loadModule", "upload.wikimedia.org",  # v288 legal free sources
                   "imdb-rating-badge", "IMDb \u2605",
                   "ytFastStartQuality", "interleaveHome", "renderTrending",
@@ -7626,7 +8026,7 @@ FRESH_CODE_MARKERS = {
     "css/app.css": ("LIVE_TV_ONLY_V324", "PERF_DEEP_V323", "PERF_NO_HANG_V322", "DOWNLOAD_QUALITY_V321", "dl-badge", "dl-main", "TRENDING_LAYOUT_V318", "mgTrendCountry", "mgShimmer", "mg-sub-safe", "::cue", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "56.25vw + 192px", "calc(100% - 160px)", "imdb-rating-badge", "mg-roadmap", "mg-kids", "mg-fav-star", "ROADMAP_MISSING_V313", "mg313-toast", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "oa-preview", "ai-import"),  # v289
     "player.html": ("og:title", "canonical", "মুভিঘর", "rel=\"icon\"", "icons/icon.svg"),
     "robots.txt": ("Sitemap:",),
-    "docs/FREE_AI_GUIDE.md": ("AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "PROBLEM_FIX_V325", "ADULT_LEGAL_SOURCES_V328", "ADULT_NEW_FIRST_V329", "ADULT_PLAY_FIX_V330", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332", "ALL_EPISODES_COMPLETE_V333", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "CHATGPT_ANY_AI_V346"),
+    "docs/FREE_AI_GUIDE.md": ("AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "PROBLEM_FIX_V325", "ADULT_LEGAL_SOURCES_V328", "ADULT_NEW_FIRST_V329", "ADULT_PLAY_FIX_V330", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332", "ALL_EPISODES_COMPLETE_V333", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "CHATGPT_ANY_AI_V346", "DEAD_LINK_AUTO_RESTORE_V360"),
     "scripts/free_ai_hunt.py": ("GOOD_MOVIE_MIN_RATING",
                                 "_good_movie_block",  # v284 good-movie gate
                                 "BUG_FIX_LOOP_MAX",
@@ -7635,7 +8035,7 @@ FRESH_CODE_MARKERS = {
                                 "RATING_FILL_MAX_FILLS",
                                 "RATING_BULK_V295",
                                 "cinemeta-live.strem.io", "AZ_MASTER_V296", "APP_ICON_V297", "APP_ICON_4K_V298", "SELF_CANONICAL_V299", "ROADMAP_V300_V310", "ROADMAP_REMAINING_V312", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "run_director_fill", "ai-control.json", "AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "ALL_LEGAL_SOURCES_V315",
-                                "FEED-SIZE", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332", "ALL_EPISODES_COMPLETE_V333", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "CHATGPT_ANY_AI_V346", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324"),  # v296 A-to-Z master
+                                "FEED-SIZE", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332", "ALL_EPISODES_COMPLETE_V333", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "CHATGPT_ANY_AI_V346", "DEAD_LINK_AUTO_RESTORE_V360", "load_dead_links", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324"),  # v296 A-to-Z master
 }
 
 def _age_hours(iso, now):
