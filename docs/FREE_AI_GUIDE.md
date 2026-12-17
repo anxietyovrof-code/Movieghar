@@ -1508,3 +1508,9 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - Home-এ 📅 Years chips: আসল feed year count, নতুন সাল আগে (top 12), 18+ বাদ।
 - Tap = আসল year filter বসে; Live TV/18+ অবস্থায় section লুকানো থাকবে।
 - Marker `MASTER_PLAN_STAGE18_V380` হারালে bug-scan-এ বাগ।
+
+<!-- MASTER_PLAN_STAGE19_V381 -->
+## অধ্যায় BN — Home IMDb rating chips (v381)
+- Home-এ ⭐ IMDb Rating chips: আসল feed rating count (★8.0+/7.5+/7.0+/6.5+), 18+ বাদ।
+- Tap = আসল smart search "imdb X+" চলবে; শুধু যাচাই করা rating-ওয়ালা টাইটেল, সেরা আগে।
+- Live TV/18+ অবস্থায় section লুকানো থাকবে। Marker `MASTER_PLAN_STAGE19_V381` হারালে bug-scan-এ বাগ।
