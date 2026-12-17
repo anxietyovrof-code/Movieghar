@@ -1597,3 +1597,9 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - মালিকের নির্দেশ: হিন্দি/বাংলা/উর্দু ডাব চিপ হোমের উপরে থাকবে না; শুধু সার্চে গেলে (focus) সার্চের নিচে দেখাবে, ট্যাপে আসল language filter বসবে (সব kind, উর্দুতে পাকিস্তানি ড্রামাসহ)।
 - COLLECTIONS থেকে dub tile বাদ; Languages chips-এ DUB_LANGS বাদ; `#mgDubBar` search-wrap-এর পরে, hidden until focus।
 - Marker `DUB_SEARCH_CHIPS_V394` হারালে bug-scan-এ বাগ।
+
+<!-- DESKTOP_CLEAR_SEARCH_V395 -->
+## অধ্যায় CB — Desktop layout + clear search (v395)
+- Desktop (>=1024px): centred 1440px shell, filters 4-column, chips wrap, row scrollbar visible, modal centred; phone layout বদলাবে না।
+- Search placeholder-এ movie/series/natok/actor স্পষ্ট থাকবে; / বা Ctrl/Cmd+K search focus, Escape clear, .search-kbd hint desktop-এ দেখাবে।
+- Marker `DESKTOP_CLEAR_SEARCH_V395` হারালে bug-scan-এ বাগ।

@@ -301,3 +301,12 @@ G. Google indexing + custom domain (owner money decision).
   they appear only under the search box on search focus, tap applies
   the real language filter (all kinds). Free-AI guide ch. CA +
   bug-scan marker DUB_SEARCH_CHIPS_V394.
+
+## Desktop + clear search (v395, 2026-12-17)
+- Desktop-style test: >=1024px centred 1440px shell (1600px on wide),
+  8 filters in 2 clean rows of 4, chips wrap, visible row scrollbars,
+  centred modals, 6-column collections. Phone layout untouched.
+- Search clearly understandable: placeholder names movie/series/natok/actor,
+  larger gold-bordered box, visible / key hint, / or Ctrl/Cmd+K focuses
+  search, Escape clears. Free-AI guide ch. CB + marker
+  DESKTOP_CLEAR_SEARCH_V395.

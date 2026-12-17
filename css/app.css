@@ -874,3 +874,31 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .mg-dub-bar{order:3;flex:1 0 100%;width:100%}
 html{scroll-padding-top:9.5rem}
 @media (max-width:420px){html{scroll-padding-top:12.5rem}}
+
+/* DESKTOP_CLEAR_SEARCH_V395: desktop-style test + clearly understandable search.
+   Phone layout untouched; >=1024px gets a centred 1440px shell, roomier
+   4-column filters (8 selects = 2 clean rows), wrapping chips, visible row
+   scrollbars, centred modals and a larger, plainly-labelled search box. */
+.search-kbd{display:none}
+@media (min-width:1024px){
+  .site-head .topbar,.site-head .tabs{width:min(1440px,100%);margin-left:auto;margin-right:auto;box-sizing:border-box}
+  .search-wrap{max-width:720px}
+  .search-wrap input{min-height:3rem;font-size:1rem;padding-left:2.7rem;padding-right:6.2rem;background:#171717;border:1px solid rgba(212,175,55,.38)}
+  .search-wrap input::placeholder{color:#d8d2c2;opacity:.92}
+  .search-ico{left:1rem;width:1.2rem;height:1.2rem;color:var(--accent)}
+  .search-kbd{display:flex;align-items:center;justify-content:center;position:absolute;right:5.15rem;width:1.55rem;height:1.55rem;border:1px solid rgba(255,255,255,.22);border-bottom-width:2px;border-radius:6px;background:rgba(255,255,255,.07);color:#e8e0c8;font:700 .82rem var(--font-sans);pointer-events:none}
+  .search-wrap:focus-within .search-kbd{opacity:.35}
+  .row-sec,.grid-sec,.filters,.providers-sec,.discover-sec,.live-linkouts,.footer{max-width:1440px;padding-left:2rem;padding-right:2rem;box-sizing:border-box}
+  .hero-body{padding-left:max(2.6rem,calc((100vw - 1440px)/2 + 2rem))}
+  .filters{grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}
+  .genre-chips{flex-wrap:wrap;overflow:visible}
+  .collections{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .collection-series{grid-column:span 2}
+  .row{scrollbar-width:thin;scrollbar-color:rgba(212,175,55,.55) transparent;overscroll-behavior-x:contain}
+  .row::-webkit-scrollbar{height:8px}.row::-webkit-scrollbar-thumb{background:rgba(212,175,55,.45);border-radius:999px}
+  .modal{align-items:center;padding:1.5rem;box-sizing:border-box}
+  .modal-card{border-radius:20px;max-height:92vh}
+  .detail-card{max-width:900px}
+  .tab:hover,.pill-btn:hover{transform:translateY(-1px)}
+}
+@media (min-width:1600px){.row-sec,.grid-sec,.filters,.providers-sec,.discover-sec,.footer{max-width:1600px}}

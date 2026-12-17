@@ -2,9 +2,9 @@
  "checkedAt": "2026-12-17T20:47:39+06:00",
  "liveChannels": 101,
  "recentFixes": [
+  "Desktop layout + clear search: bigger labelled search, / shortcut, roomy filters (v395)",
   "Dub chips moved under search only, removed from Home top (v394)",
-  "Sticky top buttons: Home/Movies/Series tabs always visible on scroll (v393)",
-  "Master plan stage 30: Home Comedy row, real genre filter (v392)"
+  "Sticky top buttons: Home/Movies/Series tabs always visible on scroll (v393)"
  ],
  "titles": {
   "total": 4626,
@@ -12,5 +12,5 @@
   "series": 469,
   "natoks": 2076
  },
- "version": "v394"
+ "version": "v395"
 }
