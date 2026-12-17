@@ -1554,3 +1554,9 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - See All, Filters-এর A-Rated select আর smart search "a rated movie" — তিনটাই আসল `S.filters.aRated` / `mgSmartMatch` দিয়ে চলবে।
 - A-rated মানে normal catalog (Home/search-এ থাকবে), 18+ নয়; অনুমানে aRated বসানো যাবে না।
 - Marker `MASTER_PLAN_STAGE25_V387` হারালে bug-scan-এ বাগ।
+
+<!-- MASTER_PLAN_STAGE26_V388 -->
+## অধ্যায় BU — Home Telefilms row (v388)
+- Home-এ 📺 Telefilms সারি: শুধু আসল `genre==='Telefilm'` feed টাইটেল, newest first, 18+ বাদ, row repeat নয়।
+- See All = আসল genre filter `Telefilm` বসবে; telefilm kind `natok`-ই থাকবে, Movies tab-এ যাবে না।
+- Marker `MASTER_PLAN_STAGE26_V388` হারালে bug-scan-এ বাগ।

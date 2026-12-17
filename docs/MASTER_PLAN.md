@@ -187,7 +187,8 @@ D. DONE v364 maintenance + analytics export; DONE v365 Top Rated +
     DONE v384 Home Top Actors chips (real cast counts, tap = actor search);
     DONE v385 Home Top Directors chips (real director counts, tap = director search);
     DONE v386 Home Top Writers chips + director/writer feed preservation fix;
-    DONE v387 Home A-Rated Movies row + A-Rated filter/smart search.
+    DONE v387 Home A-Rated Movies row + A-Rated filter/smart search;
+    DONE v388 Home Telefilms row (real genre Telefilm, See All = genre filter).
    Radio/EPG still C.
 E. Code-splitting/minification only with full QA regression pass.
 F. Server-dependent: Google sign-in/public accounts, true sync, push
@@ -253,3 +254,9 @@ G. Google indexing + custom domain (owner money decision).
   wired through S.filters.aRated / mgSmartMatch; no login/mail wall,
   player untouched. Manifest version aligned v380 -> v387.
 - Free-AI guide ch. BT + bug-scan marker MASTER_PLAN_STAGE25_V387.
+
+## Stage 26 done (v388, 2026-12-17)
+- Home 📺 Telefilms row (§2): real genre==='Telefilm' feed titles
+  only (93 at v388, kind natok), newest first, no row repeats,
+  18+ excluded, See All sets the real genre filter.
+- Free-AI guide ch. BU + bug-scan marker MASTER_PLAN_STAGE26_V388.
