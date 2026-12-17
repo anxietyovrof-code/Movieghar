@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-17T18:39:40.690175+06:00",
+ "checkedAt": "2026-12-17T19:03:19.629112+06:00",
  "liveChannels": 101,
  "recentFixes": [
   "Master plan stage 1: search history, offline notice, Terms (v363)",
@@ -7,10 +7,10 @@
   "A-Z audit v361: skip-link, smooth scroll, QA fix, status refresh"
  ],
  "titles": {
-  "total": 4619,
   "movies": 2076,
+  "natoks": 2073,
   "series": 470,
-  "natoks": 2073
+  "total": 4619
  },
  "version": "v366"
 }
