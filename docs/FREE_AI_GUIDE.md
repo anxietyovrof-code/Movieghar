@@ -1483,3 +1483,8 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 ## অধ্যায় BI — Home genre chips (v376)
 - Home-এ 🎭 Genres chips: আসল feed genre count (top 12), 18+ বাদ।
 - Tap = আসল genre filter বসে। Marker `MASTER_PLAN_STAGE14_V376` হারালে bug-scan-এ বাগ।
+
+<!-- MASTER_PLAN_STAGE15_V377 -->
+## অধ্যায় BJ — Home industry chips (v377)
+- Home-এ 🌍 Industries chips: আসল feed industry count (top 12), 18+ বাদ।
+- Tap = আসল industry filter বসে। Marker `MASTER_PLAN_STAGE15_V377` হারালে bug-scan-এ বাগ।
