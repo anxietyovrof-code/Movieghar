@@ -1578,3 +1578,9 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - Home-এ 👻 Horror সারি: শুধু আসল genre==='Horror' টাইটেল, newest first, repeat নয়, 18+ বাইরে, Kids Mode-এ লুকানো; See All আসল genre filter বসাবে।
 - Visitor-দের Google/mail login wall কখনো নয় (মালিকের নির্দেশ)।
 - Marker `MASTER_PLAN_STAGE29_V391` হারালে bug-scan-এ বাগ।
+
+<!-- MASTER_PLAN_STAGE30_V392 -->
+## অধ্যায় BY — Home Comedy row (v392)
+- Home-এ 😂 Comedy সারি: শুধু আসল genre==='Comedy' টাইটেল, newest first, repeat নয়, 18+ বাইরে; See All আসল genre filter বসাবে।
+- Visitor-দের Google/mail login wall কখনো নয় (মালিকের নির্দেশ)।
+- Marker `MASTER_PLAN_STAGE30_V392` হারালে bug-scan-এ বাগ।

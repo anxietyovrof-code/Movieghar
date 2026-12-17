@@ -188,7 +188,9 @@ D. DONE v364 maintenance + analytics export; DONE v365 Top Rated +
     DONE v385 Home Top Directors chips (real director counts, tap = director search);
     DONE v386 Home Top Writers chips + director/writer feed preservation fix;
     DONE v387 Home A-Rated Movies row + A-Rated filter/smart search;
-    DONE v388 Home Telefilms row (real genre Telefilm, See All = genre filter).
+    DONE v388 Home Telefilms row (real genre Telefilm, See All = genre filter);
+    DONE v389 Home Documentaries row; DONE v390 Home Animation row;
+    DONE v391 Home Horror row; DONE v392 Home Comedy row.
    Radio/EPG still C.
 E. Code-splitting/minification only with full QA regression pass.
 F. Server-dependent: Google sign-in/public accounts, true sync, push
@@ -280,3 +282,10 @@ G. Google indexing + custom domain (owner money decision).
   hidden in Kids Mode, See All sets the real genre filter.
   No Google/mail login wall for visitors (owner instruction).
 - Free-AI guide ch. BX + bug-scan marker MASTER_PLAN_STAGE29_V391.
+
+## Stage 30 done (v392, 2026-12-17)
+- Home 😂 Comedy row (§2): real genre==='Comedy' feed titles only
+  (329 non-adult in the v391 feed), newest first, no row repeats, 18+ excluded,
+  See All sets the real genre filter. No Google/mail login wall
+  for visitors (owner instruction).
+- Free-AI guide ch. BY + bug-scan marker MASTER_PLAN_STAGE30_V392.
