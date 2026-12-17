@@ -1,28 +1,28 @@
 {
  "addedLast7Days": {
-  "movie": 550,
-  "natok": 724,
-  "series": 205
+  "movie": 446,
+  "natok": 666,
+  "series": 180
  },
- "addedLast7DaysTotal": 1479,
+ "addedLast7DaysTotal": 1292,
  "bugScan": {
-  "checkedAt": "2026-12-17T17:23:04.865631+00:00",
-  "entries": 4622,
+  "checkedAt": "2026-12-17T18:24:57.816031+00:00",
+  "entries": 4631,
   "counts": {
    "missing poster": 0,
    "missing year": 77,
    "missing genre": 86,
-   "missing cast": 592,
+   "missing cast": 601,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
    "series no episodes": 0,
    "statusAgeHours": 0.0,
    "swPrefix": "movieghar",
-   "swVersion": "v406",
+   "swVersion": "v407",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 34,
+   "singleEpisodeSeries": 32,
    "singleEpisodeSample": [
     "Takar Kache Bikri (টাকার কাছে বিক্রি)",
     "Nokkhotrer Jalana (নক্ষত্রের জানালা)",
@@ -38,8 +38,8 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 469,
-    "episodes": 23291,
-    "singleEpisodeSeries": 29,
+    "episodes": 23419,
+    "singleEpisodeSeries": 27,
     "gappedSeries": 73,
     "reminderQueue": [
      {
@@ -155,20 +155,6 @@
       ]
      },
      {
-      "name": "Munawwara Ka Khadim - Eng Sub Sehar Khan Hamza Sohail",
-      "providerName": "HUM TV (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-17",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
       "name": "Nokkhotrer Jalana (নক্ষত্রের জানালা)",
       "providerName": "My TV (Official)",
       "episodes": 1,
@@ -232,20 +218,6 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-13",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "Ye Dil Mera",
-      "providerName": "A Plus Entertainment (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-17",
       "reasons": [
        "single-episode",
        "recently active (running?)",
@@ -461,11 +433,65 @@
        "recently active (running?)",
        "new series"
       ]
+     },
+     {
+      "name": "Ghulam Rasool Cartoon Series",
+      "providerName": "Kids Land (Official)",
+      "episodes": 22,
+      "maxEpisode": 206,
+      "missingCount": 205,
+      "missingSample": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ],
+      "lastAdded": "2026-12-17",
+      "reasons": [
+       "205 missing episode(s)",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Grift",
+      "providerName": "Geo Kahani (Official)",
+      "episodes": 78,
+      "maxEpisode": 242,
+      "missingCount": 164,
+      "missingSample": [
+       75,
+       76,
+       77,
+       78,
+       79,
+       80,
+       81,
+       82,
+       83,
+       84,
+       85,
+       86
+      ],
+      "lastAdded": "2026-12-16",
+      "reasons": [
+       "164 missing episode(s)",
+       "recently active (running?)",
+       "new series"
+      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 23291,
+   "totalEpisodes": 23419,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -480,16 +506,16 @@
     "proposals": [],
     "autoFixable": [],
     "swPrefix": "movieghar",
-    "swVersion": "v406",
+    "swVersion": "v407",
     "statusAgeHours": 0.0,
-    "statusTitles": 4622,
-    "appVersion": "v406",
-    "manifestVersion": "v406",
-    "sitemapLastmod": "2026-12-17",
-    "backupAgeHours": 2.0,
+    "statusTitles": 4631,
+    "appVersion": "v407",
+    "manifestVersion": "v407",
+    "sitemapLastmod": "2026-12-18",
+    "backupAgeHours": 3.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-17",
-    "daysSinceNewest": 0,
+    "daysSinceNewest": 1,
     "fresh": true
    },
    "oembedSampleDead": []
@@ -500,18 +526,20 @@
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
-   "34 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 29 single-episode + 73 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "32 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 27 single-episode + 73 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
    "rule": "অনবরত বাগ ফিক্স: প্রতি ঘণ্টায় স্ক্যান→নিরাপদ ফিক্স→আবার স্ক্যান, বলতে হবে না; কোড/প্লেয়ার বাগ জোরে রিপোর্টে থাকবে যতক্ষণ না ঠিক হয় (v286)",
    "rounds": 2,
    "fixed": [
+    "totalEpisodes->12: AI Junior (এআই জুনিয়র)",
+    "totalEpisodes->40: Khafa Eng Sub Mikaal Zulfiqar - Hira Mani - Saif Ali Khan",
     "az-maintain: status/sitemap/version refreshed",
     "az-maintain: status/sitemap/version refreshed"
    ],
-   "fixedCount": 2,
+   "fixedCount": 4,
    "remainingBugs": [
     "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club"
    ],
@@ -519,12 +547,12 @@
   }
  },
  "byKind": {
-  "movie": 2071,
+  "movie": 2080,
   "natok": 2082,
   "series": 469
  },
  "complaints": {
-  "checkedAt": "2026-12-17T17:22:53.690987+00:00",
+  "checkedAt": "2026-12-17T18:24:45.235210+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -628,27 +656,27 @@
  },
  "duplicateIds": 0,
  "duplicateTitleYearProvider": 5,
- "generatedDate": "2026-12-17",
+ "generatedDate": "2026-12-18",
  "health": {
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 2.0,
+   "ageHours": 3.0,
    "entries": 4635,
    "present": true
   },
-  "checkedDate": "2026-12-17",
-  "daysSinceNewestAddition": 0,
-  "feedEntries": 4622,
+  "checkedDate": "2026-12-18",
+  "daysSinceNewestAddition": 1,
+  "feedEntries": 4631,
   "hosts": [
    {
-    "feedEntries": 4621,
+    "feedEntries": 4631,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4621,
+    "feedEntries": 4631,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -671,7 +699,7 @@
   "site": "Movieghar",
   "status": "ok",
   "swPrefix": "movieghar",
-  "swVersion": 406,
+  "swVersion": 407,
   "verdict": "ok"
  },
  "lastRestore": {
@@ -736,10 +764,10 @@
    "reason": "same title+year+provider tikka (2022)"
   }
  ],
- "mergeProposalsDate": "2026-12-17",
- "moviesTotal": 2071,
+ "mergeProposalsDate": "2026-12-18",
+ "moviesTotal": 2080,
  "moviesWithCast": 1479,
- "moviesWithGenre": 1986,
+ "moviesWithGenre": 1995,
  "newestTitles": [
   {
    "addedDate": "2026-12-17",
@@ -852,6 +880,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4622,
+ "totalTitles": 4631,
  "windowDays": 7
 }
