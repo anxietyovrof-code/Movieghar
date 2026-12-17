@@ -1514,3 +1514,9 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - Home-এ ⭐ IMDb Rating chips: আসল feed rating count (★8.0+/7.5+/7.0+/6.5+), 18+ বাদ।
 - Tap = আসল smart search "imdb X+" চলবে; শুধু যাচাই করা rating-ওয়ালা টাইটেল, সেরা আগে।
 - Live TV/18+ অবস্থায় section লুকানো থাকবে। Marker `MASTER_PLAN_STAGE19_V381` হারালে bug-scan-এ বাগ।
+
+<!-- MASTER_PLAN_STAGE20_V382 -->
+## অধ্যায় BO — Home Browse kind chips (v382)
+- Home-এ 🎬 Browse chips: আসল feed kind count (Movies/Series/Natoks), 18+ বাদ।
+- Tap = আসল Movies/Series/Natok tab খুলবে (setTab)।
+- Live TV/18+ অবস্থায় section লুকানো থাকবে। Marker `MASTER_PLAN_STAGE20_V382` হারালে bug-scan-এ বাগ।

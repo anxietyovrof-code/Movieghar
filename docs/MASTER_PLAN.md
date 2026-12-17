@@ -181,7 +181,8 @@ D. DONE v364 maintenance + analytics export; DONE v365 Top Rated +
     DONE v378 Home language chips (real feed language counts, English label, tap = language filter);
     DONE v379 Home country chips + Country filter (real feed country counts, English label, tap/select = country filter);
     DONE v380 Home year chips (real feed year counts, newest first, tap = year filter);
-    DONE v381 Home IMDb rating chips (real feed rating counts, tap = smart search imdb X+).
+    DONE v381 Home IMDb rating chips (real feed rating counts, tap = smart search imdb X+);
+    DONE v382 Home Browse kind chips (real feed kind counts, tap = Movies/Series/Natok tab).
    Radio/EPG still C.
 E. Code-splitting/minification only with full QA regression pass.
 F. Server-dependent: Google sign-in/public accounts, true sync, push
@@ -206,3 +207,8 @@ G. Google indexing + custom domain (owner money decision).
   (★8.0+/7.5+/7.0+/6.5+), 18+ excluded; tap runs real smart
   search "imdb X+", verified ratings only, best first.
 - Free-AI guide ch. BN + bug-scan marker MASTER_PLAN_STAGE19_V381.
+
+## Stage 20 done (v382, 2026-12-17)
+- Home 🎬 Browse chips (§2): real feed kind counts
+  (Movies/Series/Natoks), 18+ excluded; tap opens the real tab.
+- Free-AI guide ch. BO + bug-scan marker MASTER_PLAN_STAGE20_V382.
