@@ -1,13 +1,13 @@
 {
  "addedLast7Days": {
   "movie": 504,
-  "natok": 700,
+  "natok": 701,
   "series": 203
  },
- "addedLast7DaysTotal": 1407,
+ "addedLast7DaysTotal": 1408,
  "bugScan": {
-  "checkedAt": "2026-12-17T03:21:10.182201+00:00",
-  "entries": 4563,
+  "checkedAt": "2026-12-17T04:22:51.134398+00:00",
+  "entries": 4564,
   "counts": {
    "missing poster": 2,
    "missing year": 77,
@@ -500,11 +500,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v353",
     "statusAgeHours": 0.0,
-    "statusTitles": 4563,
+    "statusTitles": 4564,
     "appVersion": "v353",
     "manifestVersion": "v350",
     "sitemapLastmod": "2026-12-17",
-    "backupAgeHours": 9.0,
+    "backupAgeHours": 10.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-17",
     "daysSinceNewest": 0,
@@ -542,11 +542,11 @@
  },
  "byKind": {
   "movie": 2038,
-  "natok": 2056,
+  "natok": 2057,
   "series": 469
  },
  "complaints": {
-  "checkedAt": "2026-12-17T03:21:02.291434+00:00",
+  "checkedAt": "2026-12-17T04:22:37.166746+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -622,13 +622,13 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 9.0,
+   "ageHours": 10.0,
    "entries": 4539,
    "present": true
   },
   "checkedDate": "2026-12-17",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4563,
+  "feedEntries": 4564,
   "hosts": [
    {
     "feedEntries": 4563,
@@ -841,6 +841,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4563,
+ "totalTitles": 4564,
  "windowDays": 7
 }
