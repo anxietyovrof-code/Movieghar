@@ -1357,3 +1357,18 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
   (এক সিরিজে সর্বোচ্চ ৫), cloud ২০ — guard পেরিয়ে গণ-মোছা নয়,
   বাকি পরের ঘণ্টায়। আর্কাইভ আগে লিখে তারপর feed; feed guard
   আটকালে আর্কাইভ rollback হবে যাতে কিছুই না হারায়।
+
+
+## AV. Modern Website Master Plan — staged (মালিক 2026-12-17)
+
+<!-- MASTER_PLAN_STAGE1_V363 -->
+- মালিকের ১৭-অংশের master plan `docs/MASTER_PLAN.md`-তে point-by-point
+  সত্য হিসাবসহ রাখা। Marker `MASTER_PLAN_STAGE1_V363` হারালে bug-scan-এ বাগ।
+- নিয়ম: আগে audit, তারপর staged ছোট ধাপ; কার্যকর ফিচার/প্লেয়ার freeze
+  ভাঙা যাবে না; ডেমো/ভুয়া বাটন নয় — প্রতিটা ফিচার সত্যিই কাজ করতে হবে;
+  push-এর আগে backup + syntax/QA test; শেষে সত্য remaining list।
+- Stage 1 (v363): search history chips (local, clear সহ), offline/online
+  notice, Terms notice। বাকি ধাপ MASTER_PLAN.md অনুযায়ী একে একে।
+- সার্ভার লাগে এমন জিনিস (true account sync, push notification, EPG,
+  comments server) static site-এ ভুয়া বানানো যাবে না — remaining-এ
+  সৎভাবে থাকবে যতক্ষণ সার্ভার/অ্যাকাউন্ট সত্যিই না হয়।

@@ -7981,6 +7981,7 @@ SUBTITLE_HIGHER_V336 = True  # owner 2026-12-15 evening: a little higher still (
 AI_IMPORT_V339 = True  # owner 2026-12-15: paste JSON/list from ANY other AI in Admin and add (docs/AI_IMPORT_GUIDE.md); owner imports are his decision, Muse/free AI stay legal-only (guide ch. AN)
 CHATGPT_ANY_AI_V346 = True
 FREE_AI_TIMEOUT_FIX2_V350 = True
+MASTER_PLAN_STAGE1_V363 = True  # owner 2026-12-17 master plan staged: audit first, preserve features/player freeze, no fake buttons, backup+test before push, truthful remaining list in docs/MASTER_PLAN.md (guide ch. AV)
 DEAD_LINK_AUTO_RESTORE_V360 = True  # owner 2026-12-17: dead link auto-hide (reversible archive in ai-report deadLinks), alive again = auto restore exact entry; ownerAdded cloud rows never deleted, only hidden; tombstones win (guide ch. AU)
 BOKULPUR_SEASON_GUARD_V350 = True  # S2+ only explicitly season-marked titles (guide ch. AT)  # series budget 720s, in-loop deadline, call timeouts clamped (guide ch. AT)
 # owner 2026-12-16: ChatGPT/any-AI owner lane isolated (ownerAdded, never delete/hide/rewrite, duplicates skipped at import); Muse/free-AI lane stays legal-only, never preload import box (guide ch. AQ)
@@ -8012,7 +8013,7 @@ FRESH_CODE_MARKERS = {
                   "renderDiscovery", "detailSimilar", "mgBulkBox",
                   "mgFeedback", "mgRate", "BOOST_LEVELS",
                   "boostSafeSource", "isPakistaniDrama", "cc_load_policy",
-                  "ytEnableSubtitles", "ytSubAutoFrame", "mgSubCurrentId", "mg-sub-safe", "mgSubLinePct", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "CHATGPT_ANY_AI_V346", "mgAiParseImport", "mgAiNormalize", "MG_AI_IMPORT_PROMPT", "mgOwnerParseLink", "mgOwnerAutoFill", "ownerAdded", "DEAD_LINK_AUTO_RESTORE_V360", "mgDeadLinkSet",  # v335 subtitle in black below video any-language Bengali sub auto
+                  "ytEnableSubtitles", "ytSubAutoFrame", "mgSubCurrentId", "mg-sub-safe", "mgSubLinePct", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "CHATGPT_ANY_AI_V346", "mgAiParseImport", "mgAiNormalize", "MG_AI_IMPORT_PROMPT", "mgOwnerParseLink", "mgOwnerAutoFill", "ownerAdded", "DEAD_LINK_AUTO_RESTORE_V360", "mgDeadLinkSet", "MASTER_PLAN_STAGE1_V363",  # v335 subtitle in black below video any-language Bengali sub auto
                   "translationLanguage", "loadModule", "upload.wikimedia.org",  # v288 legal free sources
                   "imdb-rating-badge", "IMDb \u2605",
                   "ytFastStartQuality", "interleaveHome", "renderTrending",
@@ -8026,7 +8027,7 @@ FRESH_CODE_MARKERS = {
     "css/app.css": ("LIVE_TV_ONLY_V324", "PERF_DEEP_V323", "PERF_NO_HANG_V322", "DOWNLOAD_QUALITY_V321", "dl-badge", "dl-main", "TRENDING_LAYOUT_V318", "mgTrendCountry", "mgShimmer", "mg-sub-safe", "::cue", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "56.25vw + 192px", "calc(100% - 160px)", "imdb-rating-badge", "mg-roadmap", "mg-kids", "mg-fav-star", "ROADMAP_MISSING_V313", "mg313-toast", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "oa-preview", "ai-import"),  # v289
     "player.html": ("og:title", "canonical", "মুভিঘর", "rel=\"icon\"", "icons/icon.svg"),
     "robots.txt": ("Sitemap:",),
-    "docs/FREE_AI_GUIDE.md": ("AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "PROBLEM_FIX_V325", "ADULT_LEGAL_SOURCES_V328", "ADULT_NEW_FIRST_V329", "ADULT_PLAY_FIX_V330", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332", "ALL_EPISODES_COMPLETE_V333", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "CHATGPT_ANY_AI_V346", "DEAD_LINK_AUTO_RESTORE_V360"),
+    "docs/FREE_AI_GUIDE.md": ("AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "PROBLEM_FIX_V325", "ADULT_LEGAL_SOURCES_V328", "ADULT_NEW_FIRST_V329", "ADULT_PLAY_FIX_V330", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332", "ALL_EPISODES_COMPLETE_V333", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "CHATGPT_ANY_AI_V346", "DEAD_LINK_AUTO_RESTORE_V360", "MASTER_PLAN_STAGE1_V363"),
     "scripts/free_ai_hunt.py": ("GOOD_MOVIE_MIN_RATING",
                                 "_good_movie_block",  # v284 good-movie gate
                                 "BUG_FIX_LOOP_MAX",

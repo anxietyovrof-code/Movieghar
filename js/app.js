@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v362'; /* DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v363'; /* MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -9263,3 +9263,59 @@ if ('serviceWorker' in navigator) {
   let _p=false;const _sched=()=>{if(_p)return;_p=true;setTimeout(()=>{_p=false;tick()},400)};new MutationObserver(_sched).observe(document.body,{childList:true,subtree:true}); /* PERF_DEEP_V323 */
   document.addEventListener('DOMContentLoaded',tick);tick();
 }catch(e){}})();
+
+/* MASTER_PLAN_STAGE1_V363 (owner 2026-12-17): search history chips,
+   offline/online notice, Terms notice. Real local features only, no fake
+   buttons, player code untouched. */
+(function(){
+  try{
+    var KEY='mg_search_history_v363';
+    var load=function(){try{var v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v.filter(function(x){return typeof x==='string'&&x.trim()}).slice(0,8):[]}catch(e){return[]}};
+    var save=function(a){try{localStorage.setItem(KEY,JSON.stringify(a.slice(0,8)))}catch(e){}};
+    var input=document.getElementById('searchInput');
+    if(input&&!document.getElementById('searchHistoryBar')){
+      var bar=document.createElement('div');bar.id='searchHistoryBar';bar.className='search-history-bar';bar.setAttribute('aria-label','Recent searches');bar.hidden=true;
+      var wrap=input.closest('.search-wrap');if(wrap&&wrap.parentNode)wrap.parentNode.insertBefore(bar,wrap.nextSibling);
+      var render=function(){
+        var items=load();bar.textContent='';bar.hidden=!items.length;if(!items.length)return;
+        var label=document.createElement('span');label.className='sh-label';label.textContent='🕘';bar.appendChild(label);
+        items.forEach(function(q){
+          var b=document.createElement('button');b.type='button';b.className='sh-chip';b.textContent=q;
+          b.onclick=function(){input.value=q;input.dispatchEvent(new Event('input',{bubbles:true}));input.focus();};
+          bar.appendChild(b);
+        });
+        var c=document.createElement('button');c.type='button';c.className='sh-chip sh-clear';c.textContent='✕';
+        c.setAttribute('aria-label','Clear search history');
+        c.onclick=function(){save([]);render();};bar.appendChild(c);
+      };
+      var timer=null;
+      input.addEventListener('input',function(){
+        clearTimeout(timer);
+        timer=setTimeout(function(){
+          var q=input.value.trim();if(q.length<2)return;
+          var items=load().filter(function(x){return x.toLowerCase()!==q.toLowerCase()});
+          items.unshift(q);save(items);render();
+        },1200);
+      });
+      input.addEventListener('focus',render);render();
+    }
+    if(!document.getElementById('mgOfflineNotice')){
+      var note=document.createElement('div');note.id='mgOfflineNotice';note.className='mg-offline-notice';note.hidden=true;
+      note.setAttribute('role','status');document.body.appendChild(note);
+      var show=function(on){
+        note.hidden=false;
+        note.textContent=on?'✅ ইন্টারনেট ফিরেছে / Back online':'⚠️ ইন্টারনেট নেই — সেভ করা পেজ দেখাচ্ছে / Offline — showing saved pages';
+        if(on)setTimeout(function(){note.hidden=true},3500);
+      };
+      window.addEventListener('offline',function(){show(false)});
+      window.addEventListener('online',function(){show(true)});
+      if(!navigator.onLine)show(false);
+    }
+    var priv=document.getElementById('privacyNotice');
+    if(priv&&!document.getElementById('termsNotice')){
+      var t=document.createElement('p');t.className='hint';t.id='termsNotice';
+      t.textContent='📜 Terms / শর্ত: মুভিঘর শুধু অফিসিয়াল/অনুমোদিত ফ্রি সোর্সের লিংক দেখায়; ভিডিওর অধিকার মূল মালিকের। 18+ অংশ শুধু প্রাপ্তবয়স্কদের জন্য। ভাঙা লিংক বা অভিযোগ থাকলে অভিযোগ বক্সে জানান — যাচাই করে ঠিক করা হবে।';
+      priv.parentNode.insertBefore(t,priv.nextSibling);
+    }
+  }catch(e){}
+})();

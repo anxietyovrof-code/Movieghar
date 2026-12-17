@@ -1,0 +1,75 @@
+# MOVIEGHAR — Modern Website Upgrade Master Plan (staged, truthful)
+
+Owner plan 2026-12-17. Rule: audit first, staged small steps, preserve all
+working features + player freeze, no demo/fake buttons, backup + test before
+every push, truthful remaining list. Marker MASTER_PLAN_STAGE1_V363.
+
+## Stage 1 done (v363, 2026-12-17)
+- Search history chips (localStorage, click-to-search, clear button)
+- Offline/online notice (saved-page message)
+- Terms notice beside Privacy in guide panel
+- This point-by-point account + free-AI guide ch. AV + bug-scan marker
+- Backup of v362 files kept before edit; JS syntax checked
+
+## Already existed before this plan (verified in audit)
+1 UI/UX: responsive, AMOLED dark, themes, skeleton, glass, touch effects,
+  one-hand mobile. Light mode: theme exists in settings (verify on phone).
+2 Home: hero (Movies tab), Trending, Recently Added (all new first),
+  Continue Watching, Recommended/For You, Top/Hidden Gems, genre/country
+  rows, See All. Upcoming: only if real data exists — no fake row.
+3 Search: instant, voice any-language, Bangla/English, fuzzy spelling,
+  actor/director/genre, suggestions, advanced filters year/country/
+  language/rating. Search history added v363.
+4 Player (FROZEN v209 appearance): HLS, auto quality 720p→1080p, subtitles
+  Bangla/English below picture, speed, PiP, fullscreen/landscape, resume,
+  skip intro/recap, next episode, cast where supported. DASH: not used
+  (no DASH sources; adding unused code = fake). 144p: never (720p minimum
+  owner rule). Multiple audio: only where source provides it.
+5 User: watchlist, favorites, history, continue, multiple profiles, Kids +
+  parental, encrypted sync code, Supabase admin/catalog. Google sign-in /
+  public registration / true cross-device account sync: NOT complete.
+6 AI: similar/recommended, metadata auto-fill (owner add name/link),
+  duplicate detection, genre/category suggestion. Natural-language AI
+  assistant + AI subtitle translation: partial (auto-translate captions
+  exist; chat assistant does not).
+7 Details: poster, synopsis, cast, director, year, IMDb rating, country,
+  language, genre, related/similar, episode guide, seasons. Trailer/
+  backdrop/producer/company: only where verified data exists — gaps remain,
+  never guessed.
+8 Live TV: 101 channels, news/sports/entertainment, categories, channel
+  search, favorite channels, live status auto-replace. Radio + EPG: not yet
+  (needs verified 24/7 radio streams / real programme data).
+9 Performance: lazy posters, cache-first SW, reduced-data mode, slow-net
+  handling, offline shell. Code-splitting/minification: not yet (single
+  app.js; staged later only with full regression test).
+10 PWA: installable, icon, offline shell, auto-update reload, app-like nav.
+  Push notifications: not yet (needs server/VAPID + permission flow).
+11 Security: HTTPS, CSP, admin role/PIN/TOTP local, Supabase RLS, input
+  validation, no secrets in public JS, Privacy + Terms (v363). Server rate
+  limiting / CSRF: static site limits — real protection = account 2FA.
+12 Admin: panel, view analytics, movie/series/Live TV management, import/
+  export, bulk, metadata auto-fill, broken/dead-link auto-check + restore,
+  backup/restore, activity log, roles. Maintenance mode: not yet.
+13 Community: rating, share, report broken link/complaint box, recently
+  popular. Reviews/comments/like-dislike/public watchlist sharing: not yet
+  (needs server + moderation; never fake).
+14 SEO: Search Console verified, sitemap, robots, canonical, structured
+  data, OG/Twitter, 404, favicon/branding. Google indexing: pending.
+  Custom domain: needs money (~1000-1500 BDT/yr) — owner decision.
+15 Accessibility: skip-link, aria labels, contrast, larger text, captions,
+  reduced motion, touch targets. Full screen-reader audit: staged later.
+16 Monitoring: health watch, error log, broken link/image checks, backup,
+  version history, rollback doc. Cross-browser/real-device: owner phone is
+  ground truth; smoothness confirmation still pending.
+17 Future: Android/Google TV interface, multi-device sync, personalized
+  notifications, advanced analytics, multi-CDN — staged, server-dependent.
+
+## Remaining (truthful, next stages in order)
+A. Phone confirmation: smoothness, search history chips, offline notice.
+B. Metadata gaps (director/cast/rating/trailer/backdrop) — fill verified only.
+C. Radio (verified 24/7 only) + EPG if real data source found.
+D. Maintenance mode + admin analytics polish.
+E. Code-splitting/minification only with full QA regression pass.
+F. Server-dependent: Google sign-in/public accounts, true sync, push
+   notifications, comments/reviews, server rate limiting.
+G. Google indexing + custom domain (owner money decision).
