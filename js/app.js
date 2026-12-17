@@ -2341,7 +2341,8 @@ const LIVE_CHANNELS = [
   // v334 NBC_REFRESH_V334: ID refreshed 2026-12-15 18:15 sweep — xZEcWK5nezA ended (is_live False); new p2UYWjuci6g verified live (/live resolves, oEmbed 200 author "NBC News", watch-page isLiveContent/isLive true, playableInEmbed, channelId matches, 1080p, started 2026-12-15T11:33:35Z, "LIVE: NBC News NOW - Dec. 15").
   // v343 LIVE_REFRESH_V343: ID refreshed 2026-12-16 09:30 sweep — p2UYWjuci6g ended (is_live False); new WIADwJfzc90 verified live, oEmbed 200 author "NBC News", channelId matches, playableInEmbed, 1080p.
   // v348 NBC_REFRESH_V348: re-applied after concurrent v347 smooth push clobbered v347 NBC refresh; WIADwJfzc90 ended, YW-ZH8IGBt8 verified live, oEmbed 200 author "NBC News", channelId matches, playableInEmbed, 1080p (17:30 sweep).
-  { name: 'NBC News NOW', nameBn: 'এনবিসি নিউজ নাউ', cat: 'intl', youtubeId: 'YW-ZH8IGBt8', liveChannel: 'UCeY0bbntWzzVIaj2z3QigXg' },
+  // v353 NBC_REFRESH_V353: ID refreshed 2026-12-17 08:45 sweep — YW-ZH8IGBt8 ended (is_live False); new Mfm4BU605KA verified live (/live resolves, oEmbed 200 author "NBC News", channelId matches, watch-page isLiveContent/isLive true, playableInEmbed, 1080p, started 2026-12-16T22:59:06Z).
+  { name: 'NBC News NOW', nameBn: 'এনবিসি নিউজ নাউ', cat: 'intl', youtubeId: 'Mfm4BU605KA', liveChannel: 'UCeY0bbntWzzVIaj2z3QigXg' },
   // v53: CBC News + Fox Weather + CBS News 24/7 — verified 2026-12-05
   // 22:00 sweep (re-verified from 21:45 queue): CBC oEmbed "CBC News",
   // isLiveNow:true, 1080p, unbroken since 2025-04-10; Fox Weather
