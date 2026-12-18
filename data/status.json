@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-18T18:33:38.995985+06:00",
+ "checkedAt": "2026-12-18T19:22:57.333294+06:00",
  "liveChannels": 101,
  "recentFixes": [
   "বাগ ফিক্স v411: manifest version v409 থেকে v411 মিলানো হয়েছে (sw/status/app/manifest এক), free AI bug-scan-এ v408/v410 Live TV marker যোগ",
@@ -7,10 +7,10 @@
   "ডুপ্লিকেট ওয়ার্নিং v409: একই মুভি আগে থাকলে সতর্ক করবে, বাংলা/হিন্দি/উর্দু ডাব আলাদা হলে দুটোই যোগ হবে"
  ],
  "titles": {
-  "total": 4671,
-  "movies": 2095,
+  "total": 4674,
+  "movies": 2096,
   "series": 479,
-  "natoks": 2097
+  "natoks": 2099
  },
  "version": "v411"
 }
