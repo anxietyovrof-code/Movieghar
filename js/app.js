@@ -1946,7 +1946,8 @@ const LIVE_CHANNELS = [
   // 2026-11-27 ("This live stream recording is not available"); new
   // tA5zFy1KJJU verified: oEmbed author "Desh TV LIVE", isLive:true,
   // play OK, started 2026-12-05T07:29Z, max 1080p, embedding allowed.
-  { name: 'Desh TV', nameBn: 'দেশ টিভি', cat: 'bd', youtubeId: 'tA5zFy1KJJU', liveChannel: 'UCqyt55f3byoK8rjgO0LBe4Q' },
+  // v410 DESH_NBC_REFRESH_V410: tA5zFy1KJJU dead ("live stream recording is not available", 2026-12-18 10:45 sweep); BJLF2bdRebs verified live same channel (/live resolves, oEmbed 200 author "Desh TV LIVE", watch isLive true, 1080p).
+  { name: 'Desh TV', nameBn: 'দেশ টিভি', cat: 'bd', youtubeId: 'BJLF2bdRebs', liveChannel: 'UCqyt55f3byoK8rjgO0LBe4Q' },
   // v30: Gazi TV (GTV) promoted from link-out — verified 2026-12-03:
   // @gtvnewsupdate/live serves a live simulcast (oEmbed author "GTV News",
   // isLive:true, no end, max 1080p). v32 converted it to a channel-embed.
@@ -2544,7 +2545,8 @@ const LIVE_CHANNELS = [
   // v343 LIVE_REFRESH_V343: ID refreshed 2026-12-16 09:30 sweep — p2UYWjuci6g ended (is_live False); new WIADwJfzc90 verified live, oEmbed 200 author "NBC News", channelId matches, playableInEmbed, 1080p.
   // v348 NBC_REFRESH_V348: re-applied after concurrent v347 smooth push clobbered v347 NBC refresh; WIADwJfzc90 ended, YW-ZH8IGBt8 verified live, oEmbed 200 author "NBC News", channelId matches, playableInEmbed, 1080p (17:30 sweep).
   // v357 NBC_REFRESH_V357: ID refreshed 2026-12-17 17:30 sweep — Mfm4BU605KA ended (post_live); new xjkCRAqEJ0Y verified live (/live resolves, oEmbed 200 author "NBC News").
-  { name: 'NBC News NOW', nameBn: 'এনবিসি নিউজ নাউ', cat: 'intl', youtubeId: 'xjkCRAqEJ0Y', liveChannel: 'UCeY0bbntWzzVIaj2z3QigXg' },
+  // v410 DESH_NBC_REFRESH_V410: xjkCRAqEJ0Y ended (is_live False); rUIBfI8AZxM verified live same channel (/live resolves, oEmbed 200 author "NBC News", watch isLive true, 1080p).
+  { name: 'NBC News NOW', nameBn: 'এনবিসি নিউজ নাউ', cat: 'intl', youtubeId: 'rUIBfI8AZxM', liveChannel: 'UCeY0bbntWzzVIaj2z3QigXg' },
   // v53: CBC News + Fox Weather + CBS News 24/7 — verified 2026-12-05
   // 22:00 sweep (re-verified from 21:45 queue): CBC oEmbed "CBC News",
   // isLiveNow:true, 1080p, unbroken since 2025-04-10; Fox Weather
