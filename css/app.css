@@ -936,3 +936,9 @@ html.mg-tv .card,html.mg-tv button,html.mg-tv .tab{scroll-margin-top:10.5rem;scr
   html{font-size:20px}
   :root{--card-w:292px}
 }
+
+/* OWNER_DELETE_OBVIOUS_V409 */
+.oa-delete-hint{border:1px solid rgba(255,90,110,.45);background:rgba(255,90,110,.12);border-radius:10px;padding:.65rem .8rem}
+.admin-item{flex-wrap:wrap}
+.admin-item .oa-delete-btn{flex:none;min-height:44px;padding:.65rem 1rem;font-size:1rem;font-weight:800;background:#c62828;color:#fff;border:2px solid #ff8a80;border-radius:10px}
+.admin-item .oa-play-btn,.admin-item .oa-edit-btn{min-height:44px;font-weight:700}

@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v407'; /* OWNER_PAGE_LINK_NAME_FIX_V407 SUBTITLE_BELOW_WHITE_V407 OWNER_PAGE_LINK_V406 OWNER_ANY_SITE_LINK_V405 DOWNLOADABLE_ORIGINAL_V404 BUGFIX_SCAN_V403 INSTALL_ABOVE_CLEAN_V396 RESTORE_DUB_COLLECTIONS_V402 REMOVE_CHARGE_SINGULARITY_V401 SMART_CHIPS_REMOVE_V400 TOP_ACTORS_DEDUP_V399 TV_INTERFACE_V398 SEARCH_SUGGEST_V397 DESKTOP_CLEAR_SEARCH_V395 DUB_SEARCH_CHIPS_V394 STICKY_TABS_V393 MASTER_PLAN_STAGE30_V392 MASTER_PLAN_STAGE29_V391 MASTER_PLAN_STAGE28_V390 MASTER_PLAN_STAGE27_V389 MASTER_PLAN_STAGE26_V388 MASTER_PLAN_STAGE25_V387 MASTER_PLAN_STAGE24_V386 MASTER_PLAN_STAGE23_V385 MASTER_PLAN_STAGE22_V384 MASTER_PLAN_STAGE21_V383 MASTER_PLAN_STAGE20_V382 MASTER_PLAN_STAGE19_V381 MASTER_PLAN_STAGE18_V380 MASTER_PLAN_STAGE17_V379 MASTER_PLAN_STAGE16_V378 MASTER_PLAN_STAGE15_V377 MASTER_PLAN_STAGE14_V376 MASTER_PLAN_STAGE13_V375 MASTER_PLAN_STAGE12_V374 MASTER_PLAN_STAGE11_V373 MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v409'; /* OWNER_DELETE_OBVIOUS_V409 DUPLICATE_WARNING_V409 SSS_REFRESH_V408 OWNER_PAGE_LINK_NAME_FIX_V407 SUBTITLE_BELOW_WHITE_V407 OWNER_PAGE_LINK_V406 OWNER_ANY_SITE_LINK_V405 DOWNLOADABLE_ORIGINAL_V404 BUGFIX_SCAN_V403 INSTALL_ABOVE_CLEAN_V396 RESTORE_DUB_COLLECTIONS_V402 REMOVE_CHARGE_SINGULARITY_V401 SMART_CHIPS_REMOVE_V400 TOP_ACTORS_DEDUP_V399 TV_INTERFACE_V398 SEARCH_SUGGEST_V397 DESKTOP_CLEAR_SEARCH_V395 DUB_SEARCH_CHIPS_V394 STICKY_TABS_V393 MASTER_PLAN_STAGE30_V392 MASTER_PLAN_STAGE29_V391 MASTER_PLAN_STAGE28_V390 MASTER_PLAN_STAGE27_V389 MASTER_PLAN_STAGE26_V388 MASTER_PLAN_STAGE25_V387 MASTER_PLAN_STAGE24_V386 MASTER_PLAN_STAGE23_V385 MASTER_PLAN_STAGE22_V384 MASTER_PLAN_STAGE21_V383 MASTER_PLAN_STAGE20_V382 MASTER_PLAN_STAGE19_V381 MASTER_PLAN_STAGE18_V380 MASTER_PLAN_STAGE17_V379 MASTER_PLAN_STAGE16_V378 MASTER_PLAN_STAGE15_V377 MASTER_PLAN_STAGE14_V376 MASTER_PLAN_STAGE13_V375 MASTER_PLAN_STAGE12_V374 MASTER_PLAN_STAGE11_V373 MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -6826,7 +6826,7 @@ function renderRepoList() {
       row.append(inp, save, cancel);
       inp.focus();
     });
-    const del = h('button', { class: 'btn ghost', type: 'button', text: '✕' });
+    const del = h('button', { class: 'btn danger oa-delete-btn', type: 'button', text: '🗑️ ডিলিট', 'aria-label': 'ডিলিট করুন: ' + it.name }); /* OWNER_DELETE_OBVIOUS_V409: big red labelled delete, was tiny ✕ owner could not find */
     del.addEventListener('click', () => { removeCustomRepo(r.url); renderRepoList(); toast(t('repoRemoved')); });
     row.append(sw, edit, del); list.append(row);
   }
@@ -7387,11 +7387,49 @@ function mgOwnerBuildItem(parsed, eps) {
   if (item.poster && !isAllowedImageUrl(item.poster)) item.poster = parsed.poster || null;
   return item;
 }
+
+/* DUPLICATE_WARNING_V409: warn before adding a movie that already exists;
+   different dub versions (বাংলা/হিন্দি/উর্দু ডাবড) both allowed. */
+function mgDupNormName(s) {
+  return String(s || '').toLowerCase()
+    .replace(/bengali|bangla|hindi|urdu|dubbed|dub|বাংলা|হিন্দি|উর্দু|ডাবড|ডাব/g, ' ')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ').trim().replace(/\s+/g, ' ');
+}
+function mgDupLangKey(it) {
+  const l = String((it && it.language) || '').toLowerCase() + ' ' + String((it && it.name) || '').toLowerCase();
+  const dub = /dub|ডাব/.test(l);
+  if (/বাংলা|bengali|bangla/.test(l)) return dub ? 'bn-dub' : 'bn';
+  if (/হিন্দি|hindi/.test(l)) return dub ? 'hi-dub' : 'hi';
+  if (/উর্দু|urdu/.test(l)) return dub ? 'ur-dub' : 'ur';
+  if (/english|ইংরেজি/.test(l)) return 'en';
+  return '';
+}
+function mgDupCheck(item, extra) {
+  const pool = [...(S.library || []), ...(S.customTitles || []), ...(extra || [])];
+  const name = mgDupNormName(item.name);
+  for (const x of pool) {
+    if (!x || (item.id && x.id === item.id)) continue;
+    const sameLink = (item.youtubeId && x.youtubeId === item.youtubeId) ||
+      (item.videoUrl && x.videoUrl === item.videoUrl) ||
+      (item.embedUrl && x.embedUrl === item.embedUrl) ||
+      (item.sourceUrl && x.sourceUrl === item.sourceUrl);
+    if (sameLink) return x;
+    if (!name || mgDupNormName(x.name) !== name) continue;
+    if (item.year && x.year && Number(item.year) !== Number(x.year)) continue;
+    const a = mgDupLangKey(item), b = mgDupLangKey(x);
+    if (a && b && a !== b) continue; /* different dub/language version: both allowed */
+    return x;
+  }
+  return null;
+}
+function mgDupConfirm(item, dup) {
+  return confirm('⚠️ এই মুভি আগে থেকেই এড আছে: ' + dup.name +
+    (dup.year ? ' (' + dup.year + (dup.language ? ', ' + dup.language : '') + ')' : (dup.language ? ' (' + dup.language + ')' : '')) +
+    '\n\nতবুও আবার যোগ করবেন?');
+}
 async function mgOwnerSaveItem(item) {
-  const dup = S.customTitles.find(x => x.id !== item.id &&
-    ((item.youtubeId && x.youtubeId === item.youtubeId) || (item.videoUrl && x.videoUrl === item.videoUrl) ||
-     (item.embedUrl && x.embedUrl === item.embedUrl) || (item.sourceUrl && x.sourceUrl === item.sourceUrl))); /* OWNER_ANY_SITE_LINK_V405 */
-  if (dup && !window.__oaEditId) return { dup };
+  const dup = mgDupCheck(item); /* DUPLICATE_WARNING_V409: feed + owner-added, dub exception */
+  if (dup && !window.__oaEditId && !mgDupConfirm(item, dup)) return { dup };
   const ix = S.customTitles.findIndex(x => x.id === item.id);
   if (ix >= 0) S.customTitles[ix] = item; else S.customTitles.unshift(item);
   LS.set('titles', S.customTitles);
@@ -7674,13 +7712,10 @@ async function mgAiRunImport() {
     ? Array.from(checks).filter(c => c.checked).map(c => items[Number(c.dataset.idx)]).filter(Boolean)
     : items;
   if (!chosen.length) { if (msg) msg.textContent = '⚠ অন্তত একটায় টিক দিন।'; return; }
-  const seen = new Set();
-  for (const x of (S.library || [])) { if (x.youtubeId) seen.add('yt:' + x.youtubeId); if (x.videoUrl) seen.add('url:' + x.videoUrl); if (x.embedUrl) seen.add('url:' + x.embedUrl); if (x.sourceUrl) seen.add('url:' + x.sourceUrl); } /* OWNER_ANY_SITE_LINK_V405 */
   const added = []; let dup = 0;
   for (const it of chosen) {
-    const key = it.youtubeId ? 'yt:' + it.youtubeId : (it.videoUrl ? 'url:' + it.videoUrl : (it.embedUrl ? 'url:' + it.embedUrl : (it.sourceUrl ? 'url:' + it.sourceUrl : ''))); /* OWNER_ANY_SITE_LINK_V405 */
-    if (key && seen.has(key)) { dup++; continue; }
-    if (key) seen.add(key);
+    const existing = mgDupCheck(it, added); /* DUPLICATE_WARNING_V409 */
+    if (existing && !mgDupConfirm(it, existing)) { dup++; continue; }
     added.push(it);
   }
   if (!added.length) { if (msg) msg.textContent = 'ℹ️ সবগুলোই আগেই সাইটে আছে (' + dup + 'টা)।'; return; }
@@ -7708,17 +7743,17 @@ function renderAdminTitles() {
     const thumb = posterFor(it, true);
     if (thumb) row.append(h('img', { class: 'oa-thumb', src: thumb, alt: '', loading: 'lazy' }));
     row.append(h('span', { text: (it.adult ? '🔞 ' : '') + it.name + ' · ' + it.kind + (it.year ? ' · ' + it.year : '') + (it.episodes && it.episodes.length ? ' · ' + it.episodes.length + ' পর্ব' : '') }));
-    const play = h('button', { class: 'btn ghost', type: 'button', text: '▶' });
+    const play = h('button', { class: 'btn ghost oa-play-btn', type: 'button', text: '▶ চালান' }); /* OWNER_DELETE_OBVIOUS_V409 */
     play.addEventListener('click', () => openPlayer(it));
     row.append(play);
     if (!it.uploadId) {
-      const edit = h('button', { class: 'btn ghost', type: 'button', text: '✏️' });
+      const edit = h('button', { class: 'btn ghost oa-edit-btn', type: 'button', text: '✏️ বদলান' }); /* OWNER_DELETE_OBVIOUS_V409 */
       edit.addEventListener('click', () => mgOwnerEditItem(it));
       row.append(edit);
     }
     const del = h('button', { class: 'btn ghost', type: 'button', text: '✕' });
     del.addEventListener('click', async () => {
-      if (!confirm(t('confirmDelete'))) return;
+      if (!confirm('🗑️ ডিলিট করবেন?\n' + it.name)) return;
       if (it.uploadId) { await IDB.del(it.uploadId); await loadUploads(); }
       else { S.customTitles = S.customTitles.filter(x => x.id !== it.id); LS.set('titles', S.customTitles); try { await mgCloudDeleteTitle(it.id); } catch (error) { toast('Cloud delete failed: ' + (error.message || error)); } refreshLibrary(); renderAll(); } /* OWNER_ANY_SITE_LINK_V405 */
       renderAdminTitles(); renderUploadList();
