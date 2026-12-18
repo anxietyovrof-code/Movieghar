@@ -1,13 +1,13 @@
 {
  "addedLast7Days": {
   "movie": 406,
-  "natok": 567,
-  "series": 141
+  "natok": 568,
+  "series": 142
  },
- "addedLast7DaysTotal": 1114,
+ "addedLast7DaysTotal": 1116,
  "bugScan": {
-  "checkedAt": "2026-12-18T20:23:29.281516+00:00",
-  "entries": 4726,
+  "checkedAt": "2026-12-18T21:23:31.801131+00:00",
+  "entries": 4728,
   "counts": {
    "missing poster": 0,
    "missing year": 77,
@@ -22,7 +22,7 @@
    "swVersion": "v414",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 38,
+   "singleEpisodeSeries": 39,
    "singleEpisodeSample": [
     "Takar Kache Bikri (টাকার কাছে বিক্রি)",
     "Nokkhotrer Jalana (নক্ষত্রের জানালা)",
@@ -37,9 +37,9 @@
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 484,
-    "episodes": 24287,
-    "singleEpisodeSeries": 32,
+    "series": 485,
+    "episodes": 24289,
+    "singleEpisodeSeries": 33,
     "gappedSeries": 73,
     "reminderQueue": [
      {
@@ -134,6 +134,20 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-18",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Hina Tariq",
+      "providerName": "Green Best Dramas (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-19",
       "reasons": [
        "single-episode",
        "recently active (running?)",
@@ -436,24 +450,11 @@
        "single-episode",
        "recently active (running?)"
       ]
-     },
-     {
-      "name": "Sampurna",
-      "providerName": "Hoichoi (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-17",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)"
-      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 24287,
+   "totalEpisodes": 24289,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -470,11 +471,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v414",
     "statusAgeHours": 0.0,
-    "statusTitles": 4726,
+    "statusTitles": 4728,
     "appVersion": "v414",
     "manifestVersion": "v414",
     "sitemapLastmod": "2026-12-19",
-    "backupAgeHours": 5.0,
+    "backupAgeHours": 6.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-19",
     "daysSinceNewest": 0,
@@ -488,8 +489,8 @@
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
-   "38 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 32 single-episode + 73 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "39 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 33 single-episode + 73 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
@@ -508,11 +509,11 @@
  },
  "byKind": {
   "movie": 2140,
-  "natok": 2102,
-  "series": 484
+  "natok": 2103,
+  "series": 485
  },
  "complaints": {
-  "checkedAt": "2026-12-18T20:23:22.462122+00:00",
+  "checkedAt": "2026-12-18T21:23:19.198233+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -621,22 +622,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 5.0,
+   "ageHours": 6.0,
    "entries": 4710,
    "present": true
   },
   "checkedDate": "2026-12-19",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4726,
+  "feedEntries": 4728,
   "hosts": [
    {
-    "feedEntries": 4725,
+    "feedEntries": 4726,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4725,
+    "feedEntries": 4726,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -736,8 +737,18 @@
   },
   {
    "addedDate": "2026-12-19",
+   "kind": "natok",
+   "name": "Prem Holo Derite"
+  },
+  {
+   "addedDate": "2026-12-19",
    "kind": "movie",
    "name": "Lift Horror Thriller Movie"
+  },
+  {
+   "addedDate": "2026-12-19",
+   "kind": "series",
+   "name": "Hina Tariq"
   },
   {
    "addedDate": "2026-12-19",
@@ -818,16 +829,6 @@
    "addedDate": "2026-12-18",
    "kind": "movie",
    "name": "Sniff"
-  },
-  {
-   "addedDate": "2026-12-18",
-   "kind": "movie",
-   "name": "Sinam"
-  },
-  {
-   "addedDate": "2026-12-18",
-   "kind": "movie",
-   "name": "Shoorveer"
   }
  ],
  "selfDiagnosis": {
@@ -840,6 +841,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4726,
+ "totalTitles": 4728,
  "windowDays": 7
 }
