@@ -1,18 +1,18 @@
 {
  "addedLast7Days": {
-  "movie": 462,
-  "natok": 683,
-  "series": 190
+  "movie": 463,
+  "natok": 684,
+  "series": 191
  },
- "addedLast7DaysTotal": 1335,
+ "addedLast7DaysTotal": 1338,
  "bugScan": {
-  "checkedAt": "2026-12-18T13:22:57.999405+00:00",
-  "entries": 4674,
+  "checkedAt": "2026-12-18T14:25:12.566329+00:00",
+  "entries": 4677,
   "counts": {
    "missing poster": 0,
    "missing year": 77,
-   "missing genre": 92,
-   "missing cast": 596,
+   "missing genre": 93,
+   "missing cast": 597,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
@@ -22,7 +22,7 @@
    "swVersion": "v411",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 37,
+   "singleEpisodeSeries": 38,
    "singleEpisodeSample": [
     "Takar Kache Bikri (টাকার কাছে বিক্রি)",
     "Nokkhotrer Jalana (নক্ষত্রের জানালা)",
@@ -37,9 +37,9 @@
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 479,
-    "episodes": 24166,
-    "singleEpisodeSeries": 31,
+    "series": 480,
+    "episodes": 24177,
+    "singleEpisodeSeries": 32,
     "gappedSeries": 72,
     "reminderQueue": [
      {
@@ -106,6 +106,20 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-15",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Fisaddi Full ft Bhuvan Arora Poojan Chhabra",
+      "providerName": "MX Player by Prime Video (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-18",
       "reasons": [
        "single-episode",
        "recently active (running?)",
@@ -435,24 +449,11 @@
        "single-episode",
        "recently active (running?)"
       ]
-     },
-     {
-      "name": "Srikanto",
-      "providerName": "Hoichoi (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-17",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)"
-      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 24166,
+   "totalEpisodes": 24177,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -469,11 +470,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v411",
     "statusAgeHours": 0.0,
-    "statusTitles": 4674,
+    "statusTitles": 4677,
     "appVersion": "v411",
     "manifestVersion": "v411",
     "sitemapLastmod": "2026-12-18",
-    "backupAgeHours": 22.0,
+    "backupAgeHours": 23.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-18",
     "daysSinceNewest": 0,
@@ -487,8 +488,8 @@
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
-   "37 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 31 single-episode + 72 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "38 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 32 single-episode + 72 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
@@ -506,12 +507,12 @@
   }
  },
  "byKind": {
-  "movie": 2096,
-  "natok": 2099,
-  "series": 479
+  "movie": 2097,
+  "natok": 2100,
+  "series": 480
  },
  "complaints": {
-  "checkedAt": "2026-12-18T13:22:48.492563+00:00",
+  "checkedAt": "2026-12-18T14:24:59.451435+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -620,22 +621,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 22.0,
+   "ageHours": 23.0,
    "entries": 4635,
    "present": true
   },
   "checkedDate": "2026-12-18",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4674,
+  "feedEntries": 4677,
   "hosts": [
    {
-    "feedEntries": 4671,
+    "feedEntries": 4675,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4671,
+    "feedEntries": 4682,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -724,7 +725,7 @@
   }
  ],
  "mergeProposalsDate": "2026-12-18",
- "moviesTotal": 2096,
+ "moviesTotal": 2097,
  "moviesWithCast": 1500,
  "moviesWithGenre": 2005,
  "newestTitles": [
@@ -775,6 +776,11 @@
   },
   {
    "addedDate": "2026-12-18",
+   "kind": "natok",
+   "name": "Somporker Golpo"
+  },
+  {
+   "addedDate": "2026-12-18",
    "kind": "movie",
    "name": "Shoorveer"
   },
@@ -822,11 +828,6 @@
    "addedDate": "2026-12-18",
    "kind": "movie",
    "name": "R... Rajkumar"
-  },
-  {
-   "addedDate": "2026-12-18",
-   "kind": "natok",
-   "name": "Prem Rog"
   }
  ],
  "selfDiagnosis": {
@@ -839,6 +840,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4674,
+ "totalTitles": 4677,
  "windowDays": 7
 }
