@@ -1,18 +1,18 @@
 {
  "addedLast7Days": {
-  "movie": 448,
-  "natok": 668,
-  "series": 183
+  "movie": 449,
+  "natok": 669,
+  "series": 184
  },
- "addedLast7DaysTotal": 1299,
+ "addedLast7DaysTotal": 1302,
  "bugScan": {
-  "checkedAt": "2026-12-18T03:22:45.403908+00:00",
-  "entries": 4638,
+  "checkedAt": "2026-12-18T04:25:14.390793+00:00",
+  "entries": 4641,
   "counts": {
    "missing poster": 0,
    "missing year": 77,
-   "missing genre": 88,
-   "missing cast": 597,
+   "missing genre": 89,
+   "missing cast": 598,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
@@ -37,8 +37,8 @@
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 472,
-    "episodes": 23623,
+    "series": 473,
+    "episodes": 23746,
     "singleEpisodeSeries": 30,
     "gappedSeries": 72,
     "reminderQueue": [
@@ -113,13 +113,13 @@
       ]
      },
      {
-      "name": "Ishq Di Chashni 2nd March 25 - MezanTaptap SendLux",
-      "providerName": "Green TV Entertainment (Official)",
+      "name": "Hana-Kimi Full English SUBDUB",
+      "providerName": "Crunchyroll (Official)",
       "episodes": 1,
       "maxEpisode": 1,
       "missingCount": 0,
       "missingSample": [],
-      "lastAdded": "2026-12-16",
+      "lastAdded": "2026-12-18",
       "reasons": [
        "single-episode",
        "recently active (running?)",
@@ -127,13 +127,13 @@
       ]
      },
      {
-      "name": "Kiska Hai Intezaar",
-      "providerName": "Urdu 1 Official (Official)",
+      "name": "Ishq Di Chashni 2nd March 25 - MezanTaptap SendLux",
+      "providerName": "Green TV Entertainment (Official)",
       "episodes": 1,
       "maxEpisode": 1,
       "missingCount": 0,
       "missingSample": [],
-      "lastAdded": "2026-12-18",
+      "lastAdded": "2026-12-16",
       "reasons": [
        "single-episode",
        "recently active (running?)",
@@ -451,7 +451,7 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 23623,
+   "totalEpisodes": 23746,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -468,11 +468,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v407",
     "statusAgeHours": 0.0,
-    "statusTitles": 4638,
+    "statusTitles": 4641,
     "appVersion": "v407",
     "manifestVersion": "v407",
     "sitemapLastmod": "2026-12-18",
-    "backupAgeHours": 12.0,
+    "backupAgeHours": 13.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-18",
     "daysSinceNewest": 0,
@@ -505,12 +505,12 @@
   }
  },
  "byKind": {
-  "movie": 2082,
-  "natok": 2084,
-  "series": 472
+  "movie": 2083,
+  "natok": 2085,
+  "series": 473
  },
  "complaints": {
-  "checkedAt": "2026-12-18T03:22:30.948658+00:00",
+  "checkedAt": "2026-12-18T04:24:59.295641+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -619,22 +619,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 12.0,
+   "ageHours": 13.0,
    "entries": 4635,
    "present": true
   },
   "checkedDate": "2026-12-18",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4638,
+  "feedEntries": 4641,
   "hosts": [
    {
-    "feedEntries": 4637,
+    "feedEntries": 4638,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4637,
+    "feedEntries": 4638,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -723,10 +723,15 @@
   }
  ],
  "mergeProposalsDate": "2026-12-18",
- "moviesTotal": 2082,
+ "moviesTotal": 2083,
  "moviesWithCast": 1485,
  "moviesWithGenre": 1995,
  "newestTitles": [
+  {
+   "addedDate": "2026-12-18",
+   "kind": "natok",
+   "name": "ভাবী"
+  },
   {
    "addedDate": "2026-12-18",
    "kind": "natok",
@@ -761,6 +766,16 @@
    "addedDate": "2026-12-18",
    "kind": "series",
    "name": "Iqtidar Anmol Baloch"
+  },
+  {
+   "addedDate": "2026-12-18",
+   "kind": "series",
+   "name": "Hana-Kimi Full English SUBDUB"
+  },
+  {
+   "addedDate": "2026-12-18",
+   "kind": "movie",
+   "name": "A Blind Hero"
   },
   {
    "addedDate": "2026-12-17",
@@ -811,21 +826,6 @@
    "addedDate": "2026-12-17",
    "kind": "movie",
    "name": "Ziddi Mama"
-  },
-  {
-   "addedDate": "2026-12-17",
-   "kind": "movie",
-   "name": "Zebra"
-  },
-  {
-   "addedDate": "2026-12-17",
-   "kind": "series",
-   "name": "Ye Dil Mera"
-  },
-  {
-   "addedDate": "2026-12-17",
-   "kind": "natok",
-   "name": "Wo 7 Din - Eid Special - TeleFilm - 19th June 2024 - - HUM TV"
   }
  ],
  "selfDiagnosis": {
@@ -838,6 +838,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4638,
+ "totalTitles": 4641,
  "windowDays": 7
 }
