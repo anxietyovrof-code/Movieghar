@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v412'; /* NBC_REFRESH_V412 BUGFIX_SCAN_V411 OWNER_DELETE_OBVIOUS_V409 DUPLICATE_WARNING_V409 SSS_REFRESH_V408 OWNER_PAGE_LINK_NAME_FIX_V407 SUBTITLE_BELOW_WHITE_V407 OWNER_PAGE_LINK_V406 OWNER_ANY_SITE_LINK_V405 DOWNLOADABLE_ORIGINAL_V404 BUGFIX_SCAN_V403 INSTALL_ABOVE_CLEAN_V396 RESTORE_DUB_COLLECTIONS_V402 REMOVE_CHARGE_SINGULARITY_V401 SMART_CHIPS_REMOVE_V400 TOP_ACTORS_DEDUP_V399 TV_INTERFACE_V398 SEARCH_SUGGEST_V397 DESKTOP_CLEAR_SEARCH_V395 DUB_SEARCH_CHIPS_V394 STICKY_TABS_V393 MASTER_PLAN_STAGE30_V392 MASTER_PLAN_STAGE29_V391 MASTER_PLAN_STAGE28_V390 MASTER_PLAN_STAGE27_V389 MASTER_PLAN_STAGE26_V388 MASTER_PLAN_STAGE25_V387 MASTER_PLAN_STAGE24_V386 MASTER_PLAN_STAGE23_V385 MASTER_PLAN_STAGE22_V384 MASTER_PLAN_STAGE21_V383 MASTER_PLAN_STAGE20_V382 MASTER_PLAN_STAGE19_V381 MASTER_PLAN_STAGE18_V380 MASTER_PLAN_STAGE17_V379 MASTER_PLAN_STAGE16_V378 MASTER_PLAN_STAGE15_V377 MASTER_PLAN_STAGE14_V376 MASTER_PLAN_STAGE13_V375 MASTER_PLAN_STAGE12_V374 MASTER_PLAN_STAGE11_V373 MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v413'; /* PLAYBACK_NO_SPIN_V413 NBC_REFRESH_V412 BUGFIX_SCAN_V411 OWNER_DELETE_OBVIOUS_V409 DUPLICATE_WARNING_V409 SSS_REFRESH_V408 OWNER_PAGE_LINK_NAME_FIX_V407 SUBTITLE_BELOW_WHITE_V407 OWNER_PAGE_LINK_V406 OWNER_ANY_SITE_LINK_V405 DOWNLOADABLE_ORIGINAL_V404 BUGFIX_SCAN_V403 INSTALL_ABOVE_CLEAN_V396 RESTORE_DUB_COLLECTIONS_V402 REMOVE_CHARGE_SINGULARITY_V401 SMART_CHIPS_REMOVE_V400 TOP_ACTORS_DEDUP_V399 TV_INTERFACE_V398 SEARCH_SUGGEST_V397 DESKTOP_CLEAR_SEARCH_V395 DUB_SEARCH_CHIPS_V394 STICKY_TABS_V393 MASTER_PLAN_STAGE30_V392 MASTER_PLAN_STAGE29_V391 MASTER_PLAN_STAGE28_V390 MASTER_PLAN_STAGE27_V389 MASTER_PLAN_STAGE26_V388 MASTER_PLAN_STAGE25_V387 MASTER_PLAN_STAGE24_V386 MASTER_PLAN_STAGE23_V385 MASTER_PLAN_STAGE22_V384 MASTER_PLAN_STAGE21_V383 MASTER_PLAN_STAGE20_V382 MASTER_PLAN_STAGE19_V381 MASTER_PLAN_STAGE18_V380 MASTER_PLAN_STAGE17_V379 MASTER_PLAN_STAGE16_V378 MASTER_PLAN_STAGE15_V377 MASTER_PLAN_STAGE14_V376 MASTER_PLAN_STAGE13_V375 MASTER_PLAN_STAGE12_V374 MASTER_PLAN_STAGE11_V373 MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -1309,10 +1309,13 @@ async function resolveCandidates(item) {
     }
     const iaId = item.iaId || iaIdFromUrl(item.videoUrl);
     if (iaId && !iaCandCache.has(iaId)) {
-      // Short wait so same-stem fast-start variants are available on
-      // the FIRST open too (was: exact heavy file only, variants only
-      // on a later retry). Timeout keeps the exact file path.
-      try { await withTimeout(resolveIaCandidates(iaId), 3500, 'ia-variants'); } catch (e) { prewarmIaCandidates([iaId]); }
+      // PLAYBACK_NO_SPIN_V413 (owner screenshot 2026-12-18: 18+ stuck on
+      // gold Loading spinner): NEVER wait on IA metadata before playing
+      // the exact verified file — the wait ate the tap gesture, play()
+      // was rejected as autoplay, and heavy/moov-at-end IA files then
+      // sat on Loading forever. Warm variants in the background only;
+      // they join the Quality menu / stall fallback on the next open.
+      prewarmIaCandidates([iaId]);
     }
     return mergeExactCandidate(item.videoUrl, iaId ? iaCandCache.get(iaId) : null);
   }
@@ -4435,7 +4438,7 @@ function setTab(tab) {
    all: the only failure UI is #playerNotice, a small bar in normal
    flow BELOW the video area (it can never cover the video), shown only
    after a genuine playback failure. */
-const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, candFor: null, resetting: false, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, embedFrame: null, embedTimer: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0, openFallbackTimer: null, openAt: null, stuckNotified: false, stuckWatch: null, loadError: false, ytWatchdog: null, ytDeadline: 0, ytPlaylistGraceUntil: 0, ytConfirmed: false, ytOnError: null, ytShiftMsg: false, ytRetried: false, ytFrameReady: false, ytApiSeen: false, ytBlindRearms: 0, ytLastPlayhead: -1, ytLastPlayheadAt: 0, noticeAutoTimer: null, noticeAutoForOpen: 0, noticeAutoCount: 0, ytResumeDone: false, ytProgressTimer: null, ytStallTimer: null, ytQuality: '', ytQualityManual: false, ytSubOffFor: '', ytSubAutoFor: '', ytSubAutoFrame: null, ytSubManualFor: '', ytUiTimer: null, uiTapHideAt: 0, boostCtx: null, boostNodes: null, boostLevel: 0, playerHistory: false, returnDetail: null, locked: false, fitMode: 'fit', bright: 1, ctrlTimer: null, ytWasPlaying: false, zoom: 1, panX: 0, panY: 0 };
+const P = { item: null, epIndex: 0, candidates: [], candIdx: 0, candFor: null, resetting: false, retried: false, stallStart: null, watchTimer: null, lastBuffered: 0, dlAbort: null, subTrack: null, ytFrame: null, embedFrame: null, embedTimer: null, ytTimer: null, ytPlayer: null, ytReloadedOnce: false, ytFellBack: false, ytPlaylistTried: false, ytSurfHops: 0, ytSurfing: false, hls: null, tapTimer: null, tapCount: 0, lastSave: 0, liveList: null, liveIdx: 0, menuKind: null, loadSeq: 0, metaHandler: null, loadStart: null, lastProgress: 0, autoplayBlocked: false, openSeq: 0, openFallbackTimer: null, openAt: null, stuckNotified: false, stuckWatch: null, loadError: false, ytWatchdog: null, ytDeadline: 0, ytPlaylistGraceUntil: 0, ytConfirmed: false, ytOnError: null, ytShiftMsg: false, ytRetried: false, ytFrameReady: false, ytApiSeen: false, ytBlindRearms: 0, ytLastPlayhead: -1, ytLastPlayheadAt: 0, noticeAutoTimer: null, noticeAutoForOpen: 0, noticeAutoCount: 0, firstPlayAt: 0, /* PLAYBACK_NO_SPIN_V413 */ ytResumeDone: false, ytProgressTimer: null, ytStallTimer: null, ytQuality: '', ytQualityManual: false, ytSubOffFor: '', ytSubAutoFor: '', ytSubAutoFrame: null, ytSubManualFor: '', ytUiTimer: null, uiTapHideAt: 0, boostCtx: null, boostNodes: null, boostLevel: 0, playerHistory: false, returnDetail: null, locked: false, fitMode: 'fit', bright: 1, ctrlTimer: null, ytWasPlaying: false, zoom: 1, panX: 0, panY: 0 };
 const video = () => $('#playerVideo');
 function destroyHls() { if (P.hls) { try { P.hls.destroy(); } catch (e) {} P.hls = null; } }
 /* v23: hls.js (624KB) is no longer parsed on every visit — it loads on
@@ -4628,17 +4631,26 @@ function currentEpItem() {
    alone. try/catch so it can never die silently. */
 function maybeShowStuckNotice() {
   try {
-    if ($('#playerModal').hidden || P.ytFrame || P.embedFrame) return false; /* OWNER_ANY_SITE_LINK_V405 */
-    if (P.stuckNotified) return false;
-    if (!P.openAt || Date.now() - P.openAt < 22000) return false;
-    if (video().duration) return false; // something loaded — not stuck
-    // v69: a started load can be stuck too (see comment above) — fire
-    // when it errored, or when nothing arrived for 15s and the load is
-    // itself >15s old (so a slow-but-starting load is left alone).
-    if (P.loadError) { /* fall through — fire */ }
-    else if (!P.loadStart) { /* never started — fire */ }
-    else if (Date.now() - P.loadStart > 15000 && (!P.lastProgress || Date.now() - P.lastProgress > 15000)) { /* hung — fire */ }
-    else return false;
+    if ($('#playerModal').hidden || P.ytFrame || P.embedFrame) return false;
+    if (P.stuckNotified || P.firstPlayAt) return false; /* PLAYBACK_NO_SPIN_V413 */
+    if (!P.openAt || Date.now() - P.openAt < 15000) return false;
+    const v = video();
+    // Ready but paused = autoplay was blocked; the big play button is
+    // the answer, not an error. Hide the spinner, show controls.
+    if (v.readyState >= 3 && v.paused && !v.ended) { $('#playerLoading').style.display = 'none'; showControls(); return false; }
+    if (!v.paused && v.readyState >= 2) return false; // actually starting
+    // PLAYBACK_NO_SPIN_V413 root cause: the old guard required
+    // !duration AND no progress for 15s — but 'progress' keeps firing
+    // while a huge IA file downloads (moov-at-end titles especially),
+    // so the notice NEVER fired and the gold spinner spun forever
+    // (owner screenshot 2026-12-18, 18+). Now: no first play within
+    // 15s of open = stuck, whatever progress/duration say. One
+    // auto-retry on the next candidate/quality, then a clear Bengali
+    // notice with retry + source buttons. Never spin forever.
+    if (!P.retried && P.candidates.length && P.candIdx + 1 < P.candidates.length) {
+      P.retried = true; P.openAt = Date.now(); /* fresh 15s for the retry */
+      loadCandidate(P.candIdx + 1); return true;
+    }
     P.stuckNotified = true;
     $('#playerLoading').style.display = 'none';
     showPlayerNotice(P.item);
@@ -4656,7 +4668,7 @@ async function openPlayer(item, opts) {
   const myOpen = ++P.openSeq;
   // v68: track this open's start for the stuck watchdog (see
   // maybeShowStuckNotice). Reset per open so every open gets its own 22s.
-  P.openAt = Date.now(); P.stuckNotified = false;
+  P.openAt = Date.now(); P.stuckNotified = false; P.firstPlayAt = 0; /* PLAYBACK_NO_SPIN_V413 */
   // v68 HARD FALLBACK (replaces the v66 timer's fragile guards) — the v66
   // tap-test proved the 22s timer NEVER fired for a stuck 2nd/3rd title
   // even though the timer code IS in the served file (verified live, both
@@ -4670,7 +4682,7 @@ async function openPlayer(item, opts) {
   // can never silence it again. Cleared on loadCandidate, on
   // showPlayerNotice, on the YouTube branch and on stopPlayer.
   clearTimeout(P.openFallbackTimer); P.openFallbackTimer = null;
-  P.openFallbackTimer = setTimeout(() => { try { maybeShowStuckNotice(); } catch (e) {} }, 22000);
+  P.openFallbackTimer = setTimeout(() => { try { maybeShowStuckNotice(); } catch (e) {} }, 15500); /* PLAYBACK_NO_SPIN_V413 */
   // Clear any stale timers from a previous playback first — a leftover
   // watchdog must never fire over the new player.
   clearInterval(P.watchTimer); P.watchTimer = null;
@@ -5564,6 +5576,11 @@ function showPlayerNotice(epItem) {
   const it0 = epItem || currentEpItem();
   // Both the channel embed and the stored video failed — the channel is
   // almost certainly not live right now; say so and point at its videos.
+  if (it0 && it0.videoUrl && !it0.youtubeId) { /* PLAYBACK_NO_SPIN_V413 */
+    $('#playerNoticeText').textContent = '⚠️ ভিডিওটা এখন চলছে না — নেট ধীর হতে পারে। ▶ আবার চেষ্টা চাপুন, না হলে 🌐 সোর্স খুলুন।';
+    $('#playerNoticeRetry').innerHTML = '▶ আবার চেষ্টা';
+    $('#playerNoticeOpenSrc').textContent = '🌐 সোর্স খুলুন';
+  } else
   $('#playerNoticeText').textContent = (it0 && it0.pageLink) ? '🌐 এটা ওয়েবসাইটের পেজ লিংক — ভেতরে না চললে নিচের “Open source / সোর্স খুলুন” চাপুন, ওই পেজ থেকেই চলবে।' : P.ytRestricted ? t('restricted151') : (it0 && it0.liveChannel && P.ytFellBack) ? t('notLive') : t('loadError'); /* OWNER_PAGE_LINK_V406 */
   const vb = $('#playerNoticeVideos');
   const vu = videosUrlFor(it0);
@@ -6429,7 +6446,7 @@ function bindPlayer() {
   v.addEventListener('waiting', () => { if (!P.stallStart) P.stallStart = Date.now(); if (!$('#playerModal').hidden && !P.ytFrame) $('#playerLoading').style.display = ''; });
   v.addEventListener('stalled', () => { if (!P.stallStart) P.stallStart = Date.now(); });
   v.addEventListener('canplay', () => { $('#playerLoading').style.display = 'none'; hideNotice(); }); // v69: a late-loading video clears a stale stuck notice
-  v.addEventListener('playing', () => { $('#playerLoading').style.display = 'none'; hideNotice(); $('#ctrlPlay').textContent = '❚❚'; P.stallStart = null; try { if (P.boostCtx && P.boostCtx.state === 'suspended') P.boostCtx.resume(); if ((P.boostLevel || 0) > 0 && !P.boostNodes && boostSafeSource()) applyBoost(P.boostLevel, { quiet: true }); } catch (e) {} armAutoHide(); }); // v119: boost context resumes on the play gesture if it started suspended
+  v.addEventListener('playing', () => { P.firstPlayAt = Date.now(); /* PLAYBACK_NO_SPIN_V413 */ $('#playerLoading').style.display = 'none'; hideNotice(); $('#ctrlPlay').textContent = '❚❚'; P.stallStart = null; try { if (P.boostCtx && P.boostCtx.state === 'suspended') P.boostCtx.resume(); if ((P.boostLevel || 0) > 0 && !P.boostNodes && boostSafeSource()) applyBoost(P.boostLevel, { quiet: true }); } catch (e) {} armAutoHide(); }); // v119: boost context resumes on the play gesture if it started suspended
   v.addEventListener('pause', () => { $('#ctrlPlay').textContent = '▶'; if (P.openAt && Date.now() - P.openAt < 2000) return; showControls(); }); // v206: a stale pause from resetVideoElement() during a re-open must not re-show the UI the player just opened hidden with
   v.addEventListener('error', () => {
     if (P.resetting) return; // v61: the src-less load() in resetVideoElement fires an async error event — not a failure

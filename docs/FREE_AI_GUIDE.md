@@ -1714,3 +1714,10 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - চার version সবসময় এক: sw.js CACHE, data/status.json, js/app.js APP_VERSION, manifest.webmanifest version। v410-এ manifest v409 থেকে গিয়েছিল — প্রতিটা version bump-এ manifest-ও বদলাতে হবে।
 - Live TV refresh marker: `SSS_REFRESH_V408` (Super Simple Songs), `DESH_NBC_REFRESH_V410` (Desh TV + NBC News NOW) — bug-scan-এ এই marker হারালে বাগ।
 - Marker `BUGFIX_SCAN_V411` হারালে bug-scan-এ বাগ।
+
+
+## অধ্যায় CR — প্লেব্যাক: Loading স্পিনার কখনো আটকে থাকবে না (v413)
+<!-- PLAYBACK_NO_SPIN_V413 -->
+- মালিকের স্ক্রিনশট (2026-12-18): 18+ মুভি কালো স্ক্রিনে সোনালি Loading স্পিনারে আটকে ছিল। কারণ: (১) exact ফাইল চালানোর আগে IA metadata-র জন্য ৩.৫ সেকেন্ড অপেক্ষা tap gesture খেয়ে ফেলত, play() autoplay হিসেবে reject হতো; (২) stuck watchdog-এর শর্ত ছিল duration নেই + ১৫ সেকেন্ড progress নেই — কিন্তু বড় IA ফাইল (বিশেষ করে moov শেষে থাকা) ডাউনলোডের সময় progress ইভেন্ট আসতেই থাকে, তাই notice কখনো আসত না।
+- নিয়ম: exact verified ফাইল সাথে সাথে চলবে, IA metadata শুধু background-এ warm হবে। খোলার ১৫ সেকেন্ডে প্রথম play না হলে (progress/duration যাই হোক) পরের candidate/quality-তে একবার auto-retry, তারপর স্পষ্ট বাংলা এরর + ▶ আবার চেষ্টা / 🌐 সোর্স খুলুন বাটন। Ready-but-paused (autoplay blocked) হলে spinner লুকিয়ে controls দেখাবে, এরর নয়।
+- 18+ অডিট (2026-12-18): ২৯/২৯ লিংক জীবিত (12 YouTube oEmbed 200 + embeddable, 17 IA ফাইল 206 h264 720p+); ৬টা ফাইলে moov শেষে (Berlin Burlesque 1/2, Sexy Videos 1/4, Hedy Lamarr, Josefel) — এগুলো শুরু হতে ধীর, বিকল্প faststart 720p+ নেই। Marker `PLAYBACK_NO_SPIN_V413` হারালে bug-scan-এ বাগ।
