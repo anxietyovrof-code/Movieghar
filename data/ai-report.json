@@ -1,17 +1,17 @@
 {
  "addedLast7Days": {
-  "movie": 460,
+  "movie": 461,
   "natok": 681,
   "series": 189
  },
- "addedLast7DaysTotal": 1330,
+ "addedLast7DaysTotal": 1331,
  "bugScan": {
-  "checkedAt": "2026-12-18T11:23:46.907376+00:00",
-  "entries": 4669,
+  "checkedAt": "2026-12-18T12:23:30.183014+00:00",
+  "entries": 4670,
   "counts": {
    "missing poster": 0,
    "missing year": 77,
-   "missing genre": 90,
+   "missing genre": 91,
    "missing cast": 596,
    "blank name": 0,
    "blank kind": 0,
@@ -38,7 +38,7 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 478,
-    "episodes": 24093,
+    "episodes": 24165,
     "singleEpisodeSeries": 31,
     "gappedSeries": 72,
     "reminderQueue": [
@@ -452,7 +452,7 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 24093,
+   "totalEpisodes": 24165,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -469,11 +469,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v411",
     "statusAgeHours": 0.0,
-    "statusTitles": 4669,
+    "statusTitles": 4670,
     "appVersion": "v411",
     "manifestVersion": "v411",
     "sitemapLastmod": "2026-12-18",
-    "backupAgeHours": 20.0,
+    "backupAgeHours": 21.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-18",
     "daysSinceNewest": 0,
@@ -506,12 +506,12 @@
   }
  },
  "byKind": {
-  "movie": 2094,
+  "movie": 2095,
   "natok": 2097,
   "series": 478
  },
  "complaints": {
-  "checkedAt": "2026-12-18T11:23:38.705260+00:00",
+  "checkedAt": "2026-12-18T12:23:19.420139+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -620,22 +620,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 20.0,
+   "ageHours": 21.0,
    "entries": 4635,
    "present": true
   },
   "checkedDate": "2026-12-18",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4669,
+  "feedEntries": 4670,
   "hosts": [
    {
-    "feedEntries": 4668,
+    "feedEntries": 4669,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4668,
+    "feedEntries": 4669,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -724,8 +724,8 @@
   }
  ],
  "mergeProposalsDate": "2026-12-18",
- "moviesTotal": 2094,
- "moviesWithCast": 1498,
+ "moviesTotal": 2095,
+ "moviesWithCast": 1499,
  "moviesWithGenre": 2005,
  "newestTitles": [
   {
@@ -762,6 +762,11 @@
    "addedDate": "2026-12-18",
    "kind": "natok",
    "name": "Tare Bole Dio"
+  },
+  {
+   "addedDate": "2026-12-18",
+   "kind": "movie",
+   "name": "Shoorveer"
   },
   {
    "addedDate": "2026-12-18",
@@ -822,11 +827,6 @@
    "addedDate": "2026-12-18",
    "kind": "movie",
    "name": "Nayaki"
-  },
-  {
-   "addedDate": "2026-12-18",
-   "kind": "natok",
-   "name": "Mon Janala"
   }
  ],
  "selfDiagnosis": {
@@ -839,6 +839,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4669,
+ "totalTitles": 4670,
  "windowDays": 7
 }
