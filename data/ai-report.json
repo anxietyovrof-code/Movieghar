@@ -6,7 +6,7 @@
  },
  "addedLast7DaysTotal": 1296,
  "bugScan": {
-  "checkedAt": "2026-12-17T23:24:11.177551+00:00",
+  "checkedAt": "2026-12-18T00:22:29.812812+00:00",
   "entries": 4635,
   "counts": {
    "missing poster": 0,
@@ -38,7 +38,7 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 470,
-    "episodes": 23477,
+    "episodes": 23479,
     "singleEpisodeSeries": 28,
     "gappedSeries": 72,
     "reminderQueue": [
@@ -477,7 +477,7 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 23477,
+   "totalEpisodes": 23479,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -498,7 +498,7 @@
     "appVersion": "v407",
     "manifestVersion": "v407",
     "sitemapLastmod": "2026-12-18",
-    "backupAgeHours": 8.0,
+    "backupAgeHours": 9.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-18",
     "daysSinceNewest": 0,
@@ -536,7 +536,7 @@
   "series": 470
  },
  "complaints": {
-  "checkedAt": "2026-12-17T23:24:00.817670+00:00",
+  "checkedAt": "2026-12-18T00:22:22.048230+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -645,7 +645,7 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 8.0,
+   "ageHours": 9.0,
    "entries": 4635,
    "present": true
   },
