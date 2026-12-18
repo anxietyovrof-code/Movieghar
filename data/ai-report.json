@@ -6,7 +6,7 @@
  },
  "addedLast7DaysTotal": 1296,
  "bugScan": {
-  "checkedAt": "2026-12-18T00:22:29.812812+00:00",
+  "checkedAt": "2026-12-18T01:24:30.025016+00:00",
   "entries": 4635,
   "counts": {
    "missing poster": 0,
@@ -498,7 +498,7 @@
     "appVersion": "v407",
     "manifestVersion": "v407",
     "sitemapLastmod": "2026-12-18",
-    "backupAgeHours": 9.0,
+    "backupAgeHours": 10.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-18",
     "daysSinceNewest": 0,
@@ -536,7 +536,7 @@
   "series": 470
  },
  "complaints": {
-  "checkedAt": "2026-12-18T00:22:22.048230+00:00",
+  "checkedAt": "2026-12-18T01:24:15.840571+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -645,7 +645,7 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 9.0,
+   "ageHours": 10.0,
    "entries": 4635,
    "present": true
   },
