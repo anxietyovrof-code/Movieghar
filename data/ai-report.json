@@ -6,20 +6,20 @@
  },
  "addedLast7DaysTotal": 1317,
  "bugScan": {
-  "checkedAt": "2026-12-18T05:23:46.277176+00:00",
+  "checkedAt": "2026-12-18T06:21:22.799214+00:00",
   "entries": 4656,
   "counts": {
    "missing poster": 0,
    "missing year": 77,
    "missing genre": 90,
-   "missing cast": 599,
+   "missing cast": 597,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
    "series no episodes": 0,
    "statusAgeHours": 0.0,
    "swPrefix": "movieghar",
-   "swVersion": "v410",
+   "swVersion": "v411",
    "brandMovieghar": 30,
    "brandLegacy": 0,
    "singleEpisodeSeries": 35,
@@ -38,7 +38,7 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 473,
-    "episodes": 23748,
+    "episodes": 23823,
     "singleEpisodeSeries": 30,
     "gappedSeries": 72,
     "reminderQueue": [
@@ -451,7 +451,7 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 23748,
+   "totalEpisodes": 23823,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -462,38 +462,32 @@
    ],
    "freshness": {
     "rule": "কোড/ডেটা পুরনো হলেই দ্রুত আপডেট; সবকিছু সবসময় নতুন রাখতে হবে (guide rules 11-13)",
-    "bugs": [
-     "stale: manifest version v409 != sw v410"
-    ],
+    "bugs": [],
     "proposals": [],
-    "autoFixable": [
-     "manifest.webmanifest version"
-    ],
+    "autoFixable": [],
     "swPrefix": "movieghar",
-    "swVersion": "v410",
+    "swVersion": "v411",
     "statusAgeHours": 0.0,
     "statusTitles": 4656,
-    "appVersion": "v410",
-    "manifestVersion": "v409",
+    "appVersion": "v411",
+    "manifestVersion": "v411",
     "sitemapLastmod": "2026-12-18",
-    "backupAgeHours": 14.0,
+    "backupAgeHours": 14.9,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-18",
     "daysSinceNewest": 0,
-    "fresh": false
+    "fresh": true
    },
    "oembedSampleDead": []
   },
   "bugs": [
-   "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
-   "stale: manifest version v409 != sw v410"
+   "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club"
   ],
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "35 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 30 single-episode + 72 gapped series on the hourly watch queue (see counts.episodeWatch)",
-   "az-maintain auto-refreshes stale derived files this run: manifest.webmanifest version"
+   "episode-watch reminder: 30 single-episode + 72 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
@@ -505,8 +499,7 @@
    ],
    "fixedCount": 2,
    "remainingBugs": [
-    "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
-    "stale: manifest version v409 != sw v410"
+    "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club"
    ],
    "converged": false
   }
@@ -517,7 +510,7 @@
   "series": 473
  },
  "complaints": {
-  "checkedAt": "2026-12-18T05:23:34.132510+00:00",
+  "checkedAt": "2026-12-18T06:21:14.803485+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -626,7 +619,7 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 14.0,
+   "ageHours": 14.9,
    "entries": 4635,
    "present": true
   },
@@ -635,13 +628,13 @@
   "feedEntries": 4656,
   "hosts": [
    {
-    "feedEntries": 4654,
+    "feedEntries": 4656,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4654,
+    "feedEntries": 4656,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -664,7 +657,7 @@
   "site": "Movieghar",
   "status": "ok",
   "swPrefix": "movieghar",
-  "swVersion": 410,
+  "swVersion": 411,
   "verdict": "ok"
  },
  "lastRestore": {
@@ -731,7 +724,7 @@
  ],
  "mergeProposalsDate": "2026-12-18",
  "moviesTotal": 2094,
- "moviesWithCast": 1495,
+ "moviesWithCast": 1497,
  "moviesWithGenre": 2005,
  "newestTitles": [
   {
