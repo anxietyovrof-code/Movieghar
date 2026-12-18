@@ -1707,3 +1707,10 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - মালিক যোগ করার সময় (একক/বাল্ক/ChatGPT-যেকোনো AI import) একই মুভি আগে থাকলে (নাম+সাল মিললে বা একই youtubeId/videoUrl হলে) বাংলা ওয়ার্নিং আসবে: "⚠️ এই মুভি আগে থেকেই এড আছে" — মালিক চাইলে তবু যোগ করতে পারবেন।
 - ব্যতিক্রম: বাংলা ডাবড থাকলে হিন্দি ডাবডও যোগ হবে (উর্দু ডাবডও আলাদা) — আলাদা ডাব সংস্করণ দুটোই থাকবে, বাধা নয়।
 - Free AI নিজে আগের মতোই dedupe করবে (একই ID কখনো দুবার নয়), তবে আলাদা ডাব সংস্করণ আলাদা এন্ট্রি হিসেবে যোগ করা যাবে। Marker `DUPLICATE_WARNING_V409` হারালে bug-scan-এ বাগ।
+
+
+## অধ্যায় CQ — বাগ ফিক্স v411 (2026-12-18)
+<!-- BUGFIX_SCAN_V411 -->
+- চার version সবসময় এক: sw.js CACHE, data/status.json, js/app.js APP_VERSION, manifest.webmanifest version। v410-এ manifest v409 থেকে গিয়েছিল — প্রতিটা version bump-এ manifest-ও বদলাতে হবে।
+- Live TV refresh marker: `SSS_REFRESH_V408` (Super Simple Songs), `DESH_NBC_REFRESH_V410` (Desh TV + NBC News NOW) — bug-scan-এ এই marker হারালে বাগ।
+- Marker `BUGFIX_SCAN_V411` হারালে bug-scan-এ বাগ।
