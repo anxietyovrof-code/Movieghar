@@ -1,13 +1,13 @@
 {
  "addedLast7Days": {
   "movie": 460,
-  "natok": 680,
+  "natok": 681,
   "series": 189
  },
- "addedLast7DaysTotal": 1329,
+ "addedLast7DaysTotal": 1330,
  "bugScan": {
-  "checkedAt": "2026-12-18T10:22:32.269284+00:00",
-  "entries": 4668,
+  "checkedAt": "2026-12-18T11:23:46.907376+00:00",
+  "entries": 4669,
   "counts": {
    "missing poster": 0,
    "missing year": 77,
@@ -22,7 +22,7 @@
    "swVersion": "v411",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 37,
+   "singleEpisodeSeries": 36,
    "singleEpisodeSample": [
     "Takar Kache Bikri (টাকার কাছে বিক্রি)",
     "Nokkhotrer Jalana (নক্ষত্রের জানালা)",
@@ -38,24 +38,10 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 478,
-    "episodes": 24002,
-    "singleEpisodeSeries": 32,
+    "episodes": 24093,
+    "singleEpisodeSeries": 31,
     "gappedSeries": 72,
     "reminderQueue": [
-     {
-      "name": "Aik Bhool",
-      "providerName": "Green Best Dramas (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-18",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
      {
       "name": "Betrothed to my Sisters Ex Anime Times",
       "providerName": "Anime Times India (Official)",
@@ -449,11 +435,24 @@
        "single-episode",
        "recently active (running?)"
       ]
+     },
+     {
+      "name": "Srikanto",
+      "providerName": "Hoichoi (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-17",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 24002,
+   "totalEpisodes": 24093,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -470,11 +469,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v411",
     "statusAgeHours": 0.0,
-    "statusTitles": 4668,
+    "statusTitles": 4669,
     "appVersion": "v411",
     "manifestVersion": "v411",
     "sitemapLastmod": "2026-12-18",
-    "backupAgeHours": 19.0,
+    "backupAgeHours": 20.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-18",
     "daysSinceNewest": 0,
@@ -488,8 +487,8 @@
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
-   "37 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 32 single-episode + 72 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "36 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 31 single-episode + 72 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
@@ -508,11 +507,11 @@
  },
  "byKind": {
   "movie": 2094,
-  "natok": 2096,
+  "natok": 2097,
   "series": 478
  },
  "complaints": {
-  "checkedAt": "2026-12-18T10:22:19.220838+00:00",
+  "checkedAt": "2026-12-18T11:23:38.705260+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -621,22 +620,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 19.0,
+   "ageHours": 20.0,
    "entries": 4635,
    "present": true
   },
   "checkedDate": "2026-12-18",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4668,
+  "feedEntries": 4669,
   "hosts": [
    {
-    "feedEntries": 4666,
+    "feedEntries": 4668,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4666,
+    "feedEntries": 4668,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -840,6 +839,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4668,
+ "totalTitles": 4669,
  "windowDays": 7
 }
