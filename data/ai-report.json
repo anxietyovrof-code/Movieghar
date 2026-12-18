@@ -6,13 +6,13 @@
  },
  "addedLast7DaysTotal": 1117,
  "bugScan": {
-  "checkedAt": "2026-12-18T22:22:36.729706+00:00",
+  "checkedAt": "2026-12-18T23:24:16.844455+00:00",
   "entries": 4729,
   "counts": {
    "missing poster": 0,
    "missing year": 77,
    "missing genre": 95,
-   "missing cast": 605,
+   "missing cast": 604,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
@@ -38,7 +38,7 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 486,
-    "episodes": 24290,
+    "episodes": 24364,
     "singleEpisodeSeries": 34,
     "gappedSeries": 73,
     "reminderQueue": [
@@ -455,7 +455,7 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 24290,
+   "totalEpisodes": 24364,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -476,7 +476,7 @@
     "appVersion": "v414",
     "manifestVersion": "v414",
     "sitemapLastmod": "2026-12-19",
-    "backupAgeHours": 7.0,
+    "backupAgeHours": 8.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-19",
     "daysSinceNewest": 0,
@@ -514,7 +514,7 @@
   "series": 486
  },
  "complaints": {
-  "checkedAt": "2026-12-18T22:22:26.391087+00:00",
+  "checkedAt": "2026-12-18T23:24:02.218587+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -623,7 +623,7 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 7.0,
+   "ageHours": 8.0,
    "entries": 4710,
    "present": true
   },
@@ -632,13 +632,13 @@
   "feedEntries": 4729,
   "hosts": [
    {
-    "feedEntries": 4728,
+    "feedEntries": 4729,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4728,
+    "feedEntries": 4729,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -728,7 +728,7 @@
  ],
  "mergeProposalsDate": "2026-12-19",
  "moviesTotal": 2140,
- "moviesWithCast": 1535,
+ "moviesWithCast": 1536,
  "moviesWithGenre": 2046,
  "newestTitles": [
   {
