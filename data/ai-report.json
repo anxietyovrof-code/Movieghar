@@ -1,18 +1,18 @@
 {
  "addedLast7Days": {
-  "movie": 405,
+  "movie": 406,
   "natok": 566,
   "series": 141
  },
- "addedLast7DaysTotal": 1112,
+ "addedLast7DaysTotal": 1113,
  "bugScan": {
-  "checkedAt": "2026-12-18T18:23:38.576255+00:00",
-  "entries": 4724,
+  "checkedAt": "2026-12-18T19:23:06.741467+00:00",
+  "entries": 4725,
   "counts": {
    "missing poster": 0,
    "missing year": 77,
-   "missing genre": 94,
-   "missing cast": 606,
+   "missing genre": 95,
+   "missing cast": 607,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
@@ -470,11 +470,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v414",
     "statusAgeHours": 0.0,
-    "statusTitles": 4724,
+    "statusTitles": 4725,
     "appVersion": "v414",
     "manifestVersion": "v414",
     "sitemapLastmod": "2026-12-19",
-    "backupAgeHours": 3.0,
+    "backupAgeHours": 4.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-19",
     "daysSinceNewest": 0,
@@ -507,12 +507,12 @@
   }
  },
  "byKind": {
-  "movie": 2139,
+  "movie": 2140,
   "natok": 2101,
   "series": 484
  },
  "complaints": {
-  "checkedAt": "2026-12-18T18:23:25.100168+00:00",
+  "checkedAt": "2026-12-18T19:22:55.002079+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -621,22 +621,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 3.0,
+   "ageHours": 4.0,
    "entries": 4710,
    "present": true
   },
   "checkedDate": "2026-12-19",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4724,
+  "feedEntries": 4725,
   "hosts": [
    {
-    "feedEntries": 4723,
+    "feedEntries": 4724,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4723,
+    "feedEntries": 4724,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -725,7 +725,7 @@
   }
  ],
  "mergeProposalsDate": "2026-12-19",
- "moviesTotal": 2139,
+ "moviesTotal": 2140,
  "moviesWithCast": 1533,
  "moviesWithGenre": 2046,
  "newestTitles": [
@@ -733,6 +733,11 @@
    "addedDate": "2026-12-19",
    "kind": "movie",
    "name": "Lift Horror Thriller Movie"
+  },
+  {
+   "addedDate": "2026-12-19",
+   "kind": "movie",
+   "name": "Arjun The Action Hero"
   },
   {
    "addedDate": "2026-12-18",
@@ -823,11 +828,6 @@
    "addedDate": "2026-12-18",
    "kind": "movie",
    "name": "Shiva The Super Hero 2"
-  },
-  {
-   "addedDate": "2026-12-18",
-   "kind": "series",
-   "name": "Shikwa"
   }
  ],
  "selfDiagnosis": {
@@ -840,6 +840,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4724,
+ "totalTitles": 4725,
  "windowDays": 7
 }
