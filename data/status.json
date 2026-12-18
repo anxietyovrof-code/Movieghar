@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-18T08:38:13.831557+06:00",
+ "checkedAt": "2026-12-18T09:22:44.511107+06:00",
  "liveChannels": 101,
  "recentFixes": [
   "Owner page-link v406: ওয়েবসাইটের পেজ লিংকও সেভ হবে, সোর্স খুলুন + লিংক টেস্ট, নাম নিজে বসবে",
@@ -7,9 +7,9 @@
   "Downloadable Movies fixed v404: 13 unverified/non-playing IA uploads removed (tombstoned), only original CC-verified downloadable titles remain; Decay/Agent 327/Caminandes 3 lighter fast-start files, Wikimedia 720p-first playback with 1080p fallback"
  ],
  "titles": {
-  "total": 4637,
+  "total": 4638,
   "movies": 2082,
-  "series": 471,
+  "series": 472,
   "natoks": 2084
  },
  "version": "v407"
