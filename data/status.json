@@ -1,10 +1,10 @@
 {
- "checkedAt": "2026-12-18T10:03:17.151762+06:00",
+ "checkedAt": "2026-12-18T09:36:59.108727+06:00",
  "liveChannels": 101,
  "recentFixes": [
+  "Live TV v408: Super Simple Songs মৃত লাইভ আইডি বদলে একই অফিসিয়াল চ্যানেলের নতুন 1080p লাইভ বসানো হয়েছে",
   "Owner page-link v406: ওয়েবসাইটের পেজ লিংকও সেভ হবে, সোর্স খুলুন + লিংক টেস্ট, নাম নিজে বসবে",
-  "স্বাস্থ্য যাচাই সম্পন্ন: দুই হোস্ট ঠিক আছে, স্ট্যাটাস v405-এ হালনাগাদ করা হয়েছে",
-  "Downloadable Movies fixed v404: 13 unverified/non-playing IA uploads removed (tombstoned), only original CC-verified downloadable titles remain; Decay/Agent 327/Caminandes 3 lighter fast-start files, Wikimedia 720p-first playback with 1080p fallback"
+  "স্বাস্থ্য যাচাই সম্পন্ন: দুই হোস্ট ঠিক আছে, স্ট্যাটাস v405-এ হালনাগাদ করা হয়েছে"
  ],
  "titles": {
   "total": 4638,
@@ -12,5 +12,5 @@
   "series": 472,
   "natoks": 2084
  },
- "version": "v407"
+ "version": "v408"
 }
