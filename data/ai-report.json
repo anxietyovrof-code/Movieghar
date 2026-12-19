@@ -1,13 +1,13 @@
 {
  "addedLast7Days": {
-  "movie": 418,
-  "natok": 579,
-  "series": 155
+  "movie": 345,
+  "natok": 273,
+  "series": 105
  },
- "addedLast7DaysTotal": 1152,
+ "addedLast7DaysTotal": 723,
  "bugScan": {
-  "checkedAt": "2026-12-19T17:24:01.969021+00:00",
-  "entries": 4762,
+  "checkedAt": "2026-12-19T18:24:35.743046+00:00",
+  "entries": 4766,
   "counts": {
    "missing poster": 0,
    "missing year": 77,
@@ -19,7 +19,7 @@
    "series no episodes": 0,
    "statusAgeHours": 0.0,
    "swPrefix": "movieghar",
-   "swVersion": "v417",
+   "swVersion": "v418",
    "brandMovieghar": 30,
    "brandLegacy": 0,
    "singleEpisodeSeries": 38,
@@ -37,10 +37,10 @@
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 498,
-    "episodes": 25133,
+    "series": 502,
+    "episodes": 25210,
     "singleEpisodeSeries": 32,
-    "gappedSeries": 72,
+    "gappedSeries": 73,
     "reminderQueue": [
      {
       "name": "Betrothed to my Sisters Ex Anime Times",
@@ -454,7 +454,7 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 25133,
+   "totalEpisodes": 25210,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -465,32 +465,38 @@
    ],
    "freshness": {
     "rule": "কোড/ডেটা পুরনো হলেই দ্রুত আপডেট; সবকিছু সবসময় নতুন রাখতে হবে (guide rules 11-13)",
-    "bugs": [],
+    "bugs": [
+     "stale: manifest version v417 != sw v418"
+    ],
     "proposals": [],
-    "autoFixable": [],
+    "autoFixable": [
+     "manifest.webmanifest version"
+    ],
     "swPrefix": "movieghar",
-    "swVersion": "v417",
+    "swVersion": "v418",
     "statusAgeHours": 0.0,
-    "statusTitles": 4762,
-    "appVersion": "v417",
+    "statusTitles": 4766,
+    "appVersion": "v418",
     "manifestVersion": "v417",
-    "sitemapLastmod": "2026-12-19",
-    "backupAgeHours": 5.0,
+    "sitemapLastmod": "2026-12-20",
+    "backupAgeHours": 6.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-19",
-    "daysSinceNewest": 0,
-    "fresh": true
+    "daysSinceNewest": 1,
+    "fresh": false
    },
    "oembedSampleDead": []
   },
   "bugs": [
-   "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club"
+   "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
+   "stale: manifest version v417 != sw v418"
   ],
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "38 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 32 single-episode + 72 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "episode-watch reminder: 32 single-episode + 73 gapped series on the hourly watch queue (see counts.episodeWatch)",
+   "az-maintain auto-refreshes stale derived files this run: manifest.webmanifest version"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
@@ -502,7 +508,8 @@
    ],
    "fixedCount": 2,
    "remainingBugs": [
-    "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club"
+    "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
+    "stale: manifest version v417 != sw v418"
    ],
    "converged": false
   }
@@ -510,10 +517,10 @@
  "byKind": {
   "movie": 2150,
   "natok": 2114,
-  "series": 498
+  "series": 502
  },
  "complaints": {
-  "checkedAt": "2026-12-19T17:23:46.497406+00:00",
+  "checkedAt": "2026-12-19T18:24:20.931892+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -583,7 +590,7 @@
   ]
  },
  "deadLinks": {
-  "count": 3,
+  "count": 4,
   "entries": [
    {
     "deadSince": "2026-12-17T18:19:33+06:00",
@@ -597,7 +604,7 @@
      "ytdlp": "ERROR: [youtube] 6Dj8TM1mYDA: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-19T20:17:13+06:00",
+    "lastChecked": "2026-12-20T00:17:23+06:00",
     "name": "Episode 4",
     "ownerAdded": false,
     "parentKind": "series",
@@ -636,7 +643,7 @@
      "ytdlp": "ERROR: [youtube] mP4SZdzex3E: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "movie",
-    "lastChecked": "2026-12-19T20:18:45+06:00",
+    "lastChecked": "2026-12-20T00:17:24+06:00",
     "name": "Jaanu",
     "ownerAdded": false,
     "source": "feed",
@@ -676,45 +683,67 @@
      "ytdlp": "ERROR: [youtube] B3IFiCHEsdI: Video unavailable. This video has been removed by the uploader\n"
     },
     "kind": "movie",
-    "lastChecked": "2026-12-19T20:18:49+06:00",
+    "lastChecked": "2026-12-20T00:17:24+06:00",
     "name": "Biriyani",
     "ownerAdded": false,
     "source": "feed",
     "videoUrl": "",
     "youtubeId": "B3IFiCHEsdI"
+   },
+   {
+    "deadSince": "2026-12-20T00:19:44+06:00",
+    "entry": {
+     "addedDate": "2026-12-13",
+     "title": "Episode 14",
+     "youtubeId": "sZN5J633c5M"
+    },
+    "episodeIndex": 13,
+    "evidence": {
+     "oembed": 404,
+     "ytdlp": "ERROR: [youtube] sZN5J633c5M: Video unavailable. This video has been removed by the uploader\n"
+    },
+    "kind": "series",
+    "lastChecked": "2026-12-20T00:19:44+06:00",
+    "name": "Episode 14",
+    "ownerAdded": false,
+    "parentKind": "series",
+    "parentName": "Mitti De Baway",
+    "source": "episode",
+    "videoUrl": "",
+    "youtubeId": "sZN5J633c5M"
    }
   ],
   "lastRun": {
-   "archived": 2,
-   "checked": 5213,
+   "archived": 1,
+   "checked": 5295,
    "restored": 0
   },
   "marker": "DEAD_LINK_AUTO_RESTORE_V360",
-  "updatedAt": "2026-12-19T20:21:16+06:00"
+  "updatedAt": "2026-12-20T00:19:44+06:00"
  },
  "duplicateIds": 0,
  "duplicateTitleYearProvider": 5,
- "generatedDate": "2026-12-19",
+ "generatedDate": "2026-12-20",
  "health": {
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 5.0,
+   "ageHours": 6.0,
    "entries": 4759,
    "present": true
   },
-  "checkedDate": "2026-12-19",
-  "daysSinceNewestAddition": 0,
-  "feedEntries": 4762,
+  "checkedDate": "2026-12-20",
+  "daysSinceNewestAddition": 1,
+  "feedEntries": 4766,
   "hosts": [
    {
-    "feedEntries": 4762,
+    "feedEntries": 4766,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4762,
+    "feedEntries": 4766,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -737,7 +766,7 @@
   "site": "Movieghar",
   "status": "ok",
   "swPrefix": "movieghar",
-  "swVersion": 417,
+  "swVersion": 418,
   "verdict": "ok"
  },
  "lastRestore": {
@@ -802,7 +831,7 @@
    "reason": "same title+year+provider tikka (2022)"
   }
  ],
- "mergeProposalsDate": "2026-12-19",
+ "mergeProposalsDate": "2026-12-20",
  "moviesTotal": 2150,
  "moviesWithCast": 1546,
  "moviesWithGenre": 2050,
@@ -889,6 +918,11 @@
   },
   {
    "addedDate": "2026-12-19",
+   "kind": "series",
+   "name": "Raqabat"
+  },
+  {
+   "addedDate": "2026-12-19",
    "kind": "natok",
    "name": "Prem Holo Derite"
   },
@@ -901,11 +935,6 @@
    "addedDate": "2026-12-19",
    "kind": "natok",
    "name": "My first love"
-  },
-  {
-   "addedDate": "2026-12-19",
-   "kind": "movie",
-   "name": "Mufti"
   }
  ],
  "selfDiagnosis": {
@@ -918,6 +947,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4762,
+ "totalTitles": 4766,
  "windowDays": 7
 }
