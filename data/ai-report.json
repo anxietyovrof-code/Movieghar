@@ -1,13 +1,13 @@
 {
  "addedLast7Days": {
   "movie": 413,
-  "natok": 571,
+  "natok": 575,
   "series": 153
  },
- "addedLast7DaysTotal": 1137,
+ "addedLast7DaysTotal": 1141,
  "bugScan": {
-  "checkedAt": "2026-12-19T07:23:38.168800+00:00",
-  "entries": 4749,
+  "checkedAt": "2026-12-19T08:21:50.306175+00:00",
+  "entries": 4753,
   "counts": {
    "missing poster": 0,
    "missing year": 77,
@@ -38,9 +38,9 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 496,
-    "episodes": 24969,
+    "episodes": 25025,
     "singleEpisodeSeries": 31,
-    "gappedSeries": 75,
+    "gappedSeries": 74,
     "reminderQueue": [
      {
       "name": "Betrothed to my Sisters Ex Anime Times",
@@ -453,7 +453,7 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 24969,
+   "totalEpisodes": 25025,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -470,11 +470,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v417",
     "statusAgeHours": 0.0,
-    "statusTitles": 4749,
+    "statusTitles": 4753,
     "appVersion": "v417",
     "manifestVersion": "v417",
     "sitemapLastmod": "2026-12-19",
-    "backupAgeHours": 16.0,
+    "backupAgeHours": 17.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-19",
     "daysSinceNewest": 0,
@@ -489,7 +489,7 @@
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "37 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 31 single-episode + 75 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "episode-watch reminder: 31 single-episode + 74 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
@@ -508,11 +508,11 @@
  },
  "byKind": {
   "movie": 2147,
-  "natok": 2106,
+  "natok": 2110,
   "series": 496
  },
  "complaints": {
-  "checkedAt": "2026-12-19T07:23:25.699683+00:00",
+  "checkedAt": "2026-12-19T08:21:44.082182+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -621,22 +621,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 16.0,
+   "ageHours": 17.0,
    "entries": 4710,
    "present": true
   },
   "checkedDate": "2026-12-19",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4749,
+  "feedEntries": 4753,
   "hosts": [
    {
-    "feedEntries": 4747,
+    "feedEntries": 4749,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4747,
+    "feedEntries": 4749,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -732,6 +732,16 @@
   {
    "addedDate": "2026-12-19",
    "kind": "natok",
+   "name": "মোবাইল পরিবার"
+  },
+  {
+   "addedDate": "2026-12-19",
+   "kind": "natok",
+   "name": "মিসেস মায়া"
+  },
+  {
+   "addedDate": "2026-12-19",
+   "kind": "natok",
    "name": "মা মেয়ে ৪২০"
   },
   {
@@ -748,6 +758,11 @@
    "addedDate": "2026-12-19",
    "kind": "series",
    "name": "Ujre Khawab"
+  },
+  {
+   "addedDate": "2026-12-19",
+   "kind": "natok",
+   "name": "Sitaron Ki Baat Humayun Ke Saath"
   },
   {
    "addedDate": "2026-12-19",
@@ -813,21 +828,6 @@
    "addedDate": "2026-12-19",
    "kind": "natok",
    "name": "Jhora Bokul"
-  },
-  {
-   "addedDate": "2026-12-19",
-   "kind": "series",
-   "name": "Jahan Ara"
-  },
-  {
-   "addedDate": "2026-12-19",
-   "kind": "movie",
-   "name": "Hungama 2 Hindi Comedy Movie"
-  },
-  {
-   "addedDate": "2026-12-19",
-   "kind": "series",
-   "name": "Humraaz Eng Sub Presented by Meclay London - Happilac Paints Skin Care - 1st May 2025"
   }
  ],
  "selfDiagnosis": {
@@ -840,6 +840,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4749,
+ "totalTitles": 4753,
  "windowDays": 7
 }
