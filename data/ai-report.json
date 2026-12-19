@@ -1,13 +1,13 @@
 {
  "addedLast7Days": {
   "movie": 413,
-  "natok": 575,
+  "natok": 576,
   "series": 153
  },
- "addedLast7DaysTotal": 1141,
+ "addedLast7DaysTotal": 1142,
  "bugScan": {
-  "checkedAt": "2026-12-19T08:21:50.306175+00:00",
-  "entries": 4753,
+  "checkedAt": "2026-12-19T09:23:28.073155+00:00",
+  "entries": 4754,
   "counts": {
    "missing poster": 0,
    "missing year": 77,
@@ -470,11 +470,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v417",
     "statusAgeHours": 0.0,
-    "statusTitles": 4753,
+    "statusTitles": 4754,
     "appVersion": "v417",
     "manifestVersion": "v417",
     "sitemapLastmod": "2026-12-19",
-    "backupAgeHours": 17.0,
+    "backupAgeHours": 18.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-19",
     "daysSinceNewest": 0,
@@ -508,11 +508,11 @@
  },
  "byKind": {
   "movie": 2147,
-  "natok": 2110,
+  "natok": 2111,
   "series": 496
  },
  "complaints": {
-  "checkedAt": "2026-12-19T08:21:44.082182+00:00",
+  "checkedAt": "2026-12-19T09:23:17.482073+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -621,22 +621,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 17.0,
+   "ageHours": 18.0,
    "entries": 4710,
    "present": true
   },
   "checkedDate": "2026-12-19",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4753,
+  "feedEntries": 4754,
   "hosts": [
    {
-    "feedEntries": 4749,
+    "feedEntries": 4753,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4749,
+    "feedEntries": 4753,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -732,6 +732,11 @@
   {
    "addedDate": "2026-12-19",
    "kind": "natok",
+   "name": "হি ইজ ব্যাক"
+  },
+  {
+   "addedDate": "2026-12-19",
+   "kind": "natok",
    "name": "মোবাইল পরিবার"
   },
   {
@@ -823,11 +828,6 @@
    "addedDate": "2026-12-19",
    "kind": "series",
    "name": "Kashaf"
-  },
-  {
-   "addedDate": "2026-12-19",
-   "kind": "natok",
-   "name": "Jhora Bokul"
   }
  ],
  "selfDiagnosis": {
@@ -840,6 +840,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4753,
+ "totalTitles": 4754,
  "windowDays": 7
 }
