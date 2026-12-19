@@ -2,12 +2,12 @@
  "addedLast7Days": {
   "movie": 406,
   "natok": 569,
-  "series": 143
+  "series": 144
  },
- "addedLast7DaysTotal": 1118,
+ "addedLast7DaysTotal": 1119,
  "bugScan": {
-  "checkedAt": "2026-12-19T02:23:00.277761+00:00",
-  "entries": 4730,
+  "checkedAt": "2026-12-19T03:25:09.235064+00:00",
+  "entries": 4731,
   "counts": {
    "missing poster": 0,
    "missing year": 77,
@@ -22,7 +22,7 @@
    "swVersion": "v415",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 38,
+   "singleEpisodeSeries": 39,
    "singleEpisodeSample": [
     "Takar Kache Bikri (টাকার কাছে বিক্রি)",
     "Nokkhotrer Jalana (নক্ষত্রের জানালা)",
@@ -37,9 +37,9 @@
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 486,
-    "episodes": 24507,
-    "singleEpisodeSeries": 32,
+    "series": 487,
+    "episodes": 24584,
+    "singleEpisodeSeries": 33,
     "gappedSeries": 74,
     "reminderQueue": [
      {
@@ -308,6 +308,19 @@
       ]
      },
      {
+      "name": "Aye Ishq e Junoon",
+      "providerName": "ARY Digital HD (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-19",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
+     },
+     {
       "name": "Driver",
       "providerName": "Bioscope+ (Official)",
       "episodes": 1,
@@ -436,24 +449,11 @@
        "single-episode",
        "recently active (running?)"
       ]
-     },
-     {
-      "name": "Sampurna",
-      "providerName": "Hoichoi (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-17",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)"
-      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 24507,
+   "totalEpisodes": 24584,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -474,11 +474,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v415",
     "statusAgeHours": 0.0,
-    "statusTitles": 4730,
+    "statusTitles": 4731,
     "appVersion": "v415",
     "manifestVersion": "v414",
     "sitemapLastmod": "2026-12-19",
-    "backupAgeHours": 11.0,
+    "backupAgeHours": 12.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-19",
     "daysSinceNewest": 0,
@@ -493,8 +493,8 @@
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
-   "38 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 32 single-episode + 74 gapped series on the hourly watch queue (see counts.episodeWatch)",
+   "39 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 33 single-episode + 74 gapped series on the hourly watch queue (see counts.episodeWatch)",
    "az-maintain auto-refreshes stale derived files this run: manifest.webmanifest version"
   ],
   "note": "code/player never auto-edited; proposals need review",
@@ -516,10 +516,10 @@
  "byKind": {
   "movie": 2140,
   "natok": 2104,
-  "series": 486
+  "series": 487
  },
  "complaints": {
-  "checkedAt": "2026-12-19T02:22:51.621757+00:00",
+  "checkedAt": "2026-12-19T03:24:53.664147+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -628,13 +628,13 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 11.0,
+   "ageHours": 12.0,
    "entries": 4710,
    "present": true
   },
   "checkedDate": "2026-12-19",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4730,
+  "feedEntries": 4731,
   "hosts": [
    {
     "feedEntries": 4730,
@@ -768,6 +768,11 @@
   },
   {
    "addedDate": "2026-12-19",
+   "kind": "series",
+   "name": "Aye Ishq e Junoon"
+  },
+  {
+   "addedDate": "2026-12-19",
    "kind": "movie",
    "name": "Arjun The Action Hero"
   },
@@ -830,11 +835,6 @@
    "addedDate": "2026-12-18",
    "kind": "movie",
    "name": "Sweetiee Weds NRI"
-  },
-  {
-   "addedDate": "2026-12-18",
-   "kind": "movie",
-   "name": "Superhit Jamai"
   }
  ],
  "selfDiagnosis": {
@@ -847,6 +847,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4730,
+ "totalTitles": 4731,
  "windowDays": 7
 }
