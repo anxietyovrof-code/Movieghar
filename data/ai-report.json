@@ -1,18 +1,18 @@
 {
  "addedLast7Days": {
   "movie": 345,
-  "natok": 273,
+  "natok": 274,
   "series": 105
  },
- "addedLast7DaysTotal": 723,
+ "addedLast7DaysTotal": 724,
  "bugScan": {
-  "checkedAt": "2026-12-19T18:24:35.743046+00:00",
-  "entries": 4766,
+  "checkedAt": "2026-12-19T19:27:23.175405+00:00",
+  "entries": 4767,
   "counts": {
    "missing poster": 0,
    "missing year": 77,
    "missing genre": 101,
-   "missing cast": 604,
+   "missing cast": 603,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
@@ -38,7 +38,7 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 502,
-    "episodes": 25210,
+    "episodes": 25211,
     "singleEpisodeSeries": 32,
     "gappedSeries": 73,
     "reminderQueue": [
@@ -454,7 +454,7 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 25210,
+   "totalEpisodes": 25211,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -475,14 +475,14 @@
     "swPrefix": "movieghar",
     "swVersion": "v418",
     "statusAgeHours": 0.0,
-    "statusTitles": 4766,
+    "statusTitles": 4767,
     "appVersion": "v418",
     "manifestVersion": "v417",
     "sitemapLastmod": "2026-12-20",
-    "backupAgeHours": 6.0,
+    "backupAgeHours": 7.1,
     "aiReportAgeHours": 0.0,
-    "newestAddedDate": "2026-12-19",
-    "daysSinceNewest": 1,
+    "newestAddedDate": "2026-12-20",
+    "daysSinceNewest": 0,
     "fresh": false
    },
    "oembedSampleDead": []
@@ -516,11 +516,11 @@
  },
  "byKind": {
   "movie": 2150,
-  "natok": 2114,
+  "natok": 2115,
   "series": 502
  },
  "complaints": {
-  "checkedAt": "2026-12-19T18:24:20.931892+00:00",
+  "checkedAt": "2026-12-19T19:27:10.046052+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -590,7 +590,7 @@
   ]
  },
  "deadLinks": {
-  "count": 4,
+  "count": 5,
   "entries": [
    {
     "deadSince": "2026-12-17T18:19:33+06:00",
@@ -604,7 +604,7 @@
      "ytdlp": "ERROR: [youtube] 6Dj8TM1mYDA: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T00:17:23+06:00",
+    "lastChecked": "2026-12-20T01:16:37+06:00",
     "name": "Episode 4",
     "ownerAdded": false,
     "parentKind": "series",
@@ -643,7 +643,7 @@
      "ytdlp": "ERROR: [youtube] mP4SZdzex3E: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "movie",
-    "lastChecked": "2026-12-20T00:17:24+06:00",
+    "lastChecked": "2026-12-20T01:16:37+06:00",
     "name": "Jaanu",
     "ownerAdded": false,
     "source": "feed",
@@ -683,7 +683,7 @@
      "ytdlp": "ERROR: [youtube] B3IFiCHEsdI: Video unavailable. This video has been removed by the uploader\n"
     },
     "kind": "movie",
-    "lastChecked": "2026-12-20T00:17:24+06:00",
+    "lastChecked": "2026-12-20T01:16:38+06:00",
     "name": "Biriyani",
     "ownerAdded": false,
     "source": "feed",
@@ -703,7 +703,7 @@
      "ytdlp": "ERROR: [youtube] sZN5J633c5M: Video unavailable. This video has been removed by the uploader\n"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T00:19:44+06:00",
+    "lastChecked": "2026-12-20T01:16:39+06:00",
     "name": "Episode 14",
     "ownerAdded": false,
     "parentKind": "series",
@@ -711,15 +711,37 @@
     "source": "episode",
     "videoUrl": "",
     "youtubeId": "sZN5J633c5M"
+   },
+   {
+    "deadSince": "2026-12-20T01:22:38+06:00",
+    "entry": {
+     "addedDate": "2026-12-13",
+     "title": "Episode 13",
+     "youtubeId": "UFGwY9o1dm8"
+    },
+    "episodeIndex": 12,
+    "evidence": {
+     "oembed": 404,
+     "ytdlp": "ERROR: [youtube] UFGwY9o1dm8: Video unavailable. This video has been removed by the uploader\n"
+    },
+    "kind": "series",
+    "lastChecked": "2026-12-20T01:22:38+06:00",
+    "name": "Episode 13",
+    "ownerAdded": false,
+    "parentKind": "series",
+    "parentName": "Mitti De Baway",
+    "source": "episode",
+    "videoUrl": "",
+    "youtubeId": "UFGwY9o1dm8"
    }
   ],
   "lastRun": {
    "archived": 1,
-   "checked": 5295,
+   "checked": 5286,
    "restored": 0
   },
   "marker": "DEAD_LINK_AUTO_RESTORE_V360",
-  "updatedAt": "2026-12-20T00:19:44+06:00"
+  "updatedAt": "2026-12-20T01:22:38+06:00"
  },
  "duplicateIds": 0,
  "duplicateTitleYearProvider": 5,
@@ -728,13 +750,13 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 6.0,
+   "ageHours": 7.0,
    "entries": 4759,
    "present": true
   },
   "checkedDate": "2026-12-20",
-  "daysSinceNewestAddition": 1,
-  "feedEntries": 4766,
+  "daysSinceNewestAddition": 0,
+  "feedEntries": 4767,
   "hosts": [
    {
     "feedEntries": 4766,
@@ -754,7 +776,7 @@
    "entries": 3978,
    "reason": "feed count 4016 implausibly low vs backup 4078"
   },
-  "newestAddedDate": "2026-12-19",
+  "newestAddedDate": "2026-12-20",
   "problems": [],
   "reasons": [],
   "selfDiagnosis": {
@@ -833,9 +855,14 @@
  ],
  "mergeProposalsDate": "2026-12-20",
  "moviesTotal": 2150,
- "moviesWithCast": 1546,
+ "moviesWithCast": 1547,
  "moviesWithGenre": 2050,
  "newestTitles": [
+  {
+   "addedDate": "2026-12-20",
+   "kind": "natok",
+   "name": "সুখে থাকলে ভুতে কিলায়"
+  },
   {
    "addedDate": "2026-12-19",
    "kind": "natok",
@@ -930,11 +957,6 @@
    "addedDate": "2026-12-19",
    "kind": "movie",
    "name": "Parris Jeyaraj"
-  },
-  {
-   "addedDate": "2026-12-19",
-   "kind": "natok",
-   "name": "My first love"
   }
  ],
  "selfDiagnosis": {
@@ -947,6 +969,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4766,
+ "totalTitles": 4767,
  "windowDays": 7
 }
