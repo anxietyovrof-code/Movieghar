@@ -6,7 +6,7 @@
  },
  "addedLast7DaysTotal": 1118,
  "bugScan": {
-  "checkedAt": "2026-12-19T01:23:52.903794+00:00",
+  "checkedAt": "2026-12-19T02:23:00.277761+00:00",
   "entries": 4730,
   "counts": {
    "missing poster": 0,
@@ -19,7 +19,7 @@
    "series no episodes": 0,
    "statusAgeHours": 0.0,
    "swPrefix": "movieghar",
-   "swVersion": "v414",
+   "swVersion": "v415",
    "brandMovieghar": 30,
    "brandLegacy": 0,
    "singleEpisodeSeries": 38,
@@ -38,7 +38,7 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 486,
-    "episodes": 24504,
+    "episodes": 24507,
     "singleEpisodeSeries": 32,
     "gappedSeries": 74,
     "reminderQueue": [
@@ -453,7 +453,7 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 24504,
+   "totalEpisodes": 24507,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -464,32 +464,38 @@
    ],
    "freshness": {
     "rule": "কোড/ডেটা পুরনো হলেই দ্রুত আপডেট; সবকিছু সবসময় নতুন রাখতে হবে (guide rules 11-13)",
-    "bugs": [],
+    "bugs": [
+     "stale: manifest version v414 != sw v415"
+    ],
     "proposals": [],
-    "autoFixable": [],
+    "autoFixable": [
+     "manifest.webmanifest version"
+    ],
     "swPrefix": "movieghar",
-    "swVersion": "v414",
+    "swVersion": "v415",
     "statusAgeHours": 0.0,
     "statusTitles": 4730,
-    "appVersion": "v414",
+    "appVersion": "v415",
     "manifestVersion": "v414",
     "sitemapLastmod": "2026-12-19",
-    "backupAgeHours": 10.0,
+    "backupAgeHours": 11.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-19",
     "daysSinceNewest": 0,
-    "fresh": true
+    "fresh": false
    },
    "oembedSampleDead": []
   },
   "bugs": [
-   "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club"
+   "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
+   "stale: manifest version v414 != sw v415"
   ],
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "38 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 32 single-episode + 74 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "episode-watch reminder: 32 single-episode + 74 gapped series on the hourly watch queue (see counts.episodeWatch)",
+   "az-maintain auto-refreshes stale derived files this run: manifest.webmanifest version"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
@@ -501,7 +507,8 @@
    ],
    "fixedCount": 2,
    "remainingBugs": [
-    "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club"
+    "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
+    "stale: manifest version v414 != sw v415"
    ],
    "converged": false
   }
@@ -512,7 +519,7 @@
   "series": 486
  },
  "complaints": {
-  "checkedAt": "2026-12-19T01:23:39.615264+00:00",
+  "checkedAt": "2026-12-19T02:22:51.621757+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -621,7 +628,7 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 10.0,
+   "ageHours": 11.0,
    "entries": 4710,
    "present": true
   },
@@ -630,13 +637,13 @@
   "feedEntries": 4730,
   "hosts": [
    {
-    "feedEntries": 4729,
+    "feedEntries": 4730,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4729,
+    "feedEntries": 4730,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -659,7 +666,7 @@
   "site": "Movieghar",
   "status": "ok",
   "swPrefix": "movieghar",
-  "swVersion": 414,
+  "swVersion": 415,
   "verdict": "ok"
  },
  "lastRestore": {
