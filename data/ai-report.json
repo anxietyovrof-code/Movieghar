@@ -1,12 +1,12 @@
 {
  "addedLast7Days": {
   "movie": 417,
-  "natok": 578,
-  "series": 154
+  "natok": 579,
+  "series": 155
  },
- "addedLast7DaysTotal": 1149,
+ "addedLast7DaysTotal": 1151,
  "bugScan": {
-  "checkedAt": "2026-12-19T13:27:36.786920+00:00",
+  "checkedAt": "2026-12-19T14:26:56.958608+00:00",
   "entries": 4761,
   "counts": {
    "missing poster": 0,
@@ -37,8 +37,8 @@
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 497,
-    "episodes": 25083,
+    "series": 498,
+    "episodes": 25117,
     "singleEpisodeSeries": 32,
     "gappedSeries": 73,
     "reminderQueue": [
@@ -50,6 +50,20 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-13",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Bindiya ke Bahubali Full",
+      "providerName": "MX Player by Prime Video (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-19",
       "reasons": [
        "single-episode",
        "recently active (running?)",
@@ -232,20 +246,6 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-13",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "Talash",
-      "providerName": "LTN STUDIOS (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-19",
       "reasons": [
        "single-episode",
        "recently active (running?)",
@@ -454,7 +454,7 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 25083,
+   "totalEpisodes": 25117,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -475,7 +475,7 @@
     "appVersion": "v417",
     "manifestVersion": "v417",
     "sitemapLastmod": "2026-12-19",
-    "backupAgeHours": 1.1,
+    "backupAgeHours": 2.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-19",
     "daysSinceNewest": 0,
@@ -508,12 +508,12 @@
   }
  },
  "byKind": {
-  "movie": 2151,
-  "natok": 2113,
-  "series": 497
+  "movie": 2149,
+  "natok": 2114,
+  "series": 498
  },
  "complaints": {
-  "checkedAt": "2026-12-19T13:27:29.402355+00:00",
+  "checkedAt": "2026-12-19T14:26:44.510813+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -583,7 +583,7 @@
   ]
  },
  "deadLinks": {
-  "count": 1,
+  "count": 3,
   "entries": [
    {
     "deadSince": "2026-12-17T18:19:33+06:00",
@@ -597,7 +597,7 @@
      "ytdlp": "ERROR: [youtube] 6Dj8TM1mYDA: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-17T18:19:33+06:00",
+    "lastChecked": "2026-12-19T20:17:13+06:00",
     "name": "Episode 4",
     "ownerAdded": false,
     "parentKind": "series",
@@ -605,15 +605,92 @@
     "source": "episode",
     "videoUrl": "",
     "youtubeId": "6Dj8TM1mYDA"
+   },
+   {
+    "deadSince": "2026-12-19T20:18:45+06:00",
+    "entry": {
+     "addedDate": "2026-12-09",
+     "cast": [
+      "Sharwanand",
+      "Samantha Ruth Prabhu"
+     ],
+     "country": "ভারত",
+     "description": "Goldmines Cineplex-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+     "director": [
+      "C. Prem Kumar"
+     ],
+     "genre": "Romance",
+     "industry": "কলিউড",
+     "kind": "movie",
+     "language": "হিন্দি ডাবড",
+     "name": "Jaanu",
+     "poster": "https://i.ytimg.com/vi/mP4SZdzex3E/maxresdefault.jpg",
+     "providerName": "Goldmines Cineplex (Official)",
+     "rating": 7,
+     "songsCut": true,
+     "year": 2020,
+     "youtubeId": "mP4SZdzex3E"
+    },
+    "evidence": {
+     "oembed": 403,
+     "ytdlp": "ERROR: [youtube] mP4SZdzex3E: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
+    },
+    "kind": "movie",
+    "lastChecked": "2026-12-19T20:18:45+06:00",
+    "name": "Jaanu",
+    "ownerAdded": false,
+    "source": "feed",
+    "videoUrl": "",
+    "youtubeId": "mP4SZdzex3E"
+   },
+   {
+    "deadSince": "2026-12-19T20:18:49+06:00",
+    "entry": {
+     "addedDate": "2026-12-10",
+     "cast": [
+      "Karthi",
+      "Hansika Motwani",
+      "Premji"
+     ],
+     "country": "ভারত",
+     "description": "Goldmines-এর অফিসিয়াল YouTube চ্যানেলের ফ্রি ফুল মুভি — সরাসরি YouTube প্লেয়ারেই চলবে।",
+     "director": [
+      "Venkat Prabhu"
+     ],
+     "genre": "Comedy",
+     "industry": "কলিউড",
+     "kind": "movie",
+     "language": "হিন্দি ডাবড",
+     "name": "Biriyani",
+     "poster": "https://i.ytimg.com/vi/B3IFiCHEsdI/maxresdefault.jpg",
+     "providerName": "Goldmines (Official)",
+     "rating": 5.7,
+     "writer": [
+      "Venkat Prabhu"
+     ],
+     "year": 2013,
+     "youtubeId": "B3IFiCHEsdI"
+    },
+    "evidence": {
+     "oembed": 403,
+     "ytdlp": "ERROR: [youtube] B3IFiCHEsdI: Video unavailable. This video has been removed by the uploader\n"
+    },
+    "kind": "movie",
+    "lastChecked": "2026-12-19T20:18:49+06:00",
+    "name": "Biriyani",
+    "ownerAdded": false,
+    "source": "feed",
+    "videoUrl": "",
+    "youtubeId": "B3IFiCHEsdI"
    }
   ],
   "lastRun": {
-   "archived": 1,
-   "checked": 5051,
+   "archived": 2,
+   "checked": 5213,
    "restored": 0
   },
   "marker": "DEAD_LINK_AUTO_RESTORE_V360",
-  "updatedAt": "2026-12-17T18:19:33+06:00"
+  "updatedAt": "2026-12-19T20:21:16+06:00"
  },
  "duplicateIds": 0,
  "duplicateTitleYearProvider": 5,
@@ -622,7 +699,7 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 1.1,
+   "ageHours": 2.0,
    "entries": 4759,
    "present": true
   },
@@ -631,13 +708,13 @@
   "feedEntries": 4761,
   "hosts": [
    {
-    "feedEntries": 4759,
+    "feedEntries": 4761,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4759,
+    "feedEntries": 4761,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -726,9 +803,9 @@
   }
  ],
  "mergeProposalsDate": "2026-12-19",
- "moviesTotal": 2151,
- "moviesWithCast": 1546,
- "moviesWithGenre": 2052,
+ "moviesTotal": 2149,
+ "moviesWithCast": 1544,
+ "moviesWithGenre": 2050,
  "newestTitles": [
   {
    "addedDate": "2026-12-19",
@@ -764,6 +841,11 @@
    "addedDate": "2026-12-19",
    "kind": "movie",
    "name": "Vicky Kaushal Kiara Advani Bhumi Pednekar's Comedy Thriller Film"
+  },
+  {
+   "addedDate": "2026-12-19",
+   "kind": "natok",
+   "name": "VARATEY BOU ভাড়াটে বউ"
   },
   {
    "addedDate": "2026-12-19",
@@ -824,11 +906,6 @@
    "addedDate": "2026-12-19",
    "kind": "natok",
    "name": "Masti Gate"
-  },
-  {
-   "addedDate": "2026-12-19",
-   "kind": "movie",
-   "name": "Maranamass"
   }
  ],
  "selfDiagnosis": {
