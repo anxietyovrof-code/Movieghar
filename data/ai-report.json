@@ -6,7 +6,7 @@
  },
  "addedLast7DaysTotal": 1117,
  "bugScan": {
-  "checkedAt": "2026-12-18T23:24:16.844455+00:00",
+  "checkedAt": "2026-12-19T00:23:17.237942+00:00",
   "entries": 4729,
   "counts": {
    "missing poster": 0,
@@ -22,7 +22,7 @@
    "swVersion": "v414",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 40,
+   "singleEpisodeSeries": 38,
    "singleEpisodeSample": [
     "Takar Kache Bikri (টাকার কাছে বিক্রি)",
     "Nokkhotrer Jalana (নক্ষত্রের জানালা)",
@@ -38,9 +38,9 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 486,
-    "episodes": 24364,
-    "singleEpisodeSeries": 34,
-    "gappedSeries": 73,
+    "episodes": 24460,
+    "singleEpisodeSeries": 32,
+    "gappedSeries": 74,
     "reminderQueue": [
      {
       "name": "Betrothed to my Sisters Ex Anime Times",
@@ -134,34 +134,6 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-18",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "Hina Tariq",
-      "providerName": "Green Best Dramas (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-19",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "Humraaz Eng Sub Presented by Meclay London - Happilac Paints Skin Care - 1st May 2025",
-      "providerName": "HAR PAL GEO (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-19",
       "reasons": [
        "single-episode",
        "recently active (running?)",
@@ -451,11 +423,37 @@
        "single-episode",
        "recently active (running?)"
       ]
+     },
+     {
+      "name": "Paatal Lok पाताल लोक",
+      "providerName": "Prime Video India (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-16",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
+     },
+     {
+      "name": "Sampurna",
+      "providerName": "Hoichoi (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-17",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 24364,
+   "totalEpisodes": 24460,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -476,7 +474,7 @@
     "appVersion": "v414",
     "manifestVersion": "v414",
     "sitemapLastmod": "2026-12-19",
-    "backupAgeHours": 8.0,
+    "backupAgeHours": 9.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-19",
     "daysSinceNewest": 0,
@@ -490,8 +488,8 @@
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
-   "40 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 34 single-episode + 73 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "38 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 32 single-episode + 74 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
@@ -514,7 +512,7 @@
   "series": 486
  },
  "complaints": {
-  "checkedAt": "2026-12-18T23:24:02.218587+00:00",
+  "checkedAt": "2026-12-19T00:23:03.962478+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -623,7 +621,7 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 8.0,
+   "ageHours": 9.0,
    "entries": 4710,
    "present": true
   },
