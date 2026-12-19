@@ -6,7 +6,7 @@
  },
  "addedLast7DaysTotal": 1152,
  "bugScan": {
-  "checkedAt": "2026-12-19T16:27:50.737726+00:00",
+  "checkedAt": "2026-12-19T17:24:01.969021+00:00",
   "entries": 4762,
   "counts": {
    "missing poster": 0,
@@ -38,9 +38,9 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 498,
-    "episodes": 25123,
+    "episodes": 25133,
     "singleEpisodeSeries": 32,
-    "gappedSeries": 73,
+    "gappedSeries": 72,
     "reminderQueue": [
      {
       "name": "Betrothed to my Sisters Ex Anime Times",
@@ -454,7 +454,7 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 25123,
+   "totalEpisodes": 25133,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -475,7 +475,7 @@
     "appVersion": "v417",
     "manifestVersion": "v417",
     "sitemapLastmod": "2026-12-19",
-    "backupAgeHours": 4.1,
+    "backupAgeHours": 5.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-19",
     "daysSinceNewest": 0,
@@ -490,7 +490,7 @@
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "38 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 32 single-episode + 73 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "episode-watch reminder: 32 single-episode + 72 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
@@ -513,7 +513,7 @@
   "series": 498
  },
  "complaints": {
-  "checkedAt": "2026-12-19T16:27:37.680988+00:00",
+  "checkedAt": "2026-12-19T17:23:46.497406+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -699,7 +699,7 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 4.1,
+   "ageHours": 5.0,
    "entries": 4759,
    "present": true
   },
@@ -708,13 +708,13 @@
   "feedEntries": 4762,
   "hosts": [
    {
-    "feedEntries": 4761,
+    "feedEntries": 4762,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4761,
+    "feedEntries": 4762,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
