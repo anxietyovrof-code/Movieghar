@@ -6,13 +6,13 @@
  },
  "addedLast7DaysTotal": 724,
  "bugScan": {
-  "checkedAt": "2026-12-19T19:27:23.175405+00:00",
+  "checkedAt": "2026-12-19T20:26:11.046217+00:00",
   "entries": 4767,
   "counts": {
    "missing poster": 0,
    "missing year": 77,
    "missing genre": 101,
-   "missing cast": 603,
+   "missing cast": 602,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
@@ -479,7 +479,7 @@
     "appVersion": "v418",
     "manifestVersion": "v417",
     "sitemapLastmod": "2026-12-20",
-    "backupAgeHours": 7.1,
+    "backupAgeHours": 8.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-20",
     "daysSinceNewest": 0,
@@ -520,7 +520,7 @@
   "series": 502
  },
  "complaints": {
-  "checkedAt": "2026-12-19T19:27:10.046052+00:00",
+  "checkedAt": "2026-12-19T20:25:59.783813+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -750,7 +750,7 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 7.0,
+   "ageHours": 8.0,
    "entries": 4759,
    "present": true
   },
@@ -759,13 +759,13 @@
   "feedEntries": 4767,
   "hosts": [
    {
-    "feedEntries": 4766,
+    "feedEntries": 4767,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4766,
+    "feedEntries": 4767,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -855,7 +855,7 @@
  ],
  "mergeProposalsDate": "2026-12-20",
  "moviesTotal": 2150,
- "moviesWithCast": 1547,
+ "moviesWithCast": 1548,
  "moviesWithGenre": 2050,
  "newestTitles": [
   {
