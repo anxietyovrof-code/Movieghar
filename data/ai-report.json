@@ -1,18 +1,18 @@
 {
  "addedLast7Days": {
-  "movie": 411,
+  "movie": 413,
   "natok": 571,
-  "series": 150
+  "series": 153
  },
- "addedLast7DaysTotal": 1132,
+ "addedLast7DaysTotal": 1137,
  "bugScan": {
-  "checkedAt": "2026-12-19T06:22:26.831865+00:00",
-  "entries": 4744,
+  "checkedAt": "2026-12-19T07:23:38.168800+00:00",
+  "entries": 4749,
   "counts": {
    "missing poster": 0,
    "missing year": 77,
-   "missing genre": 95,
-   "missing cast": 601,
+   "missing genre": 96,
+   "missing cast": 602,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
@@ -22,7 +22,7 @@
    "swVersion": "v417",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 38,
+   "singleEpisodeSeries": 37,
    "singleEpisodeSample": [
     "Takar Kache Bikri (টাকার কাছে বিক্রি)",
     "Nokkhotrer Jalana (নক্ষত্রের জানালা)",
@@ -30,16 +30,16 @@
     "Faad",
     "Twin Returns (Adol Bodol)",
     "Case 45",
-    "My Dress-Up Darling (Hindi Dubbed)",
     "Wistoria: Wand and Sword (Hindi Dubbed)",
     "No Longer Allowed in Another World (Hindi Dubbed)",
-    "Dekin no Mogura: The Earthbound Mole (Hindi Dubbed)"
+    "Dekin no Mogura: The Earthbound Mole (Hindi Dubbed)",
+    "Driver"
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 493,
-    "episodes": 24917,
-    "singleEpisodeSeries": 32,
+    "series": 496,
+    "episodes": 24969,
+    "singleEpisodeSeries": 31,
     "gappedSeries": 75,
     "reminderQueue": [
      {
@@ -399,19 +399,6 @@
       ]
      },
      {
-      "name": "My Dress-Up Darling (Hindi Dubbed)",
-      "providerName": "Crunchyroll India (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-12",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)"
-      ]
-     },
-     {
       "name": "No Longer Allowed in Another World (Hindi Dubbed)",
       "providerName": "Crunchyroll India (Official)",
       "episodes": 1,
@@ -449,11 +436,24 @@
        "single-episode",
        "recently active (running?)"
       ]
+     },
+     {
+      "name": "Srikanto",
+      "providerName": "Hoichoi (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-17",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 24917,
+   "totalEpisodes": 24969,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -470,11 +470,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v417",
     "statusAgeHours": 0.0,
-    "statusTitles": 4744,
+    "statusTitles": 4749,
     "appVersion": "v417",
     "manifestVersion": "v417",
     "sitemapLastmod": "2026-12-19",
-    "backupAgeHours": 15.0,
+    "backupAgeHours": 16.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-19",
     "daysSinceNewest": 0,
@@ -488,8 +488,8 @@
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
-   "38 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 32 single-episode + 75 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "37 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 31 single-episode + 75 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
@@ -507,12 +507,12 @@
   }
  },
  "byKind": {
-  "movie": 2145,
+  "movie": 2147,
   "natok": 2106,
-  "series": 493
+  "series": 496
  },
  "complaints": {
-  "checkedAt": "2026-12-19T06:22:20.279554+00:00",
+  "checkedAt": "2026-12-19T07:23:25.699683+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -621,22 +621,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 15.0,
+   "ageHours": 16.0,
    "entries": 4710,
    "present": true
   },
   "checkedDate": "2026-12-19",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4744,
+  "feedEntries": 4749,
   "hosts": [
    {
-    "feedEntries": 4743,
+    "feedEntries": 4747,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4743,
+    "feedEntries": 4747,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -725,14 +725,19 @@
   }
  ],
  "mergeProposalsDate": "2026-12-19",
- "moviesTotal": 2145,
- "moviesWithCast": 1544,
- "moviesWithGenre": 2051,
+ "moviesTotal": 2147,
+ "moviesWithCast": 1545,
+ "moviesWithGenre": 2052,
  "newestTitles": [
   {
    "addedDate": "2026-12-19",
    "kind": "natok",
    "name": "মা মেয়ে ৪২০"
+  },
+  {
+   "addedDate": "2026-12-19",
+   "kind": "series",
+   "name": "Zara Sa Haq"
   },
   {
    "addedDate": "2026-12-19",
@@ -753,6 +758,11 @@
    "addedDate": "2026-12-19",
    "kind": "series",
    "name": "Sangdil"
+  },
+  {
+   "addedDate": "2026-12-19",
+   "kind": "series",
+   "name": "Sang-e-Mah"
   },
   {
    "addedDate": "2026-12-19",
@@ -782,6 +792,11 @@
   {
    "addedDate": "2026-12-19",
    "kind": "movie",
+   "name": "Maranamass"
+  },
+  {
+   "addedDate": "2026-12-19",
+   "kind": "movie",
    "name": "Lift Horror Thriller Movie"
   },
   {
@@ -802,32 +817,17 @@
   {
    "addedDate": "2026-12-19",
    "kind": "series",
-   "name": "Humraaz Eng Sub Presented by Meclay London - Happilac Paints Skin Care - 1st May 2025"
-  },
-  {
-   "addedDate": "2026-12-19",
-   "kind": "series",
-   "name": "Hina Tariq"
-  },
-  {
-   "addedDate": "2026-12-19",
-   "kind": "series",
-   "name": "Ehd e Wafa"
-  },
-  {
-   "addedDate": "2026-12-19",
-   "kind": "natok",
-   "name": "Choddobeshi Rakhal"
+   "name": "Jahan Ara"
   },
   {
    "addedDate": "2026-12-19",
    "kind": "movie",
-   "name": "B A Pass 2"
+   "name": "Hungama 2 Hindi Comedy Movie"
   },
   {
    "addedDate": "2026-12-19",
    "kind": "series",
-   "name": "Aye Ishq e Junoon"
+   "name": "Humraaz Eng Sub Presented by Meclay London - Happilac Paints Skin Care - 1st May 2025"
   }
  ],
  "selfDiagnosis": {
@@ -840,6 +840,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4744,
+ "totalTitles": 4749,
  "windowDays": 7
 }
