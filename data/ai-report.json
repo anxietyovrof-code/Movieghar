@@ -6,7 +6,7 @@
  },
  "addedLast7DaysTotal": 724,
  "bugScan": {
-  "checkedAt": "2026-12-19T20:26:11.046217+00:00",
+  "checkedAt": "2026-12-19T21:25:16.069252+00:00",
   "entries": 4767,
   "counts": {
    "missing poster": 0,
@@ -38,9 +38,9 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 502,
-    "episodes": 25211,
+    "episodes": 25209,
     "singleEpisodeSeries": 32,
-    "gappedSeries": 73,
+    "gappedSeries": 74,
     "reminderQueue": [
      {
       "name": "Betrothed to my Sisters Ex Anime Times",
@@ -454,7 +454,7 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 25211,
+   "totalEpisodes": 25209,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -479,7 +479,7 @@
     "appVersion": "v418",
     "manifestVersion": "v417",
     "sitemapLastmod": "2026-12-20",
-    "backupAgeHours": 8.0,
+    "backupAgeHours": 9.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-20",
     "daysSinceNewest": 0,
@@ -495,7 +495,7 @@
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "38 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 32 single-episode + 73 gapped series on the hourly watch queue (see counts.episodeWatch)",
+   "episode-watch reminder: 32 single-episode + 74 gapped series on the hourly watch queue (see counts.episodeWatch)",
    "az-maintain auto-refreshes stale derived files this run: manifest.webmanifest version"
   ],
   "note": "code/player never auto-edited; proposals need review",
@@ -520,7 +520,7 @@
   "series": 502
  },
  "complaints": {
-  "checkedAt": "2026-12-19T20:25:59.783813+00:00",
+  "checkedAt": "2026-12-19T21:25:03.192232+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -590,7 +590,7 @@
   ]
  },
  "deadLinks": {
-  "count": 5,
+  "count": 10,
   "entries": [
    {
     "deadSince": "2026-12-17T18:19:33+06:00",
@@ -604,7 +604,7 @@
      "ytdlp": "ERROR: [youtube] 6Dj8TM1mYDA: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T01:16:37+06:00",
+    "lastChecked": "2026-12-20T03:16:49+06:00",
     "name": "Episode 4",
     "ownerAdded": false,
     "parentKind": "series",
@@ -643,7 +643,7 @@
      "ytdlp": "ERROR: [youtube] mP4SZdzex3E: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "movie",
-    "lastChecked": "2026-12-20T01:16:37+06:00",
+    "lastChecked": "2026-12-20T03:16:50+06:00",
     "name": "Jaanu",
     "ownerAdded": false,
     "source": "feed",
@@ -683,7 +683,7 @@
      "ytdlp": "ERROR: [youtube] B3IFiCHEsdI: Video unavailable. This video has been removed by the uploader\n"
     },
     "kind": "movie",
-    "lastChecked": "2026-12-20T01:16:38+06:00",
+    "lastChecked": "2026-12-20T03:16:51+06:00",
     "name": "Biriyani",
     "ownerAdded": false,
     "source": "feed",
@@ -703,7 +703,7 @@
      "ytdlp": "ERROR: [youtube] sZN5J633c5M: Video unavailable. This video has been removed by the uploader\n"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T01:16:39+06:00",
+    "lastChecked": "2026-12-20T03:16:52+06:00",
     "name": "Episode 14",
     "ownerAdded": false,
     "parentKind": "series",
@@ -725,7 +725,7 @@
      "ytdlp": "ERROR: [youtube] UFGwY9o1dm8: Video unavailable. This video has been removed by the uploader\n"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T01:22:38+06:00",
+    "lastChecked": "2026-12-20T03:16:52+06:00",
     "name": "Episode 13",
     "ownerAdded": false,
     "parentKind": "series",
@@ -733,15 +733,125 @@
     "source": "episode",
     "videoUrl": "",
     "youtubeId": "UFGwY9o1dm8"
+   },
+   {
+    "deadSince": "2026-12-20T03:18:38+06:00",
+    "entry": {
+     "addedDate": "2026-12-18",
+     "title": "Episode 16",
+     "youtubeId": "Ps52zFpm3t8"
+    },
+    "episodeIndex": 15,
+    "evidence": {
+     "oembed": 403,
+     "ytdlp": "ERROR: [youtube] Ps52zFpm3t8: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
+    },
+    "kind": "series",
+    "lastChecked": "2026-12-20T03:18:38+06:00",
+    "name": "Episode 16",
+    "ownerAdded": false,
+    "parentKind": "series",
+    "parentName": "Aik Bhool",
+    "source": "episode",
+    "videoUrl": "",
+    "youtubeId": "Ps52zFpm3t8"
+   },
+   {
+    "deadSince": "2026-12-20T03:18:38+06:00",
+    "entry": {
+     "addedDate": "2026-12-18",
+     "title": "Episode 25",
+     "youtubeId": "kaD9sRItEjs"
+    },
+    "episodeIndex": 24,
+    "evidence": {
+     "oembed": 403,
+     "ytdlp": "ERROR: [youtube] kaD9sRItEjs: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
+    },
+    "kind": "series",
+    "lastChecked": "2026-12-20T03:18:38+06:00",
+    "name": "Episode 25",
+    "ownerAdded": false,
+    "parentKind": "series",
+    "parentName": "Aik Bhool",
+    "source": "episode",
+    "videoUrl": "",
+    "youtubeId": "kaD9sRItEjs"
+   },
+   {
+    "deadSince": "2026-12-20T03:18:38+06:00",
+    "entry": {
+     "addedDate": "2026-12-18",
+     "title": "Episode 60",
+     "youtubeId": "6mfxAiRs1oE"
+    },
+    "episodeIndex": 59,
+    "evidence": {
+     "oembed": 403,
+     "ytdlp": "ERROR: [youtube] 6mfxAiRs1oE: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
+    },
+    "kind": "series",
+    "lastChecked": "2026-12-20T03:18:38+06:00",
+    "name": "Episode 60",
+    "ownerAdded": false,
+    "parentKind": "series",
+    "parentName": "Aik Bhool",
+    "source": "episode",
+    "videoUrl": "",
+    "youtubeId": "6mfxAiRs1oE"
+   },
+   {
+    "deadSince": "2026-12-20T03:18:38+06:00",
+    "entry": {
+     "addedDate": "2026-12-18",
+     "title": "Episode 69",
+     "youtubeId": "2-v5VD-dwds"
+    },
+    "episodeIndex": 68,
+    "evidence": {
+     "oembed": 403,
+     "ytdlp": "ERROR: [youtube] 2-v5VD-dwds: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
+    },
+    "kind": "series",
+    "lastChecked": "2026-12-20T03:18:38+06:00",
+    "name": "Episode 69",
+    "ownerAdded": false,
+    "parentKind": "series",
+    "parentName": "Aik Bhool",
+    "source": "episode",
+    "videoUrl": "",
+    "youtubeId": "2-v5VD-dwds"
+   },
+   {
+    "deadSince": "2026-12-20T03:18:38+06:00",
+    "entry": {
+     "addedDate": "2026-12-19",
+     "title": "Episode 3",
+     "youtubeId": "zfU3UsHEtKk"
+    },
+    "episodeIndex": 2,
+    "evidence": {
+     "oembed": 403,
+     "ytdlp": "ERROR: [youtube] zfU3UsHEtKk: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
+    },
+    "kind": "series",
+    "lastChecked": "2026-12-20T03:18:38+06:00",
+    "name": "Episode 3",
+    "ownerAdded": false,
+    "parentKind": "series",
+    "parentName": "Hina Tariq",
+    "source": "episode",
+    "videoUrl": "",
+    "youtubeId": "zfU3UsHEtKk"
    }
   ],
   "lastRun": {
-   "archived": 1,
-   "checked": 5286,
+   "archived": 5,
+   "checked": 5280,
    "restored": 0
   },
   "marker": "DEAD_LINK_AUTO_RESTORE_V360",
-  "updatedAt": "2026-12-20T01:22:38+06:00"
+  "updatedAt": "2026-12-20T03:18:38+06:00"
  },
  "duplicateIds": 0,
  "duplicateTitleYearProvider": 5,
@@ -750,7 +860,7 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 8.0,
+   "ageHours": 9.0,
    "entries": 4759,
    "present": true
   },
