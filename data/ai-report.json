@@ -1,28 +1,28 @@
 {
  "addedLast7Days": {
-  "movie": 349,
-  "natok": 287,
-  "series": 107
+  "movie": 372,
+  "natok": 289,
+  "series": 102
  },
- "addedLast7DaysTotal": 743,
+ "addedLast7DaysTotal": 763,
  "bugScan": {
-  "checkedAt": "2026-12-20T07:24:36.671489+00:00",
-  "entries": 4786,
+  "checkedAt": "2026-12-20T08:23:47.015893+00:00",
+  "entries": 4805,
   "counts": {
-   "missing poster": 0,
+   "missing poster": 2,
    "missing year": 77,
    "missing genre": 102,
    "missing cast": 603,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
-   "series no episodes": 2,
+   "series no episodes": 0,
    "statusAgeHours": 0.0,
    "swPrefix": "movieghar",
-   "swVersion": "v420",
+   "swVersion": "v422",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 36,
+   "singleEpisodeSeries": 35,
    "singleEpisodeSample": [
     "Nokkhotrer Jalana (নক্ষত্রের জানালা)",
     "Mach Konna",
@@ -37,10 +37,10 @@
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 504,
-    "episodes": 25204,
-    "singleEpisodeSeries": 30,
-    "gappedSeries": 78,
+    "series": 498,
+    "episodes": 25090,
+    "singleEpisodeSeries": 29,
+    "gappedSeries": 75,
     "reminderQueue": [
      {
       "name": "Bazaar",
@@ -127,20 +127,6 @@
       ]
      },
      {
-      "name": "Dur e Fishan",
-      "providerName": "Green Best Dramas (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-15",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
       "name": "Fisaddi Full ft Bhuvan Arora Poojan Chhabra",
       "providerName": "MX Player by Prime Video (Official)",
       "episodes": 1,
@@ -164,34 +150,6 @@
       "lastAdded": "2026-12-18",
       "reasons": [
        "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "Hina Tariq",
-      "providerName": "Green Best Dramas (Official)",
-      "episodes": 39,
-      "maxEpisode": 63,
-      "missingCount": 24,
-      "missingSample": [
-       1,
-       2,
-       3,
-       4,
-       8,
-       11,
-       14,
-       18,
-       19,
-       20,
-       24,
-       25
-      ],
-      "lastAdded": "2026-12-19",
-      "reasons": [
-       "24 missing episode(s)",
-       "totalEpisodes>present",
        "recently active (running?)",
        "new series"
       ]
@@ -318,33 +276,6 @@
       "lastAdded": "2026-12-13",
       "reasons": [
        "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "Mitti De Baway",
-      "providerName": "Green TV Entertainment (Official)",
-      "episodes": 10,
-      "maxEpisode": 21,
-      "missingCount": 11,
-      "missingSample": [
-       2,
-       4,
-       5,
-       7,
-       10,
-       13,
-       14,
-       15,
-       16,
-       18,
-       20
-      ],
-      "lastAdded": "2026-12-13",
-      "reasons": [
-       "11 missing episode(s)",
-       "totalEpisodes>present",
        "recently active (running?)",
        "new series"
       ]
@@ -478,12 +409,65 @@
        "single-episode",
        "recently active (running?)"
       ]
+     },
+     {
+      "name": "Srikanto",
+      "providerName": "Hoichoi (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-17",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
+     },
+     {
+      "name": "Wistoria: Wand and Sword (Hindi Dubbed)",
+      "providerName": "Crunchyroll India (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-12",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
+     },
+     {
+      "name": "Arafta — Season 1 (আরাফতা)",
+      "providerName": "Arafta - Bengali (Official)",
+      "episodes": 7,
+      "maxEpisode": 43,
+      "missingCount": 36,
+      "missingSample": [
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17
+      ],
+      "lastAdded": "2026-12-19",
+      "reasons": [
+       "36 missing episode(s)",
+       "recently active (running?)",
+       "new series"
+      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 25204,
-   "posterIdMismatch": 1,
+   "totalEpisodes": 25090,
+   "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
    "blankIndustry": 70,
@@ -493,59 +477,66 @@
    ],
    "freshness": {
     "rule": "কোড/ডেটা পুরনো হলেই দ্রুত আপডেট; সবকিছু সবসময় নতুন রাখতে হবে (guide rules 11-13)",
-    "bugs": [],
+    "bugs": [
+     "stale: manifest version v421 != sw v422"
+    ],
     "proposals": [],
-    "autoFixable": [],
+    "autoFixable": [
+     "manifest.webmanifest version"
+    ],
     "swPrefix": "movieghar",
-    "swVersion": "v420",
+    "swVersion": "v422",
     "statusAgeHours": 0.0,
-    "statusTitles": 4786,
-    "appVersion": "v420",
-    "manifestVersion": "v420",
+    "statusTitles": 4805,
+    "appVersion": "v422",
+    "manifestVersion": "v421",
     "sitemapLastmod": "2026-12-20",
-    "backupAgeHours": 19.0,
+    "backupAgeHours": 20.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-20",
     "daysSinceNewest": 0,
-    "fresh": true
+    "fresh": false
    },
    "oembedSampleDead": []
   },
   "bugs": [
-   "2 entries: series no episodes",
-   "1 poster/ID mismatches",
-   "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club"
+   "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
+   "stale: manifest version v421 != sw v422"
   ],
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
-   "36 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 30 single-episode + 78 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "poster-upgrade mode repairs posters hourly",
+   "35 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 29 single-episode + 75 gapped series on the hourly watch queue (see counts.episodeWatch)",
+   "az-maintain auto-refreshes stale derived files this run: manifest.webmanifest version"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
    "rule": "অনবরত বাগ ফিক্স: প্রতি ঘণ্টায় স্ক্যান→নিরাপদ ফিক্স→আবার স্ক্যান, বলতে হবে না; কোড/প্লেয়ার বাগ জোরে রিপোর্টে থাকবে যতক্ষণ না ঠিক হয় (v286)",
    "rounds": 2,
    "fixed": [
+    "poster/ID fixed: Shikaar",
+    "poster/ID fixed: Nizaam 16 Sep 26",
+    "poster/ID fixed: Madaar 23rd September 2026",
     "az-maintain: status/sitemap/version refreshed",
     "az-maintain: status/sitemap/version refreshed"
    ],
-   "fixedCount": 2,
+   "fixedCount": 5,
    "remainingBugs": [
-    "2 entries: series no episodes",
-    "1 poster/ID mismatches",
-    "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club"
+    "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
+    "stale: manifest version v421 != sw v422"
    ],
    "converged": false
   }
  },
  "byKind": {
-  "movie": 2154,
-  "natok": 2128,
-  "series": 504
+  "movie": 2177,
+  "natok": 2130,
+  "series": 498
  },
  "complaints": {
-  "checkedAt": "2026-12-20T07:24:23.356035+00:00",
+  "checkedAt": "2026-12-20T08:23:39.515786+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -2249,22 +2240,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 19.0,
+   "ageHours": 20.0,
    "entries": 4759,
    "present": true
   },
   "checkedDate": "2026-12-20",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4786,
+  "feedEntries": 4805,
   "hosts": [
    {
-    "feedEntries": 4791,
+    "feedEntries": 4804,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4791,
+    "feedEntries": 4804,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -2287,7 +2278,7 @@
   "site": "Movieghar",
   "status": "ok",
   "swPrefix": "movieghar",
-  "swVersion": 420,
+  "swVersion": 422,
   "verdict": "ok"
  },
  "lastRestore": {
@@ -2353,9 +2344,9 @@
   }
  ],
  "mergeProposalsDate": "2026-12-20",
- "moviesTotal": 2154,
- "moviesWithCast": 1551,
- "moviesWithGenre": 2053,
+ "moviesTotal": 2177,
+ "moviesWithCast": 1574,
+ "moviesWithGenre": 2076,
  "newestTitles": [
   {
    "addedDate": "2026-12-20",
@@ -2404,6 +2395,51 @@
   },
   {
    "addedDate": "2026-12-20",
+   "kind": "movie",
+   "name": "Taboo"
+  },
+  {
+   "addedDate": "2026-12-20",
+   "kind": "natok",
+   "name": "Surprise"
+  },
+  {
+   "addedDate": "2026-12-20",
+   "kind": "movie",
+   "name": "Shaapit"
+  },
+  {
+   "addedDate": "2026-12-20",
+   "kind": "movie",
+   "name": "Sex Video"
+  },
+  {
+   "addedDate": "2026-12-20",
+   "kind": "movie",
+   "name": "Sebastian"
+  },
+  {
+   "addedDate": "2026-12-20",
+   "kind": "movie",
+   "name": "Sabse Badhkar Hum (Darling)"
+  },
+  {
+   "addedDate": "2026-12-20",
+   "kind": "movie",
+   "name": "Saat Number Shanatan Sanyal"
+  },
+  {
+   "addedDate": "2026-12-20",
+   "kind": "movie",
+   "name": "Reaching for the Moon"
+  },
+  {
+   "addedDate": "2026-12-20",
+   "kind": "movie",
+   "name": "Porno (Full Length)"
+  },
+  {
+   "addedDate": "2026-12-20",
    "kind": "natok",
    "name": "Pori (Telefilm)"
   },
@@ -2411,51 +2447,6 @@
    "addedDate": "2026-12-20",
    "kind": "natok",
    "name": "Pashan"
-  },
-  {
-   "addedDate": "2026-12-20",
-   "kind": "natok",
-   "name": "Niyoti (Telefilm)"
-  },
-  {
-   "addedDate": "2026-12-20",
-   "kind": "series",
-   "name": "Mein Hari Piya"
-  },
-  {
-   "addedDate": "2026-12-20",
-   "kind": "movie",
-   "name": "Khatarnak Khiladi 2"
-  },
-  {
-   "addedDate": "2026-12-20",
-   "kind": "natok",
-   "name": "Gorib Beshe Kotipoti 9"
-  },
-  {
-   "addedDate": "2026-12-20",
-   "kind": "movie",
-   "name": "Dhruva"
-  },
-  {
-   "addedDate": "2026-12-20",
-   "kind": "natok",
-   "name": "Biyer Bazar Bhalo Na"
-  },
-  {
-   "addedDate": "2026-12-20",
-   "kind": "movie",
-   "name": "Betting Raja - South Movie"
-  },
-  {
-   "addedDate": "2026-12-20",
-   "kind": "series",
-   "name": "Bazaar"
-  },
-  {
-   "addedDate": "2026-12-20",
-   "kind": "natok",
-   "name": "Babli Tui"
   }
  ],
  "selfDiagnosis": {
@@ -2468,6 +2459,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4786,
+ "totalTitles": 4805,
  "windowDays": 7
 }
