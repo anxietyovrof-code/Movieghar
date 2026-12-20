@@ -1,18 +1,18 @@
 {
  "addedLast7Days": {
-  "movie": 754,
+  "movie": 755,
   "natok": 274,
-  "series": 84
+  "series": 86
  },
- "addedLast7DaysTotal": 1112,
+ "addedLast7DaysTotal": 1115,
  "bugScan": {
-  "checkedAt": "2026-12-20T18:24:35.860252+00:00",
-  "entries": 5319,
+  "checkedAt": "2026-12-20T19:26:58.900217+00:00",
+  "entries": 5322,
   "counts": {
    "missing poster": 2,
    "missing year": 77,
-   "missing genre": 102,
-   "missing cast": 646,
+   "missing genre": 103,
+   "missing cast": 641,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
@@ -22,7 +22,7 @@
    "swVersion": "v423",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 37,
+   "singleEpisodeSeries": 39,
    "singleEpisodeSample": [
     "Nokkhotrer Jalana (নক্ষত্রের জানালা)",
     "Mach Konna",
@@ -37,9 +37,9 @@
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 506,
-    "episodes": 25253,
-    "singleEpisodeSeries": 30,
+    "series": 508,
+    "episodes": 25256,
+    "singleEpisodeSeries": 32,
     "gappedSeries": 76,
     "reminderQueue": [
      {
@@ -162,6 +162,20 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-18",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Jinn Ki Shadi Unki Shadi - CC - 8 September 2025 Wahaj Ali Sehar Khan - HUM TV",
+      "providerName": "HUM TV (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-21",
       "reasons": [
        "single-episode",
        "recently active (running?)",
@@ -373,6 +387,19 @@
       ]
      },
      {
+      "name": "Ishq Hua - Eng Sub - Haroon Kadwani - Komal Meer - Sohail Sameer - 11th August 2024",
+      "providerName": "HAR PAL GEO (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-21",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
+     },
+     {
       "name": "Mismatched",
       "providerName": "Netflix India (Official)",
       "episodes": 1,
@@ -423,37 +450,11 @@
        "single-episode",
        "recently active (running?)"
       ]
-     },
-     {
-      "name": "Srikanto",
-      "providerName": "Hoichoi (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-17",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)"
-      ]
-     },
-     {
-      "name": "Wistoria: Wand and Sword (Hindi Dubbed)",
-      "providerName": "Crunchyroll India (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-12",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)"
-      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 25253,
+   "totalEpisodes": 25256,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -474,11 +475,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v423",
     "statusAgeHours": 0.0,
-    "statusTitles": 5319,
+    "statusTitles": 5322,
     "appVersion": "v423",
     "manifestVersion": "v421",
     "sitemapLastmod": "2026-12-21",
-    "backupAgeHours": 0.0,
+    "backupAgeHours": 1.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-21",
     "daysSinceNewest": 0,
@@ -495,8 +496,8 @@
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "poster-upgrade mode repairs posters hourly",
-   "37 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 30 single-episode + 76 gapped series on the hourly watch queue (see counts.episodeWatch)",
+   "39 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 32 single-episode + 76 gapped series on the hourly watch queue (see counts.episodeWatch)",
    "az-maintain auto-refreshes stale derived files this run: manifest.webmanifest version"
   ],
   "note": "code/player never auto-edited; proposals need review",
@@ -517,12 +518,12 @@
   }
  },
  "byKind": {
-  "movie": 2604,
+  "movie": 2605,
   "natok": 2209,
-  "series": 506
+  "series": 508
  },
  "complaints": {
-  "checkedAt": "2026-12-20T18:24:27.588910+00:00",
+  "checkedAt": "2026-12-20T19:26:46.551283+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -2376,22 +2377,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 0.0,
+   "ageHours": 1.0,
    "entries": 5319,
    "present": true
   },
   "checkedDate": "2026-12-21",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 5319,
+  "feedEntries": 5322,
   "hosts": [
    {
-    "feedEntries": 5317,
+    "feedEntries": 5319,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 5317,
+    "feedEntries": 5319,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -2480,8 +2481,8 @@
   }
  ],
  "mergeProposalsDate": "2026-12-21",
- "moviesTotal": 2604,
- "moviesWithCast": 1958,
+ "moviesTotal": 2605,
+ "moviesWithCast": 1964,
  "moviesWithGenre": 2503,
  "newestTitles": [
   {
@@ -2491,8 +2492,23 @@
   },
   {
    "addedDate": "2026-12-21",
+   "kind": "movie",
+   "name": "Rahu Ketu Bollywood Comedy Movie"
+  },
+  {
+   "addedDate": "2026-12-21",
    "kind": "natok",
    "name": "Kotha"
+  },
+  {
+   "addedDate": "2026-12-21",
+   "kind": "series",
+   "name": "Jinn Ki Shadi Unki Shadi - CC - 8 September 2025 Wahaj Ali Sehar Khan - HUM TV"
+  },
+  {
+   "addedDate": "2026-12-21",
+   "kind": "series",
+   "name": "Ishq Hua - Eng Sub - Haroon Kadwani - Komal Meer - Sohail Sameer - 11th August 2024"
   },
   {
    "addedDate": "2026-12-20",
@@ -2568,21 +2584,6 @@
    "addedDate": "2026-12-20",
    "kind": "movie",
    "name": "Yevadu 2 (Govindudu Andarivadele)"
-  },
-  {
-   "addedDate": "2026-12-20",
-   "kind": "natok",
-   "name": "YEARMATE"
-  },
-  {
-   "addedDate": "2026-12-20",
-   "kind": "movie",
-   "name": "Wraith of the Umbra and Eidolon"
-  },
-  {
-   "addedDate": "2026-12-20",
-   "kind": "movie",
-   "name": "Wingin' It"
   }
  ],
  "selfDiagnosis": {
@@ -2595,6 +2596,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 5319,
+ "totalTitles": 5322,
  "windowDays": 7
 }
