@@ -1,13 +1,13 @@
 {
  "addedLast7Days": {
   "movie": 372,
-  "natok": 289,
-  "series": 102
+  "natok": 291,
+  "series": 103
  },
- "addedLast7DaysTotal": 763,
+ "addedLast7DaysTotal": 766,
  "bugScan": {
-  "checkedAt": "2026-12-20T08:23:47.015893+00:00",
-  "entries": 4805,
+  "checkedAt": "2026-12-20T09:24:57.667202+00:00",
+  "entries": 4808,
   "counts": {
    "missing poster": 2,
    "missing year": 77,
@@ -22,7 +22,7 @@
    "swVersion": "v422",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 35,
+   "singleEpisodeSeries": 36,
    "singleEpisodeSample": [
     "Nokkhotrer Jalana (নক্ষত্রের জানালা)",
     "Mach Konna",
@@ -37,9 +37,9 @@
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 498,
-    "episodes": 25090,
-    "singleEpisodeSeries": 29,
+    "series": 499,
+    "episodes": 25092,
+    "singleEpisodeSeries": 30,
     "gappedSeries": 75,
     "reminderQueue": [
      {
@@ -218,6 +218,20 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-18",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Teri Chahat",
+      "providerName": "LTN FILMS by MNA (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-20",
       "reasons": [
        "single-episode",
        "recently active (running?)",
@@ -435,38 +449,11 @@
        "single-episode",
        "recently active (running?)"
       ]
-     },
-     {
-      "name": "Arafta — Season 1 (আরাফতা)",
-      "providerName": "Arafta - Bengali (Official)",
-      "episodes": 7,
-      "maxEpisode": 43,
-      "missingCount": 36,
-      "missingSample": [
-       6,
-       7,
-       8,
-       9,
-       10,
-       11,
-       12,
-       13,
-       14,
-       15,
-       16,
-       17
-      ],
-      "lastAdded": "2026-12-19",
-      "reasons": [
-       "36 missing episode(s)",
-       "recently active (running?)",
-       "new series"
-      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 25090,
+   "totalEpisodes": 25092,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -487,11 +474,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v422",
     "statusAgeHours": 0.0,
-    "statusTitles": 4805,
+    "statusTitles": 4808,
     "appVersion": "v422",
     "manifestVersion": "v421",
     "sitemapLastmod": "2026-12-20",
-    "backupAgeHours": 20.0,
+    "backupAgeHours": 0.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-20",
     "daysSinceNewest": 0,
@@ -507,8 +494,8 @@
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "poster-upgrade mode repairs posters hourly",
-   "35 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 29 single-episode + 75 gapped series on the hourly watch queue (see counts.episodeWatch)",
+   "36 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 30 single-episode + 75 gapped series on the hourly watch queue (see counts.episodeWatch)",
    "az-maintain auto-refreshes stale derived files this run: manifest.webmanifest version"
   ],
   "note": "code/player never auto-edited; proposals need review",
@@ -516,13 +503,10 @@
    "rule": "অনবরত বাগ ফিক্স: প্রতি ঘণ্টায় স্ক্যান→নিরাপদ ফিক্স→আবার স্ক্যান, বলতে হবে না; কোড/প্লেয়ার বাগ জোরে রিপোর্টে থাকবে যতক্ষণ না ঠিক হয় (v286)",
    "rounds": 2,
    "fixed": [
-    "poster/ID fixed: Shikaar",
-    "poster/ID fixed: Nizaam 16 Sep 26",
-    "poster/ID fixed: Madaar 23rd September 2026",
     "az-maintain: status/sitemap/version refreshed",
     "az-maintain: status/sitemap/version refreshed"
    ],
-   "fixedCount": 5,
+   "fixedCount": 2,
    "remainingBugs": [
     "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
     "stale: manifest version v421 != sw v422"
@@ -532,11 +516,11 @@
  },
  "byKind": {
   "movie": 2177,
-  "natok": 2130,
-  "series": 498
+  "natok": 2132,
+  "series": 499
  },
  "complaints": {
-  "checkedAt": "2026-12-20T08:23:39.515786+00:00",
+  "checkedAt": "2026-12-20T09:24:45.125342+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -2240,22 +2224,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 20.0,
-   "entries": 4759,
+   "ageHours": 0.0,
+   "entries": 4808,
    "present": true
   },
   "checkedDate": "2026-12-20",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4805,
+  "feedEntries": 4808,
   "hosts": [
    {
-    "feedEntries": 4804,
+    "feedEntries": 4805,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4804,
+    "feedEntries": 4805,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -2351,6 +2335,11 @@
   {
    "addedDate": "2026-12-20",
    "kind": "natok",
+   "name": "হৃদয় মাঝে তুমি"
+  },
+  {
+   "addedDate": "2026-12-20",
+   "kind": "natok",
    "name": "সুখে থাকলে ভুতে কিলায়"
   },
   {
@@ -2392,6 +2381,11 @@
    "addedDate": "2026-12-20",
    "kind": "movie",
    "name": "Thupakki"
+  },
+  {
+   "addedDate": "2026-12-20",
+   "kind": "series",
+   "name": "Teri Chahat"
   },
   {
    "addedDate": "2026-12-20",
@@ -2437,16 +2431,6 @@
    "addedDate": "2026-12-20",
    "kind": "movie",
    "name": "Porno (Full Length)"
-  },
-  {
-   "addedDate": "2026-12-20",
-   "kind": "natok",
-   "name": "Pori (Telefilm)"
-  },
-  {
-   "addedDate": "2026-12-20",
-   "kind": "natok",
-   "name": "Pashan"
   }
  ],
  "selfDiagnosis": {
@@ -2459,6 +2443,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4805,
+ "totalTitles": 4808,
  "windowDays": 7
 }
