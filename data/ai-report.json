@@ -1,13 +1,13 @@
 {
  "addedLast7Days": {
-  "movie": 383,
+  "movie": 397,
   "natok": 305,
-  "series": 103
+  "series": 107
  },
- "addedLast7DaysTotal": 791,
+ "addedLast7DaysTotal": 809,
  "bugScan": {
-  "checkedAt": "2026-12-20T14:59:16.224539+00:00",
-  "entries": 4830,
+  "checkedAt": "2026-12-20T15:26:19.170906+00:00",
+  "entries": 4848,
   "counts": {
    "missing poster": 2,
    "missing year": 77,
@@ -22,7 +22,7 @@
    "swVersion": "v423",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 35,
+   "singleEpisodeSeries": 38,
    "singleEpisodeSample": [
     "Nokkhotrer Jalana (নক্ষত্রের জানালা)",
     "Mach Konna",
@@ -37,11 +37,25 @@
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 499,
-    "episodes": 25133,
-    "singleEpisodeSeries": 29,
-    "gappedSeries": 76,
+    "series": 503,
+    "episodes": 25174,
+    "singleEpisodeSeries": 31,
+    "gappedSeries": 77,
     "reminderQueue": [
+     {
+      "name": "Aina Asif",
+      "providerName": "Green Top Dramas (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-20",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
      {
       "name": "Bazaar",
       "providerName": "ARY Digital (Official)",
@@ -106,6 +120,20 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-15",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "DASTAAN I Wahaj Ali Neelam Muneer Minal Khan I Pakistani Drama - LT05",
+      "providerName": "LTN FAMILY (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-20",
       "reasons": [
        "single-episode",
        "recently active (running?)",
@@ -422,51 +450,11 @@
        "single-episode",
        "recently active (running?)"
       ]
-     },
-     {
-      "name": "Wistoria: Wand and Sword (Hindi Dubbed)",
-      "providerName": "Crunchyroll India (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-12",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)"
-      ]
-     },
-     {
-      "name": "Arafta — Season 1 (আরাফতা)",
-      "providerName": "Arafta - Bengali (Official)",
-      "episodes": 7,
-      "maxEpisode": 43,
-      "missingCount": 36,
-      "missingSample": [
-       6,
-       7,
-       8,
-       9,
-       10,
-       11,
-       12,
-       13,
-       14,
-       15,
-       16,
-       17
-      ],
-      "lastAdded": "2026-12-19",
-      "reasons": [
-       "36 missing episode(s)",
-       "recently active (running?)",
-       "new series"
-      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 25133,
+   "totalEpisodes": 25174,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -487,11 +475,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v423",
     "statusAgeHours": 0.0,
-    "statusTitles": 4830,
+    "statusTitles": 4848,
     "appVersion": "v423",
     "manifestVersion": "v421",
     "sitemapLastmod": "2026-12-20",
-    "backupAgeHours": 5.6,
+    "backupAgeHours": 6.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-20",
     "daysSinceNewest": 0,
@@ -507,8 +495,8 @@
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "poster-upgrade mode repairs posters hourly",
-   "35 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 29 single-episode + 76 gapped series on the hourly watch queue (see counts.episodeWatch)",
+   "38 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 31 single-episode + 77 gapped series on the hourly watch queue (see counts.episodeWatch)",
    "az-maintain auto-refreshes stale derived files this run: manifest.webmanifest version"
   ],
   "note": "code/player never auto-edited; proposals need review",
@@ -528,12 +516,12 @@
   }
  },
  "byKind": {
-  "movie": 2188,
+  "movie": 2202,
   "natok": 2143,
-  "series": 499
+  "series": 503
  },
  "complaints": {
-  "checkedAt": "2026-12-20T14:59:03.395579+00:00",
+  "checkedAt": "2026-12-20T15:26:10.067898+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -2343,22 +2331,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 5.6,
+   "ageHours": 6.0,
    "entries": 4808,
    "present": true
   },
   "checkedDate": "2026-12-20",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4830,
+  "feedEntries": 4848,
   "hosts": [
    {
-    "feedEntries": 4845,
+    "feedEntries": 4848,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4845,
+    "feedEntries": 4848,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -2447,9 +2435,9 @@
   }
  ],
  "mergeProposalsDate": "2026-12-20",
- "moviesTotal": 2188,
- "moviesWithCast": 1585,
- "moviesWithGenre": 2087,
+ "moviesTotal": 2202,
+ "moviesWithCast": 1599,
+ "moviesWithGenre": 2101,
  "newestTitles": [
   {
    "addedDate": "2026-12-20",
@@ -2529,7 +2517,17 @@
   {
    "addedDate": "2026-12-20",
    "kind": "movie",
+   "name": "Toofan"
+  },
+  {
+   "addedDate": "2026-12-20",
+   "kind": "movie",
    "name": "Thupakki"
+  },
+  {
+   "addedDate": "2026-12-20",
+   "kind": "movie",
+   "name": "Thrissur Pooram"
   },
   {
    "addedDate": "2026-12-20",
@@ -2540,16 +2538,6 @@
    "addedDate": "2026-12-20",
    "kind": "natok",
    "name": "Tanka Laga (Telefilm)"
-  },
-  {
-   "addedDate": "2026-12-20",
-   "kind": "movie",
-   "name": "Taboo"
-  },
-  {
-   "addedDate": "2026-12-20",
-   "kind": "natok",
-   "name": "Surprise"
   }
  ],
  "selfDiagnosis": {
@@ -2562,6 +2550,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4830,
+ "totalTitles": 4848,
  "windowDays": 7
 }
