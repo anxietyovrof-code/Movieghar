@@ -1,13 +1,13 @@
 {
  "addedLast7Days": {
-  "movie": 397,
-  "natok": 305,
+  "movie": 410,
+  "natok": 312,
   "series": 107
  },
- "addedLast7DaysTotal": 809,
+ "addedLast7DaysTotal": 829,
  "bugScan": {
-  "checkedAt": "2026-12-20T15:26:19.170906+00:00",
-  "entries": 4848,
+  "checkedAt": "2026-12-20T16:32:08.961988+00:00",
+  "entries": 4868,
   "counts": {
    "missing poster": 2,
    "missing year": 77,
@@ -38,7 +38,7 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 503,
-    "episodes": 25174,
+    "episodes": 25206,
     "singleEpisodeSeries": 31,
     "gappedSeries": 77,
     "reminderQueue": [
@@ -454,7 +454,7 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 25174,
+   "totalEpisodes": 25206,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -475,11 +475,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v423",
     "statusAgeHours": 0.0,
-    "statusTitles": 4848,
+    "statusTitles": 4868,
     "appVersion": "v423",
     "manifestVersion": "v421",
     "sitemapLastmod": "2026-12-20",
-    "backupAgeHours": 6.0,
+    "backupAgeHours": 0.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-20",
     "daysSinceNewest": 0,
@@ -516,12 +516,12 @@
   }
  },
  "byKind": {
-  "movie": 2202,
-  "natok": 2143,
+  "movie": 2215,
+  "natok": 2150,
   "series": 503
  },
  "complaints": {
-  "checkedAt": "2026-12-20T15:26:10.067898+00:00",
+  "checkedAt": "2026-12-20T16:31:54.157312+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -2331,22 +2331,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 6.0,
-   "entries": 4808,
+   "ageHours": 0.0,
+   "entries": 4868,
    "present": true
   },
   "checkedDate": "2026-12-20",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4848,
+  "feedEntries": 4868,
   "hosts": [
    {
-    "feedEntries": 4848,
+    "feedEntries": 4867,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4848,
+    "feedEntries": 4867,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -2435,9 +2435,9 @@
   }
  ],
  "mergeProposalsDate": "2026-12-20",
- "moviesTotal": 2202,
- "moviesWithCast": 1599,
- "moviesWithGenre": 2101,
+ "moviesTotal": 2215,
+ "moviesWithCast": 1612,
+ "moviesWithGenre": 2114,
  "newestTitles": [
   {
    "addedDate": "2026-12-20",
@@ -2487,6 +2487,11 @@
   {
    "addedDate": "2026-12-20",
    "kind": "natok",
+   "name": "কোটি টাকার বউ"
+  },
+  {
+   "addedDate": "2026-12-20",
+   "kind": "natok",
    "name": "আমি কেন উপকার ডট কম"
   },
   {
@@ -2498,6 +2503,11 @@
    "addedDate": "2026-12-20",
    "kind": "natok",
    "name": "YEARMATE"
+  },
+  {
+   "addedDate": "2026-12-20",
+   "kind": "movie",
+   "name": "Vivegam"
   },
   {
    "addedDate": "2026-12-20",
@@ -2528,16 +2538,6 @@
    "addedDate": "2026-12-20",
    "kind": "movie",
    "name": "Thrissur Pooram"
-  },
-  {
-   "addedDate": "2026-12-20",
-   "kind": "series",
-   "name": "Teri Chahat"
-  },
-  {
-   "addedDate": "2026-12-20",
-   "kind": "natok",
-   "name": "Tanka Laga (Telefilm)"
   }
  ],
  "selfDiagnosis": {
@@ -2550,6 +2550,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4848,
+ "totalTitles": 4868,
  "windowDays": 7
 }
