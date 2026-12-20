@@ -1,22 +1,22 @@
 {
  "addedLast7Days": {
-  "movie": 411,
-  "natok": 314,
-  "series": 107
+  "movie": 754,
+  "natok": 274,
+  "series": 84
  },
- "addedLast7DaysTotal": 832,
+ "addedLast7DaysTotal": 1112,
  "bugScan": {
-  "checkedAt": "2026-12-20T17:24:57.301951+00:00",
-  "entries": 4871,
+  "checkedAt": "2026-12-20T18:24:35.860252+00:00",
+  "entries": 5319,
   "counts": {
    "missing poster": 2,
    "missing year": 77,
    "missing genre": 102,
-   "missing cast": 603,
+   "missing cast": 646,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
-   "series no episodes": 0,
+   "series no episodes": 2,
    "statusAgeHours": 0.0,
    "swPrefix": "movieghar",
    "swVersion": "v423",
@@ -37,10 +37,10 @@
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 503,
-    "episodes": 25239,
+    "series": 506,
+    "episodes": 25253,
     "singleEpisodeSeries": 30,
-    "gappedSeries": 77,
+    "gappedSeries": 76,
     "reminderQueue": [
      {
       "name": "Bazaar",
@@ -453,7 +453,7 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 25239,
+   "totalEpisodes": 25253,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -474,19 +474,20 @@
     "swPrefix": "movieghar",
     "swVersion": "v423",
     "statusAgeHours": 0.0,
-    "statusTitles": 4871,
+    "statusTitles": 5319,
     "appVersion": "v423",
     "manifestVersion": "v421",
-    "sitemapLastmod": "2026-12-20",
-    "backupAgeHours": 0.9,
+    "sitemapLastmod": "2026-12-21",
+    "backupAgeHours": 0.0,
     "aiReportAgeHours": 0.0,
-    "newestAddedDate": "2026-12-20",
+    "newestAddedDate": "2026-12-21",
     "daysSinceNewest": 0,
     "fresh": false
    },
    "oembedSampleDead": []
   },
   "bugs": [
+   "2 entries: series no episodes",
    "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
    "stale: manifest version v421 != sw v423"
   ],
@@ -495,7 +496,7 @@
    "cast-fill mode fills hero names hourly",
    "poster-upgrade mode repairs posters hourly",
    "37 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 30 single-episode + 77 gapped series on the hourly watch queue (see counts.episodeWatch)",
+   "episode-watch reminder: 30 single-episode + 76 gapped series on the hourly watch queue (see counts.episodeWatch)",
    "az-maintain auto-refreshes stale derived files this run: manifest.webmanifest version"
   ],
   "note": "code/player never auto-edited; proposals need review",
@@ -508,6 +509,7 @@
    ],
    "fixedCount": 2,
    "remainingBugs": [
+    "2 entries: series no episodes",
     "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
     "stale: manifest version v421 != sw v423"
    ],
@@ -515,12 +517,12 @@
   }
  },
  "byKind": {
-  "movie": 2216,
-  "natok": 2152,
-  "series": 503
+  "movie": 2604,
+  "natok": 2209,
+  "series": 506
  },
  "complaints": {
-  "checkedAt": "2026-12-20T17:24:46.552097+00:00",
+  "checkedAt": "2026-12-20T18:24:27.588910+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -2369,27 +2371,27 @@
  },
  "duplicateIds": 0,
  "duplicateTitleYearProvider": 5,
- "generatedDate": "2026-12-20",
+ "generatedDate": "2026-12-21",
  "health": {
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 0.9,
-   "entries": 4868,
+   "ageHours": 0.0,
+   "entries": 5319,
    "present": true
   },
-  "checkedDate": "2026-12-20",
+  "checkedDate": "2026-12-21",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 4871,
+  "feedEntries": 5319,
   "hosts": [
    {
-    "feedEntries": 4885,
+    "feedEntries": 5317,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 4885,
+    "feedEntries": 5317,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -2400,7 +2402,7 @@
    "entries": 3978,
    "reason": "feed count 4016 implausibly low vs backup 4078"
   },
-  "newestAddedDate": "2026-12-20",
+  "newestAddedDate": "2026-12-21",
   "problems": [],
   "reasons": [],
   "selfDiagnosis": {
@@ -2477,11 +2479,21 @@
    "reason": "same title+year+provider tikka (2022)"
   }
  ],
- "mergeProposalsDate": "2026-12-20",
- "moviesTotal": 2216,
- "moviesWithCast": 1613,
- "moviesWithGenre": 2115,
+ "mergeProposalsDate": "2026-12-21",
+ "moviesTotal": 2604,
+ "moviesWithCast": 1958,
+ "moviesWithGenre": 2503,
  "newestTitles": [
+  {
+   "addedDate": "2026-12-21",
+   "kind": "natok",
+   "name": "হৃদয়হীনা"
+  },
+  {
+   "addedDate": "2026-12-21",
+   "kind": "natok",
+   "name": "Kotha"
+  },
   {
    "addedDate": "2026-12-20",
    "kind": "natok",
@@ -2544,43 +2556,33 @@
   },
   {
    "addedDate": "2026-12-20",
+   "kind": "movie",
+   "name": "Youngistaan"
+  },
+  {
+   "addedDate": "2026-12-20",
+   "kind": "movie",
+   "name": "You're Pretty, Oh Manbok"
+  },
+  {
+   "addedDate": "2026-12-20",
+   "kind": "movie",
+   "name": "Yevadu 2 (Govindudu Andarivadele)"
+  },
+  {
+   "addedDate": "2026-12-20",
    "kind": "natok",
    "name": "YEARMATE"
   },
   {
    "addedDate": "2026-12-20",
    "kind": "movie",
-   "name": "Vivegam"
+   "name": "Wraith of the Umbra and Eidolon"
   },
   {
    "addedDate": "2026-12-20",
    "kind": "movie",
-   "name": "Varshangalkku Shesham"
-  },
-  {
-   "addedDate": "2026-12-20",
-   "kind": "natok",
-   "name": "Valobashar Vor"
-  },
-  {
-   "addedDate": "2026-12-20",
-   "kind": "natok",
-   "name": "Upokar Dot Com"
-  },
-  {
-   "addedDate": "2026-12-20",
-   "kind": "natok",
-   "name": "U Turn Wala Love (Telefilm)"
-  },
-  {
-   "addedDate": "2026-12-20",
-   "kind": "movie",
-   "name": "Toofan"
-  },
-  {
-   "addedDate": "2026-12-20",
-   "kind": "movie",
-   "name": "Thupakki"
+   "name": "Wingin' It"
   }
  ],
  "selfDiagnosis": {
@@ -2593,6 +2595,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 4871,
+ "totalTitles": 5319,
  "windowDays": 7
 }
