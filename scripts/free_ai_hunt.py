@@ -2076,6 +2076,13 @@ class FeedGuardError(RuntimeError):
 # archive until it revives. Deliberate tombstones
 # (data/blocked-ids.json) always win over restore.
 DEAD_LINK_AUTO_RESTORE_V360 = True
+# DEAD_AUDIT_ALL_KINDS_V421 (owner 2026-12-20: "মুভি থেকে শুরু করে
+# সব কিছু" + Mitti De Baway lesson): hourly replace-dead covers EVERY
+# kind — movies, natoks/telefilms, series (whole-series rotating slice
+# so an all-dead series is caught in one run), cartoons/anime (series
+# kind), 18+ (adult movie kind), downloadable/direct-file videoUrls;
+# Live TV rides livetv-replace in the same hourly job. Guide ch. CT.
+DEAD_AUDIT_ALL_KINDS_V421 = True
 DEAD_LINKS_MAX_CONFIRM = 60      # yt-dlp confirmations per run
 DEAD_LINKS_MAX_TOP = 15          # feed entries archived per run
 DEAD_LINKS_MAX_EP = 15           # episodes archived per run
@@ -4072,17 +4079,52 @@ def run_replace_dead(args):
     archive = still_archived
 
     # ---- step 2: audit scope ----
-    top = [e for e in feed if e.get("kind") in ("movie", "natok")]
+    # DEAD_AUDIT_ALL_KINDS_V421: every kind rides this audit. top =
+    # movies + natoks/telefilms + 18+ (adult movies) + series entries
+    # with no episodes array (their own youtubeId is the only link).
+    top = [e for e in feed if e.get("kind") in ("movie", "natok")
+           or (e.get("kind") == "series" and not e.get("episodes"))]
     hour = datetime.now(timezone.utc).hour
     ep_scope = []  # (parent, index, episode)
     for e in feed:
         if e.get("kind") != "series":
             continue
+        # Whole-series rotating slice (1/24 of series per hour, all
+        # episodes of those series): an all-dead series (Mitti De
+        # Baway, 2026-12-20) is detected in ONE run instead of
+        # episode-by-episode over weeks. Cartoons/anime are series
+        # kind, so they rotate in too.
+        skey = f"{e.get('name')}|{e.get('youtubeId')}"
+        if int(hashlib.md5(skey.encode()).hexdigest()[:8],
+               16) % 24 != hour % 24:
+            continue
         for i, ep in enumerate(e.get("episodes") or []):
             vid = ep.get("youtubeId") if isinstance(ep, dict) else None
-            if vid and int(hashlib.md5(vid.encode()).hexdigest()[:8],
-                           16) % 24 == hour % 24:
+            if vid:
                 ep_scope.append((e, i, ep))
+    report["perKind"] = {
+        "movie": sum(1 for e in top if e.get("kind") == "movie"
+                     and not e.get("adult")),
+        "adult18plus": sum(1 for e in top if e.get("adult")),
+        "natokTelefilm": sum(1 for e in top
+                             if e.get("kind") == "natok"),
+        "seriesNoEpisodes": sum(1 for e in top
+                                if e.get("kind") == "series"),
+        "seriesEpisodesScoped": len(ep_scope),
+        "seriesScoped": len({id(p) for p, _i, _e in ep_scope}),
+        "downloadableVideoUrls": sum(1 for e in feed
+                                     if e.get("videoUrl")),
+        "liveTv": "livetv-replace mode, same hourly job",
+    }
+    # Incomplete series stay visible on the reminder (episode-watch
+    # backfills); count them here so the hourly report shows the gap.
+    _incomplete = [e.get("name") for e in feed
+                   if e.get("kind") == "series"
+                   and isinstance(e.get("totalEpisodes"), int)
+                   and len(e.get("episodes") or [])
+                   < e["totalEpisodes"]]
+    report["incompleteSeries"] = {
+        "count": len(_incomplete), "sample": _incomplete[:30]}
     cloud = [p for p in _cloud_owner_titles(args.root)
              if (p.get("youtubeId") or p.get("videoUrl"))]
     archived_keys = {_dead_key(r) for r in archive}
@@ -4146,9 +4188,25 @@ def run_replace_dead(args):
         ev = None
         if vid and vid in confirmed_dead:
             ev = confirmed_dead[vid]
-        elif not vid and url:
+            if url:
+                # Downloadable/direct file still plays: keep the
+                # entry, only report the dead YouTube link.
+                fstatus, _fev = confirm_url_dead(url)
+                if fstatus == "alive":
+                    report.setdefault("keptFileAlive", []).append(
+                        {"name": entry.get("name"), "youtubeId": vid})
+                    continue
+        elif url:
+            # DEAD_AUDIT_ALL_KINDS_V421: downloadable file links are
+            # audited even when a YouTube ID also exists. Dead file +
+            # alive YouTube = broken download, report only, never
+            # archive a playable title.
             status, ev2 = confirm_url_dead(url)
             if status == "dead":
+                if vid:
+                    report.setdefault("deadDownloadOnly", []).append(
+                        {"name": entry.get("name"), "videoUrl": url})
+                    continue
                 ev = ev2
                 report["dead"].append({"videoUrl": url, "evidence": ev})
         if ev is None:
@@ -4193,6 +4251,40 @@ def run_replace_dead(args):
             log(f"  ARCHIVE {entry.get('name')} (confirmed dead, "
                 f"{strategy}; auto-restores if link revives)")
 
+    # ---- step 4a: all-dead series (DEAD_AUDIT_ALL_KINDS_V421) ----
+    # Every episode confirmed dead (whole-series slice makes this
+    # visible in one run): archive the WHOLE entry reversibly so a
+    # dead shell never sits on the site; it auto-restores if the
+    # official links revive. ownerAdded series: report only, never
+    # delete/hide (owner lane rule).
+    _scoped_by_parent = {}
+    for _parent, _idx, _ep in ep_scope:
+        _scoped_by_parent.setdefault(id(_parent), (_parent, []))[1] \
+            .append(_ep)
+    for _parent, _eps in _scoped_by_parent.values():
+        _all_eps = [ep for ep in (_parent.get("episodes") or [])
+                    if isinstance(ep, dict) and ep.get("youtubeId")]
+        if not _all_eps or len(_eps) < len(_all_eps):
+            continue
+        if not all(ep["youtubeId"] in confirmed_dead
+                   for ep in _all_eps):
+            continue
+        if _parent.get("ownerAdded"):
+            report.setdefault("deadSeriesOwnerAdded", []).append(
+                _parent.get("name"))
+            continue
+        add_archive(_archive_record(
+            _parent, "feed",
+            {"allEpisodesDead": len(_all_eps),
+             "marker": "DEAD_AUDIT_ALL_KINDS_V421"}))
+        report.setdefault("deadSeriesArchived", []).append(
+            {"name": _parent.get("name"),
+             "episodes": len(_all_eps)})
+        if apply and _parent in feed:
+            feed.remove(_parent)
+            feed_dirty = True
+        log(f"  ARCHIVE DEAD SERIES {_parent.get('name')} "
+            f"({len(_all_eps)} episodes all confirmed dead)")
     # ---- step 4: archive dead episodes ----
     archived_ep = 0
     per_series = {}
@@ -8065,8 +8157,8 @@ FRESH_CODE_MARKERS = {
     "css/app.css": ("LIVE_TV_ONLY_V324", "PERF_DEEP_V323", "PERF_NO_HANG_V322", "DOWNLOAD_QUALITY_V321", "dl-badge", "dl-main", "TRENDING_LAYOUT_V318", "mgTrendCountry", "mgShimmer", "mg-sub-safe", "::cue", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "SUBTITLE_BELOW_WHITE_V407", "--mg-sub-frame-w", "--mg-sub-frame-h", "imdb-rating-badge", "mg-roadmap", "mg-kids", "mg-fav-star", "ROADMAP_MISSING_V313", "mg313-toast", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "oa-preview", "ai-import", "STICKY_TABS_V393", "DUB_SEARCH_CHIPS_V394", "DESKTOP_CLEAR_SEARCH_V395", "INSTALL_ABOVE_CLEAN_V396", ".search-kbd", ".mg-dub-bar", ".site-head{position:sticky"),  # v289
     "player.html": ("og:title", "canonical", "মুভিঘর", "rel=\"icon\"", "icons/icon.svg"),
     "robots.txt": ("Sitemap:",),
-    "docs/FREE_AI_GUIDE.md": ("AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "PROBLEM_FIX_V325", "ADULT_LEGAL_SOURCES_V328", "ADULT_NEW_FIRST_V329", "ADULT_PLAY_FIX_V330", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332", "ALL_EPISODES_COMPLETE_V333", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "CHATGPT_ANY_AI_V346", "DEAD_LINK_AUTO_RESTORE_V360", "MASTER_PLAN_STAGE1_V363", "MASTER_PLAN_STAGE2_V364", "MASTER_PLAN_STAGE3_V365", "MASTER_PLAN_STAGE4_V366", "MASTER_PLAN_STAGE5_V367", "MASTER_PLAN_STAGE6_V368", "MASTER_PLAN_STAGE7_V369", "MASTER_PLAN_STAGE8_V370", "MASTER_PLAN_STAGE9_V371", "MASTER_PLAN_STAGE10_V372", "MASTER_PLAN_STAGE11_V373", "MASTER_PLAN_STAGE12_V374", "MASTER_PLAN_STAGE13_V375", "MASTER_PLAN_STAGE14_V376", "MASTER_PLAN_STAGE15_V377", "MASTER_PLAN_STAGE16_V378", "MASTER_PLAN_STAGE17_V379", "MASTER_PLAN_STAGE18_V380", "MASTER_PLAN_STAGE19_V381", "MASTER_PLAN_STAGE20_V382", "MASTER_PLAN_STAGE21_V383", "MASTER_PLAN_STAGE22_V384", "MASTER_PLAN_STAGE23_V385", "MASTER_PLAN_STAGE24_V386", "MASTER_PLAN_STAGE25_V387", "MASTER_PLAN_STAGE26_V388", "MASTER_PLAN_STAGE27_V389", "MASTER_PLAN_STAGE28_V390", "MASTER_PLAN_STAGE29_V391", "MASTER_PLAN_STAGE30_V392", "STICKY_TABS_V393", "DUB_SEARCH_CHIPS_V394", "SUBTITLE_BELOW_WHITE_V407", "OWNER_PAGE_LINK_NAME_FIX_V407", "PLAYER_ALWAYS_UPDATE_V414", "PLAYBACK_NO_SPIN_V413"),
-    "scripts/free_ai_hunt.py": ("PLAYER_ALWAYS_UPDATE_V414", "GOOD_MOVIE_MIN_RATING",
+    "docs/FREE_AI_GUIDE.md": ("DEAD_AUDIT_ALL_KINDS_V421", "AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "PROBLEM_FIX_V325", "ADULT_LEGAL_SOURCES_V328", "ADULT_NEW_FIRST_V329", "ADULT_PLAY_FIX_V330", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332", "ALL_EPISODES_COMPLETE_V333", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "CHATGPT_ANY_AI_V346", "DEAD_LINK_AUTO_RESTORE_V360", "MASTER_PLAN_STAGE1_V363", "MASTER_PLAN_STAGE2_V364", "MASTER_PLAN_STAGE3_V365", "MASTER_PLAN_STAGE4_V366", "MASTER_PLAN_STAGE5_V367", "MASTER_PLAN_STAGE6_V368", "MASTER_PLAN_STAGE7_V369", "MASTER_PLAN_STAGE8_V370", "MASTER_PLAN_STAGE9_V371", "MASTER_PLAN_STAGE10_V372", "MASTER_PLAN_STAGE11_V373", "MASTER_PLAN_STAGE12_V374", "MASTER_PLAN_STAGE13_V375", "MASTER_PLAN_STAGE14_V376", "MASTER_PLAN_STAGE15_V377", "MASTER_PLAN_STAGE16_V378", "MASTER_PLAN_STAGE17_V379", "MASTER_PLAN_STAGE18_V380", "MASTER_PLAN_STAGE19_V381", "MASTER_PLAN_STAGE20_V382", "MASTER_PLAN_STAGE21_V383", "MASTER_PLAN_STAGE22_V384", "MASTER_PLAN_STAGE23_V385", "MASTER_PLAN_STAGE24_V386", "MASTER_PLAN_STAGE25_V387", "MASTER_PLAN_STAGE26_V388", "MASTER_PLAN_STAGE27_V389", "MASTER_PLAN_STAGE28_V390", "MASTER_PLAN_STAGE29_V391", "MASTER_PLAN_STAGE30_V392", "STICKY_TABS_V393", "DUB_SEARCH_CHIPS_V394", "SUBTITLE_BELOW_WHITE_V407", "OWNER_PAGE_LINK_NAME_FIX_V407", "PLAYER_ALWAYS_UPDATE_V414", "PLAYBACK_NO_SPIN_V413"),
+    "scripts/free_ai_hunt.py": ("DEAD_AUDIT_ALL_KINDS_V421", "PLAYER_ALWAYS_UPDATE_V414", "GOOD_MOVIE_MIN_RATING",
                                 "_good_movie_block",  # v284 good-movie gate
                                 "BUG_FIX_LOOP_MAX",
                                 "_bug_fix_once", "LEGAL_FREE_SOURCES",

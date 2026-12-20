@@ -1729,3 +1729,14 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - **Player appearance freeze (v209) অপরিবর্তিত:** মালিক নিজে redesign না বললে লুক বদলাবে না। অলটাইম আপডেট মানে বাগ ফিক্স/ভাঙা মার্কার ধরা — নতুন লুক নয়।
 - মার্কার হারালে/ভাঙলে: loud bug + প্রস্তাবিত ফিক্স `data/ai-report.json`-এ; free AI নিজে player কোড auto-edit করবে না — untested player পরিবর্তন কখনো live নয়, Muse/মালিক review + টেস্টের পরেই পুশ।
 - Marker `PLAYER_ALWAYS_UPDATE_V414` হারালে bug-scan-এ বাগ।
+
+## অধ্যায় CT — সব ধরনের মরা লিংক অডিট (v421)
+<!-- DEAD_AUDIT_ALL_KINDS_V421 -->
+- মালিকের নির্দেশ (2026-12-20): "মিট্টি দে বাউয়ে ভাই এটার মতো এমন কিছু হয়ে যায় তাহলে সেগুলো ঠিক করুন" + "মুভি থেকে শুরু করে সব কিছু" + "বাগ ফিক্স করেন"। Mitti De Baway সিরিজের সব অফিসিয়াল পর্ব Green TV সরিয়ে নিয়েছিল, সব লিংক 404 — এমন মরা জিনিস সাইটে থাকবে না।
+- প্রতি ঘণ্টার replace-dead অডিটে **সব ধরন** থাকবে: মুভি, নাটক/টেলিফিল্ম, সিরিজের সব পর্ব, কার্টুন/অ্যানিমে (series kind), 18+ (adult movie), ডাউনলোডেবল/সরাসরি ফাইল `videoUrl`; Live TV একই ঘণ্টার livetv-replace-এ। রিপোর্টে per-kind সংখ্যা থাকবে।
+- সিরিজ পর্ব যাচাই হবে **whole-series rotating slice**-এ: প্রতি ঘণ্টায় ১/২৪ সিরিজের সব পর্ব একসাথে (rate limit বাঁচাতে), যাতে ২৪ ঘণ্টায় সব সিরিজ ঘুরে আসে আর পুরো মরা সিরিজ এক রানেই ধরা পড়ে।
+- সিরিজের **সব পর্ব confirmed-dead** (oEmbed non-200 retry + yt-dlp private/unavailable, দুই চেক) হলে পুরো এন্ট্রি reversible archive-এ যাবে (সাইট থেকে সরবে, লিংক ফিরলে auto-restore)। ownerAdded হলে শুধু রিপোর্ট — কখনো মোছা/লুকানো নয়। Deliberate tombstone (`data/blocked-ids.json`) সবসময় জিতবে, restore হবে না।
+- মরা পর্ব/মুভির বদলে প্রথমে অফিসিয়াল replacement (একই স্টুডিও/চ্যানেল, oEmbed 200, 720p+, ফুল, embeddable, BD-playable); অনানুষ্ঠানিক re-upload কখনো নয়। Replacement না থাকলেই archive/remove।
+- ডাউনলোড ফাইল মরা কিন্তু YouTube জীবিত = শুধু রিপোর্ট (ভাঙা download), চলমান টাইটেল সরানো নয়। YouTube মরা কিন্তু ফাইল জীবিত = এন্ট্রি থাকবে, শুধু রিপোর্ট।
+- অসম্পূর্ণ সিরিজ (পর্ব < totalEpisodes / মাঝখানে gap) episode-watch reminder-এ থাকবে, backfill চলবে; replace-dead রিপোর্টে incomplete সংখ্যা+নমুনা থাকবে। Geo-blocked/transient = unknown, কখনো dead নয়। 429 এলে সেই scope থামবে, partial রিপোর্ট হবে।
+- Marker `DEAD_AUDIT_ALL_KINDS_V421` হারালে bug-scan-এ বাগ।
