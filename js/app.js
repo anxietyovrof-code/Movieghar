@@ -1910,8 +1910,8 @@ const LIVE_CHANNELS = [
   // "Ekattor TV", isLive:true, play OK, started 2026-12-07T06:50:53Z,
   // max 720p, embedding allowed, title "LIVE: EKATTOR TV LIVE".
   // v217: ID refreshed 2026-12-10 22:05 sweep — old _6Xi56ZKYks ended; new we-X2YVtiSk verified live, 1080p, oEmbed 200.
-  // v343 LIVE_REFRESH_V343: ID refreshed 2026-12-16 09:30 sweep — we-X2YVtiSk recording unavailable; new bDQCnQgRdeQ verified live, oEmbed 200 author "Ekattor TV", channelId matches, playableInEmbed, 1080p.
-  { name: 'Ekattor TV', nameBn: 'একাত্তর টিভি', cat: 'bd', youtubeId: 'bDQCnQgRdeQ', liveChannel: 'UCtqvtAVmad5zywaziN6CbfA' },
+  // v421 EKATTOR_REFRESH_V421: ID refreshed 2026-12-20 13:15 sweep — bDQCnQgRdeQ recording unavailable; new znGdUH6djtI verified is_live, oEmbed 200 author "Ekattor TV", channelId matches, 1080p.
+  { name: 'Ekattor TV', nameBn: 'একাত্তর টিভি', cat: 'bd', youtubeId: 'znGdUH6djtI', liveChannel: 'UCtqvtAVmad5zywaziN6CbfA' },
   // v331 LIVE_FIX_V331: stored ID 69li7Ocvx5A dead (live recording not available, 2026-12-15 17:00 sweep); /live top HfEpBQxpn4A oEmbed 200 author Channel 24 but watch-page check errored twice, so no fixed ID pinned — liveChannel embed follows current live.
   { name: 'Channel 24', nameBn: 'চ্যানেল ২৪', cat: 'bd', liveChannel: 'UCHLqIOMPk20w-6cFgkA90jw' },
   { name: 'Independent TV', nameBn: 'ইনডিপেনডেন্ট টিভি', cat: 'bd', youtubeId: '-GpTbaAbX5w', liveChannel: 'UCATUkaOHwO9EP_W87zCiPbA' },
