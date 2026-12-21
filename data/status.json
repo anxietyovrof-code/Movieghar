@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-21T17:26:41.308989+06:00",
+ "checkedAt": "2026-12-21T17:42:47.963298+06:00",
  "liveChannels": 102,
  "recentFixes": [
   "সাইট হেলথ চেক: দুই হোস্ট ঠিক আছে, status version v441 করা হয়েছে",
@@ -7,8 +7,8 @@
   "v440: JOJO TV-এর লাইভ আইডি বদলানো হয়েছে, CGTN Europe সরানো হয়েছে"
  ],
  "titles": {
-  "total": 5803,
-  "movies": 2782,
+  "total": 5808,
+  "movies": 2787,
   "series": 564,
   "natoks": 2457
  },
