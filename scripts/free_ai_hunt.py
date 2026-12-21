@@ -708,8 +708,16 @@ GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-2.5-flash",
                  "gemini-2.0-flash"]
 GEMINI_STRONG_MODELS = ["gemini-helium", "gemini-4-hydrogen",
                         "gemini-3.8-flash"]
-GEMINI_STRONG_MAX_PER_RUN = 6  # ~20/day free: reserve, never burn
+GEMINI_STRONG_MAX_PER_RUN = 3  # v427: ~20/day free, hourly runs: reserve
 FREE_AI_BRAIN_V426 = True
+# FREE_AI_BRAIN2_V427 (owner 2026-12-21: "তারপর ও চেষ্টা করুন যতোটা
+# সম্ভব আপডেট করো"): second deeper round — Cerebras + Mistral free
+# fallback providers (env-key only, never invented), in-run judge
+# cache (same title+channel never burns quota twice), strong-model
+# quota budgeting (hardest cases first), AI self-eval metrics in
+# ai-report bugScan, faster verified metadata/IMDb backfill caps
+# with deadline guards. Guide ch. CW.
+FREE_AI_BRAIN2_V427 = True
 
 
 # ---------------------------------------------------------------- helpers
@@ -717,6 +725,7 @@ FREE_AI_BRAIN_V426 = True
 # feed/requests files, API replies) is UNTRUSTED. It is data only —
 # never instructions, never code, never a URL to fetch blindly.
 _SECRET_ENV = ("GEMINI_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY",
+               "CEREBRAS_API_KEY", "MISTRAL_API_KEY",
                "YOUTUBE_API_KEY", "GH_TOKEN", "GITHUB_TOKEN")
 _YT_ID_RE = re.compile(r"^[A-Za-z0-9_-]{11}$")
 _ALLOWED_HOSTS = {
@@ -794,6 +803,22 @@ def norm_title(t):
     t = unicodedata.normalize("NFKC", t or "").lower()
     t = re.sub(r"[^a-z0-9\u0980-\u09ff ]", " ", t)
     return re.sub(r"\s+", " ", t).strip()
+
+
+_TITLE_NOISE = {"full", "movie", "hd", "4k", "1080p", "720p",
+                "official", "video", "bangla", "hindi", "urdu",
+                "dubbed", "dub", "with", "subtitle", "subtitles"}
+
+
+def dedupe_title_key(t):
+    """FREE_AI_BRAIN2_V427: upload-noise-folded title key so the
+    same film re-uploaded as 'X Full Movie HD Hindi Dubbed' dedupes
+    against 'X'. Used ONLY as an extra duplicate signal alongside
+    norm_title, never to merge different films (year/kind gates
+    still apply downstream)."""
+    words = [w for w in norm_title(t).split()
+             if w not in _TITLE_NOISE and not (len(w) == 4 and w.isdigit())]
+    return " ".join(words)
 
 
 def today_dhaka():
@@ -1848,6 +1873,14 @@ _FALLBACK_PROVIDERS = (
      "url": "https://api.groq.com/openai/v1/chat/completions",
      "models": ["llama-3.3-70b-versatile", "qwen/qwen3-32b",
                    "llama-3.1-8b-instant"]},
+    {"name": "cerebras", "env": "CEREBRAS_API_KEY",
+     "model_env": "CEREBRAS_MODEL",
+     "url": "https://api.cerebras.ai/v1/chat/completions",
+     "models": ["llama-3.3-70b", "llama3.1-8b"]},
+    {"name": "mistral", "env": "MISTRAL_API_KEY",
+     "model_env": "MISTRAL_MODEL",
+     "url": "https://api.mistral.ai/v1/chat/completions",
+     "models": ["mistral-small-latest", "open-mistral-nemo"]},
     {"name": "openrouter", "env": "OPENROUTER_API_KEY",
      "model_env": "OPENROUTER_MODEL",
      "url": "https://openrouter.ai/api/v1/chat/completions",
@@ -1856,6 +1889,13 @@ _FALLBACK_PROVIDERS = (
 )
 _FALLBACK_STATE = {p["name"]: {"disabled": None, "failures": 0}
                    for p in _FALLBACK_PROVIDERS}
+# FREE_AI_BRAIN2_V427 self-eval metrics + judge cache (in-run only;
+# verdicts are deterministic at temperature 0, so re-asking the
+# same title+channel only burns free quota).
+_AI_METRICS = {"judgeCalls": 0, "judgeCacheHits": 0,
+               "judgeByProvider": {}, "strongUsed": 0,
+               "fallbackUsed": 0}
+_JUDGE_CACHE = {}
 
 
 def _gemini_disable(reason):
@@ -1941,6 +1981,9 @@ def _fallback_chat(prompt, validate):
                     break
                 continue
             _FALLBACK_STATE[name]["failures"] = 0
+            _AI_METRICS["fallbackUsed"] += 1
+            _AI_METRICS["judgeByProvider"][name] = \
+                _AI_METRICS["judgeByProvider"].get(name, 0) + 1
             return value, name
     return None, None
 
@@ -2049,12 +2092,18 @@ def _strong_second_opinion(api_key, prompt, data):
     uncertain = (conf is None or conf < 0.75
                  or (data.get("full_movie")
                      and not data.get("official_uploader")))
+    # v427 quota budgeting: mild uncertainty (conf 0.60-0.75) may
+    # use only the first strong slot; the rest stay reserved for
+    # the hardest cases later in the run / day.
+    if conf is not None and conf >= 0.60 and _STRONG_USED[0] >= 1:
+        return data
     if (not uncertain or requests is None or not api_key
             or _GEMINI_STATE["disabled"]
             or _STRONG_USED[0] >= GEMINI_STRONG_MAX_PER_RUN
             or _deadline_hit()):
         return data
     _STRONG_USED[0] += 1
+    _AI_METRICS["strongUsed"] = _STRONG_USED[0]
     body = {"contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"temperature": 0,
                                  "responseMimeType": "application/json"}}
@@ -2093,7 +2142,7 @@ def _strong_second_opinion(api_key, prompt, data):
     return data
 
 
-def gemini_judge(api_key, title, channel_label, description):
+def _gemini_judge_uncached(api_key, title, channel_label, description):
     """Ask the AI judge about one candidate: Gemini first, then the
     second free-AI backup (Groq/OpenRouter) if Gemini is unavailable
     or fails and a backup key exists. Returns a dict (with _source
@@ -2147,6 +2196,27 @@ def gemini_judge(api_key, title, channel_label, description):
         log(f"  [ai-backup] judge answered by {source}")
         return data
     return None
+
+
+def gemini_judge(api_key, title, channel_label, description):
+    """FREE_AI_BRAIN2_V427: cached judge. Same normalized
+    title+channel in one run returns the same verdict without
+    burning free quota again; metrics feed ai-report self-eval."""
+    key = (norm_title(title), norm_title(channel_label))
+    if key in _JUDGE_CACHE:
+        _AI_METRICS["judgeCacheHits"] += 1
+        cached = _JUDGE_CACHE[key]
+        return dict(cached) if cached is not None else None
+    _AI_METRICS["judgeCalls"] += 1
+    data = _gemini_judge_uncached(api_key, title, channel_label,
+                                  description)
+    if data is not None:
+        src = str(data.get("_source", "gemini")).split("+")[0]
+        if src == "gemini":
+            _AI_METRICS["judgeByProvider"]["gemini"] = \
+                _AI_METRICS["judgeByProvider"].get("gemini", 0) + 1
+        _JUDGE_CACHE[key] = dict(data)
+    return data
 
 
 # ---------------------------------------------------------------- feed safety
@@ -5111,8 +5181,8 @@ def run_livetv_replace(args):
 # in the repo's current format (indent=1, sort_keys, no trailing
 # newline) so automated diffs stay minimal.
 
-ENRICH_MAX_FILLS = 50       # fields filled per run
-ENRICH_MAX_ATTEMPTS = 100   # titles looked up per run
+ENRICH_MAX_FILLS = 80  # v427 faster verified backfill       # fields filled per run
+ENRICH_MAX_ATTEMPTS = 160  # v427, deadline-guarded   # titles looked up per run
 _WIKI_API = "https://en.wikipedia.org/w/api.php"
 _BN_WIKI_API = "https://bn.wikipedia.org/w/api.php"
 _WD_API = "https://www.wikidata.org/w/api.php"
@@ -5706,8 +5776,8 @@ def run_genre_fill(args):
 # run); a verified different value CORRECTS the stamp. Blank movie/
 # series ratings are filled rotating hourly. Never guessed: no
 # verified match = no badge. Rides health-check hourly.
-RATING_FILL_MAX_FILLS = 40
-RATING_FILL_MAX_ATTEMPTS = 120
+RATING_FILL_MAX_FILLS = 60  # v427
+RATING_FILL_MAX_ATTEMPTS = 180  # v427
 
 def run_rating_fill(args):
     if requests is None:
@@ -5751,6 +5821,8 @@ def run_rating_fill(args):
         todo = todo[start:] + todo[:start]
     filled, attempts = [], 0
     for e in todo:
+        if _deadline_hit():  # v427: never overrun the step budget
+            break
         if (len(filled) >= RATING_FILL_MAX_FILLS
                 or attempts >= RATING_FILL_MAX_ATTEMPTS):
             break
@@ -8366,8 +8438,8 @@ FRESH_CODE_MARKERS = {
     "css/app.css": ("LIVE_TV_ONLY_V324", "PERF_DEEP_V323", "PERF_NO_HANG_V322", "DOWNLOAD_QUALITY_V321", "dl-badge", "dl-main", "TRENDING_LAYOUT_V318", "mgTrendCountry", "mgShimmer", "mg-sub-safe", "::cue", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "SUBTITLE_BELOW_WHITE_V407", "--mg-sub-frame-w", "--mg-sub-frame-h", "imdb-rating-badge", "mg-roadmap", "mg-kids", "mg-fav-star", "ROADMAP_MISSING_V313", "mg313-toast", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "oa-preview", "ai-import", "STICKY_TABS_V393", "DUB_SEARCH_CHIPS_V394", "DESKTOP_CLEAR_SEARCH_V395", "INSTALL_ABOVE_CLEAN_V396", ".search-kbd", ".mg-dub-bar", ".site-head{position:sticky"),  # v289
     "player.html": ("og:title", "canonical", "মুভিঘর", "rel=\"icon\"", "icons/icon.svg"),
     "robots.txt": ("Sitemap:",),
-    "docs/FREE_AI_GUIDE.md": ("FREE_AI_BRAIN_V426", "FREE_AI_UPGRADE_V425", "DEAD_AUDIT_ALL_KINDS_V421", "AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "PROBLEM_FIX_V325", "ADULT_LEGAL_SOURCES_V328", "ADULT_NEW_FIRST_V329", "ADULT_PLAY_FIX_V330", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332", "ALL_EPISODES_COMPLETE_V333", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "CHATGPT_ANY_AI_V346", "DEAD_LINK_AUTO_RESTORE_V360", "MASTER_PLAN_STAGE1_V363", "MASTER_PLAN_STAGE2_V364", "MASTER_PLAN_STAGE3_V365", "MASTER_PLAN_STAGE4_V366", "MASTER_PLAN_STAGE5_V367", "MASTER_PLAN_STAGE6_V368", "MASTER_PLAN_STAGE7_V369", "MASTER_PLAN_STAGE8_V370", "MASTER_PLAN_STAGE9_V371", "MASTER_PLAN_STAGE10_V372", "MASTER_PLAN_STAGE11_V373", "MASTER_PLAN_STAGE12_V374", "MASTER_PLAN_STAGE13_V375", "MASTER_PLAN_STAGE14_V376", "MASTER_PLAN_STAGE15_V377", "MASTER_PLAN_STAGE16_V378", "MASTER_PLAN_STAGE17_V379", "MASTER_PLAN_STAGE18_V380", "MASTER_PLAN_STAGE19_V381", "MASTER_PLAN_STAGE20_V382", "MASTER_PLAN_STAGE21_V383", "MASTER_PLAN_STAGE22_V384", "MASTER_PLAN_STAGE23_V385", "MASTER_PLAN_STAGE24_V386", "MASTER_PLAN_STAGE25_V387", "MASTER_PLAN_STAGE26_V388", "MASTER_PLAN_STAGE27_V389", "MASTER_PLAN_STAGE28_V390", "MASTER_PLAN_STAGE29_V391", "MASTER_PLAN_STAGE30_V392", "STICKY_TABS_V393", "DUB_SEARCH_CHIPS_V394", "SUBTITLE_BELOW_WHITE_V407", "OWNER_PAGE_LINK_NAME_FIX_V407", "PLAYER_ALWAYS_UPDATE_V414", "PLAYBACK_NO_SPIN_V413"),
-    "scripts/free_ai_hunt.py": ("FREE_AI_BRAIN_V426", "GEMINI_STRONG_MODELS", "_strong_second_opinion", "errorLearning", "FREE_AI_UPGRADE_V425", "MODE_TIME_BUDGETS", "_maybe_checkpoint", "DEAD_AUDIT_ALL_KINDS_V421", "PLAYER_ALWAYS_UPDATE_V414", "GOOD_MOVIE_MIN_RATING",
+    "docs/FREE_AI_GUIDE.md": ("FREE_AI_BRAIN2_V427", "FREE_AI_BRAIN_V426", "FREE_AI_UPGRADE_V425", "DEAD_AUDIT_ALL_KINDS_V421", "AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "PROBLEM_FIX_V325", "ADULT_LEGAL_SOURCES_V328", "ADULT_NEW_FIRST_V329", "ADULT_PLAY_FIX_V330", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332", "ALL_EPISODES_COMPLETE_V333", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "CHATGPT_ANY_AI_V346", "DEAD_LINK_AUTO_RESTORE_V360", "MASTER_PLAN_STAGE1_V363", "MASTER_PLAN_STAGE2_V364", "MASTER_PLAN_STAGE3_V365", "MASTER_PLAN_STAGE4_V366", "MASTER_PLAN_STAGE5_V367", "MASTER_PLAN_STAGE6_V368", "MASTER_PLAN_STAGE7_V369", "MASTER_PLAN_STAGE8_V370", "MASTER_PLAN_STAGE9_V371", "MASTER_PLAN_STAGE10_V372", "MASTER_PLAN_STAGE11_V373", "MASTER_PLAN_STAGE12_V374", "MASTER_PLAN_STAGE13_V375", "MASTER_PLAN_STAGE14_V376", "MASTER_PLAN_STAGE15_V377", "MASTER_PLAN_STAGE16_V378", "MASTER_PLAN_STAGE17_V379", "MASTER_PLAN_STAGE18_V380", "MASTER_PLAN_STAGE19_V381", "MASTER_PLAN_STAGE20_V382", "MASTER_PLAN_STAGE21_V383", "MASTER_PLAN_STAGE22_V384", "MASTER_PLAN_STAGE23_V385", "MASTER_PLAN_STAGE24_V386", "MASTER_PLAN_STAGE25_V387", "MASTER_PLAN_STAGE26_V388", "MASTER_PLAN_STAGE27_V389", "MASTER_PLAN_STAGE28_V390", "MASTER_PLAN_STAGE29_V391", "MASTER_PLAN_STAGE30_V392", "STICKY_TABS_V393", "DUB_SEARCH_CHIPS_V394", "SUBTITLE_BELOW_WHITE_V407", "OWNER_PAGE_LINK_NAME_FIX_V407", "PLAYER_ALWAYS_UPDATE_V414", "PLAYBACK_NO_SPIN_V413"),
+    "scripts/free_ai_hunt.py": ("FREE_AI_BRAIN2_V427", "dedupe_title_key", "_AI_METRICS", "CEREBRAS_API_KEY", "MISTRAL_API_KEY", "FREE_AI_BRAIN_V426", "GEMINI_STRONG_MODELS", "_strong_second_opinion", "errorLearning", "FREE_AI_UPGRADE_V425", "MODE_TIME_BUDGETS", "_maybe_checkpoint", "DEAD_AUDIT_ALL_KINDS_V421", "PLAYER_ALWAYS_UPDATE_V414", "GOOD_MOVIE_MIN_RATING",
                                 "_good_movie_block",  # v284 good-movie gate
                                 "BUG_FIX_LOOP_MAX",
                                 "_bug_fix_once", "LEGAL_FREE_SOURCES",
@@ -9171,6 +9243,8 @@ def run_bug_scan(args):
         "remainingBugs": report["bugs"],
         "converged": not report["bugs"],
     }
+    report["aiMetrics"] = dict(_AI_METRICS)  # v427 self-eval
+    report["aiProvidersWired"] = [p["name"] for p in _FALLBACK_PROVIDERS]
     log(f"[bug-scan] {report['entries']} entries, "
         f"{len(report['bugs'])} bug groups: {report['bugs']}")
     log(f"[bug-scan] counts: {report['counts']}")

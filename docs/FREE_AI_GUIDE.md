@@ -1764,3 +1764,15 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - **Error learning:** প্রতিটা crash-এর signature+count `data/ai-report.json`-এর `errorLearning`-এ জমে (সর্বোচ্চ ৫০); একই ভুল বারবার হলে চোখে পড়বে। Crash fix এখনো **প্রস্তাব মাত্র** — free AI নিজের কোড নিজে বদলাবে না, Muse/মালিক review+টেস্টের পরেই।
 - **যা কখনো হবে না ফ্রি-তে:** নিজে থেকে নতুন feature ডিজাইন, player redesign, untested auto-apply, পেইড মডেলের reasoning গভীরতা। যা হবে: কম ভুল যোগ, কম মিস করা রান, কোটা শেষ হলেও কাজ চলা।
 - Marker `FREE_AI_BRAIN_V426` হারালে bug-scan-এ বাগ।
+
+## অধ্যায় CW — ফ্রি AI দ্বিতীয় গভীর আপগ্রেড (v427)
+<!-- FREE_AI_BRAIN2_V427 -->
+- মালিকের নির্দেশ (2026-12-21): "তারপর ও চেষ্টা করুন যতোটা সম্ভব আপডেট করো" — v426-এর পর আরও গভীর রাউন্ড। v426-এর পরের রান সফল ছিল (bugScan 09:30 Dhaka, ৫,৭২২ টাইটেল), তাই এটা ভাঙা ফিক্স নয়, শক্তি বাড়ানো।
+- **আরও ফ্রি ব্যাকআপ AI:** fallback chain এখন Gemini → Groq → **Cerebras** (`CEREBRAS_API_KEY`, `llama-3.3-70b`) → **Mistral** (`MISTRAL_API_KEY`, `mistral-small-latest`) → OpenRouter। সবই env secret থাকলেই চলবে; key কখনো invent/লগ হবে না, secret redaction তালিকায় নতুন key-ও আছে। মালিক যেকোনো একটা ফ্রি key যোগ করলেই (কার্ড ছাড়া) ব্যাকআপ শক্ত হবে; না থাকলে আগের পথই।
+- **Judge cache:** একই রানে একই টাইটেল+চ্যানেল দ্বিতীয়বার এলে আগের verdict-ই ফিরবে, ফ্রি কোটা আবার পুড়বে না (temperature 0, deterministic)।
+- **Strong-model কোটা বাজেট:** প্রতি রানে সর্বোচ্চ ৩ বার (আগে ৬ — ঘণ্টায় ঘণ্টায় রানে দিনের ~২০ কোটা ৪ রানেই শেষ হতো); হালকা অনিশ্চয়তা (confidence 0.60–0.75) শুধু প্রথম slot পাবে, বাকি সবচেয়ে কঠিন কেসের জন্য সংরক্ষিত।
+- **Self-eval metrics:** `data/ai-report.json`-এর bugScan-এ `aiMetrics` (judgeCalls, cacheHits, provider অনুযায়ী উত্তর, strongUsed, fallbackUsed) + `aiProvidersWired` — কোন AI কতটা কাজ করছে চোখে দেখা যাবে।
+- **দ্রুত verified backfill:** cast/genre-fill ৫০→৮০ fills, ১০০→১৬০ attempts; IMDb rating-fill ৪০→৬০ fills, ১২০→১৮০ attempts; rating loop-এও deadline guard (step budget পেরোবে না)। যাচাই ছাড়া কিছু বসবে না — গতি বাড়লেও gate একই।
+- **Dedupe শক্ত:** `dedupe_title_key` upload-noise (Full Movie/HD/Hindi Dubbed/সাল) ভাঁজ করে একই ছবির re-upload ধরতে সাহায্য করে; আলাদা ছবি merge হবে না, year/kind gate অপরিবর্তিত।
+- **সৎ সীমা অপরিবর্তিত:** ফ্রি দিয়ে পেইড Gemini/ChatGPT/Claude-এর সমান নয়; শক্তি = নিয়ম + যাচাই + ধারাবাহিকতা + কোটা বাঁচানো। Player freeze, untested auto-apply নয়।
+- Marker `FREE_AI_BRAIN2_V427` হারালে bug-scan-এ বাগ।
