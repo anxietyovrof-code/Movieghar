@@ -1,16 +1,16 @@
 {
- "checkedAt": "2026-12-21T20:29:27.282836+06:00",
+ "checkedAt": "2026-12-21T20:32:22.788852+06:00",
  "liveChannels": 102,
  "recentFixes": [
-  "Khuda Gawah ডেড সিরিজ সরানো হয়েছে: ৯৭ পর্বের ৯৪টা oEmbed 404, অফিসিয়াল বিকল্প নেই (v443)",
-  "ভালো ২৩টা মুভি যোগ হয়েছে (IMDb 6.8–8.6)",
-  "একই সময়ে যোগ হওয়া ৮ মুভি ও ১ নাটক ফিরিয়ে আনা হয়েছে"
+  "সাইট হেলথ চেক: দুই হোস্ট ঠিক আছে, status version v441 করা হয়েছে",
+  "v441: Motu Patlu (Bengali) Episode 349 যোগ, feed compact করা হয়েছে",
+  "v440: JOJO TV-এর লাইভ আইডি বদলানো হয়েছে, CGTN Europe সরানো হয়েছে"
  ],
  "titles": {
-  "movies": 2829,
-  "natoks": 2455,
-  "series": 564,
-  "total": 5848
+  "total": 5821,
+  "movies": 2800,
+  "series": 565,
+  "natoks": 2456
  },
  "version": "v443"
 }

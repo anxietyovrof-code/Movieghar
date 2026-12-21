@@ -1,28 +1,28 @@
 {
  "addedLast7Days": {
-  "movie": 958,
-  "natok": 519,
+  "movie": 960,
+  "natok": 521,
   "series": 143
  },
- "addedLast7DaysTotal": 1620,
+ "addedLast7DaysTotal": 1624,
  "bugScan": {
-  "checkedAt": "2026-12-21T13:29:43.906795+00:00",
-  "entries": 5817,
+  "checkedAt": "2026-12-21T14:32:23.708314+00:00",
+  "entries": 5821,
   "counts": {
    "missing poster": 5717,
    "missing year": 77,
-   "missing genre": 108,
-   "missing cast": 659,
+   "missing genre": 109,
+   "missing cast": 657,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
    "series no episodes": 2,
    "statusAgeHours": 0.0,
    "swPrefix": "movieghar",
-   "swVersion": "v442",
+   "swVersion": "v443",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 39,
+   "singleEpisodeSeries": 40,
    "singleEpisodeSample": [
     "Nokkhotrer Jalana (নক্ষত্রের জানালা)",
     "Mach Konna",
@@ -38,28 +38,10 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 565,
-    "episodes": 27389,
-    "singleEpisodeSeries": 32,
-    "gappedSeries": 73,
+    "episodes": 27293,
+    "singleEpisodeSeries": 33,
+    "gappedSeries": 72,
     "reminderQueue": [
-     {
-      "name": "Khuda Gawah",
-      "providerName": "Green TV Entertainment (Official)",
-      "episodes": 97,
-      "maxEpisode": 98,
-      "missingCount": 1,
-      "missingSample": [
-       1
-      ],
-      "lastAdded": "2026-12-20",
-      "reasons": [
-       "near-complete (finish first)",
-       "1 missing episode(s)",
-       "totalEpisodes>present",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
      {
       "name": "Bazaar",
       "providerName": "ARY Digital (Official)",
@@ -327,6 +309,20 @@
       ]
      },
      {
+      "name": "Zanjeer",
+      "providerName": "DRM DRAMA  (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-21",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
       "name": "Alya Sometimes Hides Her Feelings in Russian Full English Dub",
       "providerName": "Crunchyroll (Official)",
       "episodes": 1,
@@ -459,14 +455,14 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 27389,
+   "totalEpisodes": 27293,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "metadataPct": {
-    "cast": 76.4,
-    "genre": 96.2,
+    "cast": 76.5,
+    "genre": 96.1,
     "rating": 27.9,
-    "poster": 1.7,
+    "poster": 1.8,
     "director": 28.3
    },
    "aiRulesMarker": "ALL_AI_SAME_RULES_V429",
@@ -480,20 +476,20 @@
    "freshness": {
     "rule": "কোড/ডেটা পুরনো হলেই দ্রুত আপডেট; সবকিছু সবসময় নতুন রাখতে হবে (guide rules 11-13)",
     "bugs": [
-     "stale: manifest version v439 != sw v442"
+     "stale: manifest version v439 != sw v443"
     ],
     "proposals": [],
     "autoFixable": [
      "manifest.webmanifest version"
     ],
     "swPrefix": "movieghar",
-    "swVersion": "v442",
+    "swVersion": "v443",
     "statusAgeHours": 0.0,
-    "statusTitles": 5817,
-    "appVersion": "v442",
+    "statusTitles": 5821,
+    "appVersion": "v443",
     "manifestVersion": "v439",
     "sitemapLastmod": "2026-12-21",
-    "backupAgeHours": 6.1,
+    "backupAgeHours": 7.1,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-21",
     "daysSinceNewest": 0,
@@ -504,14 +500,14 @@
   "bugs": [
    "2 entries: series no episodes",
    "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
-   "stale: manifest version v439 != sw v442"
+   "stale: manifest version v439 != sw v443"
   ],
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "poster-upgrade mode repairs posters hourly",
-   "39 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 32 single-episode + 73 gapped series on the hourly watch queue (see counts.episodeWatch)",
+   "40 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 33 single-episode + 72 gapped series on the hourly watch queue (see counts.episodeWatch)",
    "az-maintain auto-refreshes stale derived files this run: manifest.webmanifest version"
   ],
   "note": "code/player never auto-edited; proposals need review",
@@ -526,7 +522,7 @@
    "remainingBugs": [
     "2 entries: series no episodes",
     "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
-    "stale: manifest version v439 != sw v442"
+    "stale: manifest version v439 != sw v443"
    ],
    "converged": false
   },
@@ -628,7 +624,7 @@
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 96
+     "latencyMs": 94
     }
    }
   },
@@ -640,12 +636,12 @@
   ]
  },
  "byKind": {
-  "movie": 2798,
-  "natok": 2454,
+  "movie": 2800,
+  "natok": 2456,
   "series": 565
  },
  "complaints": {
-  "checkedAt": "2026-12-21T13:29:30.757442+00:00",
+  "checkedAt": "2026-12-21T14:32:11.065952+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -2935,22 +2931,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 6.1,
+   "ageHours": 7.1,
    "entries": 5799,
    "present": true
   },
   "checkedDate": "2026-12-21",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 5817,
+  "feedEntries": 5821,
   "hosts": [
    {
-    "feedEntries": 5814,
+    "feedEntries": 5848,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 5814,
+    "feedEntries": 5848,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -2973,7 +2969,7 @@
   "site": "Movieghar",
   "status": "ok",
   "swPrefix": "movieghar",
-  "swVersion": 442,
+  "swVersion": 443,
   "verdict": "ok"
  },
  "lastRestore": {
@@ -3028,9 +3024,9 @@
   }
  ],
  "mergeProposalsDate": "2026-12-21",
- "moviesTotal": 2798,
- "moviesWithCast": 2139,
- "moviesWithGenre": 2691,
+ "moviesTotal": 2800,
+ "moviesWithCast": 2143,
+ "moviesWithGenre": 2692,
  "newestTitles": [
   {
    "addedDate": "2026-12-21",
@@ -3041,6 +3037,16 @@
    "addedDate": "2026-12-21",
    "kind": "natok",
    "name": "হৃদয়হীনা"
+  },
+  {
+   "addedDate": "2026-12-21",
+   "kind": "natok",
+   "name": "সিন্দুক পাহারায় মহাবিপদ ATM Shamsuzzaman Chanchal Chowdhury"
+  },
+  {
+   "addedDate": "2026-12-21",
+   "kind": "natok",
+   "name": "মিথ্যে পরিচয়ের ভালোবাসা"
   },
   {
    "addedDate": "2026-12-21",
@@ -3061,6 +3067,11 @@
    "addedDate": "2026-12-21",
    "kind": "series",
    "name": "Zard Patton Ka Bunn - CC - 12 May 24 - Mothercare Master Paints Jhalak Beauty Cream"
+  },
+  {
+   "addedDate": "2026-12-21",
+   "kind": "series",
+   "name": "Zanjeer"
   },
   {
    "addedDate": "2026-12-21",
@@ -3116,119 +3127,104 @@
    "addedDate": "2026-12-21",
    "kind": "natok",
    "name": "Thik Bethik"
-  },
-  {
-   "addedDate": "2026-12-21",
-   "kind": "movie",
-   "name": "The Thinking Game"
-  },
-  {
-   "addedDate": "2026-12-21",
-   "kind": "movie",
-   "name": "The Story of Our Planet, Retold (DW Documentary)"
-  },
-  {
-   "addedDate": "2026-12-21",
-   "kind": "series",
-   "name": "The Makeover Project"
   }
  ],
  "providerHealth": {
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 96
+   "latencyMs": 94
   }
  },
  "searchLearning": {
   "a-rated": {
    "adds": 0.5,
-   "checks": 22.7,
+   "checks": 24.4,
    "lastDate": "2026-12-21"
   },
   "bangladeshi-movie": {
    "adds": 0.0,
-   "checks": 24.4,
+   "checks": 26.0,
    "lastDate": "2026-12-21"
   },
   "bengali-dubbed": {
    "adds": 0.0,
-   "checks": 107.4,
+   "checks": 111.7,
    "lastDate": "2026-12-21"
   },
   "cartoon-animation": {
-   "adds": 0.9,
-   "checks": 73.5,
+   "adds": 0.8,
+   "checks": 78.2,
    "lastDate": "2026-12-21"
   },
   "documentary": {
    "adds": 0.5,
-   "checks": 24.4,
+   "checks": 26.0,
    "lastDate": "2026-12-21"
   },
   "hindi-dubbed": {
    "adds": 0.5,
-   "checks": 110.2,
+   "checks": 114.2,
    "lastDate": "2026-12-21"
   },
   "hindi-movie": {
    "adds": 0.5,
-   "checks": 24.4,
+   "checks": 26.0,
    "lastDate": "2026-12-21"
   },
   "islamic-priority": {
    "adds": 0.0,
-   "checks": 92.7,
+   "checks": 97.4,
    "lastDate": "2026-12-21"
   },
   "kolkata-regional": {
    "adds": 0.0,
-   "checks": 24.4,
+   "checks": 26.0,
    "lastDate": "2026-12-21"
   },
   "natok": {
-   "adds": 0.9,
-   "checks": 49.0,
+   "adds": 1.8,
+   "checks": 52.1,
    "lastDate": "2026-12-21"
   },
   "open-license": {
    "adds": 0.0,
-   "checks": 17.7,
+   "checks": 19.9,
    "lastDate": "2026-12-21"
   },
   "request": {
    "adds": 0.0,
-   "checks": 120.5,
+   "checks": 128.4,
    "lastDate": "2026-12-21"
   },
   "series": {
-   "adds": 2.6,
-   "checks": 49.0,
+   "adds": 3.3,
+   "checks": 52.1,
    "lastDate": "2026-12-21"
   },
   "telefilm": {
-   "adds": 1.3,
-   "checks": 24.4,
+   "adds": 2.2,
+   "checks": 26.0,
    "lastDate": "2026-12-21"
   },
   "urdu-dubbed": {
    "adds": 0.0,
-   "checks": 94.1,
+   "checks": 96.7,
    "lastDate": "2026-12-21"
   },
   "urdu-movie": {
    "adds": 0.0,
-   "checks": 24.4,
+   "checks": 26.0,
    "lastDate": "2026-12-21"
   },
   "web-series": {
-   "adds": 1.2,
-   "checks": 24.4,
+   "adds": 1.1,
+   "checks": 26.0,
    "lastDate": "2026-12-21"
   },
   "world-movie": {
    "adds": 0.0,
-   "checks": 49.0,
+   "checks": 52.1,
    "lastDate": "2026-12-21"
   }
  },
@@ -3242,6 +3238,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 5817,
+ "totalTitles": 5821,
  "windowDays": 7
 }
