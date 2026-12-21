@@ -2493,6 +2493,41 @@ def _strip_blocked(feed, blocked):
     return out, removed
 
 
+DUPLICATE_COPY_PURGE_V428 = True
+
+
+def _strip_duplicate_copies(feed):
+    """DUPLICATE_COPY_PURGE_V428 (recheck-103, 2026-12-21): drop extra
+    copies of the SAME movie in the SAME language+year (14 groups / 15
+    extra copies found live, e.g. FIR Hindi-dubbed twice). Different
+    languages (Bengali/Hindi/Urdu dubs) all stay per owner rule.
+    Keeps the oldest copy (no addedDate = original). Never touches a
+    group containing an ownerAdded entry, entries without a year, or
+    non-movie kinds. Returns (feed, removed_count)."""
+    groups = {}
+    for idx, e in enumerate(feed):
+        if not isinstance(e, dict) or e.get("kind") != "movie":
+            continue
+        if not e.get("year") or not e.get("language"):
+            continue
+        key = (norm_title(e.get("name") or ""), e.get("language"),
+               str(e.get("year")), bool(e.get("adult")))
+        groups.setdefault(key, []).append((idx, e))
+    drop = set()
+    for key, members in groups.items():
+        if len(members) < 2:
+            continue
+        if any(e.get("ownerAdded") for _i, e in members):
+            continue
+        ranked = sorted(members, key=lambda m: (
+            m[1].get("addedDate") or "0000-00-00", m[0]))
+        for idx, _e in ranked[1:]:
+            drop.add(idx)
+    if not drop:
+        return feed, 0
+    return [e for i, e in enumerate(feed) if i not in drop], len(drop)
+
+
 _FEED_BASELINES = {}
 
 
@@ -2847,6 +2882,11 @@ def load_feed(root):
         log(f"  news-provider junk: {len(_news)} entr"
             f"{'y' if len(_news) == 1 else 'ies'} filtered out "
             f"(FREE_AI_GUIDE rule 1); next feed write purges them")
+    data, _dup_purged = _strip_duplicate_copies(data)
+    if _dup_purged:
+        log(f"  duplicate copies: {_dup_purged} same-language extra "
+            "movie copies filtered out (DUPLICATE_COPY_PURGE_V428); "
+            "the next feed write purges them for good")
     if purged:
         log(f"  tombstones: {purged} blocked entr"
             f"{'y' if purged == 1 else 'ies'} present in feed.json "
@@ -8439,7 +8479,7 @@ FRESH_CODE_MARKERS = {
     "player.html": ("og:title", "canonical", "মুভিঘর", "rel=\"icon\"", "icons/icon.svg"),
     "robots.txt": ("Sitemap:",),
     "docs/FREE_AI_GUIDE.md": ("FREE_AI_BRAIN2_V427", "FREE_AI_BRAIN_V426", "FREE_AI_UPGRADE_V425", "DEAD_AUDIT_ALL_KINDS_V421", "AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "PROBLEM_FIX_V325", "ADULT_LEGAL_SOURCES_V328", "ADULT_NEW_FIRST_V329", "ADULT_PLAY_FIX_V330", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332", "ALL_EPISODES_COMPLETE_V333", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "CHATGPT_ANY_AI_V346", "DEAD_LINK_AUTO_RESTORE_V360", "MASTER_PLAN_STAGE1_V363", "MASTER_PLAN_STAGE2_V364", "MASTER_PLAN_STAGE3_V365", "MASTER_PLAN_STAGE4_V366", "MASTER_PLAN_STAGE5_V367", "MASTER_PLAN_STAGE6_V368", "MASTER_PLAN_STAGE7_V369", "MASTER_PLAN_STAGE8_V370", "MASTER_PLAN_STAGE9_V371", "MASTER_PLAN_STAGE10_V372", "MASTER_PLAN_STAGE11_V373", "MASTER_PLAN_STAGE12_V374", "MASTER_PLAN_STAGE13_V375", "MASTER_PLAN_STAGE14_V376", "MASTER_PLAN_STAGE15_V377", "MASTER_PLAN_STAGE16_V378", "MASTER_PLAN_STAGE17_V379", "MASTER_PLAN_STAGE18_V380", "MASTER_PLAN_STAGE19_V381", "MASTER_PLAN_STAGE20_V382", "MASTER_PLAN_STAGE21_V383", "MASTER_PLAN_STAGE22_V384", "MASTER_PLAN_STAGE23_V385", "MASTER_PLAN_STAGE24_V386", "MASTER_PLAN_STAGE25_V387", "MASTER_PLAN_STAGE26_V388", "MASTER_PLAN_STAGE27_V389", "MASTER_PLAN_STAGE28_V390", "MASTER_PLAN_STAGE29_V391", "MASTER_PLAN_STAGE30_V392", "STICKY_TABS_V393", "DUB_SEARCH_CHIPS_V394", "SUBTITLE_BELOW_WHITE_V407", "OWNER_PAGE_LINK_NAME_FIX_V407", "PLAYER_ALWAYS_UPDATE_V414", "PLAYBACK_NO_SPIN_V413"),
-    "scripts/free_ai_hunt.py": ("FREE_AI_BRAIN2_V427", "dedupe_title_key", "_AI_METRICS", "CEREBRAS_API_KEY", "MISTRAL_API_KEY", "FREE_AI_BRAIN_V426", "GEMINI_STRONG_MODELS", "_strong_second_opinion", "errorLearning", "FREE_AI_UPGRADE_V425", "MODE_TIME_BUDGETS", "_maybe_checkpoint", "DEAD_AUDIT_ALL_KINDS_V421", "PLAYER_ALWAYS_UPDATE_V414", "GOOD_MOVIE_MIN_RATING",
+    "scripts/free_ai_hunt.py": ("DUPLICATE_COPY_PURGE_V428", "FREE_AI_BRAIN2_V427", "dedupe_title_key", "_AI_METRICS", "CEREBRAS_API_KEY", "MISTRAL_API_KEY", "FREE_AI_BRAIN_V426", "GEMINI_STRONG_MODELS", "_strong_second_opinion", "errorLearning", "FREE_AI_UPGRADE_V425", "MODE_TIME_BUDGETS", "_maybe_checkpoint", "DEAD_AUDIT_ALL_KINDS_V421", "PLAYER_ALWAYS_UPDATE_V414", "GOOD_MOVIE_MIN_RATING",
                                 "_good_movie_block",  # v284 good-movie gate
                                 "BUG_FIX_LOOP_MAX",
                                 "_bug_fix_once", "LEGAL_FREE_SOURCES",

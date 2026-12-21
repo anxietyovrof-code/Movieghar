@@ -1776,3 +1776,11 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - **Dedupe শক্ত:** `dedupe_title_key` upload-noise (Full Movie/HD/Hindi Dubbed/সাল) ভাঁজ করে একই ছবির re-upload ধরতে সাহায্য করে; আলাদা ছবি merge হবে না, year/kind gate অপরিবর্তিত।
 - **সৎ সীমা অপরিবর্তিত:** ফ্রি দিয়ে পেইড Gemini/ChatGPT/Claude-এর সমান নয়; শক্তি = নিয়ম + যাচাই + ধারাবাহিকতা + কোটা বাঁচানো। Player freeze, untested auto-apply নয়।
 - Marker `FREE_AI_BRAIN2_V427` হারালে bug-scan-এ বাগ।
+
+## অধ্যায় CX — ডুপ্লিকেট কপি অটো-সরানো (v428)
+<!-- DUPLICATE_COPY_PURGE_V428 -->
+- দৈনিক রিচেক-১০৩ (2026-12-21) লাইভে ১৪ গ্রুপে ১৫টি অতিরিক্ত কপি পেয়েছে: একই সিনেমা, একই ভাষা, একই সাল — দুই-তিনবার (যেমন FIR হিন্দি ডাবড দুইবার, Mangalavaaram তিনবার)। চেকলিস্টের নিয়ম: ডুপ্লিকেট ০।
+- `load_feed`-এ `_strip_duplicate_copies` (marker `DUPLICATE_COPY_PURGE_V428`): kind=movie, একই norm নাম + একই language + একই year + একই adult ফ্ল্যাগ হলে সবচেয়ে পুরনো কপি (addedDate নেই = আসল) রেখে বাকি সরবে; পরের feed write-এ স্থায়ী purge (tombstone-এর মতোই, baseline filtered বলে drop-guard আটকাবে না)।
+- **যা কখনো সরবে না:** আলাদা ভাষার ডাব (বাংলা/হিন্দি/উর্দু ডাব সব থাকবে — মালিকের নিয়ম), ownerAdded আছে এমন গ্রুপের কিছুই, year/language ছাড়া এন্ট্রি, movie ছাড়া অন্য kind (series/natok)।
+- feed.json সরাসরি Muse পুশে যায় না (আকারে 413), তাই এই purge ফ্রি AI-এর পরের hourly feed write-এই লাইভ হবে; sitemap/status az-maintain একই রানে refresh করবে।
+- Marker `DUPLICATE_COPY_PURGE_V428` হারালে bug-scan-এ বাগ।
