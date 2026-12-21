@@ -510,7 +510,7 @@ function feedItemToTitle(m, i, providerId) {
     country: m.country || '', industry: m.industry || '',
     description: m.description || '', rating: typeof m.rating === 'number' ? m.rating : null,
     addedDate: m.addedDate || '', addedAt: m.addedAt || 0, ownerAdded: !!m.ownerAdded, /* RECENTLY_ALL_NEW_V358: preserve exact add time/owner flag for newest-first ordering */
-    videoUrl: m.videoUrl || '', poster: m.poster || null,
+    videoUrl: m.videoUrl || '', poster: m.poster || (m.youtubeId ? 'https://i.ytimg.com/vi/' + m.youtubeId + '/maxresdefault.jpg' : null), /* v424 FEED_COMPACT_V424: derivable maxres posters stripped from feed.json (413 limit), rebuilt here like v295 episode posters */
     youtubeId: m.youtubeId || '',
     episodes: (m.episodes || []).map(ep => ({ title: ep.title || '', youtubeId: ep.youtubeId || '', video: ep.video || '', videoUrl: ep.videoUrl || '', poster: ep.poster || (ep.youtubeId ? 'https://i.ytimg.com/vi/' + ep.youtubeId + '/maxresdefault.jpg' : ''), note: ep.note || '' })), /* v295: derivable maxres ep posters stripped from feed (413), rebuilt here */
     cast: Array.isArray(m.cast) ? m.cast : [], director: m.director || '', writer: m.writer || '', /* MASTER_PLAN_STAGE24_V386: director/writer were dropped here, so director/writer chips+search+detail never saw feed data */ aRated: !!m.aRated, totalEpisodes: m.totalEpisodes || null, /* v242: were dropped — actor search/chips, A-rated badge, episode counts never worked */
@@ -2352,10 +2352,7 @@ const LIVE_CHANNELS = [
   // allowed, 1080p, same stream unbroken since ~2026-11-24 (22+ days,
   // watched every sweep 2026-12-16) — genuine 24/7.
   { name: 'Star News', nameBn: 'স্টার নিউজ', cat: 'bd', youtubeId: 'TQjW4LXchXc', liveChannel: 'UC2HXZuHFLddZib4gDl1m6cA' },
-  // v424 CHANNEL_ONE_V424: Channel One (BD) added 2026-12-21 03:45 sweep —
-  // official @Channelonenewsbd /live resolves to yBzq5sTR-Rw, is_live true,
-  // oEmbed 200 author "Channel One News", embedding allowed, 1080p,
-  // one unbroken run since 2026-12-17T04:33Z.
+  // v424 CHANNEL_ONE_V424: Channel One (BD) — official @Channelonenewsbd /live = yBzq5sTR-Rw, oEmbed 200, 1080p, unbroken since 2026-12-17.
   { name: 'Channel One', nameBn: 'চ্যানেল ওয়ান', cat: 'bd', youtubeId: 'yBzq5sTR-Rw', liveChannel: 'UCrbWzP4kllmFMr_uWphAbXg' },
   // v87: T Sports — added at the user's request ("টি-স্পোর্টস থেকে শুরু
   // করে সব"). Verified 2026-12-06 20:45: oEmbed author "T Sports",
