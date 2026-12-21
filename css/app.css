@@ -942,3 +942,8 @@ html.mg-tv .card,html.mg-tv button,html.mg-tv .tab{scroll-margin-top:10.5rem;scr
 .admin-item{flex-wrap:wrap}
 .admin-item .oa-delete-btn{flex:none;min-height:44px;padding:.65rem 1rem;font-size:1rem;font-weight:800;background:#c62828;color:#fff;border:2px solid #ff8a80;border-radius:10px}
 .admin-item .oa-play-btn,.admin-item .oa-edit-btn{min-height:44px;font-weight:700}
+
+/* ROADMAP_PHASE34_V436 Mobile UX + performance + playback reliability (player untouched) */
+@media (pointer:coarse){.chip,.tab-btn,button{min-height:44px}}
+@media (prefers-reduced-data:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}.skeleton,.shimmer{animation:none!important}}
+.card img,.episode img{content-visibility:auto}

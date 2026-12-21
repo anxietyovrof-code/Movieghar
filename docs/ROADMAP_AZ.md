@@ -44,3 +44,5 @@ Phase 9 PWA/APK. Phase 10 Final Testing/Production Release.
 
 ## Status log
 - 2026-12-21 v435: Phase 1-2 audit done (see FREE_AI_GUIDE chapter DB). Feed 5,790 titles at audit, duplicate YouTube IDs 0, episode duplicate IDs 0, missing name/kind 0, CSP present, no frontend secret pattern, security metas added. Next: Phase 3 queued.
+
+- 2026-12-21 v436: Phase 3-4 done (guide chapter DC). Next: Phase 5 queued.
