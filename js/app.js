@@ -508,7 +508,7 @@ function feedItemToTitle(m, i, providerId) {
       was indistinguishable from a normal title) */
     genre: m.genre || '', year: m.year || null, language: m.language || '',
     country: m.country || '', industry: m.industry || '',
-    description: m.description || '', rating: typeof m.rating === 'number' ? m.rating : null,
+    description: m.description || ((m.providerName && m.language) ? (String(m.providerName).trim() + '-এর অফিসিয়াল চ্যানেলের ফ্রি ফুল ' + (m.kind === 'natok' ? 'নাটক' : (m.kind === 'series' ? 'সিরিজ' : 'মুভি')) + ' — ভাষা: ' + m.language + '। সরাসরি সাইটের প্লেয়ারেই চলবে।') : ''), /* FEED_DESC_COMPACT_V441: template descriptions stripped from feed.json (413 limit), rebuilt here like v424 posters */ rating: typeof m.rating === 'number' ? m.rating : null,
     addedDate: m.addedDate || '', addedAt: m.addedAt || 0, ownerAdded: !!m.ownerAdded, /* RECENTLY_ALL_NEW_V358: preserve exact add time/owner flag for newest-first ordering */
     videoUrl: m.videoUrl || '', poster: m.poster || (m.youtubeId ? 'https://i.ytimg.com/vi/' + m.youtubeId + '/maxresdefault.jpg' : null), /* v424 FEED_COMPACT_V424: derivable maxres posters stripped from feed.json (413 limit), rebuilt here like v295 episode posters */
     youtubeId: m.youtubeId || '',
