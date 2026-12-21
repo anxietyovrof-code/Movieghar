@@ -1,16 +1,16 @@
 {
- "checkedAt": "2026-12-21T19:17:02.990822+06:00",
+ "checkedAt": "2026-12-21T19:18:51.741722+06:00",
  "liveChannels": 102,
  "recentFixes": [
-  "সাইট হেলথ চেক: দুই হোস্ট ঠিক আছে, status version v442 করা হয়েছে",
-  "v442: NBC News NOW-এর লাইভ আইডি বদলানো হয়েছে",
-  "v441: Motu Patlu (Bengali) Episode 349 যোগ, feed compact করা হয়েছে"
+  "Khuda Gawah ডেড সিরিজ সরানো হয়েছে: ৯৭ পর্বের ৯৪টা oEmbed 404, অফিসিয়াল বিকল্প নেই (v443)",
+  "v442: NBC News NOW লাইভ আইডি বদলানো হয়েছে",
+  "ভালো ১১টা মুভি যোগ হয়েছে (IMDb 6.8–8.5)"
  ],
  "titles": {
-  "total": 5815,
   "movies": 2798,
-  "series": 564,
-  "natoks": 2453
+  "natoks": 2453,
+  "series": 563,
+  "total": 5814
  },
- "version": "v442"
+ "version": "v443"
 }
