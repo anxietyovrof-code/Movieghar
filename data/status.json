@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-21T11:37:36.052833+06:00",
+ "checkedAt": "2026-12-21T12:02:29.401393+06:00",
  "liveChannels": 102,
  "recentFixes": [
   "ফ্রি AI মস্তিষ্ক ৩ v429: সব AI-এর একই নিয়ম, search-yield learning, cross-language dedupe",
@@ -7,10 +7,10 @@
   "ফ্রি AI দ্বিতীয় আপগ্রেড v427: Cerebras/Mistral ব্যাকআপ, judge cache, কোটা বাজেট, self-eval metrics"
  ],
  "titles": {
-  "total": 5727,
-  "movies": 2743,
+  "movies": 2752,
+  "natoks": 2431,
   "series": 560,
-  "natoks": 2424
+  "total": 5743
  },
  "version": "v429"
 }
