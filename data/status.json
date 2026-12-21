@@ -1,16 +1,16 @@
 {
- "checkedAt": "2026-12-21T16:18:37.937465+06:00",
+ "checkedAt": "2026-12-21T16:42:05.800006+06:00",
  "liveChannels": 102,
  "recentFixes": [
-  "Roadmap Phase 9-10 v439: PWA/APK যাচাই + Final QA A-to-Z পাস, ডুপ্লিকেট ০",
   "Roadmap A-to-Z Phase 1-2 v435: stability/security/feed integrity audit, duplicate 0",
-  "লোডিং ফিক্স v434: feed ডবল ডাউনলোড বন্ধ, ধীর নেটেও ক্যাশ থেকে দ্রুত খুলবে"
+  "লোডিং ফিক্স v434: feed ডবল ডাউনলোড বন্ধ, ধীর নেটেও ক্যাশ থেকে দ্রুত খুলবে",
+  "সব AI-কে A-to-Z শেখানো v433: গাইড+রুলস সবার system prompt-এ"
  ],
  "titles": {
-  "total": 5802,
+  "total": 5801,
   "movies": 2780,
-  "series": 563,
-  "natoks": 2459
+  "series": 564,
+  "natoks": 2457
  },
- "version": "v439"
+ "version": "v438"
 }
