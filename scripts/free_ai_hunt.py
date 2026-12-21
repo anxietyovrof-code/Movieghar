@@ -798,12 +798,14 @@ def _clamp_timeout(timeout):
     dl = globals().get("_DEADLINE") or [None]
     if dl[0] is not None:
         remaining = dl[0] - time.time()
-        timeout = min(timeout, max(5, remaining))
+        timeout = min(timeout, max(2, remaining))  # FREE_AI_UPGRADE_V425
     return timeout
 
 
 def run_ytdlp(args, timeout=180):
     """Run yt-dlp, return (returncode, stdout, stderr)."""
+    if _deadline_hit():  # FREE_AI_UPGRADE_V425: never block past budget
+        return -1, "", "soft deadline reached"
     timeout = _clamp_timeout(timeout)
     base = find_ytdlp()
     if not base:
@@ -841,6 +843,8 @@ def _http_request(method, url, timeout=20):
     breaker must see 429 immediately."""
     if requests is None:
         return None
+    if _deadline_hit():  # FREE_AI_UPGRADE_V425: fail fast past budget;
+        return None       # callers treat None as unknown, never dead
     if not _url_allowed(url):
         log(f"  [http] refused non-allowlisted URL: {str(url)[:80]}")
         return None
@@ -2083,6 +2087,21 @@ DEAD_LINK_AUTO_RESTORE_V360 = True
 # kind), 18+ (adult movie kind), downloadable/direct-file videoUrls;
 # Live TV rides livetv-replace in the same hourly job. Guide ch. CT.
 DEAD_AUDIT_ALL_KINDS_V421 = True
+# FREE_AI_UPGRADE_V425 (owner 2026-12-21: "এআই আরও বেশি উন্নত এবং
+# আপগ্রেড করুন"): runs failed 2026-12-20 12:44/20:47/22:47 Dhaka.
+# Root causes found in code: (1) movie/natok modes had NO soft
+# deadline at all (only series/health did), so the 20m workflow step
+# killed them and every add collected that hour was lost unwritten;
+# (2) search phase alone could spend 900s on top of an unbounded
+# channel phase; (3) past-deadline calls still blocked >=5s each, so
+# loops crawled long past budget; (4) adds were written only at the
+# very end. Fix: EVERY mode gets a soft budget safely under its
+# workflow step timeout, past-deadline network/subprocess calls
+# return instantly, channel order rotates hourly within priority
+# tiers (dubbed-first kept, tail never starved), search phase fits
+# inside the movie budget, and hunt adds checkpoint-write every
+# ~4 minutes so a kill can never lose the hour. Guide ch. CU.
+FREE_AI_UPGRADE_V425 = True
 DEAD_LINKS_MAX_CONFIRM = 60      # yt-dlp confirmations per run
 DEAD_LINKS_MAX_TOP = 15          # feed entries archived per run
 DEAD_LINKS_MAX_EP = 15           # episodes archived per run
@@ -2550,6 +2569,13 @@ def _write_feed(root, feed, style="repo", allow_dead_ids=frozenset()):
             return x
         for _e in feed:
             if isinstance(_e, dict):
+                # FREE_AI_UPGRADE_V425: derivable top-level maxres
+                # poster stripped too (app.js rebuilds it, v424);
+                # verified sd/hq/custom posters are kept.
+                if _e.get("youtubeId") and _e.get("poster") == (
+                        "https://i.ytimg.com/vi/" + str(_e["youtubeId"])
+                        + "/maxresdefault.jpg"):
+                    _e.pop("poster", None)
                 for _ep in _e.get("episodes") or []:
                     if isinstance(_ep, dict) and _ep.get("youtubeId") and _ep.get("poster") == (
                             "https://i.ytimg.com/vi/" + str(_ep["youtubeId"])
@@ -6548,6 +6574,21 @@ SEARCH_TIME_BUDGET_S = 900
 SERIES_TIME_BUDGET_S = 720
 EPISODE_WATCH_BUDGET_S = 420
 HEALTH_TIME_BUDGET_S = 900
+# FREE_AI_UPGRADE_V425: soft budget for EVERY mode, each safely under
+# its workflow step timeout (movie/natok/series/health 20m, rest 10m),
+# leaving room to write + commit. Unfinished work rotates to next hour.
+MOVIE_TIME_BUDGET_S = 1020
+NATOK_TIME_BUDGET_S = 900
+MODE_TIME_BUDGETS = {
+    "movie": MOVIE_TIME_BUDGET_S, "natok": NATOK_TIME_BUDGET_S,
+    "series": SERIES_TIME_BUDGET_S, "health-check": HEALTH_TIME_BUDGET_S,
+    "search-hunt": 900, "requests": 900, "self-repair": 480,
+    "repair-meta": 480, "replace-dead": 480, "livetv-detect": 480,
+    "livetv-replace": 480, "cast-fill": 480, "genre-fill": 480,
+    "rating-fill": 480, "director-fill": 480, "poster-upgrade": 480,
+    "dup-check": 480, "weekly-report": 480, "backup": 480,
+    "az-maintain": 480, "complaints": 480, "bug-scan": 480,
+}
 _DEADLINE = [None]
 def _deadline_hit():
     return _DEADLINE[0] is not None and time.time() >= _DEADLINE[0]
@@ -7066,6 +7107,14 @@ def run_search_phase(feed, existing_ids, existing_titles, api_key,
     (new_entries, summaries, skipped_count); new_entries are NOT
     yet in the feed — the caller extends and writes."""
     started = time.time()
+    # FREE_AI_UPGRADE_V425: search fits INSIDE the movie soft budget
+    # (45s reserved to write adds); too little left = skip to next hour.
+    _budget = SEARCH_TIME_BUDGET_S
+    if _DEADLINE[0] is not None:
+        _budget = min(_budget, _DEADLINE[0] - started - 45)
+    if _budget < 120:
+        log("  [search] under 2m of budget left — skipped, next hour")
+        return [], [], 0
     _YT_API_IN_SEARCH[0] = True  # may spend the reserved units
     episode_ids, series_meta = _series_index(feed)
     existing_ids |= episode_ids
@@ -7083,7 +7132,7 @@ def run_search_phase(feed, existing_ids, existing_titles, api_key,
     for cat, query, kind, lang, industry, country in queries:
         if len(summaries) >= SEARCH_MAX_ADDS or \
                 checks >= SEARCH_MAX_CHECKS or \
-                time.time() - started > SEARCH_TIME_BUDGET_S:
+                time.time() - started > _budget:  # FREE_AI_UPGRADE_V425
             log("  [search] cap reached — stopping search phase")
             break
         log(f"  [search:{cat}] {query!r} ({kind})")
@@ -7120,7 +7169,7 @@ def run_search_phase(feed, existing_ids, existing_titles, api_key,
         for row in rows:
             if len(summaries) >= SEARCH_MAX_ADDS or \
                     checks >= SEARCH_MAX_CHECKS or cat_checks >= (6 if cat in DUBBED_CATEGORIES else 4) or \
-                    time.time() - started > SEARCH_TIME_BUDGET_S:
+                    time.time() - started > _budget:  # FREE_AI_UPGRADE_V425
                 break
             vid, title = row["id"], row["title"]
             if not vid or vid in seen:
@@ -7676,6 +7725,8 @@ def _main():
                 f"{args.kind} held by owner switch; report only.")
             return 0
 
+    # FREE_AI_UPGRADE_V425: every mode runs under its soft budget.
+    _DEADLINE[0] = time.time() + MODE_TIME_BUDGETS.get(args.kind, 480)
     if args.kind in ("search-hunt", "requests"):
         return run_search_hunt(args)
     if args.kind == "repair-meta":
@@ -7802,6 +7853,52 @@ def _main():
 
     watch_added, watch_summaries = 0, []
     _hunt_started = time.time()
+    # FREE_AI_UPGRADE_V425: rotate channel order hourly so the tail is
+    # never starved by the budget. Movie keeps dubbed>BD>other tiers
+    # and rotates INSIDE each tier; natok rotates as one list.
+    if ordered and not is_series:
+        _now = datetime.now(timezone(timedelta(hours=6)))
+        _r = ((_now.toordinal() * 24 + _now.hour) * 7)
+        if is_natok:
+            _k = _r % len(ordered)
+            ordered = ordered[_k:] + ordered[:_k]
+        else:
+            _tiers = {}
+            for _c in ordered:
+                _tiers.setdefault(_tier(_c), []).append(_c)
+            ordered = []
+            for _t in sorted(_tiers):
+                _lst = _tiers[_t]
+                _k = _r % len(_lst)
+                ordered += _lst[_k:] + _lst[:_k]
+    if is_natok:
+        _DEADLINE[0] = _hunt_started + NATOK_TIME_BUDGET_S
+    elif not is_series:
+        # Channel phase gets ~8m; search phase uses the rest of the
+        # 17m movie budget (see run_search_phase). Deadline is raised
+        # again before the search phase below.
+        _DEADLINE[0] = _hunt_started + 480
+    _checkpoint = [_hunt_started]
+    _checkpointed = [0]  # FREE_AI_UPGRADE_V425
+    def _maybe_checkpoint():
+        # FREE_AI_UPGRADE_V425: persist adds every ~4m so a step kill
+        # can never lose the hour. Series appends already mutated the
+        # feed in place; movie/natok adds are extended then cleared.
+        if args.dry_run or time.time() - _checkpoint[0] < 240:
+            return
+        if not added and not watch_added:
+            _checkpoint[0] = time.time()
+            return
+        try:
+            if not is_series and added:
+                feed.extend(added)
+                _checkpointed[0] += len(added)
+                added.clear()
+            _write_feed(args.root, feed, style="pretty")
+            log(f"  [checkpoint] adds saved (feed total {len(feed)})")
+        except Exception as e:  # noqa: BLE001 - final write retries
+            log(f"  [checkpoint] skipped safely: {e}")
+        _checkpoint[0] = time.time()
     if is_series:
         # FREE_AI_TIMEOUT_FIX_V342: rotate channels hourly so the
         # tail is not starved by the time budget.
@@ -7817,10 +7914,11 @@ def _main():
             watch_added, watch_summaries = _watch
         _DEADLINE[0] = _hunt_started + SERIES_TIME_BUDGET_S
     for ch in ordered:
-        if is_series and _deadline_hit():
-            log("Series time budget reached — writing adds, "
+        if _deadline_hit():  # FREE_AI_UPGRADE_V425: all kinds
+            log(f"{args.kind} time budget reached — writing adds, "
                 "rest next hour")
             break
+        _maybe_checkpoint()
         log(f"\n== {ch['label']} ({ch['url']})")
         ok, videos = _safe_call(
             f"channel {ch.get('label')}", channel_recent_videos,
@@ -7857,9 +7955,9 @@ def _main():
         _chan_checks = 0
         _chan_check_cap = 25 if is_series else 15
         for v in videos:
-            if is_series and _deadline_hit():
-                log("Series time budget reached inside channel — "
-                    "writing adds, rest next hour")
+            if _deadline_hit():  # FREE_AI_UPGRADE_V425: all kinds
+                log(f"{args.kind} time budget reached inside channel "
+                    "— writing adds, rest next hour")
                 break
             vid, title = v["id"], v["title"]
             if vid in seen_this_run:
@@ -7990,6 +8088,9 @@ def _main():
 
     extra_summaries = []
     if args.kind == "movie":
+        # FREE_AI_UPGRADE_V425: search phase gets the rest of the
+        # 17m movie budget after the ~8m channel phase.
+        _DEADLINE[0] = _hunt_started + MOVIE_TIME_BUDGET_S
         # Whole-YouTube search phase (owner's order 2026-12-11):
         # fixed channels alone are not enough. Runs in this step so
         # it shares the Gemini key + single commit; contained so a
@@ -8007,7 +8108,7 @@ def _main():
                                if e not in s_entries]
             skipped.extend([("search", "skipped")] * s_skipped)
 
-    log(f"\n==== SUMMARY: {len(added) + len(extra_summaries)} new, "
+    log(f"\n==== SUMMARY: {len(added) + len(extra_summaries) + _checkpointed[0]} new, "
         f"{watch_added} watch episode(s), {len(skipped)} skipped ====")
     for e in added + extra_summaries + watch_summaries:
         log(f"  ADD: {e['name']} ({e['year']}) {e['language']} "
@@ -8023,7 +8124,7 @@ def _main():
         # in-memory feed above; movie/natok modes append new entries.
         feed.extend(added)
     _write_feed(args.root, feed, style="pretty")
-    log(f"Wrote {len(added) + len(extra_summaries)} new entries "
+    log(f"Wrote {len(added) + len(extra_summaries) + _checkpointed[0]} new entries "
         f"+ {watch_added} watch episode(s) "
         f"to data/feed.json (total now {len(feed)}).")
     return 0
@@ -8157,8 +8258,8 @@ FRESH_CODE_MARKERS = {
     "css/app.css": ("LIVE_TV_ONLY_V324", "PERF_DEEP_V323", "PERF_NO_HANG_V322", "DOWNLOAD_QUALITY_V321", "dl-badge", "dl-main", "TRENDING_LAYOUT_V318", "mgTrendCountry", "mgShimmer", "mg-sub-safe", "::cue", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "SUBTITLE_BELOW_WHITE_V407", "--mg-sub-frame-w", "--mg-sub-frame-h", "imdb-rating-badge", "mg-roadmap", "mg-kids", "mg-fav-star", "ROADMAP_MISSING_V313", "mg313-toast", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "oa-preview", "ai-import", "STICKY_TABS_V393", "DUB_SEARCH_CHIPS_V394", "DESKTOP_CLEAR_SEARCH_V395", "INSTALL_ABOVE_CLEAN_V396", ".search-kbd", ".mg-dub-bar", ".site-head{position:sticky"),  # v289
     "player.html": ("og:title", "canonical", "মুভিঘর", "rel=\"icon\"", "icons/icon.svg"),
     "robots.txt": ("Sitemap:",),
-    "docs/FREE_AI_GUIDE.md": ("DEAD_AUDIT_ALL_KINDS_V421", "AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "PROBLEM_FIX_V325", "ADULT_LEGAL_SOURCES_V328", "ADULT_NEW_FIRST_V329", "ADULT_PLAY_FIX_V330", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332", "ALL_EPISODES_COMPLETE_V333", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "CHATGPT_ANY_AI_V346", "DEAD_LINK_AUTO_RESTORE_V360", "MASTER_PLAN_STAGE1_V363", "MASTER_PLAN_STAGE2_V364", "MASTER_PLAN_STAGE3_V365", "MASTER_PLAN_STAGE4_V366", "MASTER_PLAN_STAGE5_V367", "MASTER_PLAN_STAGE6_V368", "MASTER_PLAN_STAGE7_V369", "MASTER_PLAN_STAGE8_V370", "MASTER_PLAN_STAGE9_V371", "MASTER_PLAN_STAGE10_V372", "MASTER_PLAN_STAGE11_V373", "MASTER_PLAN_STAGE12_V374", "MASTER_PLAN_STAGE13_V375", "MASTER_PLAN_STAGE14_V376", "MASTER_PLAN_STAGE15_V377", "MASTER_PLAN_STAGE16_V378", "MASTER_PLAN_STAGE17_V379", "MASTER_PLAN_STAGE18_V380", "MASTER_PLAN_STAGE19_V381", "MASTER_PLAN_STAGE20_V382", "MASTER_PLAN_STAGE21_V383", "MASTER_PLAN_STAGE22_V384", "MASTER_PLAN_STAGE23_V385", "MASTER_PLAN_STAGE24_V386", "MASTER_PLAN_STAGE25_V387", "MASTER_PLAN_STAGE26_V388", "MASTER_PLAN_STAGE27_V389", "MASTER_PLAN_STAGE28_V390", "MASTER_PLAN_STAGE29_V391", "MASTER_PLAN_STAGE30_V392", "STICKY_TABS_V393", "DUB_SEARCH_CHIPS_V394", "SUBTITLE_BELOW_WHITE_V407", "OWNER_PAGE_LINK_NAME_FIX_V407", "PLAYER_ALWAYS_UPDATE_V414", "PLAYBACK_NO_SPIN_V413"),
-    "scripts/free_ai_hunt.py": ("DEAD_AUDIT_ALL_KINDS_V421", "PLAYER_ALWAYS_UPDATE_V414", "GOOD_MOVIE_MIN_RATING",
+    "docs/FREE_AI_GUIDE.md": ("FREE_AI_UPGRADE_V425", "DEAD_AUDIT_ALL_KINDS_V421", "AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "PROBLEM_FIX_V325", "ADULT_LEGAL_SOURCES_V328", "ADULT_NEW_FIRST_V329", "ADULT_PLAY_FIX_V330", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332", "ALL_EPISODES_COMPLETE_V333", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "CHATGPT_ANY_AI_V346", "DEAD_LINK_AUTO_RESTORE_V360", "MASTER_PLAN_STAGE1_V363", "MASTER_PLAN_STAGE2_V364", "MASTER_PLAN_STAGE3_V365", "MASTER_PLAN_STAGE4_V366", "MASTER_PLAN_STAGE5_V367", "MASTER_PLAN_STAGE6_V368", "MASTER_PLAN_STAGE7_V369", "MASTER_PLAN_STAGE8_V370", "MASTER_PLAN_STAGE9_V371", "MASTER_PLAN_STAGE10_V372", "MASTER_PLAN_STAGE11_V373", "MASTER_PLAN_STAGE12_V374", "MASTER_PLAN_STAGE13_V375", "MASTER_PLAN_STAGE14_V376", "MASTER_PLAN_STAGE15_V377", "MASTER_PLAN_STAGE16_V378", "MASTER_PLAN_STAGE17_V379", "MASTER_PLAN_STAGE18_V380", "MASTER_PLAN_STAGE19_V381", "MASTER_PLAN_STAGE20_V382", "MASTER_PLAN_STAGE21_V383", "MASTER_PLAN_STAGE22_V384", "MASTER_PLAN_STAGE23_V385", "MASTER_PLAN_STAGE24_V386", "MASTER_PLAN_STAGE25_V387", "MASTER_PLAN_STAGE26_V388", "MASTER_PLAN_STAGE27_V389", "MASTER_PLAN_STAGE28_V390", "MASTER_PLAN_STAGE29_V391", "MASTER_PLAN_STAGE30_V392", "STICKY_TABS_V393", "DUB_SEARCH_CHIPS_V394", "SUBTITLE_BELOW_WHITE_V407", "OWNER_PAGE_LINK_NAME_FIX_V407", "PLAYER_ALWAYS_UPDATE_V414", "PLAYBACK_NO_SPIN_V413"),
+    "scripts/free_ai_hunt.py": ("FREE_AI_UPGRADE_V425", "MODE_TIME_BUDGETS", "_maybe_checkpoint", "DEAD_AUDIT_ALL_KINDS_V421", "PLAYER_ALWAYS_UPDATE_V414", "GOOD_MOVIE_MIN_RATING",
                                 "_good_movie_block",  # v284 good-movie gate
                                 "BUG_FIX_LOOP_MAX",
                                 "_bug_fix_once", "LEGAL_FREE_SOURCES",

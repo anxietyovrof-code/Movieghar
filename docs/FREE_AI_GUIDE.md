@@ -1740,3 +1740,14 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - ডাউনলোড ফাইল মরা কিন্তু YouTube জীবিত = শুধু রিপোর্ট (ভাঙা download), চলমান টাইটেল সরানো নয়। YouTube মরা কিন্তু ফাইল জীবিত = এন্ট্রি থাকবে, শুধু রিপোর্ট।
 - অসম্পূর্ণ সিরিজ (পর্ব < totalEpisodes / মাঝখানে gap) episode-watch reminder-এ থাকবে, backfill চলবে; replace-dead রিপোর্টে incomplete সংখ্যা+নমুনা থাকবে। Geo-blocked/transient = unknown, কখনো dead নয়। 429 এলে সেই scope থামবে, partial রিপোর্ট হবে।
 - Marker `DEAD_AUDIT_ALL_KINDS_V421` হারালে bug-scan-এ বাগ।
+
+## অধ্যায় CU — ফ্রি AI আপগ্রেড: কোনো রান মিস নয় (v425)
+<!-- FREE_AI_UPGRADE_V425 -->
+- মালিকের নির্দেশ (2026-12-21): "এআই আরও বেশি উন্নত এবং আপগ্রেড করুন"। আগের দিন (2026-12-20) রাত ১২:৪৪, ৮:৪৭, ১০:৪৭-এর রান fail করেছিল।
+- **আসল কারণ (কোডে পাওয়া):** (১) movie/natok মোডে কোনো soft deadline-ই ছিল না (শুধু series/health-এ ছিল) — workflow-এর ২০ মিনিটের step kill করলে সেই ঘণ্টার সব যোগ করা টাইটেল না-লিখেই হারাত; (২) search phase একাই আরও ৯০০ সেকেন্ড খেতে পারত unbounded channel phase-এর উপরে; (৩) deadline পেরোলেও প্রতিটা call কমপক্ষে ৫ সেকেন্ড আটকে থাকত, loop বাজেটের অনেক পরে গড়াত; (৪) যোগ করা টাইটেল লেখা হতো একদম শেষে।
+- **ফিক্স (marker `FREE_AI_UPGRADE_V425`):** প্রতিটা মোডের soft budget (`MODE_TIME_BUDGETS`) তার workflow step timeout-এর নিরাপদে নিচে — movie ১০২০s (channel ~৪৮০s + search বাকিটা, লেখার জন্য ৪৫s reserve; ২ মিনিটের কম বাকি থাকলে search পরের ঘণ্টায়), natok ৯০০s, series ৭২০s, health ৯০০s, বাকি সব ৪৮০s। Deadline পেরোলে network/yt-dlp call সাথে সাথে ফেরত আসে (None = unknown, কখনো dead নয় — মরা-লিংক সিদ্ধান্তে ভুল হবে না)।
+- **Checkpoint সেভ:** hunt-এ যোগ করা টাইটেল প্রতি ~৪ মিনিটে `data/feed.json`-এ লেখা হয় (`_maybe_checkpoint`), step kill হলেও ঘণ্টার কাজ হারাবে না। শেষে summary-তে checkpoint-সহ মোট সংখ্যা থাকবে।
+- **Channel rotation:** movie-তে dubbed > বাংলাদেশি > অন্য tier অপরিবর্তিত, প্রতিটা tier-এর ভিতরে hourly rotation; natok পুরো list rotate — লেজের চ্যানেল আর কখনো বাজেটে আটকে অনাহারে থাকবে না। A-to-Z ১৭ category, dubbed-first, complete episodes, dead-audit all kinds, complaints, IMDb verified-only rating — সব আগের নিয়ম অপরিবর্তিত।
+- **Feed size (413):** derivable maxres poster এখন top-level entry থেকেও strip হয় (app.js নিজে বানিয়ে নেয়, v424); verified sd/hq/custom poster থাকে। Feed সবসময় compact লেখা হবে।
+- **Version এক:** sw.js CACHE, `js/app.js` APP_VERSION, manifest version, `data/status.json` — চারটাই সবসময় একই (v425-এ drift ঠিক করা হয়েছে: app v423/manifest v421 ছিল)।
+- Marker `FREE_AI_UPGRADE_V425` হারালে bug-scan-এ বাগ। Player appearance freeze অপরিবর্তিত; untested পরিবর্তন কখনো auto-apply নয়।
