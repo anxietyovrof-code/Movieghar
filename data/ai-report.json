@@ -1,15 +1,15 @@
 {
  "addedLast7Days": {
   "movie": 940,
-  "natok": 523,
-  "series": 140
+  "natok": 524,
+  "series": 141
  },
- "addedLast7DaysTotal": 1603,
+ "addedLast7DaysTotal": 1605,
  "bugScan": {
-  "checkedAt": "2026-12-21T08:34:47.062528+00:00",
-  "entries": 5800,
+  "checkedAt": "2026-12-21T09:35:57.821292+00:00",
+  "entries": 5802,
   "counts": {
-   "missing poster": 5714,
+   "missing poster": 5712,
    "missing year": 77,
    "missing genre": 108,
    "missing cast": 659,
@@ -19,10 +19,10 @@
    "series no episodes": 2,
    "statusAgeHours": 0.0,
    "swPrefix": "movieghar",
-   "swVersion": "v435",
+   "swVersion": "v438",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 37,
+   "singleEpisodeSeries": 38,
    "singleEpisodeSample": [
     "Nokkhotrer Jalana (নক্ষত্রের জানালা)",
     "Mach Konna",
@@ -37,10 +37,10 @@
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 562,
-    "episodes": 27325,
-    "singleEpisodeSeries": 30,
-    "gappedSeries": 73,
+    "series": 563,
+    "episodes": 27363,
+    "singleEpisodeSeries": 31,
+    "gappedSeries": 72,
     "reminderQueue": [
      {
       "name": "Bazaar",
@@ -106,6 +106,20 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-15",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "College Gate",
+      "providerName": "Green Top Dramas (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-21",
       "reasons": [
        "single-episode",
        "recently active (running?)",
@@ -436,31 +450,18 @@
        "single-episode",
        "recently active (running?)"
       ]
-     },
-     {
-      "name": "Wistoria: Wand and Sword (Hindi Dubbed)",
-      "providerName": "Crunchyroll India (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-12",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)"
-      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 27325,
+   "totalEpisodes": 27363,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "metadataPct": {
     "cast": 76.3,
     "genre": 96.2,
-    "rating": 26.5,
-    "poster": 1.5,
+    "rating": 27.4,
+    "poster": 1.6,
     "director": 28.1
    },
    "aiRulesMarker": "ALL_AI_SAME_RULES_V429",
@@ -477,13 +478,13 @@
     "proposals": [],
     "autoFixable": [],
     "swPrefix": "movieghar",
-    "swVersion": "v435",
+    "swVersion": "v438",
     "statusAgeHours": 0.0,
-    "statusTitles": 5800,
-    "appVersion": "v435",
-    "manifestVersion": "v435",
+    "statusTitles": 5802,
+    "appVersion": "v438",
+    "manifestVersion": "v438",
     "sitemapLastmod": "2026-12-21",
-    "backupAgeHours": 1.2,
+    "backupAgeHours": 2.2,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-21",
     "daysSinceNewest": 0,
@@ -499,8 +500,8 @@
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "poster-upgrade mode repairs posters hourly",
-   "37 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 30 single-episode + 73 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "38 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 31 single-episode + 72 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
@@ -615,7 +616,7 @@
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 72
+     "latencyMs": 75
     }
    }
   },
@@ -628,11 +629,11 @@
  },
  "byKind": {
   "movie": 2780,
-  "natok": 2458,
-  "series": 562
+  "natok": 2459,
+  "series": 563
  },
  "complaints": {
-  "checkedAt": "2026-12-21T08:34:34.415197+00:00",
+  "checkedAt": "2026-12-21T09:35:44.190827+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -2508,22 +2509,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 1.1,
+   "ageHours": 2.2,
    "entries": 5799,
    "present": true
   },
   "checkedDate": "2026-12-21",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 5800,
+  "feedEntries": 5802,
   "hosts": [
    {
-    "feedEntries": 5799,
+    "feedEntries": 5800,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 5799,
+    "feedEntries": 5800,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -2546,7 +2547,7 @@
   "site": "Movieghar",
   "status": "ok",
   "swPrefix": "movieghar",
-  "swVersion": 435,
+  "swVersion": 438,
   "verdict": "ok"
  },
  "lastRestore": {
@@ -2710,98 +2711,98 @@
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 72
+   "latencyMs": 75
   }
  },
  "searchLearning": {
   "a-rated": {
-   "adds": 0.9,
-   "checks": 13.7,
+   "adds": 0.8,
+   "checks": 16.3,
    "lastDate": "2026-12-21"
   },
   "bangladeshi-movie": {
    "adds": 0.0,
-   "checks": 13.7,
+   "checks": 16.3,
    "lastDate": "2026-12-21"
   },
   "bengali-dubbed": {
    "adds": 0.0,
-   "checks": 60.5,
+   "checks": 72.5,
    "lastDate": "2026-12-21"
   },
   "cartoon-animation": {
    "adds": 0.0,
-   "checks": 41.2,
+   "checks": 49.1,
    "lastDate": "2026-12-21"
   },
   "documentary": {
-   "adds": 0.9,
-   "checks": 13.7,
+   "adds": 0.8,
+   "checks": 16.3,
    "lastDate": "2026-12-21"
   },
   "hindi-dubbed": {
-   "adds": 1.0,
-   "checks": 61.9,
+   "adds": 0.9,
+   "checks": 73.7,
    "lastDate": "2026-12-21"
   },
   "hindi-movie": {
-   "adds": 0.7,
-   "checks": 13.7,
+   "adds": 0.6,
+   "checks": 16.3,
    "lastDate": "2026-12-21"
   },
   "islamic-priority": {
    "adds": 0.0,
-   "checks": 47.3,
+   "checks": 58.6,
    "lastDate": "2026-12-21"
   },
   "kolkata-regional": {
    "adds": 0.0,
-   "checks": 13.7,
+   "checks": 16.3,
    "lastDate": "2026-12-21"
   },
   "natok": {
    "adds": 0.0,
-   "checks": 27.5,
+   "checks": 32.8,
    "lastDate": "2026-12-21"
   },
   "open-license": {
    "adds": 0.0,
-   "checks": 11.0,
+   "checks": 13.9,
    "lastDate": "2026-12-21"
   },
   "request": {
    "adds": 0.0,
-   "checks": 68.8,
+   "checks": 81.9,
    "lastDate": "2026-12-21"
   },
   "series": {
-   "adds": 1.5,
-   "checks": 27.5,
+   "adds": 2.4,
+   "checks": 32.8,
    "lastDate": "2026-12-21"
   },
   "telefilm": {
-   "adds": 0.9,
-   "checks": 13.7,
+   "adds": 0.8,
+   "checks": 16.3,
    "lastDate": "2026-12-21"
   },
   "urdu-dubbed": {
    "adds": 0.0,
-   "checks": 53.8,
+   "checks": 66.4,
    "lastDate": "2026-12-21"
   },
   "urdu-movie": {
    "adds": 0.0,
-   "checks": 13.7,
+   "checks": 16.3,
    "lastDate": "2026-12-21"
   },
   "web-series": {
-   "adds": 0.8,
-   "checks": 13.7,
+   "adds": 0.7,
+   "checks": 16.3,
    "lastDate": "2026-12-21"
   },
   "world-movie": {
    "adds": 0.0,
-   "checks": 27.5,
+   "checks": 32.8,
    "lastDate": "2026-12-21"
   }
  },
@@ -2815,6 +2816,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 5800,
+ "totalTitles": 5802,
  "windowDays": 7
 }
