@@ -48,3 +48,5 @@ Phase 9 PWA/APK. Phase 10 Final Testing/Production Release.
 - 2026-12-21 v436: Phase 3-4 done (guide chapter DC). Next: Phase 5 queued.
 
 - 2026-12-21 v437: Phase 5-6 done (guide chapter DD). Next: Phase 7-8 done v438; Phase 9 queued.
+
+- 2026-12-21 v439: Phase 9-10 done (guide chapter DF). PWA manifest/icons/SW/install/offline verified, signed APK v1.0.1 preserved with keystore, Final QA A-to-Z passed (feed 5,802 titles, 27,363 episodes, duplicate YouTube IDs 0, missing name/kind 0, both hosts 200 same version). Roadmap 10 phases complete within static limits. Honest remaining gaps (backend needed, not faked): server accounts, multi-device sync, push notifications, comments/reviews, true server analytics; Google indexing pending; custom domain when money. Player frozen, nothing deleted.
