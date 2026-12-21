@@ -1810,3 +1810,15 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - **Prompt tuning per provider, রুলস একই:** `ALL_AI_SAME_RULES_V429` rulebook হুবহু সবার জন্য; শুধু JSON-only নির্দেশ provider অনুযায়ী সাজানো। Deterministic gate-ই শেষ কথা, owner lane অক্ষত, player frozen, untested auto-apply নয়।
 - **সৎ সীমা অপরিবর্তিত:** ফ্রি দিয়ে পেইড Gemini/ChatGPT/Claude-এর সমান নয়; শক্তি = তিন AI-এর যাচাই + একই রুলস + শেখা + কোটা বাঁচানো।
 - Marker `FREE_AI_BRAIN4_V430` / `THREE_AI_STRONG_V430` হারালে bug-scan-এ বাগ।
+
+## অধ্যায় DA — সাইট স্ট্রং + বাগ-ফিক্স AI + কাজ ভাগ (v431)
+<!-- SITE_STRONG_V431 -->
+<!-- BUG_AI_MISTRAL_V431 -->
+<!-- AI_DIVISION_V431 -->
+<!-- LINK_ALIVE_V431 -->
+- মালিকের নির্দেশ (2026-12-21): "আর আরও স্টং করো সাইট" + "অনবরত বাগ ফিক্স করার জন্য আরেকটি এআই এড করুন" + "প্লেয়ার ঠিক থাকতে হবে" + "লিংক সচল থাকতে হবে" + "সাইটের এ টু জেট একটা এআই কে দাও কাজ কাম ভাগ করে দাও"।
+- **কাজ ভাগ (AI_DIVISION_V431):** **Gemini = কো-অর্ডিনেটর**, প্রতি রানে A-to-Z চেকলিস্টের মালিক (হান্ট, পর্ব, ডেড-লিংক, Live TV, অভিযোগ, মেটাডেটা, বাগ-স্ক্যান, দুই হোস্ট হেলথ) + হান্ট/বিচার; Gemini বন্ধ হলে Mistral stand-in বিচারক। **Mistral = অনবরত বাগ-স্ক্যান/ফিক্স প্রস্তাব + অভিযোগ review**। **OpenRouter = দ্বিতীয় মত (ensemble-এ preferred) + মেটাডেটা/IMDb/backfill review** (verified fill deterministic name+year-ই থাকবে, rating/cast/genre কখনো বানানো নয়)। Groq/Cerebras key এলে একই ভূমিকায় ঢুকবে। সবাই একই রুলস (`ALL_AI_SAME_RULES_V429`), deterministic gate-ই শেষ কথা, সব role `data/ai-report.json`-এ রিপোর্ট করে (`bugScan.aiDivision`)।
+- **বাগ-ফিক্স AI (BUG_AI_MISTRAL_V431):** প্রতি hourly bug-scan-এ Mistral (না পারলে OpenRouter) deterministic স্ক্যান review করে সর্বোচ্চ ৫টা ফিক্স প্রস্তাব `bugScan.bugAi`-তে লিখবে। **কখনো auto-apply নয়:** player/code/security প্রস্তাব সবসময় proposal-only (মডেল autoSafe বললেও কোড জোর করে false করে), নিরাপদ data ফিক্স deterministic loop-এরই কাজ। **প্লেয়ার ঠিক থাকবে:** appearance/behaviour v209 frozen, এই রাউন্ডে player কোড ছোঁয়া হয়নি।
+- **লিংক সচল (LINK_ALIVE_V431):** ডেড-লিংক অটো-চেক/অফিসিয়াল replacement সব kind-এ hourly আগের মতোই (`DEAD_AUDIT_ALL_KINDS_V421`), দুই হোস্ট health-check; বাগ-AI শুধু ফলাফল পড়ে, URL কখনো বানায় না। Service worker: ধীর/মরা নেটে সাইট ঝুলবে না — fresh ফাইল network-first থাকলেও ক্যাশ থাকলে navigate ৩.৫s / feed ৬s / status ২.৫s পর ক্যাশ থেকে খুলবে, নেট পেছনে ক্যাশ refresh করবে।
+- **পারফরম্যান্স/সিকিউরিটি/SEO:** feed preload-এর crossorigin সরানো (app fetch-এর সঙ্গে মিলিয়ে ৫MB feed দুইবার download বন্ধ), referrer strict-origin, color-scheme dark, archive/wikimedia dns-prefetch, manifest display_override। Redesign নয়, player নয় — শুধু শক্ত করা।
+- Marker `SITE_STRONG_V431` / `BUG_AI_MISTRAL_V431` / `AI_DIVISION_V431` হারালে bug-scan-এ বাগ।

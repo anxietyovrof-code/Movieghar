@@ -1,16 +1,16 @@
 {
- "checkedAt": "2026-12-21T12:44:36.772091+06:00",
+ "checkedAt": "2026-12-21T12:52:49.237189+06:00",
  "liveChannels": 102,
  "recentFixes": [
+  "সাইট স্ট্রং v431: ধীর নেটেও ক্যাশ থেকে খুলবে, Mistral বাগ-ফিক্স AI, লিংক সচল চেক, প্লেয়ার অপরিবর্তিত",
   "ফ্রি AI চতুর্থ আপগ্রেড v430: Gemini+Mistral+OpenRouter শক্তিশালী মডেল, ensemble যাচাই, health learning",
-  "ফ্রি AI মস্তিষ্ক ৩ v429: সব AI-এর একই নিয়ম, search-yield learning, cross-language dedupe",
-  "রিচেক v428: একই ভাষার ডুপ্লিকেট সিনেমার কপি ফ্রি AI নিজে সরাবে (পরের hourly রানে লাইভ)"
+  "ফ্রি AI মস্তিষ্ক ৩ v429: সব AI-এর একই নিয়ম, search-yield learning, cross-language dedupe"
  ],
  "titles": {
-  "total": 5750,
-  "movies": 2757,
+  "total": 5787,
+  "movies": 2774,
   "series": 562,
-  "natoks": 2431
+  "natoks": 2451
  },
- "version": "v430"
+ "version": "v431"
 }

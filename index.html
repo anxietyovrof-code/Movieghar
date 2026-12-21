@@ -8,6 +8,8 @@
 <meta name="google-site-verification" content="VyR108uEfJoT0735IV9_ZdGnE70pn9e4T4fBtS6XUMY" />
 <meta name="google-site-verification" content="9yXGQYgcur8pfEWrES4_v2Z8fY9ZzI6GFi33PZerzhA" />
 <meta name="theme-color" content="#000000">
+<meta name="referrer" content="strict-origin-when-cross-origin"><!-- SITE_STRONG_V431 -->
+<meta name="color-scheme" content="dark">
 <meta property="og:title" content="মুভিঘর — Movieghar">
 <meta property="og:description" content="মুভিঘর — free movies, natoks, series and Live TV. Watch official full movies, Bengali natoks, dramas and 24/7 live channels, free.">
 <meta property="og:type" content="website">
@@ -38,6 +40,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; frame-src https://www.youtube-nocookie.com https:; script-src 'self' https://cdn.jsdelivr.net https://www.gstatic.com https://www.youtube.com https://cdn.dashjs.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https: https://archive.org https://*.archive.org https://image.tmdb.org https://i.ytimg.com https://*.ytimg.com https://commondatastorage.googleapis.com https://upload.wikimedia.org https://www.google.com; media-src 'self' blob: https:; connect-src 'self' https:;">
+<link rel="dns-prefetch" href="https://archive.org">
+<link rel="dns-prefetch" href="https://upload.wikimedia.org">
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preconnect" href="https://s.ytimg.com">
 <link rel="preconnect" href="https://www.youtube-nocookie.com">
@@ -45,7 +49,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,600&family=Inter:wght@400;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap">
-<link rel="preload" href="data/feed.json" as="fetch" crossorigin>
+<link rel="preload" href="data/feed.json" as="fetch"><!-- SITE_STRONG_V431: no crossorigin, matches app fetch, no double download -->
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/finder.css">
 <!-- v23: hls.js is no longer loaded on every visit (624KB parsed before first
