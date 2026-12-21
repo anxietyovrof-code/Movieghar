@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v437'; /* ROADMAP_PHASE56_V437 ROADMAP_AZ_PHASE12_V435 LOAD_FIX_V434 AZ_TEACH_ALL_V433 AI_FAILOVER_V432 SITE_STRONG_V431 BUG_AI_MISTRAL_V431 LINK_ALIVE_V431 PLAYER_FROZEN_V431 FREE_AI_BRAIN4_V430 THREE_AI_STRONG_V430 FREE_AI_BRAIN3_V429 ALL_AI_SAME_RULES_V429 FREE_AI_BRAIN2_V427 FREE_AI_BRAIN_V426 FREE_AI_UPGRADE_V425 CHANNEL_ONE_V424 EKATTOR_REFRESH_V423 ADULT_HUNT_V422 DEAD_AUDIT_ALL_KINDS_V421 SSS_REFRESH_V420 RECHECK_103_V419 DESH_TV_REFRESH_V419 BBC_GEO_ARIRANG_V417 RECHECK_103_V416 PLAYER_ALWAYS_UPDATE_V414 PLAYBACK_NO_SPIN_V413 NBC_REFRESH_V412 BUGFIX_SCAN_V411 OWNER_DELETE_OBVIOUS_V409 DUPLICATE_WARNING_V409 SSS_REFRESH_V408 OWNER_PAGE_LINK_NAME_FIX_V407 SUBTITLE_BELOW_WHITE_V407 OWNER_PAGE_LINK_V406 OWNER_ANY_SITE_LINK_V405 DOWNLOADABLE_ORIGINAL_V404 BUGFIX_SCAN_V403 INSTALL_ABOVE_CLEAN_V396 RESTORE_DUB_COLLECTIONS_V402 REMOVE_CHARGE_SINGULARITY_V401 SMART_CHIPS_REMOVE_V400 TOP_ACTORS_DEDUP_V399 TV_INTERFACE_V398 SEARCH_SUGGEST_V397 DESKTOP_CLEAR_SEARCH_V395 DUB_SEARCH_CHIPS_V394 STICKY_TABS_V393 MASTER_PLAN_STAGE30_V392 MASTER_PLAN_STAGE29_V391 MASTER_PLAN_STAGE28_V390 MASTER_PLAN_STAGE27_V389 MASTER_PLAN_STAGE26_V388 MASTER_PLAN_STAGE25_V387 MASTER_PLAN_STAGE24_V386 MASTER_PLAN_STAGE23_V385 MASTER_PLAN_STAGE22_V384 MASTER_PLAN_STAGE21_V383 MASTER_PLAN_STAGE20_V382 MASTER_PLAN_STAGE19_V381 MASTER_PLAN_STAGE18_V380 MASTER_PLAN_STAGE17_V379 MASTER_PLAN_STAGE16_V378 MASTER_PLAN_STAGE15_V377 MASTER_PLAN_STAGE14_V376 MASTER_PLAN_STAGE13_V375 MASTER_PLAN_STAGE12_V374 MASTER_PLAN_STAGE11_V373 MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v438'; /* ROADMAP_PHASE78_V438 ROADMAP_PHASE56_V437 ROADMAP_AZ_PHASE12_V435 LOAD_FIX_V434 AZ_TEACH_ALL_V433 AI_FAILOVER_V432 SITE_STRONG_V431 BUG_AI_MISTRAL_V431 LINK_ALIVE_V431 PLAYER_FROZEN_V431 FREE_AI_BRAIN4_V430 THREE_AI_STRONG_V430 FREE_AI_BRAIN3_V429 ALL_AI_SAME_RULES_V429 FREE_AI_BRAIN2_V427 FREE_AI_BRAIN_V426 FREE_AI_UPGRADE_V425 CHANNEL_ONE_V424 EKATTOR_REFRESH_V423 ADULT_HUNT_V422 DEAD_AUDIT_ALL_KINDS_V421 SSS_REFRESH_V420 RECHECK_103_V419 DESH_TV_REFRESH_V419 BBC_GEO_ARIRANG_V417 RECHECK_103_V416 PLAYER_ALWAYS_UPDATE_V414 PLAYBACK_NO_SPIN_V413 NBC_REFRESH_V412 BUGFIX_SCAN_V411 OWNER_DELETE_OBVIOUS_V409 DUPLICATE_WARNING_V409 SSS_REFRESH_V408 OWNER_PAGE_LINK_NAME_FIX_V407 SUBTITLE_BELOW_WHITE_V407 OWNER_PAGE_LINK_V406 OWNER_ANY_SITE_LINK_V405 DOWNLOADABLE_ORIGINAL_V404 BUGFIX_SCAN_V403 INSTALL_ABOVE_CLEAN_V396 RESTORE_DUB_COLLECTIONS_V402 REMOVE_CHARGE_SINGULARITY_V401 SMART_CHIPS_REMOVE_V400 TOP_ACTORS_DEDUP_V399 TV_INTERFACE_V398 SEARCH_SUGGEST_V397 DESKTOP_CLEAR_SEARCH_V395 DUB_SEARCH_CHIPS_V394 STICKY_TABS_V393 MASTER_PLAN_STAGE30_V392 MASTER_PLAN_STAGE29_V391 MASTER_PLAN_STAGE28_V390 MASTER_PLAN_STAGE27_V389 MASTER_PLAN_STAGE26_V388 MASTER_PLAN_STAGE25_V387 MASTER_PLAN_STAGE24_V386 MASTER_PLAN_STAGE23_V385 MASTER_PLAN_STAGE22_V384 MASTER_PLAN_STAGE21_V383 MASTER_PLAN_STAGE20_V382 MASTER_PLAN_STAGE19_V381 MASTER_PLAN_STAGE18_V380 MASTER_PLAN_STAGE17_V379 MASTER_PLAN_STAGE16_V378 MASTER_PLAN_STAGE15_V377 MASTER_PLAN_STAGE14_V376 MASTER_PLAN_STAGE13_V375 MASTER_PLAN_STAGE12_V374 MASTER_PLAN_STAGE11_V373 MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -4038,10 +4038,12 @@ function renderDiscovery(){
     /* ROADMAP_PHASE56_V437 Phase6 local personalization (no account/login wall): For You learns genre+language from this device's history, watchlist and favorites only. */
     const _mine=[...viewed,...(LS.get('watchlist',[])||[]).map(id=>byId.get(id)||byKey.get(id)),...(LS.get('favorites',[])||[]).map(id=>byId.get(id)||byKey.get(id))].filter(Boolean);
     if(_mine.length){
-      const genres=new Set(_mine.map(x=>x.genre).filter(Boolean));
-      const langs=new Set(_mine.map(x=>x.language).filter(Boolean));
+      /* ROADMAP_PHASE78_V438 Phase7 weighted recommendation: genre+language+kind+industry taste from this device only, verified rating as tiebreak, Hindi/Bengali/Urdu dubbed taste included via language. No server, no login wall, 18+ excluded via lib. */
+      const _tally=f=>{const m=new Map();_mine.forEach(x=>{const v=x[f];if(v)m.set(v,(m.get(v)||0)+1)});return m};
+      const _g=_tally('genre'),_l=_tally('language'),_k=_tally('kind'),_ind=_tally('industry');
       const seen=new Set(_mine.map(x=>x.id));
-      mgRow('forYouSec','forYouRow',_fresh(lib.filter(x=>!seen.has(x.id)&&(genres.has(x.genre)||langs.has(x.language)))));
+      const _score=x=>(_g.get(x.genre)||0)*3+(_l.get(x.language)||0)*2+(_k.get(x.kind)||0)+(_ind.get(x.industry)||0)+((parseFloat(x.rating)||0)>=6.5?1:0);
+      mgRow('forYouSec','forYouRow',_fresh(lib.filter(x=>!seen.has(x.id)&&_score(x)>1).sort((a,b)=>_score(b)-_score(a)||String(b.addedDate||'').localeCompare(String(a.addedDate||'')))));
     }
     mgRenderPopular(libAll,_seen); /* MASTER_PLAN_STAGE13_V375 */
     mgRenderGenreChips(libAll); /* MASTER_PLAN_STAGE14_V376 */
@@ -10650,3 +10652,46 @@ if ('serviceWorker' in navigator) {
 
 /* ROADMAP_PHASE34_V436 offline notice; playback recovery stays in frozen player */
 try{window.addEventListener('offline',function(){if(typeof toast==='function')toast('Offline — cached titles still open / অফলাইন, ক্যাশ থেকে খুলবে',3500)});window.addEventListener('online',function(){if(typeof toast==='function')toast('Back online / আবার অনলাইন',2000)});}catch(e){}
+
+/* ROADMAP_PHASE78_V438 Phase7-8: AI provider status + analytics dashboard (safe local/static).
+   Reads public data/ai-report.json only (no secrets in frontend, keys stay in GitHub secrets).
+   Shows provider health/failover/quota-budget info when the free AI reports it, duplicate
+   detection count, dead-link count, catalog totals, local search terms, player diagnostics
+   count and page load time. No visitor login wall; player untouched. */
+(function(){try{
+  const esc=v=>String(v==null?'':v).replace(/[<>&"]/g,'');
+  const build=()=>{
+    const anchor=document.getElementById('viewStatsBtn');
+    if(!anchor||document.getElementById('mgAiAnalyticsBtn'))return;
+    const btn=document.createElement('button');btn.id='mgAiAnalyticsBtn';btn.type='button';
+    btn.className=anchor.className;btn.textContent='🤖 AI + Analytics / AI ও হিসাব';
+    const box=document.createElement('div');box.id='mgAiAnalyticsBox';box.className='hint';box.hidden=true;
+    anchor.after(box);anchor.after(btn);
+    btn.onclick=async()=>{
+      box.hidden=false;box.textContent='⏳ হিসাব আনা হচ্ছে…';
+      const lib=(typeof S!=='undefined'&&S.library)||[];
+      const eps=lib.reduce((a,x)=>a+((x.episodes&&x.episodes.length)||0),0);
+      const ids=new Map();let dup=0;lib.forEach(x=>{if(x.youtubeId){if(ids.has(x.youtubeId))dup++;else ids.set(x.youtubeId,1)}});
+      let searches=[];try{searches=JSON.parse(localStorage.getItem('cg_searchHistory')||localStorage.getItem('mgSearchHistory')||'[]')}catch(e){}
+      let diag=[];try{diag=JSON.parse(localStorage.getItem('mgPlayDiag')||'[]')}catch(e){}
+      const nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+      let ai='ai-report আনা যায়নি';
+      try{const d=await (await fetch('data/ai-report.json',{cache:'no-store'})).json();
+        const ph=d.providerHealth||{};const div=(d.bugScan&&d.bugScan.aiDivision)||{};
+        const prov=Object.keys(ph).length?Object.entries(ph).map(([k,v])=>esc(k)+': '+(v&&typeof v==='object'?esc(JSON.stringify(v).slice(0,120)):esc(v))).join('<br>'):'provider health এখনো রিপোর্ট হয়নি';
+        ai='AI report: '+esc(d.generatedDate||'—')+'<br>'+prov
+          +'<br>Roles/failover: '+esc(JSON.stringify(div.failover||div.roles||div).slice(0,300))
+          +'<br>Dead links tracked: '+(((d.deadLinks&&d.deadLinks.entries)||[]).length)
+          +'<br>Quota budget: প্রতি provider প্রতি রানে সর্বোচ্চ 40 call (v430)';
+      }catch(e){}
+      box.innerHTML='<b>📊 Analytics</b><br>Titles: '+lib.length+' · Episodes: '+eps
+        +' · Duplicate YouTube IDs: '+dup
+        +'<br>Popular searches (this device): '+esc((Array.isArray(searches)?searches.slice(0,8).join(', '):'')||'—')
+        +'<br>Player diagnostics (this device): '+diag.length
+        +'<br>Page load: '+(nav?Math.round(nav.duration)+'ms':'—')
+        +'<br><b>🤖 AI providers</b><br>'+ai;
+    };
+  };
+  new MutationObserver(()=>build()).observe(document.body,{childList:true,subtree:true});
+  document.addEventListener('DOMContentLoaded',build);build();
+}catch(e){}})();

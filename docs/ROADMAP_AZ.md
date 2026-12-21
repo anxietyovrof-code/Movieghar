@@ -47,4 +47,4 @@ Phase 9 PWA/APK. Phase 10 Final Testing/Production Release.
 
 - 2026-12-21 v436: Phase 3-4 done (guide chapter DC). Next: Phase 5 queued.
 
-- 2026-12-21 v437: Phase 5-6 done (guide chapter DD). Next: Phase 7 queued.
+- 2026-12-21 v437: Phase 5-6 done (guide chapter DD). Next: Phase 7-8 done v438; Phase 9 queued.
