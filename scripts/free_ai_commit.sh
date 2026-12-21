@@ -15,10 +15,13 @@ if [ -n "$unexpected" ]; then echo "ERROR: unexpected files changed:"; echo "$un
 if [ -z "$(git status --porcelain -- $FILES)" ]; then echo "No feed changes to commit."; exit 0; fi
 auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
 gitc() { git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" "$@"; }
+# FREE_AI_NO_FAIL_V442: network git ops can never hang the step;
+# fetch/push get hard timeouts, retries back off (5s,10s,20s,40s).
+gitc_net() { timeout 120 git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" "$@"; }
 SAVE="$(mktemp -d)"; BASE_SHA="$(git rev-parse HEAD)"
 for f in $FILES; do if [ -f "$f" ]; then mkdir -p "$SAVE/$(dirname "$f")"; cp "$f" "$SAVE/$f"; fi; done
 merge_onto_latest() {
-  gitc fetch origin main
+  gitc_net fetch origin main
   # Bug fix 2026-12-13: old union-merge dropped (a) new episodes appended
   # to an existing series (fill-blanks only), (b) hunt deletions of dead
   # titles, (c) entries without youtubeId, and overwrote newer
@@ -135,7 +138,7 @@ for i in 1 2 3 4 5; do
   for f in $FILES; do if [ -e "$f" ]; then git add -- "$f"; fi; done
   if git diff --cached --quiet; then echo "Nothing left to commit after merge."; exit 0; fi
   git commit -m "Free AI hunt: add verified movies, natoks and series episodes"
-  if gitc push origin HEAD:main; then echo "Pushed on attempt $i"; exit 0; fi
-  echo "Push rejected (concurrent writer), re-merging, attempt $i of 5"; sleep 5
+  if gitc_net push origin HEAD:main; then echo "Pushed on attempt $i"; exit 0; fi
+  echo "Push rejected (concurrent writer), re-merging, attempt $i of 5"; sleep $((5 * i))
 done
 echo "ERROR: push failed after retries."; exit 1

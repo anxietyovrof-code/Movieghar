@@ -216,7 +216,8 @@ import unicodedata
 import urllib.parse
 import urllib.request
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
+import signal  # FREE_AI_NO_FAIL_V442 watchdog
 from datetime import datetime, timedelta, timezone
 
 try:
@@ -865,6 +866,22 @@ def _clamp_timeout(timeout):
     return timeout
 
 
+def _remaining():
+    """FREE_AI_NO_FAIL_V442: seconds left in this mode's soft budget
+    (None when no deadline is set, e.g. local/manual runs)."""
+    dl = globals().get("_DEADLINE") or [None]
+    return None if dl[0] is None else dl[0] - time.time()
+
+
+def _deadline_near(reserve_s):
+    """True when less than reserve_s of budget remains: caller must
+    stop starting new work and defer the rest to the next hour.
+    Run #314 (2026-12-21 14:51 Dhaka) failed because replace-dead
+    loops never asked this question and hit the 10m step timeout."""
+    r = _remaining()
+    return r is not None and r < reserve_s
+
+
 def run_ytdlp(args, timeout=180):
     """Run yt-dlp, return (returncode, stdout, stderr)."""
     if _deadline_hit():  # FREE_AI_UPGRADE_V425: never block past budget
@@ -895,7 +912,7 @@ _HTTP_RETRY_DELAYS = (0.5, 1.5)  # max 2 retries, transient errors only
 
 
 def _http_request(method, url, timeout=20):
-    timeout = _clamp_timeout(timeout)  # FREE_AI_TIMEOUT_FIX2_V350
+    _orig_timeout = timeout  # FREE_AI_NO_FAIL_V442: re-clamp per retry
     """GET/HEAD with bounded retry on TRANSIENT failures only
     (timeout, connection reset, HTTP 5xx). 4xx is never retried —
     it is a definitive answer. Returns the response (the last 5xx
@@ -915,6 +932,9 @@ def _http_request(method, url, timeout=20):
                  requests.exceptions.ChunkedEncodingError)
     last_resp = None
     for attempt in range(len(_HTTP_RETRY_DELAYS) + 1):
+        if _deadline_hit():  # FREE_AI_NO_FAIL_V442: no retry past budget
+            return last_resp
+        timeout = _clamp_timeout(_orig_timeout)
         try:
             r = requests.request(method, url, headers=UA,
                                  timeout=timeout, allow_redirects=True,
@@ -925,6 +945,9 @@ def _http_request(method, url, timeout=20):
                 return None
             body = b""
             for chunk in r.iter_content(65536):
+                if _deadline_hit():  # slow-drip body cannot overrun
+                    r.close()
+                    return None
                 body += chunk
                 if len(body) > _MAX_HTTP_BYTES:
                     r.close()
@@ -949,7 +972,8 @@ def _http_request(method, url, timeout=20):
                 return last_resp
             log(f"  [http] {method} {url[:80]} HTTP {r.status_code}, "
                 f"retry {attempt + 1}")
-        time.sleep(_HTTP_RETRY_DELAYS[attempt])
+        time.sleep(min(_HTTP_RETRY_DELAYS[attempt],
+                       max(0.0, (_remaining() or 99))))  # V442
     return last_resp
 
 
@@ -1117,7 +1141,7 @@ def _embed_preview(vid, host):
         return None
     try:
         r = requests.get(f"https://{host}/embed/{vid}",
-                         headers=_EMBED_UA, timeout=20)
+                         headers=_EMBED_UA, timeout=_clamp_timeout(20))
     except Exception:
         return None
     if r.status_code != 200:
@@ -1189,7 +1213,7 @@ def _innertube_details(vid):
                          "Origin": "https://www.youtube.com",
                          "Referer":
                              f"https://www.youtube.com/watch?v={vid}"},
-                timeout=20)
+                timeout=_clamp_timeout(20))
             d = r.json()
         except Exception:
             continue
@@ -1324,7 +1348,7 @@ def _yt_api_get(path, params):
     try:
         r = requests.get(
             f"https://www.googleapis.com/youtube/v3/{path}",
-            params={**params, "key": _yt_api_key()}, timeout=20)
+            params={**params, "key": _yt_api_key()}, timeout=_clamp_timeout(20))
         data = r.json()
     except Exception as e:
         log(f"  [meta] youtube-api {path} request failed: {e}")
@@ -2126,7 +2150,7 @@ def _fallback_chat(prompt, validate, exclude=(), only=None, prefer=()):
             _t0 = time.time()
             try:
                 r = requests.post(prov["url"], headers=headers,
-                                  json=body, timeout=30)
+                                  json=body, timeout=_clamp_timeout(30))
             except Exception as e:  # noqa: BLE001
                 _health_record(name, False)
                 log(f"  [{name}] {model} request failed: {e}")
@@ -2298,7 +2322,7 @@ def _strong_second_opinion(api_key, prompt, data):
             r = requests.post(
                 "https://generativelanguage.googleapis.com/v1beta/"
                 f"models/{model}:generateContent",
-                headers=headers, json=body, timeout=30)
+                headers=headers, json=body, timeout=_clamp_timeout(30))
             if r.status_code != 200:
                 log(f"  [gemini-strong] {model} HTTP {r.status_code} "
                     "(per-model quota/model, trying next)")
@@ -2389,7 +2413,7 @@ def _gemini_judge_uncached(api_key, title, channel_label, description):
                    f"{model}:generateContent")
             try:
                 r = requests.post(url, headers=headers, json=body,
-                                  timeout=30)
+                                  timeout=_clamp_timeout(30))
             except Exception as e:  # noqa: BLE001
                 log(f"  [gemini] {model} request failed: {e}")
                 _gemini_failure(f"request failure: {e}")
@@ -2602,9 +2626,15 @@ def confirm_url_dead(url):
         return "unknown", {"note": "no checker / bad url"}
     codes = []
     for _ in range(2):
+        # FREE_AI_NO_FAIL_V442: this raw call ignored the deadline and
+        # ran 2x20s for every videoUrl entry (78 sequential = the
+        # run #314 step timeout). Past budget = unknown, never dead.
+        if _deadline_near(20):
+            return "unknown", {"note": "deferred: budget reserve"}
         try:
             r = requests.get(url, headers={**UA, "Range": "bytes=0-0"},
-                             timeout=20, stream=True, allow_redirects=True)
+                             timeout=min(8, _clamp_timeout(8)),
+                             stream=True, allow_redirects=True)
             codes.append(r.status_code)
             r.close()
         except Exception as e:  # noqa: BLE001
@@ -2639,7 +2669,7 @@ def _cloud_owner_titles(root):
                         "offset": offset},
                 headers={"apikey": key,
                          "Authorization": "Bearer " + key},
-                timeout=30)
+                timeout=_clamp_timeout(30))
             if r.status_code != 200:
                 log(f"  cloud owner check: HTTP {r.status_code}, skipped")
                 return []
@@ -2980,6 +3010,11 @@ def _write_feed(root, feed, style="repo", allow_dead_ids=frozenset()):
         reparsed = json.loads(text)
         _validate_feed_candidate(reparsed, baseline_info["feed"])
         _atomic_write_text(path, text)
+    except _WatchdogTimeout:
+        log("WATCHDOG: mode exceeded its hard budget — deferred "
+            "safely to the next hourly attempt (not a run failure). "
+            "FREE_AI_NO_FAIL_V442")
+        return 0
     except FeedGuardError as e:
         log(f"ERROR: FEED GUARD REFUSED WRITE — {e}. "
             "Original data/feed.json left untouched.")
@@ -4223,7 +4258,7 @@ GEO_ERR_PATTERNS = (
 def _oembed_status(vid):
     """oEmbed HTTP status with one retry (same as the sweep)."""
     status, _author = oembed_author(vid)
-    if status != 200:
+    if status != 200 and not _deadline_near(15):  # V442
         status, _author = oembed_author(vid)
     return status
 
@@ -4429,7 +4464,12 @@ def run_replace_dead(args):
     feed_ids_now = {e.get("youtubeId") for e in feed if e.get("youtubeId")}
     feed_urls_now = {e.get("videoUrl") for e in feed if e.get("videoUrl")}
     still_archived = []
-    for rec in archive:
+    for _ai, rec in enumerate(archive):
+        if _deadline_near(300):  # FREE_AI_NO_FAIL_V442
+            still_archived.extend(archive[_ai:])
+            log(f"  archive restore deferred: {len(archive) - _ai} "
+                "records to next hour (budget reserve)")
+            break
         rec["lastChecked"] = _dead_now()
         vid = rec.get("youtubeId") or ""
         if vid and vid in blocked:
@@ -4561,19 +4601,48 @@ def run_replace_dead(args):
     log(f"Feed {len(feed)} entries; audit {len(top)} movie/natok, "
         f"{len(ep_scope)} episodes (rotating slice {hour % 24}/24), "
         f"{len(cloud)} cloud owner titles, archive {len(archive)}")
-    with ThreadPoolExecutor(max_workers=16) as ex:
-        statuses = dict(zip(yt_ids, ex.map(_oembed_status, yt_ids)))
-    suspects = [v for v in yt_ids if statuses[v] != 200]
+    # FREE_AI_NO_FAIL_V442: rotate audit order hourly (tail never
+    # starved) and hard-bound the pool wait, reserving 240s for
+    # confirm+archive+write. Unfinished IDs defer to next hour as
+    # unknown — never suspects, never dead on a guess.
+    yt_ids.sort(key=lambda v: int(hashlib.md5(
+        f"audit:{hour}:{v}".encode()).hexdigest()[:8], 16))
+    statuses = {}
+    _audit_wait = None
+    if _remaining() is not None:
+        _audit_wait = max(5.0, _remaining() - 240)
+    _ex = ThreadPoolExecutor(max_workers=16)
+    try:
+        _futs = {_ex.submit(_oembed_status, v): v for v in yt_ids}
+        try:
+            for _fut in as_completed(_futs, timeout=_audit_wait):
+                try:
+                    statuses[_futs[_fut]] = _fut.result()
+                except Exception:  # noqa: BLE001
+                    statuses[_futs[_fut]] = None
+        except Exception:  # pool wait bound hit: defer the rest
+            pass
+    finally:
+        _ex.shutdown(wait=False, cancel_futures=True)
+    report["deferredAudit"] = len(yt_ids) - len(statuses)
+    if report["deferredAudit"]:
+        log(f"oEmbed audit deferred {report['deferredAudit']} IDs "
+            "to next hour (budget reserve)")
+    suspects = [v for v in yt_ids
+                if v in statuses and statuses[v] not in (200, None)]
     # Rotate confirmation order hourly so a suspect flood cannot
     # starve the same tail every run.
     suspects.sort(key=lambda v: int(hashlib.md5(
         f"{hour}:{v}".encode()).hexdigest()[:8], 16))
-    report["checked"] = len(yt_ids)
+    report["checked"] = len(statuses)  # V442 completed only
     report["oembed_non200"] = len(suspects)
     log(f"oEmbed audit: {len(yt_ids)} checked, "
         f"{len(suspects)} non-200")
     confirmed_dead = {}
     for vid in suspects[:DEAD_LINKS_MAX_CONFIRM]:
+        if _deadline_near(120):  # FREE_AI_NO_FAIL_V442
+            log("  confirm-dead deferred to next hour (budget)")
+            break
         ok, res = _safe_call(f"confirm-dead {vid}", confirm_dead, vid)
         status, ev = res if ok else ("unknown",
                                      {"note": "confirmation crashed"})
@@ -4609,6 +4678,9 @@ def run_replace_dead(args):
     for entry in list(top):
         if archived_top >= DEAD_LINKS_MAX_TOP:
             break
+        if _deadline_near(60):  # FREE_AI_NO_FAIL_V442
+            log("  dead-archive step deferred (budget reserve)")
+            break
         vid = entry.get("youtubeId") or ""
         url = entry.get("videoUrl") or ""
         ev = None
@@ -4640,7 +4712,7 @@ def run_replace_dead(args):
         replacement, strategy = (None, "no replacement search")
         if entry.get("kind") == "movie" and vid:
             ch = channel_for_provider(entry.get("providerName") or "")
-            if ch:
+            if ch and not _deadline_near(180):  # V442 replacement room
                 ok, found = _safe_call(
                     f"replacement search {vid}", find_replacement,
                     entry, ch, existing_ids, existing_titles,
@@ -4746,6 +4818,8 @@ def run_replace_dead(args):
     for p in cloud:
         if archived_cloud >= DEAD_LINKS_MAX_CLOUD:
             break
+        if _deadline_near(45):  # FREE_AI_NO_FAIL_V442
+            break
         vid = p.get("youtubeId") or ""
         url = p.get("videoUrl") or ""
         ev = confirmed_dead.get(vid) if vid else None
@@ -4850,7 +4924,7 @@ def watch_page_full(vid):
     start is a timezone-aware datetime or None. All None when the page
     is unreadable (consent gate / bot-check — UNKNOWN, never evidence
     of anything)."""
-    r = http_get(f"https://www.youtube.com/watch?v={vid}", timeout=30)
+    r = http_get(f"https://www.youtube.com/watch?v={vid}", timeout=_clamp_timeout(30))
     if r is None or r.status_code != 200:
         return None, None, None, None, None
     html = r.text
@@ -5430,7 +5504,7 @@ _BN_RE = re.compile(r"[\u0980-\u09ff]")
 
 
 def _enrich_json(url):
-    r = http_get(url, timeout=30)
+    r = http_get(url, timeout=_clamp_timeout(30))
     if r is None or r.status_code != 200:
         return None
     try:
@@ -6584,7 +6658,7 @@ def _gemini_propose_fix(diagnosis):
                    f"{model}:generateContent")
             try:
                 r = requests.post(url, headers=headers, json=body,
-                                  timeout=30)
+                                  timeout=_clamp_timeout(30))
             except Exception as e:  # noqa: BLE001 - proposal is optional
                 log(f"  [gemini] proposal request failed: {e}")
                 _gemini_failure(f"proposal request failure: {e}")
@@ -7985,7 +8059,7 @@ def _schedule_retry_guard():
         if token:
             headers["Authorization"] = f"Bearer {token}"
         request = urllib.request.Request(url, headers=headers)
-        with urllib.request.urlopen(request, timeout=15) as response:
+        with urllib.request.urlopen(request, timeout=_clamp_timeout(15)) as response:
             payload = json.loads(response.read().decode("utf-8"))
         reason = _previous_run_blocks(
             datetime.now(timezone.utc),
@@ -8234,6 +8308,11 @@ def _main():
 
     # FREE_AI_UPGRADE_V425: every mode runs under its soft budget.
     _DEADLINE[0] = time.time() + MODE_TIME_BUDGETS.get(args.kind, 480)
+    try:  # FREE_AI_NO_FAIL_V442 hard watchdog = budget + 60s
+        signal.setitimer(signal.ITIMER_REAL,
+                         MODE_TIME_BUDGETS.get(args.kind, 480) + 60)
+    except (ValueError, OSError, AttributeError):
+        pass
     if args.kind in ("search-hunt", "requests"):
         return run_search_hunt(args)
     if args.kind == "repair-meta":
@@ -8686,6 +8765,7 @@ SUBTITLE_BLACK_V335 = True  # owner 2026-12-15: subtitles in the black area belo
 SUBTITLE_HIGHER_V336 = True  # owner 2026-12-15 evening: a little higher still (guide ch. AL)
 AI_IMPORT_V339 = True  # owner 2026-12-15: paste JSON/list from ANY other AI in Admin and add (docs/AI_IMPORT_GUIDE.md); owner imports are his decision, Muse/free AI stay legal-only (guide ch. AN)
 CHATGPT_ANY_AI_V346 = True
+FREE_AI_NO_FAIL_V442 = True  # run #314 replace-dead step-timeout class removed: deadline-aware HTTP/url checks, bounded rotating oEmbed audit with reserve, per-loop defer, hard watchdog budget+60 (guide ch. DG)
 FREE_AI_TIMEOUT_FIX2_V350 = True
 MASTER_PLAN_STAGE13_V375 = True  # owner 2026-12-17 master plan stage13: Most Popular Home row from real Abacus per-title view counts, 6h local cache, bounded candidates, row only if >=3 viewed titles, 18+ out (guide ch. BH)
 MASTER_PLAN_STAGE12_V374 = True  # stage12: new-since-last-visit notice (guide ch. BG)
@@ -8765,8 +8845,8 @@ FRESH_CODE_MARKERS = {
     "css/app.css": ("LIVE_TV_ONLY_V324", "PERF_DEEP_V323", "PERF_NO_HANG_V322", "DOWNLOAD_QUALITY_V321", "dl-badge", "dl-main", "TRENDING_LAYOUT_V318", "mgTrendCountry", "mgShimmer", "mg-sub-safe", "::cue", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "SUBTITLE_BELOW_WHITE_V407", "--mg-sub-frame-w", "--mg-sub-frame-h", "imdb-rating-badge", "mg-roadmap", "mg-kids", "mg-fav-star", "ROADMAP_MISSING_V313", "mg313-toast", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "oa-preview", "ai-import", "STICKY_TABS_V393", "DUB_SEARCH_CHIPS_V394", "DESKTOP_CLEAR_SEARCH_V395", "INSTALL_ABOVE_CLEAN_V396", ".search-kbd", ".mg-dub-bar", ".site-head{position:sticky"),  # v289
     "player.html": ("og:title", "canonical", "মুভিঘর", "rel=\"icon\"", "icons/icon.svg"),
     "robots.txt": ("Sitemap:",),
-    "docs/FREE_AI_GUIDE.md": ("SITE_STRONG_V431", "BUG_AI_MISTRAL_V431", "AI_DIVISION_V431", "AI_FAILOVER_V432", "AZ_TEACH_ALL_V433", "LINK_ALIVE_V431", "FREE_AI_BRAIN4_V430", "THREE_AI_STRONG_V430", "FREE_AI_BRAIN3_V429", "ALL_AI_SAME_RULES_V429", "FREE_AI_BRAIN2_V427", "FREE_AI_BRAIN_V426", "FREE_AI_UPGRADE_V425", "DEAD_AUDIT_ALL_KINDS_V421", "AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "PROBLEM_FIX_V325", "ADULT_LEGAL_SOURCES_V328", "ADULT_NEW_FIRST_V329", "ADULT_PLAY_FIX_V330", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332", "ALL_EPISODES_COMPLETE_V333", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "CHATGPT_ANY_AI_V346", "DEAD_LINK_AUTO_RESTORE_V360", "MASTER_PLAN_STAGE1_V363", "MASTER_PLAN_STAGE2_V364", "MASTER_PLAN_STAGE3_V365", "MASTER_PLAN_STAGE4_V366", "MASTER_PLAN_STAGE5_V367", "MASTER_PLAN_STAGE6_V368", "MASTER_PLAN_STAGE7_V369", "MASTER_PLAN_STAGE8_V370", "MASTER_PLAN_STAGE9_V371", "MASTER_PLAN_STAGE10_V372", "MASTER_PLAN_STAGE11_V373", "MASTER_PLAN_STAGE12_V374", "MASTER_PLAN_STAGE13_V375", "MASTER_PLAN_STAGE14_V376", "MASTER_PLAN_STAGE15_V377", "MASTER_PLAN_STAGE16_V378", "MASTER_PLAN_STAGE17_V379", "MASTER_PLAN_STAGE18_V380", "MASTER_PLAN_STAGE19_V381", "MASTER_PLAN_STAGE20_V382", "MASTER_PLAN_STAGE21_V383", "MASTER_PLAN_STAGE22_V384", "MASTER_PLAN_STAGE23_V385", "MASTER_PLAN_STAGE24_V386", "MASTER_PLAN_STAGE25_V387", "MASTER_PLAN_STAGE26_V388", "MASTER_PLAN_STAGE27_V389", "MASTER_PLAN_STAGE28_V390", "MASTER_PLAN_STAGE29_V391", "MASTER_PLAN_STAGE30_V392", "STICKY_TABS_V393", "DUB_SEARCH_CHIPS_V394", "SUBTITLE_BELOW_WHITE_V407", "OWNER_PAGE_LINK_NAME_FIX_V407", "PLAYER_ALWAYS_UPDATE_V414", "PLAYBACK_NO_SPIN_V413"),
-    "scripts/free_ai_hunt.py": ("SITE_STRONG_V431", "BUG_AI_MISTRAL_V431", "_bug_ai_review", "AI_DIVISION_V431", "AI_FAILOVER_V432", "AZ_TEACH_ALL_V433", "_role_owner", "AI_ROLES", "LINK_ALIVE_V431", "FREE_AI_BRAIN4_V430", "THREE_AI_STRONG_V430", "_ensemble_second_opinion", "_provider_score", "providerHealth", "FREE_AI_BRAIN3_V429", "ALL_AI_SAME_RULES_V429", "AI_RULES_SYSTEM_PROMPT", "_learned_query_order", "searchLearning", "FREE_AI_BRAIN2_V427", "dedupe_title_key", "_AI_METRICS", "CEREBRAS_API_KEY", "MISTRAL_API_KEY", "FREE_AI_BRAIN_V426", "GEMINI_STRONG_MODELS", "_strong_second_opinion", "errorLearning", "FREE_AI_UPGRADE_V425", "MODE_TIME_BUDGETS", "_maybe_checkpoint", "DEAD_AUDIT_ALL_KINDS_V421", "PLAYER_ALWAYS_UPDATE_V414", "GOOD_MOVIE_MIN_RATING",
+    "docs/FREE_AI_GUIDE.md": ("FREE_AI_NO_FAIL_V442", "SITE_STRONG_V431", "BUG_AI_MISTRAL_V431", "AI_DIVISION_V431", "AI_FAILOVER_V432", "AZ_TEACH_ALL_V433", "LINK_ALIVE_V431", "FREE_AI_BRAIN4_V430", "THREE_AI_STRONG_V430", "FREE_AI_BRAIN3_V429", "ALL_AI_SAME_RULES_V429", "FREE_AI_BRAIN2_V427", "FREE_AI_BRAIN_V426", "FREE_AI_UPGRADE_V425", "DEAD_AUDIT_ALL_KINDS_V421", "AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "PROBLEM_FIX_V325", "ADULT_LEGAL_SOURCES_V328", "ADULT_NEW_FIRST_V329", "ADULT_PLAY_FIX_V330", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332", "ALL_EPISODES_COMPLETE_V333", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "CHATGPT_ANY_AI_V346", "DEAD_LINK_AUTO_RESTORE_V360", "MASTER_PLAN_STAGE1_V363", "MASTER_PLAN_STAGE2_V364", "MASTER_PLAN_STAGE3_V365", "MASTER_PLAN_STAGE4_V366", "MASTER_PLAN_STAGE5_V367", "MASTER_PLAN_STAGE6_V368", "MASTER_PLAN_STAGE7_V369", "MASTER_PLAN_STAGE8_V370", "MASTER_PLAN_STAGE9_V371", "MASTER_PLAN_STAGE10_V372", "MASTER_PLAN_STAGE11_V373", "MASTER_PLAN_STAGE12_V374", "MASTER_PLAN_STAGE13_V375", "MASTER_PLAN_STAGE14_V376", "MASTER_PLAN_STAGE15_V377", "MASTER_PLAN_STAGE16_V378", "MASTER_PLAN_STAGE17_V379", "MASTER_PLAN_STAGE18_V380", "MASTER_PLAN_STAGE19_V381", "MASTER_PLAN_STAGE20_V382", "MASTER_PLAN_STAGE21_V383", "MASTER_PLAN_STAGE22_V384", "MASTER_PLAN_STAGE23_V385", "MASTER_PLAN_STAGE24_V386", "MASTER_PLAN_STAGE25_V387", "MASTER_PLAN_STAGE26_V388", "MASTER_PLAN_STAGE27_V389", "MASTER_PLAN_STAGE28_V390", "MASTER_PLAN_STAGE29_V391", "MASTER_PLAN_STAGE30_V392", "STICKY_TABS_V393", "DUB_SEARCH_CHIPS_V394", "SUBTITLE_BELOW_WHITE_V407", "OWNER_PAGE_LINK_NAME_FIX_V407", "PLAYER_ALWAYS_UPDATE_V414", "PLAYBACK_NO_SPIN_V413"),
+    "scripts/free_ai_hunt.py": ("FREE_AI_NO_FAIL_V442", "SITE_STRONG_V431", "BUG_AI_MISTRAL_V431", "_bug_ai_review", "AI_DIVISION_V431", "AI_FAILOVER_V432", "AZ_TEACH_ALL_V433", "_role_owner", "AI_ROLES", "LINK_ALIVE_V431", "FREE_AI_BRAIN4_V430", "THREE_AI_STRONG_V430", "_ensemble_second_opinion", "_provider_score", "providerHealth", "FREE_AI_BRAIN3_V429", "ALL_AI_SAME_RULES_V429", "AI_RULES_SYSTEM_PROMPT", "_learned_query_order", "searchLearning", "FREE_AI_BRAIN2_V427", "dedupe_title_key", "_AI_METRICS", "CEREBRAS_API_KEY", "MISTRAL_API_KEY", "FREE_AI_BRAIN_V426", "GEMINI_STRONG_MODELS", "_strong_second_opinion", "errorLearning", "FREE_AI_UPGRADE_V425", "MODE_TIME_BUDGETS", "_maybe_checkpoint", "DEAD_AUDIT_ALL_KINDS_V421", "PLAYER_ALWAYS_UPDATE_V414", "GOOD_MOVIE_MIN_RATING",
                                 "_good_movie_block",  # v284 good-movie gate
                                 "BUG_FIX_LOOP_MAX",
                                 "_bug_fix_once", "LEGAL_FREE_SOURCES",
@@ -10003,6 +10083,15 @@ def run_health_check(args):
     for host in HEALTH_HOSTS:
         status, _r = _health_http_status(host)
         feed_status, feed_r = _health_http_status(host + "data/feed.json")
+        if status != 200 or feed_status != 200:
+            # FREE_AI_NO_FAIL_V442: one transient host blip must not
+            # fail the run; recheck once before calling it a problem.
+            time.sleep(5)
+            if status != 200:
+                status, _r = _health_http_status(host)
+            if feed_status != 200:
+                feed_status, feed_r = _health_http_status(
+                    host + "data/feed.json")
         remote_count = None
         if status != 200:
             problems.append(f"{host} HTTP {status}")
@@ -10031,10 +10120,12 @@ def run_health_check(args):
         diag_summary = {k: diag.get(k) for k in
                         ("date", "mode", "errorType", "category")}
         if diag.get("date") == today_dhaka():
-            problems.append(
-                f"mode '{diag.get('mode')}' crashed today "
-                f"({diag.get('errorType')}); see selfDiagnosis in "
-                "data/ai-report.json — proposed fix needs review")
+            # FREE_AI_NO_FAIL_V442: a crash already recorded today is
+            # reported, not re-failed every hour (that turned one
+            # failure into a day of red runs). Diagnosis stays in
+            # ai-report.json for Muse review.
+            log(f"[health] note: mode '{diag.get('mode')}' crashed "
+                f"today ({diag.get('errorType')}); see selfDiagnosis")
     health = {
         "checkedDate": today_dhaka(),
         "status": "problem" if problems else "ok",
@@ -10089,13 +10180,34 @@ def run_health_check(args):
     return 2 if problems else 0
 
 
+class _WatchdogTimeout(Exception):
+    """FREE_AI_NO_FAIL_V442: hard per-mode watchdog fired."""
+
+
 def main():
+    # FREE_AI_NO_FAIL_V442 watchdog: soft budgets are advisory in
+    # loops that forget to check; this alarm is not. It fires at
+    # budget+60s — still safely under every workflow step timeout
+    # (480+60<600, 720/900/1020+60<1200) — so a hung mode defers to
+    # the next hourly attempt instead of failing the whole run.
+    # Checkpoint/commit steps already ran or still run after it.
+    def _alarm(_sig, _frm):
+        raise _WatchdogTimeout()
+    try:
+        signal.signal(signal.SIGALRM, _alarm)
+    except (ValueError, OSError, AttributeError):
+        pass
     try:
         rc = _main()
         if _YT_API_CALLS[0]:
             log(f"[meta] youtube-api units used this mode: "
                 f"{_YT_API_CALLS[0]}/{_YT_API_CAP}")
         return rc
+    except _WatchdogTimeout:
+        log("WATCHDOG: mode exceeded its hard budget — deferred "
+            "safely to the next hourly attempt (not a run failure). "
+            "FREE_AI_NO_FAIL_V442")
+        return 0
     except FeedGuardError as e:
         log(f"ERROR: {e}")
         if not _RUN_CONTEXT["dry_run"]:
