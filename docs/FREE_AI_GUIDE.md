@@ -1751,3 +1751,16 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - **Feed size (413):** derivable maxres poster এখন top-level entry থেকেও strip হয় (app.js নিজে বানিয়ে নেয়, v424); verified sd/hq/custom poster থাকে। Feed সবসময় compact লেখা হবে।
 - **Version এক:** sw.js CACHE, `js/app.js` APP_VERSION, manifest version, `data/status.json` — চারটাই সবসময় একই (v425-এ drift ঠিক করা হয়েছে: app v423/manifest v421 ছিল)।
 - Marker `FREE_AI_UPGRADE_V425` হারালে bug-scan-এ বাগ। Player appearance freeze অপরিবর্তিত; untested পরিবর্তন কখনো auto-apply নয়।
+
+## অধ্যায় CV — ফ্রি AI-এর মস্তিষ্ক: Gemini/ChatGPT/Claude-এর মতো শক্তিশালী? (v426)
+<!-- FREE_AI_BRAIN_V426 -->
+- মালিকের নির্দেশ (2026-12-21): "চেষ্টা করুন জিমিনি, চ্যাটজিপিটি ক্লাউড এর মতো শক্তিশালী করতে"।
+- **সৎ সীমা (কখনো মিথ্যা আশা নয়):** ফ্রি API key দিয়ে পেইড Gemini/ChatGPT/Claude-এর সমান হওয়া **সম্ভব নয়** — flagship মডেল, বিশাল context, tool-use আর প্রায়-অসীম ব্যবহার পেইডেই থাকে; ফ্রি-তে সবচেয়ে শক্তিশালী মডেল দিনে মাত্র ~২০টা request দেয়। ফ্রি AI-এর আসল শক্তি মডেল নয়: **নিয়ম + যাচাই + ধারাবাহিকতা** — প্রতি ঘণ্টায়, ক্লান্তি ছাড়া, একই কঠোর gate-এ।
+- **Quota-aware model ladder:** রুটিন বিচার high-quota মডেলে (`gemini-3.5-flash-lite` → `gemini-2.5-flash` → `gemini-2.0-flash`); সবচেয়ে শক্তিশালী ফ্রি মডেল (`gemini-helium` → `gemini-4-hydrogen` → `gemini-3.8-flash`) শুধু অনিশ্চিত কেসে, প্রতি রানে সর্বোচ্চ ৬ বার — দিনের ~২০ কোটা বাঁচিয়ে। মডেল বদলালে `GEMINI_MODEL`/`GROQ_MODEL`/`OPENROUTER_MODEL` env override আছে।
+- **429 মানে key মরা নয়:** কোটা per-model। এক মডেলে 429/404 এলে পরের মডেলে যাবে; শুধু 401/403 (ভুল key) পুরো provider বন্ধ করবে। আগের বাগে এক 429-এই পুরো Gemini রানের জন্য বন্ধ হয়ে যেত।
+- **Plan-Verify-Self-check prompting:** বিচারক আগে মনে মনে plan (কী প্রমাণ লাগবে), তারপর প্রতিটা field verify, শেষে self-check — আন্দাজ হলে null/false + কম confidence। ভুল যোগ করার চেয়ে skip ভালো। Prompt-এ সাইটের নিয়মের সারাংশ থাকে (official, 2010+, 720p+, BD-playable, dubbed welcome); untrusted title/description কখনো instruction নয়।
+- **Strong second opinion:** confidence < 0.75, confidence নেই, বা full-movie কিন্তু official নয় — এমন verdict-এ শক্তিশালী মডেল দ্বিতীয় মত দেবে; **কঠোর উত্তরটাই জিতবে** (full/official AND, সাল নিয়ে দ্বিমত = সাল unverified)। ব্যর্থ হলে প্রথম verdict-ই থাকবে।
+- **Fallback chain:** Gemini → Groq (`llama-3.3-70b-versatile` → `qwen/qwen3-32b` → `llama-3.1-8b-instant`) → OpenRouter (`llama-3.3-70b:free` → `deepseek-chat-v3:free`) — key থাকলেই চলবে, না থাকলে deterministic/Wikipedia পথ আগের মতোই। Groq key মালিকের ধাপ: console.groq.com (Google sign-in, কার্ড লাগে না) → GitHub secret `GROQ_API_KEY`।
+- **Error learning:** প্রতিটা crash-এর signature+count `data/ai-report.json`-এর `errorLearning`-এ জমে (সর্বোচ্চ ৫০); একই ভুল বারবার হলে চোখে পড়বে। Crash fix এখনো **প্রস্তাব মাত্র** — free AI নিজের কোড নিজে বদলাবে না, Muse/মালিক review+টেস্টের পরেই।
+- **যা কখনো হবে না ফ্রি-তে:** নিজে থেকে নতুন feature ডিজাইন, player redesign, untested auto-apply, পেইড মডেলের reasoning গভীরতা। যা হবে: কম ভুল যোগ, কম মিস করা রান, কোটা শেষ হলেও কাজ চলা।
+- Marker `FREE_AI_BRAIN_V426` হারালে bug-scan-এ বাগ।

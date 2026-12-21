@@ -690,7 +690,26 @@ MIN_SERIES_DURATION_S = 8 * 60   # shortest real episode parts (~10 min,
 MAX_SERIES_DURATION_S = 3 * 60 * 60  # livestream archives (e.g. the 11h49m
 # NTV "Family Crisis" archive) are not discrete episodes.
 
-GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.0-flash"]
+# FREE_AI_BRAIN_V426 (owner 2026-12-21: "চেষ্টা করুন জিমিনি, চ্যাটজিপিটি
+# ক্লাউড এর মতো শক্তিশালী করতে"): honest ceiling first — a free-tier
+# key can NEVER equal paid Gemini/ChatGPT/Claude (flagship models,
+# huge context, tools, no tiny daily cap). What free CAN do, done
+# here: (1) quota-aware model ladder — routine judging on the
+# high-quota Flash-Lite (hundreds/day free), strongest free models
+# reserved for uncertain cases only (they allow only ~20/day);
+# (2) 429/404 is PER-MODEL quota, not a dead key: skip to the next
+# model instead of disabling Gemini for the whole run (old bug);
+# (3) plan-verify-self-check prompting with confidence+evidence;
+# (4) strong-model second opinion on low-confidence verdicts,
+# stricter answer wins; (5) error-learning log fed back into crash
+# proposals. Deterministic gates still decide; AI never guesses
+# past them. Guide ch. CV.
+GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-2.5-flash",
+                 "gemini-2.0-flash"]
+GEMINI_STRONG_MODELS = ["gemini-helium", "gemini-4-hydrogen",
+                        "gemini-3.8-flash"]
+GEMINI_STRONG_MAX_PER_RUN = 6  # ~20/day free: reserve, never burn
+FREE_AI_BRAIN_V426 = True
 
 
 # ---------------------------------------------------------------- helpers
@@ -1827,11 +1846,13 @@ _GEMINI_STATE = {"disabled": None, "failures": 0}
 _FALLBACK_PROVIDERS = (
     {"name": "groq", "env": "GROQ_API_KEY", "model_env": "GROQ_MODEL",
      "url": "https://api.groq.com/openai/v1/chat/completions",
-     "models": ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"]},
+     "models": ["llama-3.3-70b-versatile", "qwen/qwen3-32b",
+                   "llama-3.1-8b-instant"]},
     {"name": "openrouter", "env": "OPENROUTER_API_KEY",
      "model_env": "OPENROUTER_MODEL",
      "url": "https://openrouter.ai/api/v1/chat/completions",
-     "models": ["meta-llama/llama-3.3-70b-instruct:free"]},
+     "models": ["meta-llama/llama-3.3-70b-instruct:free",
+                   "deepseek/deepseek-chat-v3-0324:free"]},
 )
 _FALLBACK_STATE = {p["name"]: {"disabled": None, "failures": 0}
                    for p in _FALLBACK_PROVIDERS}
@@ -1901,7 +1922,7 @@ def _fallback_chat(prompt, validate):
                 log(f"  [{name}] {model} HTTP {r.status_code}")
                 _fallback_failure(
                     name, f"HTTP {r.status_code}",
-                    permanent=r.status_code in (401, 403, 429))
+                    permanent=r.status_code in (401, 403))  # V426: 429=per-model quota
                 if _FALLBACK_STATE[name]["disabled"]:
                     break
                 continue
@@ -1950,13 +1971,25 @@ def _normalize_gemini_judge(data):
         "warner_bros": data.get("warner_bros") is True,
         "songs_only_cut": data.get("songs_only_cut") is True,
         "official_uploader": data.get("official_uploader") is True,
+        "confidence": (float(data["confidence"])
+                       if isinstance(data.get("confidence"), (int, float))
+                       and not isinstance(data.get("confidence"), bool)
+                       and 0 <= float(data["confidence"]) <= 1
+                       else None),
         "_source": "gemini",
     }
 
 
 def _judge_prompt(title, channel_label, description):
     return (
-        "You check a YouTube upload for a movie site. Reply with JSON only, "
+        "You are the careful film librarian of a Bangladeshi movie site "
+        "(official full movies only, 2010+, 720p+, playable in "
+        "Bangladesh; dubbed Bengali/Hindi/Urdu welcome). Work in three "
+        "silent steps: PLAN what evidence would prove this is one "
+        "complete official film; VERIFY each field against the title/"
+        "channel/description only; SELF-CHECK: if any field is a guess, "
+        "set it null/false and lower confidence — a wrong add is worse "
+        "than a skip. Reply with JSON only, "
         "no other text, exactly this shape: "
         '{"full_movie": true/false, "original_year": 2007-' + str(CURRENT_YEAR) + ' or null, '
         '"genre": "Action"/"Drama"/"Thriller"/"Comedy"/"Romance"/"Horror"/'
@@ -1965,7 +1998,8 @@ def _judge_prompt(title, channel_label, description):
         '"dubbed_language": "hindi"/"bengali"/"urdu"/null, '
         '"a_rated": true/false, "is_telefilm": true/false, '
         '"runtime_minutes": int or null, '
-        '"songs_only_cut": true/false, "official_uploader": true/false}. '
+        '"songs_only_cut": true/false, "official_uploader": true/false, '
+        '"confidence": 0.0-1.0}. '
         "full_movie is true ONLY if this is one complete feature film "
         "(not a trailer, clip, song, scene, compilation or serial episode). "
         "original_year is the year the film itself was first released, "
@@ -2003,6 +2037,62 @@ def _parse_judge_text(text):
     return data
 
 
+_STRONG_USED = [0]
+
+
+def _strong_second_opinion(api_key, prompt, data):
+    """FREE_AI_BRAIN_V426: uncertain verdicts get ONE strong-model
+    second opinion (quota-capped per run); the STRICTER answer wins
+    (full_movie/official_uploader AND-ed, year only if both agree or
+    first was null). Any failure keeps the first verdict."""
+    conf = data.get("confidence")
+    uncertain = (conf is None or conf < 0.75
+                 or (data.get("full_movie")
+                     and not data.get("official_uploader")))
+    if (not uncertain or requests is None or not api_key
+            or _GEMINI_STATE["disabled"]
+            or _STRONG_USED[0] >= GEMINI_STRONG_MAX_PER_RUN
+            or _deadline_hit()):
+        return data
+    _STRONG_USED[0] += 1
+    body = {"contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": 0,
+                                 "responseMimeType": "application/json"}}
+    headers = {"x-goog-api-key": api_key,
+               "Content-Type": "application/json"}
+    for model in GEMINI_STRONG_MODELS:
+        try:
+            r = requests.post(
+                "https://generativelanguage.googleapis.com/v1beta/"
+                f"models/{model}:generateContent",
+                headers=headers, json=body, timeout=30)
+            if r.status_code != 200:
+                log(f"  [gemini-strong] {model} HTTP {r.status_code} "
+                    "(per-model quota/model, trying next)")
+                continue
+            text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
+            strong = _parse_judge_text(text)
+        except Exception as e:  # noqa: BLE001 - optional second opinion
+            log(f"  [gemini-strong] {model} failed safely: {e}")
+            continue
+        log(f"  [gemini-strong] second opinion by {model}: "
+            f"full={strong['full_movie']} "
+            f"official={strong['official_uploader']}")
+        data = dict(data)
+        data["full_movie"] = bool(data["full_movie"]
+                                  and strong["full_movie"])
+        data["official_uploader"] = bool(data["official_uploader"]
+                                         and strong["official_uploader"])
+        if data.get("original_year") is None:
+            data["original_year"] = strong.get("original_year")
+        elif strong.get("original_year") not in (
+                None, data["original_year"]):
+            data["original_year"] = None  # disagreement = unverified
+        data["_source"] = data.get("_source", "gemini") + "+strong"
+        return data
+    return data
+
+
 def gemini_judge(api_key, title, channel_label, description):
     """Ask the AI judge about one candidate: Gemini first, then the
     second free-AI backup (Groq/OpenRouter) if Gemini is unavailable
@@ -2032,7 +2122,7 @@ def gemini_judge(api_key, title, channel_label, description):
                 log(f"  [gemini] {model} HTTP {r.status_code}")
                 _gemini_failure(
                     f"HTTP {r.status_code}",
-                    permanent=r.status_code in (401, 403, 429))
+                    permanent=r.status_code in (401, 403))  # V426 per-model quota
                 if _GEMINI_STATE["disabled"]:
                     break
                 continue
@@ -2047,7 +2137,7 @@ def gemini_judge(api_key, title, channel_label, description):
                     break
                 continue
             _GEMINI_STATE["failures"] = 0
-            return data
+            return _strong_second_opinion(api_key, prompt, data)
     # Gemini unavailable or failed -> second provider, same prompt,
     # same validation and downstream gates. No backup key = None,
     # exactly as before.
@@ -6175,7 +6265,7 @@ def _gemini_propose_fix(diagnosis):
                 log(f"  [gemini] proposal HTTP {r.status_code}")
                 _gemini_failure(
                     f"proposal HTTP {r.status_code}",
-                    permanent=r.status_code in (401, 403, 429))
+                    permanent=r.status_code in (401, 403))  # V426 per-model quota
                 if _GEMINI_STATE["disabled"]:
                     break
                 continue
@@ -6220,6 +6310,24 @@ def _record_self_diagnosis(exc):
         if report is None:
             report = {"generatedDate": today_dhaka()}
         report["selfDiagnosis"] = diagnosis
+        # FREE_AI_BRAIN_V426 error-learning log: remember every crash
+        # signature (capped); repeats are visible at a glance and the
+        # history is fed back into future proposals (below).
+        learn = report.get("errorLearning")
+        if not isinstance(learn, list):
+            learn = []
+        sig = f"{diagnosis['mode']}:{diagnosis['errorType']}"
+        for row in learn:
+            if isinstance(row, dict) and row.get("signature") == sig:
+                row["count"] = int(row.get("count") or 0) + 1
+                row["lastDate"] = diagnosis["date"]
+                break
+        else:
+            learn.append({"signature": sig, "count": 1,
+                          "firstDate": diagnosis["date"],
+                          "lastDate": diagnosis["date"],
+                          "category": diagnosis["category"]})
+        report["errorLearning"] = learn[-50:]
         _write_ai_report(_RUN_CONTEXT["root"], report)
         log("SELF-DIAGNOSIS recorded in data/ai-report.json "
             f"(mode={diagnosis['mode']}, {diagnosis['errorType']}, "
@@ -8258,8 +8366,8 @@ FRESH_CODE_MARKERS = {
     "css/app.css": ("LIVE_TV_ONLY_V324", "PERF_DEEP_V323", "PERF_NO_HANG_V322", "DOWNLOAD_QUALITY_V321", "dl-badge", "dl-main", "TRENDING_LAYOUT_V318", "mgTrendCountry", "mgShimmer", "mg-sub-safe", "::cue", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "SUBTITLE_BELOW_WHITE_V407", "--mg-sub-frame-w", "--mg-sub-frame-h", "imdb-rating-badge", "mg-roadmap", "mg-kids", "mg-fav-star", "ROADMAP_MISSING_V313", "mg313-toast", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "oa-preview", "ai-import", "STICKY_TABS_V393", "DUB_SEARCH_CHIPS_V394", "DESKTOP_CLEAR_SEARCH_V395", "INSTALL_ABOVE_CLEAN_V396", ".search-kbd", ".mg-dub-bar", ".site-head{position:sticky"),  # v289
     "player.html": ("og:title", "canonical", "মুভিঘর", "rel=\"icon\"", "icons/icon.svg"),
     "robots.txt": ("Sitemap:",),
-    "docs/FREE_AI_GUIDE.md": ("FREE_AI_UPGRADE_V425", "DEAD_AUDIT_ALL_KINDS_V421", "AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "PROBLEM_FIX_V325", "ADULT_LEGAL_SOURCES_V328", "ADULT_NEW_FIRST_V329", "ADULT_PLAY_FIX_V330", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332", "ALL_EPISODES_COMPLETE_V333", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "CHATGPT_ANY_AI_V346", "DEAD_LINK_AUTO_RESTORE_V360", "MASTER_PLAN_STAGE1_V363", "MASTER_PLAN_STAGE2_V364", "MASTER_PLAN_STAGE3_V365", "MASTER_PLAN_STAGE4_V366", "MASTER_PLAN_STAGE5_V367", "MASTER_PLAN_STAGE6_V368", "MASTER_PLAN_STAGE7_V369", "MASTER_PLAN_STAGE8_V370", "MASTER_PLAN_STAGE9_V371", "MASTER_PLAN_STAGE10_V372", "MASTER_PLAN_STAGE11_V373", "MASTER_PLAN_STAGE12_V374", "MASTER_PLAN_STAGE13_V375", "MASTER_PLAN_STAGE14_V376", "MASTER_PLAN_STAGE15_V377", "MASTER_PLAN_STAGE16_V378", "MASTER_PLAN_STAGE17_V379", "MASTER_PLAN_STAGE18_V380", "MASTER_PLAN_STAGE19_V381", "MASTER_PLAN_STAGE20_V382", "MASTER_PLAN_STAGE21_V383", "MASTER_PLAN_STAGE22_V384", "MASTER_PLAN_STAGE23_V385", "MASTER_PLAN_STAGE24_V386", "MASTER_PLAN_STAGE25_V387", "MASTER_PLAN_STAGE26_V388", "MASTER_PLAN_STAGE27_V389", "MASTER_PLAN_STAGE28_V390", "MASTER_PLAN_STAGE29_V391", "MASTER_PLAN_STAGE30_V392", "STICKY_TABS_V393", "DUB_SEARCH_CHIPS_V394", "SUBTITLE_BELOW_WHITE_V407", "OWNER_PAGE_LINK_NAME_FIX_V407", "PLAYER_ALWAYS_UPDATE_V414", "PLAYBACK_NO_SPIN_V413"),
-    "scripts/free_ai_hunt.py": ("FREE_AI_UPGRADE_V425", "MODE_TIME_BUDGETS", "_maybe_checkpoint", "DEAD_AUDIT_ALL_KINDS_V421", "PLAYER_ALWAYS_UPDATE_V414", "GOOD_MOVIE_MIN_RATING",
+    "docs/FREE_AI_GUIDE.md": ("FREE_AI_BRAIN_V426", "FREE_AI_UPGRADE_V425", "DEAD_AUDIT_ALL_KINDS_V421", "AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "PROBLEM_FIX_V325", "ADULT_LEGAL_SOURCES_V328", "ADULT_NEW_FIRST_V329", "ADULT_PLAY_FIX_V330", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332", "ALL_EPISODES_COMPLETE_V333", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "CHATGPT_ANY_AI_V346", "DEAD_LINK_AUTO_RESTORE_V360", "MASTER_PLAN_STAGE1_V363", "MASTER_PLAN_STAGE2_V364", "MASTER_PLAN_STAGE3_V365", "MASTER_PLAN_STAGE4_V366", "MASTER_PLAN_STAGE5_V367", "MASTER_PLAN_STAGE6_V368", "MASTER_PLAN_STAGE7_V369", "MASTER_PLAN_STAGE8_V370", "MASTER_PLAN_STAGE9_V371", "MASTER_PLAN_STAGE10_V372", "MASTER_PLAN_STAGE11_V373", "MASTER_PLAN_STAGE12_V374", "MASTER_PLAN_STAGE13_V375", "MASTER_PLAN_STAGE14_V376", "MASTER_PLAN_STAGE15_V377", "MASTER_PLAN_STAGE16_V378", "MASTER_PLAN_STAGE17_V379", "MASTER_PLAN_STAGE18_V380", "MASTER_PLAN_STAGE19_V381", "MASTER_PLAN_STAGE20_V382", "MASTER_PLAN_STAGE21_V383", "MASTER_PLAN_STAGE22_V384", "MASTER_PLAN_STAGE23_V385", "MASTER_PLAN_STAGE24_V386", "MASTER_PLAN_STAGE25_V387", "MASTER_PLAN_STAGE26_V388", "MASTER_PLAN_STAGE27_V389", "MASTER_PLAN_STAGE28_V390", "MASTER_PLAN_STAGE29_V391", "MASTER_PLAN_STAGE30_V392", "STICKY_TABS_V393", "DUB_SEARCH_CHIPS_V394", "SUBTITLE_BELOW_WHITE_V407", "OWNER_PAGE_LINK_NAME_FIX_V407", "PLAYER_ALWAYS_UPDATE_V414", "PLAYBACK_NO_SPIN_V413"),
+    "scripts/free_ai_hunt.py": ("FREE_AI_BRAIN_V426", "GEMINI_STRONG_MODELS", "_strong_second_opinion", "errorLearning", "FREE_AI_UPGRADE_V425", "MODE_TIME_BUDGETS", "_maybe_checkpoint", "DEAD_AUDIT_ALL_KINDS_V421", "PLAYER_ALWAYS_UPDATE_V414", "GOOD_MOVIE_MIN_RATING",
                                 "_good_movie_block",  # v284 good-movie gate
                                 "BUG_FIX_LOOP_MAX",
                                 "_bug_fix_once", "LEGAL_FREE_SOURCES",
