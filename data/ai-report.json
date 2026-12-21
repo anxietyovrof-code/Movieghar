@@ -1,18 +1,18 @@
 {
  "addedLast7Days": {
-  "movie": 903,
-  "natok": 489,
-  "series": 138
+  "movie": 917,
+  "natok": 496,
+  "series": 140
  },
- "addedLast7DaysTotal": 1530,
+ "addedLast7DaysTotal": 1553,
  "bugScan": {
-  "checkedAt": "2026-12-21T05:26:40.240292+00:00",
-  "entries": 5727,
+  "checkedAt": "2026-12-21T06:30:09.553066+00:00",
+  "entries": 5750,
   "counts": {
-   "missing poster": 5537,
+   "missing poster": 5559,
    "missing year": 77,
-   "missing genre": 105,
-   "missing cast": 651,
+   "missing genre": 106,
+   "missing cast": 655,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
@@ -22,7 +22,7 @@
    "swVersion": "v429",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 40,
+   "singleEpisodeSeries": 41,
    "singleEpisodeSample": [
     "Nokkhotrer Jalana (নক্ষত্রের জানালা)",
     "Mach Konna",
@@ -37,10 +37,10 @@
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 560,
-    "episodes": 27171,
-    "singleEpisodeSeries": 33,
-    "gappedSeries": 78,
+    "series": 562,
+    "episodes": 27211,
+    "singleEpisodeSeries": 34,
+    "gappedSeries": 72,
     "reminderQueue": [
      {
       "name": "Bazaar",
@@ -414,6 +414,19 @@
       ]
      },
      {
+      "name": "Moving In Together",
+      "providerName": "Netflix India (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-21",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
+     },
+     {
       "name": "No Longer Allowed in Another World (Hindi Dubbed)",
       "providerName": "Crunchyroll India (Official)",
       "episodes": 1,
@@ -438,32 +451,19 @@
        "single-episode",
        "recently active (running?)"
       ]
-     },
-     {
-      "name": "Sampurna",
-      "providerName": "Hoichoi (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-17",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)"
-      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 27171,
+   "totalEpisodes": 27211,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "metadataPct": {
-    "cast": 76.3,
+    "cast": 76.2,
     "genre": 96.2,
-    "rating": 25.1,
+    "rating": 25.0,
     "poster": 3.3,
-    "director": 27.9
+    "director": 27.7
    },
    "aiRulesMarker": "ALL_AI_SAME_RULES_V429",
    "blankLanguage": 0,
@@ -480,11 +480,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v429",
     "statusAgeHours": 0.0,
-    "statusTitles": 5727,
+    "statusTitles": 5750,
     "appVersion": "v429",
     "manifestVersion": "v429",
     "sitemapLastmod": "2026-12-21",
-    "backupAgeHours": 1.9,
+    "backupAgeHours": 3.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-21",
     "daysSinceNewest": 0,
@@ -500,8 +500,8 @@
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "poster-upgrade mode repairs posters hourly",
-   "40 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 33 single-episode + 78 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "41 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 34 single-episode + 72 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
@@ -534,12 +534,12 @@
   ]
  },
  "byKind": {
-  "movie": 2743,
-  "natok": 2424,
-  "series": 560
+  "movie": 2757,
+  "natok": 2431,
+  "series": 562
  },
  "complaints": {
-  "checkedAt": "2026-12-21T05:26:31.785883+00:00",
+  "checkedAt": "2026-12-21T06:29:59.219264+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -2415,22 +2415,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 1.9,
+   "ageHours": 3.0,
    "entries": 5722,
    "present": true
   },
   "checkedDate": "2026-12-21",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 5727,
+  "feedEntries": 5750,
   "hosts": [
    {
-    "feedEntries": 5725,
+    "feedEntries": 5743,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 5725,
+    "feedEntries": 5743,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -2508,9 +2508,9 @@
   }
  ],
  "mergeProposalsDate": "2026-12-21",
- "moviesTotal": 2743,
- "moviesWithCast": 2092,
- "moviesWithGenre": 2639,
+ "moviesTotal": 2757,
+ "moviesWithCast": 2102,
+ "moviesWithGenre": 2652,
  "newestTitles": [
   {
    "addedDate": "2026-12-21",
@@ -2536,6 +2536,26 @@
    "addedDate": "2026-12-21",
    "kind": "movie",
    "name": "Zahreela (Chanakyudu)"
+  },
+  {
+   "addedDate": "2026-12-21",
+   "kind": "movie",
+   "name": "Yellow Board"
+  },
+  {
+   "addedDate": "2026-12-21",
+   "kind": "series",
+   "name": "Yaar Na Bichray"
+  },
+  {
+   "addedDate": "2026-12-21",
+   "kind": "movie",
+   "name": "Tumi Acho Tumi Nei"
+  },
+  {
+   "addedDate": "2026-12-21",
+   "kind": "movie",
+   "name": "Thirupathi Express"
   },
   {
    "addedDate": "2026-12-21",
@@ -2565,6 +2585,16 @@
   {
    "addedDate": "2026-12-21",
    "kind": "movie",
+   "name": "Saiya Hamar Dabbang"
+  },
+  {
+   "addedDate": "2026-12-21",
+   "kind": "movie",
+   "name": "Return of Dhamaal (Lakshmi Devi Samarpinchu Nede Chudandi)"
+  },
+  {
+   "addedDate": "2026-12-21",
+   "kind": "movie",
    "name": "Rahu Ketu Bollywood Comedy Movie"
   },
   {
@@ -2581,127 +2611,97 @@
    "addedDate": "2026-12-21",
    "kind": "movie",
    "name": "Pavitra"
-  },
-  {
-   "addedDate": "2026-12-21",
-   "kind": "natok",
-   "name": "Ovodro Bou"
-  },
-  {
-   "addedDate": "2026-12-21",
-   "kind": "natok",
-   "name": "Nek Niyoter Borkot"
-  },
-  {
-   "addedDate": "2026-12-21",
-   "kind": "natok",
-   "name": "Namazi Bouer Shikkha"
-  },
-  {
-   "addedDate": "2026-12-21",
-   "kind": "movie",
-   "name": "Mon Janena Moner Thikana"
-  },
-  {
-   "addedDate": "2026-12-21",
-   "kind": "movie",
-   "name": "Maya Puthagam - Thriller - Ashok Kumar Balakrishnan Abarnathi Srikanth"
-  },
-  {
-   "addedDate": "2026-12-21",
-   "kind": "series",
-   "name": "Mangolik"
   }
  ],
  "searchLearning": {
   "a-rated": {
    "adds": 0.0,
-   "checks": 4.0,
+   "checks": 7.6,
    "lastDate": "2026-12-21"
   },
   "bangladeshi-movie": {
    "adds": 0.0,
-   "checks": 4.0,
+   "checks": 7.6,
    "lastDate": "2026-12-21"
   },
   "bengali-dubbed": {
    "adds": 0.0,
-   "checks": 16.0,
+   "checks": 32.4,
    "lastDate": "2026-12-21"
   },
   "cartoon-animation": {
    "adds": 0.0,
-   "checks": 12.0,
+   "checks": 22.8,
    "lastDate": "2026-12-21"
   },
   "documentary": {
    "adds": 0.0,
-   "checks": 4.0,
+   "checks": 7.6,
    "lastDate": "2026-12-21"
   },
   "hindi-dubbed": {
    "adds": 0.0,
-   "checks": 18.0,
+   "checks": 34.2,
    "lastDate": "2026-12-21"
   },
   "hindi-movie": {
-   "adds": 1.0,
-   "checks": 4.0,
+   "adds": 0.9,
+   "checks": 7.6,
    "lastDate": "2026-12-21"
   },
   "islamic-priority": {
    "adds": 0.0,
-   "checks": 11.0,
+   "checks": 20.9,
    "lastDate": "2026-12-21"
   },
   "kolkata-regional": {
    "adds": 0.0,
-   "checks": 4.0,
+   "checks": 7.6,
    "lastDate": "2026-12-21"
   },
   "natok": {
    "adds": 0.0,
-   "checks": 8.0,
+   "checks": 15.2,
    "lastDate": "2026-12-21"
   },
   "open-license": {
    "adds": 0.0,
-   "checks": 4.0,
+   "checks": 7.6,
    "lastDate": "2026-12-21"
   },
   "request": {
    "adds": 0.0,
-   "checks": 20.0,
+   "checks": 38.0,
    "lastDate": "2026-12-21"
   },
   "series": {
-   "adds": 1.0,
-   "checks": 8.0,
+   "adds": 1.9,
+   "checks": 15.2,
    "lastDate": "2026-12-21"
   },
   "telefilm": {
    "adds": 0.0,
-   "checks": 4.0,
+   "checks": 7.6,
    "lastDate": "2026-12-21"
   },
   "urdu-dubbed": {
    "adds": 0.0,
-   "checks": 15.0,
+   "checks": 31.5,
    "lastDate": "2026-12-21"
   },
   "urdu-movie": {
    "adds": 0.0,
-   "checks": 4.0,
+   "checks": 7.6,
    "lastDate": "2026-12-21"
   },
   "web-series": {
-   "adds": 0.0,
-   "checks": 4.0,
+   "adds": 1.0,
+   "checks": 7.6,
    "lastDate": "2026-12-21"
   },
   "world-movie": {
    "adds": 0.0,
-   "checks": 8.0,
+   "checks": 15.2,
    "lastDate": "2026-12-21"
   }
  },
@@ -2715,6 +2715,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 5727,
+ "totalTitles": 5750,
  "windowDays": 7
 }
