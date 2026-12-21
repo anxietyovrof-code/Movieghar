@@ -1,13 +1,13 @@
 {
  "addedLast7Days": {
-  "movie": 756,
+  "movie": 760,
   "natok": 276,
   "series": 94
  },
- "addedLast7DaysTotal": 1126,
+ "addedLast7DaysTotal": 1130,
  "bugScan": {
-  "checkedAt": "2026-12-21T02:33:13.728872+00:00",
-  "entries": 5333,
+  "checkedAt": "2026-12-21T03:00:10.132566+00:00",
+  "entries": 5337,
   "counts": {
    "missing poster": 2,
    "missing year": 77,
@@ -476,11 +476,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v423",
     "statusAgeHours": 0.0,
-    "statusTitles": 5333,
+    "statusTitles": 5337,
     "appVersion": "v423",
     "manifestVersion": "v421",
     "sitemapLastmod": "2026-12-21",
-    "backupAgeHours": 8.1,
+    "backupAgeHours": 8.6,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-21",
     "daysSinceNewest": 0,
@@ -519,12 +519,12 @@
   }
  },
  "byKind": {
-  "movie": 2606,
+  "movie": 2610,
   "natok": 2211,
   "series": 516
  },
  "complaints": {
-  "checkedAt": "2026-12-21T02:33:00.294671+00:00",
+  "checkedAt": "2026-12-21T02:59:58.234184+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -2378,22 +2378,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 8.1,
+   "ageHours": 8.6,
    "entries": 5319,
    "present": true
   },
   "checkedDate": "2026-12-21",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 5333,
+  "feedEntries": 5337,
   "hosts": [
    {
-    "feedEntries": 5333,
+    "feedEntries": 5708,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 5333,
+    "feedEntries": 5708,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -2482,9 +2482,9 @@
   }
  ],
  "mergeProposalsDate": "2026-12-21",
- "moviesTotal": 2606,
- "moviesWithCast": 1967,
- "moviesWithGenre": 2503,
+ "moviesTotal": 2610,
+ "moviesWithCast": 1971,
+ "moviesWithGenre": 2507,
  "newestTitles": [
   {
    "addedDate": "2026-12-21",
@@ -2505,6 +2505,11 @@
    "addedDate": "2026-12-21",
    "kind": "movie",
    "name": "Rahu Ketu Bollywood Comedy Movie"
+  },
+  {
+   "addedDate": "2026-12-21",
+   "kind": "movie",
+   "name": "Raatchasi (Madam Geeta Rani)"
   },
   {
    "addedDate": "2026-12-21",
@@ -2558,8 +2563,18 @@
   },
   {
    "addedDate": "2026-12-21",
+   "kind": "movie",
+   "name": "Dil Toh Baccha Hai Ji"
+  },
+  {
+   "addedDate": "2026-12-21",
    "kind": "series",
    "name": "Cancel Me Not"
+  },
+  {
+   "addedDate": "2026-12-21",
+   "kind": "movie",
+   "name": "Bristi Tomake Dilam"
   },
   {
    "addedDate": "2026-12-21",
@@ -2567,24 +2582,9 @@
    "name": "Bhalobashar Bari 2"
   },
   {
-   "addedDate": "2026-12-20",
-   "kind": "natok",
-   "name": "হৃদয় মাঝে তুমি"
-  },
-  {
-   "addedDate": "2026-12-20",
-   "kind": "natok",
-   "name": "স্বামীর প্রতিশোধ"
-  },
-  {
-   "addedDate": "2026-12-20",
-   "kind": "natok",
-   "name": "সুখে থাকলে ভুতে কিলায়"
-  },
-  {
-   "addedDate": "2026-12-20",
-   "kind": "natok",
-   "name": "রঙ্গিলা আকাশ Rongila Akash"
+   "addedDate": "2026-12-21",
+   "kind": "movie",
+   "name": "Ajab Singh Ki Gazab Kahani"
   }
  ],
  "selfDiagnosis": {
@@ -2597,6 +2597,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 5333,
+ "totalTitles": 5337,
  "windowDays": 7
 }
