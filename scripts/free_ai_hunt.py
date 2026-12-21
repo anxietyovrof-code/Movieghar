@@ -1891,20 +1891,25 @@ _FALLBACK_PROVIDERS = (
     {"name": "groq", "env": "GROQ_API_KEY", "model_env": "GROQ_MODEL",
      "url": "https://api.groq.com/openai/v1/chat/completions",
      "models": ["llama-3.3-70b-versatile", "qwen/qwen3-32b",
-                   "llama-3.1-8b-instant"]},
+                   "llama-3.1-8b-instant"], "budget": 40},
     {"name": "cerebras", "env": "CEREBRAS_API_KEY",
      "model_env": "CEREBRAS_MODEL",
      "url": "https://api.cerebras.ai/v1/chat/completions",
-     "models": ["llama-3.3-70b", "llama3.1-8b"]},
+     "models": ["llama-3.3-70b", "llama3.1-8b"], "budget": 40},
     {"name": "mistral", "env": "MISTRAL_API_KEY",
      "model_env": "MISTRAL_MODEL",
      "url": "https://api.mistral.ai/v1/chat/completions",
-     "models": ["mistral-small-latest", "open-mistral-nemo"]},
+     "models": ["mistral-medium-latest", "mistral-small-latest",
+                   "open-mistral-nemo", "ministral-8b-latest"],
+     "budget": 40},
     {"name": "openrouter", "env": "OPENROUTER_API_KEY",
      "model_env": "OPENROUTER_MODEL",
      "url": "https://openrouter.ai/api/v1/chat/completions",
-     "models": ["meta-llama/llama-3.3-70b-instruct:free",
-                   "deepseek/deepseek-chat-v3-0324:free"]},
+     "models": ["deepseek/deepseek-r1:free",
+                   "qwen/qwen3-235b-a22b:free",
+                   "meta-llama/llama-3.3-70b-instruct:free",
+                   "deepseek/deepseek-chat-v3-0324:free"],
+     "budget": 40},
 )
 _FALLBACK_STATE = {p["name"]: {"disabled": None, "failures": 0}
                    for p in _FALLBACK_PROVIDERS}
@@ -1913,7 +1918,79 @@ _FALLBACK_STATE = {p["name"]: {"disabled": None, "failures": 0}
 # same title+channel only burns free quota).
 _AI_METRICS = {"judgeCalls": 0, "judgeCacheHits": 0,
                "judgeByProvider": {}, "strongUsed": 0,
-               "fallbackUsed": 0, "rulesInjected": 0}
+               "fallbackUsed": 0, "rulesInjected": 0,
+               "ensembleUsed": 0, "ensembleAgree": 0,
+               "ensembleDisagree": 0, "providerCalls": {},
+               "providerHealth": {}}
+# FREE_AI_BRAIN4_V430 / THREE_AI_STRONG_V430 (owner 2026-12-21:
+# "তিনটাই অনেক শক্তিশালী করো আপগ্রেড করে" — Gemini + Mistral +
+# OpenRouter keys all active): strongest free model ladder per
+# provider, cross-provider ensemble second opinion on uncertain
+# verdicts (stricter wins, capped), provider health/latency
+# learning persisted in ai-report.json (fallback order by measured
+# success), per-provider per-run quota budget, judge cache shared
+# across providers and persisted (bounded) between runs, per-
+# provider JSON prompt tuning under the SAME rulebook
+# (ALL_AI_SAME_RULES_V429 unchanged). 401 = dead key (provider
+# off); 403/404/429 = that model only, next model/provider.
+FREE_AI_BRAIN4_V430 = True
+THREE_AI_STRONG_V430 = True
+ENSEMBLE_MAX_PER_RUN = 4
+_PROVIDER_HEALTH = {}
+_PROVIDER_CALLS = {}
+_HEALTH_LOADED = [False]
+_ENSEMBLE_USED = [0]
+
+
+def _load_provider_health():
+    if _HEALTH_LOADED[0]:
+        return
+    _HEALTH_LOADED[0] = True
+    try:
+        with open(os.path.join("data", "ai-report.json"),
+                  encoding="utf-8") as f:
+            data = json.load(f)
+        health = data.get("providerHealth")
+        if isinstance(health, dict):
+            for k, v in health.items():
+                if isinstance(v, dict):
+                    _PROVIDER_HEALTH[k] = {
+                        "ok": int(v.get("ok") or 0),
+                        "fail": int(v.get("fail") or 0),
+                        "latencyMs": float(v.get("latencyMs") or 0)}
+        cache = data.get("judgeCache")
+        if isinstance(cache, dict):
+            for k, v in list(cache.items())[:300]:
+                if isinstance(v, dict) and "||" in k:
+                    norm = _normalize_gemini_judge(v)
+                    if norm is not None:
+                        t, c = k.split("||", 1)
+                        _JUDGE_CACHE[(t, c)] = norm
+    except Exception:  # noqa: BLE001 - learning is optional
+        pass
+
+
+def _provider_score(name):
+    h = _PROVIDER_HEALTH.get(name) or {}
+    ok, fail = h.get("ok", 0), h.get("fail", 0)
+    rate = (ok + 1) / (ok + fail + 2)  # Laplace smoothing
+    lat = h.get("latencyMs") or 3000
+    return rate - min(lat, 30000) / 200000.0
+
+
+def _health_record(name, ok, latency_ms=None):
+    h = _PROVIDER_HEALTH.setdefault(
+        name, {"ok": 0, "fail": 0, "latencyMs": 0})
+    # decay so old behaviour never locks the order forever
+    h["ok"] = int(h["ok"] * 0.98) + (1 if ok else 0)
+    h["fail"] = int(h["fail"] * 0.98) + (0 if ok else 1)
+    if latency_ms:
+        h["latencyMs"] = round(
+            (h["latencyMs"] * 0.8 + latency_ms * 0.2)
+            if h["latencyMs"] else latency_ms)
+    _AI_METRICS["providerHealth"] = {
+        k: dict(v) for k, v in _PROVIDER_HEALTH.items()}
+
 
 # ALL_AI_SAME_RULES_V429 (owner 2026-12-21: "এইসব এআই কে ও অন্য
 # এআই এর মতো রুলসহ আপডেট করো"): EVERY AI that judges for this
@@ -1995,7 +2072,7 @@ def _fallback_failure(name, reason, permanent=False):
             "deterministic/Wikipedia fallback continues")
 
 
-def _fallback_chat(prompt, validate):
+def _fallback_chat(prompt, validate, exclude=()):
     """One prompt to the backup providers (Groq, then OpenRouter),
     OpenAI-compatible chat completions. validate(text) must return a
     truthy value or raise ValueError; a reply that fails validation
@@ -2005,36 +2082,53 @@ def _fallback_chat(prompt, validate):
     silently, so absent secrets change nothing."""
     if requests is None:
         return None, None
-    for prov in _FALLBACK_PROVIDERS:
+    _load_provider_health()
+    ordered = sorted(
+        (p for p in _FALLBACK_PROVIDERS if p["name"] not in exclude),
+        key=lambda p: -_provider_score(p["name"]))
+    for prov in ordered:
         name = prov["name"]
         api_key = os.environ.get(prov["env"], "").strip()
         if not api_key or _FALLBACK_STATE[name]["disabled"]:
             continue
+        if _PROVIDER_CALLS.get(name, 0) >= prov.get("budget", 40):
+            continue  # v430 per-provider quota budget
         override = os.environ.get(prov["model_env"], "").strip()
         models = [override] if override else prov["models"]
         headers = {"Authorization": f"Bearer {api_key}",
                    "Content-Type": "application/json"}
         for model in models:
             _AI_METRICS["rulesInjected"] += 1  # ALL_AI_SAME_RULES_V429
+            # v430 prompt tuning per provider, same rulebook:
+            tune = (" Reply with the JSON object only, no markdown, "
+                    "no reasoning text." if name in
+                    ("openrouter", "groq", "cerebras") else
+                    " Reponds uniquement avec l'objet JSON demande.")
             body = {"model": model, "temperature": 0,
                     "messages": [
                         {"role": "system",
                          "content": AI_RULES_SYSTEM_PROMPT},
-                        {"role": "user", "content": prompt}]}
+                        {"role": "user", "content": prompt + tune}]}
+            _PROVIDER_CALLS[name] = _PROVIDER_CALLS.get(name, 0) + 1
+            _AI_METRICS["providerCalls"] = dict(_PROVIDER_CALLS)
+            _t0 = time.time()
             try:
                 r = requests.post(prov["url"], headers=headers,
                                   json=body, timeout=30)
             except Exception as e:  # noqa: BLE001
+                _health_record(name, False)
                 log(f"  [{name}] {model} request failed: {e}")
                 _fallback_failure(name, f"request failure: {e}")
                 if _FALLBACK_STATE[name]["disabled"]:
                     break
                 continue
             if r.status_code != 200:
+                _health_record(name, False,
+                               (time.time() - _t0) * 1000)
                 log(f"  [{name}] {model} HTTP {r.status_code}")
                 _fallback_failure(
                     name, f"HTTP {r.status_code}",
-                    permanent=r.status_code in (401, 403))  # V426: 429=per-model quota
+                    permanent=r.status_code == 401)  # v430: 403/404/429 = model only
                 if _FALLBACK_STATE[name]["disabled"]:
                     break
                 continue
@@ -2047,12 +2141,15 @@ def _fallback_chat(prompt, validate):
                     raise ValueError("reply failed validation")
             except (ValueError, KeyError, IndexError, TypeError,
                     AttributeError) as e:
+                _health_record(name, False,
+                               (time.time() - _t0) * 1000)
                 log(f"  [{name}] {model} bad reply: {e}")
                 _fallback_failure(name, f"bad reply: {e}")
                 if _FALLBACK_STATE[name]["disabled"]:
                     break
                 continue
             _FALLBACK_STATE[name]["failures"] = 0
+            _health_record(name, True, (time.time() - _t0) * 1000)
             _AI_METRICS["fallbackUsed"] += 1
             _AI_METRICS["judgeByProvider"][name] = \
                 _AI_METRICS["judgeByProvider"].get(name, 0) + 1
@@ -2217,6 +2314,47 @@ def _strong_second_opinion(api_key, prompt, data):
     return data
 
 
+def _ensemble_second_opinion(prompt, data):
+    """FREE_AI_BRAIN4_V430: uncertain verdict -> ONE opinion from a
+    DIFFERENT provider (Gemini verdict checked by Mistral/
+    OpenRouter/Groq..., fallback verdict checked by another
+    fallback). Stricter answer wins; capped per run; any failure
+    keeps the first verdict. Same rulebook for every provider."""
+    conf = data.get("confidence")
+    uncertain = (conf is None or conf < 0.75
+                 or (data.get("full_movie")
+                     and not data.get("official_uploader")))
+    if (not uncertain or _ENSEMBLE_USED[0] >= ENSEMBLE_MAX_PER_RUN
+            or _deadline_hit()):
+        return data
+    src = str(data.get("_source", "gemini")).split("+")[0]
+    _ENSEMBLE_USED[0] += 1
+    _AI_METRICS["ensembleUsed"] = _ENSEMBLE_USED[0]
+    other, name = _fallback_chat(prompt, _parse_judge_text,
+                                 exclude=(src,))
+    if other is None:
+        return data
+    agree = (bool(other["full_movie"]) == bool(data["full_movie"])
+             and bool(other["official_uploader"])
+             == bool(data["official_uploader"]))
+    _AI_METRICS["ensembleAgree" if agree
+                else "ensembleDisagree"] += 1
+    log(f"  [ensemble] {src} checked by {name}: "
+        f"{'agree' if agree else 'DISAGREE - stricter wins'}")
+    data = dict(data)
+    data["full_movie"] = bool(data["full_movie"]
+                              and other["full_movie"])
+    data["official_uploader"] = bool(data["official_uploader"]
+                                     and other["official_uploader"])
+    if data.get("original_year") is None:
+        data["original_year"] = other.get("original_year")
+    elif other.get("original_year") not in (
+            None, data["original_year"]):
+        data["original_year"] = None
+    data["_source"] = data.get("_source", src) + f"+{name}"
+    return data
+
+
 def _gemini_judge_uncached(api_key, title, channel_label, description):
     """Ask the AI judge about one candidate: Gemini first, then the
     second free-AI backup (Groq/OpenRouter) if Gemini is unavailable
@@ -2264,7 +2402,9 @@ def _gemini_judge_uncached(api_key, title, channel_label, description):
                     break
                 continue
             _GEMINI_STATE["failures"] = 0
-            return _strong_second_opinion(api_key, prompt, data)
+            _health_record("gemini", True)
+            data = _strong_second_opinion(api_key, prompt, data)
+            return _ensemble_second_opinion(prompt, data)
     # Gemini unavailable or failed -> second provider, same prompt,
     # same validation and downstream gates. No backup key = None,
     # exactly as before.
@@ -2272,7 +2412,7 @@ def _gemini_judge_uncached(api_key, title, channel_label, description):
     if data is not None:
         data["_source"] = source
         log(f"  [ai-backup] judge answered by {source}")
-        return data
+        return _ensemble_second_opinion(prompt, data)
     return None
 
 
@@ -2280,6 +2420,7 @@ def gemini_judge(api_key, title, channel_label, description):
     """FREE_AI_BRAIN2_V427: cached judge. Same normalized
     title+channel in one run returns the same verdict without
     burning free quota again; metrics feed ai-report self-eval."""
+    _load_provider_health()  # v430 shared persisted judge cache
     key = (norm_title(title), norm_title(channel_label))
     if key in _JUDGE_CACHE:
         _AI_METRICS["judgeCacheHits"] += 1
@@ -8610,8 +8751,8 @@ FRESH_CODE_MARKERS = {
     "css/app.css": ("LIVE_TV_ONLY_V324", "PERF_DEEP_V323", "PERF_NO_HANG_V322", "DOWNLOAD_QUALITY_V321", "dl-badge", "dl-main", "TRENDING_LAYOUT_V318", "mgTrendCountry", "mgShimmer", "mg-sub-safe", "::cue", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "SUBTITLE_BELOW_WHITE_V407", "--mg-sub-frame-w", "--mg-sub-frame-h", "imdb-rating-badge", "mg-roadmap", "mg-kids", "mg-fav-star", "ROADMAP_MISSING_V313", "mg313-toast", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "oa-preview", "ai-import", "STICKY_TABS_V393", "DUB_SEARCH_CHIPS_V394", "DESKTOP_CLEAR_SEARCH_V395", "INSTALL_ABOVE_CLEAN_V396", ".search-kbd", ".mg-dub-bar", ".site-head{position:sticky"),  # v289
     "player.html": ("og:title", "canonical", "মুভিঘর", "rel=\"icon\"", "icons/icon.svg"),
     "robots.txt": ("Sitemap:",),
-    "docs/FREE_AI_GUIDE.md": ("FREE_AI_BRAIN3_V429", "ALL_AI_SAME_RULES_V429", "FREE_AI_BRAIN2_V427", "FREE_AI_BRAIN_V426", "FREE_AI_UPGRADE_V425", "DEAD_AUDIT_ALL_KINDS_V421", "AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "PROBLEM_FIX_V325", "ADULT_LEGAL_SOURCES_V328", "ADULT_NEW_FIRST_V329", "ADULT_PLAY_FIX_V330", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332", "ALL_EPISODES_COMPLETE_V333", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "CHATGPT_ANY_AI_V346", "DEAD_LINK_AUTO_RESTORE_V360", "MASTER_PLAN_STAGE1_V363", "MASTER_PLAN_STAGE2_V364", "MASTER_PLAN_STAGE3_V365", "MASTER_PLAN_STAGE4_V366", "MASTER_PLAN_STAGE5_V367", "MASTER_PLAN_STAGE6_V368", "MASTER_PLAN_STAGE7_V369", "MASTER_PLAN_STAGE8_V370", "MASTER_PLAN_STAGE9_V371", "MASTER_PLAN_STAGE10_V372", "MASTER_PLAN_STAGE11_V373", "MASTER_PLAN_STAGE12_V374", "MASTER_PLAN_STAGE13_V375", "MASTER_PLAN_STAGE14_V376", "MASTER_PLAN_STAGE15_V377", "MASTER_PLAN_STAGE16_V378", "MASTER_PLAN_STAGE17_V379", "MASTER_PLAN_STAGE18_V380", "MASTER_PLAN_STAGE19_V381", "MASTER_PLAN_STAGE20_V382", "MASTER_PLAN_STAGE21_V383", "MASTER_PLAN_STAGE22_V384", "MASTER_PLAN_STAGE23_V385", "MASTER_PLAN_STAGE24_V386", "MASTER_PLAN_STAGE25_V387", "MASTER_PLAN_STAGE26_V388", "MASTER_PLAN_STAGE27_V389", "MASTER_PLAN_STAGE28_V390", "MASTER_PLAN_STAGE29_V391", "MASTER_PLAN_STAGE30_V392", "STICKY_TABS_V393", "DUB_SEARCH_CHIPS_V394", "SUBTITLE_BELOW_WHITE_V407", "OWNER_PAGE_LINK_NAME_FIX_V407", "PLAYER_ALWAYS_UPDATE_V414", "PLAYBACK_NO_SPIN_V413"),
-    "scripts/free_ai_hunt.py": ("FREE_AI_BRAIN3_V429", "ALL_AI_SAME_RULES_V429", "AI_RULES_SYSTEM_PROMPT", "_learned_query_order", "searchLearning", "FREE_AI_BRAIN2_V427", "dedupe_title_key", "_AI_METRICS", "CEREBRAS_API_KEY", "MISTRAL_API_KEY", "FREE_AI_BRAIN_V426", "GEMINI_STRONG_MODELS", "_strong_second_opinion", "errorLearning", "FREE_AI_UPGRADE_V425", "MODE_TIME_BUDGETS", "_maybe_checkpoint", "DEAD_AUDIT_ALL_KINDS_V421", "PLAYER_ALWAYS_UPDATE_V414", "GOOD_MOVIE_MIN_RATING",
+    "docs/FREE_AI_GUIDE.md": ("FREE_AI_BRAIN4_V430", "THREE_AI_STRONG_V430", "FREE_AI_BRAIN3_V429", "ALL_AI_SAME_RULES_V429", "FREE_AI_BRAIN2_V427", "FREE_AI_BRAIN_V426", "FREE_AI_UPGRADE_V425", "DEAD_AUDIT_ALL_KINDS_V421", "AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "PROBLEM_FIX_V325", "ADULT_LEGAL_SOURCES_V328", "ADULT_NEW_FIRST_V329", "ADULT_PLAY_FIX_V330", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332", "ALL_EPISODES_COMPLETE_V333", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "CHATGPT_ANY_AI_V346", "DEAD_LINK_AUTO_RESTORE_V360", "MASTER_PLAN_STAGE1_V363", "MASTER_PLAN_STAGE2_V364", "MASTER_PLAN_STAGE3_V365", "MASTER_PLAN_STAGE4_V366", "MASTER_PLAN_STAGE5_V367", "MASTER_PLAN_STAGE6_V368", "MASTER_PLAN_STAGE7_V369", "MASTER_PLAN_STAGE8_V370", "MASTER_PLAN_STAGE9_V371", "MASTER_PLAN_STAGE10_V372", "MASTER_PLAN_STAGE11_V373", "MASTER_PLAN_STAGE12_V374", "MASTER_PLAN_STAGE13_V375", "MASTER_PLAN_STAGE14_V376", "MASTER_PLAN_STAGE15_V377", "MASTER_PLAN_STAGE16_V378", "MASTER_PLAN_STAGE17_V379", "MASTER_PLAN_STAGE18_V380", "MASTER_PLAN_STAGE19_V381", "MASTER_PLAN_STAGE20_V382", "MASTER_PLAN_STAGE21_V383", "MASTER_PLAN_STAGE22_V384", "MASTER_PLAN_STAGE23_V385", "MASTER_PLAN_STAGE24_V386", "MASTER_PLAN_STAGE25_V387", "MASTER_PLAN_STAGE26_V388", "MASTER_PLAN_STAGE27_V389", "MASTER_PLAN_STAGE28_V390", "MASTER_PLAN_STAGE29_V391", "MASTER_PLAN_STAGE30_V392", "STICKY_TABS_V393", "DUB_SEARCH_CHIPS_V394", "SUBTITLE_BELOW_WHITE_V407", "OWNER_PAGE_LINK_NAME_FIX_V407", "PLAYER_ALWAYS_UPDATE_V414", "PLAYBACK_NO_SPIN_V413"),
+    "scripts/free_ai_hunt.py": ("FREE_AI_BRAIN4_V430", "THREE_AI_STRONG_V430", "_ensemble_second_opinion", "_provider_score", "providerHealth", "FREE_AI_BRAIN3_V429", "ALL_AI_SAME_RULES_V429", "AI_RULES_SYSTEM_PROMPT", "_learned_query_order", "searchLearning", "FREE_AI_BRAIN2_V427", "dedupe_title_key", "_AI_METRICS", "CEREBRAS_API_KEY", "MISTRAL_API_KEY", "FREE_AI_BRAIN_V426", "GEMINI_STRONG_MODELS", "_strong_second_opinion", "errorLearning", "FREE_AI_UPGRADE_V425", "MODE_TIME_BUDGETS", "_maybe_checkpoint", "DEAD_AUDIT_ALL_KINDS_V421", "PLAYER_ALWAYS_UPDATE_V414", "GOOD_MOVIE_MIN_RATING",
                                 "_good_movie_block",  # v284 good-movie gate
                                 "BUG_FIX_LOOP_MAX",
                                 "_bug_fix_once", "LEGAL_FREE_SOURCES",
@@ -8958,6 +9099,7 @@ def _bug_scan(feed, root):
                 i.get("director"), str) else i.get("director"))),
     }
     counts["aiRulesMarker"] = "ALL_AI_SAME_RULES_V429"
+    counts["aiBrainMarker"] = "FREE_AI_BRAIN4_V430"
     counts["blankLanguage"] = sum(1 for i in feed if not i.get("language"))
     counts["blankIndustry"] = sum(1 for i in feed if not i.get("industry"))
     counts["totalEpisodesUndercount"] = sum(
@@ -9471,6 +9613,16 @@ def run_bug_scan(args):
     except Exception:  # noqa: BLE001
         data = {}
     data["bugScan"] = report
+    # v430: provider health + shared judge cache persist (bounded)
+    if _PROVIDER_HEALTH:
+        data["providerHealth"] = {
+            k: dict(v) for k, v in _PROVIDER_HEALTH.items()}
+    if _JUDGE_CACHE:
+        data["judgeCache"] = {
+            f"{t}||{c}": {k2: v2 for k2, v2 in v.items()
+                          if not k2.startswith("_")}
+            for (t, c), v in list(_JUDGE_CACHE.items())[-300:]
+            if isinstance(v, dict)}
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)

@@ -1797,3 +1797,16 @@ chapter + the code gates win. Marker: `AZ_MASTER_V296`.
 - **Metrics:** bugScan counts-এ `metadataPct` (cast/genre/rating/poster/director কত % পূর্ণ) — backfill অগ্রগতি প্রতি ঘণ্টায় চোখে দেখা যাবে। Poster-upgrade-এ deadline guard (step budget পেরোবে না)।
 - **সৎ সীমা অপরিবর্তিত:** ফ্রি দিয়ে পেইড Gemini/ChatGPT/Claude-এর সমান নয়; Mistral key চালু হলে ব্যাকআপ সত্যিই কাজ করবে একই রুলসে, Groq signup_blocked/Cerebras কার্ড-শর্ত আমাদের হাতে নয়। শক্তি = একই রুলস + যাচাই + ধারাবাহিকতা + শেখা।
 - Marker `FREE_AI_BRAIN3_V429` হারালে bug-scan-এ বাগ।
+
+## অধ্যায় CZ — তিন AI-ই শক্তিশালী: Gemini + Mistral + OpenRouter (v430)
+<!-- FREE_AI_BRAIN4_V430 -->
+<!-- THREE_AI_STRONG_V430 -->
+- মালিকের নির্দেশ (2026-12-21): "তিনটাই অনেক শক্তিশালী করো আপগ্রেড করে" — Gemini, Mistral, OpenRouter তিনটারই key এখন GitHub secret-এ চালু (Groq signup_blocked, Cerebras কার্ড-শর্ত — key এলে তারাও একই ব্যবস্থায় ঢুকবে)।
+- **সবচেয়ে শক্তিশালী ফ্রি মডেল ladder:** Mistral `mistral-medium-latest` → `mistral-small-latest` → `open-mistral-nemo` → `ministral-8b-latest`; OpenRouter `deepseek-r1:free` → `qwen3-235b-a22b:free` → `llama-3.3-70b:free` → `deepseek-chat-v3:free`; Gemini routine high-quota + strong second-opinion আগের মতোই। মডেল retire/কোটা শেষ হলে (403/404/429) শুধু সেই মডেল বাদ, পরের মডেল/provider — শুধু 401 (ভুল key) provider বন্ধ করবে।
+- **Cross-provider ensemble:** অনিশ্চিত verdict (confidence < 0.75 / নেই / full কিন্তু official নয়) অন্য provider দিয়ে যাচাই হবে — Gemini-র রায় Mistral/OpenRouter দেখবে, Mistral-এর রায় অন্যরা। **কঠোর উত্তরটাই জিতবে** (full/official AND, সাল দ্বিমত = unverified)। প্রতি রানে সর্বোচ্চ ৪টা ensemble, metrics-এ agree/disagree গোনা হবে।
+- **Provider health learning:** প্রতিটা provider-এর success/fail + latency `data/ai-report.json`-এর `providerHealth`-এ decay-সহ জমে; fallback order মাপা সাফল্য অনুযায়ী সাজে — যে AI ভালো উত্তর দেয় সে আগে, ধীর/ব্যর্থ পিছনে। পুরনো আচরণ order চিরদিন আটকে রাখবে না (decay)।
+- **Quota budget:** প্রতি provider প্রতি রানে সর্বোচ্চ ৪০ call — এক provider-এর কোটা এক রানেই শেষ হবে না, বাকিরা কাজ চালাবে।
+- **Judge cache shared + persisted:** এক provider-এর verdict অন্য provider-এর জন্যও cache (একই টাইটেল আবার জিজ্ঞেস নয়); সর্বোচ্চ ৩০০ verdict `ai-report.json`-এর `judgeCache`-এ থাকে, পরের রানেও কোটা বাঁচে। Verdict load-এ আবার type-validation পাস করতে হবে।
+- **Prompt tuning per provider, রুলস একই:** `ALL_AI_SAME_RULES_V429` rulebook হুবহু সবার জন্য; শুধু JSON-only নির্দেশ provider অনুযায়ী সাজানো। Deterministic gate-ই শেষ কথা, owner lane অক্ষত, player frozen, untested auto-apply নয়।
+- **সৎ সীমা অপরিবর্তিত:** ফ্রি দিয়ে পেইড Gemini/ChatGPT/Claude-এর সমান নয়; শক্তি = তিন AI-এর যাচাই + একই রুলস + শেখা + কোটা বাঁচানো।
+- Marker `FREE_AI_BRAIN4_V430` / `THREE_AI_STRONG_V430` হারালে bug-scan-এ বাগ।
