@@ -2634,7 +2634,8 @@ const LIVE_CHANNELS = [
   // live video. Deleted per the user's rule.
   { name: 'Bloomberg TV', nameBn: 'ব্লুমবার্গ টিভি', cat: 'intl', youtubeId: 'QB5BNdBFujE', liveChannel: 'UCIALMKvObZNtJ6AmdCLP7Lg' },
   { name: 'CGTN', nameBn: 'সিজিটিএন', cat: 'intl', youtubeId: '0i7n3r01L2U', liveChannel: 'UCgrNz-aDmcr2uuto8_DL2jg' },
-  { name: 'CGTN Europe', nameBn: 'সিজিটিএন ইউরোপ', cat: 'intl', youtubeId: '8aw1QnkbgRU', liveChannel: 'UCj0TppyxzQWm9JbMg3CP8Rg' },
+  // v440 LIVE_FIX_V440: stored ID 8aw1QnkbgRU dead (live recording not available, 2026-12-21 16:15 sweep), channel /live top kKAmFBxgwdw upcoming only — dead fixed ID REMOVED; liveChannel embed follows next live.
+  { name: 'CGTN Europe', nameBn: 'সিজিটিএন ইউরোপ', cat: 'intl', liveChannel: 'UCj0TppyxzQWm9JbMg3CP8Rg' },
   { name: 'Sky News Arabia', nameBn: 'স্কাই নিউজ আরবিয়া', cat: 'intl', youtubeId: 'ppgTP8xQQsM', liveChannel: 'UCIJXOvggjKtCagMfxvcCzAA' },
   { name: 'Africanews', nameBn: 'আফ্রিকানিউজ', cat: 'intl', youtubeId: 'NQjabLGdP5g', liveChannel: 'UC1_E8NeF5QHY2dtdLRBCCLA' },
   // v53: CNN Headlines REMOVED (user-approved 2026-12-05 22:10 — the 22:00
@@ -3045,7 +3046,8 @@ const LIVE_CHANNELS = [
   // unbroken since 2026-11-26, 1080p, oEmbed author "JOJO", /live serves
   // the same video. Gujarati-language, movies-led but mixed (movies +
   // shows + web series + natak) — niche for a Bangladesh audience.
-  { name: 'JOJO TV', nameBn: 'জোজো টিভি', cat: 'in', youtubeId: '3IsSt6nTymM', liveChannel: 'UC8k4-igSOZ5Q2NPvgwKIfCw' }
+  // v440 LIVE_FIX_V440: stored ID 3IsSt6nTymM dead (live recording not available, 2026-12-21 16:15 sweep); new 6tZ283_2SHM verified is_live, oEmbed 200 author JOJO, channelId matches, 1080p.
+  { name: 'JOJO TV', nameBn: 'জোজো টিভি', cat: 'in', youtubeId: '6tZ283_2SHM', liveChannel: 'UC8k4-igSOZ5Q2NPvgwKIfCw' }
 ];
 /* v27: Bangladeshi channels with an official YouTube channel but NO 24/7
    live stream — link-outs only. Tapping opens the channel's YouTube page
