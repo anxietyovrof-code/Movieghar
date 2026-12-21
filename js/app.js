@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v436'; /* ROADMAP_AZ_PHASE12_V435 LOAD_FIX_V434 AZ_TEACH_ALL_V433 AI_FAILOVER_V432 SITE_STRONG_V431 BUG_AI_MISTRAL_V431 LINK_ALIVE_V431 PLAYER_FROZEN_V431 FREE_AI_BRAIN4_V430 THREE_AI_STRONG_V430 FREE_AI_BRAIN3_V429 ALL_AI_SAME_RULES_V429 FREE_AI_BRAIN2_V427 FREE_AI_BRAIN_V426 FREE_AI_UPGRADE_V425 CHANNEL_ONE_V424 EKATTOR_REFRESH_V423 ADULT_HUNT_V422 DEAD_AUDIT_ALL_KINDS_V421 SSS_REFRESH_V420 RECHECK_103_V419 DESH_TV_REFRESH_V419 BBC_GEO_ARIRANG_V417 RECHECK_103_V416 PLAYER_ALWAYS_UPDATE_V414 PLAYBACK_NO_SPIN_V413 NBC_REFRESH_V412 BUGFIX_SCAN_V411 OWNER_DELETE_OBVIOUS_V409 DUPLICATE_WARNING_V409 SSS_REFRESH_V408 OWNER_PAGE_LINK_NAME_FIX_V407 SUBTITLE_BELOW_WHITE_V407 OWNER_PAGE_LINK_V406 OWNER_ANY_SITE_LINK_V405 DOWNLOADABLE_ORIGINAL_V404 BUGFIX_SCAN_V403 INSTALL_ABOVE_CLEAN_V396 RESTORE_DUB_COLLECTIONS_V402 REMOVE_CHARGE_SINGULARITY_V401 SMART_CHIPS_REMOVE_V400 TOP_ACTORS_DEDUP_V399 TV_INTERFACE_V398 SEARCH_SUGGEST_V397 DESKTOP_CLEAR_SEARCH_V395 DUB_SEARCH_CHIPS_V394 STICKY_TABS_V393 MASTER_PLAN_STAGE30_V392 MASTER_PLAN_STAGE29_V391 MASTER_PLAN_STAGE28_V390 MASTER_PLAN_STAGE27_V389 MASTER_PLAN_STAGE26_V388 MASTER_PLAN_STAGE25_V387 MASTER_PLAN_STAGE24_V386 MASTER_PLAN_STAGE23_V385 MASTER_PLAN_STAGE22_V384 MASTER_PLAN_STAGE21_V383 MASTER_PLAN_STAGE20_V382 MASTER_PLAN_STAGE19_V381 MASTER_PLAN_STAGE18_V380 MASTER_PLAN_STAGE17_V379 MASTER_PLAN_STAGE16_V378 MASTER_PLAN_STAGE15_V377 MASTER_PLAN_STAGE14_V376 MASTER_PLAN_STAGE13_V375 MASTER_PLAN_STAGE12_V374 MASTER_PLAN_STAGE11_V373 MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v437'; /* ROADMAP_PHASE56_V437 ROADMAP_AZ_PHASE12_V435 LOAD_FIX_V434 AZ_TEACH_ALL_V433 AI_FAILOVER_V432 SITE_STRONG_V431 BUG_AI_MISTRAL_V431 LINK_ALIVE_V431 PLAYER_FROZEN_V431 FREE_AI_BRAIN4_V430 THREE_AI_STRONG_V430 FREE_AI_BRAIN3_V429 ALL_AI_SAME_RULES_V429 FREE_AI_BRAIN2_V427 FREE_AI_BRAIN_V426 FREE_AI_UPGRADE_V425 CHANNEL_ONE_V424 EKATTOR_REFRESH_V423 ADULT_HUNT_V422 DEAD_AUDIT_ALL_KINDS_V421 SSS_REFRESH_V420 RECHECK_103_V419 DESH_TV_REFRESH_V419 BBC_GEO_ARIRANG_V417 RECHECK_103_V416 PLAYER_ALWAYS_UPDATE_V414 PLAYBACK_NO_SPIN_V413 NBC_REFRESH_V412 BUGFIX_SCAN_V411 OWNER_DELETE_OBVIOUS_V409 DUPLICATE_WARNING_V409 SSS_REFRESH_V408 OWNER_PAGE_LINK_NAME_FIX_V407 SUBTITLE_BELOW_WHITE_V407 OWNER_PAGE_LINK_V406 OWNER_ANY_SITE_LINK_V405 DOWNLOADABLE_ORIGINAL_V404 BUGFIX_SCAN_V403 INSTALL_ABOVE_CLEAN_V396 RESTORE_DUB_COLLECTIONS_V402 REMOVE_CHARGE_SINGULARITY_V401 SMART_CHIPS_REMOVE_V400 TOP_ACTORS_DEDUP_V399 TV_INTERFACE_V398 SEARCH_SUGGEST_V397 DESKTOP_CLEAR_SEARCH_V395 DUB_SEARCH_CHIPS_V394 STICKY_TABS_V393 MASTER_PLAN_STAGE30_V392 MASTER_PLAN_STAGE29_V391 MASTER_PLAN_STAGE28_V390 MASTER_PLAN_STAGE27_V389 MASTER_PLAN_STAGE26_V388 MASTER_PLAN_STAGE25_V387 MASTER_PLAN_STAGE24_V386 MASTER_PLAN_STAGE23_V385 MASTER_PLAN_STAGE22_V384 MASTER_PLAN_STAGE21_V383 MASTER_PLAN_STAGE20_V382 MASTER_PLAN_STAGE19_V381 MASTER_PLAN_STAGE18_V380 MASTER_PLAN_STAGE17_V379 MASTER_PLAN_STAGE16_V378 MASTER_PLAN_STAGE15_V377 MASTER_PLAN_STAGE14_V376 MASTER_PLAN_STAGE13_V375 MASTER_PLAN_STAGE12_V374 MASTER_PLAN_STAGE11_V373 MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -1376,7 +1376,7 @@ function syncSectionVisibility() {
   show('#continueSec', !filtering && S.tab === 'home');
   show('#collectionsSec', !filtering && S.tab === 'home');
   show('#statusStripSec', !filtering && S.tab === 'home');
-  for (const id of ['#recentSec', '#downloadSec', '#topRatedSec', '#popularSec', '#aRatedSec', '#docuSec', '#horrorSec', '#comedySec' /* MASTER_PLAN_STAGE30_V392 */, '#animationSec', '#telefilmSec' /* MASTER_PLAN_STAGE29_V391 */, '#gemsSec', '#forYouSec', '#viewedSec']) /* MASTER_PLAN_STAGE28_V390 */ /* MASTER_PLAN_STAGE25_V387 */ show(id, !filtering && S.tab === 'home'); /* MASTER_PLAN_STAGE3_V365 */
+  for (const id of ['#recentSec', '#latestSeriesSec', '#latestNatokSec', '#downloadSec', '#topRatedSec', '#popularSec', '#aRatedSec', '#docuSec', '#horrorSec', '#comedySec' /* MASTER_PLAN_STAGE30_V392 */, '#animationSec', '#telefilmSec' /* MASTER_PLAN_STAGE29_V391 */, '#gemsSec', '#forYouSec', '#viewedSec']) /* MASTER_PLAN_STAGE28_V390 */ /* MASTER_PLAN_STAGE25_V387 */ show(id, !filtering && S.tab === 'home'); /* MASTER_PLAN_STAGE3_V365 */
   show('#genreChipsSec', !filtering && S.tab === 'home'); /* MASTER_PLAN_STAGE14_V376 */
   show('#industryChipsSec', !filtering && S.tab === 'home'); /* MASTER_PLAN_STAGE15_V377 */
   show('#languageChipsSec', !filtering && S.tab === 'home'); /* MASTER_PLAN_STAGE16_V378 */
@@ -1417,7 +1417,7 @@ function mgPersonCounts(libAll,field){
   const liveOnly = (S.tab === 'livetv' || S.tab === 'adult');
   show('#providersSec', !liveOnly);
   show('#filters', !liveOnly);
-  if (liveOnly) { for (const id of ['#hero','#trendingSec','#continueSec','#collectionsSec','#statusStripSec','#recentSec','#downloadSec','#topRatedSec','#popularSec','#aRatedSec','#telefilmSec','#docuSec','#horrorSec','#comedySec','#animationSec' /* MASTER_PLAN_STAGE30_V392 */,'#gemsSec' /* MASTER_PLAN_STAGE29_V391 */ /* MASTER_PLAN_STAGE28_V390 */ /* MASTER_PLAN_STAGE26_V388 */,'#forYouSec','#viewedSec','#genreChipsSec' /* MASTER_PLAN_STAGE25_V387 */,'#industryChipsSec','#languageChipsSec','#countryChipsSec','#yearChipsSec','#ratingChipsSec','#kindChipsSec','#studioChipsSec','#actorChipsSec','#directorChipsSec','#writerChipsSec']) /* MASTER_PLAN_STAGE24_V386 */ show(id, false); clearInterval(S.heroTimer); return; }
+  if (liveOnly) { for (const id of ['#hero','#trendingSec','#continueSec','#collectionsSec','#statusStripSec','#recentSec','#latestSeriesSec','#latestNatokSec','#downloadSec','#topRatedSec','#popularSec','#aRatedSec','#telefilmSec','#docuSec','#horrorSec','#comedySec','#animationSec' /* MASTER_PLAN_STAGE30_V392 */,'#gemsSec' /* MASTER_PLAN_STAGE29_V391 */ /* MASTER_PLAN_STAGE28_V390 */ /* MASTER_PLAN_STAGE26_V388 */,'#forYouSec','#viewedSec','#genreChipsSec' /* MASTER_PLAN_STAGE25_V387 */,'#industryChipsSec','#languageChipsSec','#countryChipsSec','#yearChipsSec','#ratingChipsSec','#kindChipsSec','#studioChipsSec','#actorChipsSec','#directorChipsSec','#writerChipsSec']) /* MASTER_PLAN_STAGE24_V386 */ show(id, false); clearInterval(S.heroTimer); return; }
   if (filtering) { const hero = $('#hero'); if (hero) hero.style.display = 'none'; clearInterval(S.heroTimer); }
   else renderHero();
 }
@@ -3984,6 +3984,9 @@ function renderDiscovery(){
     const _seen=new Set(); const _fresh=arr=>{const out=[];for(const it of arr){if(_seen.has(it.id))continue;_seen.add(it.id);out.push(it);if(out.length>=24)break;}return out;};
     const byDate=libAll.map((it,i)=>({it,i,d:it.addedDate||(it.addedAt?new Date(it.addedAt).toISOString().slice(0,10):'')})).filter(x=>x.d||x.it.ownerAdded).sort((a,b)=>String(b.d).localeCompare(String(a.d))||((b.it.addedAt||0)-(a.it.addedAt||0))||(b.i-a.i)).map(x=>x.it); /* OWNER_ANY_SITE_LINK_V405: owner add shows in Recently Added immediately */
     const _recent=_fresh(byDate); mgRow('recentSec','recentRow',_recent,24);
+    /* ROADMAP_PHASE56_V437 Phase5 discovery: Latest Series + Latest Bangla Natok rows, newest first, no repeats, 18+ out via visibleLibrary. */
+    mgRow('latestSeriesSec','latestSeriesRow',_fresh(byDate.filter(it=>it.kind==='series')),24);
+    mgRow('latestNatokSec','latestNatokRow',_fresh(byDate.filter(it=>it.kind==='natok'&&it.genre!=='Telefilm')),24);
     mgRow('downloadSec','downloadRow',_fresh(lib.filter(isDownloadableItem).sort((a,b)=>String(b.addedDate||'').localeCompare(String(a.addedDate||''))||(b.year||0)-(a.year||0)))); /* DOWNLOAD_QUALITY_V321 */
     /* MASTER_PLAN_STAGE3_V365 (master plan §2 Top Rated): real verified
        ratings only (rating field, never guessed), 7.5+, best first;
@@ -4032,10 +4035,13 @@ function renderDiscovery(){
     const hist=LS.get('history',[]);const byId=new Map(lib.map(x=>[x.id,x]));const byKey=new Map(lib.map(x=>[stableKey(x),x]));
     const viewed=hist.map(id=>byId.get(id)||byKey.get(id)).filter(Boolean);
     mgRow('viewedSec','viewedRow',viewed.slice(0,24));
-    if(viewed.length){
-      const genres=new Set(viewed.map(x=>x.genre).filter(Boolean));
-      const seen=new Set(viewed.map(x=>x.id));
-      mgRow('forYouSec','forYouRow',_fresh(lib.filter(x=>genres.has(x.genre)&&!seen.has(x.id)))); /* PROBLEM_FIX_V325 */
+    /* ROADMAP_PHASE56_V437 Phase6 local personalization (no account/login wall): For You learns genre+language from this device's history, watchlist and favorites only. */
+    const _mine=[...viewed,...(LS.get('watchlist',[])||[]).map(id=>byId.get(id)||byKey.get(id)),...(LS.get('favorites',[])||[]).map(id=>byId.get(id)||byKey.get(id))].filter(Boolean);
+    if(_mine.length){
+      const genres=new Set(_mine.map(x=>x.genre).filter(Boolean));
+      const langs=new Set(_mine.map(x=>x.language).filter(Boolean));
+      const seen=new Set(_mine.map(x=>x.id));
+      mgRow('forYouSec','forYouRow',_fresh(lib.filter(x=>!seen.has(x.id)&&(genres.has(x.genre)||langs.has(x.language)))));
     }
     mgRenderPopular(libAll,_seen); /* MASTER_PLAN_STAGE13_V375 */
     mgRenderGenreChips(libAll); /* MASTER_PLAN_STAGE14_V376 */
@@ -8772,6 +8778,8 @@ function bindEvents() {
      sort, Hidden Gems = year sort. No fake lists. */
   const mgSeeAll=(sort,dl,ar)=>{S.filters.downloadable=!!dl;S.filters.aRated=!!ar;const fa=$('#filterARated');if(fa)fa.value=ar?'1':'';if(sort){S.filters.sort=sort;const fs=$('#filterSort');if(fs)fs.value=sort;}S.gridShown=48;renderAll();const g=$('#gridSec')||$('#grid');if(g)g.scrollIntoView({behavior:'smooth',block:'start'});}; /* MASTER_PLAN_STAGE25_V387 */
   showAll('#recentShowAll', () => mgSeeAll('newest',false));
+  showAll('#latestSeriesShowAll', () => setTab('series')); /* ROADMAP_PHASE56_V437 */
+  showAll('#latestNatokShowAll', () => setTab('natok')); /* ROADMAP_PHASE56_V437 */
   showAll('#downloadShowAll', () => mgSeeAll('newest',true));
   showAll('#topRatedShowAll', () => mgSeeAll('rating',false));
   showAll('#gemsShowAll', () => mgSeeAll('year',false));
