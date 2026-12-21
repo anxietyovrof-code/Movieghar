@@ -1,25 +1,25 @@
 {
  "addedLast7Days": {
-  "movie": 904,
-  "natok": 473,
+  "movie": 902,
+  "natok": 489,
   "series": 137
  },
- "addedLast7DaysTotal": 1514,
+ "addedLast7DaysTotal": 1528,
  "bugScan": {
-  "checkedAt": "2026-12-21T03:30:11.107099+00:00",
-  "entries": 5722,
+  "checkedAt": "2026-12-21T04:28:25.189243+00:00",
+  "entries": 5725,
   "counts": {
-   "missing poster": 5533,
+   "missing poster": 5535,
    "missing year": 77,
    "missing genre": 104,
-   "missing cast": 657,
+   "missing cast": 651,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
    "series no episodes": 2,
    "statusAgeHours": 0.0,
    "swPrefix": "movieghar",
-   "swVersion": "v426",
+   "swVersion": "v428",
    "brandMovieghar": 30,
    "brandLegacy": 0,
    "singleEpisodeSeries": 39,
@@ -38,7 +38,7 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 559,
-    "episodes": 27171,
+    "episodes": 27170,
     "singleEpisodeSeries": 32,
     "gappedSeries": 78,
     "reminderQueue": [
@@ -455,7 +455,7 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 27171,
+   "totalEpisodes": 27170,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -470,13 +470,13 @@
     "proposals": [],
     "autoFixable": [],
     "swPrefix": "movieghar",
-    "swVersion": "v426",
+    "swVersion": "v428",
     "statusAgeHours": 0.0,
-    "statusTitles": 5722,
-    "appVersion": "v426",
-    "manifestVersion": "v426",
+    "statusTitles": 5725,
+    "appVersion": "v428",
+    "manifestVersion": "v428",
     "sitemapLastmod": "2026-12-21",
-    "backupAgeHours": 0.0,
+    "backupAgeHours": 1.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-21",
     "daysSinceNewest": 0,
@@ -509,15 +509,28 @@
     "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club"
    ],
    "converged": false
-  }
+  },
+  "aiMetrics": {
+   "judgeCalls": 0,
+   "judgeCacheHits": 0,
+   "judgeByProvider": {},
+   "strongUsed": 0,
+   "fallbackUsed": 0
+  },
+  "aiProvidersWired": [
+   "groq",
+   "cerebras",
+   "mistral",
+   "openrouter"
+  ]
  },
  "byKind": {
-  "movie": 2755,
-  "natok": 2408,
+  "movie": 2742,
+  "natok": 2424,
   "series": 559
  },
  "complaints": {
-  "checkedAt": "2026-12-21T03:29:58.828669+00:00",
+  "checkedAt": "2026-12-21T04:28:13.720296+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -587,7 +600,7 @@
   ]
  },
  "deadLinks": {
-  "count": 78,
+  "count": 79,
   "entries": [
    {
     "deadSince": "2026-12-17T18:19:33+06:00",
@@ -601,7 +614,7 @@
      "ytdlp": "ERROR: [youtube] 6Dj8TM1mYDA: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:00+06:00",
+    "lastChecked": "2026-12-21T10:18:26+06:00",
     "name": "Episode 4",
     "ownerAdded": false,
     "parentKind": "series",
@@ -640,7 +653,7 @@
      "ytdlp": "ERROR: [youtube] mP4SZdzex3E: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "movie",
-    "lastChecked": "2026-12-20T23:17:01+06:00",
+    "lastChecked": "2026-12-21T10:18:26+06:00",
     "name": "Jaanu",
     "ownerAdded": false,
     "source": "feed",
@@ -680,7 +693,7 @@
      "ytdlp": "ERROR: [youtube] B3IFiCHEsdI: Video unavailable. This video has been removed by the uploader\n"
     },
     "kind": "movie",
-    "lastChecked": "2026-12-20T23:17:02+06:00",
+    "lastChecked": "2026-12-21T10:18:27+06:00",
     "name": "Biriyani",
     "ownerAdded": false,
     "source": "feed",
@@ -700,7 +713,7 @@
      "ytdlp": "ERROR: [youtube] sZN5J633c5M: Video unavailable. This video has been removed by the uploader\n"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:03+06:00",
+    "lastChecked": "2026-12-21T10:18:28+06:00",
     "name": "Episode 14",
     "ownerAdded": false,
     "parentKind": "series",
@@ -722,7 +735,7 @@
      "ytdlp": "ERROR: [youtube] UFGwY9o1dm8: Video unavailable. This video has been removed by the uploader\n"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:04+06:00",
+    "lastChecked": "2026-12-21T10:18:29+06:00",
     "name": "Episode 13",
     "ownerAdded": false,
     "parentKind": "series",
@@ -744,7 +757,7 @@
      "ytdlp": "ERROR: [youtube] Ps52zFpm3t8: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:05+06:00",
+    "lastChecked": "2026-12-21T10:18:30+06:00",
     "name": "Episode 16",
     "ownerAdded": false,
     "parentKind": "series",
@@ -766,7 +779,7 @@
      "ytdlp": "ERROR: [youtube] kaD9sRItEjs: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:06+06:00",
+    "lastChecked": "2026-12-21T10:18:31+06:00",
     "name": "Episode 25",
     "ownerAdded": false,
     "parentKind": "series",
@@ -788,7 +801,7 @@
      "ytdlp": "ERROR: [youtube] 6mfxAiRs1oE: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:07+06:00",
+    "lastChecked": "2026-12-21T10:18:32+06:00",
     "name": "Episode 60",
     "ownerAdded": false,
     "parentKind": "series",
@@ -810,7 +823,7 @@
      "ytdlp": "ERROR: [youtube] 2-v5VD-dwds: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:08+06:00",
+    "lastChecked": "2026-12-21T10:18:33+06:00",
     "name": "Episode 69",
     "ownerAdded": false,
     "parentKind": "series",
@@ -832,7 +845,7 @@
      "ytdlp": "ERROR: [youtube] zfU3UsHEtKk: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:08+06:00",
+    "lastChecked": "2026-12-21T10:18:34+06:00",
     "name": "Episode 3",
     "ownerAdded": false,
     "parentKind": "series",
@@ -854,7 +867,7 @@
      "ytdlp": "ERROR: [youtube] ckKR6otvmhI: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:09+06:00",
+    "lastChecked": "2026-12-21T10:18:35+06:00",
     "name": "Episode 18",
     "ownerAdded": false,
     "parentKind": "series",
@@ -876,7 +889,7 @@
      "ytdlp": "ERROR: [youtube] T9pwwc8dhFw: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:10+06:00",
+    "lastChecked": "2026-12-21T10:18:35+06:00",
     "name": "Episode 37",
     "ownerAdded": false,
     "parentKind": "series",
@@ -898,7 +911,7 @@
      "ytdlp": "ERROR: [youtube] YKh5fMbmCAc: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:11+06:00",
+    "lastChecked": "2026-12-21T10:18:36+06:00",
     "name": "Episode 90",
     "ownerAdded": false,
     "parentKind": "series",
@@ -920,7 +933,7 @@
      "ytdlp": "ERROR: [youtube] -mji1Jl-Tu0: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:12+06:00",
+    "lastChecked": "2026-12-21T10:18:37+06:00",
     "name": "Episode 1",
     "ownerAdded": false,
     "parentKind": "series",
@@ -942,7 +955,7 @@
      "ytdlp": "ERROR: [youtube] ajQ7XKEA6Ek: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:13+06:00",
+    "lastChecked": "2026-12-21T10:18:38+06:00",
     "name": "Episode 14",
     "ownerAdded": false,
     "parentKind": "series",
@@ -964,7 +977,7 @@
      "ytdlp": "ERROR: [youtube] --vrSanZ10k: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:14+06:00",
+    "lastChecked": "2026-12-21T10:18:39+06:00",
     "name": "Episode 25",
     "ownerAdded": false,
     "parentKind": "series",
@@ -986,7 +999,7 @@
      "ytdlp": "ERROR: [youtube] 7HqInUj83Oo: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:15+06:00",
+    "lastChecked": "2026-12-21T10:18:40+06:00",
     "name": "Episode 33",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1008,7 +1021,7 @@
      "ytdlp": "ERROR: [youtube] xOghSVhY6GU: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:16+06:00",
+    "lastChecked": "2026-12-21T10:18:41+06:00",
     "name": "Episode 55",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1030,7 +1043,7 @@
      "ytdlp": "ERROR: [youtube] 8WUSYVjWYUM: Video unavailable. This video has been removed by the uploader\n"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:17+06:00",
+    "lastChecked": "2026-12-21T10:18:42+06:00",
     "name": "Episode 20",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1052,7 +1065,7 @@
      "ytdlp": "ERROR: [youtube] hIxoxwFztIU: Video unavailable. This video has been removed by the uploader\n"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:18+06:00",
+    "lastChecked": "2026-12-21T10:18:42+06:00",
     "name": "Episode 1",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1074,7 +1087,7 @@
      "ytdlp": "ERROR: [youtube] 62HWgyEcUD4: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:18+06:00",
+    "lastChecked": "2026-12-21T10:18:43+06:00",
     "name": "Episode 2",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1096,7 +1109,7 @@
      "ytdlp": "ERROR: [youtube] B4VuObVCem8: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:19+06:00",
+    "lastChecked": "2026-12-21T10:18:44+06:00",
     "name": "Episode 6",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1118,7 +1131,7 @@
      "ytdlp": "ERROR: [youtube] pg4hFAtTsvY: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:20+06:00",
+    "lastChecked": "2026-12-21T10:18:45+06:00",
     "name": "Episode 45",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1140,7 +1153,7 @@
      "ytdlp": "ERROR: [youtube] -eM0eWvKFpk: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:22+06:00",
+    "lastChecked": "2026-12-21T10:18:46+06:00",
     "name": "Episode 48",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1162,7 +1175,7 @@
      "ytdlp": "ERROR: [youtube] guBvpPW52Ks: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:22+06:00",
+    "lastChecked": "2026-12-21T10:18:47+06:00",
     "name": "Episode 81",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1184,7 +1197,7 @@
      "ytdlp": "ERROR: [youtube] FIjNNivD1l4: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:23+06:00",
+    "lastChecked": "2026-12-21T10:18:48+06:00",
     "name": "Episode 8",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1206,7 +1219,7 @@
      "ytdlp": "ERROR: [youtube] l2FabhmT_5Y: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:24+06:00",
+    "lastChecked": "2026-12-21T10:18:48+06:00",
     "name": "Episode 49",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1228,7 +1241,7 @@
      "ytdlp": "ERROR: [youtube] A3LjSCworSg: Video unavailable. This video has been removed by the uploader\n"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:25+06:00",
+    "lastChecked": "2026-12-21T10:18:49+06:00",
     "name": "Episode 15",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1250,7 +1263,7 @@
      "ytdlp": "ERROR: [youtube] aG3kO7zDPDg: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:26+06:00",
+    "lastChecked": "2026-12-21T10:18:50+06:00",
     "name": "Episode 14",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1272,7 +1285,7 @@
      "ytdlp": "ERROR: [youtube] zeeyf5toMYw: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:27+06:00",
+    "lastChecked": "2026-12-21T10:18:51+06:00",
     "name": "Episode 27",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1294,7 +1307,7 @@
      "ytdlp": "ERROR: [youtube] TM1jf0tCCOI: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:28+06:00",
+    "lastChecked": "2026-12-21T10:18:52+06:00",
     "name": "Episode 89",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1316,7 +1329,7 @@
      "ytdlp": "ERROR: [youtube] RpUOKrlaM6U: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:29+06:00",
+    "lastChecked": "2026-12-21T10:18:53+06:00",
     "name": "Episode 4",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1338,7 +1351,7 @@
      "ytdlp": "ERROR: [youtube] kJStBWnpFwo: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:30+06:00",
+    "lastChecked": "2026-12-21T10:18:54+06:00",
     "name": "Episode 56",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1360,7 +1373,7 @@
      "ytdlp": "ERROR: [youtube] RbIzLXj8jX0: Video unavailable. This video has been removed by the uploader\n"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:31+06:00",
+    "lastChecked": "2026-12-21T10:18:55+06:00",
     "name": "Episode 7",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1382,7 +1395,7 @@
      "ytdlp": "ERROR: [youtube] nIpsJ6Po_gs: Video unavailable. This video has been removed by the uploader\n"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:32+06:00",
+    "lastChecked": "2026-12-21T10:18:56+06:00",
     "name": "Episode 18",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1404,7 +1417,7 @@
      "ytdlp": "ERROR: [youtube] 1mlQDKGNKSk: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:33+06:00",
+    "lastChecked": "2026-12-21T10:18:57+06:00",
     "name": "Episode 12",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1426,7 +1439,7 @@
      "ytdlp": "ERROR: [youtube] 9LGYOvepYWg: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:34+06:00",
+    "lastChecked": "2026-12-21T10:18:57+06:00",
     "name": "Episode 66",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1448,7 +1461,7 @@
      "ytdlp": "ERROR: [youtube] fky9CflebmE: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:35+06:00",
+    "lastChecked": "2026-12-21T10:18:58+06:00",
     "name": "Episode 79",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1470,7 +1483,7 @@
      "ytdlp": "ERROR: [youtube] -yf4SlEmpk4: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:35+06:00",
+    "lastChecked": "2026-12-21T10:18:59+06:00",
     "name": "Episode 85",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1492,7 +1505,7 @@
      "ytdlp": "ERROR: [youtube] yeEmlnGqLk8: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:36+06:00",
+    "lastChecked": "2026-12-21T10:19:00+06:00",
     "name": "Episode 24",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1514,7 +1527,7 @@
      "ytdlp": "ERROR: [youtube] dNUV_ZX-vjs: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:37+06:00",
+    "lastChecked": "2026-12-21T10:19:01+06:00",
     "name": "Episode 51",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1536,7 +1549,7 @@
      "ytdlp": "ERROR: [youtube] 9RL1EOYe0XQ: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:38+06:00",
+    "lastChecked": "2026-12-21T10:19:02+06:00",
     "name": "Episode 52",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1558,7 +1571,7 @@
      "ytdlp": "ERROR: [youtube] 6kITzssrw-g: Video unavailable. This video has been removed by the uploader\n"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:39+06:00",
+    "lastChecked": "2026-12-21T10:19:03+06:00",
     "name": "Episode 4",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1580,7 +1593,7 @@
      "ytdlp": "ERROR: [youtube] -kB2fiiVslc: Video unavailable. This video has been removed by the uploader\n"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:40+06:00",
+    "lastChecked": "2026-12-21T10:19:04+06:00",
     "name": "Episode 5",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1602,7 +1615,7 @@
      "ytdlp": "ERROR: [youtube] ZZXlcWxVg1U: Video unavailable. This video has been removed by the uploader\n"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:41+06:00",
+    "lastChecked": "2026-12-21T10:19:05+06:00",
     "name": "Episode 22",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1624,7 +1637,7 @@
      "ytdlp": "ERROR: [youtube] gy1sXVevYxs: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:42+06:00",
+    "lastChecked": "2026-12-21T10:19:05+06:00",
     "name": "Episode 3",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1646,7 +1659,7 @@
      "ytdlp": "ERROR: [youtube] q17sO-Iy4DQ: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:43+06:00",
+    "lastChecked": "2026-12-21T10:19:06+06:00",
     "name": "Episode 64",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1668,7 +1681,7 @@
      "ytdlp": "ERROR: [youtube] _O_4OxByacs: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:44+06:00",
+    "lastChecked": "2026-12-21T10:19:07+06:00",
     "name": "Episode 68",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1690,7 +1703,7 @@
      "ytdlp": "ERROR: [youtube] vE7aQ8EKSjU: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:45+06:00",
+    "lastChecked": "2026-12-21T10:19:08+06:00",
     "name": "Episode 70",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1712,7 +1725,7 @@
      "ytdlp": "ERROR: [youtube] 6Z3u2g_9xSg: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:46+06:00",
+    "lastChecked": "2026-12-21T10:19:09+06:00",
     "name": "Episode 11",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1734,7 +1747,7 @@
      "ytdlp": "ERROR: [youtube] oMW913o0eOw: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:46+06:00",
+    "lastChecked": "2026-12-21T10:19:10+06:00",
     "name": "Episode 19",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1756,7 +1769,7 @@
      "ytdlp": "ERROR: [youtube] lYljGgE8Fng: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:47+06:00",
+    "lastChecked": "2026-12-21T10:19:11+06:00",
     "name": "Episode 31",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1778,7 +1791,7 @@
      "ytdlp": "ERROR: [youtube] goP4CYw9KYE: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:48+06:00",
+    "lastChecked": "2026-12-21T10:19:11+06:00",
     "name": "Episode 64",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1800,7 +1813,7 @@
      "ytdlp": "ERROR: [youtube] aW8j09SyRVk: Video unavailable. This video has been removed by the uploader\n"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:49+06:00",
+    "lastChecked": "2026-12-21T10:19:12+06:00",
     "name": "Episode 16",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1822,7 +1835,7 @@
      "ytdlp": "ERROR: [youtube] 68r4DeoXRVU: Video unavailable. This video has been removed by the uploader\n"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:50+06:00",
+    "lastChecked": "2026-12-21T10:19:13+06:00",
     "name": "Episode 54",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1844,7 +1857,7 @@
      "ytdlp": "ERROR: [youtube] Sz88EbymfOk: Video unavailable. This video has been removed by the uploader\n"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:51+06:00",
+    "lastChecked": "2026-12-21T10:19:14+06:00",
     "name": "Episode 1",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1866,7 +1879,7 @@
      "ytdlp": "ERROR: [youtube] ffkbdkR-K2U: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:51+06:00",
+    "lastChecked": "2026-12-21T10:19:14+06:00",
     "name": "Episode 17",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1888,7 +1901,7 @@
      "ytdlp": "ERROR: [youtube] N4KIN62wB1Y: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:52+06:00",
+    "lastChecked": "2026-12-21T10:19:15+06:00",
     "name": "Episode 23",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1910,7 +1923,7 @@
      "ytdlp": "ERROR: [youtube] Gn-C06Z1w5Y: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:53+06:00",
+    "lastChecked": "2026-12-21T10:19:16+06:00",
     "name": "Episode 33",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1932,7 +1945,7 @@
      "ytdlp": "ERROR: [youtube] -3A1euVhlas: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:54+06:00",
+    "lastChecked": "2026-12-21T10:19:17+06:00",
     "name": "Episode 41",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1954,7 +1967,7 @@
      "ytdlp": "ERROR: [youtube] ly-SZTqMqew: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:55+06:00",
+    "lastChecked": "2026-12-21T10:19:18+06:00",
     "name": "Episode 80",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1976,7 +1989,7 @@
      "ytdlp": "ERROR: [youtube] ubGHr_K4GAE: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:56+06:00",
+    "lastChecked": "2026-12-21T10:19:19+06:00",
     "name": "Episode 2",
     "ownerAdded": false,
     "parentKind": "series",
@@ -1998,7 +2011,7 @@
      "ytdlp": "ERROR: [youtube] wPDur7VTw9o: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:57+06:00",
+    "lastChecked": "2026-12-21T10:19:20+06:00",
     "name": "Episode 18",
     "ownerAdded": false,
     "parentKind": "series",
@@ -2020,7 +2033,7 @@
      "ytdlp": "ERROR: [youtube] Ik-VtYTAaK4: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:58+06:00",
+    "lastChecked": "2026-12-21T10:19:20+06:00",
     "name": "Episode 38",
     "ownerAdded": false,
     "parentKind": "series",
@@ -2042,7 +2055,7 @@
      "ytdlp": "ERROR: [youtube] sEms255DVP8: This video has been removed by the uploader\n"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:58+06:00",
+    "lastChecked": "2026-12-21T10:19:21+06:00",
     "name": "Episode 2",
     "ownerAdded": false,
     "parentKind": "series",
@@ -2064,7 +2077,7 @@
      "ytdlp": "ERROR: [youtube] GS_W9boJEj0: This video has been removed by the uploader\n"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:59+06:00",
+    "lastChecked": "2026-12-21T10:19:22+06:00",
     "name": "Episode 1",
     "ownerAdded": false,
     "parentKind": "series",
@@ -2086,7 +2099,7 @@
      "ytdlp": "ERROR: [youtube] 5NiFkMmL1wc: Video unavailable. This video has been removed by the uploader\n"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:59+06:00",
+    "lastChecked": "2026-12-21T10:19:22+06:00",
     "name": "Episode 23",
     "ownerAdded": false,
     "parentKind": "series",
@@ -2108,7 +2121,7 @@
      "ytdlp": "ERROR: [youtube] 3u-MfLAu1bk: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:59+06:00",
+    "lastChecked": "2026-12-21T10:19:22+06:00",
     "name": "Episode 57",
     "ownerAdded": false,
     "parentKind": "series",
@@ -2130,7 +2143,7 @@
      "ytdlp": "ERROR: [youtube] NhrnsPovY0Y: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:59+06:00",
+    "lastChecked": "2026-12-21T10:19:22+06:00",
     "name": "Episode 72",
     "ownerAdded": false,
     "parentKind": "series",
@@ -2152,7 +2165,7 @@
      "ytdlp": "ERROR: [youtube] eT51kWl7Y4U: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:59+06:00",
+    "lastChecked": "2026-12-21T10:19:22+06:00",
     "name": "Episode 20",
     "ownerAdded": false,
     "parentKind": "series",
@@ -2174,7 +2187,7 @@
      "ytdlp": "ERROR: [youtube] rwYhOzUKRKc: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:59+06:00",
+    "lastChecked": "2026-12-21T10:19:22+06:00",
     "name": "Episode 36",
     "ownerAdded": false,
     "parentKind": "series",
@@ -2196,7 +2209,7 @@
      "ytdlp": "ERROR: [youtube] X_pQL6wtoy0: This video has been removed by the uploader\n"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:17:59+06:00",
+    "lastChecked": "2026-12-21T10:19:22+06:00",
     "name": "Episode 10",
     "ownerAdded": false,
     "parentKind": "series",
@@ -2226,7 +2239,7 @@
      "ytdlp": "ERROR: [youtube] kgYmEi4AJYY: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "natok",
-    "lastChecked": "2026-12-20T23:17:59+06:00",
+    "lastChecked": "2026-12-21T10:19:22+06:00",
     "name": "Network Pacchi Na",
     "ownerAdded": false,
     "source": "feed",
@@ -2254,7 +2267,7 @@
      "ytdlp": "ERROR: [youtube] dcyVB_VwEds: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "natok",
-    "lastChecked": "2026-12-20T23:18:00+06:00",
+    "lastChecked": "2026-12-21T10:19:23+06:00",
     "name": "Mr Engineer and Miss Doctor 2",
     "ownerAdded": false,
     "source": "feed",
@@ -2282,7 +2295,7 @@
      "ytdlp": "ERROR: [youtube] FAZWNWIRbg4: Private video. If the owner of this video has granted you access, please sign in. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/"
     },
     "kind": "natok",
-    "lastChecked": "2026-12-20T23:18:03+06:00",
+    "lastChecked": "2026-12-21T10:19:24+06:00",
     "name": "Gojodontini",
     "ownerAdded": false,
     "source": "feed",
@@ -2302,7 +2315,7 @@
      "ytdlp": "ERROR: [youtube] 9beZzTSme5I: Video unavailable. This video has been removed by the uploader\n"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:18:04+06:00",
+    "lastChecked": "2026-12-21T10:19:25+06:00",
     "name": "Episode 2",
     "ownerAdded": false,
     "parentKind": "series",
@@ -2324,7 +2337,7 @@
      "ytdlp": "ERROR: [youtube] QGE6qjWO9mg: Video unavailable. This video has been removed by the uploader\n"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:20:05+06:00",
+    "lastChecked": "2026-12-21T10:19:26+06:00",
     "name": "Episode 23",
     "ownerAdded": false,
     "parentKind": "series",
@@ -2346,7 +2359,7 @@
      "ytdlp": "ERROR: [youtube] WN6yI63rnjg: Video unavailable. This video has been removed by the uploader\n"
     },
     "kind": "series",
-    "lastChecked": "2026-12-20T23:20:05+06:00",
+    "lastChecked": "2026-12-21T10:19:27+06:00",
     "name": "Episode 48",
     "ownerAdded": false,
     "parentKind": "series",
@@ -2354,39 +2367,61 @@
     "source": "episode",
     "videoUrl": "",
     "youtubeId": "WN6yI63rnjg"
+   },
+   {
+    "deadSince": "2026-12-21T10:22:14+06:00",
+    "entry": {
+     "addedDate": "2026-12-13",
+     "title": "Episode 2",
+     "youtubeId": "qd0e09OhSdQ"
+    },
+    "episodeIndex": 0,
+    "evidence": {
+     "oembed": 404,
+     "ytdlp": "ERROR: [youtube] qd0e09OhSdQ: Video unavailable. This video has been removed by the uploader\n"
+    },
+    "kind": "series",
+    "lastChecked": "2026-12-21T10:22:14+06:00",
+    "name": "Episode 2",
+    "ownerAdded": false,
+    "parentKind": "series",
+    "parentName": "Raqaas 7 Sep 26",
+    "source": "episode",
+    "videoUrl": "",
+    "youtubeId": "qd0e09OhSdQ"
    }
   ],
   "lastRun": {
-   "archived": 2,
-   "checked": 5734,
+   "archived": 1,
+   "checked": 6351,
    "restored": 0
   },
   "marker": "DEAD_LINK_AUTO_RESTORE_V360",
-  "updatedAt": "2026-12-20T23:20:05+06:00"
+  "updatedAt": "2026-12-21T10:22:14+06:00"
  },
  "duplicateIds": 0,
- "duplicateTitleYearProvider": 5,
+ "duplicateTitleYearProvider": 4,
  "generatedDate": "2026-12-21",
  "health": {
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 0.0,
+   "ageHours": 1.0,
    "entries": 5722,
    "present": true
   },
   "checkedDate": "2026-12-21",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 5722,
+  "feedEntries": 5725,
   "hosts": [
    {
-    "feedEntries": 5708,
+    "feedEntries": 5722,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 5708,
+    "feedEntries": 5722,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -2409,7 +2444,7 @@
   "site": "Movieghar",
   "status": "ok",
   "swPrefix": "movieghar",
-  "swVersion": 426,
+  "swVersion": 428,
   "verdict": "ok"
  },
  "lastRestore": {
@@ -2453,17 +2488,6 @@
   },
   {
    "drop": [
-    "Mr Bangladesh"
-   ],
-   "dropYoutubeIds": [
-    "hlZpXl0ICrg"
-   ],
-   "keep": "Mr Bangladesh",
-   "keepYoutubeId": "aPwCtowIS74",
-   "reason": "same title+year+provider mr bangladesh (2018)"
-  },
-  {
-   "drop": [
     "Tikka"
    ],
    "dropYoutubeIds": [
@@ -2475,14 +2499,19 @@
   }
  ],
  "mergeProposalsDate": "2026-12-21",
- "moviesTotal": 2755,
- "moviesWithCast": 2098,
- "moviesWithGenre": 2652,
+ "moviesTotal": 2742,
+ "moviesWithCast": 2091,
+ "moviesWithGenre": 2639,
  "newestTitles": [
   {
    "addedDate": "2026-12-21",
    "kind": "natok",
    "name": "হৃদয়হীনা"
+  },
+  {
+   "addedDate": "2026-12-21",
+   "kind": "natok",
+   "name": "বদসুরত ৪৩"
   },
   {
    "addedDate": "2026-12-21",
@@ -2496,6 +2525,11 @@
   },
   {
    "addedDate": "2026-12-21",
+   "kind": "natok",
+   "name": "Thik Bethik"
+  },
+  {
+   "addedDate": "2026-12-21",
    "kind": "series",
    "name": "The Makeover Project"
   },
@@ -2503,6 +2537,16 @@
    "addedDate": "2026-12-21",
    "kind": "movie",
    "name": "Sunderbaner Goppo"
+  },
+  {
+   "addedDate": "2026-12-21",
+   "kind": "natok",
+   "name": "Shot Bou 2"
+  },
+  {
+   "addedDate": "2026-12-21",
+   "kind": "natok",
+   "name": "Shot Bou"
   },
   {
    "addedDate": "2026-12-21",
@@ -2521,6 +2565,11 @@
   },
   {
    "addedDate": "2026-12-21",
+   "kind": "movie",
+   "name": "Pavitra"
+  },
+  {
+   "addedDate": "2026-12-21",
    "kind": "natok",
    "name": "Ovodro Bou"
   },
@@ -2528,6 +2577,11 @@
    "addedDate": "2026-12-21",
    "kind": "natok",
    "name": "Nek Niyoter Borkot"
+  },
+  {
+   "addedDate": "2026-12-21",
+   "kind": "natok",
+   "name": "Namazi Bouer Shikkha"
   },
   {
    "addedDate": "2026-12-21",
@@ -2548,36 +2602,6 @@
    "addedDate": "2026-12-21",
    "kind": "series",
    "name": "Mafaad Parast - Eng Sub - Nazish Jahangir Khan - Osama Tahir - 24th November 2025"
-  },
-  {
-   "addedDate": "2026-12-21",
-   "kind": "natok",
-   "name": "Kotipotir Chele 3"
-  },
-  {
-   "addedDate": "2026-12-21",
-   "kind": "natok",
-   "name": "Kotipotir Chele 2"
-  },
-  {
-   "addedDate": "2026-12-21",
-   "kind": "natok",
-   "name": "Kotipotir Chele"
-  },
-  {
-   "addedDate": "2026-12-21",
-   "kind": "natok",
-   "name": "Kotha"
-  },
-  {
-   "addedDate": "2026-12-21",
-   "kind": "movie",
-   "name": "Koharam (Ramleela)"
-  },
-  {
-   "addedDate": "2026-12-21",
-   "kind": "movie",
-   "name": "Kaliveera"
   }
  ],
  "selfDiagnosis": {
@@ -2590,6 +2614,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 5722,
+ "totalTitles": 5725,
  "windowDays": 7
 }
