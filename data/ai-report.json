@@ -1,25 +1,25 @@
 {
  "addedLast7Days": {
-  "movie": 760,
-  "natok": 276,
-  "series": 94
+  "movie": 904,
+  "natok": 473,
+  "series": 137
  },
- "addedLast7DaysTotal": 1130,
+ "addedLast7DaysTotal": 1514,
  "bugScan": {
-  "checkedAt": "2026-12-21T03:00:10.132566+00:00",
-  "entries": 5337,
+  "checkedAt": "2026-12-21T03:30:11.107099+00:00",
+  "entries": 5722,
   "counts": {
-   "missing poster": 2,
+   "missing poster": 5533,
    "missing year": 77,
    "missing genre": 104,
-   "missing cast": 639,
+   "missing cast": 657,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
    "series no episodes": 2,
    "statusAgeHours": 0.0,
    "swPrefix": "movieghar",
-   "swVersion": "v423",
+   "swVersion": "v426",
    "brandMovieghar": 30,
    "brandLegacy": 0,
    "singleEpisodeSeries": 39,
@@ -37,8 +37,8 @@
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 516,
-    "episodes": 25385,
+    "series": 559,
+    "episodes": 27171,
     "singleEpisodeSeries": 32,
     "gappedSeries": 78,
     "reminderQueue": [
@@ -455,7 +455,7 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 25385,
+   "totalEpisodes": 27171,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -466,40 +466,34 @@
    ],
    "freshness": {
     "rule": "কোড/ডেটা পুরনো হলেই দ্রুত আপডেট; সবকিছু সবসময় নতুন রাখতে হবে (guide rules 11-13)",
-    "bugs": [
-     "stale: manifest version v421 != sw v423"
-    ],
+    "bugs": [],
     "proposals": [],
-    "autoFixable": [
-     "manifest.webmanifest version"
-    ],
+    "autoFixable": [],
     "swPrefix": "movieghar",
-    "swVersion": "v423",
+    "swVersion": "v426",
     "statusAgeHours": 0.0,
-    "statusTitles": 5337,
-    "appVersion": "v423",
-    "manifestVersion": "v421",
+    "statusTitles": 5722,
+    "appVersion": "v426",
+    "manifestVersion": "v426",
     "sitemapLastmod": "2026-12-21",
-    "backupAgeHours": 8.6,
+    "backupAgeHours": 0.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-21",
     "daysSinceNewest": 0,
-    "fresh": false
+    "fresh": true
    },
    "oembedSampleDead": []
   },
   "bugs": [
    "2 entries: series no episodes",
-   "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
-   "stale: manifest version v421 != sw v423"
+   "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club"
   ],
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "poster-upgrade mode repairs posters hourly",
    "39 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 32 single-episode + 78 gapped series on the hourly watch queue (see counts.episodeWatch)",
-   "az-maintain auto-refreshes stale derived files this run: manifest.webmanifest version"
+   "episode-watch reminder: 32 single-episode + 78 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
@@ -512,19 +506,18 @@
    "fixedCount": 2,
    "remainingBugs": [
     "2 entries: series no episodes",
-    "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
-    "stale: manifest version v421 != sw v423"
+    "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club"
    ],
    "converged": false
   }
  },
  "byKind": {
-  "movie": 2610,
-  "natok": 2211,
-  "series": 516
+  "movie": 2755,
+  "natok": 2408,
+  "series": 559
  },
  "complaints": {
-  "checkedAt": "2026-12-21T02:59:58.234184+00:00",
+  "checkedAt": "2026-12-21T03:29:58.828669+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -2378,13 +2371,13 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 8.6,
-   "entries": 5319,
+   "ageHours": 0.0,
+   "entries": 5722,
    "present": true
   },
   "checkedDate": "2026-12-21",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 5337,
+  "feedEntries": 5722,
   "hosts": [
    {
     "feedEntries": 5708,
@@ -2416,7 +2409,7 @@
   "site": "Movieghar",
   "status": "ok",
   "swPrefix": "movieghar",
-  "swVersion": 423,
+  "swVersion": 426,
   "verdict": "ok"
  },
  "lastRestore": {
@@ -2482,9 +2475,9 @@
   }
  ],
  "mergeProposalsDate": "2026-12-21",
- "moviesTotal": 2610,
- "moviesWithCast": 1971,
- "moviesWithGenre": 2507,
+ "moviesTotal": 2755,
+ "moviesWithCast": 2098,
+ "moviesWithGenre": 2652,
  "newestTitles": [
   {
    "addedDate": "2026-12-21",
@@ -2498,8 +2491,18 @@
   },
   {
    "addedDate": "2026-12-21",
+   "kind": "movie",
+   "name": "Zahreela (Chanakyudu)"
+  },
+  {
+   "addedDate": "2026-12-21",
    "kind": "series",
    "name": "The Makeover Project"
+  },
+  {
+   "addedDate": "2026-12-21",
+   "kind": "movie",
+   "name": "Sunderbaner Goppo"
   },
   {
    "addedDate": "2026-12-21",
@@ -2510,6 +2513,26 @@
    "addedDate": "2026-12-21",
    "kind": "movie",
    "name": "Raatchasi (Madam Geeta Rani)"
+  },
+  {
+   "addedDate": "2026-12-21",
+   "kind": "movie",
+   "name": "Pepper Chicken"
+  },
+  {
+   "addedDate": "2026-12-21",
+   "kind": "natok",
+   "name": "Ovodro Bou"
+  },
+  {
+   "addedDate": "2026-12-21",
+   "kind": "natok",
+   "name": "Nek Niyoter Borkot"
+  },
+  {
+   "addedDate": "2026-12-21",
+   "kind": "movie",
+   "name": "Mon Janena Moner Thikana"
   },
   {
    "addedDate": "2026-12-21",
@@ -2529,62 +2552,32 @@
   {
    "addedDate": "2026-12-21",
    "kind": "natok",
-   "name": "Kotha"
-  },
-  {
-   "addedDate": "2026-12-21",
-   "kind": "series",
-   "name": "Kaala Doriya - - Sana Javed Osman Khalid Butt - HUM TV"
+   "name": "Kotipotir Chele 3"
   },
   {
    "addedDate": "2026-12-21",
    "kind": "natok",
-   "name": "KI MAYAI JORALE- কি মায়ায় জড়ালে"
+   "name": "Kotipotir Chele 2"
   },
   {
    "addedDate": "2026-12-21",
-   "kind": "series",
-   "name": "Jinn Ki Shadi Unki Shadi - CC - 8 September 2025 Wahaj Ali Sehar Khan - HUM TV"
+   "kind": "natok",
+   "name": "Kotipotir Chele"
   },
   {
    "addedDate": "2026-12-21",
-   "kind": "series",
-   "name": "Ishq Hua - Eng Sub - Haroon Kadwani - Komal Meer - Sohail Sameer - 11th August 2024"
-  },
-  {
-   "addedDate": "2026-12-21",
-   "kind": "series",
-   "name": "Horlicks Chhoto Byomkesh 2"
-  },
-  {
-   "addedDate": "2026-12-21",
-   "kind": "series",
-   "name": "Goyenda Bhojohori"
+   "kind": "natok",
+   "name": "Kotha"
   },
   {
    "addedDate": "2026-12-21",
    "kind": "movie",
-   "name": "Dil Toh Baccha Hai Ji"
-  },
-  {
-   "addedDate": "2026-12-21",
-   "kind": "series",
-   "name": "Cancel Me Not"
+   "name": "Koharam (Ramleela)"
   },
   {
    "addedDate": "2026-12-21",
    "kind": "movie",
-   "name": "Bristi Tomake Dilam"
-  },
-  {
-   "addedDate": "2026-12-21",
-   "kind": "series",
-   "name": "Bhalobashar Bari 2"
-  },
-  {
-   "addedDate": "2026-12-21",
-   "kind": "movie",
-   "name": "Ajab Singh Ki Gazab Kahani"
+   "name": "Kaliveera"
   }
  ],
  "selfDiagnosis": {
@@ -2597,6 +2590,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 5337,
+ "totalTitles": 5722,
  "windowDays": 7
 }
