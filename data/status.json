@@ -1,16 +1,16 @@
 {
- "checkedAt": "2026-12-21T09:47:00.986798+06:00",
+ "checkedAt": "2026-12-21T10:42:11.897173+06:00",
  "liveChannels": 102,
  "recentFixes": [
-  "ফ্রি AI তৃতীয় আপগ্রেড v429: সব AI-তে একই রুলস, search-yield learning, শক্ত dedupe",
   "রিচেক v428: একই ভাষার ডুপ্লিকেট সিনেমার কপি ফ্রি AI নিজে সরাবে (পরের hourly রানে লাইভ)",
-  "ফ্রি AI দ্বিতীয় আপগ্রেড v427: Cerebras/Mistral ব্যাকআপ, judge cache, কোটা বাজেট, self-eval metrics"
+  "ফ্রি AI দ্বিতীয় আপগ্রেড v427: Cerebras/Mistral ব্যাকআপ, judge cache, কোটা বাজেট, self-eval metrics",
+  "ফ্রি AI মস্তিষ্ক আপগ্রেড v426: শক্তিশালী মডেল সেকেন্ড-অপিনিয়ন + কোটা-সচেতন মডেল ল্যাডার"
  ],
  "titles": {
-  "movies": 2755,
-  "natoks": 2408,
+  "movies": 2742,
+  "natoks": 2424,
   "series": 559,
-  "total": 5722
+  "total": 5725
  },
- "version": "v429"
+ "version": "v428"
 }
