@@ -2352,6 +2352,11 @@ const LIVE_CHANNELS = [
   // allowed, 1080p, same stream unbroken since ~2026-11-24 (22+ days,
   // watched every sweep 2026-12-16) — genuine 24/7.
   { name: 'Star News', nameBn: 'স্টার নিউজ', cat: 'bd', youtubeId: 'TQjW4LXchXc', liveChannel: 'UC2HXZuHFLddZib4gDl1m6cA' },
+  // v424 CHANNEL_ONE_V424: Channel One (BD) added 2026-12-21 03:45 sweep —
+  // official @Channelonenewsbd /live resolves to yBzq5sTR-Rw, is_live true,
+  // oEmbed 200 author "Channel One News", embedding allowed, 1080p,
+  // one unbroken run since 2026-12-17T04:33Z.
+  { name: 'Channel One', nameBn: 'চ্যানেল ওয়ান', cat: 'bd', youtubeId: 'yBzq5sTR-Rw', liveChannel: 'UCrbWzP4kllmFMr_uWphAbXg' },
   // v87: T Sports — added at the user's request ("টি-স্পোর্টস থেকে শুরু
   // করে সব"). Verified 2026-12-06 20:45: oEmbed author "T Sports",
   // isLiveContent:true, live now (ILT20 match sQCHL0FNb68). The match
