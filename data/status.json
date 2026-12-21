@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-21T15:51:48.735810+06:00",
+ "checkedAt": "2026-12-21T16:26:53.400556+06:00",
  "liveChannels": 102,
  "recentFixes": [
   "Roadmap A-to-Z Phase 1-2 v435: stability/security/feed integrity audit, duplicate 0",
@@ -7,10 +7,10 @@
   "সব AI-কে A-to-Z শেখানো v433: গাইড+রুলস সবার system prompt-এ"
  ],
  "titles": {
-  "total": 5802,
+  "total": 5801,
   "movies": 2780,
-  "series": 563,
-  "natoks": 2459
+  "series": 564,
+  "natoks": 2457
  },
  "version": "v438"
 }
