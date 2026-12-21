@@ -1,13 +1,13 @@
 {
  "addedLast7Days": {
   "movie": 756,
-  "natok": 275,
+  "natok": 276,
   "series": 92
  },
- "addedLast7DaysTotal": 1123,
+ "addedLast7DaysTotal": 1124,
  "bugScan": {
-  "checkedAt": "2026-12-21T00:24:29.845625+00:00",
-  "entries": 5330,
+  "checkedAt": "2026-12-21T01:26:04.994285+00:00",
+  "entries": 5331,
   "counts": {
    "missing poster": 2,
    "missing year": 77,
@@ -22,7 +22,7 @@
    "swVersion": "v423",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 40,
+   "singleEpisodeSeries": 38,
    "singleEpisodeSample": [
     "Nokkhotrer Jalana (নক্ষত্রের জানালা)",
     "Mach Konna",
@@ -38,9 +38,9 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 514,
-    "episodes": 25293,
-    "singleEpisodeSeries": 33,
-    "gappedSeries": 76,
+    "episodes": 25378,
+    "singleEpisodeSeries": 31,
+    "gappedSeries": 78,
     "reminderQueue": [
      {
       "name": "Bazaar",
@@ -169,20 +169,6 @@
       ]
      },
      {
-      "name": "Kaala Doriya - - Sana Javed Osman Khalid Butt - HUM TV",
-      "providerName": "HUM Comedy (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-21",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
       "name": "Maamla Legal Hai",
       "providerName": "Netflix India (Official)",
       "episodes": 1,
@@ -190,20 +176,6 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-16",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "Mafaad Parast - Eng Sub - Nazish Jahangir Khan - Osama Tahir - 24th November 2025",
-      "providerName": "HAR PAL GEO (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-21",
       "reasons": [
        "single-episode",
        "recently active (running?)",
@@ -452,11 +424,37 @@
        "single-episode",
        "recently active (running?)"
       ]
+     },
+     {
+      "name": "Sampurna",
+      "providerName": "Hoichoi (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-17",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
+     },
+     {
+      "name": "Srikanto",
+      "providerName": "Hoichoi (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-17",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 25293,
+   "totalEpisodes": 25378,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "blankLanguage": 0,
@@ -477,11 +475,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v423",
     "statusAgeHours": 0.0,
-    "statusTitles": 5330,
+    "statusTitles": 5331,
     "appVersion": "v423",
     "manifestVersion": "v421",
     "sitemapLastmod": "2026-12-21",
-    "backupAgeHours": 6.0,
+    "backupAgeHours": 7.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-21",
     "daysSinceNewest": 0,
@@ -498,8 +496,8 @@
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "poster-upgrade mode repairs posters hourly",
-   "40 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 33 single-episode + 76 gapped series on the hourly watch queue (see counts.episodeWatch)",
+   "38 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 31 single-episode + 78 gapped series on the hourly watch queue (see counts.episodeWatch)",
    "az-maintain auto-refreshes stale derived files this run: manifest.webmanifest version"
   ],
   "note": "code/player never auto-edited; proposals need review",
@@ -521,11 +519,11 @@
  },
  "byKind": {
   "movie": 2606,
-  "natok": 2210,
+  "natok": 2211,
   "series": 514
  },
  "complaints": {
-  "checkedAt": "2026-12-21T00:24:20.251018+00:00",
+  "checkedAt": "2026-12-21T01:25:52.316967+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -2379,22 +2377,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 6.0,
+   "ageHours": 7.0,
    "entries": 5319,
    "present": true
   },
   "checkedDate": "2026-12-21",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 5330,
+  "feedEntries": 5331,
   "hosts": [
    {
-    "feedEntries": 5328,
+    "feedEntries": 5330,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 5328,
+    "feedEntries": 5330,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -2534,6 +2532,11 @@
   },
   {
    "addedDate": "2026-12-21",
+   "kind": "natok",
+   "name": "KI MAYAI JORALE- কি মায়ায় জড়ালে"
+  },
+  {
+   "addedDate": "2026-12-21",
    "kind": "series",
    "name": "Jinn Ki Shadi Unki Shadi - CC - 8 September 2025 Wahaj Ali Sehar Khan - HUM TV"
   },
@@ -2581,11 +2584,6 @@
    "addedDate": "2026-12-20",
    "kind": "movie",
    "name": "বিষণ্ণ (Bishwanno)"
-  },
-  {
-   "addedDate": "2026-12-20",
-   "kind": "natok",
-   "name": "ডাবল ফেলুদা - Double Feluda"
   }
  ],
  "selfDiagnosis": {
@@ -2598,6 +2596,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 5330,
+ "totalTitles": 5331,
  "windowDays": 7
 }
