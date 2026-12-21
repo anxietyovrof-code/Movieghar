@@ -2334,7 +2334,7 @@ def _ensemble_second_opinion(prompt, data):
     _AI_METRICS["ensembleUsed"] = _ENSEMBLE_USED[0]
     other, name = _fallback_chat(prompt, _parse_judge_text,
                                  exclude=(src,),
-                                 prefer=("openrouter",))  # AI_DIVISION_V431
+                                 prefer=_role_order("secondOpinion"))  # AI_FAILOVER_V432
     if other is None:
         return data
     agree = (bool(other["full_movie"]) == bool(data["full_movie"])
@@ -2412,7 +2412,7 @@ def _gemini_judge_uncached(api_key, title, channel_label, description):
     # same validation and downstream gates. No backup key = None,
     # exactly as before.
     data, source = _fallback_chat(prompt, _parse_judge_text,
-                                  prefer=("mistral",))  # AI_DIVISION_V431
+                                  prefer=_role_order("judge"))  # AI_FAILOVER_V432
     if data is not None:
         data["_source"] = source
         log(f"  [ai-backup] judge answered by {source}")
@@ -8755,8 +8755,8 @@ FRESH_CODE_MARKERS = {
     "css/app.css": ("LIVE_TV_ONLY_V324", "PERF_DEEP_V323", "PERF_NO_HANG_V322", "DOWNLOAD_QUALITY_V321", "dl-badge", "dl-main", "TRENDING_LAYOUT_V318", "mgTrendCountry", "mgShimmer", "mg-sub-safe", "::cue", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "SUBTITLE_BELOW_WHITE_V407", "--mg-sub-frame-w", "--mg-sub-frame-h", "imdb-rating-badge", "mg-roadmap", "mg-kids", "mg-fav-star", "ROADMAP_MISSING_V313", "mg313-toast", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "oa-preview", "ai-import", "STICKY_TABS_V393", "DUB_SEARCH_CHIPS_V394", "DESKTOP_CLEAR_SEARCH_V395", "INSTALL_ABOVE_CLEAN_V396", ".search-kbd", ".mg-dub-bar", ".site-head{position:sticky"),  # v289
     "player.html": ("og:title", "canonical", "মুভিঘর", "rel=\"icon\"", "icons/icon.svg"),
     "robots.txt": ("Sitemap:",),
-    "docs/FREE_AI_GUIDE.md": ("SITE_STRONG_V431", "BUG_AI_MISTRAL_V431", "AI_DIVISION_V431", "LINK_ALIVE_V431", "FREE_AI_BRAIN4_V430", "THREE_AI_STRONG_V430", "FREE_AI_BRAIN3_V429", "ALL_AI_SAME_RULES_V429", "FREE_AI_BRAIN2_V427", "FREE_AI_BRAIN_V426", "FREE_AI_UPGRADE_V425", "DEAD_AUDIT_ALL_KINDS_V421", "AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "PROBLEM_FIX_V325", "ADULT_LEGAL_SOURCES_V328", "ADULT_NEW_FIRST_V329", "ADULT_PLAY_FIX_V330", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332", "ALL_EPISODES_COMPLETE_V333", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "CHATGPT_ANY_AI_V346", "DEAD_LINK_AUTO_RESTORE_V360", "MASTER_PLAN_STAGE1_V363", "MASTER_PLAN_STAGE2_V364", "MASTER_PLAN_STAGE3_V365", "MASTER_PLAN_STAGE4_V366", "MASTER_PLAN_STAGE5_V367", "MASTER_PLAN_STAGE6_V368", "MASTER_PLAN_STAGE7_V369", "MASTER_PLAN_STAGE8_V370", "MASTER_PLAN_STAGE9_V371", "MASTER_PLAN_STAGE10_V372", "MASTER_PLAN_STAGE11_V373", "MASTER_PLAN_STAGE12_V374", "MASTER_PLAN_STAGE13_V375", "MASTER_PLAN_STAGE14_V376", "MASTER_PLAN_STAGE15_V377", "MASTER_PLAN_STAGE16_V378", "MASTER_PLAN_STAGE17_V379", "MASTER_PLAN_STAGE18_V380", "MASTER_PLAN_STAGE19_V381", "MASTER_PLAN_STAGE20_V382", "MASTER_PLAN_STAGE21_V383", "MASTER_PLAN_STAGE22_V384", "MASTER_PLAN_STAGE23_V385", "MASTER_PLAN_STAGE24_V386", "MASTER_PLAN_STAGE25_V387", "MASTER_PLAN_STAGE26_V388", "MASTER_PLAN_STAGE27_V389", "MASTER_PLAN_STAGE28_V390", "MASTER_PLAN_STAGE29_V391", "MASTER_PLAN_STAGE30_V392", "STICKY_TABS_V393", "DUB_SEARCH_CHIPS_V394", "SUBTITLE_BELOW_WHITE_V407", "OWNER_PAGE_LINK_NAME_FIX_V407", "PLAYER_ALWAYS_UPDATE_V414", "PLAYBACK_NO_SPIN_V413"),
-    "scripts/free_ai_hunt.py": ("SITE_STRONG_V431", "BUG_AI_MISTRAL_V431", "_bug_ai_review", "AI_DIVISION_V431", "AI_ROLES", "LINK_ALIVE_V431", "FREE_AI_BRAIN4_V430", "THREE_AI_STRONG_V430", "_ensemble_second_opinion", "_provider_score", "providerHealth", "FREE_AI_BRAIN3_V429", "ALL_AI_SAME_RULES_V429", "AI_RULES_SYSTEM_PROMPT", "_learned_query_order", "searchLearning", "FREE_AI_BRAIN2_V427", "dedupe_title_key", "_AI_METRICS", "CEREBRAS_API_KEY", "MISTRAL_API_KEY", "FREE_AI_BRAIN_V426", "GEMINI_STRONG_MODELS", "_strong_second_opinion", "errorLearning", "FREE_AI_UPGRADE_V425", "MODE_TIME_BUDGETS", "_maybe_checkpoint", "DEAD_AUDIT_ALL_KINDS_V421", "PLAYER_ALWAYS_UPDATE_V414", "GOOD_MOVIE_MIN_RATING",
+    "docs/FREE_AI_GUIDE.md": ("SITE_STRONG_V431", "BUG_AI_MISTRAL_V431", "AI_DIVISION_V431", "AI_FAILOVER_V432", "LINK_ALIVE_V431", "FREE_AI_BRAIN4_V430", "THREE_AI_STRONG_V430", "FREE_AI_BRAIN3_V429", "ALL_AI_SAME_RULES_V429", "FREE_AI_BRAIN2_V427", "FREE_AI_BRAIN_V426", "FREE_AI_UPGRADE_V425", "DEAD_AUDIT_ALL_KINDS_V421", "AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "PROBLEM_FIX_V325", "ADULT_LEGAL_SOURCES_V328", "ADULT_NEW_FIRST_V329", "ADULT_PLAY_FIX_V330", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332", "ALL_EPISODES_COMPLETE_V333", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "CHATGPT_ANY_AI_V346", "DEAD_LINK_AUTO_RESTORE_V360", "MASTER_PLAN_STAGE1_V363", "MASTER_PLAN_STAGE2_V364", "MASTER_PLAN_STAGE3_V365", "MASTER_PLAN_STAGE4_V366", "MASTER_PLAN_STAGE5_V367", "MASTER_PLAN_STAGE6_V368", "MASTER_PLAN_STAGE7_V369", "MASTER_PLAN_STAGE8_V370", "MASTER_PLAN_STAGE9_V371", "MASTER_PLAN_STAGE10_V372", "MASTER_PLAN_STAGE11_V373", "MASTER_PLAN_STAGE12_V374", "MASTER_PLAN_STAGE13_V375", "MASTER_PLAN_STAGE14_V376", "MASTER_PLAN_STAGE15_V377", "MASTER_PLAN_STAGE16_V378", "MASTER_PLAN_STAGE17_V379", "MASTER_PLAN_STAGE18_V380", "MASTER_PLAN_STAGE19_V381", "MASTER_PLAN_STAGE20_V382", "MASTER_PLAN_STAGE21_V383", "MASTER_PLAN_STAGE22_V384", "MASTER_PLAN_STAGE23_V385", "MASTER_PLAN_STAGE24_V386", "MASTER_PLAN_STAGE25_V387", "MASTER_PLAN_STAGE26_V388", "MASTER_PLAN_STAGE27_V389", "MASTER_PLAN_STAGE28_V390", "MASTER_PLAN_STAGE29_V391", "MASTER_PLAN_STAGE30_V392", "STICKY_TABS_V393", "DUB_SEARCH_CHIPS_V394", "SUBTITLE_BELOW_WHITE_V407", "OWNER_PAGE_LINK_NAME_FIX_V407", "PLAYER_ALWAYS_UPDATE_V414", "PLAYBACK_NO_SPIN_V413"),
+    "scripts/free_ai_hunt.py": ("SITE_STRONG_V431", "BUG_AI_MISTRAL_V431", "_bug_ai_review", "AI_DIVISION_V431", "AI_FAILOVER_V432", "_role_owner", "AI_ROLES", "LINK_ALIVE_V431", "FREE_AI_BRAIN4_V430", "THREE_AI_STRONG_V430", "_ensemble_second_opinion", "_provider_score", "providerHealth", "FREE_AI_BRAIN3_V429", "ALL_AI_SAME_RULES_V429", "AI_RULES_SYSTEM_PROMPT", "_learned_query_order", "searchLearning", "FREE_AI_BRAIN2_V427", "dedupe_title_key", "_AI_METRICS", "CEREBRAS_API_KEY", "MISTRAL_API_KEY", "FREE_AI_BRAIN_V426", "GEMINI_STRONG_MODELS", "_strong_second_opinion", "errorLearning", "FREE_AI_UPGRADE_V425", "MODE_TIME_BUDGETS", "_maybe_checkpoint", "DEAD_AUDIT_ALL_KINDS_V421", "PLAYER_ALWAYS_UPDATE_V414", "GOOD_MOVIE_MIN_RATING",
                                 "_good_movie_block",  # v284 good-movie gate
                                 "BUG_FIX_LOOP_MAX",
                                 "_bug_fix_once", "LEGAL_FREE_SOURCES",
@@ -9631,7 +9631,7 @@ def _bug_ai_review(report):
     bugs = report.get("bugs") or []
     proposals = report.get("proposals") or []
     if not bugs and not proposals:
-        return {"provider": "mistral", "status": "skipped-no-bugs",
+        return {"provider": _role_owner("bug"), "status": "skipped-no-bugs",
                 "proposals": []}
     counts = report.get("counts") or {}
     keep = {k: counts[k] for k in sorted(counts)
@@ -9653,7 +9653,7 @@ def _bug_ai_review(report):
         + _redact(json.dumps(
             {"bugs": bugs[:20], "proposals": proposals[:20],
              "counts": keep}, ensure_ascii=False))[:6000])
-    for name in BUG_AI_PROVIDER_ORDER:
+    for name in _role_order("bug"):  # AI_FAILOVER_V432
         value, provider = _fallback_chat(
             prompt, _bug_ai_validate, only=(name,))
         if value:
@@ -9661,7 +9661,7 @@ def _bug_ai_review(report):
                 "(proposal-only, nothing auto-applied)")
             return {"provider": provider, "status": "ok",
                     "proposals": value}
-    return {"provider": "mistral", "status": "unavailable",
+    return {"provider": _role_owner("bug"), "status": "unavailable",
             "proposals": []}
 
 
@@ -9701,6 +9701,70 @@ AI_AZ_CHECKLIST = (
 )
 
 
+
+# AI_FAILOVER_V432 (owner 2026-12-21: "একটা কোন সময় অফ হয়ে গেলে
+# অন্য টা তার হাল ধরবে আবার ঠিক হলে সেম অবস্থায় থাকবে"): role
+# failover + automatic return. Each role has a primary owner and
+# ordered stand-ins. Selection is re-evaluated EVERY call from
+# live state (key wired, circuit-breaker, persisted provider
+# health in ai-report): if the primary is off/unhealthy the next
+# stand-in takes the role for that run; the moment the primary is
+# healthy again it automatically returns to its SAME role — no
+# permanent reassignment, no human step. Same rules for whoever
+# holds the role; deterministic gates unchanged.
+AI_FAILOVER_V432 = True
+AI_ROLE_OWNERS = {
+    "coordinator": ("gemini", "mistral", "openrouter"),
+    "judge": ("gemini", "mistral", "openrouter"),
+    "bug": ("mistral", "openrouter", "gemini"),
+    "complaints": ("mistral", "openrouter", "gemini"),
+    "secondOpinion": ("openrouter", "mistral", "gemini"),
+    "metadata": ("openrouter", "mistral", "gemini"),
+}
+AI_FAILOVER_MIN_SCORE = 0.30
+
+
+def _provider_alive(name):
+    """Wired + not circuit-broken + health not collapsed."""
+    if name == "gemini":
+        if not os.environ.get("GEMINI_API_KEY", "").strip():
+            return False
+        if _GEMINI_STATE["disabled"]:
+            return False
+    else:
+        prov = next((x for x in _FALLBACK_PROVIDERS
+                     if x["name"] == name), None)
+        if prov is None or not os.environ.get(prov["env"], "").strip():
+            return False
+        if _FALLBACK_STATE[name]["disabled"]:
+            return False
+    _load_provider_health()
+    h = _PROVIDER_HEALTH.get(name) or {}
+    if (h.get("ok", 0) + h.get("fail", 0)) >= 5 and \
+            _provider_score(name) < AI_FAILOVER_MIN_SCORE:
+        return False  # collapsed health = off, stand-in takes over
+    return True
+
+
+def _role_owner(role):
+    """Current holder of a role: primary if alive, else first alive
+    stand-in, else the primary name (call will fail safe). When the
+    primary recovers it returns automatically — selection is
+    stateless per call, health persists in ai-report."""
+    owners = AI_ROLE_OWNERS.get(role, ("gemini",))
+    for name in owners:
+        if _provider_alive(name):
+            return name
+    return owners[0]
+
+
+def _role_order(role):
+    """Alive providers for a role, owner first, then stand-ins."""
+    owners = AI_ROLE_OWNERS.get(role, ("gemini",))
+    alive = [n for n in owners if _provider_alive(n)]
+    return tuple(alive) if alive else owners
+
+
 def _ai_division_report(report):
     wired = set(_ai_backup_names())
     if os.environ.get("GEMINI_API_KEY", "").strip():
@@ -9713,6 +9777,10 @@ def _ai_division_report(report):
         "checklist": list(AI_AZ_CHECKLIST),
         "bugsRemaining": len(report.get("bugs") or []),
         "bugAiStatus": (report.get("bugAi") or {}).get("status"),
+        "failover": {role: {"primary": owners[0],
+                            "current": _role_owner(role),
+                            "standIns": list(owners[1:])}
+                     for role, owners in AI_ROLE_OWNERS.items()},
     }
 
 
