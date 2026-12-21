@@ -1,28 +1,28 @@
 {
  "addedLast7Days": {
-  "movie": 917,
-  "natok": 496,
+  "movie": 939,
+  "natok": 523,
   "series": 140
  },
- "addedLast7DaysTotal": 1553,
+ "addedLast7DaysTotal": 1602,
  "bugScan": {
-  "checkedAt": "2026-12-21T06:30:09.553066+00:00",
-  "entries": 5750,
+  "checkedAt": "2026-12-21T07:25:46.320092+00:00",
+  "entries": 5799,
   "counts": {
-   "missing poster": 5559,
+   "missing poster": 5718,
    "missing year": 77,
-   "missing genre": 106,
-   "missing cast": 655,
+   "missing genre": 107,
+   "missing cast": 660,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
    "series no episodes": 2,
    "statusAgeHours": 0.0,
    "swPrefix": "movieghar",
-   "swVersion": "v429",
+   "swVersion": "v435",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 41,
+   "singleEpisodeSeries": 37,
    "singleEpisodeSample": [
     "Nokkhotrer Jalana (নক্ষত্রের জানালা)",
     "Mach Konna",
@@ -38,8 +38,8 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 562,
-    "episodes": 27211,
-    "singleEpisodeSeries": 34,
+    "episodes": 27267,
+    "singleEpisodeSeries": 30,
     "gappedSeries": 72,
     "reminderQueue": [
      {
@@ -113,20 +113,6 @@
       ]
      },
      {
-      "name": "DASTAAN I Wahaj Ali Neelam Muneer Minal Khan I Pakistani Drama - LT05",
-      "providerName": "LTN FAMILY (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-20",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
       "name": "Dekin no Mogura: The Earthbound Mole (Hindi Dubbed)",
       "providerName": "Anime Times India (Official)",
       "episodes": 1,
@@ -148,20 +134,6 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-18",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "Goyenda Bhojohori",
-      "providerName": "Hoichoi (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-21",
       "reasons": [
        "single-episode",
        "recently active (running?)",
@@ -414,19 +386,6 @@
       ]
      },
      {
-      "name": "Moving In Together",
-      "providerName": "Netflix India (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-21",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)"
-      ]
-     },
-     {
       "name": "No Longer Allowed in Another World (Hindi Dubbed)",
       "providerName": "Crunchyroll India (Official)",
       "episodes": 1,
@@ -451,21 +410,61 @@
        "single-episode",
        "recently active (running?)"
       ]
+     },
+     {
+      "name": "Sampurna",
+      "providerName": "Hoichoi (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-17",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
+     },
+     {
+      "name": "Srikanto",
+      "providerName": "Hoichoi (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-17",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
+     },
+     {
+      "name": "Wistoria: Wand and Sword (Hindi Dubbed)",
+      "providerName": "Crunchyroll India (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-12",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 27211,
+   "totalEpisodes": 27267,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "metadataPct": {
-    "cast": 76.2,
+    "cast": 76.3,
     "genre": 96.2,
-    "rating": 25.0,
-    "poster": 3.3,
-    "director": 27.7
+    "rating": 25.5,
+    "poster": 1.4,
+    "director": 27.5
    },
    "aiRulesMarker": "ALL_AI_SAME_RULES_V429",
+   "aiBrainMarker": "SITE_STRONG_V431",
    "blankLanguage": 0,
    "blankIndustry": 70,
    "totalEpisodesUndercount": 0,
@@ -478,13 +477,13 @@
     "proposals": [],
     "autoFixable": [],
     "swPrefix": "movieghar",
-    "swVersion": "v429",
+    "swVersion": "v435",
     "statusAgeHours": 0.0,
-    "statusTitles": 5750,
-    "appVersion": "v429",
-    "manifestVersion": "v429",
+    "statusTitles": 5799,
+    "appVersion": "v435",
+    "manifestVersion": "v435",
     "sitemapLastmod": "2026-12-21",
-    "backupAgeHours": 3.0,
+    "backupAgeHours": 0.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-21",
     "daysSinceNewest": 0,
@@ -500,23 +499,105 @@
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "poster-upgrade mode repairs posters hourly",
-   "41 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 34 single-episode + 72 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "37 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 30 single-episode + 72 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
    "rule": "অনবরত বাগ ফিক্স: প্রতি ঘণ্টায় স্ক্যান→নিরাপদ ফিক্স→আবার স্ক্যান, বলতে হবে না; কোড/প্লেয়ার বাগ জোরে রিপোর্টে থাকবে যতক্ষণ না ঠিক হয় (v286)",
    "rounds": 2,
    "fixed": [
+    "totalEpisodes->51: Yaar Na Bichray",
     "az-maintain: status/sitemap/version refreshed",
     "az-maintain: status/sitemap/version refreshed"
    ],
-   "fixedCount": 2,
+   "fixedCount": 3,
    "remainingBugs": [
     "2 entries: series no episodes",
     "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club"
    ],
    "converged": false
+  },
+  "bugAi": {
+   "provider": "mistral",
+   "status": "unavailable",
+   "proposals": []
+  },
+  "aiDivision": {
+   "marker": "AI_DIVISION_V431",
+   "coordinator": "gemini",
+   "roles": {
+    "gemini": "coordinator A-to-Z + hunt/judge",
+    "mistral": "bug-scan/fix proposals + complaints review",
+    "openrouter": "second opinion + metadata/IMDb/backfill review",
+    "groq": "stand-in (key pending)",
+    "cerebras": "stand-in (key pending)"
+   },
+   "wired": [
+    "openrouter"
+   ],
+   "checklist": [
+    "hunt movies/natoks/series/cartoon/documentary",
+    "episodes complete + running new episodes",
+    "dead links all kinds + official replacement (LINK_ALIVE_V431)",
+    "Live TV 24/7 replace same channel, never delete",
+    "complaints solve + Bengali reply",
+    "metadata/IMDb/cast/genre/poster verified backfill",
+    "bug-scan + Mistral fix proposals (player frozen)",
+    "health: both hosts live, versions equal, feed sane"
+   ],
+   "bugsRemaining": 2,
+   "bugAiStatus": "unavailable",
+   "failover": {
+    "coordinator": {
+     "primary": "gemini",
+     "current": "gemini",
+     "standIns": [
+      "mistral",
+      "openrouter"
+     ]
+    },
+    "judge": {
+     "primary": "gemini",
+     "current": "gemini",
+     "standIns": [
+      "mistral",
+      "openrouter"
+     ]
+    },
+    "bug": {
+     "primary": "mistral",
+     "current": "mistral",
+     "standIns": [
+      "openrouter",
+      "gemini"
+     ]
+    },
+    "complaints": {
+     "primary": "mistral",
+     "current": "mistral",
+     "standIns": [
+      "openrouter",
+      "gemini"
+     ]
+    },
+    "secondOpinion": {
+     "primary": "openrouter",
+     "current": "openrouter",
+     "standIns": [
+      "mistral",
+      "gemini"
+     ]
+    },
+    "metadata": {
+     "primary": "openrouter",
+     "current": "openrouter",
+     "standIns": [
+      "mistral",
+      "gemini"
+     ]
+    }
+   }
   },
   "aiMetrics": {
    "judgeCalls": 0,
@@ -524,7 +605,20 @@
    "judgeByProvider": {},
    "strongUsed": 0,
    "fallbackUsed": 0,
-   "rulesInjected": 0
+   "rulesInjected": 3,
+   "ensembleUsed": 0,
+   "ensembleAgree": 0,
+   "ensembleDisagree": 0,
+   "providerCalls": {
+    "openrouter": 3
+   },
+   "providerHealth": {
+    "openrouter": {
+     "ok": 0,
+     "fail": 1,
+     "latencyMs": 74
+    }
+   }
   },
   "aiProvidersWired": [
    "groq",
@@ -534,12 +628,12 @@
   ]
  },
  "byKind": {
-  "movie": 2757,
-  "natok": 2431,
+  "movie": 2779,
+  "natok": 2458,
   "series": 562
  },
  "complaints": {
-  "checkedAt": "2026-12-21T06:29:59.219264+00:00",
+  "checkedAt": "2026-12-21T07:25:37.435568+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -2415,22 +2509,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 3.0,
-   "entries": 5722,
+   "ageHours": 0.0,
+   "entries": 5799,
    "present": true
   },
   "checkedDate": "2026-12-21",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 5750,
+  "feedEntries": 5799,
   "hosts": [
    {
-    "feedEntries": 5743,
+    "feedEntries": 5790,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 5743,
+    "feedEntries": 5790,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -2453,7 +2547,7 @@
   "site": "Movieghar",
   "status": "ok",
   "swPrefix": "movieghar",
-  "swVersion": 429,
+  "swVersion": 435,
   "verdict": "ok"
  },
  "lastRestore": {
@@ -2508,10 +2602,15 @@
   }
  ],
  "mergeProposalsDate": "2026-12-21",
- "moviesTotal": 2757,
- "moviesWithCast": 2102,
- "moviesWithGenre": 2652,
+ "moviesTotal": 2779,
+ "moviesWithCast": 2119,
+ "moviesWithGenre": 2673,
  "newestTitles": [
+  {
+   "addedDate": "2026-12-21",
+   "kind": "natok",
+   "name": "𝐓𝐮𝐦 𝐒𝐞 𝐍𝐚 𝐇𝐨 𝐏𝐚𝐲𝐞 𝐆𝐚 - Eid Special TeleFilm - 17th June 2024 HUM TV"
+  },
   {
    "addedDate": "2026-12-21",
    "kind": "natok",
@@ -2550,7 +2649,22 @@
   {
    "addedDate": "2026-12-21",
    "kind": "movie",
+   "name": "Ugly - Hindi Thriller - Rahul Bhat Ronit Roy Girish Kulkarni Siddhanth K Tejaswini K"
+  },
+  {
+   "addedDate": "2026-12-21",
+   "kind": "movie",
    "name": "Tumi Acho Tumi Nei"
+  },
+  {
+   "addedDate": "2026-12-21",
+   "kind": "movie",
+   "name": "Titoo: In Ocean Kingdom"
+  },
+  {
+   "addedDate": "2026-12-21",
+   "kind": "movie",
+   "name": "Titoo Ki Vampirepanti"
   },
   {
    "addedDate": "2026-12-21",
@@ -2564,8 +2678,23 @@
   },
   {
    "addedDate": "2026-12-21",
+   "kind": "movie",
+   "name": "The Thinking Game"
+  },
+  {
+   "addedDate": "2026-12-21",
+   "kind": "movie",
+   "name": "The Story of Our Planet, Retold (DW Documentary)"
+  },
+  {
+   "addedDate": "2026-12-21",
    "kind": "series",
    "name": "The Makeover Project"
+  },
+  {
+   "addedDate": "2026-12-21",
+   "kind": "movie",
+   "name": "The Guardians"
   },
   {
    "addedDate": "2026-12-21",
@@ -2575,133 +2704,98 @@
   {
    "addedDate": "2026-12-21",
    "kind": "natok",
-   "name": "Shot Bou 2"
-  },
-  {
-   "addedDate": "2026-12-21",
-   "kind": "natok",
-   "name": "Shot Bou"
-  },
-  {
-   "addedDate": "2026-12-21",
-   "kind": "movie",
-   "name": "Saiya Hamar Dabbang"
-  },
-  {
-   "addedDate": "2026-12-21",
-   "kind": "movie",
-   "name": "Return of Dhamaal (Lakshmi Devi Samarpinchu Nede Chudandi)"
-  },
-  {
-   "addedDate": "2026-12-21",
-   "kind": "movie",
-   "name": "Rahu Ketu Bollywood Comedy Movie"
-  },
-  {
-   "addedDate": "2026-12-21",
-   "kind": "movie",
-   "name": "Raatchasi (Madam Geeta Rani)"
-  },
-  {
-   "addedDate": "2026-12-21",
-   "kind": "movie",
-   "name": "Pepper Chicken"
-  },
-  {
-   "addedDate": "2026-12-21",
-   "kind": "movie",
-   "name": "Pavitra"
+   "name": "Sontan Chai"
   }
  ],
  "searchLearning": {
   "a-rated": {
-   "adds": 0.0,
-   "checks": 7.6,
+   "adds": 1.0,
+   "checks": 10.8,
    "lastDate": "2026-12-21"
   },
   "bangladeshi-movie": {
    "adds": 0.0,
-   "checks": 7.6,
+   "checks": 10.8,
    "lastDate": "2026-12-21"
   },
   "bengali-dubbed": {
    "adds": 0.0,
-   "checks": 32.4,
+   "checks": 47.2,
    "lastDate": "2026-12-21"
   },
   "cartoon-animation": {
    "adds": 0.0,
-   "checks": 22.8,
+   "checks": 32.5,
    "lastDate": "2026-12-21"
   },
   "documentary": {
-   "adds": 0.0,
-   "checks": 7.6,
+   "adds": 1.0,
+   "checks": 10.8,
    "lastDate": "2026-12-21"
   },
   "hindi-dubbed": {
    "adds": 0.0,
-   "checks": 34.2,
+   "checks": 48.8,
    "lastDate": "2026-12-21"
   },
   "hindi-movie": {
-   "adds": 0.9,
-   "checks": 7.6,
+   "adds": 0.8,
+   "checks": 10.8,
    "lastDate": "2026-12-21"
   },
   "islamic-priority": {
    "adds": 0.0,
-   "checks": 20.9,
+   "checks": 34.8,
    "lastDate": "2026-12-21"
   },
   "kolkata-regional": {
    "adds": 0.0,
-   "checks": 7.6,
+   "checks": 10.8,
    "lastDate": "2026-12-21"
   },
   "natok": {
    "adds": 0.0,
-   "checks": 15.2,
+   "checks": 21.7,
    "lastDate": "2026-12-21"
   },
   "open-license": {
    "adds": 0.0,
-   "checks": 7.6,
+   "checks": 7.8,
    "lastDate": "2026-12-21"
   },
   "request": {
    "adds": 0.0,
-   "checks": 38.0,
+   "checks": 54.2,
    "lastDate": "2026-12-21"
   },
   "series": {
-   "adds": 1.9,
-   "checks": 15.2,
+   "adds": 1.7,
+   "checks": 21.7,
    "lastDate": "2026-12-21"
   },
   "telefilm": {
-   "adds": 0.0,
-   "checks": 7.6,
+   "adds": 1.0,
+   "checks": 10.8,
    "lastDate": "2026-12-21"
   },
   "urdu-dubbed": {
    "adds": 0.0,
-   "checks": 31.5,
+   "checks": 46.4,
    "lastDate": "2026-12-21"
   },
   "urdu-movie": {
    "adds": 0.0,
-   "checks": 7.6,
+   "checks": 10.8,
    "lastDate": "2026-12-21"
   },
   "web-series": {
-   "adds": 1.0,
-   "checks": 7.6,
+   "adds": 0.9,
+   "checks": 10.8,
    "lastDate": "2026-12-21"
   },
   "world-movie": {
    "adds": 0.0,
-   "checks": 15.2,
+   "checks": 21.7,
    "lastDate": "2026-12-21"
   }
  },
@@ -2715,6 +2809,13 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    return run_cast_fill(args)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4864, in run_cast_fill\n    return _run_enrich(args, \"cast\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4858, in _run_enrich\n    _write_feed(args.root, feed)\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2305, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2173, in _validate_feed_candidate\n    raise FeedGuardError(\"poster host not allowlisted — refused\")\nFeedGuardError: poster host not allowlisted — refused"
  },
- "totalTitles": 5750,
- "windowDays": 7
+ "totalTitles": 5799,
+ "windowDays": 7,
+ "providerHealth": {
+  "openrouter": {
+   "ok": 0,
+   "fail": 1,
+   "latencyMs": 74
+  }
+ }
 }
