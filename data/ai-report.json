@@ -1,18 +1,18 @@
 {
  "addedLast7Days": {
-  "movie": 908,
-  "natok": 478,
+  "movie": 909,
+  "natok": 480,
   "series": 129
  },
- "addedLast7DaysTotal": 1515,
+ "addedLast7DaysTotal": 1518,
  "bugScan": {
-  "checkedAt": "2026-12-21T20:34:33.117702+00:00",
-  "entries": 5863,
+  "checkedAt": "2026-12-21T21:30:48.354913+00:00",
+  "entries": 5866,
   "counts": {
-   "missing poster": 5743,
+   "missing poster": 5745,
    "missing year": 77,
-   "missing genre": 112,
-   "missing cast": 660,
+   "missing genre": 113,
+   "missing cast": 661,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
@@ -464,7 +464,7 @@
     "cast": 76.7,
     "genre": 96.1,
     "rating": 28.8,
-    "poster": 2.0,
+    "poster": 2.1,
     "director": 28.6
    },
    "aiRulesMarker": "ALL_AI_SAME_RULES_V429",
@@ -487,11 +487,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v443",
     "statusAgeHours": 0.0,
-    "statusTitles": 5863,
+    "statusTitles": 5866,
     "appVersion": "v443",
     "manifestVersion": "v439",
     "sitemapLastmod": "2026-12-22",
-    "backupAgeHours": 2.1,
+    "backupAgeHours": 3.1,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-22",
     "daysSinceNewest": 0,
@@ -626,7 +626,7 @@
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 113
+     "latencyMs": 105
     }
    }
   },
@@ -638,12 +638,12 @@
   ]
  },
  "byKind": {
-  "movie": 2836,
-  "natok": 2458,
+  "movie": 2837,
+  "natok": 2460,
   "series": 569
  },
  "complaints": {
-  "checkedAt": "2026-12-21T20:34:18.075347+00:00",
+  "checkedAt": "2026-12-21T21:30:33.755313+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -3721,22 +3721,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 2.1,
+   "ageHours": 3.1,
    "entries": 5858,
    "present": true
   },
   "checkedDate": "2026-12-22",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 5863,
+  "feedEntries": 5866,
   "hosts": [
    {
-    "feedEntries": 5861,
+    "feedEntries": 5863,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 5861,
+    "feedEntries": 5863,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -3825,10 +3825,15 @@
   }
  ],
  "mergeProposalsDate": "2026-12-22",
- "moviesTotal": 2836,
+ "moviesTotal": 2837,
  "moviesWithCast": 2176,
  "moviesWithGenre": 2725,
  "newestTitles": [
+  {
+   "addedDate": "2026-12-22",
+   "kind": "movie",
+   "name": "South Indian Action Movie"
+  },
   {
    "addedDate": "2026-12-22",
    "kind": "movie",
@@ -3856,6 +3861,11 @@
   },
   {
    "addedDate": "2026-12-22",
+   "kind": "natok",
+   "name": "Bolte Chai"
+  },
+  {
+   "addedDate": "2026-12-22",
    "kind": "series",
    "name": "Betiyaan th October 2022 - ARY Digital Drama"
   },
@@ -3863,6 +3873,11 @@
    "addedDate": "2026-12-22",
    "kind": "natok",
    "name": "Amra Hotash"
+  },
+  {
+   "addedDate": "2026-12-22",
+   "kind": "natok",
+   "name": "Allu Arjun - New Released Full Movies"
   },
   {
    "addedDate": "2026-12-21",
@@ -3913,119 +3928,104 @@
    "addedDate": "2026-12-21",
    "kind": "movie",
    "name": "Zahreela (Chanakyudu)"
-  },
-  {
-   "addedDate": "2026-12-21",
-   "kind": "movie",
-   "name": "Yuddhakaanda Chapter 2"
-  },
-  {
-   "addedDate": "2026-12-21",
-   "kind": "movie",
-   "name": "Yellow Board"
-  },
-  {
-   "addedDate": "2026-12-21",
-   "kind": "series",
-   "name": "Yaar Na Bichray"
   }
  ],
  "providerHealth": {
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 113
+   "latencyMs": 105
   }
  },
  "searchLearning": {
   "a-rated": {
-   "adds": 1.4,
-   "checks": 30.8,
+   "adds": 1.3,
+   "checks": 31.7,
    "lastDate": "2026-12-22"
   },
   "bangladeshi-movie": {
    "adds": 0.0,
-   "checks": 32.5,
+   "checks": 33.2,
    "lastDate": "2026-12-22"
   },
   "bengali-dubbed": {
    "adds": 0.0,
-   "checks": 141.5,
+   "checks": 145.4,
    "lastDate": "2026-12-22"
   },
   "cartoon-animation": {
    "adds": 0.5,
-   "checks": 96.5,
+   "checks": 98.9,
    "lastDate": "2026-12-22"
   },
   "documentary": {
    "adds": 0.5,
-   "checks": 32.5,
+   "checks": 33.2,
    "lastDate": "2026-12-22"
   },
   "hindi-dubbed": {
-   "adds": 2.1,
-   "checks": 145.0,
+   "adds": 2.9,
+   "checks": 148.5,
    "lastDate": "2026-12-22"
   },
   "hindi-movie": {
    "adds": 0.5,
-   "checks": 32.5,
+   "checks": 33.2,
    "lastDate": "2026-12-22"
   },
   "islamic-priority": {
    "adds": 0.0,
-   "checks": 119.7,
+   "checks": 120.7,
    "lastDate": "2026-12-22"
   },
   "kolkata-regional": {
    "adds": 0.0,
-   "checks": 32.5,
+   "checks": 33.2,
    "lastDate": "2026-12-22"
   },
   "natok": {
-   "adds": 2.3,
-   "checks": 65.2,
+   "adds": 2.1,
+   "checks": 66.7,
    "lastDate": "2026-12-22"
   },
   "open-license": {
    "adds": 0.0,
-   "checks": 25.4,
+   "checks": 26.9,
    "lastDate": "2026-12-22"
   },
   "request": {
    "adds": 0.0,
-   "checks": 161.3,
+   "checks": 164.2,
    "lastDate": "2026-12-22"
   },
   "series": {
-   "adds": 5.0,
-   "checks": 65.2,
+   "adds": 4.5,
+   "checks": 66.7,
    "lastDate": "2026-12-22"
   },
   "telefilm": {
-   "adds": 2.1,
-   "checks": 32.5,
+   "adds": 3.9,
+   "checks": 33.2,
    "lastDate": "2026-12-22"
   },
   "urdu-dubbed": {
-   "adds": 0.6,
-   "checks": 117.0,
+   "adds": 0.5,
+   "checks": 123.3,
    "lastDate": "2026-12-22"
   },
   "urdu-movie": {
    "adds": 0.0,
-   "checks": 32.5,
+   "checks": 33.2,
    "lastDate": "2026-12-22"
   },
   "web-series": {
-   "adds": 1.3,
-   "checks": 32.5,
+   "adds": 1.2,
+   "checks": 33.2,
    "lastDate": "2026-12-22"
   },
   "world-movie": {
    "adds": 0.0,
-   "checks": 65.2,
+   "checks": 66.7,
    "lastDate": "2026-12-22"
   }
  },
@@ -4039,6 +4039,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    rc = _main()\n         ^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 8321, in _main\n    return run_replace_dead(args)\n           ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4854, in run_replace_dead\n    _write_feed(args.root, feed, style=\"pretty\",\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2980, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2878, in _validate_feed_candidate\n    raise FeedGuardError(\nFeedGuardError: episode count would drop 27330 -> 27281 (49 episodes lost; guard allows at most 20) — stale snapshot clobber refused"
  },
- "totalTitles": 5863,
+ "totalTitles": 5866,
  "windowDays": 7
 }
