@@ -6,7 +6,7 @@
  },
  "addedLast7DaysTotal": 1441,
  "bugScan": {
-  "checkedAt": "2026-12-22T19:28:06.133666+00:00",
+  "checkedAt": "2026-12-22T20:29:06.221271+00:00",
   "entries": 5937,
   "counts": {
    "missing poster": 5778,
@@ -22,7 +22,7 @@
    "swVersion": "v446",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 47,
+   "singleEpisodeSeries": 45,
    "singleEpisodeSample": [
     "Nokkhotrer Jalana (নক্ষত্রের জানালা)",
     "Mach Konna",
@@ -38,8 +38,8 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 574,
-    "episodes": 27512,
-    "singleEpisodeSeries": 39,
+    "episodes": 27567,
+    "singleEpisodeSeries": 37,
     "gappedSeries": 76,
     "reminderQueue": [
      {
@@ -162,20 +162,6 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-18",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "I Was Reincarnated as the 7th Prince SUBDUB",
-      "providerName": "Crunchyroll (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-22",
       "reasons": [
        "single-episode",
        "recently active (running?)",
@@ -364,19 +350,6 @@
       ]
      },
      {
-      "name": "Badnaseeb",
-      "providerName": "HUM TV (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-22",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)"
-      ]
-     },
-     {
       "name": "Benaam Subtitle Eng - 2nd November 2021 - ARY Digital Drama",
       "providerName": "ARY Digital HD (Official)",
       "episodes": 1,
@@ -453,11 +426,37 @@
        "single-episode",
        "recently active (running?)"
       ]
+     },
+     {
+      "name": "Indu",
+      "providerName": "Hoichoi (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-16",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
+     },
+     {
+      "name": "Masamune-kun's Revenge Full English Dub",
+      "providerName": "Crunchyroll (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-22",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 27512,
+   "totalEpisodes": 27567,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "metadataPct": {
@@ -487,7 +486,7 @@
     "appVersion": "v446",
     "manifestVersion": "v446",
     "sitemapLastmod": "2026-12-23",
-    "backupAgeHours": 6.0,
+    "backupAgeHours": 7.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-23",
     "daysSinceNewest": 0,
@@ -503,8 +502,8 @@
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "poster-upgrade mode repairs posters hourly",
-   "47 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 39 single-episode + 76 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "45 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 37 single-episode + 76 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
@@ -619,7 +618,7 @@
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 76
+     "latencyMs": 92
     }
    }
   },
@@ -636,7 +635,7 @@
   "series": 574
  },
  "complaints": {
-  "checkedAt": "2026-12-22T19:27:58.294291+00:00",
+  "checkedAt": "2026-12-22T20:28:52.694348+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -5277,7 +5276,7 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 6.0,
+   "ageHours": 7.0,
    "entries": 5923,
    "present": true
   },
@@ -5286,13 +5285,13 @@
   "feedEntries": 5937,
   "hosts": [
    {
-    "feedEntries": 5936,
+    "feedEntries": 5937,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 5936,
+    "feedEntries": 5937,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -5490,98 +5489,98 @@
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 76
+   "latencyMs": 92
   }
  },
  "searchLearning": {
   "a-rated": {
-   "adds": 0.8,
-   "checks": 39.0,
+   "adds": 0.7,
+   "checks": 39.1,
    "lastDate": "2026-12-23"
   },
   "bangladeshi-movie": {
    "adds": 0.0,
-   "checks": 39.3,
+   "checks": 39.4,
    "lastDate": "2026-12-23"
   },
   "bengali-dubbed": {
-   "adds": 0.0,
-   "checks": 160.3,
+   "adds": 1.0,
+   "checks": 162.3,
    "lastDate": "2026-12-23"
   },
   "cartoon-animation": {
-   "adds": 1.1,
-   "checks": 110.7,
+   "adds": 1.0,
+   "checks": 109.6,
    "lastDate": "2026-12-23"
   },
   "documentary": {
    "adds": 0.5,
-   "checks": 39.3,
+   "checks": 39.4,
    "lastDate": "2026-12-23"
   },
   "hindi-dubbed": {
-   "adds": 1.0,
-   "checks": 174.6,
+   "adds": 0.9,
+   "checks": 175.1,
    "lastDate": "2026-12-23"
   },
   "hindi-movie": {
    "adds": 0.5,
-   "checks": 39.3,
+   "checks": 39.4,
    "lastDate": "2026-12-23"
   },
   "islamic-priority": {
-   "adds": 1.2,
-   "checks": 143.8,
+   "adds": 1.1,
+   "checks": 145.4,
    "lastDate": "2026-12-23"
   },
   "kolkata-regional": {
    "adds": 0.0,
-   "checks": 39.3,
+   "checks": 39.4,
    "lastDate": "2026-12-23"
   },
   "natok": {
-   "adds": 4.2,
-   "checks": 78.7,
+   "adds": 3.8,
+   "checks": 78.8,
    "lastDate": "2026-12-23"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 29.5,
+   "checks": 30.6,
    "lastDate": "2026-12-23"
   },
   "request": {
    "adds": 0.0,
-   "checks": 191.6,
+   "checks": 192.4,
    "lastDate": "2026-12-23"
   },
   "series": {
-   "adds": 5.2,
-   "checks": 78.7,
+   "adds": 5.7,
+   "checks": 78.8,
    "lastDate": "2026-12-23"
   },
   "telefilm": {
-   "adds": 1.8,
-   "checks": 39.3,
+   "adds": 1.6,
+   "checks": 39.4,
    "lastDate": "2026-12-23"
   },
   "urdu-dubbed": {
    "adds": 0.5,
-   "checks": 144.0,
+   "checks": 139.6,
    "lastDate": "2026-12-23"
   },
   "urdu-movie": {
    "adds": 0.0,
-   "checks": 39.3,
+   "checks": 39.4,
    "lastDate": "2026-12-23"
   },
   "web-series": {
    "adds": 0.5,
-   "checks": 39.3,
+   "checks": 39.4,
    "lastDate": "2026-12-23"
   },
   "world-movie": {
    "adds": 0.5,
-   "checks": 77.2,
+   "checks": 77.5,
    "lastDate": "2026-12-23"
   }
  },
