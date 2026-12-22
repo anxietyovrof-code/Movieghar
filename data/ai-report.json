@@ -6,7 +6,7 @@
  },
  "addedLast7DaysTotal": 1441,
  "bugScan": {
-  "checkedAt": "2026-12-22T20:29:06.221271+00:00",
+  "checkedAt": "2026-12-22T21:30:50.969306+00:00",
   "entries": 5937,
   "counts": {
    "missing poster": 5778,
@@ -38,7 +38,7 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 574,
-    "episodes": 27567,
+    "episodes": 27568,
     "singleEpisodeSeries": 37,
     "gappedSeries": 76,
     "reminderQueue": [
@@ -456,7 +456,7 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 27567,
+   "totalEpisodes": 27568,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "metadataPct": {
@@ -486,7 +486,7 @@
     "appVersion": "v446",
     "manifestVersion": "v446",
     "sitemapLastmod": "2026-12-23",
-    "backupAgeHours": 7.0,
+    "backupAgeHours": 8.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-23",
     "daysSinceNewest": 0,
@@ -618,7 +618,7 @@
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 92
+     "latencyMs": 101
     }
    }
   },
@@ -635,7 +635,7 @@
   "series": 574
  },
  "complaints": {
-  "checkedAt": "2026-12-22T20:28:52.694348+00:00",
+  "checkedAt": "2026-12-22T21:30:39.480042+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -5276,7 +5276,7 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 7.0,
+   "ageHours": 8.0,
    "entries": 5923,
    "present": true
   },
@@ -5489,98 +5489,98 @@
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 92
+   "latencyMs": 101
   }
  },
  "searchLearning": {
   "a-rated": {
-   "adds": 0.7,
-   "checks": 39.1,
+   "adds": 0.6,
+   "checks": 39.2,
    "lastDate": "2026-12-23"
   },
   "bangladeshi-movie": {
    "adds": 0.0,
-   "checks": 39.4,
+   "checks": 39.5,
    "lastDate": "2026-12-23"
   },
   "bengali-dubbed": {
-   "adds": 1.0,
-   "checks": 162.3,
+   "adds": 0.9,
+   "checks": 159.1,
    "lastDate": "2026-12-23"
   },
   "cartoon-animation": {
-   "adds": 1.0,
-   "checks": 109.6,
+   "adds": 0.9,
+   "checks": 110.6,
    "lastDate": "2026-12-23"
   },
   "documentary": {
    "adds": 0.5,
-   "checks": 39.4,
+   "checks": 39.5,
    "lastDate": "2026-12-23"
   },
   "hindi-dubbed": {
-   "adds": 0.9,
-   "checks": 175.1,
+   "adds": 0.8,
+   "checks": 172.6,
    "lastDate": "2026-12-23"
   },
   "hindi-movie": {
    "adds": 0.5,
-   "checks": 39.4,
+   "checks": 39.5,
    "lastDate": "2026-12-23"
   },
   "islamic-priority": {
-   "adds": 1.1,
-   "checks": 145.4,
+   "adds": 1.0,
+   "checks": 146.9,
    "lastDate": "2026-12-23"
   },
   "kolkata-regional": {
    "adds": 0.0,
-   "checks": 39.4,
+   "checks": 39.5,
    "lastDate": "2026-12-23"
   },
   "natok": {
-   "adds": 3.8,
-   "checks": 78.8,
+   "adds": 3.4,
+   "checks": 78.9,
    "lastDate": "2026-12-23"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 30.6,
+   "checks": 31.5,
    "lastDate": "2026-12-23"
   },
   "request": {
    "adds": 0.0,
-   "checks": 192.4,
+   "checks": 193.2,
    "lastDate": "2026-12-23"
   },
   "series": {
-   "adds": 5.7,
-   "checks": 78.8,
+   "adds": 6.1,
+   "checks": 78.9,
    "lastDate": "2026-12-23"
   },
   "telefilm": {
-   "adds": 1.6,
-   "checks": 39.4,
+   "adds": 1.4,
+   "checks": 39.5,
    "lastDate": "2026-12-23"
   },
   "urdu-dubbed": {
    "adds": 0.5,
-   "checks": 139.6,
+   "checks": 140.6,
    "lastDate": "2026-12-23"
   },
   "urdu-movie": {
    "adds": 0.0,
-   "checks": 39.4,
+   "checks": 39.5,
    "lastDate": "2026-12-23"
   },
   "web-series": {
    "adds": 0.5,
-   "checks": 39.4,
+   "checks": 39.5,
    "lastDate": "2026-12-23"
   },
   "world-movie": {
    "adds": 0.5,
-   "checks": 77.5,
+   "checks": 77.8,
    "lastDate": "2026-12-23"
   }
  },
