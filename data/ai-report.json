@@ -6,10 +6,10 @@
  },
  "addedLast7DaysTotal": 1522,
  "bugScan": {
-  "checkedAt": "2026-12-22T02:28:38.629674+00:00",
+  "checkedAt": "2026-12-22T03:28:22.648350+00:00",
   "entries": 5868,
   "counts": {
-   "missing poster": 5736,
+   "missing poster": 5735,
    "missing year": 77,
    "missing genre": 115,
    "missing cast": 663,
@@ -38,7 +38,7 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 567,
-    "episodes": 27328,
+    "episodes": 27329,
     "singleEpisodeSeries": 35,
     "gappedSeries": 74,
     "reminderQueue": [
@@ -457,14 +457,14 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 27328,
+   "totalEpisodes": 27329,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "metadataPct": {
     "cast": 76.7,
     "genre": 96.0,
     "rating": 28.8,
-    "poster": 2.2,
+    "poster": 2.3,
     "director": 28.6
    },
    "aiRulesMarker": "ALL_AI_SAME_RULES_V429",
@@ -491,7 +491,7 @@
     "appVersion": "v444",
     "manifestVersion": "v439",
     "sitemapLastmod": "2026-12-22",
-    "backupAgeHours": 8.0,
+    "backupAgeHours": 9.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-22",
     "daysSinceNewest": 0,
@@ -626,7 +626,7 @@
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 88
+     "latencyMs": 82
     }
    }
   },
@@ -643,7 +643,7 @@
   "series": 567
  },
  "complaints": {
-  "checkedAt": "2026-12-22T02:28:30.867348+00:00",
+  "checkedAt": "2026-12-22T03:28:15.092711+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -4598,7 +4598,7 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 8.0,
+   "ageHours": 9.0,
    "entries": 5858,
    "present": true
   },
@@ -4607,13 +4607,13 @@
   "feedEntries": 5868,
   "hosts": [
    {
-    "feedEntries": 5867,
+    "feedEntries": 5868,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 5867,
+    "feedEntries": 5868,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -4811,98 +4811,98 @@
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 88
+   "latencyMs": 82
   }
  },
  "searchLearning": {
   "a-rated": {
-   "adds": 0.9,
-   "checks": 34.5,
+   "adds": 0.8,
+   "checks": 35.0,
    "lastDate": "2026-12-22"
   },
   "bangladeshi-movie": {
    "adds": 0.0,
-   "checks": 36.0,
+   "checks": 36.4,
    "lastDate": "2026-12-22"
   },
   "bengali-dubbed": {
    "adds": 0.0,
-   "checks": 154.7,
+   "checks": 156.2,
    "lastDate": "2026-12-22"
   },
   "cartoon-animation": {
    "adds": 0.5,
-   "checks": 102.9,
+   "checks": 104.6,
    "lastDate": "2026-12-22"
   },
   "documentary": {
    "adds": 0.5,
-   "checks": 36.0,
+   "checks": 36.4,
    "lastDate": "2026-12-22"
   },
   "hindi-dubbed": {
-   "adds": 2.6,
-   "checks": 161.5,
+   "adds": 2.3,
+   "checks": 163.3,
    "lastDate": "2026-12-22"
   },
   "hindi-movie": {
    "adds": 0.5,
-   "checks": 36.0,
+   "checks": 36.4,
    "lastDate": "2026-12-22"
   },
   "islamic-priority": {
    "adds": 0.0,
-   "checks": 132.9,
+   "checks": 133.6,
    "lastDate": "2026-12-22"
   },
   "kolkata-regional": {
    "adds": 0.0,
-   "checks": 36.0,
+   "checks": 36.4,
    "lastDate": "2026-12-22"
   },
   "natok": {
-   "adds": 2.0,
-   "checks": 72.2,
+   "adds": 1.8,
+   "checks": 73.0,
    "lastDate": "2026-12-22"
   },
   "open-license": {
-   "adds": 1.0,
-   "checks": 27.6,
+   "adds": 0.9,
+   "checks": 28.8,
    "lastDate": "2026-12-22"
   },
   "request": {
    "adds": 0.0,
-   "checks": 177.8,
+   "checks": 180.0,
    "lastDate": "2026-12-22"
   },
   "series": {
-   "adds": 2.6,
-   "checks": 72.2,
+   "adds": 2.3,
+   "checks": 73.0,
    "lastDate": "2026-12-22"
   },
   "telefilm": {
-   "adds": 3.1,
-   "checks": 36.0,
+   "adds": 2.8,
+   "checks": 36.4,
    "lastDate": "2026-12-22"
   },
   "urdu-dubbed": {
    "adds": 0.5,
-   "checks": 142.6,
+   "checks": 146.3,
    "lastDate": "2026-12-22"
   },
   "urdu-movie": {
    "adds": 0.0,
-   "checks": 36.0,
+   "checks": 36.4,
    "lastDate": "2026-12-22"
   },
   "web-series": {
-   "adds": 0.7,
-   "checks": 36.0,
+   "adds": 0.6,
+   "checks": 36.4,
    "lastDate": "2026-12-22"
   },
   "world-movie": {
-   "adds": 0.7,
-   "checks": 72.2,
+   "adds": 0.6,
+   "checks": 73.0,
    "lastDate": "2026-12-22"
   }
  },
