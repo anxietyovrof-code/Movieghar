@@ -2,14 +2,14 @@
  "addedLast7Days": {
   "movie": 913,
   "natok": 485,
-  "series": 132
+  "series": 133
  },
- "addedLast7DaysTotal": 1530,
+ "addedLast7DaysTotal": 1531,
  "bugScan": {
-  "checkedAt": "2026-12-22T08:28:22.228830+00:00",
-  "entries": 5876,
+  "checkedAt": "2026-12-22T09:28:55.009976+00:00",
+  "entries": 5877,
   "counts": {
-   "missing poster": 5735,
+   "missing poster": 5736,
    "missing year": 77,
    "missing genre": 115,
    "missing cast": 663,
@@ -22,7 +22,7 @@
    "swVersion": "v444",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 44,
+   "singleEpisodeSeries": 45,
    "singleEpisodeSample": [
     "Nokkhotrer Jalana (নক্ষত্রের জানালা)",
     "Mach Konna",
@@ -37,9 +37,9 @@
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 570,
-    "episodes": 27410,
-    "singleEpisodeSeries": 36,
+    "series": 571,
+    "episodes": 27411,
+    "singleEpisodeSeries": 37,
     "gappedSeries": 76,
     "reminderQueue": [
      {
@@ -390,6 +390,19 @@
       ]
      },
      {
+      "name": "FULLMy Dear Guardian DrXia is Reprimanded by Liang Muze",
+      "providerName": "iQIYI 爱奇艺 - Get the iQIYI APP (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-22",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
+     },
+     {
       "name": "Fatih Sultan of Conquests",
       "providerName": "tabii watch (Official)",
       "episodes": 1,
@@ -440,24 +453,11 @@
        "single-episode",
        "recently active (running?)"
       ]
-     },
-     {
-      "name": "Metro Park - New Beginnings",
-      "providerName": "Eros Universe (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-21",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)"
-      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 27410,
+   "totalEpisodes": 27411,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "metadataPct": {
@@ -487,11 +487,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v444",
     "statusAgeHours": 0.0,
-    "statusTitles": 5876,
+    "statusTitles": 5877,
     "appVersion": "v444",
     "manifestVersion": "v439",
     "sitemapLastmod": "2026-12-22",
-    "backupAgeHours": 14.0,
+    "backupAgeHours": 15.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-22",
     "daysSinceNewest": 0,
@@ -508,8 +508,8 @@
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "poster-upgrade mode repairs posters hourly",
-   "44 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 36 single-episode + 76 gapped series on the hourly watch queue (see counts.episodeWatch)",
+   "45 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 37 single-episode + 76 gapped series on the hourly watch queue (see counts.episodeWatch)",
    "az-maintain auto-refreshes stale derived files this run: manifest.webmanifest version"
   ],
   "note": "code/player never auto-edited; proposals need review",
@@ -626,7 +626,7 @@
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 79
+     "latencyMs": 78
     }
    }
   },
@@ -640,10 +640,10 @@
  "byKind": {
   "movie": 2841,
   "natok": 2465,
-  "series": 570
+  "series": 571
  },
  "complaints": {
-  "checkedAt": "2026-12-22T08:28:08.580496+00:00",
+  "checkedAt": "2026-12-22T09:28:40.104618+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -4903,13 +4903,13 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 14.0,
+   "ageHours": 15.0,
    "entries": 5858,
    "present": true
   },
   "checkedDate": "2026-12-22",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 5876,
+  "feedEntries": 5877,
   "hosts": [
    {
     "feedEntries": 5876,
@@ -5088,6 +5088,11 @@
   },
   {
    "addedDate": "2026-12-22",
+   "kind": "series",
+   "name": "FULLMy Dear Guardian DrXia is Reprimanded by Liang Muze"
+  },
+  {
+   "addedDate": "2026-12-22",
    "kind": "movie",
    "name": "Express Khiladi"
   },
@@ -5105,109 +5110,104 @@
    "addedDate": "2026-12-22",
    "kind": "natok",
    "name": "Chirokal Tumi Je Amar"
-  },
-  {
-   "addedDate": "2026-12-22",
-   "kind": "natok",
-   "name": "Bolte Chai"
   }
  ],
  "providerHealth": {
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 79
+   "latencyMs": 78
   }
  },
  "searchLearning": {
   "a-rated": {
    "adds": 0.5,
-   "checks": 37.1,
+   "checks": 37.4,
    "lastDate": "2026-12-22"
   },
   "bangladeshi-movie": {
    "adds": 0.0,
-   "checks": 37.9,
+   "checks": 38.1,
    "lastDate": "2026-12-22"
   },
   "bengali-dubbed": {
    "adds": 0.0,
-   "checks": 160.6,
+   "checks": 156.5,
    "lastDate": "2026-12-22"
   },
   "cartoon-animation": {
-   "adds": 1.2,
-   "checks": 110.9,
+   "adds": 1.1,
+   "checks": 109.8,
    "lastDate": "2026-12-22"
   },
   "documentary": {
    "adds": 0.5,
-   "checks": 37.9,
+   "checks": 38.1,
    "lastDate": "2026-12-22"
   },
   "hindi-dubbed": {
-   "adds": 1.4,
-   "checks": 162.9,
+   "adds": 1.3,
+   "checks": 164.6,
    "lastDate": "2026-12-22"
   },
   "hindi-movie": {
    "adds": 0.5,
-   "checks": 37.9,
+   "checks": 38.1,
    "lastDate": "2026-12-22"
   },
   "islamic-priority": {
-   "adds": 0.8,
-   "checks": 140.8,
+   "adds": 0.7,
+   "checks": 142.7,
    "lastDate": "2026-12-22"
   },
   "kolkata-regional": {
    "adds": 0.0,
-   "checks": 37.9,
+   "checks": 38.1,
    "lastDate": "2026-12-22"
   },
   "natok": {
-   "adds": 3.1,
-   "checks": 75.9,
+   "adds": 2.8,
+   "checks": 76.3,
    "lastDate": "2026-12-22"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 29.9,
+   "checks": 30.9,
    "lastDate": "2026-12-22"
   },
   "request": {
    "adds": 0.0,
-   "checks": 188.2,
+   "checks": 189.4,
    "lastDate": "2026-12-22"
   },
   "series": {
-   "adds": 2.2,
-   "checks": 75.9,
+   "adds": 2.0,
+   "checks": 76.3,
    "lastDate": "2026-12-22"
   },
   "telefilm": {
-   "adds": 1.6,
-   "checks": 37.9,
+   "adds": 1.4,
+   "checks": 38.1,
    "lastDate": "2026-12-22"
   },
   "urdu-dubbed": {
-   "adds": 0.5,
-   "checks": 141.0,
+   "adds": 1.4,
+   "checks": 138.9,
    "lastDate": "2026-12-22"
   },
   "urdu-movie": {
    "adds": 0.0,
-   "checks": 37.9,
+   "checks": 38.1,
    "lastDate": "2026-12-22"
   },
   "web-series": {
-   "adds": 1.1,
-   "checks": 37.9,
+   "adds": 1.0,
+   "checks": 38.1,
    "lastDate": "2026-12-22"
   },
   "world-movie": {
    "adds": 0.5,
-   "checks": 75.0,
+   "checks": 75.5,
    "lastDate": "2026-12-22"
   }
  },
@@ -5221,6 +5221,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    rc = _main()\n         ^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 8321, in _main\n    return run_replace_dead(args)\n           ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4854, in run_replace_dead\n    _write_feed(args.root, feed, style=\"pretty\",\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2980, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2878, in _validate_feed_candidate\n    raise FeedGuardError(\nFeedGuardError: episode count would drop 27349 -> 27316 (33 episodes lost; guard allows at most 20) — stale snapshot clobber refused"
  },
- "totalTitles": 5876,
+ "totalTitles": 5877,
  "windowDays": 7
 }
