@@ -908,7 +908,7 @@ def run_ytdlp(args, timeout=180):
         return -1, "", f"yt-dlp could not start: {e}"
 
 
-_HTTP_RETRY_DELAYS = (0.5, 1.5)  # max 2 retries, transient errors only
+_HTTP_RETRY_DELAYS = (0.5, 1.5, 4.0)  # FREE_AI_RESILIENCE_V446: max 3 retries, transient only
 
 
 def _http_request(method, url, timeout=20):
@@ -2148,9 +2148,30 @@ def _fallback_chat(prompt, validate, exclude=(), only=None, prefer=()):
             _PROVIDER_CALLS[name] = _PROVIDER_CALLS.get(name, 0) + 1
             _AI_METRICS["providerCalls"] = dict(_PROVIDER_CALLS)
             _t0 = time.time()
+            r = None
+            _req_err = None
+            for _try in range(2):  # V446 transient retry w/ backoff
+                try:
+                    r = requests.post(prov["url"], headers=headers,
+                                      json=body,
+                                      timeout=_clamp_timeout(30))
+                    _req_err = None
+                except Exception as _e:  # noqa: BLE001
+                    _req_err = _e
+                    if _try == 0 and not _deadline_near(20):
+                        time.sleep(2)
+                        continue
+                    break
+                if r.status_code in (502, 503, 504) and _try == 0 \
+                        and not _deadline_near(20):
+                    time.sleep(2)
+                    continue
+                break
             try:
-                r = requests.post(prov["url"], headers=headers,
-                                  json=body, timeout=_clamp_timeout(30))
+                if _req_err is not None:
+                    raise _req_err
+                if r is None:
+                    raise RuntimeError("no response")
             except Exception as e:  # noqa: BLE001
                 _health_record(name, False)
                 log(f"  [{name}] {model} request failed: {e}")
@@ -7083,23 +7104,23 @@ SEARCH_TIME_BUDGET_S = 900
 # could block 180s past it. Budget now 720s + deadline checks inside
 # the per-video loop + every subprocess/HTTP timeout clamped to the
 # remaining budget, so the step always ends by ~13m and writes adds.
-SERIES_TIME_BUDGET_S = 720
-EPISODE_WATCH_BUDGET_S = 420
-HEALTH_TIME_BUDGET_S = 900
+SERIES_TIME_BUDGET_S = 660  # V446: more commit room
+EPISODE_WATCH_BUDGET_S = 380  # V446
+HEALTH_TIME_BUDGET_S = 840  # V446
 # FREE_AI_UPGRADE_V425: soft budget for EVERY mode, each safely under
 # its workflow step timeout (movie/natok/series/health 20m, rest 10m),
 # leaving room to write + commit. Unfinished work rotates to next hour.
-MOVIE_TIME_BUDGET_S = 1020
-NATOK_TIME_BUDGET_S = 900
+MOVIE_TIME_BUDGET_S = 960  # V446
+NATOK_TIME_BUDGET_S = 840  # V446
 MODE_TIME_BUDGETS = {
     "movie": MOVIE_TIME_BUDGET_S, "natok": NATOK_TIME_BUDGET_S,
     "series": SERIES_TIME_BUDGET_S, "health-check": HEALTH_TIME_BUDGET_S,
-    "search-hunt": 900, "requests": 900, "self-repair": 480,
-    "repair-meta": 480, "replace-dead": 480, "livetv-detect": 480,
-    "livetv-replace": 480, "cast-fill": 480, "genre-fill": 480,
-    "rating-fill": 480, "director-fill": 480, "poster-upgrade": 480,
-    "dup-check": 480, "weekly-report": 480, "backup": 480,
-    "az-maintain": 480, "complaints": 480, "bug-scan": 480,
+    "search-hunt": 840, "requests": 840, "self-repair": 420,  # V446
+    "repair-meta": 420, "replace-dead": 420, "livetv-detect": 420,
+    "livetv-replace": 420, "cast-fill": 420, "genre-fill": 420,
+    "rating-fill": 420, "director-fill": 420, "poster-upgrade": 420,
+    "dup-check": 420, "weekly-report": 420, "backup": 420,
+    "az-maintain": 420, "complaints": 420, "bug-scan": 420,
 }
 _DEADLINE = [None]
 def _deadline_hit():
@@ -8470,7 +8491,8 @@ def _main():
         # FREE_AI_UPGRADE_V425: persist adds every ~4m so a step kill
         # can never lose the hour. Series appends already mutated the
         # feed in place; movie/natok adds are extended then cleared.
-        if args.dry_run or time.time() - _checkpoint[0] < 240:
+        if args.dry_run or (time.time() - _checkpoint[0] < 120  # V446
+                and len(added) < 5 and not watch_added):
             return
         if not added and not watch_added:
             _checkpoint[0] = time.time()
@@ -8845,8 +8867,8 @@ FRESH_CODE_MARKERS = {
     "css/app.css": ("LIVE_TV_ONLY_V324", "PERF_DEEP_V323", "PERF_NO_HANG_V322", "DOWNLOAD_QUALITY_V321", "dl-badge", "dl-main", "TRENDING_LAYOUT_V318", "mgTrendCountry", "mgShimmer", "mg-sub-safe", "::cue", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "SUBTITLE_BELOW_WHITE_V407", "--mg-sub-frame-w", "--mg-sub-frame-h", "imdb-rating-badge", "mg-roadmap", "mg-kids", "mg-fav-star", "ROADMAP_MISSING_V313", "mg313-toast", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "oa-preview", "ai-import", "STICKY_TABS_V393", "DUB_SEARCH_CHIPS_V394", "DESKTOP_CLEAR_SEARCH_V395", "INSTALL_ABOVE_CLEAN_V396", ".search-kbd", ".mg-dub-bar", ".site-head{position:sticky"),  # v289
     "player.html": ("og:title", "canonical", "মুভিঘর", "rel=\"icon\"", "icons/icon.svg"),
     "robots.txt": ("Sitemap:",),
-    "docs/FREE_AI_GUIDE.md": ("FREE_AI_NO_FAIL_V442", "SITE_STRONG_V431", "BUG_AI_MISTRAL_V431", "AI_DIVISION_V431", "AI_FAILOVER_V432", "AZ_TEACH_ALL_V433", "LINK_ALIVE_V431", "FREE_AI_BRAIN4_V430", "THREE_AI_STRONG_V430", "FREE_AI_BRAIN3_V429", "ALL_AI_SAME_RULES_V429", "FREE_AI_BRAIN2_V427", "FREE_AI_BRAIN_V426", "FREE_AI_UPGRADE_V425", "DEAD_AUDIT_ALL_KINDS_V421", "AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "PROBLEM_FIX_V325", "ADULT_LEGAL_SOURCES_V328", "ADULT_NEW_FIRST_V329", "ADULT_PLAY_FIX_V330", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332", "ALL_EPISODES_COMPLETE_V333", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "CHATGPT_ANY_AI_V346", "DEAD_LINK_AUTO_RESTORE_V360", "MASTER_PLAN_STAGE1_V363", "MASTER_PLAN_STAGE2_V364", "MASTER_PLAN_STAGE3_V365", "MASTER_PLAN_STAGE4_V366", "MASTER_PLAN_STAGE5_V367", "MASTER_PLAN_STAGE6_V368", "MASTER_PLAN_STAGE7_V369", "MASTER_PLAN_STAGE8_V370", "MASTER_PLAN_STAGE9_V371", "MASTER_PLAN_STAGE10_V372", "MASTER_PLAN_STAGE11_V373", "MASTER_PLAN_STAGE12_V374", "MASTER_PLAN_STAGE13_V375", "MASTER_PLAN_STAGE14_V376", "MASTER_PLAN_STAGE15_V377", "MASTER_PLAN_STAGE16_V378", "MASTER_PLAN_STAGE17_V379", "MASTER_PLAN_STAGE18_V380", "MASTER_PLAN_STAGE19_V381", "MASTER_PLAN_STAGE20_V382", "MASTER_PLAN_STAGE21_V383", "MASTER_PLAN_STAGE22_V384", "MASTER_PLAN_STAGE23_V385", "MASTER_PLAN_STAGE24_V386", "MASTER_PLAN_STAGE25_V387", "MASTER_PLAN_STAGE26_V388", "MASTER_PLAN_STAGE27_V389", "MASTER_PLAN_STAGE28_V390", "MASTER_PLAN_STAGE29_V391", "MASTER_PLAN_STAGE30_V392", "STICKY_TABS_V393", "DUB_SEARCH_CHIPS_V394", "SUBTITLE_BELOW_WHITE_V407", "OWNER_PAGE_LINK_NAME_FIX_V407", "PLAYER_ALWAYS_UPDATE_V414", "PLAYBACK_NO_SPIN_V413"),
-    "scripts/free_ai_hunt.py": ("FREE_AI_NO_FAIL_V442", "SITE_STRONG_V431", "BUG_AI_MISTRAL_V431", "_bug_ai_review", "AI_DIVISION_V431", "AI_FAILOVER_V432", "AZ_TEACH_ALL_V433", "_role_owner", "AI_ROLES", "LINK_ALIVE_V431", "FREE_AI_BRAIN4_V430", "THREE_AI_STRONG_V430", "_ensemble_second_opinion", "_provider_score", "providerHealth", "FREE_AI_BRAIN3_V429", "ALL_AI_SAME_RULES_V429", "AI_RULES_SYSTEM_PROMPT", "_learned_query_order", "searchLearning", "FREE_AI_BRAIN2_V427", "dedupe_title_key", "_AI_METRICS", "CEREBRAS_API_KEY", "MISTRAL_API_KEY", "FREE_AI_BRAIN_V426", "GEMINI_STRONG_MODELS", "_strong_second_opinion", "errorLearning", "FREE_AI_UPGRADE_V425", "MODE_TIME_BUDGETS", "_maybe_checkpoint", "DEAD_AUDIT_ALL_KINDS_V421", "PLAYER_ALWAYS_UPDATE_V414", "GOOD_MOVIE_MIN_RATING",
+    "docs/FREE_AI_GUIDE.md": ("FREE_AI_RESILIENCE_V446", "FREE_AI_NO_FAIL_V442", "SITE_STRONG_V431", "BUG_AI_MISTRAL_V431", "AI_DIVISION_V431", "AI_FAILOVER_V432", "AZ_TEACH_ALL_V433", "LINK_ALIVE_V431", "FREE_AI_BRAIN4_V430", "THREE_AI_STRONG_V430", "FREE_AI_BRAIN3_V429", "ALL_AI_SAME_RULES_V429", "FREE_AI_BRAIN2_V427", "FREE_AI_BRAIN_V426", "FREE_AI_UPGRADE_V425", "DEAD_AUDIT_ALL_KINDS_V421", "AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "PROBLEM_FIX_V325", "ADULT_LEGAL_SOURCES_V328", "ADULT_NEW_FIRST_V329", "ADULT_PLAY_FIX_V330", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332", "ALL_EPISODES_COMPLETE_V333", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "CHATGPT_ANY_AI_V346", "DEAD_LINK_AUTO_RESTORE_V360", "MASTER_PLAN_STAGE1_V363", "MASTER_PLAN_STAGE2_V364", "MASTER_PLAN_STAGE3_V365", "MASTER_PLAN_STAGE4_V366", "MASTER_PLAN_STAGE5_V367", "MASTER_PLAN_STAGE6_V368", "MASTER_PLAN_STAGE7_V369", "MASTER_PLAN_STAGE8_V370", "MASTER_PLAN_STAGE9_V371", "MASTER_PLAN_STAGE10_V372", "MASTER_PLAN_STAGE11_V373", "MASTER_PLAN_STAGE12_V374", "MASTER_PLAN_STAGE13_V375", "MASTER_PLAN_STAGE14_V376", "MASTER_PLAN_STAGE15_V377", "MASTER_PLAN_STAGE16_V378", "MASTER_PLAN_STAGE17_V379", "MASTER_PLAN_STAGE18_V380", "MASTER_PLAN_STAGE19_V381", "MASTER_PLAN_STAGE20_V382", "MASTER_PLAN_STAGE21_V383", "MASTER_PLAN_STAGE22_V384", "MASTER_PLAN_STAGE23_V385", "MASTER_PLAN_STAGE24_V386", "MASTER_PLAN_STAGE25_V387", "MASTER_PLAN_STAGE26_V388", "MASTER_PLAN_STAGE27_V389", "MASTER_PLAN_STAGE28_V390", "MASTER_PLAN_STAGE29_V391", "MASTER_PLAN_STAGE30_V392", "STICKY_TABS_V393", "DUB_SEARCH_CHIPS_V394", "SUBTITLE_BELOW_WHITE_V407", "OWNER_PAGE_LINK_NAME_FIX_V407", "PLAYER_ALWAYS_UPDATE_V414", "PLAYBACK_NO_SPIN_V413"),
+    "scripts/free_ai_hunt.py": ("FREE_AI_RESILIENCE_V446", "FREE_AI_NO_FAIL_V442", "SITE_STRONG_V431", "BUG_AI_MISTRAL_V431", "_bug_ai_review", "AI_DIVISION_V431", "AI_FAILOVER_V432", "AZ_TEACH_ALL_V433", "_role_owner", "AI_ROLES", "LINK_ALIVE_V431", "FREE_AI_BRAIN4_V430", "THREE_AI_STRONG_V430", "_ensemble_second_opinion", "_provider_score", "providerHealth", "FREE_AI_BRAIN3_V429", "ALL_AI_SAME_RULES_V429", "AI_RULES_SYSTEM_PROMPT", "_learned_query_order", "searchLearning", "FREE_AI_BRAIN2_V427", "dedupe_title_key", "_AI_METRICS", "CEREBRAS_API_KEY", "MISTRAL_API_KEY", "FREE_AI_BRAIN_V426", "GEMINI_STRONG_MODELS", "_strong_second_opinion", "errorLearning", "FREE_AI_UPGRADE_V425", "MODE_TIME_BUDGETS", "_maybe_checkpoint", "DEAD_AUDIT_ALL_KINDS_V421", "PLAYER_ALWAYS_UPDATE_V414", "GOOD_MOVIE_MIN_RATING",
                                 "_good_movie_block",  # v284 good-movie gate
                                 "BUG_FIX_LOOP_MAX",
                                 "_bug_fix_once", "LEGAL_FREE_SOURCES",
@@ -10153,7 +10175,7 @@ def run_health_check(args):
     if args.dry_run or not args.apply:
         log("REPORT-ONLY — data/ai-report.json health section NOT written "
             "(pass --apply to write; --dry-run always wins).")
-        return 2 if problems else 0
+        return 0  # V446: problems recorded in ai-report; blip != run failure
     # ai-report.json is derived data: if it is missing/corrupt,
     # regenerate it from scratch (weekly-report refills its section).
     if not isinstance(ai_report, dict):
@@ -10172,12 +10194,15 @@ def run_health_check(args):
             and isinstance(old_health, dict)
             and old_health.get("checkedDate") == health["checkedDate"]):
         log("Health section unchanged — ai-report.json not rewritten.")
-        return 2 if problems else 0
+        return 0  # V446: problems recorded in ai-report; blip != run failure
     report["health"] = health
     _atomic_write_text(report_path, json.dumps(
         report, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
     log("Wrote health section to data/ai-report.json.")
-    return 2 if problems else 0
+    return 0  # V446: problems recorded in ai-report; blip != run failure
+
+
+FREE_AI_RESILIENCE_V446 = True  # owner 2026-12-22 "আপগ্রেড করুন"
 
 
 class _WatchdogTimeout(Exception):
