@@ -6,20 +6,20 @@
  },
  "addedLast7DaysTotal": 1534,
  "bugScan": {
-  "checkedAt": "2026-12-22T11:27:20.245002+00:00",
+  "checkedAt": "2026-12-22T12:30:14.021062+00:00",
   "entries": 5880,
   "counts": {
-   "missing poster": 5737,
+   "missing poster": 5735,
    "missing year": 77,
    "missing genre": 117,
-   "missing cast": 664,
+   "missing cast": 663,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
    "series no episodes": 2,
    "statusAgeHours": 0.0,
    "swPrefix": "movieghar",
-   "swVersion": "v444",
+   "swVersion": "v445",
    "brandMovieghar": 30,
    "brandLegacy": 0,
    "singleEpisodeSeries": 45,
@@ -461,11 +461,11 @@
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "metadataPct": {
-    "cast": 76.6,
+    "cast": 76.7,
     "genre": 95.9,
-    "rating": 28.8,
-    "poster": 2.4,
-    "director": 28.5
+    "rating": 28.9,
+    "poster": 2.5,
+    "director": 28.9
    },
    "aiRulesMarker": "ALL_AI_SAME_RULES_V429",
    "aiBrainMarker": "SITE_STRONG_V431",
@@ -478,20 +478,20 @@
    "freshness": {
     "rule": "কোড/ডেটা পুরনো হলেই দ্রুত আপডেট; সবকিছু সবসময় নতুন রাখতে হবে (guide rules 11-13)",
     "bugs": [
-     "stale: manifest version v439 != sw v444"
+     "stale: manifest version v439 != sw v445"
     ],
     "proposals": [],
     "autoFixable": [
      "manifest.webmanifest version"
     ],
     "swPrefix": "movieghar",
-    "swVersion": "v444",
+    "swVersion": "v445",
     "statusAgeHours": 0.0,
     "statusTitles": 5880,
-    "appVersion": "v444",
+    "appVersion": "v445",
     "manifestVersion": "v439",
     "sitemapLastmod": "2026-12-22",
-    "backupAgeHours": 17.0,
+    "backupAgeHours": 18.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-22",
     "daysSinceNewest": 0,
@@ -502,7 +502,7 @@
   "bugs": [
    "2 entries: series no episodes",
    "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
-   "stale: manifest version v439 != sw v444"
+   "stale: manifest version v439 != sw v445"
   ],
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
@@ -524,7 +524,7 @@
    "remainingBugs": [
     "2 entries: series no episodes",
     "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
-    "stale: manifest version v439 != sw v444"
+    "stale: manifest version v439 != sw v445"
    ],
    "converged": false
   },
@@ -626,7 +626,7 @@
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 109
+     "latencyMs": 99
     }
    }
   },
@@ -643,7 +643,7 @@
   "series": 571
  },
  "complaints": {
-  "checkedAt": "2026-12-22T11:27:10.434703+00:00",
+  "checkedAt": "2026-12-22T12:30:04.142935+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -4932,7 +4932,7 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 17.0,
+   "ageHours": 18.0,
    "entries": 5858,
    "present": true
   },
@@ -4941,13 +4941,13 @@
   "feedEntries": 5880,
   "hosts": [
    {
-    "feedEntries": 5879,
+    "feedEntries": 5920,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 5879,
+    "feedEntries": 5920,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -4970,7 +4970,7 @@
   "site": "Movieghar",
   "status": "ok",
   "swPrefix": "movieghar",
-  "swVersion": 444,
+  "swVersion": 445,
   "verdict": "ok"
  },
  "lastRestore": {
@@ -5037,7 +5037,7 @@
  ],
  "mergeProposalsDate": "2026-12-22",
  "moviesTotal": 2843,
- "moviesWithCast": 2179,
+ "moviesWithCast": 2180,
  "moviesWithGenre": 2727,
  "newestTitles": [
   {
@@ -5145,98 +5145,98 @@
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 109
+   "latencyMs": 99
   }
  },
  "searchLearning": {
   "a-rated": {
    "adds": 0.5,
-   "checks": 37.9,
+   "checks": 38.1,
    "lastDate": "2026-12-22"
   },
   "bangladeshi-movie": {
    "adds": 0.0,
-   "checks": 38.5,
+   "checks": 38.6,
    "lastDate": "2026-12-22"
   },
   "bengali-dubbed": {
    "adds": 0.0,
-   "checks": 155.2,
+   "checks": 157.7,
    "lastDate": "2026-12-22"
   },
   "cartoon-animation": {
-   "adds": 0.9,
-   "checks": 107.0,
+   "adds": 0.8,
+   "checks": 108.3,
    "lastDate": "2026-12-22"
   },
   "documentary": {
    "adds": 0.5,
-   "checks": 38.5,
+   "checks": 38.6,
    "lastDate": "2026-12-22"
   },
   "hindi-dubbed": {
-   "adds": 2.1,
-   "checks": 167.5,
+   "adds": 1.9,
+   "checks": 168.8,
    "lastDate": "2026-12-22"
   },
   "hindi-movie": {
    "adds": 0.5,
-   "checks": 38.5,
+   "checks": 38.6,
    "lastDate": "2026-12-22"
   },
   "islamic-priority": {
    "adds": 0.5,
-   "checks": 146.0,
+   "checks": 145.4,
    "lastDate": "2026-12-22"
   },
   "kolkata-regional": {
    "adds": 0.0,
-   "checks": 38.5,
+   "checks": 38.6,
    "lastDate": "2026-12-22"
   },
   "natok": {
-   "adds": 3.2,
-   "checks": 77.0,
+   "adds": 2.9,
+   "checks": 77.3,
    "lastDate": "2026-12-22"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 29.9,
+   "checks": 30.9,
    "lastDate": "2026-12-22"
   },
   "request": {
    "adds": 0.0,
-   "checks": 185.8,
+   "checks": 184.2,
    "lastDate": "2026-12-22"
   },
   "series": {
-   "adds": 1.6,
-   "checks": 77.0,
+   "adds": 1.4,
+   "checks": 77.3,
    "lastDate": "2026-12-22"
   },
   "telefilm": {
-   "adds": 1.2,
-   "checks": 38.5,
+   "adds": 1.1,
+   "checks": 38.6,
    "lastDate": "2026-12-22"
   },
   "urdu-dubbed": {
-   "adds": 1.2,
-   "checks": 140.3,
+   "adds": 1.1,
+   "checks": 144.3,
    "lastDate": "2026-12-22"
   },
   "urdu-movie": {
    "adds": 0.0,
-   "checks": 38.5,
+   "checks": 38.6,
    "lastDate": "2026-12-22"
   },
   "web-series": {
-   "adds": 0.8,
-   "checks": 38.5,
+   "adds": 0.7,
+   "checks": 38.6,
    "lastDate": "2026-12-22"
   },
   "world-movie": {
    "adds": 0.5,
-   "checks": 76.4,
+   "checks": 76.8,
    "lastDate": "2026-12-22"
   }
  },

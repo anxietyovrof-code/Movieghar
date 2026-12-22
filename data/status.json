@@ -1,16 +1,16 @@
 {
- "checkedAt": "2026-12-22T18:23:02.666991+06:00",
+ "checkedAt": "2026-12-22T18:30:13.246515+06:00",
  "liveChannels": 102,
  "recentFixes": [
-  "v446: ৪০টা টাইটেল ও ১৪টা পর্ব যোগ (পেন্ডিং বান্ডল)",
-  "v446: NBC News NOW-এর মরা লাইভ আইডি বদলে নতুন অফিসিয়াল 1080p লাইভ দেওয়া হয়েছে",
-  "v445: NBC News NOW ও Super Simple Songs-এর লাইভ আইডি বদলানো হয়েছে"
+  "সাইট হেলথ চেক: দুই হোস্ট ঠিক আছে (v445)",
+  "v445: NBC News NOW ও Super Simple Songs-এর লাইভ আইডি বদলানো হয়েছে",
+  "v441: Motu Patlu (Bengali) Episode 349 যোগ, feed compact করা হয়েছে"
  ],
  "titles": {
-  "movies": 2867,
-  "natoks": 2482,
+  "total": 5880,
+  "movies": 2843,
   "series": 571,
-  "total": 5920
+  "natoks": 2466
  },
- "version": "v446"
+ "version": "v445"
 }
