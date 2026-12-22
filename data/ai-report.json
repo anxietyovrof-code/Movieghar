@@ -1,18 +1,18 @@
 {
  "addedLast7Days": {
-  "movie": 913,
-  "natok": 485,
+  "movie": 914,
+  "natok": 486,
   "series": 133
  },
- "addedLast7DaysTotal": 1531,
+ "addedLast7DaysTotal": 1533,
  "bugScan": {
-  "checkedAt": "2026-12-22T09:28:55.009976+00:00",
-  "entries": 5877,
+  "checkedAt": "2026-12-22T10:26:29.991705+00:00",
+  "entries": 5879,
   "counts": {
-   "missing poster": 5736,
+   "missing poster": 5738,
    "missing year": 77,
-   "missing genre": 115,
-   "missing cast": 663,
+   "missing genre": 116,
+   "missing cast": 664,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
@@ -38,9 +38,9 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 571,
-    "episodes": 27411,
+    "episodes": 27415,
     "singleEpisodeSeries": 37,
-    "gappedSeries": 76,
+    "gappedSeries": 75,
     "reminderQueue": [
      {
       "name": "Bazaar",
@@ -457,11 +457,11 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 27411,
+   "totalEpisodes": 27415,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "metadataPct": {
-    "cast": 76.7,
+    "cast": 76.6,
     "genre": 96.0,
     "rating": 28.8,
     "poster": 2.4,
@@ -487,11 +487,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v444",
     "statusAgeHours": 0.0,
-    "statusTitles": 5877,
+    "statusTitles": 5879,
     "appVersion": "v444",
     "manifestVersion": "v439",
     "sitemapLastmod": "2026-12-22",
-    "backupAgeHours": 15.0,
+    "backupAgeHours": 16.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-22",
     "daysSinceNewest": 0,
@@ -509,7 +509,7 @@
    "cast-fill mode fills hero names hourly",
    "poster-upgrade mode repairs posters hourly",
    "45 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 37 single-episode + 76 gapped series on the hourly watch queue (see counts.episodeWatch)",
+   "episode-watch reminder: 37 single-episode + 75 gapped series on the hourly watch queue (see counts.episodeWatch)",
    "az-maintain auto-refreshes stale derived files this run: manifest.webmanifest version"
   ],
   "note": "code/player never auto-edited; proposals need review",
@@ -626,7 +626,7 @@
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 78
+     "latencyMs": 76
     }
    }
   },
@@ -638,12 +638,12 @@
   ]
  },
  "byKind": {
-  "movie": 2841,
-  "natok": 2465,
+  "movie": 2842,
+  "natok": 2466,
   "series": 571
  },
  "complaints": {
-  "checkedAt": "2026-12-22T09:28:40.104618+00:00",
+  "checkedAt": "2026-12-22T10:26:21.978656+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -4903,22 +4903,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 15.0,
+   "ageHours": 16.0,
    "entries": 5858,
    "present": true
   },
   "checkedDate": "2026-12-22",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 5877,
+  "feedEntries": 5879,
   "hosts": [
    {
-    "feedEntries": 5876,
+    "feedEntries": 5877,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 5876,
+    "feedEntries": 5877,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -5007,7 +5007,7 @@
   }
  ],
  "mergeProposalsDate": "2026-12-22",
- "moviesTotal": 2841,
+ "moviesTotal": 2842,
  "moviesWithCast": 2178,
  "moviesWithGenre": 2727,
  "newestTitles": [
@@ -5015,6 +5015,11 @@
    "addedDate": "2026-12-22",
    "kind": "natok",
    "name": "যাওয়া আসার মাঝে"
+  },
+  {
+   "addedDate": "2026-12-22",
+   "kind": "natok",
+   "name": "ভালোবাসার দীর্ঘশ্বাস"
   },
   {
    "addedDate": "2026-12-22",
@@ -5099,115 +5104,110 @@
   {
    "addedDate": "2026-12-22",
    "kind": "movie",
-   "name": "Darshan Rashmika Mandana's YAJAMANA"
+   "name": "Desi Kattey Suniel Shetty का दमदार एक्शन Jay Bhanushali"
   },
   {
    "addedDate": "2026-12-22",
    "kind": "movie",
-   "name": "DRIVING LICENCE"
-  },
-  {
-   "addedDate": "2026-12-22",
-   "kind": "natok",
-   "name": "Chirokal Tumi Je Amar"
+   "name": "Darshan Rashmika Mandana's YAJAMANA"
   }
  ],
  "providerHealth": {
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 78
+   "latencyMs": 76
   }
  },
  "searchLearning": {
   "a-rated": {
    "adds": 0.5,
-   "checks": 37.4,
+   "checks": 37.7,
    "lastDate": "2026-12-22"
   },
   "bangladeshi-movie": {
    "adds": 0.0,
-   "checks": 38.1,
+   "checks": 38.3,
    "lastDate": "2026-12-22"
   },
   "bengali-dubbed": {
    "adds": 0.0,
-   "checks": 156.5,
+   "checks": 155.8,
    "lastDate": "2026-12-22"
   },
   "cartoon-animation": {
-   "adds": 1.1,
-   "checks": 109.8,
+   "adds": 1.0,
+   "checks": 107.8,
    "lastDate": "2026-12-22"
   },
   "documentary": {
    "adds": 0.5,
-   "checks": 38.1,
+   "checks": 38.3,
    "lastDate": "2026-12-22"
   },
   "hindi-dubbed": {
-   "adds": 1.3,
-   "checks": 164.6,
+   "adds": 1.2,
+   "checks": 166.1,
    "lastDate": "2026-12-22"
   },
   "hindi-movie": {
    "adds": 0.5,
-   "checks": 38.1,
+   "checks": 38.3,
    "lastDate": "2026-12-22"
   },
   "islamic-priority": {
-   "adds": 0.7,
-   "checks": 142.7,
+   "adds": 0.6,
+   "checks": 144.4,
    "lastDate": "2026-12-22"
   },
   "kolkata-regional": {
    "adds": 0.0,
-   "checks": 38.1,
+   "checks": 38.3,
    "lastDate": "2026-12-22"
   },
   "natok": {
-   "adds": 2.8,
-   "checks": 76.3,
+   "adds": 2.5,
+   "checks": 76.7,
    "lastDate": "2026-12-22"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 30.9,
+   "checks": 28.8,
    "lastDate": "2026-12-22"
   },
   "request": {
    "adds": 0.0,
-   "checks": 189.4,
+   "checks": 187.5,
    "lastDate": "2026-12-22"
   },
   "series": {
-   "adds": 2.0,
-   "checks": 76.3,
+   "adds": 1.8,
+   "checks": 76.7,
    "lastDate": "2026-12-22"
   },
   "telefilm": {
-   "adds": 1.4,
-   "checks": 38.1,
+   "adds": 1.3,
+   "checks": 38.3,
    "lastDate": "2026-12-22"
   },
   "urdu-dubbed": {
-   "adds": 1.4,
-   "checks": 138.9,
+   "adds": 1.3,
+   "checks": 137.0,
    "lastDate": "2026-12-22"
   },
   "urdu-movie": {
    "adds": 0.0,
-   "checks": 38.1,
+   "checks": 38.3,
    "lastDate": "2026-12-22"
   },
   "web-series": {
-   "adds": 1.0,
-   "checks": 38.1,
+   "adds": 0.9,
+   "checks": 38.3,
    "lastDate": "2026-12-22"
   },
   "world-movie": {
    "adds": 0.5,
-   "checks": 75.5,
+   "checks": 76.0,
    "lastDate": "2026-12-22"
   }
  },
@@ -5221,6 +5221,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "    rc = _main()\n         ^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 8321, in _main\n    return run_replace_dead(args)\n           ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 4854, in run_replace_dead\n    _write_feed(args.root, feed, style=\"pretty\",\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2980, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2878, in _validate_feed_candidate\n    raise FeedGuardError(\nFeedGuardError: episode count would drop 27349 -> 27316 (33 episodes lost; guard allows at most 20) — stale snapshot clobber refused"
  },
- "totalTitles": 5877,
+ "totalTitles": 5879,
  "windowDays": 7
 }
