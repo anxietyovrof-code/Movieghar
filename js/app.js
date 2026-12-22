@@ -2564,7 +2564,7 @@ const LIVE_CHANNELS = [
   // v412 NBC_REFRESH_V412: rUIBfI8AZxM ended (post_live/unlisted, 2026-12-18 17:45 sweep); 7r0nbR3nnaA verified live same channel (/live resolves, is_live True, oEmbed 200 author "NBC News", "LIVE: NBC News NOW - Dec. 18").
   // v415 NBC_REFRESH_V415: 7r0nbR3nnaA ended (is_live False, 2026-12-19 05:00 sweep); UcCVR3sMY24 verified live same channel (/live resolves, is_live True, oEmbed 200 author "NBC News", "LIVE: NBC News NOW - Dec. 18").
   // v442 NBC_REFRESH_V442: UcCVR3sMY24 dead (live recording not available, 2026-12-21 17:30 sweep); AeOUDFwDesE verified live same channel (/live resolves, is_live, oEmbed 200 author "NBC News", channelId matches, 1080p, "LIVE: NBC News NOW - Dec. 21").
-  { name: 'NBC News NOW', nameBn: 'এনবিসি নিউজ নাউ', cat: 'intl', youtubeId: 'AeOUDFwDesE', liveChannel: 'UCeY0bbntWzzVIaj2z3QigXg' },
+  { name: 'NBC News NOW', nameBn: 'এনবিসি নিউজ নাউ', cat: 'intl', youtubeId: '_pHI24HBdMQ', liveChannel: 'UCeY0bbntWzzVIaj2z3QigXg' },
   // v53: CBC News + Fox Weather + CBS News 24/7 — verified 2026-12-05
   // 22:00 sweep (re-verified from 21:45 queue): CBC oEmbed "CBC News",
   // isLiveNow:true, 1080p, unbroken since 2025-04-10; Fox Weather
@@ -3040,7 +3040,7 @@ const LIVE_CHANNELS = [
   // v327: ID refreshed 2026-12-15 11:00 sweep — M93ftiZ74MI DEAD ("live stream recording is not available"); new Is3g4Kolsy8 verified live via /live, oEmbed 200 author "Super Simple Songs - Kids Songs", channelId match, is_live True, 1080p.
   // v408: ID refreshed 2026-12-18 04:15 sweep — Is3g4Kolsy8 DEAD ("live stream recording is not available"); new 0qr7F-I16Ws verified via /live, oEmbed 200 author "Super Simple Songs - Kids Songs", watch-page isLiveContent/isLive/playableInEmbed true, channelId match, started 2026-12-16T14:30:11Z, 1080p.
   // v420: ID refreshed 2026-12-20 11:30 sweep — 0qr7F-I16Ws DEAD ("live stream recording is not available", oEmbed title/author missing); new _R0REgW-0ZM verified via /live top, oEmbed 200 author "Super Simple Songs - Kids Songs", is_live True, 1080p.
-  { name: 'Super Simple Songs', nameBn: 'সুপার সিম্পল সংস', cat: 'kids', youtubeId: '_R0REgW-0ZM', liveChannel: 'UCLsooMJoIpl_7ux2jvdPB-Q' },
+  { name: 'Super Simple Songs', nameBn: 'সুপার সিম্পল সংস', cat: 'kids', youtubeId: 'LKi3iI5tnZc', liveChannel: 'UCLsooMJoIpl_7ux2jvdPB-Q' },
   { name: 'Pinkfong', nameBn: 'পিংকফং (বেবি শার্ক)', cat: 'kids', youtubeId: '-Clso8l93WU', liveChannel: 'UCcdwLMPsaU2ezNSJU1nFoBQ' },
   // v41: JOJO TV — the only verified 24/7 movie-led live channel found
   // (2026-12-05 hunt): official FAST channel of JOJO Limited, live
