@@ -1,16 +1,16 @@
 {
- "checkedAt": "2026-12-22T05:47:14.904390+06:00",
+ "checkedAt": "2026-12-22T05:21:05.931105+06:00",
  "liveChannels": 102,
  "recentFixes": [
-  "সাইট হেলথ চেক: দুই হোস্ট ঠিক আছে, status version v441 করা হয়েছে",
+  "সাইট হেলথ চেক: দুই হোস্ট ঠিক আছে, status version v443 করা হয়েছে",
   "v441: Motu Patlu (Bengali) Episode 349 যোগ, feed compact করা হয়েছে",
   "v440: JOJO TV-এর লাইভ আইডি বদলানো হয়েছে, CGTN Europe সরানো হয়েছে"
  ],
  "titles": {
-  "total": 5868,
-  "movies": 2838,
-  "series": 568,
-  "natoks": 2462
+  "total": 5866,
+  "movies": 2837,
+  "series": 569,
+  "natoks": 2460
  },
  "version": "v443"
 }
