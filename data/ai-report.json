@@ -6,7 +6,7 @@
  },
  "addedLast7DaysTotal": 1469,
  "bugScan": {
-  "checkedAt": "2026-12-23T10:27:13.252149+00:00",
+  "checkedAt": "2026-12-23T11:28:12.315305+00:00",
   "entries": 5964,
   "counts": {
    "missing poster": 5795,
@@ -486,7 +486,7 @@
     "appVersion": "v449",
     "manifestVersion": "v449",
     "sitemapLastmod": "2026-12-23",
-    "backupAgeHours": 20.9,
+    "backupAgeHours": 22.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-23",
     "daysSinceNewest": 0,
@@ -618,7 +618,7 @@
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 79
+     "latencyMs": 77
     }
    }
   },
@@ -635,7 +635,7 @@
   "series": 574
  },
  "complaints": {
-  "checkedAt": "2026-12-23T10:27:01.949602+00:00",
+  "checkedAt": "2026-12-23T11:28:03.455214+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -5850,7 +5850,7 @@
   },
   {
    "category": "data-guard",
-   "count": 2,
+   "count": 3,
    "firstDate": "2026-12-22",
    "lastDate": "2026-12-23",
    "signature": "movie:FeedGuardError"
@@ -5861,7 +5861,7 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 20.9,
+   "ageHours": 22.0,
    "entries": 5923,
    "present": true
   },
@@ -5870,13 +5870,13 @@
   "feedEntries": 5964,
   "hosts": [
    {
-    "feedEntries": 5965,
+    "feedEntries": 5966,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 5965,
+    "feedEntries": 5966,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -6018,7 +6018,7 @@
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 79
+   "latencyMs": 77
   }
  },
  "searchLearning": {
@@ -6034,12 +6034,12 @@
   },
   "bengali-dubbed": {
    "adds": 0.5,
-   "checks": 168.9,
+   "checks": 170.0,
    "lastDate": "2026-12-23"
   },
   "cartoon-animation": {
-   "adds": 1.2,
-   "checks": 114.5,
+   "adds": 1.1,
+   "checks": 115.0,
    "lastDate": "2026-12-23"
   },
   "documentary": {
@@ -6049,7 +6049,7 @@
   },
   "hindi-dubbed": {
    "adds": 0.5,
-   "checks": 176.0,
+   "checks": 172.4,
    "lastDate": "2026-12-23"
   },
   "hindi-movie": {
@@ -6058,23 +6058,23 @@
    "lastDate": "2026-12-23"
   },
   "islamic-priority": {
-   "adds": 0.9,
-   "checks": 151.0,
+   "adds": 0.8,
+   "checks": 148.9,
    "lastDate": "2026-12-23"
   },
   "kolkata-regional": {
-   "adds": 1.3,
+   "adds": 1.2,
    "checks": 39.6,
    "lastDate": "2026-12-23"
   },
   "natok": {
-   "adds": 7.8,
+   "adds": 9.0,
    "checks": 79.5,
    "lastDate": "2026-12-23"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 29.4,
+   "checks": 30.5,
    "lastDate": "2026-12-23"
   },
   "request": {
@@ -6083,18 +6083,18 @@
    "lastDate": "2026-12-23"
   },
   "series": {
-   "adds": 2.7,
-   "checks": 78.7,
+   "adds": 2.4,
+   "checks": 78.8,
    "lastDate": "2026-12-23"
   },
   "telefilm": {
-   "adds": 1.8,
+   "adds": 2.6,
    "checks": 39.6,
    "lastDate": "2026-12-23"
   },
   "urdu-dubbed": {
    "adds": 0.5,
-   "checks": 142.0,
+   "checks": 137.8,
    "lastDate": "2026-12-23"
   },
   "urdu-movie": {
@@ -6109,7 +6109,7 @@
   },
   "world-movie": {
    "adds": 0.5,
-   "checks": 78.2,
+   "checks": 77.4,
    "lastDate": "2026-12-23"
   }
  },
@@ -6121,7 +6121,7 @@
   "mode": "movie",
   "proposal": null,
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
-  "tracebackTail": "Traceback (most recent call last):\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 10226, in main\n    rc = _main()\n         ^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 8734, in _main\n    _write_feed(args.root, feed, style=\"pretty\")\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 3001, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2831, in _validate_feed_candidate\n    raise FeedGuardError(\nFeedGuardError: news-provider entry refused (FREE_AI_GUIDE rule 1): 'BanglaVision NEWS (Official)'"
+  "tracebackTail": "Traceback (most recent call last):\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 10252, in main\n    rc = _main()\n         ^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 8759, in _main\n    _write_feed(args.root, feed, style=\"pretty\")\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 3017, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2847, in _validate_feed_candidate\n    raise FeedGuardError(\nFeedGuardError: news-provider entry refused (FREE_AI_GUIDE rule 1): 'BanglaVision NEWS (Official)'"
  },
  "totalTitles": 5964,
  "windowDays": 7
