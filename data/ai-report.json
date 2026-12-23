@@ -1,18 +1,18 @@
 {
  "addedLast7Days": {
   "movie": 826,
-  "natok": 438,
-  "series": 110
+  "natok": 439,
+  "series": 111
  },
- "addedLast7DaysTotal": 1374,
+ "addedLast7DaysTotal": 1376,
  "bugScan": {
-  "checkedAt": "2026-12-23T21:27:07.194194+00:00",
-  "entries": 5976,
+  "checkedAt": "2026-12-23T22:29:00.695329+00:00",
+  "entries": 5978,
   "counts": {
-   "missing poster": 5803,
+   "missing poster": 5805,
    "missing year": 71,
    "missing genre": 121,
-   "missing cast": 662,
+   "missing cast": 661,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
@@ -22,7 +22,7 @@
    "swVersion": "v454",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 46,
+   "singleEpisodeSeries": 47,
    "singleEpisodeSample": [
     "Nokkhotrer Jalana (নক্ষত্রের জানালা)",
     "Mach Konna",
@@ -37,9 +37,9 @@
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 569,
-    "episodes": 27410,
-    "singleEpisodeSeries": 39,
+    "series": 570,
+    "episodes": 27413,
+    "singleEpisodeSeries": 40,
     "gappedSeries": 69,
     "reminderQueue": [
      {
@@ -365,6 +365,20 @@
       ]
      },
      {
+      "name": "ভূমির নিরাপত্তা ও বিরোধ নিষ্পত্তি",
+      "providerName": "My TV (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-24",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
       "name": "Alya Sometimes Hides Her Feelings in Russian Full English Dub",
       "providerName": "Crunchyroll (Official)",
       "episodes": 1,
@@ -441,24 +455,11 @@
        "single-episode",
        "recently active (running?)"
       ]
-     },
-     {
-      "name": "Highway Love Full",
-      "providerName": "MX Player by Prime Video (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-16",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)"
-      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 27410,
+   "totalEpisodes": 27413,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "metadataPct": {
@@ -466,7 +467,7 @@
     "genre": 95.8,
     "rating": 29.1,
     "poster": 2.9,
-    "director": 30.2
+    "director": 30.3
    },
    "aiRulesMarker": "ALL_AI_SAME_RULES_V429",
    "aiBrainMarker": "SITE_STRONG_V431",
@@ -488,11 +489,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v454",
     "statusAgeHours": 0.0,
-    "statusTitles": 5976,
+    "statusTitles": 5978,
     "appVersion": "v454",
     "manifestVersion": "v449",
     "sitemapLastmod": "2026-12-24",
-    "backupAgeHours": 7.9,
+    "backupAgeHours": 9.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-24",
     "daysSinceNewest": 0,
@@ -509,8 +510,8 @@
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "poster-upgrade mode repairs posters hourly",
-   "46 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 39 single-episode + 69 gapped series on the hourly watch queue (see counts.episodeWatch)",
+   "47 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 40 single-episode + 69 gapped series on the hourly watch queue (see counts.episodeWatch)",
    "az-maintain auto-refreshes stale derived files this run: manifest.webmanifest version"
   ],
   "note": "code/player never auto-edited; proposals need review",
@@ -627,7 +628,7 @@
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 83
+     "latencyMs": 84
     }
    }
   },
@@ -640,11 +641,11 @@
  },
  "byKind": {
   "movie": 2891,
-  "natok": 2516,
-  "series": 569
+  "natok": 2517,
+  "series": 570
  },
  "complaints": {
-  "checkedAt": "2026-12-23T21:26:59.459333+00:00",
+  "checkedAt": "2026-12-23T22:28:52.170559+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -5870,22 +5871,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 7.9,
+   "ageHours": 9.0,
    "entries": 5962,
    "present": true
   },
   "checkedDate": "2026-12-24",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 5976,
+  "feedEntries": 5978,
   "hosts": [
    {
-    "feedEntries": 5975,
+    "feedEntries": 5977,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 5975,
+    "feedEntries": 5977,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -5919,9 +5920,14 @@
  "mergeProposals": [],
  "mergeProposalsDate": "2026-12-24",
  "moviesTotal": 2891,
- "moviesWithCast": 2229,
+ "moviesWithCast": 2230,
  "moviesWithGenre": 2771,
  "newestTitles": [
+  {
+   "addedDate": "2026-12-24",
+   "kind": "series",
+   "name": "ভূমির নিরাপত্তা ও বিরোধ নিষ্পত্তি"
+  },
   {
    "addedDate": "2026-12-24",
    "kind": "natok",
@@ -5946,6 +5952,11 @@
    "addedDate": "2026-12-24",
    "kind": "natok",
    "name": "Nisthur"
+  },
+  {
+   "addedDate": "2026-12-24",
+   "kind": "natok",
+   "name": "Jhal Fry"
   },
   {
    "addedDate": "2026-12-24",
@@ -6011,23 +6022,13 @@
    "addedDate": "2026-12-23",
    "kind": "movie",
    "name": "Target Kolkata"
-  },
-  {
-   "addedDate": "2026-12-23",
-   "kind": "natok",
-   "name": "Shesh Prante"
-  },
-  {
-   "addedDate": "2026-12-23",
-   "kind": "natok",
-   "name": "Shahoshika (সাহসিকা)"
   }
  ],
  "providerHealth": {
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 83
+   "latencyMs": 84
   }
  },
  "searchLearning": {
@@ -6043,12 +6044,12 @@
   },
   "bengali-dubbed": {
    "adds": 0.5,
-   "checks": 169.9,
+   "checks": 170.9,
    "lastDate": "2026-12-24"
   },
   "cartoon-animation": {
    "adds": 0.5,
-   "checks": 117.2,
+   "checks": 115.5,
    "lastDate": "2026-12-24"
   },
   "documentary": {
@@ -6058,7 +6059,7 @@
   },
   "hindi-dubbed": {
    "adds": 0.5,
-   "checks": 175.5,
+   "checks": 176.0,
    "lastDate": "2026-12-24"
   },
   "hindi-movie": {
@@ -6068,42 +6069,42 @@
   },
   "islamic-priority": {
    "adds": 0.5,
-   "checks": 152.9,
+   "checks": 151.6,
    "lastDate": "2026-12-24"
   },
   "kolkata-regional": {
-   "adds": 1.2,
+   "adds": 1.1,
    "checks": 39.6,
    "lastDate": "2026-12-24"
   },
   "natok": {
-   "adds": 9.3,
+   "adds": 9.4,
    "checks": 79.5,
    "lastDate": "2026-12-24"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 31.7,
+   "checks": 29.5,
    "lastDate": "2026-12-24"
   },
   "request": {
    "adds": 0.0,
-   "checks": 186.8,
+   "checks": 184.1,
    "lastDate": "2026-12-24"
   },
   "series": {
-   "adds": 1.2,
+   "adds": 2.1,
    "checks": 79.5,
    "lastDate": "2026-12-24"
   },
   "telefilm": {
-   "adds": 2.8,
+   "adds": 2.5,
    "checks": 39.6,
    "lastDate": "2026-12-24"
   },
   "urdu-dubbed": {
    "adds": 0.5,
-   "checks": 135.0,
+   "checks": 135.5,
    "lastDate": "2026-12-24"
   },
   "urdu-movie": {
@@ -6118,7 +6119,7 @@
   },
   "world-movie": {
    "adds": 0.5,
-   "checks": 78.2,
+   "checks": 78.4,
    "lastDate": "2026-12-24"
   }
  },
@@ -6132,6 +6133,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "Traceback (most recent call last):\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 10277, in main\n    rc = _main()\n         ^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 8784, in _main\n    _write_feed(args.root, feed, style=\"pretty\")\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 3017, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2847, in _validate_feed_candidate\n    raise FeedGuardError(\nFeedGuardError: news-provider entry refused (FREE_AI_GUIDE rule 1): 'BanglaVision NEWS (Official)'"
  },
- "totalTitles": 5976,
+ "totalTitles": 5978,
  "windowDays": 7
 }
