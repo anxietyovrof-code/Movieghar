@@ -972,8 +972,16 @@ def _http_request(method, url, timeout=20):
                 return last_resp
             log(f"  [http] {method} {url[:80]} HTTP {r.status_code}, "
                 f"retry {attempt + 1}")
-        time.sleep(min(_HTTP_RETRY_DELAYS[attempt],
-                       max(0.0, (_remaining() or 99))))  # V442
+        # FREE_AI_UPGRADE_V449: jitter so parallel hourly modes do
+        # not retry in lockstep; honour a short Retry-After on 5xx.
+        _delay = _HTTP_RETRY_DELAYS[attempt] * (0.75 + (attempt + 1) * 0.17)
+        if last_resp is not None:
+            try:
+                _ra = float(last_resp.headers.get("Retry-After") or 0)
+                _delay = max(_delay, min(_ra, 8.0))
+            except (TypeError, ValueError):
+                pass
+        time.sleep(min(_delay, max(0.0, (_remaining() or 99))))  # V442
     return last_resp
 
 
@@ -2073,7 +2081,15 @@ AI_RULES_SYSTEM_PROMPT = (
     "same role when healthy), hunts all kinds hourly, episodes "
     "complete, dead-link replacement, Live TV, complaints, "
     "metadata verified-only, player frozen proposal-only. "
-    "This prompt is that book in short; never act against it.")
+    "This prompt is that book in short; never act against it. "
+    "12) FREE_AI_UPGRADE_V449 (owner 2026-12-23): same-name "
+    "duplicate pairs BOTH stay — two official uploads of one film "
+    "(same name/year/language, even same provider, different "
+    "YouTube IDs) are never deleted/merged by free AI; only the "
+    "same YouTube ID twice is a true duplicate. Hunt genuinely "
+    "good/popular movies only (IMDb 6.5+ when verifiable, no "
+    "filler), and favour good official adventure / ancient-"
+    "mystery / treasure titles when they verify.")
 _JUDGE_CACHE = {}
 
 
@@ -3029,6 +3045,11 @@ def _write_feed(root, feed, style="repo", allow_dead_ids=frozenset()):
         text = json.dumps(feed, ensure_ascii=False,
                           separators=(",", ":")) + "\n"
         reparsed = json.loads(text)
+        # FREE_AI_UPGRADE_V449: feed-size watch — compact write is
+        # the 413 defence; log size every write so growth is seen
+        # long before any push limit (never drop titles for size).
+        log(f"  feed write: {len(reparsed)} titles, "
+            f"{len(text.encode('utf-8'))} bytes compact")
         _validate_feed_candidate(reparsed, baseline_info["feed"])
         _atomic_write_text(path, text)
     except _WatchdogTimeout:
@@ -6320,9 +6341,9 @@ def _merge_proposals(dup):
     proposals = []
     groups = [(f"same YouTube ID {vid}", entries)
               for vid, entries in sorted(dup["id_dupes"].items())]
-    groups += [(f"same title+year+provider {title} ({year})", entries)
-               for (title, year, _prov), entries
-               in sorted(dup["title_dupes"].items())]
+    # FREE_AI_UPGRADE_V449: owner 2026-12-23 — same-name duplicate
+    # pairs BOTH stay (even same provider). No merge/drop proposal
+    # for title+year(+provider) pairs; only same YouTube ID above.
     for reason, entries in groups:
         ranked = sorted(entries, key=_entry_richness, reverse=True)
         proposals.append({
@@ -7175,6 +7196,8 @@ SEARCH_QUERY_POOLS = [
         ("turkish hindi dubbed full movie official", "movie", "হিন্দি ডাবড", "তুর্কি", "তুরস্ক"),
         ("hindi dubbed web series episode 1 official", "series", "হিন্দি ডাবড", "বলিউড", "ভারত"),
         ("south hindi dubbed full movie 2026 new", "movie", "হিন্দি ডাবড", "টলিউড", "ভারত"),
+        ("hindi dubbed adventure full movie ancient mystery treasure official", "movie", "হিন্দি ডাবড", "বলিউড", "ভারত"),  # V449 adventure favour
+        ("hindi dubbed fantasy adventure full movie official studio", "movie", "হিন্দি ডাবড", "বলিউড", "ভারত"),
     ]),
     ("bengali-dubbed", 3, [
         ("bangla dubbed full movie south indian", "movie", "বাংলা ডাবড", "টলিউড", "ভারত"),
@@ -7187,6 +7210,7 @@ SEARCH_QUERY_POOLS = [
         ("bangla dubbed animated full movie official", "movie", "বাংলা ডাবড", "হলিউড", "আমেরিকা"),
         ("bangla dubbed series episode 1 official deepto", "series", "বাংলা ডাবড", "তুর্কি", "তুরস্ক"),
         ("south indian bangla dubbed full movie 2025", "movie", "বাংলা ডাবড", "টলিউড", "ভারত"),
+        ("bangla dubbed adventure full movie mystery treasure official", "movie", "বাংলা ডাবড", "টলিউড", "ভারত"),  # V449
     ]),
     ("urdu-dubbed", 3, [
         ("urdu dubbed full movie turkish", "movie", "উর্দু ডাবড", "তুর্কি", "তুরস্ক"),
@@ -7268,6 +7292,7 @@ SEARCH_QUERY_POOLS = [
         ("spanish full movie english subtitles official thriller", "movie", "স্প্যানিশ", "স্প্যানিশ", "স্পেন"),
         ("indonesian full movie english subtitles official horror", "movie", "ইন্দোনেশীয়", "ইন্দোনেশীয়", "ইন্দোনেশিয়া"),
         ("thai full movie english subtitles official action", "movie", "থাই", "থাই", "থাইল্যান্ড"),
+        ("adventure full movie english subtitles official ancient mystery", "movie", "ইংরেজি", "হলিউড", "আমেরিকা"),  # V449
     ]),
     ("kolkata-regional", 1, [
         ("bengali full movie kolkata tollywood 2023 official", "movie", "বাংলা", "টালিগঞ্জ", "ভারত"),
@@ -8867,8 +8892,8 @@ FRESH_CODE_MARKERS = {
     "css/app.css": ("LIVE_TV_ONLY_V324", "PERF_DEEP_V323", "PERF_NO_HANG_V322", "DOWNLOAD_QUALITY_V321", "dl-badge", "dl-main", "TRENDING_LAYOUT_V318", "mgTrendCountry", "mgShimmer", "mg-sub-safe", "::cue", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "SUBTITLE_BELOW_WHITE_V407", "--mg-sub-frame-w", "--mg-sub-frame-h", "imdb-rating-badge", "mg-roadmap", "mg-kids", "mg-fav-star", "ROADMAP_MISSING_V313", "mg313-toast", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "oa-preview", "ai-import", "STICKY_TABS_V393", "DUB_SEARCH_CHIPS_V394", "DESKTOP_CLEAR_SEARCH_V395", "INSTALL_ABOVE_CLEAN_V396", ".search-kbd", ".mg-dub-bar", ".site-head{position:sticky"),  # v289
     "player.html": ("og:title", "canonical", "মুভিঘর", "rel=\"icon\"", "icons/icon.svg"),
     "robots.txt": ("Sitemap:",),
-    "docs/FREE_AI_GUIDE.md": ("FREE_AI_RESILIENCE_V446", "FREE_AI_NO_FAIL_V442", "SITE_STRONG_V431", "BUG_AI_MISTRAL_V431", "AI_DIVISION_V431", "AI_FAILOVER_V432", "AZ_TEACH_ALL_V433", "LINK_ALIVE_V431", "FREE_AI_BRAIN4_V430", "THREE_AI_STRONG_V430", "FREE_AI_BRAIN3_V429", "ALL_AI_SAME_RULES_V429", "FREE_AI_BRAIN2_V427", "FREE_AI_BRAIN_V426", "FREE_AI_UPGRADE_V425", "DEAD_AUDIT_ALL_KINDS_V421", "AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "PROBLEM_FIX_V325", "ADULT_LEGAL_SOURCES_V328", "ADULT_NEW_FIRST_V329", "ADULT_PLAY_FIX_V330", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332", "ALL_EPISODES_COMPLETE_V333", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "CHATGPT_ANY_AI_V346", "DEAD_LINK_AUTO_RESTORE_V360", "MASTER_PLAN_STAGE1_V363", "MASTER_PLAN_STAGE2_V364", "MASTER_PLAN_STAGE3_V365", "MASTER_PLAN_STAGE4_V366", "MASTER_PLAN_STAGE5_V367", "MASTER_PLAN_STAGE6_V368", "MASTER_PLAN_STAGE7_V369", "MASTER_PLAN_STAGE8_V370", "MASTER_PLAN_STAGE9_V371", "MASTER_PLAN_STAGE10_V372", "MASTER_PLAN_STAGE11_V373", "MASTER_PLAN_STAGE12_V374", "MASTER_PLAN_STAGE13_V375", "MASTER_PLAN_STAGE14_V376", "MASTER_PLAN_STAGE15_V377", "MASTER_PLAN_STAGE16_V378", "MASTER_PLAN_STAGE17_V379", "MASTER_PLAN_STAGE18_V380", "MASTER_PLAN_STAGE19_V381", "MASTER_PLAN_STAGE20_V382", "MASTER_PLAN_STAGE21_V383", "MASTER_PLAN_STAGE22_V384", "MASTER_PLAN_STAGE23_V385", "MASTER_PLAN_STAGE24_V386", "MASTER_PLAN_STAGE25_V387", "MASTER_PLAN_STAGE26_V388", "MASTER_PLAN_STAGE27_V389", "MASTER_PLAN_STAGE28_V390", "MASTER_PLAN_STAGE29_V391", "MASTER_PLAN_STAGE30_V392", "STICKY_TABS_V393", "DUB_SEARCH_CHIPS_V394", "SUBTITLE_BELOW_WHITE_V407", "OWNER_PAGE_LINK_NAME_FIX_V407", "PLAYER_ALWAYS_UPDATE_V414", "PLAYBACK_NO_SPIN_V413"),
-    "scripts/free_ai_hunt.py": ("FREE_AI_RESILIENCE_V446", "FREE_AI_NO_FAIL_V442", "SITE_STRONG_V431", "BUG_AI_MISTRAL_V431", "_bug_ai_review", "AI_DIVISION_V431", "AI_FAILOVER_V432", "AZ_TEACH_ALL_V433", "_role_owner", "AI_ROLES", "LINK_ALIVE_V431", "FREE_AI_BRAIN4_V430", "THREE_AI_STRONG_V430", "_ensemble_second_opinion", "_provider_score", "providerHealth", "FREE_AI_BRAIN3_V429", "ALL_AI_SAME_RULES_V429", "AI_RULES_SYSTEM_PROMPT", "_learned_query_order", "searchLearning", "FREE_AI_BRAIN2_V427", "dedupe_title_key", "_AI_METRICS", "CEREBRAS_API_KEY", "MISTRAL_API_KEY", "FREE_AI_BRAIN_V426", "GEMINI_STRONG_MODELS", "_strong_second_opinion", "errorLearning", "FREE_AI_UPGRADE_V425", "MODE_TIME_BUDGETS", "_maybe_checkpoint", "DEAD_AUDIT_ALL_KINDS_V421", "PLAYER_ALWAYS_UPDATE_V414", "GOOD_MOVIE_MIN_RATING",
+    "docs/FREE_AI_GUIDE.md": ("FREE_AI_UPGRADE_V449", "FREE_AI_RESILIENCE_V446", "FREE_AI_NO_FAIL_V442", "SITE_STRONG_V431", "BUG_AI_MISTRAL_V431", "AI_DIVISION_V431", "AI_FAILOVER_V432", "AZ_TEACH_ALL_V433", "LINK_ALIVE_V431", "FREE_AI_BRAIN4_V430", "THREE_AI_STRONG_V430", "FREE_AI_BRAIN3_V429", "ALL_AI_SAME_RULES_V429", "FREE_AI_BRAIN2_V427", "FREE_AI_BRAIN_V426", "FREE_AI_UPGRADE_V425", "DEAD_AUDIT_ALL_KINDS_V421", "AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "PROBLEM_FIX_V325", "ADULT_LEGAL_SOURCES_V328", "ADULT_NEW_FIRST_V329", "ADULT_PLAY_FIX_V330", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332", "ALL_EPISODES_COMPLETE_V333", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "CHATGPT_ANY_AI_V346", "DEAD_LINK_AUTO_RESTORE_V360", "MASTER_PLAN_STAGE1_V363", "MASTER_PLAN_STAGE2_V364", "MASTER_PLAN_STAGE3_V365", "MASTER_PLAN_STAGE4_V366", "MASTER_PLAN_STAGE5_V367", "MASTER_PLAN_STAGE6_V368", "MASTER_PLAN_STAGE7_V369", "MASTER_PLAN_STAGE8_V370", "MASTER_PLAN_STAGE9_V371", "MASTER_PLAN_STAGE10_V372", "MASTER_PLAN_STAGE11_V373", "MASTER_PLAN_STAGE12_V374", "MASTER_PLAN_STAGE13_V375", "MASTER_PLAN_STAGE14_V376", "MASTER_PLAN_STAGE15_V377", "MASTER_PLAN_STAGE16_V378", "MASTER_PLAN_STAGE17_V379", "MASTER_PLAN_STAGE18_V380", "MASTER_PLAN_STAGE19_V381", "MASTER_PLAN_STAGE20_V382", "MASTER_PLAN_STAGE21_V383", "MASTER_PLAN_STAGE22_V384", "MASTER_PLAN_STAGE23_V385", "MASTER_PLAN_STAGE24_V386", "MASTER_PLAN_STAGE25_V387", "MASTER_PLAN_STAGE26_V388", "MASTER_PLAN_STAGE27_V389", "MASTER_PLAN_STAGE28_V390", "MASTER_PLAN_STAGE29_V391", "MASTER_PLAN_STAGE30_V392", "STICKY_TABS_V393", "DUB_SEARCH_CHIPS_V394", "SUBTITLE_BELOW_WHITE_V407", "OWNER_PAGE_LINK_NAME_FIX_V407", "PLAYER_ALWAYS_UPDATE_V414", "PLAYBACK_NO_SPIN_V413"),
+    "scripts/free_ai_hunt.py": ("FREE_AI_UPGRADE_V449", "FREE_AI_RESILIENCE_V446", "FREE_AI_NO_FAIL_V442", "SITE_STRONG_V431", "BUG_AI_MISTRAL_V431", "_bug_ai_review", "AI_DIVISION_V431", "AI_FAILOVER_V432", "AZ_TEACH_ALL_V433", "_role_owner", "AI_ROLES", "LINK_ALIVE_V431", "FREE_AI_BRAIN4_V430", "THREE_AI_STRONG_V430", "_ensemble_second_opinion", "_provider_score", "providerHealth", "FREE_AI_BRAIN3_V429", "ALL_AI_SAME_RULES_V429", "AI_RULES_SYSTEM_PROMPT", "_learned_query_order", "searchLearning", "FREE_AI_BRAIN2_V427", "dedupe_title_key", "_AI_METRICS", "CEREBRAS_API_KEY", "MISTRAL_API_KEY", "FREE_AI_BRAIN_V426", "GEMINI_STRONG_MODELS", "_strong_second_opinion", "errorLearning", "FREE_AI_UPGRADE_V425", "MODE_TIME_BUDGETS", "_maybe_checkpoint", "DEAD_AUDIT_ALL_KINDS_V421", "PLAYER_ALWAYS_UPDATE_V414", "GOOD_MOVIE_MIN_RATING",
                                 "_good_movie_block",  # v284 good-movie gate
                                 "BUG_FIX_LOOP_MAX",
                                 "_bug_fix_once", "LEGAL_FREE_SOURCES",
@@ -10203,6 +10228,7 @@ def run_health_check(args):
 
 
 FREE_AI_RESILIENCE_V446 = True  # owner 2026-12-22 "আপগ্রেড করুন"
+FREE_AI_UPGRADE_V449 = True  # owner 2026-12-23 "এআই আপগ্রেড করুন": duplicate pairs both stay, adventure favour, retry jitter/Retry-After, feed-size watch
 
 
 class _WatchdogTimeout(Exception):

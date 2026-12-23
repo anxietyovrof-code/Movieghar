@@ -1859,3 +1859,14 @@ Phase 9 PWA/APK + Phase 10 Final QA, completing the 10-phase A-to-Z roadmap with
 - **সৎ সীমা:** ফ্রি provider/GitHub outage, quota শেষ — কোনো কোডই zero-failure guarantee দিতে পারে না। জানা কারণগুলো আরও কমানো হলো; ব্যর্থ হলে পরের hourly attempt নিজে ধরে নেবে, checkpoint করা add হারাবে না।
 - **Workflow নোট অপরিবর্তিত:** MISTRAL_API_KEY এখনো workflow env-এ পাস হয় না (GitHub App workflow push পারে না); Mistral ভূমিকা OpenRouter/Gemini চালায় failover-এ। মালিক workflow-তে লাইন যোগ করলে Mistral সরাসরি চালু হবে।
 - Marker `FREE_AI_RESILIENCE_V446` গাইড+কোড দুই জায়গাতেই FRESH_CODE_MARKERS-এ। Player ছোঁয়া হয়নি, কিছু ডিলিট হয়নি, piracy line অপরিবর্তিত।
+
+
+## Chapter DI — FREE_AI_UPGRADE_V449 (2026-12-23)
+<!-- FREE_AI_UPGRADE_V449 -->
+- মালিকের নির্দেশ: "এআই আপগ্রেড করুন" (2026-12-23 ১৪:০০ Dhaka)।
+- **ডুপ্লিকেট জোড়া দুইটাই থাকবে (মালিকের সিদ্ধান্ত 2026-12-23):** একই নাম+সাল+ভাষার দুইটা অফিসিয়াল আপলোড (Toby, Master, Mr. Majnu, Gold, Lift, Sabhaapathy, Mangalavaaram, Forensic — এমনকি একই provider হলেও) free AI কখনো মুছবে/merge করবে না। dup-check-এর merge প্রস্তাব এখন শুধু একই YouTube ID দুইবার থাকলেই আসবে; title+year জোড়া শুধু info। v428-এর পুরনো purge ধারণা এই সিদ্ধান্তে বাতিল — কোডে কোনো duplicate-copy purge নেই, থাকবেও না।
+- **ভালো মুভি + adventure পছন্দ:** শুধু genuinely ভালো/জনপ্রিয় মুভি (যাচাইযোগ্য IMDb 6.5+; filler নয়); ভালো অফিসিয়াল adventure / ancient-mystery / treasure মুভি পেলে অগ্রাধিকার (মালিকের পছন্দের genre) — hindi/bengali-dubbed ও world pool-এ adventure query যোগ, সব gate অপরিবর্তিত।
+- **Retry শক্ত:** HTTP transient retry-তে jitter (সমান্তরাল mode একসাথে retry করে ধাক্কা খাবে না) + 5xx-এ ছোট Retry-After সম্মান (সর্বোচ্চ ৮s, deadline-clamp অপরিবর্তিত, 4xx কখনো retry নয়)।
+- **Feed-size watch:** প্রতিটা feed write-এ compact আকার log হবে; compact লেখাই 413-এর প্রতিরক্ষা (2026-12-23 feed compaction-এর পর ~3.5MB)। আকারের জন্য কখনো টাইটেল ফেলা যাবে না।
+- **সৎ সীমা অপরিবর্তিত:** ফ্রি quota/outage-এ zero-failure guarantee নেই; Mistral key workflow env-এ এখনো পাস হয় না (GitHub App workflow push পারে না — মালিকের ধাপ), failover-এ OpenRouter/Gemini চালায়। Groq signup-blocked, Cerebras কার্ড লাগে — চালু দাবি নয়। Player frozen, piracy line অপরিবর্তিত, untested auto-apply নয়।
+- Marker `FREE_AI_UPGRADE_V449` গাইড+কোড দুই জায়গাতেই FRESH_CODE_MARKERS-এ; হারালে bug-scan-এ বাগ।

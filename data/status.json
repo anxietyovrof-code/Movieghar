@@ -1,16 +1,16 @@
 {
- "checkedAt": "2026-12-23T13:42:13.135334+06:00",
+ "checkedAt": "2026-12-23T14:02:44.758543+06:00",
  "liveChannels": 102,
  "recentFixes": [
+  "ফ্রি AI আপগ্রেড v449: ডুপ্লিকেট জোড়া দুইটাই থাকবে, adventure পছন্দ, retry শক্ত",
   "রিচেক ১০৩: manifest/app/sw/status version v448-এ এক করা হয়েছে",
-  "সাইট হেলথ চেক: দুই হোস্ট ঠিক আছে (v446)",
-  "v445: NBC News NOW ও Super Simple Songs-এর লাইভ আইডি বদলানো হয়েছে"
+  "সাইট হেলথ চেক: দুই হোস্ট ঠিক আছে (v446)"
  ],
  "titles": {
-  "total": 5960,
-  "movies": 2884,
+  "total": 5961,
+  "movies": 2885,
   "series": 575,
   "natoks": 2501
  },
- "version": "v448"
+ "version": "v449"
 }
