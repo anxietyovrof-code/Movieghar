@@ -1,17 +1,17 @@
 {
  "addedLast7Days": {
-  "movie": 880,
-  "natok": 461,
+  "movie": 881,
+  "natok": 462,
   "series": 121
  },
- "addedLast7DaysTotal": 1462,
+ "addedLast7DaysTotal": 1464,
  "bugScan": {
-  "checkedAt": "2026-12-23T06:29:39.155992+00:00",
-  "entries": 5958,
+  "checkedAt": "2026-12-23T07:28:23.867614+00:00",
+  "entries": 5960,
   "counts": {
    "missing poster": 5792,
    "missing year": 77,
-   "missing genre": 119,
+   "missing genre": 120,
    "missing cast": 660,
    "blank name": 0,
    "blank kind": 0,
@@ -465,7 +465,7 @@
     "genre": 95.9,
     "rating": 29.1,
     "poster": 2.8,
-    "director": 29.7
+    "director": 29.6
    },
    "aiRulesMarker": "ALL_AI_SAME_RULES_V429",
    "aiBrainMarker": "SITE_STRONG_V431",
@@ -483,11 +483,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v448",
     "statusAgeHours": 0.0,
-    "statusTitles": 5958,
+    "statusTitles": 5960,
     "appVersion": "v448",
     "manifestVersion": "v448",
     "sitemapLastmod": "2026-12-23",
-    "backupAgeHours": 17.0,
+    "backupAgeHours": 18.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-23",
     "daysSinceNewest": 0,
@@ -619,7 +619,7 @@
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 132
+     "latencyMs": 126
     }
    }
   },
@@ -631,12 +631,12 @@
   ]
  },
  "byKind": {
-  "movie": 2883,
-  "natok": 2500,
+  "movie": 2884,
+  "natok": 2501,
   "series": 575
  },
  "complaints": {
-  "checkedAt": "2026-12-23T06:29:25.709105+00:00",
+  "checkedAt": "2026-12-23T07:28:12.800646+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -5629,22 +5629,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 17.0,
+   "ageHours": 18.0,
    "entries": 5923,
    "present": true
   },
   "checkedDate": "2026-12-23",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 5958,
+  "feedEntries": 5960,
   "hosts": [
    {
-    "feedEntries": 5955,
+    "feedEntries": 5958,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 5955,
+    "feedEntries": 5958,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -5733,8 +5733,8 @@
   }
  ],
  "mergeProposalsDate": "2026-12-23",
- "moviesTotal": 2883,
- "moviesWithCast": 2223,
+ "moviesTotal": 2884,
+ "moviesWithCast": 2224,
  "moviesWithGenre": 2765,
  "newestTitles": [
   {
@@ -5769,6 +5769,11 @@
   },
   {
    "addedDate": "2026-12-23",
+   "kind": "movie",
+   "name": "Punjabi Comedy Movie"
+  },
+  {
+   "addedDate": "2026-12-23",
    "kind": "natok",
    "name": "Pronoy"
   },
@@ -5791,6 +5796,11 @@
    "addedDate": "2026-12-23",
    "kind": "movie",
    "name": "Kesari"
+  },
+  {
+   "addedDate": "2026-12-23",
+   "kind": "natok",
+   "name": "Boner Rin"
   },
   {
    "addedDate": "2026-12-23",
@@ -5826,23 +5836,13 @@
    "addedDate": "2026-12-22",
    "kind": "natok",
    "name": "প্রেম পরকীয়া দাম্পত্য কলহের বাস্তবতাসহ জীবনে সুখী হওয়ার মন্ত্র"
-  },
-  {
-   "addedDate": "2026-12-22",
-   "kind": "natok",
-   "name": "খবর আছে"
-  },
-  {
-   "addedDate": "2026-12-22",
-   "kind": "natok",
-   "name": "আপনজনের গল্প"
   }
  ],
  "providerHealth": {
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 132
+   "latencyMs": 126
   }
  },
  "searchLearning": {
@@ -5858,12 +5858,12 @@
   },
   "bengali-dubbed": {
    "adds": 0.5,
-   "checks": 165.3,
+   "checks": 164.8,
    "lastDate": "2026-12-23"
   },
   "cartoon-animation": {
    "adds": 0.5,
-   "checks": 111.5,
+   "checks": 112.4,
    "lastDate": "2026-12-23"
   },
   "documentary": {
@@ -5873,52 +5873,52 @@
   },
   "hindi-dubbed": {
    "adds": 0.5,
-   "checks": 173.9,
+   "checks": 174.5,
    "lastDate": "2026-12-23"
   },
   "hindi-movie": {
-   "adds": 0.6,
+   "adds": 0.5,
    "checks": 39.6,
    "lastDate": "2026-12-23"
   },
   "islamic-priority": {
-   "adds": 1.3,
-   "checks": 147.8,
+   "adds": 1.2,
+   "checks": 149.0,
    "lastDate": "2026-12-23"
   },
   "kolkata-regional": {
-   "adds": 0.9,
+   "adds": 1.8,
    "checks": 39.6,
    "lastDate": "2026-12-23"
   },
   "natok": {
-   "adds": 3.8,
+   "adds": 4.4,
    "checks": 79.5,
    "lastDate": "2026-12-23"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 31.7,
+   "checks": 29.5,
    "lastDate": "2026-12-23"
   },
   "request": {
    "adds": 0.0,
-   "checks": 196.8,
+   "checks": 197.1,
    "lastDate": "2026-12-23"
   },
   "series": {
-   "adds": 4.1,
+   "adds": 3.7,
    "checks": 79.5,
    "lastDate": "2026-12-23"
   },
   "telefilm": {
-   "adds": 2.8,
+   "adds": 2.5,
    "checks": 39.6,
    "lastDate": "2026-12-23"
   },
   "urdu-dubbed": {
    "adds": 0.5,
-   "checks": 134.5,
+   "checks": 136.1,
    "lastDate": "2026-12-23"
   },
   "urdu-movie": {
@@ -5933,7 +5933,7 @@
   },
   "world-movie": {
    "adds": 0.5,
-   "checks": 77.3,
+   "checks": 77.6,
    "lastDate": "2026-12-23"
   }
  },
@@ -5947,6 +5947,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "Traceback (most recent call last):\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 10226, in main\n    rc = _main()\n         ^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 8734, in _main\n    _write_feed(args.root, feed, style=\"pretty\")\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 3001, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2831, in _validate_feed_candidate\n    raise FeedGuardError(\nFeedGuardError: news-provider entry refused (FREE_AI_GUIDE rule 1): 'BanglaVision NEWS (Official)'"
  },
- "totalTitles": 5958,
+ "totalTitles": 5960,
  "windowDays": 7
 }
