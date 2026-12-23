@@ -1,18 +1,18 @@
 {
  "addedLast7Days": {
-  "movie": 824,
+  "movie": 825,
   "natok": 434,
   "series": 110
  },
- "addedLast7DaysTotal": 1368,
+ "addedLast7DaysTotal": 1369,
  "bugScan": {
-  "checkedAt": "2026-12-23T18:18:34.822059+00:00",
-  "entries": 5970,
+  "checkedAt": "2026-12-23T19:29:16.728805+00:00",
+  "entries": 5971,
   "counts": {
-   "missing poster": 5801,
+   "missing poster": 5802,
    "missing year": 71,
    "missing genre": 121,
-   "missing cast": 663,
+   "missing cast": 661,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
@@ -488,14 +488,14 @@
     "swPrefix": "movieghar",
     "swVersion": "v454",
     "statusAgeHours": 0.0,
-    "statusTitles": 5970,
+    "statusTitles": 5971,
     "appVersion": "v454",
     "manifestVersion": "v449",
     "sitemapLastmod": "2026-12-24",
-    "backupAgeHours": 4.8,
+    "backupAgeHours": 6.0,
     "aiReportAgeHours": 0.0,
-    "newestAddedDate": "2026-12-23",
-    "daysSinceNewest": 1,
+    "newestAddedDate": "2026-12-24",
+    "daysSinceNewest": 0,
     "fresh": false
    },
    "oembedSampleDead": []
@@ -627,7 +627,7 @@
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 122
+     "latencyMs": 124
     }
    }
   },
@@ -639,12 +639,12 @@
   ]
  },
  "byKind": {
-  "movie": 2889,
+  "movie": 2890,
   "natok": 2512,
   "series": 569
  },
  "complaints": {
-  "checkedAt": "2026-12-23T18:18:19.397501+00:00",
+  "checkedAt": "2026-12-23T19:29:06.585940+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -5870,13 +5870,13 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 4.8,
+   "ageHours": 6.0,
    "entries": 5962,
    "present": true
   },
   "checkedDate": "2026-12-24",
-  "daysSinceNewestAddition": 1,
-  "feedEntries": 5970,
+  "daysSinceNewestAddition": 0,
+  "feedEntries": 5971,
   "hosts": [
    {
     "feedEntries": 5970,
@@ -5896,7 +5896,7 @@
    "entries": 3978,
    "reason": "feed count 4016 implausibly low vs backup 4078"
   },
-  "newestAddedDate": "2026-12-23",
+  "newestAddedDate": "2026-12-24",
   "problems": [],
   "reasons": [],
   "selfDiagnosis": {
@@ -5918,10 +5918,15 @@
  },
  "mergeProposals": [],
  "mergeProposalsDate": "2026-12-24",
- "moviesTotal": 2889,
- "moviesWithCast": 2226,
- "moviesWithGenre": 2769,
+ "moviesTotal": 2890,
+ "moviesWithCast": 2229,
+ "moviesWithGenre": 2770,
  "newestTitles": [
+  {
+   "addedDate": "2026-12-24",
+   "kind": "movie",
+   "name": "Baban"
+  },
   {
    "addedDate": "2026-12-23",
    "kind": "natok",
@@ -6016,18 +6021,13 @@
    "addedDate": "2026-12-23",
    "kind": "natok",
    "name": "Oi Ashe"
-  },
-  {
-   "addedDate": "2026-12-23",
-   "kind": "movie",
-   "name": "Officer Full Hindi Action Movie"
   }
  ],
  "providerHealth": {
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 122
+   "latencyMs": 124
   }
  },
  "searchLearning": {
@@ -6043,12 +6043,12 @@
   },
   "bengali-dubbed": {
    "adds": 0.5,
-   "checks": 167.2,
+   "checks": 167.5,
    "lastDate": "2026-12-24"
   },
   "cartoon-animation": {
    "adds": 0.5,
-   "checks": 116.2,
+   "checks": 116.6,
    "lastDate": "2026-12-24"
   },
   "documentary": {
@@ -6058,7 +6058,7 @@
   },
   "hindi-dubbed": {
    "adds": 0.5,
-   "checks": 173.8,
+   "checks": 174.4,
    "lastDate": "2026-12-24"
   },
   "hindi-movie": {
@@ -6068,42 +6068,42 @@
   },
   "islamic-priority": {
    "adds": 0.5,
-   "checks": 151.6,
+   "checks": 152.4,
    "lastDate": "2026-12-24"
   },
   "kolkata-regional": {
-   "adds": 0.5,
+   "adds": 1.4,
    "checks": 39.6,
    "lastDate": "2026-12-24"
   },
   "natok": {
-   "adds": 7.7,
+   "adds": 6.9,
    "checks": 79.5,
    "lastDate": "2026-12-24"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 32.0,
+   "checks": 29.8,
    "lastDate": "2026-12-24"
   },
   "request": {
    "adds": 0.0,
-   "checks": 192.0,
+   "checks": 190.8,
    "lastDate": "2026-12-24"
   },
   "series": {
-   "adds": 1.6,
+   "adds": 1.4,
    "checks": 79.5,
    "lastDate": "2026-12-24"
   },
   "telefilm": {
-   "adds": 3.8,
+   "adds": 3.4,
    "checks": 39.6,
    "lastDate": "2026-12-24"
   },
   "urdu-dubbed": {
-   "adds": 0.8,
-   "checks": 134.0,
+   "adds": 0.7,
+   "checks": 138.6,
    "lastDate": "2026-12-24"
   },
   "urdu-movie": {
@@ -6118,7 +6118,7 @@
   },
   "world-movie": {
    "adds": 0.5,
-   "checks": 77.5,
+   "checks": 77.8,
    "lastDate": "2026-12-24"
   }
  },
@@ -6132,6 +6132,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "Traceback (most recent call last):\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 10277, in main\n    rc = _main()\n         ^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 8784, in _main\n    _write_feed(args.root, feed, style=\"pretty\")\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 3017, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2847, in _validate_feed_candidate\n    raise FeedGuardError(\nFeedGuardError: news-provider entry refused (FREE_AI_GUIDE rule 1): 'BanglaVision NEWS (Official)'"
  },
- "totalTitles": 5970,
+ "totalTitles": 5971,
  "windowDays": 7
 }
