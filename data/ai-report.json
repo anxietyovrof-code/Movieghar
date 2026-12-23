@@ -1,15 +1,15 @@
 {
  "addedLast7Days": {
-  "movie": 878,
+  "movie": 879,
   "natok": 459,
-  "series": 120
+  "series": 121
  },
- "addedLast7DaysTotal": 1457,
+ "addedLast7DaysTotal": 1459,
  "bugScan": {
-  "checkedAt": "2026-12-23T04:28:49.552027+00:00",
-  "entries": 5953,
+  "checkedAt": "2026-12-23T05:29:19.354829+00:00",
+  "entries": 5955,
   "counts": {
-   "missing poster": 5787,
+   "missing poster": 5789,
    "missing year": 77,
    "missing genre": 119,
    "missing cast": 660,
@@ -22,7 +22,7 @@
    "swVersion": "v448",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 45,
+   "singleEpisodeSeries": 46,
    "singleEpisodeSample": [
     "Nokkhotrer Jalana (নক্ষত্রের জানালা)",
     "Mach Konna",
@@ -37,11 +37,25 @@
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 574,
-    "episodes": 27586,
-    "singleEpisodeSeries": 37,
+    "series": 575,
+    "episodes": 27590,
+    "singleEpisodeSeries": 38,
     "gappedSeries": 76,
     "reminderQueue": [
+     {
+      "name": "An Adventurer's Daily Grind at Age 29 SUBDUB",
+      "providerName": "Crunchyroll (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-23",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
      {
       "name": "Bazaar",
       "providerName": "ARY Digital (Official)",
@@ -439,30 +453,17 @@
        "single-episode",
        "recently active (running?)"
       ]
-     },
-     {
-      "name": "Masamune-kun's Revenge Full English Dub",
-      "providerName": "Crunchyroll (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-22",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)"
-      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 27586,
+   "totalEpisodes": 27590,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "metadataPct": {
     "cast": 77.1,
     "genre": 95.9,
-    "rating": 29.0,
+    "rating": 29.1,
     "poster": 2.8,
     "director": 29.4
    },
@@ -482,11 +483,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v448",
     "statusAgeHours": 0.0,
-    "statusTitles": 5953,
+    "statusTitles": 5955,
     "appVersion": "v448",
     "manifestVersion": "v448",
     "sitemapLastmod": "2026-12-23",
-    "backupAgeHours": 15.0,
+    "backupAgeHours": 16.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-23",
     "daysSinceNewest": 0,
@@ -502,8 +503,8 @@
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "poster-upgrade mode repairs posters hourly",
-   "45 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 37 single-episode + 76 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "46 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 38 single-episode + 76 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
@@ -618,7 +619,7 @@
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 124
+     "latencyMs": 104
     }
    }
   },
@@ -630,12 +631,12 @@
   ]
  },
  "byKind": {
-  "movie": 2881,
+  "movie": 2882,
   "natok": 2498,
-  "series": 574
+  "series": 575
  },
  "complaints": {
-  "checkedAt": "2026-12-23T04:28:39.866544+00:00",
+  "checkedAt": "2026-12-23T05:29:05.305724+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -5518,13 +5519,13 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 15.0,
+   "ageHours": 16.0,
    "entries": 5923,
    "present": true
   },
   "checkedDate": "2026-12-23",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 5953,
+  "feedEntries": 5955,
   "hosts": [
    {
     "feedEntries": 5953,
@@ -5622,9 +5623,9 @@
   }
  ],
  "mergeProposalsDate": "2026-12-23",
- "moviesTotal": 2881,
- "moviesWithCast": 2221,
- "moviesWithGenre": 2763,
+ "moviesTotal": 2882,
+ "moviesWithCast": 2222,
+ "moviesWithGenre": 2764,
  "newestTitles": [
   {
    "addedDate": "2026-12-23",
@@ -5664,7 +5665,17 @@
   {
    "addedDate": "2026-12-23",
    "kind": "movie",
+   "name": "Kesari"
+  },
+  {
+   "addedDate": "2026-12-23",
+   "kind": "movie",
    "name": "Bhooter Bhabishyat (Bangal ka Bhoot Bangla)"
+  },
+  {
+   "addedDate": "2026-12-23",
+   "kind": "series",
+   "name": "An Adventurer's Daily Grind at Age 29 SUBDUB"
   },
   {
    "addedDate": "2026-12-23",
@@ -5715,23 +5726,13 @@
    "addedDate": "2026-12-22",
    "kind": "movie",
    "name": "Zabardast Businessman (Punyalan Private Limited)"
-  },
-  {
-   "addedDate": "2026-12-22",
-   "kind": "natok",
-   "name": "Veja Beral"
-  },
-  {
-   "addedDate": "2026-12-22",
-   "kind": "movie",
-   "name": "Uronchondi"
   }
  ],
  "providerHealth": {
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 124
+   "latencyMs": 104
   }
  },
  "searchLearning": {
@@ -5747,12 +5748,12 @@
   },
   "bengali-dubbed": {
    "adds": 0.5,
-   "checks": 170.0,
+   "checks": 167.0,
    "lastDate": "2026-12-23"
   },
   "cartoon-animation": {
    "adds": 0.5,
-   "checks": 111.8,
+   "checks": 110.6,
    "lastDate": "2026-12-23"
   },
   "documentary": {
@@ -5762,52 +5763,52 @@
   },
   "hindi-dubbed": {
    "adds": 0.5,
-   "checks": 172.5,
+   "checks": 173.2,
    "lastDate": "2026-12-23"
   },
   "hindi-movie": {
-   "adds": 0.8,
+   "adds": 0.7,
    "checks": 39.6,
    "lastDate": "2026-12-23"
   },
   "islamic-priority": {
-   "adds": 0.5,
-   "checks": 145.0,
+   "adds": 1.4,
+   "checks": 146.5,
    "lastDate": "2026-12-23"
   },
   "kolkata-regional": {
-   "adds": 0.0,
+   "adds": 1.0,
    "checks": 39.6,
    "lastDate": "2026-12-23"
   },
   "natok": {
-   "adds": 3.4,
+   "adds": 3.1,
    "checks": 79.5,
    "lastDate": "2026-12-23"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 29.8,
+   "checks": 30.8,
    "lastDate": "2026-12-23"
   },
   "request": {
    "adds": 0.0,
-   "checks": 196.1,
+   "checks": 196.5,
    "lastDate": "2026-12-23"
   },
   "series": {
-   "adds": 5.1,
+   "adds": 4.6,
    "checks": 79.5,
    "lastDate": "2026-12-23"
   },
   "telefilm": {
-   "adds": 2.2,
+   "adds": 2.0,
    "checks": 39.6,
    "lastDate": "2026-12-23"
   },
   "urdu-dubbed": {
    "adds": 0.5,
-   "checks": 141.5,
+   "checks": 139.4,
    "lastDate": "2026-12-23"
   },
   "urdu-movie": {
@@ -5822,7 +5823,7 @@
   },
   "world-movie": {
    "adds": 0.5,
-   "checks": 76.7,
+   "checks": 77.0,
    "lastDate": "2026-12-23"
   }
  },
@@ -5836,6 +5837,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "Traceback (most recent call last):\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 10226, in main\n    rc = _main()\n         ^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 8734, in _main\n    _write_feed(args.root, feed, style=\"pretty\")\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 3001, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2831, in _validate_feed_candidate\n    raise FeedGuardError(\nFeedGuardError: news-provider entry refused (FREE_AI_GUIDE rule 1): 'BanglaVision NEWS (Official)'"
  },
- "totalTitles": 5953,
+ "totalTitles": 5955,
  "windowDays": 7
 }
