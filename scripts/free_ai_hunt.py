@@ -6318,8 +6318,27 @@ def _dup_check(feed):
             by_fold.setdefault(fk, []).append(e)
     folded = {k: v for k, v in by_fold.items()
               if len({x.get("youtubeId") for x in v}) > 1}
+    # DB_ACCURACY_20261223: name+year+language groups and episode-ID
+    # duplicates, REPORT ONLY. Owner 2026-12-23: same-name duplicate
+    # pairs BOTH stay — never auto-delete/merge them. Only the same
+    # YouTube ID on 2+ top-level entries is a true duplicate.
+    by_tyl, ep_id = {}, {}
+    for e in feed:
+        key = (norm_title(e.get("name")), str(e.get("year")),
+               _text(e.get("language")))
+        if key[0]:
+            by_tyl.setdefault(key, []).append(e)
+        for ep in e.get("episodes") or []:
+            evid = (ep.get("youtubeId") or "").strip() if isinstance(ep, dict) else ""
+            if evid:
+                ep_id.setdefault(evid, []).append(e.get("name"))
+    tyl_pairs = {k: v for k, v in by_tyl.items()
+                 if len({x.get("youtubeId") for x in v}) > 1}
+    ep_dupes = {k: v for k, v in ep_id.items() if len(v) > 1}
     return {"id_dupes": id_dupes, "title_dupes": title_dupes,
-            "info_pairs": info_pairs, "folded_pairs": folded}
+            "info_pairs": info_pairs, "folded_pairs": folded,
+            "name_year_lang_pairs": tyl_pairs,
+            "episode_id_dupes": ep_dupes}
 
 
 def _entry_richness(e):
@@ -6378,6 +6397,12 @@ def run_dup_check(args):
             r.get("folded_pairs", {}).items()):
         log(f"  info: folded same-film candidates: {title} "
             f"({year}, {kind}) x{len(entries)} (dubs may be legit)")
+    for (title, year, lang), entries in sorted(
+            r.get("name_year_lang_pairs", {}).items()):
+        log(f"  info: same name+year+language (BOTH stay, owner "
+            f"2026-12-23): {title} ({year}, {lang}) x{len(entries)}")
+    for vid, names in sorted(r.get("episode_id_dupes", {}).items()):
+        log(f"  DUPLICATE episode ID {vid}: {names}")
     log(f"==== dup-check SUMMARY: {len(r['id_dupes'])} duplicate IDs, "
         f"{len(r['title_dupes'])} title+year+provider duplicates, "
         f"{len(r['info_pairs'])} same-name info pairs ====")

@@ -24,3 +24,16 @@ Static সাইট (GitHub Pages + Cloudflare Pages) — server deployment roll
 - Rate-limit (per-device): অভিযোগ ১/মিনিট, দিনে সর্বোচ্চ ৫।
 - আসল server auth/rate-limit চাইলে backend লাগবে (খরচ/হোস্টিং) —
   এখনকার free static ব্যবস্থায় এটাই সর্বোচ্চ, ভুয়া দাবি নয়।
+
+## Backup / Restore (2026-12-23, Database Accuracy)
+- প্রতিটি আপডেটের আগে backup: live `data/feed.json` + `data/status.json`
+  + `sw.js` timestamp-সহ ফোল্ডারে রাখুন
+  (Muse: `~/workspace/goals/public-movie-site/hidden_files/db-accuracy-*/backup-*/`;
+  free AI: `data/feed-backup.json` প্রতি রানে)।
+- Backup যাচাই: ফাইল সাইজ + entry count + MD5 live-এর সঙ্গে মিলিয়ে নিন।
+- Restore (ভুল আপডেট হলে): backup `feed.json` আগের ভালো commit-এর
+  ফাইল হিসেবে layer করে নতুন commit পুশ করুন (history মুছবেন না),
+  `sw.js` CACHE এক বাড়ান, দুই হোস্টে count/version যাচাই করুন।
+- Restore কখনো পরীক্ষা ছাড়া live-এ নয়: আগে copy-তে count/MD5 test।
+- Duplicate নিয়ম (owner 2026-12-23): একই নাম+সাল+ভাষার জোড়া দুইটাই
+  থাকবে; শুধু একই YouTube ID দুই entry-তে থাকলে সেটাই আসল duplicate।
