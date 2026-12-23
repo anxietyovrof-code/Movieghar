@@ -6,7 +6,7 @@
  },
  "addedLast7DaysTotal": 1478,
  "bugScan": {
-  "checkedAt": "2026-12-23T16:30:42.812642+00:00",
+  "checkedAt": "2026-12-23T17:30:56.140025+00:00",
   "entries": 5970,
   "counts": {
    "missing poster": 5801,
@@ -38,9 +38,9 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 569,
-    "episodes": 27396,
+    "episodes": 27404,
     "singleEpisodeSeries": 39,
-    "gappedSeries": 70,
+    "gappedSeries": 69,
     "reminderQueue": [
      {
       "name": "Amanat",
@@ -458,13 +458,13 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 27396,
+   "totalEpisodes": 27404,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "metadataPct": {
     "cast": 77.1,
     "genre": 95.8,
-    "rating": 29.0,
+    "rating": 29.1,
     "poster": 2.8,
     "director": 30.2
    },
@@ -492,7 +492,7 @@
     "appVersion": "v454",
     "manifestVersion": "v449",
     "sitemapLastmod": "2026-12-23",
-    "backupAgeHours": 3.0,
+    "backupAgeHours": 4.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-23",
     "daysSinceNewest": 0,
@@ -510,7 +510,7 @@
    "cast-fill mode fills hero names hourly",
    "poster-upgrade mode repairs posters hourly",
    "46 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 39 single-episode + 70 gapped series on the hourly watch queue (see counts.episodeWatch)",
+   "episode-watch reminder: 39 single-episode + 69 gapped series on the hourly watch queue (see counts.episodeWatch)",
    "az-maintain auto-refreshes stale derived files this run: manifest.webmanifest version"
   ],
   "note": "code/player never auto-edited; proposals need review",
@@ -627,7 +627,7 @@
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 82
+     "latencyMs": 139
     }
    }
   },
@@ -644,7 +644,7 @@
   "series": 569
  },
  "complaints": {
-  "checkedAt": "2026-12-23T16:30:30.736726+00:00",
+  "checkedAt": "2026-12-23T17:30:45.605600+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -5859,7 +5859,7 @@
   },
   {
    "category": "data-guard",
-   "count": 5,
+   "count": 6,
    "firstDate": "2026-12-22",
    "lastDate": "2026-12-23",
    "signature": "movie:FeedGuardError"
@@ -5870,7 +5870,7 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 3.0,
+   "ageHours": 4.0,
    "entries": 5962,
    "present": true
   },
@@ -5879,13 +5879,13 @@
   "feedEntries": 5970,
   "hosts": [
    {
-    "feedEntries": 5968,
+    "feedEntries": 5970,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 5968,
+    "feedEntries": 5970,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -6027,7 +6027,7 @@
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 82
+   "latencyMs": 139
   }
  },
  "searchLearning": {
@@ -6043,12 +6043,12 @@
   },
   "bengali-dubbed": {
    "adds": 0.5,
-   "checks": 164.2,
+   "checks": 165.8,
    "lastDate": "2026-12-23"
   },
   "cartoon-animation": {
    "adds": 0.5,
-   "checks": 115.3,
+   "checks": 115.8,
    "lastDate": "2026-12-23"
   },
   "documentary": {
@@ -6058,7 +6058,7 @@
   },
   "hindi-dubbed": {
    "adds": 0.5,
-   "checks": 172.3,
+   "checks": 173.1,
    "lastDate": "2026-12-23"
   },
   "hindi-movie": {
@@ -6068,42 +6068,42 @@
   },
   "islamic-priority": {
    "adds": 0.5,
-   "checks": 149.7,
+   "checks": 150.7,
    "lastDate": "2026-12-23"
   },
   "kolkata-regional": {
-   "adds": 0.6,
+   "adds": 0.5,
    "checks": 39.6,
    "lastDate": "2026-12-23"
   },
   "natok": {
-   "adds": 9.5,
+   "adds": 8.6,
    "checks": 79.5,
    "lastDate": "2026-12-23"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 30.1,
+   "checks": 31.1,
    "lastDate": "2026-12-23"
   },
   "request": {
    "adds": 0.0,
-   "checks": 191.2,
+   "checks": 191.1,
    "lastDate": "2026-12-23"
   },
   "series": {
-   "adds": 2.0,
-   "checks": 79.4,
+   "adds": 1.8,
+   "checks": 79.5,
    "lastDate": "2026-12-23"
   },
   "telefilm": {
-   "adds": 3.6,
+   "adds": 4.2,
    "checks": 39.6,
    "lastDate": "2026-12-23"
   },
   "urdu-dubbed": {
-   "adds": 1.0,
-   "checks": 127.8,
+   "adds": 0.9,
+   "checks": 130.0,
    "lastDate": "2026-12-23"
   },
   "urdu-movie": {
@@ -6118,7 +6118,7 @@
   },
   "world-movie": {
    "adds": 0.5,
-   "checks": 76.9,
+   "checks": 77.2,
    "lastDate": "2026-12-23"
   }
  },
