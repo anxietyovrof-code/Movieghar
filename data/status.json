@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-23T08:44:36.294748+06:00",
+ "checkedAt": "2026-12-23T09:28:28.901592+06:00",
  "liveChannels": 102,
  "recentFixes": [
   "সাইট হেলথ চেক: দুই হোস্ট ঠিক আছে (v446)",
@@ -7,10 +7,10 @@
   "v441: Motu Patlu (Bengali) Episode 349 যোগ, feed compact করা হয়েছে"
  ],
  "titles": {
-  "total": 5946,
+  "total": 5949,
   "movies": 2877,
   "series": 574,
-  "natoks": 2495
+  "natoks": 2498
  },
  "version": "v447"
 }
