@@ -1,18 +1,18 @@
 {
  "addedLast7Days": {
-  "movie": 885,
+  "movie": 887,
   "natok": 473,
-  "series": 116
+  "series": 118
  },
- "addedLast7DaysTotal": 1474,
+ "addedLast7DaysTotal": 1478,
  "bugScan": {
-  "checkedAt": "2026-12-23T15:32:57.483092+00:00",
-  "entries": 5966,
+  "checkedAt": "2026-12-23T16:30:42.812642+00:00",
+  "entries": 5970,
   "counts": {
-   "missing poster": 5797,
+   "missing poster": 5801,
    "missing year": 71,
    "missing genre": 121,
-   "missing cast": 661,
+   "missing cast": 663,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
@@ -22,7 +22,7 @@
    "swVersion": "v454",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 44,
+   "singleEpisodeSeries": 46,
    "singleEpisodeSample": [
     "Nokkhotrer Jalana (নক্ষত্রের জানালা)",
     "Mach Konna",
@@ -37,11 +37,25 @@
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 567,
-    "episodes": 27386,
-    "singleEpisodeSeries": 37,
+    "series": 569,
+    "episodes": 27396,
+    "singleEpisodeSeries": 39,
     "gappedSeries": 70,
     "reminderQueue": [
+     {
+      "name": "Amanat",
+      "providerName": "HUM TV (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-23",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
      {
       "name": "Bazaar",
       "providerName": "ARY Digital (Official)",
@@ -64,6 +78,20 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-13",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Bhaukaal Full",
+      "providerName": "MX Player by Prime Video (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-23",
       "reasons": [
        "single-episode",
        "recently active (running?)",
@@ -426,43 +454,17 @@
        "single-episode",
        "recently active (running?)"
       ]
-     },
-     {
-      "name": "Indu",
-      "providerName": "Hoichoi (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-16",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)"
-      ]
-     },
-     {
-      "name": "Masamune-kun's Revenge Full English Dub",
-      "providerName": "Crunchyroll (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-22",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)"
-      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 27386,
+   "totalEpisodes": 27396,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "metadataPct": {
     "cast": 77.1,
     "genre": 95.8,
-    "rating": 29.1,
+    "rating": 29.0,
     "poster": 2.8,
     "director": 30.2
    },
@@ -486,11 +488,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v454",
     "statusAgeHours": 0.0,
-    "statusTitles": 5966,
+    "statusTitles": 5970,
     "appVersion": "v454",
     "manifestVersion": "v449",
     "sitemapLastmod": "2026-12-23",
-    "backupAgeHours": 2.0,
+    "backupAgeHours": 3.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-23",
     "daysSinceNewest": 0,
@@ -507,8 +509,8 @@
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "poster-upgrade mode repairs posters hourly",
-   "44 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 37 single-episode + 70 gapped series on the hourly watch queue (see counts.episodeWatch)",
+   "46 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 39 single-episode + 70 gapped series on the hourly watch queue (see counts.episodeWatch)",
    "az-maintain auto-refreshes stale derived files this run: manifest.webmanifest version"
   ],
   "note": "code/player never auto-edited; proposals need review",
@@ -625,7 +627,7 @@
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 88
+     "latencyMs": 82
     }
    }
   },
@@ -637,12 +639,12 @@
   ]
  },
  "byKind": {
-  "movie": 2887,
+  "movie": 2889,
   "natok": 2512,
-  "series": 567
+  "series": 569
  },
  "complaints": {
-  "checkedAt": "2026-12-23T15:32:49.198426+00:00",
+  "checkedAt": "2026-12-23T16:30:30.736726+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -5868,22 +5870,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 2.0,
+   "ageHours": 3.0,
    "entries": 5962,
    "present": true
   },
   "checkedDate": "2026-12-23",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 5966,
+  "feedEntries": 5970,
   "hosts": [
    {
-    "feedEntries": 5966,
+    "feedEntries": 5968,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 5966,
+    "feedEntries": 5968,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -5916,9 +5918,9 @@
  },
  "mergeProposals": [],
  "mergeProposalsDate": "2026-12-23",
- "moviesTotal": 2887,
+ "moviesTotal": 2889,
  "moviesWithCast": 2226,
- "moviesWithGenre": 2767,
+ "moviesWithGenre": 2769,
  "newestTitles": [
   {
    "addedDate": "2026-12-23",
@@ -5977,6 +5979,11 @@
   },
   {
    "addedDate": "2026-12-23",
+   "kind": "movie",
+   "name": "Target Kolkata"
+  },
+  {
+   "addedDate": "2026-12-23",
    "kind": "natok",
    "name": "Shesh Prante"
   },
@@ -6014,18 +6021,13 @@
    "addedDate": "2026-12-23",
    "kind": "movie",
    "name": "Officer Full Hindi Action Movie"
-  },
-  {
-   "addedDate": "2026-12-23",
-   "kind": "movie",
-   "name": "Namo Venkatesa"
   }
  ],
  "providerHealth": {
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 88
+   "latencyMs": 82
   }
  },
  "searchLearning": {
@@ -6041,12 +6043,12 @@
   },
   "bengali-dubbed": {
    "adds": 0.5,
-   "checks": 162.5,
+   "checks": 164.2,
    "lastDate": "2026-12-23"
   },
   "cartoon-animation": {
-   "adds": 0.6,
-   "checks": 114.8,
+   "adds": 0.5,
+   "checks": 115.3,
    "lastDate": "2026-12-23"
   },
   "documentary": {
@@ -6056,7 +6058,7 @@
   },
   "hindi-dubbed": {
    "adds": 0.5,
-   "checks": 171.5,
+   "checks": 172.3,
    "lastDate": "2026-12-23"
   },
   "hindi-movie": {
@@ -6066,42 +6068,42 @@
   },
   "islamic-priority": {
    "adds": 0.5,
-   "checks": 148.6,
+   "checks": 149.7,
    "lastDate": "2026-12-23"
   },
   "kolkata-regional": {
-   "adds": 0.7,
+   "adds": 0.6,
    "checks": 39.6,
    "lastDate": "2026-12-23"
   },
   "natok": {
-   "adds": 10.5,
+   "adds": 9.5,
    "checks": 79.5,
    "lastDate": "2026-12-23"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 32.3,
+   "checks": 30.1,
    "lastDate": "2026-12-23"
   },
   "request": {
    "adds": 0.0,
-   "checks": 190.2,
+   "checks": 191.2,
    "lastDate": "2026-12-23"
   },
   "series": {
-   "adds": 2.2,
-   "checks": 79.3,
+   "adds": 2.0,
+   "checks": 79.4,
    "lastDate": "2026-12-23"
   },
   "telefilm": {
-   "adds": 4.0,
+   "adds": 3.6,
    "checks": 39.6,
    "lastDate": "2026-12-23"
   },
   "urdu-dubbed": {
-   "adds": 1.1,
-   "checks": 134.2,
+   "adds": 1.0,
+   "checks": 127.8,
    "lastDate": "2026-12-23"
   },
   "urdu-movie": {
@@ -6116,7 +6118,7 @@
   },
   "world-movie": {
    "adds": 0.5,
-   "checks": 76.5,
+   "checks": 76.9,
    "lastDate": "2026-12-23"
   }
  },
@@ -6130,6 +6132,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "Traceback (most recent call last):\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 10277, in main\n    rc = _main()\n         ^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 8784, in _main\n    _write_feed(args.root, feed, style=\"pretty\")\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 3017, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2847, in _validate_feed_candidate\n    raise FeedGuardError(\nFeedGuardError: news-provider entry refused (FREE_AI_GUIDE rule 1): 'BanglaVision NEWS (Official)'"
  },
- "totalTitles": 5966,
+ "totalTitles": 5970,
  "windowDays": 7
 }
