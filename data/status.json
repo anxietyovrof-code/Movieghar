@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-23T20:17:08.982671+06:00",
+ "checkedAt": "2026-12-23T20:28:37.371422+06:00",
  "liveChannels": 102,
  "recentFixes": [
   "সাইট হেলথ চেক: status-এ v453 ও সঠিক সংখ্যা বসানো হয়েছে",
@@ -7,10 +7,10 @@
   "মৃত Choddobeshi সরানো হয়েছে, Lukochurii (2015) যোগ হয়েছে (v451)"
  ],
  "titles": {
+  "total": 5962,
   "movies": 2886,
-  "natoks": 2508,
   "series": 567,
-  "total": 5961
+  "natoks": 2509
  },
  "version": "v453"
 }

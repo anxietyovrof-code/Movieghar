@@ -6,13 +6,13 @@
  },
  "addedLast7DaysTotal": 1470,
  "bugScan": {
-  "checkedAt": "2026-12-23T13:31:36.587787+00:00",
+  "checkedAt": "2026-12-23T14:28:38.177807+00:00",
   "entries": 5962,
   "counts": {
    "missing poster": 5794,
    "missing year": 71,
-   "missing genre": 121,
-   "missing cast": 661,
+   "missing genre": 120,
+   "missing cast": 660,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
@@ -38,7 +38,7 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 567,
-    "episodes": 27376,
+    "episodes": 27375,
     "singleEpisodeSeries": 37,
     "gappedSeries": 70,
     "reminderQueue": [
@@ -456,12 +456,12 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 27376,
+   "totalEpisodes": 27375,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "metadataPct": {
     "cast": 77.1,
-    "genre": 95.8,
+    "genre": 95.9,
     "rating": 29.1,
     "poster": 2.8,
     "director": 29.7
@@ -490,7 +490,7 @@
     "appVersion": "v453",
     "manifestVersion": "v449",
     "sitemapLastmod": "2026-12-23",
-    "backupAgeHours": 0.0,
+    "backupAgeHours": 1.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-23",
     "daysSinceNewest": 0,
@@ -629,7 +629,7 @@
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 101
+     "latencyMs": 86
     }
    }
   },
@@ -646,7 +646,7 @@
   "series": 567
  },
  "complaints": {
-  "checkedAt": "2026-12-23T13:31:14.001076+00:00",
+  "checkedAt": "2026-12-23T14:28:24.952931+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -5861,7 +5861,7 @@
   },
   {
    "category": "data-guard",
-   "count": 3,
+   "count": 4,
    "firstDate": "2026-12-22",
    "lastDate": "2026-12-23",
    "signature": "movie:FeedGuardError"
@@ -5872,7 +5872,7 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 0.0,
+   "ageHours": 1.0,
    "entries": 5962,
    "present": true
   },
@@ -5881,13 +5881,13 @@
   "feedEntries": 5962,
   "hosts": [
    {
-    "feedEntries": 5960,
+    "feedEntries": 5961,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 5960,
+    "feedEntries": 5961,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -5921,8 +5921,8 @@
  "mergeProposals": [],
  "mergeProposalsDate": "2026-12-23",
  "moviesTotal": 2886,
- "moviesWithCast": 2225,
- "moviesWithGenre": 2766,
+ "moviesWithCast": 2226,
+ "moviesWithGenre": 2767,
  "newestTitles": [
   {
    "addedDate": "2026-12-23",
@@ -5937,17 +5937,17 @@
   {
    "addedDate": "2026-12-23",
    "kind": "natok",
+   "name": "কুমু কাহিনী"
+  },
+  {
+   "addedDate": "2026-12-23",
+   "kind": "natok",
    "name": "কর্পোরেট বউ"
   },
   {
    "addedDate": "2026-12-23",
    "kind": "natok",
    "name": "একদিনের তুমি - EK DINER TUMI"
-  },
-  {
-   "addedDate": "2026-12-23",
-   "kind": "natok",
-   "name": "আলাপ"
   },
   {
    "addedDate": "2026-12-23",
@@ -6002,11 +6002,6 @@
   {
    "addedDate": "2026-12-23",
    "kind": "movie",
-   "name": "Officer Full Hindi Action Movie"
-  },
-  {
-   "addedDate": "2026-12-23",
-   "kind": "movie",
    "name": "Namo Venkatesa"
   },
   {
@@ -6023,13 +6018,18 @@
    "addedDate": "2026-12-23",
    "kind": "movie",
    "name": "Lukochurii"
+  },
+  {
+   "addedDate": "2026-12-23",
+   "kind": "movie",
+   "name": "Kidnapper"
   }
  ],
  "providerHealth": {
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 101
+   "latencyMs": 86
   }
  },
  "searchLearning": {
@@ -6045,12 +6045,12 @@
   },
   "bengali-dubbed": {
    "adds": 0.5,
-   "checks": 165.4,
+   "checks": 162.9,
    "lastDate": "2026-12-23"
   },
   "cartoon-animation": {
-   "adds": 0.9,
-   "checks": 114.0,
+   "adds": 0.8,
+   "checks": 113.6,
    "lastDate": "2026-12-23"
   },
   "documentary": {
@@ -6060,7 +6060,7 @@
   },
   "hindi-dubbed": {
    "adds": 0.5,
-   "checks": 168.2,
+   "checks": 169.4,
    "lastDate": "2026-12-23"
   },
   "hindi-movie": {
@@ -6069,43 +6069,43 @@
    "lastDate": "2026-12-23"
   },
   "islamic-priority": {
-   "adds": 0.6,
-   "checks": 144.3,
+   "adds": 0.5,
+   "checks": 145.9,
    "lastDate": "2026-12-23"
   },
   "kolkata-regional": {
-   "adds": 1.0,
+   "adds": 0.9,
    "checks": 39.6,
    "lastDate": "2026-12-23"
   },
   "natok": {
-   "adds": 9.2,
+   "adds": 9.3,
    "checks": 79.5,
    "lastDate": "2026-12-23"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 29.3,
+   "checks": 30.4,
    "lastDate": "2026-12-23"
   },
   "request": {
    "adds": 0.0,
-   "checks": 191.3,
+   "checks": 190.2,
    "lastDate": "2026-12-23"
   },
   "series": {
-   "adds": 2.0,
-   "checks": 79.0,
+   "adds": 2.8,
+   "checks": 79.1,
    "lastDate": "2026-12-23"
   },
   "telefilm": {
-   "adds": 2.1,
+   "adds": 3.9,
    "checks": 39.6,
    "lastDate": "2026-12-23"
   },
   "urdu-dubbed": {
-   "adds": 1.4,
-   "checks": 139.5,
+   "adds": 1.3,
+   "checks": 137.6,
    "lastDate": "2026-12-23"
   },
   "urdu-movie": {
@@ -6120,7 +6120,7 @@
   },
   "world-movie": {
    "adds": 0.5,
-   "checks": 75.2,
+   "checks": 75.7,
    "lastDate": "2026-12-23"
   }
  },
@@ -6132,7 +6132,7 @@
   "mode": "movie",
   "proposal": null,
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
-  "tracebackTail": "Traceback (most recent call last):\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 10252, in main\n    rc = _main()\n         ^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 8759, in _main\n    _write_feed(args.root, feed, style=\"pretty\")\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 3017, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2847, in _validate_feed_candidate\n    raise FeedGuardError(\nFeedGuardError: news-provider entry refused (FREE_AI_GUIDE rule 1): 'BanglaVision NEWS (Official)'"
+  "tracebackTail": "Traceback (most recent call last):\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 10277, in main\n    rc = _main()\n         ^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 8784, in _main\n    _write_feed(args.root, feed, style=\"pretty\")\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 3017, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2847, in _validate_feed_candidate\n    raise FeedGuardError(\nFeedGuardError: news-provider entry refused (FREE_AI_GUIDE rule 1): 'BanglaVision NEWS (Official)'"
  },
  "totalTitles": 5962,
  "windowDays": 7
