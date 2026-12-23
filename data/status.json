@@ -1,10 +1,10 @@
 {
- "checkedAt": "2026-12-23T09:42:41.264633+06:00",
+ "checkedAt": "2026-12-23T10:03:56.955460+06:00",
  "liveChannels": 102,
  "recentFixes": [
+  "রিচেক ১০৩: manifest/app/sw/status version v448-এ এক করা হয়েছে",
   "সাইট হেলথ চেক: দুই হোস্ট ঠিক আছে (v446)",
-  "v445: NBC News NOW ও Super Simple Songs-এর লাইভ আইডি বদলানো হয়েছে",
-  "v441: Motu Patlu (Bengali) Episode 349 যোগ, feed compact করা হয়েছে"
+  "v445: NBC News NOW ও Super Simple Songs-এর লাইভ আইডি বদলানো হয়েছে"
  ],
  "titles": {
   "total": 5949,
@@ -12,5 +12,5 @@
   "series": 574,
   "natoks": 2498
  },
- "version": "v447"
+ "version": "v448"
 }
