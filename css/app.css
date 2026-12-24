@@ -956,3 +956,12 @@ body{min-height:100vh;min-height:100dvh}
   .tab,.pill-btn{min-height:44px}
   .topbar .icon-btn,.search-wrap .icon-btn{min-width:44px;height:44px}
 }
+
+/* v460 SPORTS_SWITCH_FIX: phone top bar overflowed (back+title+prev+Channels+next+CC+lock+fullscreen > 390px), clipping the channel-switch buttons off-screen. Compact on small screens; Channels becomes icon-only. Player look otherwise frozen. */
+@media (max-width:640px){
+  .player-top{gap:.3rem;padding:.6rem .45rem}
+  .player-top .icon-btn{min-width:2.45rem;height:2.45rem}
+  .player-top .ch-switch{min-width:2.55rem;height:2.55rem}
+  #ctrlChList{padding:0 .55rem}
+  #ctrlChList span{display:none}
+}
