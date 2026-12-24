@@ -947,3 +947,12 @@ html.mg-tv .card,html.mg-tv button,html.mg-tv .tab{scroll-margin-top:10.5rem;scr
 @media (pointer:coarse){.chip,.tab-btn,button{min-height:44px}}
 @media (prefers-reduced-data:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}.skeleton,.shimmer{animation:none!important}}
 .card img,.episode img{content-visibility:auto}
+
+/* STAGE5_PERF_MOBILE_V456: touch targets >=44px on coarse pointers
+   (tabs/pills/topbar icons only — player untouched), dvh so mobile
+   address-bar show/hide does not jump the layout. */
+body{min-height:100vh;min-height:100dvh}
+@media (pointer:coarse){
+  .tab,.pill-btn{min-height:44px}
+  .topbar .icon-btn,.search-wrap .icon-btn{min-width:44px;height:44px}
+}

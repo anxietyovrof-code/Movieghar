@@ -2,9 +2,9 @@
  "checkedAt": "2026-12-24T09:37:01.245828+06:00",
  "liveChannels": 102,
  "recentFixes": [
+  "Stage 5 performance: update-এ feed আবার download নয় (cache থেকে), touch button 44px, mobile dvh",
   "Stage 4 content quality: 59টি deterministic industry/country metadata fill, dead-link audit 4,819 ID-তে 0 dead",
-  "সাইট হেলথ চেক: status-এ v455 ও সঠিক সংখ্যা বসানো হয়েছে",
-  "ডাটাবেস যাচাই: মৃত সিরিজ সরানো, এপিসোড ও সাল ঠিক করা হয়েছে (v452)"
+  "সাইট হেলথ চেক: status-এ v455 ও সঠিক সংখ্যা বসানো হয়েছে"
  ],
  "titles": {
   "total": 5977,
@@ -12,5 +12,5 @@
   "series": 575,
   "natoks": 2515
  },
- "version": "v455"
+ "version": "v456"
 }
