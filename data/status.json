@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-24T06:21:58.921779+06:00",
+ "checkedAt": "2026-12-24T06:26:32.742856+06:00",
  "liveChannels": 102,
  "recentFixes": [
   "Stage 1: status সংখ্যা feed-এর সঙ্গে sync, version v455",
@@ -7,9 +7,9 @@
   "Maaman, Atkan Chatkan, Badhaai Ho যোগ হয়েছে"
  ],
  "titles": {
-  "total": 5967,
+  "total": 5969,
   "movies": 2883,
-  "series": 570,
+  "series": 572,
   "natoks": 2514
  },
  "version": "v455"
