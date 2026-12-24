@@ -1,16 +1,16 @@
 {
- "checkedAt": "2026-12-24T05:41:27.092226+06:00",
+ "checkedAt": "2026-12-24T06:21:58.921779+06:00",
  "liveChannels": 102,
  "recentFixes": [
-  "সাইট হেলথ চেক: status-এ v453 ও সঠিক সংখ্যা বসানো হয়েছে",
-  "ডাটাবেস যাচাই: মৃত সিরিজ সরানো, এপিসোড ও সাল ঠিক করা হয়েছে (v452)",
-  "মৃত Choddobeshi সরানো হয়েছে, Lukochurii (2015) যোগ হয়েছে (v451)"
+  "Stage 1: status সংখ্যা feed-এর সঙ্গে sync, version v455",
+  "ডুপ্লিকেট পরিষ্কার: একই মুভি+ভাষার পুনরাবৃত্তি সরানো হয়েছে",
+  "Maaman, Atkan Chatkan, Badhaai Ho যোগ হয়েছে"
  ],
  "titles": {
-  "total": 5978,
-  "movies": 2891,
+  "total": 5967,
+  "movies": 2883,
   "series": 570,
-  "natoks": 2517
+  "natoks": 2514
  },
- "version": "v454"
+ "version": "v455"
 }
