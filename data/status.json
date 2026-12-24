@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-24T21:42:22.232903+06:00",
+ "checkedAt": "2026-12-24T22:27:55.728122+06:00",
  "liveChannels": 102,
  "recentFixes": [
   "সাইট হেলথ চেক: status-এ v460 ও সঠিক সংখ্যা বসানো হয়েছে",
@@ -7,10 +7,10 @@
   "NBC News NOW-এর লাইভ আইডি বদলানো হয়েছে (v459)"
  ],
  "titles": {
-  "total": 6003,
-  "movies": 2894,
+  "total": 6005,
+  "movies": 2895,
   "series": 576,
-  "natoks": 2533
+  "natoks": 2534
  },
  "version": "v460"
 }
