@@ -1864,9 +1864,14 @@ Phase 9 PWA/APK + Phase 10 Final QA, completing the 10-phase A-to-Z roadmap with
 ## Chapter DI — FREE_AI_UPGRADE_V449 (2026-12-23)
 <!-- FREE_AI_UPGRADE_V449 -->
 - মালিকের নির্দেশ: "এআই আপগ্রেড করুন" (2026-12-23 ১৪:০০ Dhaka)।
-- **ডুপ্লিকেট জোড়া দুইটাই থাকবে (মালিকের সিদ্ধান্ত 2026-12-23):** একই নাম+সাল+ভাষার দুইটা অফিসিয়াল আপলোড (Toby, Master, Mr. Majnu, Gold, Lift, Sabhaapathy, Mangalavaaram, Forensic — এমনকি একই provider হলেও) free AI কখনো মুছবে/merge করবে না। dup-check-এর merge প্রস্তাব এখন শুধু একই YouTube ID দুইবার থাকলেই আসবে; title+year জোড়া শুধু info। v428-এর পুরনো purge ধারণা এই সিদ্ধান্তে বাতিল — কোডে কোনো duplicate-copy purge নেই, থাকবেও না।
+- **ডুপ্লিকেট নিয়ম সংশোধিত (মালিকের সিদ্ধান্ত 2026-12-24, v449-এর "দুইটাই থাকবে" বাতিল):** "ডুবলিকেট থাকলো ডিলিট কইরা দেন, একটা রাখেন, আর ডাব হলে দুইটা রেখে দেন যদি দুই ভাষায় হয়" + "সেম নাম থাকলে মুভি আলাদা তাহলে ডিলিট কইরা দিয়েন না"। অর্থাৎ সত্যিই একই মুভি + একই সাল + একই ভাষা/ডাব দুইবার থাকলে সেরা কপিটা (best maxres poster/quality/rating) রেখে অন্যটা ডিলিট; আলাদা ডাব ভাষা (হিন্দি/বাংলা/উর্দু) হলে দুইটাই থাকবে; একই নাম কিন্তু আলাদা মুভি (আলাদা সাল/কাহিনি/অভিনেতা) হলে ডিলিট নয়; একই মুভি কিনা সন্দেহ হলে ডিলিট নয়, রিপোর্টে জানাও। একই YouTube ID দুইবার = একটা। Owner-added কখনো ডিলিট নয়। Marker `DUPLICATE_RULE_20261224`।
 - **ভালো মুভি + adventure পছন্দ:** শুধু genuinely ভালো/জনপ্রিয় মুভি (যাচাইযোগ্য IMDb 6.5+; filler নয়); ভালো অফিসিয়াল adventure / ancient-mystery / treasure মুভি পেলে অগ্রাধিকার (মালিকের পছন্দের genre) — hindi/bengali-dubbed ও world pool-এ adventure query যোগ, সব gate অপরিবর্তিত।
 - **Retry শক্ত:** HTTP transient retry-তে jitter (সমান্তরাল mode একসাথে retry করে ধাক্কা খাবে না) + 5xx-এ ছোট Retry-After সম্মান (সর্বোচ্চ ৮s, deadline-clamp অপরিবর্তিত, 4xx কখনো retry নয়)।
 - **Feed-size watch:** প্রতিটা feed write-এ compact আকার log হবে; compact লেখাই 413-এর প্রতিরক্ষা (2026-12-23 feed compaction-এর পর ~3.5MB)। আকারের জন্য কখনো টাইটেল ফেলা যাবে না।
 - **সৎ সীমা অপরিবর্তিত:** ফ্রি quota/outage-এ zero-failure guarantee নেই; Mistral key workflow env-এ এখনো পাস হয় না (GitHub App workflow push পারে না — মালিকের ধাপ), failover-এ OpenRouter/Gemini চালায়। Groq signup-blocked, Cerebras কার্ড লাগে — চালু দাবি নয়। Player frozen, piracy line অপরিবর্তিত, untested auto-apply নয়।
 - Marker `FREE_AI_UPGRADE_V449` গাইড+কোড দুই জায়গাতেই FRESH_CODE_MARKERS-এ; হারালে bug-scan-এ বাগ।
+
+
+<!-- DUPLICATE_RULE_20261224 -->
+## অধ্যায় — ডুপ্লিকেট নিয়ম 2026-12-24
+- **ডুপ্লিকেট নিয়ম সংশোধিত (মালিকের সিদ্ধান্ত 2026-12-24, v449-এর "দুইটাই থাকবে" বাতিল):** "ডুবলিকেট থাকলো ডিলিট কইরা দেন, একটা রাখেন, আর ডাব হলে দুইটা রেখে দেন যদি দুই ভাষায় হয়" + "সেম নাম থাকলে মুভি আলাদা তাহলে ডিলিট কইরা দিয়েন না"। অর্থাৎ সত্যিই একই মুভি + একই সাল + একই ভাষা/ডাব দুইবার থাকলে সেরা কপিটা (best maxres poster/quality/rating) রেখে অন্যটা ডিলিট; আলাদা ডাব ভাষা (হিন্দি/বাংলা/উর্দু) হলে দুইটাই থাকবে; একই নাম কিন্তু আলাদা মুভি (আলাদা সাল/কাহিনি/অভিনেতা) হলে ডিলিট নয়; একই মুভি কিনা সন্দেহ হলে ডিলিট নয়, রিপোর্টে জানাও। একই YouTube ID দুইবার = একটা। Owner-added কখনো ডিলিট নয়। Marker `DUPLICATE_RULE_20261224`।

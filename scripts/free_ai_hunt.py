@@ -2082,11 +2082,15 @@ AI_RULES_SYSTEM_PROMPT = (
     "complete, dead-link replacement, Live TV, complaints, "
     "metadata verified-only, player frozen proposal-only. "
     "This prompt is that book in short; never act against it. "
-    "12) FREE_AI_UPGRADE_V449 (owner 2026-12-23): same-name "
-    "duplicate pairs BOTH stay — two official uploads of one film "
-    "(same name/year/language, even same provider, different "
-    "YouTube IDs) are never deleted/merged by free AI; only the "
-    "same YouTube ID twice is a true duplicate. Hunt genuinely "
+    "12) DUPLICATE_RULE_20261224 (owner 2026-12-24, replaces "
+    "v449 both-stay): truly the SAME film + same year + same "
+    "language/dub twice = keep ONE best copy (best maxres "
+    "poster/quality/rating), delete the other; different dub "
+    "languages (Hindi/Bengali/Urdu) = keep both; same name but "
+    "a DIFFERENT film (different year/story/cast) = keep both, "
+    "never delete; if unsure it is the same film, do not "
+    "delete, report it. Same YouTube ID twice = one. "
+    "Owner-added never deleted. Hunt genuinely "
     "good/popular movies only (IMDb 6.5+ when verifiable, no "
     "filler), and favour good official adventure / ancient-"
     "mystery / treasure titles when they verify.")
@@ -6318,10 +6322,10 @@ def _dup_check(feed):
             by_fold.setdefault(fk, []).append(e)
     folded = {k: v for k, v in by_fold.items()
               if len({x.get("youtubeId") for x in v}) > 1}
-    # DB_ACCURACY_20261223: name+year+language groups and episode-ID
-    # duplicates, REPORT ONLY. Owner 2026-12-23: same-name duplicate
-    # pairs BOTH stay — never auto-delete/merge them. Only the same
-    # YouTube ID on 2+ top-level entries is a true duplicate.
+    # DUPLICATE_RULE_20261224: name+year+language groups are true
+    # duplicates ONLY when truly the same film (verify cast/story);
+    # keep best copy, delete other. Different dub language or a
+    # different film with same name = keep both. Unsure = report.
     by_tyl, ep_id = {}, {}
     for e in feed:
         key = (norm_title(e.get("name")), str(e.get("year")),
@@ -6360,9 +6364,12 @@ def _merge_proposals(dup):
     proposals = []
     groups = [(f"same YouTube ID {vid}", entries)
               for vid, entries in sorted(dup["id_dupes"].items())]
-    # FREE_AI_UPGRADE_V449: owner 2026-12-23 — same-name duplicate
-    # pairs BOTH stay (even same provider). No merge/drop proposal
-    # for title+year(+provider) pairs; only same YouTube ID above.
+    # DUPLICATE_RULE_20261224: same film+year+language pairs are
+    # merge/drop proposals (keep richest/best-poster copy);
+    # different-language dubs and different films keep both.
+    groups += [(f"same name+year+language {t} ({y}, {lang})", entries)
+               for (t, y, lang), entries in
+               sorted(dup.get("name_year_lang_pairs", {}).items())]
     for reason, entries in groups:
         ranked = sorted(entries, key=_entry_richness, reverse=True)
         proposals.append({
@@ -6399,8 +6406,9 @@ def run_dup_check(args):
             f"({year}, {kind}) x{len(entries)} (dubs may be legit)")
     for (title, year, lang), entries in sorted(
             r.get("name_year_lang_pairs", {}).items()):
-        log(f"  info: same name+year+language (BOTH stay, owner "
-            f"2026-12-23): {title} ({year}, {lang}) x{len(entries)}")
+        log(f"  DUPLICATE same name+year+language (keep one best, "
+            f"owner 2026-12-24; verify same film first): "
+            f"{title} ({year}, {lang}) x{len(entries)}")
     for vid, names in sorted(r.get("episode_id_dupes", {}).items()):
         log(f"  DUPLICATE episode ID {vid}: {names}")
     log(f"==== dup-check SUMMARY: {len(r['id_dupes'])} duplicate IDs, "
