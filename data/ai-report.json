@@ -6,24 +6,25 @@
  },
  "addedLast7DaysTotal": 1397,
  "bugScan": {
-  "checkedAt": "2026-12-24T12:31:39.176438+00:00",
+  "checkedAt": "2026-12-24T13:30:47.744018+00:00",
   "entries": 5989,
   "counts": {
-   "missing poster": 5794,
+   "missing poster": 5790,
    "missing year": 68,
    "missing genre": 124,
    "missing cast": 666,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
-   "series no episodes": 2,
+   "series no episodes": 1,
    "statusAgeHours": 0.0,
    "swPrefix": "movieghar",
    "swVersion": "v458",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 48,
+   "singleEpisodeSeries": 49,
    "singleEpisodeSample": [
+    "Mafia",
     "Nokkhotrer Jalana (নক্ষত্রের জানালা)",
     "Mach Konna",
     "Faad",
@@ -32,14 +33,13 @@
     "Wistoria: Wand and Sword (Hindi Dubbed)",
     "No Longer Allowed in Another World (Hindi Dubbed)",
     "Dekin no Mogura: The Earthbound Mole (Hindi Dubbed)",
-    "Driver",
-    "ZOMBIE LAND SAGA REVENGE Anime Times"
+    "Driver"
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 575,
-    "episodes": 27575,
-    "singleEpisodeSeries": 41,
+    "episodes": 27578,
+    "singleEpisodeSeries": 42,
     "gappedSeries": 69,
     "reminderQueue": [
      {
@@ -459,7 +459,7 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 27575,
+   "totalEpisodes": 27578,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "metadataPct": {
@@ -467,7 +467,7 @@
     "genre": 95.7,
     "rating": 29.0,
     "poster": 3.3,
-    "director": 31.1
+    "director": 31.2
    },
    "aiRulesMarker": "ALL_AI_SAME_RULES_V429",
    "aiBrainMarker": "SITE_STRONG_V431",
@@ -493,7 +493,7 @@
     "appVersion": "v458",
     "manifestVersion": "v457",
     "sitemapLastmod": "2026-12-24",
-    "backupAgeHours": 23.0,
+    "backupAgeHours": 24.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-24",
     "daysSinceNewest": 0,
@@ -502,7 +502,7 @@
    "oembedSampleDead": []
   },
   "bugs": [
-   "2 entries: series no episodes",
+   "1 entries: series no episodes",
    "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
    "stale: manifest version v457 != sw v458"
   ],
@@ -510,8 +510,8 @@
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "poster-upgrade mode repairs posters hourly",
-   "48 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 41 single-episode + 69 gapped series on the hourly watch queue (see counts.episodeWatch)",
+   "49 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 42 single-episode + 69 gapped series on the hourly watch queue (see counts.episodeWatch)",
    "az-maintain auto-refreshes stale derived files this run: manifest.webmanifest version"
   ],
   "note": "code/player never auto-edited; proposals need review",
@@ -524,7 +524,7 @@
    ],
    "fixedCount": 2,
    "remainingBugs": [
-    "2 entries: series no episodes",
+    "1 entries: series no episodes",
     "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
     "stale: manifest version v457 != sw v458"
    ],
@@ -628,7 +628,7 @@
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 84
+     "latencyMs": 93
     }
    }
   },
@@ -645,7 +645,7 @@
   "series": 575
  },
  "complaints": {
-  "checkedAt": "2026-12-24T12:31:28.927340+00:00",
+  "checkedAt": "2026-12-24T13:30:37.193765+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -5929,7 +5929,7 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 23.0,
+   "ageHours": 24.0,
    "entries": 5962,
    "present": true
   },
@@ -5938,13 +5938,13 @@
   "feedEntries": 5989,
   "hosts": [
    {
-    "feedEntries": 5985,
+    "feedEntries": 5993,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 5985,
+    "feedEntries": 5993,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -6034,6 +6034,14 @@
    "proposals": 1,
    "reviewQueue": 1,
    "scanned": 5985
+  },
+  {
+   "date": "2026-12-24",
+   "duplicateIds": 0,
+   "mode": "dup-check",
+   "proposals": 1,
+   "reviewQueue": 1,
+   "scanned": 5989
   },
   {
    "date": "2026-12-24",
@@ -6172,7 +6180,7 @@
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 84
+   "latencyMs": 93
   }
  },
  "reviewQueue": [
@@ -6201,12 +6209,12 @@
   },
   "bengali-dubbed": {
    "adds": 0.5,
-   "checks": 164.7,
+   "checks": 165.2,
    "lastDate": "2026-12-24"
   },
   "cartoon-animation": {
    "adds": 0.5,
-   "checks": 117.1,
+   "checks": 117.4,
    "lastDate": "2026-12-24"
   },
   "documentary": {
@@ -6216,7 +6224,7 @@
   },
   "hindi-dubbed": {
    "adds": 0.5,
-   "checks": 175.3,
+   "checks": 175.8,
    "lastDate": "2026-12-24"
   },
   "hindi-movie": {
@@ -6225,8 +6233,8 @@
    "lastDate": "2026-12-24"
   },
   "islamic-priority": {
-   "adds": 0.9,
-   "checks": 148.8,
+   "adds": 0.8,
+   "checks": 149.9,
    "lastDate": "2026-12-24"
   },
   "kolkata-regional": {
@@ -6235,33 +6243,33 @@
    "lastDate": "2026-12-24"
   },
   "natok": {
-   "adds": 2.6,
+   "adds": 2.3,
    "checks": 79.5,
    "lastDate": "2026-12-24"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 31.4,
+   "checks": 29.3,
    "lastDate": "2026-12-24"
   },
   "request": {
    "adds": 0.0,
-   "checks": 182.2,
+   "checks": 184.0,
    "lastDate": "2026-12-24"
   },
   "series": {
-   "adds": 0.9,
+   "adds": 0.8,
    "checks": 79.5,
    "lastDate": "2026-12-24"
   },
   "telefilm": {
-   "adds": 1.5,
+   "adds": 1.4,
    "checks": 39.6,
    "lastDate": "2026-12-24"
   },
   "urdu-dubbed": {
    "adds": 0.5,
-   "checks": 127.1,
+   "checks": 129.4,
    "lastDate": "2026-12-24"
   },
   "urdu-movie": {
@@ -6276,7 +6284,7 @@
   },
   "world-movie": {
    "adds": 0.5,
-   "checks": 75.1,
+   "checks": 75.6,
    "lastDate": "2026-12-24"
   }
  },
