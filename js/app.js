@@ -1656,6 +1656,8 @@ function renderGrid() {
     }
   }
   empty.hidden = items.length > 0 || iaShown.length > 0;
+  /* STAGE6_PLAYER_UI_V458: search with no match says "nothing found", not the empty-library repository hint. */
+  if (!empty.hidden) empty.textContent = S.query ? t('noResults') : t('emptyLibrary');
   { const rl = document.getElementById('resultsLive'); if (rl) rl.textContent = items.length + ' titles'; } /* MASTER_PLAN_STAGE3_V365 */
   $('#loadMore').textContent = t('loadMore');
   $('#loadMore').style.display = items.length > S.gridShown ? '' : 'none';
@@ -9829,6 +9831,8 @@ if ('serviceWorker' in navigator) {
  let lastCd=0;
  document.addEventListener('timeupdate',e=>{const v=e.target;
    if(!v||v.tagName!=='VIDEO'||!isFinite(v.duration)||v.duration<120)return;
+   /* STAGE6_PLAYER_UI_V458: countdown only when a next episode truly follows (series + autoNext on) — never at a movie's end. */
+   try{ if(!P.item||!P.item.episodes||P.epIndex+1>=P.item.episodes.length||!S.settings.autoNext)return; }catch(e){ return; }
    const left=Math.ceil(v.duration-v.currentTime);
    if(left<=10&&left>0&&left!==lastCd){lastCd=left;
      if(typeof toast==='function')toast('⏭ Next episode in '+left+'s',1100);}},true);
