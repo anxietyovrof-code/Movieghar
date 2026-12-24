@@ -1,30 +1,29 @@
 {
  "addedLast7Days": {
   "movie": 834,
-  "natok": 447,
+  "natok": 458,
   "series": 116
  },
- "addedLast7DaysTotal": 1397,
+ "addedLast7DaysTotal": 1408,
  "bugScan": {
-  "checkedAt": "2026-12-24T13:30:47.744018+00:00",
-  "entries": 5989,
+  "checkedAt": "2026-12-24T14:29:18.387457+00:00",
+  "entries": 6000,
   "counts": {
-   "missing poster": 5790,
-   "missing year": 68,
-   "missing genre": 124,
+   "missing poster": 5807,
+   "missing year": 42,
+   "missing genre": 89,
    "missing cast": 666,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
-   "series no episodes": 1,
+   "series no episodes": 2,
    "statusAgeHours": 0.0,
    "swPrefix": "movieghar",
-   "swVersion": "v458",
+   "swVersion": "v460",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 49,
+   "singleEpisodeSeries": 47,
    "singleEpisodeSample": [
-    "Mafia",
     "Nokkhotrer Jalana (নক্ষত্রের জানালা)",
     "Mach Konna",
     "Faad",
@@ -33,13 +32,14 @@
     "Wistoria: Wand and Sword (Hindi Dubbed)",
     "No Longer Allowed in Another World (Hindi Dubbed)",
     "Dekin no Mogura: The Earthbound Mole (Hindi Dubbed)",
-    "Driver"
+    "Driver",
+    "ZOMBIE LAND SAGA REVENGE Anime Times"
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 575,
-    "episodes": 27578,
-    "singleEpisodeSeries": 42,
+    "episodes": 27615,
+    "singleEpisodeSeries": 40,
     "gappedSeries": 69,
     "reminderQueue": [
      {
@@ -253,20 +253,6 @@
       ]
      },
      {
-      "name": "Paradise - Iqra Aziz Shuja Asad - Pakistani New Drama - Prime Series Entertainment",
-      "providerName": "Prime Series Entertainment (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-21",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
       "name": "SYNDICATE",
       "providerName": "Chorki (Official)",
       "episodes": 1,
@@ -455,64 +441,71 @@
        "single-episode",
        "recently active (running?)"
       ]
+     },
+     {
+      "name": "Highway Love Full",
+      "providerName": "MX Player by Prime Video (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-16",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 27578,
+   "totalEpisodes": 27615,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "metadataPct": {
     "cast": 77.0,
-    "genre": 95.7,
+    "genre": 97.0,
     "rating": 29.0,
-    "poster": 3.3,
-    "director": 31.2
+    "poster": 3.2,
+    "director": 31.1
    },
    "aiRulesMarker": "ALL_AI_SAME_RULES_V429",
    "aiBrainMarker": "SITE_STRONG_V431",
    "blankLanguage": 0,
-   "blankIndustry": 70,
+   "blankIndustry": 20,
    "totalEpisodesUndercount": 0,
    "junkNameEntries": [
     "Anime Times Friends circle - - Sejal Gupta MP anime club"
    ],
    "freshness": {
     "rule": "কোড/ডেটা পুরনো হলেই দ্রুত আপডেট; সবকিছু সবসময় নতুন রাখতে হবে (guide rules 11-13)",
-    "bugs": [
-     "stale: manifest version v457 != sw v458"
-    ],
+    "bugs": [],
     "proposals": [],
-    "autoFixable": [
-     "manifest.webmanifest version"
-    ],
+    "autoFixable": [],
     "swPrefix": "movieghar",
-    "swVersion": "v458",
+    "swVersion": "v460",
     "statusAgeHours": 0.0,
-    "statusTitles": 5989,
-    "appVersion": "v458",
-    "manifestVersion": "v457",
+    "statusTitles": 6000,
+    "appVersion": "v460",
+    "manifestVersion": "v460",
     "sitemapLastmod": "2026-12-24",
-    "backupAgeHours": 24.0,
+    "backupAgeHours": 0.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-24",
     "daysSinceNewest": 0,
-    "fresh": false
+    "fresh": true
    },
    "oembedSampleDead": []
   },
   "bugs": [
-   "1 entries: series no episodes",
-   "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
-   "stale: manifest version v457 != sw v458"
+   "2 entries: series no episodes",
+   "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club"
   ],
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "poster-upgrade mode repairs posters hourly",
-   "49 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 42 single-episode + 69 gapped series on the hourly watch queue (see counts.episodeWatch)",
-   "az-maintain auto-refreshes stale derived files this run: manifest.webmanifest version"
+   "47 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 40 single-episode + 69 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
@@ -524,9 +517,8 @@
    ],
    "fixedCount": 2,
    "remainingBugs": [
-    "1 entries: series no episodes",
-    "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
-    "stale: manifest version v457 != sw v458"
+    "2 entries: series no episodes",
+    "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club"
    ],
    "converged": false
   },
@@ -558,7 +550,7 @@
     "bug-scan + Mistral fix proposals (player frozen)",
     "health: both hosts live, versions equal, feed sane"
    ],
-   "bugsRemaining": 3,
+   "bugsRemaining": 2,
    "bugAiStatus": "unavailable",
    "failover": {
     "coordinator": {
@@ -628,7 +620,7 @@
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 93
+     "latencyMs": 104
     }
    }
   },
@@ -641,11 +633,11 @@
  },
  "byKind": {
   "movie": 2893,
-  "natok": 2521,
+  "natok": 2532,
   "series": 575
  },
  "complaints": {
-  "checkedAt": "2026-12-24T13:30:37.193765+00:00",
+  "checkedAt": "2026-12-24T14:29:08.972764+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -5929,22 +5921,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 24.0,
-   "entries": 5962,
+   "ageHours": 0.0,
+   "entries": 6000,
    "present": true
   },
   "checkedDate": "2026-12-24",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 5989,
+  "feedEntries": 6000,
   "hosts": [
    {
-    "feedEntries": 5993,
+    "feedEntries": 5998,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 5993,
+    "feedEntries": 5998,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -5967,7 +5959,7 @@
   "site": "Movieghar",
   "status": "ok",
   "swPrefix": "movieghar",
-  "swVersion": 458,
+  "swVersion": 460,
   "verdict": "ok"
  },
  "importLog": [
@@ -6050,6 +6042,14 @@
    "proposals": 1,
    "reviewQueue": 1,
    "scanned": 5989
+  },
+  {
+   "date": "2026-12-24",
+   "duplicateIds": 0,
+   "mode": "dup-check",
+   "proposals": 2,
+   "reviewQueue": 2,
+   "scanned": 6000
   }
  ],
  "lastRestore": {
@@ -6068,12 +6068,23 @@
    "keep": "ft. Ziaul Faruq Apurba",
    "keepYoutubeId": "SvpSTM6xMQs",
    "reason": "same name+year+language ft ziaul faruq apurba (2017, বাংলা)"
+  },
+  {
+   "drop": [
+    "Super Housewife 2"
+   ],
+   "dropYoutubeIds": [
+    "5SqhGe88lp0"
+   ],
+   "keep": "Super Housewife 2",
+   "keepYoutubeId": "ObsxvXPOwtE",
+   "reason": "same name+year+language super housewife 2 (2024, বাংলা ডাবড)"
   }
  ],
  "mergeProposalsDate": "2026-12-24",
  "moviesTotal": 2893,
  "moviesWithCast": 2227,
- "moviesWithGenre": 2770,
+ "moviesWithGenre": 2805,
  "newestTitles": [
   {
    "addedDate": "2026-12-24",
@@ -6099,6 +6110,11 @@
    "addedDate": "2026-12-24",
    "kind": "natok",
    "name": "তোমার আমার গল্প"
+  },
+  {
+   "addedDate": "2026-12-24",
+   "kind": "natok",
+   "name": "গল্পটা তোমারই ছিলো"
   },
   {
    "addedDate": "2026-12-24",
@@ -6147,6 +6163,16 @@
   },
   {
    "addedDate": "2026-12-24",
+   "kind": "natok",
+   "name": "Pyare Ko Pyar Nahi Mila"
+  },
+  {
+   "addedDate": "2026-12-24",
+   "kind": "natok",
+   "name": "Pyar Kahani"
+  },
+  {
+   "addedDate": "2026-12-24",
    "kind": "movie",
    "name": "Panjaa The Claw"
   },
@@ -6159,28 +6185,13 @@
    "addedDate": "2026-12-24",
    "kind": "natok",
    "name": "Nisthur"
-  },
-  {
-   "addedDate": "2026-12-24",
-   "kind": "movie",
-   "name": "NH10 Anushka Sharma का दमदार अवतार Neil Bhoopalam Darshan Kumaar"
-  },
-  {
-   "addedDate": "2026-12-24",
-   "kind": "movie",
-   "name": "Maaman (Hindi Dubbed)"
-  },
-  {
-   "addedDate": "2026-12-24",
-   "kind": "movie",
-   "name": "MAMANGAM"
   }
  ],
  "providerHealth": {
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 93
+   "latencyMs": 104
   }
  },
  "reviewQueue": [
@@ -6193,6 +6204,17 @@
    "youtubeIds": [
     "SvpSTM6xMQs",
     "X3-PacPBlY4"
+   ]
+  },
+  {
+   "copies": 2,
+   "language": "বাংলা ডাবড",
+   "name": "super housewife 2",
+   "reason": "same name+year+language; verify same film before deleting one",
+   "year": "2024",
+   "youtubeIds": [
+    "5SqhGe88lp0",
+    "ObsxvXPOwtE"
    ]
   }
  ],
@@ -6209,12 +6231,12 @@
   },
   "bengali-dubbed": {
    "adds": 0.5,
-   "checks": 165.2,
+   "checks": 166.7,
    "lastDate": "2026-12-24"
   },
   "cartoon-animation": {
    "adds": 0.5,
-   "checks": 117.4,
+   "checks": 117.7,
    "lastDate": "2026-12-24"
   },
   "documentary": {
@@ -6224,7 +6246,7 @@
   },
   "hindi-dubbed": {
    "adds": 0.5,
-   "checks": 175.8,
+   "checks": 176.2,
    "lastDate": "2026-12-24"
   },
   "hindi-movie": {
@@ -6233,8 +6255,8 @@
    "lastDate": "2026-12-24"
   },
   "islamic-priority": {
-   "adds": 0.8,
-   "checks": 149.9,
+   "adds": 0.7,
+   "checks": 150.9,
    "lastDate": "2026-12-24"
   },
   "kolkata-regional": {
@@ -6243,33 +6265,33 @@
    "lastDate": "2026-12-24"
   },
   "natok": {
-   "adds": 2.3,
+   "adds": 3.1,
    "checks": 79.5,
    "lastDate": "2026-12-24"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 29.3,
+   "checks": 30.4,
    "lastDate": "2026-12-24"
   },
   "request": {
    "adds": 0.0,
-   "checks": 184.0,
+   "checks": 185.6,
    "lastDate": "2026-12-24"
   },
   "series": {
-   "adds": 0.8,
+   "adds": 0.7,
    "checks": 79.5,
    "lastDate": "2026-12-24"
   },
   "telefilm": {
-   "adds": 1.4,
+   "adds": 2.3,
    "checks": 39.6,
    "lastDate": "2026-12-24"
   },
   "urdu-dubbed": {
    "adds": 0.5,
-   "checks": 129.4,
+   "checks": 134.5,
    "lastDate": "2026-12-24"
   },
   "urdu-movie": {
@@ -6284,7 +6306,7 @@
   },
   "world-movie": {
    "adds": 0.5,
-   "checks": 75.6,
+   "checks": 76.0,
    "lastDate": "2026-12-24"
   }
  },
@@ -6298,6 +6320,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "Traceback (most recent call last):\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 10277, in main\n    rc = _main()\n         ^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 8784, in _main\n    _write_feed(args.root, feed, style=\"pretty\")\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 3017, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2847, in _validate_feed_candidate\n    raise FeedGuardError(\nFeedGuardError: news-provider entry refused (FREE_AI_GUIDE rule 1): 'BanglaVision NEWS (Official)'"
  },
- "totalTitles": 5989,
+ "totalTitles": 6000,
  "windowDays": 7
 }
