@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-25T03:41:13.399555+06:00",
+ "checkedAt": "2026-12-25T04:29:07.305641+06:00",
  "liveChannels": 102,
  "recentFixes": [
   "সাইট হেলথ চেক: status-এ v461 ও সঠিক সংখ্যা বসানো হয়েছে",
@@ -7,10 +7,10 @@
   "Sports + Live TV চ্যানেল বদল ঠিক করা হয়েছে (v460)"
  ],
  "titles": {
-  "total": 6012,
+  "total": 6013,
   "movies": 2897,
   "series": 577,
-  "natoks": 2538
+  "natoks": 2539
  },
  "version": "v461"
 }

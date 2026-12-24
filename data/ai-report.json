@@ -1,15 +1,15 @@
 {
  "addedLast7Days": {
   "movie": 780,
-  "natok": 446,
+  "natok": 447,
   "series": 105
  },
- "addedLast7DaysTotal": 1331,
+ "addedLast7DaysTotal": 1332,
  "bugScan": {
-  "checkedAt": "2026-12-24T21:29:49.964122+00:00",
-  "entries": 6012,
+  "checkedAt": "2026-12-24T22:29:07.999280+00:00",
+  "entries": 6013,
   "counts": {
-   "missing poster": 5815,
+   "missing poster": 5816,
    "missing year": 42,
    "missing genre": 92,
    "missing cast": 670,
@@ -38,7 +38,7 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 577,
-    "episodes": 27691,
+    "episodes": 27752,
     "singleEpisodeSeries": 39,
     "gappedSeries": 69,
     "reminderQueue": [
@@ -456,7 +456,7 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 27691,
+   "totalEpisodes": 27752,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "metadataPct": {
@@ -486,11 +486,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v461",
     "statusAgeHours": 0.0,
-    "statusTitles": 6012,
+    "statusTitles": 6013,
     "appVersion": "v461",
     "manifestVersion": "v460",
     "sitemapLastmod": "2026-12-25",
-    "backupAgeHours": 7.0,
+    "backupAgeHours": 8.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-25",
     "daysSinceNewest": 0,
@@ -625,7 +625,7 @@
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 105
+     "latencyMs": 92
     }
    }
   },
@@ -638,11 +638,11 @@
  },
  "byKind": {
   "movie": 2897,
-  "natok": 2538,
+  "natok": 2539,
   "series": 577
  },
  "complaints": {
-  "checkedAt": "2026-12-24T21:29:42.601333+00:00",
+  "checkedAt": "2026-12-24T22:29:01.439983+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -5926,22 +5926,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 7.0,
+   "ageHours": 8.0,
    "entries": 6000,
    "present": true
   },
   "checkedDate": "2026-12-25",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 6012,
+  "feedEntries": 6013,
   "hosts": [
    {
-    "feedEntries": 6010,
+    "feedEntries": 6012,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 6010,
+    "feedEntries": 6012,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -6111,6 +6111,14 @@
    "proposals": 2,
    "reviewQueue": 2,
    "scanned": 6012
+  },
+  {
+   "date": "2026-12-25",
+   "duplicateIds": 0,
+   "mode": "dup-check",
+   "proposals": 2,
+   "reviewQueue": 2,
+   "scanned": 6013
   }
  ],
  "lastRestore": {
@@ -6147,6 +6155,11 @@
  "moviesWithCast": 2227,
  "moviesWithGenre": 2806,
  "newestTitles": [
+  {
+   "addedDate": "2026-12-25",
+   "kind": "natok",
+   "name": "হঠাৎ এলে তুমি Hothat Ele Tumi"
+  },
   {
    "addedDate": "2026-12-25",
    "kind": "movie",
@@ -6241,18 +6254,13 @@
    "addedDate": "2026-12-24",
    "kind": "natok",
    "name": "Sleep Tight Honey"
-  },
-  {
-   "addedDate": "2026-12-24",
-   "kind": "movie",
-   "name": "Simha 2"
   }
  ],
  "providerHealth": {
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 105
+   "latencyMs": 92
   }
  },
  "reviewQueue": [
@@ -6292,12 +6300,12 @@
   },
   "bengali-dubbed": {
    "adds": 0.5,
-   "checks": 169.9,
+   "checks": 170.9,
    "lastDate": "2026-12-25"
   },
   "cartoon-animation": {
    "adds": 0.5,
-   "checks": 117.3,
+   "checks": 117.6,
    "lastDate": "2026-12-25"
   },
   "documentary": {
@@ -6307,7 +6315,7 @@
   },
   "hindi-dubbed": {
    "adds": 0.5,
-   "checks": 178.2,
+   "checks": 178.4,
    "lastDate": "2026-12-25"
   },
   "hindi-movie": {
@@ -6317,42 +6325,42 @@
   },
   "islamic-priority": {
    "adds": 0.5,
-   "checks": 149.2,
+   "checks": 147.3,
    "lastDate": "2026-12-25"
   },
   "kolkata-regional": {
-   "adds": 1.1,
+   "adds": 1.0,
    "checks": 39.6,
    "lastDate": "2026-12-25"
   },
   "natok": {
-   "adds": 4.6,
+   "adds": 5.1,
    "checks": 79.5,
    "lastDate": "2026-12-25"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 33.1,
+   "checks": 30.8,
    "lastDate": "2026-12-25"
   },
   "request": {
    "adds": 0.0,
-   "checks": 184.6,
+   "checks": 184.1,
    "lastDate": "2026-12-25"
   },
   "series": {
-   "adds": 2.3,
+   "adds": 2.1,
    "checks": 79.5,
    "lastDate": "2026-12-25"
   },
   "telefilm": {
-   "adds": 1.8,
+   "adds": 1.6,
    "checks": 39.6,
    "lastDate": "2026-12-25"
   },
   "urdu-dubbed": {
    "adds": 0.5,
-   "checks": 137.6,
+   "checks": 131.8,
    "lastDate": "2026-12-25"
   },
   "urdu-movie": {
@@ -6367,7 +6375,7 @@
   },
   "world-movie": {
    "adds": 0.5,
-   "checks": 74.3,
+   "checks": 74.9,
    "lastDate": "2026-12-25"
   }
  },
@@ -6381,6 +6389,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "Traceback (most recent call last):\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 10277, in main\n    rc = _main()\n         ^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 8784, in _main\n    _write_feed(args.root, feed, style=\"pretty\")\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 3017, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2847, in _validate_feed_candidate\n    raise FeedGuardError(\nFeedGuardError: news-provider entry refused (FREE_AI_GUIDE rule 1): 'BanglaVision NEWS (Official)'"
  },
- "totalTitles": 6012,
+ "totalTitles": 6013,
  "windowDays": 7
 }
