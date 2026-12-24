@@ -101,3 +101,10 @@ Light oEmbed check, unique 4,819 ID:
    paid-OTT 26টি free official পর্ব না এলে এমনই থাকবে।
 4. Natok/episode পুরো oEmbed sweep এই রানে হয়নি (sample হয়েছে)।
 5. addedDate 384 অজানা রয়ে গেল।
+
+## Push note
+
+প্রথম Stage 4 push (`75635be8`) live হওয়ার ৪০ সেকেন্ড পর একটি movie-hunt push
+(`d15756b4`, RH 100 যোগ) পুরনো feed-ভিত্তিক হওয়ায় 59টি fill clobber করে ফেলেছিল।
+Fill আবার নতুন live (5,977 titles)-এর উপর rebase করে re-apply করা হয়েছে —
+কোনো title হারায়নি। ভবিষ্যতে hunt/sync push-এর আগে fresh feed rebase বাধ্যতামূলক।
