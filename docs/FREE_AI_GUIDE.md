@@ -1983,3 +1983,16 @@ Phase 9 PWA/APK + Phase 10 Final QA, completing the 10-phase A-to-Z roadmap with
   চালানো যাবে না।
 - Owner-added entry মালিকের সিদ্ধান্ত — delete/hide নয়।
 - Duplicate নিয়ম, player freeze, piracy line অপরিবর্তিত।
+
+## Chapter DO — STATUS_EVERY_PUSH_DO + DUPLICATE_KEE_DO (Stage 7, 2026-12-25)
+- **প্রতিটা push-এ status refresh বাধ্যতামূলক:** feed বদলালে
+  একই commit-এ `data/status.json`-এর titles count + checkedAt
+  refresh হবেই — `_write_feed` নিজে করে (STATUS_EVERY_PUSH_DO)।
+  Checkpoint/আংশিক push-ও feed একা যাবে না; feed/status diff
+  মানেই bug, লুকাবে না। Muse/scheduled push-এও একই নিয়ম:
+  feed ছুঁলেই status একই push-এ।
+- **Duplicate নিয়ম আবার:** একই নাম+বছর+ভাষা/ডাব দুই copy =
+  best poster/quality/metadata একটা রাখো, rating-এর মতো ভালো
+  field merge করে অন্যটা সরাও (Kee 2019 Hindi dubbed: Goldmines
+  maxres copy রাখা, পুরনো copy সরানো)। ভিন্ন ডাব/ভিন্ন মুভি =
+  দুটোই থাকবে; সন্দেহে delete নয়।

@@ -3027,6 +3027,31 @@ def _atomic_write_text(path, text):
             os.unlink(tmp)
 
 
+def _refresh_status_for_feed(root, feed):
+    """STATUS_EVERY_PUSH_DO (owner Stage 7, 2026-12-25): every feed
+    write MUST refresh data/status.json in the same commit, so feed
+    and status counts can never drift (the 19-diff / status-lag bug:
+    checkpoint pushes shipped feed before az-maintain ran). Counts
+    come from the feed just written; version/liveChannels/recentFixes
+    are preserved. az-maintain still does the full refresh later."""
+    sp = os.path.join(root, "data/status.json")
+    old = {}
+    try:
+        old = json.load(open(sp, encoding="utf-8"))
+    except Exception:
+        pass
+    counts = {"total": len(feed)}
+    for k, kk in (("movie", "movies"), ("series", "series"),
+                  ("natok", "natoks")):
+        counts[kk] = sum(1 for e in feed if e.get("kind") == k)
+    old["titles"] = counts
+    old["checkedAt"] = datetime.now(
+        timezone(timedelta(hours=6))).isoformat()
+    _atomic_write_text(sp, json.dumps(old, ensure_ascii=False,
+                                      indent=1, sort_keys=True))
+    log(f"  status refreshed with feed write: {counts}")
+
+
 def _write_feed(root, feed, style="repo", allow_dead_ids=frozenset()):
     """Guarded, atomic shared write path for every feed-writing mode.
 
@@ -3101,6 +3126,7 @@ def _write_feed(root, feed, style="repo", allow_dead_ids=frozenset()):
             f"{len(text.encode('utf-8'))} bytes compact")
         _validate_feed_candidate(reparsed, baseline_info["feed"])
         _atomic_write_text(path, text)
+        _refresh_status_for_feed(root, reparsed)
     except _WatchdogTimeout:
         log("WATCHDOG: mode exceeded its hard budget — deferred "
             "safely to the next hourly attempt (not a run failure). "
