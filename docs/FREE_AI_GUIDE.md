@@ -1953,3 +1953,33 @@ Phase 9 PWA/APK + Phase 10 Final QA, completing the 10-phase A-to-Z roadmap with
 - TMDb দিয়ে content যোগের সিদ্ধান্ত নয়: official/free/BD-playable/
   720p+/complete/duplicate/poster-best/player-freeze/piracy line
   সব আগের নিয়ম অপরিবর্তিত। TMDb শুধু metadata যাচাই।
+
+
+## Chapter DN — ORIGINAL_ONLY_DN + BEST_POSTER_AUTO_DN (মালিক 2026-12-25)
+- মালিক: "সব কিছু অরিজিনাল হওয়া চাই" + "সবচেয়ে বেস্ট পোস্টার গুলো
+  এড করে দিও সব গুলোর অটো"। Marker `ORIGINAL_ONLY_DN` ও
+  `BEST_POSTER_AUTO_DN` হারালে প্রতি ঘণ্টার bug-scan-এ বাগ।
+- **Poster শুধু original, সবচেয়ে বড়টা:** ১) TMDb **original**
+  poster (`image.tmdb.org/t/p/original/...`) — শুধু name+year exact
+  match হলে; ২) না মিললে ওই ভিডিওর নিজের YouTube **maxres**
+  thumbnail। AI-generated/fake/edited/fan-made poster কখনো নয়,
+  অন্য মুভির poster কখনো নয়; সন্দেহ হলে poster ফাঁকা/আগেরটাই।
+  (Chapter DM-এর w780/maxres-ই-সেরা কথা এই chapter-এ বদলালো:
+  এখন original-ই সেরা।)
+- **Hourly auto batch:** poster-upgrade phase প্রতি ঘণ্টায় blurry/
+  small/blank poster ধীরে ধীরে upgrade করবে — একবারে সব নয়।
+  Cap: মোট 300 poster check/hour, তার মধ্যে TMDb lookup সর্বোচ্চ
+  60/hour (rate limit); rotating window, বাকি পরের ঘণ্টায়।
+  HEAD-200 real image ছাড়া বসবে না, downgrade কখনো নয়।
+- **Watchlist key সাবধান:** series-এর top-level poster আগে থেকে
+  থাকলে বদলাবে না (watchlist key ভাঙতে পারে) — শুধু blank হলে
+  original বসবে। Movie poster upgrade চলবে; episode poster শুধু
+  নিজের YouTube thumbnail upgrade।
+- **সব তথ্য original verified:** name/year/rating/genre/cast/
+  director শুধু name+year exact match-এ নির্ভরযোগ্য উৎস থেকে;
+  guess/fabricate কখনো নয়। ভুল label ভিতরে check করে ঠিক করো;
+  সন্দেহ হলে field ফাঁকা।
+- **Rating সত্য লেবেলে:** TMDb rating = `tmdbRating`, IMDb বলে
+  চালানো যাবে না।
+- Owner-added entry মালিকের সিদ্ধান্ত — delete/hide নয়।
+- Duplicate নিয়ম, player freeze, piracy line অপরিবর্তিত।

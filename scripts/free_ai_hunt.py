@@ -2104,7 +2104,18 @@ AI_RULES_SYSTEM_PROMPT = (
     "Owner-added never deleted. Hunt genuinely "
     "good/popular movies only (IMDb 6.5+ when verifiable, no "
     "filler), and favour good official adventure / ancient-"
-    "mystery / treasure titles when they verify.")
+    "mystery / treasure titles when they verify. "
+    # ORIGINAL_ONLY_DN: owner 2026-12-25 "সব কিছু অরিজিনাল হওয়া চাই".
+    "13) ORIGINAL_ONLY_DN: everything original only. Poster = "
+    "the title's own TMDb ORIGINAL poster (name+year exact match) "
+    "or its own YouTube maxres thumbnail; AI-generated, fake, "
+    "edited, fan-made or another title's poster is never used; "
+    "doubt = blank poster. Name, year, rating, genre, cast and "
+    "director are original verified facts only, set only on a "
+    "name+year exact match from a reliable source; never guess "
+    "or fabricate. Wrong label: check inside the video, fix it; "
+    "unsure = leave the field blank. TMDb rating is tmdbRating, "
+    "never passed off as IMDb rating. BEST_POSTER_AUTO_DN: hourly poster-upgrade gives every title the best original poster automatically in batches (TMDb original first on exact match, else own YouTube maxres), never all at once, never a downgrade.")
 _JUDGE_CACHE = {}
 
 
@@ -6086,6 +6097,20 @@ _TMDB_GENRES = {28: "Action", 12: "Adventure", 16: "Animation",
                 10759: "Action", 10765: "Sci-Fi", 10768: "War"}
 
 
+
+def _original_poster_ok(url, youtube_id=None):
+    """ORIGINAL_ONLY_DN: only the title's own original poster —
+    TMDb original image, or its own YouTube thumbnail. AI/fake/
+    edited/other-title posters never pass; doubt = blank."""
+    u = str(url or "")
+    if re.match(r"^https://image\.tmdb\.org/t/p/original/"
+                r"[A-Za-z0-9._-]+$", u):
+        return True
+    m = re.match(r"^https://i\.ytimg\.com/vi/([A-Za-z0-9_-]{6,20})/"
+                 r"(maxresdefault|sddefault|hqdefault|mqdefault)\.jpg$", u)
+    return bool(m and (not youtube_id or m.group(1) == youtube_id))
+
+
 def _tmdb_lookup(entry, allow_series=False):
     """Strict TMDb verify lookup. Empty dict fields on any doubt."""
     out = {"poster": None, "tmdbRating": None, "year": None,
@@ -6137,7 +6162,7 @@ def _tmdb_lookup(entry, allow_series=False):
     r, ryear = exact[0]
     pp = r.get("poster_path") or ""
     if re.match(r"^/[A-Za-z0-9._-]+$", pp):
-        out["poster"] = "https://image.tmdb.org/t/p/w780" + pp
+        out["poster"] = "https://image.tmdb.org/t/p/original" + pp  # ORIGINAL_ONLY_DN: original poster, never resized/fake
     try:
         v = float(r.get("vote_average"))
         if 0 < v <= 10 and int(r.get("vote_count") or 0) >= 10:
@@ -6247,8 +6272,10 @@ def _run_enrich(args, field):
             # TMDB_SAFE_DM: verified-only side fills, never overwrite.
             if r.get("year") and not isinstance(e.get("year"), int):
                 e["year"] = r["year"]
-            if r.get("poster") and not e.get("poster"):
-                e["poster"] = r["poster"]
+            if r.get("poster") and not e.get("poster") \
+                    and _original_poster_ok(r["poster"],
+                                            e.get("youtubeId")):
+                e["poster"] = r["poster"]  # ORIGINAL_ONLY_DN
             if r.get("tmdbRating") and not e.get("tmdbRating"):
                 e["tmdbRating"] = r["tmdbRating"]
         except Exception as ex:  # noqa: BLE001 - never crash the run
@@ -6382,7 +6409,8 @@ def run_rating_fill(args):
 # REPORT-ONLY by default (--apply to write, --dry-run wins).
 # Writes ONLY data/feed.json.
 
-POSTER_MAX_CHECKS = 300
+POSTER_MAX_CHECKS = 300  # BEST_POSTER_AUTO_DN hourly batch cap
+POSTER_TMDB_MAX_LOOKUPS = 60  # BEST_POSTER_AUTO_DN TMDb rate-limit cap/hour
 _YTIMG_RE = re.compile(r"^https://i\.ytimg\.com/vi/([\w-]+)/(\w+)\.jpg$")
 _POSTER_ORDER = ("maxresdefault", "sddefault", "hqdefault", "mqdefault")
 
@@ -6400,20 +6428,63 @@ def run_poster_upgrade(args):
     feed, _ids, _titles = load_feed(args.root)
     todo = []
     for e in feed:
+        # BEST_POSTER_AUTO_DN: top-level movie (and blank-poster
+        # series) entries first try the TMDb ORIGINAL poster on a
+        # name+year exact match; series poster that already exists
+        # is never swapped (watchlist keys may depend on it).
+        top_poster = e.get("poster") or ""
+        if e.get("kind") == "movie" and not top_poster.startswith(
+                "https://image.tmdb.org/t/p/original/"):
+            todo.append((e, e, e.get("youtubeId") or "", "tmdb-first"))
+        elif e.get("kind") == "series" and not top_poster:
+            todo.append((e, e, e.get("youtubeId") or "", "tmdb-first"))
         for holder in [e] + list(e.get("episodes") or []):
+            if holder is e and todo and todo[-1][1] is e:
+                continue
             m = _YTIMG_RE.match(holder.get("poster") or "")
             if m and m.group(2) in _POSTER_ORDER[1:]:
                 todo.append((e, holder, m.group(1), m.group(2)))
+            elif holder is e and not top_poster and e.get("youtubeId"):
+                todo.append((e, holder, e["youtubeId"], "mqdefault"))
     if len(todo) > POSTER_MAX_CHECKS:
         slot = int(time.time() // 3600)
         start = (slot * POSTER_MAX_CHECKS) % len(todo)
         todo = todo[start:] + todo[:start]
     log(f"Free AI poster-upgrade — {len(todo)} posters (incl. episodes) "
         f"below maxresdefault; cap {POSTER_MAX_CHECKS} checks")
-    upgraded, checks = [], 0
+    upgraded, checks, tmdb_lookups = [], 0, 0
     for e, holder, vid, cur in todo:
         if checks >= POSTER_MAX_CHECKS or _deadline_hit():
             break  # FREE_AI_BRAIN3_V429: never overrun the step
+        if cur == "tmdb-first":
+            # BEST_POSTER_AUTO_DN: biggest original first, exact
+            # name+year only (gate inside _tmdb_lookup); HEAD-verify
+            # a real image; no match = fall through to YouTube maxres.
+            if tmdb_lookups < POSTER_TMDB_MAX_LOOKUPS:
+                tmdb_lookups += 1
+                checks += 1
+                t = _tmdb_lookup(e, allow_series=(
+                    e.get("kind") == "series"))
+                cand = t.get("poster") or ""
+                if cand and _original_poster_ok(cand, vid):
+                    r = _http_head(cand, timeout=20)
+                    size = 0
+                    if r is not None:
+                        try:
+                            size = int(r.headers.get(
+                                "Content-Length") or 0)
+                        except ValueError:
+                            size = 0
+                    if r is not None and r.status_code == 200 \
+                            and size > 8000:
+                        holder["poster"] = cand
+                        upgraded.append(e)
+                        log(f"  + {e.get('name')}: poster -> "
+                            f"TMDb original ({size} bytes)")
+                        continue
+            cur = "mqdefault"  # try own YouTube maxres next
+            if not vid:
+                continue
         for variant in _POSTER_ORDER[:_POSTER_ORDER.index(cur)]:
             if checks >= POSTER_MAX_CHECKS:
                 break
@@ -9086,6 +9157,8 @@ LEGAL_FREE_SOURCES = ("upload.wikimedia.org", "images-assets.nasa.gov",
                       "download.blender.org", "cdn.eso.org", "www.eso.org",
                       "www.esa.int", "www.loc.gov", "tile.loc.gov",
                       "catalog.archives.gov")  # ALL_LEGAL_SOURCES_V315
+BEST_POSTER_AUTO_DN = True  # 2026-12-25 owner: best original poster for every title, auto hourly batch 300 checks/60 TMDb lookups, series poster swap guarded (guide Chapter DN)
+ORIGINAL_ONLY_DN = True  # 2026-12-25 owner "সব কিছু অরিজিনাল হওয়া চাই": original poster only (TMDb original / own YouTube maxres), verified name+year facts only, no guess/fabricate, tmdbRating never IMDb (guide Chapter DN)
 TMDB_SAFE_DM = True  # 2026-12-25 owner: TMDb free Developer key, server/Actions secret env TMDB_API_KEY only, never public code/chat/log; name+year match only, no guess; absent key = old rules (guide Chapter DM)
 NO_ANNIVERSARY_PROGRAMME_DL = True  # 2026-12-25 owner: anniversary/বার্ষিকী/অনুষ্ঠান programmes are never natok/movie/series; inside-check category first (guide Chapter DL)
 STAGE3_IMPORTER_V456 = True  # Stage 3 importer/automation audit 2026-12-24: ownerAdded dead-link report-only (top+episode), write-time name+year+language duplicate prevention, reviewQueue+importLog in ai-report (guide ch. DJ)
@@ -9111,8 +9184,8 @@ FRESH_CODE_MARKERS = {
     "css/app.css": ("LIVE_TV_ONLY_V324", "PERF_DEEP_V323", "PERF_NO_HANG_V322", "DOWNLOAD_QUALITY_V321", "dl-badge", "dl-main", "TRENDING_LAYOUT_V318", "mgTrendCountry", "mgShimmer", "mg-sub-safe", "::cue", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "SUBTITLE_BELOW_WHITE_V407", "--mg-sub-frame-w", "--mg-sub-frame-h", "imdb-rating-badge", "mg-roadmap", "mg-kids", "mg-fav-star", "ROADMAP_MISSING_V313", "mg313-toast", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "oa-preview", "ai-import", "STICKY_TABS_V393", "DUB_SEARCH_CHIPS_V394", "DESKTOP_CLEAR_SEARCH_V395", "INSTALL_ABOVE_CLEAN_V396", ".search-kbd", ".mg-dub-bar", ".site-head{position:sticky"),  # v289
     "player.html": ("og:title", "canonical", "মুভিঘর", "rel=\"icon\"", "icons/icon.svg"),
     "robots.txt": ("Sitemap:",),
-    "docs/FREE_AI_GUIDE.md": ("TMDB_SAFE_DM", "NO_ANNIVERSARY_PROGRAMME_DL", "STAGE3_IMPORTER_V456", "FREE_AI_UPGRADE_V449", "FREE_AI_RESILIENCE_V446", "FREE_AI_NO_FAIL_V442", "SITE_STRONG_V431", "BUG_AI_MISTRAL_V431", "AI_DIVISION_V431", "AI_FAILOVER_V432", "AZ_TEACH_ALL_V433", "LINK_ALIVE_V431", "FREE_AI_BRAIN4_V430", "THREE_AI_STRONG_V430", "FREE_AI_BRAIN3_V429", "ALL_AI_SAME_RULES_V429", "FREE_AI_BRAIN2_V427", "FREE_AI_BRAIN_V426", "FREE_AI_UPGRADE_V425", "DEAD_AUDIT_ALL_KINDS_V421", "AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "PROBLEM_FIX_V325", "ADULT_LEGAL_SOURCES_V328", "ADULT_NEW_FIRST_V329", "ADULT_PLAY_FIX_V330", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332", "ALL_EPISODES_COMPLETE_V333", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "CHATGPT_ANY_AI_V346", "DEAD_LINK_AUTO_RESTORE_V360", "MASTER_PLAN_STAGE1_V363", "MASTER_PLAN_STAGE2_V364", "MASTER_PLAN_STAGE3_V365", "MASTER_PLAN_STAGE4_V366", "MASTER_PLAN_STAGE5_V367", "MASTER_PLAN_STAGE6_V368", "MASTER_PLAN_STAGE7_V369", "MASTER_PLAN_STAGE8_V370", "MASTER_PLAN_STAGE9_V371", "MASTER_PLAN_STAGE10_V372", "MASTER_PLAN_STAGE11_V373", "MASTER_PLAN_STAGE12_V374", "MASTER_PLAN_STAGE13_V375", "MASTER_PLAN_STAGE14_V376", "MASTER_PLAN_STAGE15_V377", "MASTER_PLAN_STAGE16_V378", "MASTER_PLAN_STAGE17_V379", "MASTER_PLAN_STAGE18_V380", "MASTER_PLAN_STAGE19_V381", "MASTER_PLAN_STAGE20_V382", "MASTER_PLAN_STAGE21_V383", "MASTER_PLAN_STAGE22_V384", "MASTER_PLAN_STAGE23_V385", "MASTER_PLAN_STAGE24_V386", "MASTER_PLAN_STAGE25_V387", "MASTER_PLAN_STAGE26_V388", "MASTER_PLAN_STAGE27_V389", "MASTER_PLAN_STAGE28_V390", "MASTER_PLAN_STAGE29_V391", "MASTER_PLAN_STAGE30_V392", "STICKY_TABS_V393", "DUB_SEARCH_CHIPS_V394", "SUBTITLE_BELOW_WHITE_V407", "OWNER_PAGE_LINK_NAME_FIX_V407", "PLAYER_ALWAYS_UPDATE_V414", "PLAYBACK_NO_SPIN_V413"),
-    "scripts/free_ai_hunt.py": ("TMDB_SAFE_DM", "NO_ANNIVERSARY_PROGRAMME_DL", "STAGE3_IMPORTER_V456", "FREE_AI_UPGRADE_V449", "FREE_AI_RESILIENCE_V446", "FREE_AI_NO_FAIL_V442", "SITE_STRONG_V431", "BUG_AI_MISTRAL_V431", "_bug_ai_review", "AI_DIVISION_V431", "AI_FAILOVER_V432", "AZ_TEACH_ALL_V433", "_role_owner", "AI_ROLES", "LINK_ALIVE_V431", "FREE_AI_BRAIN4_V430", "THREE_AI_STRONG_V430", "_ensemble_second_opinion", "_provider_score", "providerHealth", "FREE_AI_BRAIN3_V429", "ALL_AI_SAME_RULES_V429", "AI_RULES_SYSTEM_PROMPT", "_learned_query_order", "searchLearning", "FREE_AI_BRAIN2_V427", "dedupe_title_key", "_AI_METRICS", "CEREBRAS_API_KEY", "MISTRAL_API_KEY", "FREE_AI_BRAIN_V426", "GEMINI_STRONG_MODELS", "_strong_second_opinion", "errorLearning", "FREE_AI_UPGRADE_V425", "MODE_TIME_BUDGETS", "_maybe_checkpoint", "DEAD_AUDIT_ALL_KINDS_V421", "PLAYER_ALWAYS_UPDATE_V414", "GOOD_MOVIE_MIN_RATING",
+    "docs/FREE_AI_GUIDE.md": ("BEST_POSTER_AUTO_DN", "ORIGINAL_ONLY_DN", "TMDB_SAFE_DM", "NO_ANNIVERSARY_PROGRAMME_DL", "STAGE3_IMPORTER_V456", "FREE_AI_UPGRADE_V449", "FREE_AI_RESILIENCE_V446", "FREE_AI_NO_FAIL_V442", "SITE_STRONG_V431", "BUG_AI_MISTRAL_V431", "AI_DIVISION_V431", "AI_FAILOVER_V432", "AZ_TEACH_ALL_V433", "LINK_ALIVE_V431", "FREE_AI_BRAIN4_V430", "THREE_AI_STRONG_V430", "FREE_AI_BRAIN3_V429", "ALL_AI_SAME_RULES_V429", "FREE_AI_BRAIN2_V427", "FREE_AI_BRAIN_V426", "FREE_AI_UPGRADE_V425", "DEAD_AUDIT_ALL_KINDS_V421", "AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "PROBLEM_FIX_V325", "ADULT_LEGAL_SOURCES_V328", "ADULT_NEW_FIRST_V329", "ADULT_PLAY_FIX_V330", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332", "ALL_EPISODES_COMPLETE_V333", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "CHATGPT_ANY_AI_V346", "DEAD_LINK_AUTO_RESTORE_V360", "MASTER_PLAN_STAGE1_V363", "MASTER_PLAN_STAGE2_V364", "MASTER_PLAN_STAGE3_V365", "MASTER_PLAN_STAGE4_V366", "MASTER_PLAN_STAGE5_V367", "MASTER_PLAN_STAGE6_V368", "MASTER_PLAN_STAGE7_V369", "MASTER_PLAN_STAGE8_V370", "MASTER_PLAN_STAGE9_V371", "MASTER_PLAN_STAGE10_V372", "MASTER_PLAN_STAGE11_V373", "MASTER_PLAN_STAGE12_V374", "MASTER_PLAN_STAGE13_V375", "MASTER_PLAN_STAGE14_V376", "MASTER_PLAN_STAGE15_V377", "MASTER_PLAN_STAGE16_V378", "MASTER_PLAN_STAGE17_V379", "MASTER_PLAN_STAGE18_V380", "MASTER_PLAN_STAGE19_V381", "MASTER_PLAN_STAGE20_V382", "MASTER_PLAN_STAGE21_V383", "MASTER_PLAN_STAGE22_V384", "MASTER_PLAN_STAGE23_V385", "MASTER_PLAN_STAGE24_V386", "MASTER_PLAN_STAGE25_V387", "MASTER_PLAN_STAGE26_V388", "MASTER_PLAN_STAGE27_V389", "MASTER_PLAN_STAGE28_V390", "MASTER_PLAN_STAGE29_V391", "MASTER_PLAN_STAGE30_V392", "STICKY_TABS_V393", "DUB_SEARCH_CHIPS_V394", "SUBTITLE_BELOW_WHITE_V407", "OWNER_PAGE_LINK_NAME_FIX_V407", "PLAYER_ALWAYS_UPDATE_V414", "PLAYBACK_NO_SPIN_V413"),
+    "scripts/free_ai_hunt.py": ("BEST_POSTER_AUTO_DN", "ORIGINAL_ONLY_DN", "TMDB_SAFE_DM", "NO_ANNIVERSARY_PROGRAMME_DL", "STAGE3_IMPORTER_V456", "FREE_AI_UPGRADE_V449", "FREE_AI_RESILIENCE_V446", "FREE_AI_NO_FAIL_V442", "SITE_STRONG_V431", "BUG_AI_MISTRAL_V431", "_bug_ai_review", "AI_DIVISION_V431", "AI_FAILOVER_V432", "AZ_TEACH_ALL_V433", "_role_owner", "AI_ROLES", "LINK_ALIVE_V431", "FREE_AI_BRAIN4_V430", "THREE_AI_STRONG_V430", "_ensemble_second_opinion", "_provider_score", "providerHealth", "FREE_AI_BRAIN3_V429", "ALL_AI_SAME_RULES_V429", "AI_RULES_SYSTEM_PROMPT", "_learned_query_order", "searchLearning", "FREE_AI_BRAIN2_V427", "dedupe_title_key", "_AI_METRICS", "CEREBRAS_API_KEY", "MISTRAL_API_KEY", "FREE_AI_BRAIN_V426", "GEMINI_STRONG_MODELS", "_strong_second_opinion", "errorLearning", "FREE_AI_UPGRADE_V425", "MODE_TIME_BUDGETS", "_maybe_checkpoint", "DEAD_AUDIT_ALL_KINDS_V421", "PLAYER_ALWAYS_UPDATE_V414", "GOOD_MOVIE_MIN_RATING",
                                 "_good_movie_block",  # v284 good-movie gate
                                 "BUG_FIX_LOOP_MAX",
                                 "_bug_fix_once", "LEGAL_FREE_SOURCES",
