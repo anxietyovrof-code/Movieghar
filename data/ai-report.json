@@ -1,15 +1,15 @@
 {
  "addedLast7Days": {
-  "movie": 815,
-  "natok": 516,
-  "series": 105
+  "movie": 786,
+  "natok": 500,
+  "series": 88
  },
- "addedLast7DaysTotal": 1436,
+ "addedLast7DaysTotal": 1374,
  "bugScan": {
-  "checkedAt": "2026-12-25T17:32:41.124088+00:00",
-  "entries": 6115,
+  "checkedAt": "2026-12-25T18:27:10.558829+00:00",
+  "entries": 6117,
   "counts": {
-   "missing poster": 5812,
+   "missing poster": 5802,
    "missing year": 14,
    "missing genre": 7,
    "missing cast": 676,
@@ -462,7 +462,7 @@
     "cast": 76.9,
     "genre": 99.8,
     "rating": 28.7,
-    "poster": 5.0,
+    "poster": 5.1,
     "director": 31.6
    },
    "aiRulesMarker": "ALL_AI_SAME_RULES_V429",
@@ -485,13 +485,13 @@
     "swPrefix": "movieghar",
     "swVersion": "v473",
     "statusAgeHours": 0.0,
-    "statusTitles": 6115,
+    "statusTitles": 6117,
     "appVersion": "v473",
     "manifestVersion": "v470",
-    "sitemapLastmod": "2026-12-25",
-    "backupAgeHours": 9.1,
+    "sitemapLastmod": "2026-12-26",
+    "backupAgeHours": 10.0,
     "aiReportAgeHours": 0.0,
-    "newestAddedDate": "2026-12-25",
+    "newestAddedDate": "2026-12-26",
     "daysSinceNewest": 0,
     "fresh": false
    },
@@ -624,12 +624,12 @@
     "mistral": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 329
+     "latencyMs": 343
     },
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 177
+     "latencyMs": 141
     }
    }
   },
@@ -642,11 +642,11 @@
  },
  "byKind": {
   "movie": 2930,
-  "natok": 2608,
+  "natok": 2610,
   "series": 577
  },
  "complaints": {
-  "checkedAt": "2026-12-25T17:32:28.330621+00:00",
+  "checkedAt": "2026-12-25T18:27:00.555710+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -5925,27 +5925,27 @@
    "signature": "movie:FeedGuardError"
   }
  ],
- "generatedDate": "2026-12-25",
+ "generatedDate": "2026-12-26",
  "health": {
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 9.1,
+   "ageHours": 10.0,
    "entries": 6066,
    "present": true
   },
-  "checkedDate": "2026-12-25",
+  "checkedDate": "2026-12-26",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 6115,
+  "feedEntries": 6117,
   "hosts": [
    {
-    "feedEntries": 6111,
+    "feedEntries": 6115,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 6111,
+    "feedEntries": 6115,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -5956,7 +5956,7 @@
    "entries": 3978,
    "reason": "feed count 4016 implausibly low vs backup 4078"
   },
-  "newestAddedDate": "2026-12-25",
+  "newestAddedDate": "2026-12-26",
   "problems": [],
   "reasons": [],
   "selfDiagnosis": {
@@ -5972,14 +5972,6 @@
   "verdict": "ok"
  },
  "importLog": [
-  {
-   "date": "2026-12-24",
-   "duplicateIds": 0,
-   "mode": "dup-check",
-   "proposals": 1,
-   "reviewQueue": 1,
-   "scanned": 5989
-  },
   {
    "date": "2026-12-24",
    "duplicateIds": 0,
@@ -6211,6 +6203,14 @@
    "proposals": 1,
    "reviewQueue": 1,
    "scanned": 6115
+  },
+  {
+   "date": "2026-12-26",
+   "duplicateIds": 0,
+   "mode": "dup-check",
+   "proposals": 1,
+   "reviewQueue": 1,
+   "scanned": 6117
   }
  ],
  "lastRestore": {
@@ -6231,11 +6231,21 @@
    "reason": "same name+year+language ft ziaul faruq apurba (2017, বাংলা)"
   }
  ],
- "mergeProposalsDate": "2026-12-25",
+ "mergeProposalsDate": "2026-12-26",
  "moviesTotal": 2930,
  "moviesWithCast": 2254,
  "moviesWithGenre": 2923,
  "newestTitles": [
+  {
+   "addedDate": "2026-12-26",
+   "kind": "natok",
+   "name": "বউ বেশি বুঝে"
+  },
+  {
+   "addedDate": "2026-12-26",
+   "kind": "natok",
+   "name": "3 in 1"
+  },
   {
    "addedDate": "2026-12-25",
    "kind": "natok",
@@ -6325,28 +6335,18 @@
    "addedDate": "2026-12-25",
    "kind": "movie",
    "name": "Trisha's Horror Movie"
-  },
-  {
-   "addedDate": "2026-12-25",
-   "kind": "series",
-   "name": "Tin Bekarer Kormoshala"
-  },
-  {
-   "addedDate": "2026-12-25",
-   "kind": "movie",
-   "name": "Tiger"
   }
  ],
  "providerHealth": {
   "mistral": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 329
+   "latencyMs": 343
   },
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 177
+   "latencyMs": 141
   }
  },
  "reviewQueue": [
@@ -6364,94 +6364,94 @@
  ],
  "searchLearning": {
   "a-rated": {
-   "adds": 2.6,
+   "adds": 2.3,
    "checks": 39.6,
-   "lastDate": "2026-12-25"
+   "lastDate": "2026-12-26"
   },
   "bangladeshi-movie": {
-   "adds": 1.0,
+   "adds": 0.9,
    "checks": 39.6,
-   "lastDate": "2026-12-25"
+   "lastDate": "2026-12-26"
   },
   "bengali-dubbed": {
-   "adds": 1.6,
-   "checks": 173.8,
-   "lastDate": "2026-12-25"
+   "adds": 1.4,
+   "checks": 174.4,
+   "lastDate": "2026-12-26"
   },
   "cartoon-animation": {
-   "adds": 1.1,
-   "checks": 118.0,
-   "lastDate": "2026-12-25"
+   "adds": 1.0,
+   "checks": 117.2,
+   "lastDate": "2026-12-26"
   },
   "documentary": {
    "adds": 0.5,
    "checks": 39.6,
-   "lastDate": "2026-12-25"
+   "lastDate": "2026-12-26"
   },
   "hindi-dubbed": {
    "adds": 0.5,
-   "checks": 179.3,
-   "lastDate": "2026-12-25"
+   "checks": 177.4,
+   "lastDate": "2026-12-26"
   },
   "hindi-movie": {
-   "adds": 1.1,
+   "adds": 1.0,
    "checks": 39.6,
-   "lastDate": "2026-12-25"
+   "lastDate": "2026-12-26"
   },
   "islamic-priority": {
    "adds": 0.5,
-   "checks": 152.2,
-   "lastDate": "2026-12-25"
+   "checks": 149.0,
+   "lastDate": "2026-12-26"
   },
   "kolkata-regional": {
-   "adds": 2.0,
+   "adds": 1.8,
    "checks": 39.6,
-   "lastDate": "2026-12-25"
+   "lastDate": "2026-12-26"
   },
   "natok": {
-   "adds": 4.4,
+   "adds": 6.0,
    "checks": 79.5,
-   "lastDate": "2026-12-25"
+   "lastDate": "2026-12-26"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 31.7,
-   "lastDate": "2026-12-25"
+   "checks": 32.5,
+   "lastDate": "2026-12-26"
   },
   "request": {
    "adds": 0.0,
-   "checks": 177.5,
-   "lastDate": "2026-12-25"
+   "checks": 177.8,
+   "lastDate": "2026-12-26"
   },
   "series": {
    "adds": 0.5,
    "checks": 79.5,
-   "lastDate": "2026-12-25"
+   "lastDate": "2026-12-26"
   },
   "telefilm": {
-   "adds": 2.2,
-   "checks": 39.2,
-   "lastDate": "2026-12-25"
+   "adds": 2.0,
+   "checks": 39.3,
+   "lastDate": "2026-12-26"
   },
   "urdu-dubbed": {
    "adds": 0.5,
-   "checks": 136.5,
-   "lastDate": "2026-12-25"
+   "checks": 130.9,
+   "lastDate": "2026-12-26"
   },
   "urdu-movie": {
    "adds": 0.5,
    "checks": 39.6,
-   "lastDate": "2026-12-25"
+   "lastDate": "2026-12-26"
   },
   "web-series": {
    "adds": 0.5,
    "checks": 39.6,
-   "lastDate": "2026-12-25"
+   "lastDate": "2026-12-26"
   },
   "world-movie": {
    "adds": 0.5,
-   "checks": 79.3,
-   "lastDate": "2026-12-25"
+   "checks": 77.4,
+   "lastDate": "2026-12-26"
   }
  },
  "selfDiagnosis": {
@@ -6464,6 +6464,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "Traceback (most recent call last):\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 10277, in main\n    rc = _main()\n         ^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 8784, in _main\n    _write_feed(args.root, feed, style=\"pretty\")\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 3017, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2847, in _validate_feed_candidate\n    raise FeedGuardError(\nFeedGuardError: news-provider entry refused (FREE_AI_GUIDE rule 1): 'BanglaVision NEWS (Official)'"
  },
- "totalTitles": 6115,
+ "totalTitles": 6117,
  "windowDays": 7
 }
