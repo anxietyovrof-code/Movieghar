@@ -1,16 +1,15 @@
 {
- "checkedAt": "2026-12-25T09:40:03.988740+06:00",
+ "checkedAt": "2026-12-25T08:45:00+06:00",
  "liveChannels": 102,
  "recentFixes": [
-  "Laadli সম্পূর্ণ ৮৫ পর্ব + Girls Squad সব সিজন যোগ হয়েছে",
-  "Mafia ভুল পর্ব সরিয়ে আসল সিনেমা ঠিক করা হয়েছে",
-  "Free AI শিক্ষা Chapter DK: লেবেল ভিতর যাচাই করে বসাতে হবে"
+  "EKHON TV মৃত লাইভ আইডি বদলে বর্তমান লাইভ বসানো হয়েছে",
+  "Channel i, Fox Weather, Chillhop, Masha, Pinkfong লাইভ আইডি হালনাগাদ"
  ],
  "titles": {
-  "total": 6027,
+  "total": 6026,
   "movies": 2900,
   "series": 576,
-  "natoks": 2551
+  "natoks": 2550
  },
  "version": "v464"
 }
