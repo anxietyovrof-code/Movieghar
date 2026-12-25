@@ -1,16 +1,16 @@
 {
- "checkedAt": "2026-12-25T13:40:47.472098+06:00",
+ "checkedAt": "2026-12-25T13:50:00+06:00",
  "liveChannels": 102,
  "recentFixes": [
+  "সিরিজ পর্ব সংখ্যা ঠিক: bundle পর্বসহ সঠিক হিসাব দেখাবে (v467)",
   "রিচেক ১০৩: ডুপ্লিকেট Super Housewife 2 একটা রাখা হয়েছে, চার ভার্সন v466 মিলানো হয়েছে",
-  "Metadata ৯২টা verified fill: Year/Genre/Industry/Country ফাঁক কমেছে",
-  "Dead-link full sweep: ৩০,৩৯১ ID যাচাই, dead ০"
+  "Metadata ৯২টা verified fill: Year/Genre/Industry/Country ফাঁক কমেছে"
  ],
  "titles": {
-  "total": 6039,
   "movies": 2900,
+  "natoks": 2576,
   "series": 576,
-  "natoks": 2563
+  "total": 6052
  },
- "version": "v466"
+ "version": "v467"
 }
