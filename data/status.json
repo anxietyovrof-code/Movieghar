@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-25T21:30:58.800204+06:00",
+ "checkedAt": "2026-12-25T21:42:20.714092+06:00",
  "liveChannels": 102,
  "recentFixes": [
   "Kee duplicate সরানো, status প্রতিটা push-এ refresh বাধ্যতামূলক (Stage 7)",
@@ -7,10 +7,10 @@
   "Importer ঠিক: একই duplicate check সব lane-এ, import history + review queue (Stage 5, v472)"
  ],
  "titles": {
+  "total": 6110,
   "movies": 2926,
-  "natoks": 2607,
   "series": 577,
-  "total": 6110
+  "natoks": 2607
  },
  "version": "v473"
 }
