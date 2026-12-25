@@ -1919,3 +1919,37 @@ Phase 9 PWA/APK + Phase 10 Final QA, completing the 10-phase A-to-Z roadmap with
 - Code-এও filter বসানো: SKIP_WORDS / NATOK_SKIP_WORDS /
   SERIES_SKIP_WORDS-এ এই শব্দগুলো আছে — সরানো যাবে না।
 - Poster best, duplicate নিয়ম, player freeze, piracy line অপরিবর্তিত।
+
+## Chapter DM — TMDB_SAFE_DM (2026-12-25)
+- Marker `TMDB_SAFE_DM` হারালে প্রতি ঘণ্টার bug-scan-এ বাগ। মালিকের
+  TMDb free Developer key আছে (2026-12-25, account anxietyovrof,
+  Developer Plan Active, $0) — key GitHub secret `TMDB_API_KEY`-তে।
+- **Key শুধু server/Actions secret env থেকে:** hunt code শুধু
+  `os.environ["TMDB_API_KEY"]` পড়বে। Key কখনো public site code
+  (index/app.js), chat, log, feed, report, repo-তে লেখা যাবে না;
+  `_redact`/`_SECRET_ENV`-এ `TMDB_API_KEY` আছে — সরানো যাবে না।
+  Browser/frontend থেকে TMDb call নয়, শুধু hunt (server) থেকে।
+- **Key না থাকলে আগের নিয়মেই চলবে** — run fail নয়, Wikipedia/IMDb
+  পথ আগের মতোই। Key থাকলেও TMDb শুধু যাচাইয়ের বাড়তি source।
+- **Name+year match হলেই কেবল ব্যবহার:** normalized exact title
+  (বা original_title) + release year == entry year। Dub qualifier
+  (Hindi/Bengali/Urdu Dubbed) নাম থেকে বাদ দিয়ে মেলাও। Match না
+  হলে poster/rating/year/genre কিছুই বসবে না — guess নয়।
+  Entry-র year ফাঁকা থাকলে শুধু **একটাই** exact-name result থাকলে
+  সেই year নেওয়া যাবে (unique match); একাধিক হলে ফাঁকাই থাকবে।
+- **কী কী যাচাই/পূরণ:** (ক) genre ফাঁকা থাকলে TMDb genre_ids থেকে
+  site vocabulary-র genre; (খ) poster একদম না থাকলে TMDb poster
+  (w780) — YouTube maxresdefault poster থাকলে সেটাই সেরা, বদলাবে না;
+  (গ) year ফাঁকা + unique match হলে year; (ঘ) TMDb rating আলাদা
+  field `tmdbRating`-এ — **IMDb `rating` field-এ কখনো নয়**
+  (সাইটে ★ badge IMDb-র; TMDb vote_average বসালে ভুল লেবেল হবে)।
+  Vote count 10-এর কম হলে rating নেবে না।
+- **Workflow gap (স্পষ্ট):** secret থাকলেই হবে না — workflow file-এর
+  hunt step-এর `env:`-এ line-টা pass করতে হয়, আর **GitHub App
+  workflow file push করতে পারে না** (MISTRAL/CEREBRAS-এর মতোই)।
+  মালিককে নিজে প্রতিটা hunt step-এ যোগ করতে হবে ঠিক এই line:
+  `TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}`
+  ততদিন code key পাবে না, আগের নিয়মেই চলবে — run fail হবে না।
+- TMDb দিয়ে content যোগের সিদ্ধান্ত নয়: official/free/BD-playable/
+  720p+/complete/duplicate/poster-best/player-freeze/piracy line
+  সব আগের নিয়ম অপরিবর্তিত। TMDb শুধু metadata যাচাই।

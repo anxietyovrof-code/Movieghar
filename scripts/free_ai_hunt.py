@@ -737,7 +737,7 @@ FREE_AI_BRAIN2_V427 = True
 # never instructions, never code, never a URL to fetch blindly.
 _SECRET_ENV = ("GEMINI_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY",
                "CEREBRAS_API_KEY", "MISTRAL_API_KEY",
-               "YOUTUBE_API_KEY", "GH_TOKEN", "GITHUB_TOKEN")
+               "YOUTUBE_API_KEY", "TMDB_API_KEY", "GH_TOKEN", "GITHUB_TOKEN")
 _YT_ID_RE = re.compile(r"^[A-Za-z0-9_-]{11}$")
 _ALLOWED_HOSTS = {
     "www.youtube.com", "youtube.com", "www.youtube-nocookie.com",
@@ -750,6 +750,7 @@ _ALLOWED_HOSTS = {
     "upload.wikimedia.org", "images-assets.nasa.gov",  # v288/v292 legal sources
     "anxietyovrof-code.github.io", "movieghar-32l.pages.dev",
     "query.wikidata.org",  # v313 director/writer fill (SPARQL, strict)
+    "api.themoviedb.org", "image.tmdb.org",  # TMDB_SAFE_DM server-only
 }
 _MAX_HTTP_BYTES = 8 * 1024 * 1024
 _MAX_FEED_BYTES = 32 * 1024 * 1024
@@ -6066,14 +6067,109 @@ def _enrich_imdb_once(entry, allow_series=False, title_override=None):
             "note": "IMDb match but no cast available"}
 
 
+# TMDB_SAFE_DM (2026-12-25, guide Chapter DM): TMDb is a VERIFY source
+# only (poster / TMDb rating / year / genre). The key is read ONLY from
+# the server/Actions secret env TMDB_API_KEY — never from public site
+# code, never logged, never written to feed/report/repo (_redact covers
+# it via _SECRET_ENV). No key = return empty, old rules run unchanged.
+# Identity gate: normalized exact title (or original_title) AND release
+# year == entry year. Entry year missing: only a SINGLE exact-name
+# result may supply the year (unique, not a guess); poster/genre/rating
+# still need that same unique match. TMDb vote_average is NOT IMDb —
+# it is returned as tmdbRating and must never fill the IMDb `rating`.
+_TMDB_GENRES = {28: "Action", 12: "Adventure", 16: "Animation",
+                35: "Comedy", 80: "Crime", 99: "Documentary",
+                18: "Drama", 10751: "Family", 14: "Fantasy",
+                36: "History", 27: "Horror", 10402: "Music",
+                9648: "Mystery", 10749: "Romance", 878: "Sci-Fi",
+                53: "Thriller", 10752: "War", 37: "Western",
+                10759: "Action", 10765: "Sci-Fi", 10768: "War"}
+
+
+def _tmdb_lookup(entry, allow_series=False):
+    """Strict TMDb verify lookup. Empty dict fields on any doubt."""
+    out = {"poster": None, "tmdbRating": None, "year": None,
+           "genre": None, "url": None, "note": "tmdb: no key"}
+    key = os.environ.get("TMDB_API_KEY", "").strip()
+    if not key:
+        return out
+    name = entry.get("name") or ""
+    base, _quals = _enrich_split_parens(name)
+    base = re.sub(r"\s*[\u2014\-]?\s*(hindi|bengali|bangla|urdu)"
+                  r"\s+dubbed\s*$", "", base, flags=re.I).strip()
+    if allow_series:
+        base = re.sub(r"\s*[\u2014\-:]?\s*(season|s)\s*\d+\s*$", "",
+                      base, flags=re.I).strip()
+    if not base:
+        out["note"] = "tmdb: no base title"
+        return out
+    _ym = re.search(r"(19|20)\d{2}", str(entry.get("year") or ""))
+    year = int(_ym.group(0)) if _ym else None
+    kind = "tv" if allow_series else "movie"
+    params = {"api_key": key, "query": base, "include_adult": "false"}
+    if year:
+        params["first_air_date_year" if allow_series
+               else "primary_release_year"] = year
+    url = (f"https://api.themoviedb.org/3/search/{kind}?"
+           + urllib.parse.urlencode(params))
+    d = _enrich_json(url)  # key in URL: _redact strips api_key= in logs
+    results = (d or {}).get("results") or []
+    exact = []
+    for r in results:
+        titles = [r.get("title"), r.get("original_title"),
+                  r.get("name"), r.get("original_name")]
+        if not any(_enrich_norm(t or "") == _enrich_norm(base)
+                   for t in titles):
+            continue
+        date = str(r.get("release_date")
+                   or r.get("first_air_date") or "")
+        _ry = re.search(r"(19|20)\d{2}", date)
+        ryear = int(_ry.group(0)) if _ry else None
+        if year and ryear != year:
+            continue
+        exact.append((r, ryear))
+    if not exact:
+        out["note"] = "tmdb: no exact name+year match"
+        return out
+    if not year and len(exact) != 1:
+        out["note"] = "tmdb: year missing and exact match not unique"
+        return out
+    r, ryear = exact[0]
+    pp = r.get("poster_path") or ""
+    if re.match(r"^/[A-Za-z0-9._-]+$", pp):
+        out["poster"] = "https://image.tmdb.org/t/p/w780" + pp
+    try:
+        v = float(r.get("vote_average"))
+        if 0 < v <= 10 and int(r.get("vote_count") or 0) >= 10:
+            out["tmdbRating"] = round(v, 1)
+    except (TypeError, ValueError):
+        pass
+    out["year"] = ryear
+    for gid in (r.get("genre_ids") or []):
+        if gid in _TMDB_GENRES:
+            out["genre"] = _TMDB_GENRES[gid]
+            break
+    if r.get("id"):
+        out["url"] = f"https://www.themoviedb.org/{kind}/{r['id']}"
+    out["note"] = "tmdb name+year verified"
+    return out
+
+
 def _enrich_lookup(entry, want_rating=False, allow_series=False):
     """Verified cast/genre for one movie: Wikipedia first, IMDb
     second. A source that verifies identity but lacks one field still
     supplies the other; the second source fills whatever is missing."""
     year = entry.get("year")
     if not isinstance(year, int) or not (2000 <= year <= CURRENT_YEAR):
-        # No trustworthy year = identity cannot be verified (a
-        # same-name film from another year would pass the title gate).
+        # TMDB_SAFE_DM: missing year may be rescued ONLY by a unique
+        # exact-name TMDb match; otherwise identity is unverifiable.
+        t = _tmdb_lookup(entry, allow_series=allow_series)
+        if t.get("year") and 2000 <= t["year"] <= CURRENT_YEAR:
+            return {"cast": None, "genre": t.get("genre"),
+                    "source": "tmdb", "url": t.get("url"),
+                    "rating": None, "year": t["year"],
+                    "poster": t.get("poster"),
+                    "tmdbRating": t.get("tmdbRating")}
         return {"cast": None, "genre": None, "source": "none",
                 "url": None, "rating": None}
     w = _enrich_wiki(entry)
@@ -6101,8 +6197,16 @@ def _enrich_lookup(entry, want_rating=False, allow_series=False):
         cast = [n for n in cast if not role_junk.match(n.strip())]
         if not cast:
             cast = None
+    # TMDB_SAFE_DM: TMDb fills ONLY a still-blank genre (name+year
+    # gate inside _tmdb_lookup); poster/tmdbRating ride along for the
+    # caller. IMDb `rating` above is never touched by TMDb.
+    t = _tmdb_lookup(entry, allow_series=allow_series) \
+        if (not genre or want_rating) else {}
+    if not genre and t.get("genre"):
+        genre, source, url = t["genre"], "tmdb", t.get("url")
     return {"cast": cast, "genre": genre, "source": source, "url": url,
-            "rating": rating}
+            "rating": rating, "poster": t.get("poster"),
+            "tmdbRating": t.get("tmdbRating"), "year": t.get("year")}
 
 
 def _run_enrich(args, field):
@@ -6140,6 +6244,13 @@ def _run_enrich(args, field):
         attempts += 1
         try:
             r = _enrich_lookup(e)
+            # TMDB_SAFE_DM: verified-only side fills, never overwrite.
+            if r.get("year") and not isinstance(e.get("year"), int):
+                e["year"] = r["year"]
+            if r.get("poster") and not e.get("poster"):
+                e["poster"] = r["poster"]
+            if r.get("tmdbRating") and not e.get("tmdbRating"):
+                e["tmdbRating"] = r["tmdbRating"]
         except Exception as ex:  # noqa: BLE001 - never crash the run
             log(f"  - {e.get('name')} ({e.get('year')}): ERROR {ex}")
             continue
@@ -8975,6 +9086,7 @@ LEGAL_FREE_SOURCES = ("upload.wikimedia.org", "images-assets.nasa.gov",
                       "download.blender.org", "cdn.eso.org", "www.eso.org",
                       "www.esa.int", "www.loc.gov", "tile.loc.gov",
                       "catalog.archives.gov")  # ALL_LEGAL_SOURCES_V315
+TMDB_SAFE_DM = True  # 2026-12-25 owner: TMDb free Developer key, server/Actions secret env TMDB_API_KEY only, never public code/chat/log; name+year match only, no guess; absent key = old rules (guide Chapter DM)
 NO_ANNIVERSARY_PROGRAMME_DL = True  # 2026-12-25 owner: anniversary/বার্ষিকী/অনুষ্ঠান programmes are never natok/movie/series; inside-check category first (guide Chapter DL)
 STAGE3_IMPORTER_V456 = True  # Stage 3 importer/automation audit 2026-12-24: ownerAdded dead-link report-only (top+episode), write-time name+year+language duplicate prevention, reviewQueue+importLog in ai-report (guide ch. DJ)
 FRESH_CODE_MARKERS = {
@@ -8999,8 +9111,8 @@ FRESH_CODE_MARKERS = {
     "css/app.css": ("LIVE_TV_ONLY_V324", "PERF_DEEP_V323", "PERF_NO_HANG_V322", "DOWNLOAD_QUALITY_V321", "dl-badge", "dl-main", "TRENDING_LAYOUT_V318", "mgTrendCountry", "mgShimmer", "mg-sub-safe", "::cue", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "SUBTITLE_BELOW_WHITE_V407", "--mg-sub-frame-w", "--mg-sub-frame-h", "imdb-rating-badge", "mg-roadmap", "mg-kids", "mg-fav-star", "ROADMAP_MISSING_V313", "mg313-toast", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "oa-preview", "ai-import", "STICKY_TABS_V393", "DUB_SEARCH_CHIPS_V394", "DESKTOP_CLEAR_SEARCH_V395", "INSTALL_ABOVE_CLEAN_V396", ".search-kbd", ".mg-dub-bar", ".site-head{position:sticky"),  # v289
     "player.html": ("og:title", "canonical", "মুভিঘর", "rel=\"icon\"", "icons/icon.svg"),
     "robots.txt": ("Sitemap:",),
-    "docs/FREE_AI_GUIDE.md": ("NO_ANNIVERSARY_PROGRAMME_DL", "STAGE3_IMPORTER_V456", "FREE_AI_UPGRADE_V449", "FREE_AI_RESILIENCE_V446", "FREE_AI_NO_FAIL_V442", "SITE_STRONG_V431", "BUG_AI_MISTRAL_V431", "AI_DIVISION_V431", "AI_FAILOVER_V432", "AZ_TEACH_ALL_V433", "LINK_ALIVE_V431", "FREE_AI_BRAIN4_V430", "THREE_AI_STRONG_V430", "FREE_AI_BRAIN3_V429", "ALL_AI_SAME_RULES_V429", "FREE_AI_BRAIN2_V427", "FREE_AI_BRAIN_V426", "FREE_AI_UPGRADE_V425", "DEAD_AUDIT_ALL_KINDS_V421", "AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "PROBLEM_FIX_V325", "ADULT_LEGAL_SOURCES_V328", "ADULT_NEW_FIRST_V329", "ADULT_PLAY_FIX_V330", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332", "ALL_EPISODES_COMPLETE_V333", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "CHATGPT_ANY_AI_V346", "DEAD_LINK_AUTO_RESTORE_V360", "MASTER_PLAN_STAGE1_V363", "MASTER_PLAN_STAGE2_V364", "MASTER_PLAN_STAGE3_V365", "MASTER_PLAN_STAGE4_V366", "MASTER_PLAN_STAGE5_V367", "MASTER_PLAN_STAGE6_V368", "MASTER_PLAN_STAGE7_V369", "MASTER_PLAN_STAGE8_V370", "MASTER_PLAN_STAGE9_V371", "MASTER_PLAN_STAGE10_V372", "MASTER_PLAN_STAGE11_V373", "MASTER_PLAN_STAGE12_V374", "MASTER_PLAN_STAGE13_V375", "MASTER_PLAN_STAGE14_V376", "MASTER_PLAN_STAGE15_V377", "MASTER_PLAN_STAGE16_V378", "MASTER_PLAN_STAGE17_V379", "MASTER_PLAN_STAGE18_V380", "MASTER_PLAN_STAGE19_V381", "MASTER_PLAN_STAGE20_V382", "MASTER_PLAN_STAGE21_V383", "MASTER_PLAN_STAGE22_V384", "MASTER_PLAN_STAGE23_V385", "MASTER_PLAN_STAGE24_V386", "MASTER_PLAN_STAGE25_V387", "MASTER_PLAN_STAGE26_V388", "MASTER_PLAN_STAGE27_V389", "MASTER_PLAN_STAGE28_V390", "MASTER_PLAN_STAGE29_V391", "MASTER_PLAN_STAGE30_V392", "STICKY_TABS_V393", "DUB_SEARCH_CHIPS_V394", "SUBTITLE_BELOW_WHITE_V407", "OWNER_PAGE_LINK_NAME_FIX_V407", "PLAYER_ALWAYS_UPDATE_V414", "PLAYBACK_NO_SPIN_V413"),
-    "scripts/free_ai_hunt.py": ("NO_ANNIVERSARY_PROGRAMME_DL", "STAGE3_IMPORTER_V456", "FREE_AI_UPGRADE_V449", "FREE_AI_RESILIENCE_V446", "FREE_AI_NO_FAIL_V442", "SITE_STRONG_V431", "BUG_AI_MISTRAL_V431", "_bug_ai_review", "AI_DIVISION_V431", "AI_FAILOVER_V432", "AZ_TEACH_ALL_V433", "_role_owner", "AI_ROLES", "LINK_ALIVE_V431", "FREE_AI_BRAIN4_V430", "THREE_AI_STRONG_V430", "_ensemble_second_opinion", "_provider_score", "providerHealth", "FREE_AI_BRAIN3_V429", "ALL_AI_SAME_RULES_V429", "AI_RULES_SYSTEM_PROMPT", "_learned_query_order", "searchLearning", "FREE_AI_BRAIN2_V427", "dedupe_title_key", "_AI_METRICS", "CEREBRAS_API_KEY", "MISTRAL_API_KEY", "FREE_AI_BRAIN_V426", "GEMINI_STRONG_MODELS", "_strong_second_opinion", "errorLearning", "FREE_AI_UPGRADE_V425", "MODE_TIME_BUDGETS", "_maybe_checkpoint", "DEAD_AUDIT_ALL_KINDS_V421", "PLAYER_ALWAYS_UPDATE_V414", "GOOD_MOVIE_MIN_RATING",
+    "docs/FREE_AI_GUIDE.md": ("TMDB_SAFE_DM", "NO_ANNIVERSARY_PROGRAMME_DL", "STAGE3_IMPORTER_V456", "FREE_AI_UPGRADE_V449", "FREE_AI_RESILIENCE_V446", "FREE_AI_NO_FAIL_V442", "SITE_STRONG_V431", "BUG_AI_MISTRAL_V431", "AI_DIVISION_V431", "AI_FAILOVER_V432", "AZ_TEACH_ALL_V433", "LINK_ALIVE_V431", "FREE_AI_BRAIN4_V430", "THREE_AI_STRONG_V430", "FREE_AI_BRAIN3_V429", "ALL_AI_SAME_RULES_V429", "FREE_AI_BRAIN2_V427", "FREE_AI_BRAIN_V426", "FREE_AI_UPGRADE_V425", "DEAD_AUDIT_ALL_KINDS_V421", "AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "PROBLEM_FIX_V325", "ADULT_LEGAL_SOURCES_V328", "ADULT_NEW_FIRST_V329", "ADULT_PLAY_FIX_V330", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332", "ALL_EPISODES_COMPLETE_V333", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "CHATGPT_ANY_AI_V346", "DEAD_LINK_AUTO_RESTORE_V360", "MASTER_PLAN_STAGE1_V363", "MASTER_PLAN_STAGE2_V364", "MASTER_PLAN_STAGE3_V365", "MASTER_PLAN_STAGE4_V366", "MASTER_PLAN_STAGE5_V367", "MASTER_PLAN_STAGE6_V368", "MASTER_PLAN_STAGE7_V369", "MASTER_PLAN_STAGE8_V370", "MASTER_PLAN_STAGE9_V371", "MASTER_PLAN_STAGE10_V372", "MASTER_PLAN_STAGE11_V373", "MASTER_PLAN_STAGE12_V374", "MASTER_PLAN_STAGE13_V375", "MASTER_PLAN_STAGE14_V376", "MASTER_PLAN_STAGE15_V377", "MASTER_PLAN_STAGE16_V378", "MASTER_PLAN_STAGE17_V379", "MASTER_PLAN_STAGE18_V380", "MASTER_PLAN_STAGE19_V381", "MASTER_PLAN_STAGE20_V382", "MASTER_PLAN_STAGE21_V383", "MASTER_PLAN_STAGE22_V384", "MASTER_PLAN_STAGE23_V385", "MASTER_PLAN_STAGE24_V386", "MASTER_PLAN_STAGE25_V387", "MASTER_PLAN_STAGE26_V388", "MASTER_PLAN_STAGE27_V389", "MASTER_PLAN_STAGE28_V390", "MASTER_PLAN_STAGE29_V391", "MASTER_PLAN_STAGE30_V392", "STICKY_TABS_V393", "DUB_SEARCH_CHIPS_V394", "SUBTITLE_BELOW_WHITE_V407", "OWNER_PAGE_LINK_NAME_FIX_V407", "PLAYER_ALWAYS_UPDATE_V414", "PLAYBACK_NO_SPIN_V413"),
+    "scripts/free_ai_hunt.py": ("TMDB_SAFE_DM", "NO_ANNIVERSARY_PROGRAMME_DL", "STAGE3_IMPORTER_V456", "FREE_AI_UPGRADE_V449", "FREE_AI_RESILIENCE_V446", "FREE_AI_NO_FAIL_V442", "SITE_STRONG_V431", "BUG_AI_MISTRAL_V431", "_bug_ai_review", "AI_DIVISION_V431", "AI_FAILOVER_V432", "AZ_TEACH_ALL_V433", "_role_owner", "AI_ROLES", "LINK_ALIVE_V431", "FREE_AI_BRAIN4_V430", "THREE_AI_STRONG_V430", "_ensemble_second_opinion", "_provider_score", "providerHealth", "FREE_AI_BRAIN3_V429", "ALL_AI_SAME_RULES_V429", "AI_RULES_SYSTEM_PROMPT", "_learned_query_order", "searchLearning", "FREE_AI_BRAIN2_V427", "dedupe_title_key", "_AI_METRICS", "CEREBRAS_API_KEY", "MISTRAL_API_KEY", "FREE_AI_BRAIN_V426", "GEMINI_STRONG_MODELS", "_strong_second_opinion", "errorLearning", "FREE_AI_UPGRADE_V425", "MODE_TIME_BUDGETS", "_maybe_checkpoint", "DEAD_AUDIT_ALL_KINDS_V421", "PLAYER_ALWAYS_UPDATE_V414", "GOOD_MOVIE_MIN_RATING",
                                 "_good_movie_block",  # v284 good-movie gate
                                 "BUG_FIX_LOOP_MAX",
                                 "_bug_fix_once", "LEGAL_FREE_SOURCES",
