@@ -1984,7 +1984,7 @@ const LIVE_CHANNELS = [
   // tA5zFy1KJJU verified: oEmbed author "Desh TV LIVE", isLive:true,
   // play OK, started 2026-12-05T07:29Z, max 1080p, embedding allowed.
   // v410 DESH_NBC_REFRESH_V410: tA5zFy1KJJU dead ("live stream recording is not available", 2026-12-18 10:45 sweep); BJLF2bdRebs verified live same channel (/live resolves, oEmbed 200 author "Desh TV LIVE", watch isLive true, 1080p).
-  { name: 'Desh TV', nameBn: 'দেশ টিভি', cat: 'bd', youtubeId: 'XndXgaOgmms', liveChannel: 'UCqyt55f3byoK8rjgO0LBe4Q' },
+  { name: 'Desh TV', nameBn: 'দেশ টিভি', cat: 'bd', youtubeId: '9FjNEp6j-nA', liveChannel: 'UCqyt55f3byoK8rjgO0LBe4Q' },
   // v30: Gazi TV (GTV) promoted from link-out — verified 2026-12-03:
   // @gtvnewsupdate/live serves a live simulcast (oEmbed author "GTV News",
   // isLive:true, no end, max 1080p). v32 converted it to a channel-embed.
