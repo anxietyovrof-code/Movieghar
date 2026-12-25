@@ -1,15 +1,15 @@
 {
  "addedLast7Days": {
   "movie": 786,
-  "natok": 501,
-  "series": 90
+  "natok": 502,
+  "series": 91
  },
- "addedLast7DaysTotal": 1377,
+ "addedLast7DaysTotal": 1379,
  "bugScan": {
-  "checkedAt": "2026-12-25T20:28:26.422323+00:00",
-  "entries": 6120,
+  "checkedAt": "2026-12-25T21:28:50.457114+00:00",
+  "entries": 6122,
   "counts": {
-   "missing poster": 5760,
+   "missing poster": 5762,
    "missing year": 14,
    "missing genre": 7,
    "missing cast": 676,
@@ -22,7 +22,7 @@
    "swVersion": "v473",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 43,
+   "singleEpisodeSeries": 44,
    "singleEpisodeSample": [
     "Tin Bekarer Kormoshala",
     "Mach Konna",
@@ -37,9 +37,9 @@
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 579,
-    "episodes": 28091,
-    "singleEpisodeSeries": 36,
+    "series": 580,
+    "episodes": 28120,
+    "singleEpisodeSeries": 37,
     "gappedSeries": 71,
     "reminderQueue": [
      {
@@ -218,6 +218,20 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-15",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Naseeba",
+      "providerName": "A Plus Entertainment (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-26",
       "reasons": [
        "single-episode",
        "recently active (running?)",
@@ -438,24 +452,11 @@
        "single-episode",
        "recently active (running?)"
       ]
-     },
-     {
-      "name": "No Longer Allowed in Another World (Hindi Dubbed)",
-      "providerName": "Crunchyroll India (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-12",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)"
-      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 28091,
+   "totalEpisodes": 28120,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "metadataPct": {
@@ -485,11 +486,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v473",
     "statusAgeHours": 0.0,
-    "statusTitles": 6120,
+    "statusTitles": 6122,
     "appVersion": "v473",
     "manifestVersion": "v470",
     "sitemapLastmod": "2026-12-26",
-    "backupAgeHours": 12.0,
+    "backupAgeHours": 13.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-26",
     "daysSinceNewest": 0,
@@ -505,8 +506,8 @@
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "poster-upgrade mode repairs posters hourly",
-   "43 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 36 single-episode + 71 gapped series on the hourly watch queue (see counts.episodeWatch)",
+   "44 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 37 single-episode + 71 gapped series on the hourly watch queue (see counts.episodeWatch)",
    "az-maintain auto-refreshes stale derived files this run: manifest.webmanifest version"
   ],
   "note": "code/player never auto-edited; proposals need review",
@@ -624,12 +625,12 @@
     "mistral": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 264
+     "latencyMs": 280
     },
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 89
+     "latencyMs": 79
     }
    }
   },
@@ -642,11 +643,11 @@
  },
  "byKind": {
   "movie": 2930,
-  "natok": 2611,
-  "series": 579
+  "natok": 2612,
+  "series": 580
  },
  "complaints": {
-  "checkedAt": "2026-12-25T20:28:15.630657+00:00",
+  "checkedAt": "2026-12-25T21:28:40.431869+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -5930,22 +5931,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 12.0,
+   "ageHours": 13.0,
    "entries": 6066,
    "present": true
   },
   "checkedDate": "2026-12-26",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 6120,
+  "feedEntries": 6122,
   "hosts": [
    {
-    "feedEntries": 6119,
+    "feedEntries": 6121,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 6119,
+    "feedEntries": 6121,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -5972,14 +5973,6 @@
   "verdict": "ok"
  },
  "importLog": [
-  {
-   "date": "2026-12-24",
-   "duplicateIds": 0,
-   "mode": "dup-check",
-   "proposals": 2,
-   "reviewQueue": 2,
-   "scanned": 6003
-  },
   {
    "date": "2026-12-24",
    "duplicateIds": 0,
@@ -6211,6 +6204,14 @@
    "proposals": 1,
    "reviewQueue": 1,
    "scanned": 6120
+  },
+  {
+   "date": "2026-12-26",
+   "duplicateIds": 0,
+   "mode": "dup-check",
+   "proposals": 1,
+   "reviewQueue": 1,
+   "scanned": 6122
   }
  ],
  "lastRestore": {
@@ -6245,6 +6246,16 @@
    "addedDate": "2026-12-26",
    "kind": "series",
    "name": "Zulm - 𝐂𝐂 - 20 Nov 23 - Sponsored By Happilac Paint Sandal Cosmetics Nisa Collagen Booster"
+  },
+  {
+   "addedDate": "2026-12-26",
+   "kind": "series",
+   "name": "Naseeba"
+  },
+  {
+   "addedDate": "2026-12-26",
+   "kind": "natok",
+   "name": "Lotif Doftori - লতিফ দপ্তরি"
   },
   {
    "addedDate": "2026-12-26",
@@ -6325,28 +6336,18 @@
    "addedDate": "2026-12-25",
    "kind": "natok",
    "name": "অবুঝ চোখ (Obujh Chokh)"
-  },
-  {
-   "addedDate": "2026-12-25",
-   "kind": "movie",
-   "name": "Yeh Hai Zindagi (Yevade Subramanyam)"
-  },
-  {
-   "addedDate": "2026-12-25",
-   "kind": "movie",
-   "name": "YOLO"
   }
  ],
  "providerHealth": {
   "mistral": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 264
+   "latencyMs": 280
   },
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 89
+   "latencyMs": 79
   }
  },
  "reviewQueue": [
@@ -6364,23 +6365,23 @@
  ],
  "searchLearning": {
   "a-rated": {
-   "adds": 2.1,
+   "adds": 1.9,
    "checks": 39.6,
    "lastDate": "2026-12-26"
   },
   "bangladeshi-movie": {
-   "adds": 0.7,
+   "adds": 0.6,
    "checks": 39.6,
    "lastDate": "2026-12-26"
   },
   "bengali-dubbed": {
-   "adds": 1.2,
-   "checks": 172.6,
+   "adds": 1.1,
+   "checks": 171.3,
    "lastDate": "2026-12-26"
   },
   "cartoon-animation": {
-   "adds": 0.8,
-   "checks": 116.8,
+   "adds": 0.7,
+   "checks": 117.1,
    "lastDate": "2026-12-26"
   },
   "documentary": {
@@ -6390,52 +6391,52 @@
   },
   "hindi-dubbed": {
    "adds": 0.5,
-   "checks": 176.1,
+   "checks": 176.5,
    "lastDate": "2026-12-26"
   },
   "hindi-movie": {
-   "adds": 0.8,
+   "adds": 0.7,
    "checks": 39.6,
    "lastDate": "2026-12-26"
   },
   "islamic-priority": {
    "adds": 0.5,
-   "checks": 148.3,
+   "checks": 149.5,
    "lastDate": "2026-12-26"
   },
   "kolkata-regional": {
-   "adds": 1.4,
+   "adds": 1.3,
    "checks": 39.6,
    "lastDate": "2026-12-26"
   },
   "natok": {
-   "adds": 5.9,
+   "adds": 5.3,
    "checks": 79.5,
    "lastDate": "2026-12-26"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 31.2,
+   "checks": 32.1,
    "lastDate": "2026-12-26"
   },
   "request": {
    "adds": 0.0,
-   "checks": 179.1,
+   "checks": 180.2,
    "lastDate": "2026-12-26"
   },
   "series": {
-   "adds": 2.2,
+   "adds": 2.0,
    "checks": 79.5,
    "lastDate": "2026-12-26"
   },
   "telefilm": {
-   "adds": 1.6,
-   "checks": 39.5,
+   "adds": 2.4,
+   "checks": 39.6,
    "lastDate": "2026-12-26"
   },
   "urdu-dubbed": {
    "adds": 0.5,
-   "checks": 136.6,
+   "checks": 140.9,
    "lastDate": "2026-12-26"
   },
   "urdu-movie": {
@@ -6450,7 +6451,7 @@
   },
   "world-movie": {
    "adds": 0.5,
-   "checks": 75.2,
+   "checks": 75.7,
    "lastDate": "2026-12-26"
   }
  },
@@ -6464,6 +6465,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "Traceback (most recent call last):\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 10277, in main\n    rc = _main()\n         ^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 8784, in _main\n    _write_feed(args.root, feed, style=\"pretty\")\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 3017, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2847, in _validate_feed_candidate\n    raise FeedGuardError(\nFeedGuardError: news-provider entry refused (FREE_AI_GUIDE rule 1): 'BanglaVision NEWS (Official)'"
  },
- "totalTitles": 6120,
+ "totalTitles": 6122,
  "windowDays": 7
 }
