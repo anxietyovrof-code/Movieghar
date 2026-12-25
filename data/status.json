@@ -1,16 +1,16 @@
 {
- "checkedAt": "2026-12-25T06:25:22.686812+06:00",
+ "checkedAt": "2026-12-25T06:28:29.126430+06:00",
  "liveChannels": 102,
  "recentFixes": [
-  "Super Simple Songs লাইভ ঠিক করা হয়েছে (নতুন লাইভ ID)",
   "Laadli সম্পূর্ণ ৮৫ পর্ব + Girls Squad সব সিজন যোগ হয়েছে",
-  "Mafia ভুল পর্ব সরিয়ে আসল সিনেমা ঠিক করা হয়েছে"
+  "Mafia ভুল পর্ব সরিয়ে আসল সিনেমা ঠিক করা হয়েছে",
+  "Free AI শিক্ষা Chapter DK: লেবেল ভিতর যাচাই করে বসাতে হবে"
  ],
  "titles": {
   "total": 6016,
-  "movies": 2899,
-  "series": 576,
+  "movies": 2898,
+  "series": 577,
   "natoks": 2541
  },
- "version": "v463"
+ "version": "v462"
 }
