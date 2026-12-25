@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-25T18:40:44.735161+06:00",
+ "checkedAt": "2026-12-25T19:27:50.577633+06:00",
  "liveChannels": 102,
  "recentFixes": [
   "সিরিজ পর্ব সংখ্যা ঠিক: bundle পর্বসহ সঠিক হিসাব দেখাবে (v467)",
@@ -7,10 +7,10 @@
   "Metadata ৯২টা verified fill: Year/Genre/Industry/Country ফাঁক কমেছে"
  ],
  "titles": {
-  "total": 6080,
-  "movies": 2916,
+  "total": 6098,
+  "movies": 2923,
   "series": 577,
-  "natoks": 2587
+  "natoks": 2598
  },
  "version": "v468"
 }
