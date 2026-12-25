@@ -1,10 +1,10 @@
 {
- "checkedAt": "2026-12-25T20:23:16+06:00",
+ "checkedAt": "2026-12-25T20:30:00+06:00",
  "liveChannels": 102,
  "recentFixes": [
+  "Security ঠিক: XSS esc() আসল escape বসানো (Stage 4, v471)",
   "Cache ও update system ঠিক: version v470 সব জায়গায় মিলানো (Stage 2)",
-  "Desh TV-এর লাইভ আইডি বদলানো হয়েছে (v469)",
-  "সিরিজ পর্ব সংখ্যা ঠিক: bundle পর্বসহ সঠিক হিসাব দেখাবে (v467)"
+  "Desh TV-এর লাইভ আইডি বদলানো হয়েছে (v469)"
  ],
  "titles": {
   "total": 6106,
@@ -12,5 +12,5 @@
   "series": 577,
   "natoks": 2605
  },
- "version": "v470"
+ "version": "v471"
 }
