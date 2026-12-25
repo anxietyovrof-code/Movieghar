@@ -1885,3 +1885,20 @@ Phase 9 PWA/APK + Phase 10 Final QA, completing the 10-phase A-to-Z roadmap with
 - **Auto Update reliability (যাচাই করা):** workflow concurrency guard (`cancel-in-progress:false`), ঘণ্টায় এক full hunt (retry guard, :07/:27/:47 attempt), no-change হলে commit নয় (`free_ai_commit.sh`), push retry backoff + 3-way merge (clobber নয়), partial failure শেষ ধাপে লাল (সফল দেখানো নয়), health-check + backup step, integrity/secret gate। Import fail হলে আগের feed অক্ষত (atomic write + guard)।
 - **Gap (workflow):** `MISTRAL_API_KEY`/`CEREBRAS_API_KEY` এখনো workflow env-এ পাস হয় না — GitHub App workflow push পারে না। মালিককে প্রতিটা hunt step-এর `env:`-এ যোগ করতে হবে: `MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}` ও `CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}`। ততদিন failover-এ OpenRouter/Gemini চালাবে, run fail হবে না।
 - Marker `STAGE3_IMPORTER_V456` গাইড+কোড দুই জায়গাতেই FRESH_CODE_MARKERS-এ। Player frozen, piracy line অপরিবর্তিত, কিছু delete হয়নি।
+
+## Chapter DK — LABEL_VERIFY + SPORTS_MATCH_ONLY (2026-12-25)
+- Marker `LABEL_VERIFY_DK` হারালে প্রতি ঘণ্টার bug-scan-এ বাগ।
+- **Industry/country/language লেবেল চ্যানেলের নাম দেখে বসানো যাবে না।**
+  উদাহরণ: Turk 1 by DRM চ্যানেল পাকিস্তানি ও তুর্কি দুই ধরনের ড্রামা দেয়;
+  Ishq Ki Qaid পাকিস্তানি ড্রামা হলেও নাম দেখে তুর্কি বসানো হয়েছিল (মালিক ধরেছেন)।
+  যোগের আগে ভিতরের ফ্রেম/অভিনেতা/ভাষা/পোশাক যাচাই করো; সন্দেহ হলে
+  industry/country খালি রাখো, guess নয়।
+- **Bundle লেবেল যাচাই:** "Episode 1–26" লিখলেই bundle নয় — duration/oEmbed
+  title দেখে নিশ্চিত হও। Laadli-তে শুধু EP1 ছিল, 1–26 লেখা ছিল; আসল
+  সিরিজ ৮৫ পর্ব, সব official পর্ব যোগ করে সম্পূর্ণ করা হয়েছে।
+- **Sports চ্যানেল match-only:** Sports-এর বেশিরভাগ চ্যানেল 24/7 নয়, শুধু
+  ম্যাচের সময় live। Live না থাকলে dead ধরে delete/replace নয়; ম্যাচ এলে
+  নিজে live হবে। Stored ID শেষ হলে একই official channel-এর বর্তমান live
+  বসাও, event stream স্থায়ী ID হিসেবে নয়।
+- Poster best (maxresdefault আগে), duplicate নিয়ম, player freeze,
+  piracy line অপরিবর্তিত।
