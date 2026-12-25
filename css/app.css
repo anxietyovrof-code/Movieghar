@@ -965,3 +965,17 @@ body{min-height:100vh;min-height:100dvh}
   #ctrlChList{padding:0 .55rem}
   #ctrlChList span{display:none}
 }
+
+/* STAGE6_MOBILE_PERF_V473: low-end Android — sticky-header backdrop blur
+   repaints on every scroll frame; on small screens keep the same dark
+   glass look with a near-opaque background and no live blur. Card image
+   transitions and hero will-change also cost GPU memory on phones. */
+@media (max-width:760px){
+  .topbar{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(180deg,#110d05,#000)}
+  .modal-backdrop{-webkit-backdrop-filter:none;backdrop-filter:none}
+  .card-poster img{transition:none}
+  .hero-media img{will-change:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
