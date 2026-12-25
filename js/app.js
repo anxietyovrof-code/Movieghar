@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v471'; /* STAGE2_CACHE_UPDATE_V470 NBC_REFRESH_V469 EPISODE_COUNT_V467 RECHECK_103_V466 LIVE_REFRESH_V464 TSPORTS_DEAD_ID_REMOVE_V461 SPORTS_SWITCH_FIX_V460 NBC_REFRESH_V459 NBC_REFRESH_V454 RECHECK_103_V448 NBC_REFRESH_V447 ROADMAP_PHASE910_V439 ROADMAP_PHASE78_V438 ROADMAP_PHASE56_V437 ROADMAP_AZ_PHASE12_V435 LOAD_FIX_V434 AZ_TEACH_ALL_V433 AI_FAILOVER_V432 SITE_STRONG_V431 BUG_AI_MISTRAL_V431 LINK_ALIVE_V431 PLAYER_FROZEN_V431 FREE_AI_BRAIN4_V430 THREE_AI_STRONG_V430 FREE_AI_BRAIN3_V429 ALL_AI_SAME_RULES_V429 FREE_AI_BRAIN2_V427 FREE_AI_BRAIN_V426 FREE_AI_UPGRADE_V425 CHANNEL_ONE_V424 EKATTOR_REFRESH_V423 ADULT_HUNT_V422 DEAD_AUDIT_ALL_KINDS_V421 SSS_REFRESH_V420 RECHECK_103_V419 DESH_TV_REFRESH_V419 BBC_GEO_ARIRANG_V417 RECHECK_103_V416 PLAYER_ALWAYS_UPDATE_V414 PLAYBACK_NO_SPIN_V413 NBC_REFRESH_V412 BUGFIX_SCAN_V411 OWNER_DELETE_OBVIOUS_V409 DUPLICATE_WARNING_V409 SSS_REFRESH_V408 OWNER_PAGE_LINK_NAME_FIX_V407 SUBTITLE_BELOW_WHITE_V407 OWNER_PAGE_LINK_V406 OWNER_ANY_SITE_LINK_V405 DOWNLOADABLE_ORIGINAL_V404 BUGFIX_SCAN_V403 INSTALL_ABOVE_CLEAN_V396 RESTORE_DUB_COLLECTIONS_V402 REMOVE_CHARGE_SINGULARITY_V401 SMART_CHIPS_REMOVE_V400 TOP_ACTORS_DEDUP_V399 TV_INTERFACE_V398 SEARCH_SUGGEST_V397 DESKTOP_CLEAR_SEARCH_V395 DUB_SEARCH_CHIPS_V394 STICKY_TABS_V393 MASTER_PLAN_STAGE30_V392 MASTER_PLAN_STAGE29_V391 MASTER_PLAN_STAGE28_V390 MASTER_PLAN_STAGE27_V389 MASTER_PLAN_STAGE26_V388 MASTER_PLAN_STAGE25_V387 MASTER_PLAN_STAGE24_V386 MASTER_PLAN_STAGE23_V385 MASTER_PLAN_STAGE22_V384 MASTER_PLAN_STAGE21_V383 MASTER_PLAN_STAGE20_V382 MASTER_PLAN_STAGE19_V381 MASTER_PLAN_STAGE18_V380 MASTER_PLAN_STAGE17_V379 MASTER_PLAN_STAGE16_V378 MASTER_PLAN_STAGE15_V377 MASTER_PLAN_STAGE14_V376 MASTER_PLAN_STAGE13_V375 MASTER_PLAN_STAGE12_V374 MASTER_PLAN_STAGE11_V373 MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v472'; /* STAGE5_IMPORTER_V472 /* STAGE2_CACHE_UPDATE_V470 NBC_REFRESH_V469 EPISODE_COUNT_V467 RECHECK_103_V466 LIVE_REFRESH_V464 TSPORTS_DEAD_ID_REMOVE_V461 SPORTS_SWITCH_FIX_V460 NBC_REFRESH_V459 NBC_REFRESH_V454 RECHECK_103_V448 NBC_REFRESH_V447 ROADMAP_PHASE910_V439 ROADMAP_PHASE78_V438 ROADMAP_PHASE56_V437 ROADMAP_AZ_PHASE12_V435 LOAD_FIX_V434 AZ_TEACH_ALL_V433 AI_FAILOVER_V432 SITE_STRONG_V431 BUG_AI_MISTRAL_V431 LINK_ALIVE_V431 PLAYER_FROZEN_V431 FREE_AI_BRAIN4_V430 THREE_AI_STRONG_V430 FREE_AI_BRAIN3_V429 ALL_AI_SAME_RULES_V429 FREE_AI_BRAIN2_V427 FREE_AI_BRAIN_V426 FREE_AI_UPGRADE_V425 CHANNEL_ONE_V424 EKATTOR_REFRESH_V423 ADULT_HUNT_V422 DEAD_AUDIT_ALL_KINDS_V421 SSS_REFRESH_V420 RECHECK_103_V419 DESH_TV_REFRESH_V419 BBC_GEO_ARIRANG_V417 RECHECK_103_V416 PLAYER_ALWAYS_UPDATE_V414 PLAYBACK_NO_SPIN_V413 NBC_REFRESH_V412 BUGFIX_SCAN_V411 OWNER_DELETE_OBVIOUS_V409 DUPLICATE_WARNING_V409 SSS_REFRESH_V408 OWNER_PAGE_LINK_NAME_FIX_V407 SUBTITLE_BELOW_WHITE_V407 OWNER_PAGE_LINK_V406 OWNER_ANY_SITE_LINK_V405 DOWNLOADABLE_ORIGINAL_V404 BUGFIX_SCAN_V403 INSTALL_ABOVE_CLEAN_V396 RESTORE_DUB_COLLECTIONS_V402 REMOVE_CHARGE_SINGULARITY_V401 SMART_CHIPS_REMOVE_V400 TOP_ACTORS_DEDUP_V399 TV_INTERFACE_V398 SEARCH_SUGGEST_V397 DESKTOP_CLEAR_SEARCH_V395 DUB_SEARCH_CHIPS_V394 STICKY_TABS_V393 MASTER_PLAN_STAGE30_V392 MASTER_PLAN_STAGE29_V391 MASTER_PLAN_STAGE28_V390 MASTER_PLAN_STAGE27_V389 MASTER_PLAN_STAGE26_V388 MASTER_PLAN_STAGE25_V387 MASTER_PLAN_STAGE24_V386 MASTER_PLAN_STAGE23_V385 MASTER_PLAN_STAGE22_V384 MASTER_PLAN_STAGE21_V383 MASTER_PLAN_STAGE20_V382 MASTER_PLAN_STAGE19_V381 MASTER_PLAN_STAGE18_V380 MASTER_PLAN_STAGE17_V379 MASTER_PLAN_STAGE16_V378 MASTER_PLAN_STAGE15_V377 MASTER_PLAN_STAGE14_V376 MASTER_PLAN_STAGE13_V375 MASTER_PLAN_STAGE12_V374 MASTER_PLAN_STAGE11_V373 MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -6933,11 +6933,13 @@ function importJsonText(text) {
       videoUrl: m.videoUrl, poster: m.poster && isAllowedImageUrl(m.poster) ? m.poster : null,
       provider: 'user-uploads', providerName: 'My Uploads — Own & Licensed Content', addedAt: Date.now()
     };
+    if (typeof mgDupCheck === 'function' && mgDupCheck(item)) continue; /* STAGE5_IMPORTER_V472 same duplicate check */
     S.customTitles.push(item); added++;
   }
   LS.set('titles', S.customTitles);
   mgCloudSaveTitles(S.customTitles.slice(-added)).catch(error => toast('Cloud save failed: ' + (error.message || error)));
   refreshLibrary(); renderAll(); renderAdminTitles(); /* OWNER_ANY_SITE_LINK_V405: show on Home/Recently Added at once, no reload needed */
+  if (typeof mgImportLogAdd === 'function') mgImportLogAdd('json', added, 0, []);
   toast(t('importOk') + ' — ' + added);
 }
 
@@ -7504,6 +7506,58 @@ function mgDupConfirm(item, dup) {
     (dup.year ? ' (' + dup.year + (dup.language ? ', ' + dup.language : '') + ')' : (dup.language ? ' (' + dup.language + ')' : '')) +
     '\n\nতবুও আবার যোগ করবেন?');
 }
+
+/* STAGE5_IMPORTER_V472: one shared duplicate check for every lane
+   (manual owner-add, any-AI import, bulk, JSON) + import history /
+   error log + review queue. Owner settlement unchanged: owner items
+   are never deleted/hidden by this; suspect items wait in review,
+   owner decides. Muse/free-AI lane stays legal-only, separate. */
+function mgImportLogAdd(lane, added, dup, errors) {
+  try {
+    const log = LS.get('mgImportLog', []);
+    log.unshift({ t: new Date().toISOString(), lane, added, dup,
+      errors: (errors || []).slice(0, 10).map(e => String(e).slice(0, 160)) });
+    LS.set('mgImportLog', log.slice(0, 50));
+  } catch (e) {}
+  mgRenderImportLog();
+}
+function mgReviewQueueAdd(lane, items, reason) {
+  if (!items || !items.length) return;
+  try {
+    const q = LS.get('mgReviewQueue', []);
+    for (const it of items.slice(0, 50)) q.unshift({ t: new Date().toISOString(),
+      lane, reason, name: String(it.name || '').slice(0, 120),
+      year: it.year || null, kind: it.kind || '',
+      link: String(it.sourceUrl || it.videoUrl || it.embedUrl || (it.youtubeId ? 'https://youtu.be/' + it.youtubeId : '')).slice(0, 300) });
+    LS.set('mgReviewQueue', q.slice(0, 100));
+  } catch (e) {}
+}
+function mgImportSuspect(it) {
+  const why = [];
+  if (!it.name || it.name === 'নাম ছাড়া') why.push('নাম নেই');
+  if (!it.year) why.push('বছর নেই');
+  if (!it.youtubeId && !it.videoUrl && !it.embedUrl && !it.iaId) why.push('চালানোর লিংক নেই');
+  return why;
+}
+function mgRenderImportLog() {
+  const box = document.getElementById('mgImportLogBox');
+  if (!box) return;
+  const log = LS.get('mgImportLog', []), q = LS.get('mgReviewQueue', []);
+  box.textContent = '';
+  const mk = (txt) => { const d = document.createElement('p'); d.className = 'hint'; d.textContent = txt; box.append(d); };
+  mk('🕘 Import history (শেষ ' + Math.min(log.length, 10) + 'টা):');
+  if (!log.length) mk('এখনো কোনো import হয়নি।');
+  for (const e of log.slice(0, 10)) mk('• ' + String(e.t).slice(0, 16).replace('T', ' ') + ' [' + e.lane + '] যোগ ' + e.added + ', duplicate বাদ ' + e.dup + ((e.errors || []).length ? ', ভুল: ' + e.errors.slice(0, 2).join(' · ') : ''));
+  mk('🔎 Review queue (' + q.length + 'টা সন্দেহজনক — auto যোগ হয়নি, আপনি দেখে সিদ্ধান্ত নিন):');
+  for (const r of q.slice(0, 10)) mk('• ' + r.name + (r.year ? ' (' + r.year + ')' : '') + ' — ' + r.reason);
+  if (q.length) {
+    const b = document.createElement('button'); b.className = 'btn ghost'; b.type = 'button';
+    b.textContent = 'Review queue খালি করুন';
+    b.addEventListener('click', () => { LS.set('mgReviewQueue', []); mgRenderImportLog(); });
+    box.append(b);
+  }
+}
+
 async function mgOwnerSaveItem(item) {
   const dup = mgDupCheck(item); /* DUPLICATE_WARNING_V409: feed + owner-added, dub exception */
   if (dup && !window.__oaEditId && !mgDupConfirm(item, dup)) return { dup };
@@ -7513,6 +7567,7 @@ async function mgOwnerSaveItem(item) {
   refreshLibrary(); renderAll(); renderAdminTitles(); /* OWNER_ANY_SITE_LINK_V405: show on Home/Recently Added at once, no reload needed */
   let cloud = true;
   try { await mgCloudSaveTitles([item]); } catch (e) { cloud = false; }
+  mgImportLogAdd('manual', 1, 0, cloud ? [] : ['cloud save হয়নি']); /* STAGE5_IMPORTER_V472 */
   return { cloud };
 }
 function mgOwnerResetForm() {
@@ -7767,17 +7822,18 @@ async function mgAiPreviewImport() {
     items.forEach((it, i) => {
       const row = h('label', { class: 'admin-item ai-import-row' });
       const cb = h('input', { type: 'checkbox', class: 'ai-import-check' });
-      cb.checked = true; cb.dataset.idx = i;
+      const suspect = mgImportSuspect(it); cb.checked = !suspect.length; cb.dataset.idx = i; if (suspect.length) it.__suspect = suspect.join(', '); /* STAGE5_IMPORTER_V472: suspect = review, not auto */
       row.append(cb);
       const thumb = posterFor(it, true);
       if (thumb) row.append(h('img', { class: 'oa-thumb', src: thumb, alt: '', loading: 'lazy' }));
-      row.append(h('span', { text: (it.adult ? '🔞 ' : '') + it.name + ' · ' + it.kind + (it.year ? ' · ' + it.year : '') + (it.episodes && it.episodes.length ? ' · ' + it.episodes.length + ' পর্ব' : '') }));
+      row.append(h('span', { text: (it.adult ? '🔞 ' : '') + it.name + ' · ' + it.kind + (it.year ? ' · ' + it.year : '') + (it.episodes && it.episodes.length ? ' · ' + it.episodes.length + ' পর্ব' : '') + (it.__suspect ? ' ⚠ review: ' + it.__suspect : '') }));
       box.append(row);
     });
   }
   if (msg) msg.textContent = items.length
     ? '👁 ' + items.length + 'টা পাওয়া গেছে — ঠিক থাকলে নিচের সবুজ বোতাম চাপুন।' + (errors.length ? ' ⚠ ' + errors.length + 'টা বাদ: ' + errors.slice(0, 3).join(' · ') : '')
     : '⚠ কিছু পাওয়া যায়নি। ' + errors.slice(0, 3).join(' · ');
+  mgRenderImportLog(); /* STAGE5_IMPORTER_V472 */
   return items;
 }
 async function mgAiRunImport() {
@@ -7801,6 +7857,7 @@ async function mgAiRunImport() {
   refreshLibrary(); renderAll(); renderAdminTitles(); /* OWNER_ANY_SITE_LINK_V405: show on Home/Recently Added at once, no reload needed */
   let cloud = true;
   try { await mgCloudSaveTitles(added); } catch (e) { cloud = false; }
+  mgReviewQueueAdd('ai', items.filter(it => it.__suspect && !added.includes(it)), 'সন্দেহজনক তথ্য'); mgImportLogAdd('ai', added.length, dup, []); /* STAGE5_IMPORTER_V472 */
   window.__aiImportItems = null;
   $('#aiImportText').value = '';
   const box = $('#aiImportPreview'); if (box) box.textContent = '';
