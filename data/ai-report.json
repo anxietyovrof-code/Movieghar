@@ -1,15 +1,15 @@
 {
  "addedLast7Days": {
   "movie": 783,
-  "natok": 458,
+  "natok": 459,
   "series": 104
  },
- "addedLast7DaysTotal": 1345,
+ "addedLast7DaysTotal": 1346,
  "bugScan": {
-  "checkedAt": "2026-12-25T02:29:04.385223+00:00",
-  "entries": 6026,
+  "checkedAt": "2026-12-25T03:28:08.469188+00:00",
+  "entries": 6027,
   "counts": {
-   "missing poster": 5826,
+   "missing poster": 5827,
    "missing year": 33,
    "missing genre": 59,
    "missing cast": 670,
@@ -19,7 +19,7 @@
    "series no episodes": 0,
    "statusAgeHours": 0.0,
    "swPrefix": "movieghar",
-   "swVersion": "v463",
+   "swVersion": "v464",
    "brandMovieghar": 30,
    "brandLegacy": 0,
    "singleEpisodeSeries": 44,
@@ -477,20 +477,20 @@
    "freshness": {
     "rule": "কোড/ডেটা পুরনো হলেই দ্রুত আপডেট; সবকিছু সবসময় নতুন রাখতে হবে (guide rules 11-13)",
     "bugs": [
-     "stale: manifest version v462 != sw v463"
+     "stale: manifest version v462 != sw v464"
     ],
     "proposals": [],
     "autoFixable": [
      "manifest.webmanifest version"
     ],
     "swPrefix": "movieghar",
-    "swVersion": "v463",
+    "swVersion": "v464",
     "statusAgeHours": 0.0,
-    "statusTitles": 6026,
-    "appVersion": "v463",
+    "statusTitles": 6027,
+    "appVersion": "v464",
     "manifestVersion": "v462",
     "sitemapLastmod": "2026-12-25",
-    "backupAgeHours": 12.0,
+    "backupAgeHours": 13.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-25",
     "daysSinceNewest": 0,
@@ -500,7 +500,7 @@
   },
   "bugs": [
    "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
-   "stale: manifest version v462 != sw v463"
+   "stale: manifest version v462 != sw v464"
   ],
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
@@ -521,7 +521,7 @@
    "fixedCount": 2,
    "remainingBugs": [
     "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
-    "stale: manifest version v462 != sw v463"
+    "stale: manifest version v462 != sw v464"
    ],
    "converged": false
   },
@@ -623,7 +623,7 @@
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 113
+     "latencyMs": 84
     }
    }
   },
@@ -636,11 +636,11 @@
  },
  "byKind": {
   "movie": 2900,
-  "natok": 2550,
+  "natok": 2551,
   "series": 576
  },
  "complaints": {
-  "checkedAt": "2026-12-25T02:28:52.298007+00:00",
+  "checkedAt": "2026-12-25T03:28:01.769318+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -5924,13 +5924,13 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 12.0,
+   "ageHours": 13.0,
    "entries": 6000,
    "present": true
   },
   "checkedDate": "2026-12-25",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 6026,
+  "feedEntries": 6027,
   "hosts": [
    {
     "feedEntries": 6026,
@@ -5962,7 +5962,7 @@
   "site": "Movieghar",
   "status": "ok",
   "swPrefix": "movieghar",
-  "swVersion": 463,
+  "swVersion": 464,
   "verdict": "ok"
  },
  "importLog": [
@@ -6149,6 +6149,14 @@
    "proposals": 2,
    "reviewQueue": 2,
    "scanned": 6026
+  },
+  {
+   "date": "2026-12-25",
+   "duplicateIds": 0,
+   "mode": "dup-check",
+   "proposals": 2,
+   "reviewQueue": 2,
+   "scanned": 6027
   }
  ],
  "lastRestore": {
@@ -6189,6 +6197,11 @@
    "addedDate": "2026-12-25",
    "kind": "natok",
    "name": "হঠাৎ এলে তুমি Hothat Ele Tumi"
+  },
+  {
+   "addedDate": "2026-12-25",
+   "kind": "natok",
+   "name": "মুক্তি"
   },
   {
    "addedDate": "2026-12-25",
@@ -6279,18 +6292,13 @@
    "addedDate": "2026-12-25",
    "kind": "natok",
    "name": "Ai Je Ami (এই যে আমি)"
-  },
-  {
-   "addedDate": "2026-12-25",
-   "kind": "movie",
-   "name": "Aayirathil Oruvan (Kaashmora 2)"
   }
  ],
  "providerHealth": {
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 113
+   "latencyMs": 84
   }
  },
  "reviewQueue": [
@@ -6330,12 +6338,12 @@
   },
   "bengali-dubbed": {
    "adds": 0.5,
-   "checks": 172.5,
+   "checks": 171.2,
    "lastDate": "2026-12-25"
   },
   "cartoon-animation": {
    "adds": 0.5,
-   "checks": 116.7,
+   "checks": 117.0,
    "lastDate": "2026-12-25"
   },
   "documentary": {
@@ -6345,7 +6353,7 @@
   },
   "hindi-dubbed": {
    "adds": 0.5,
-   "checks": 176.5,
+   "checks": 176.8,
    "lastDate": "2026-12-25"
   },
   "hindi-movie": {
@@ -6355,42 +6363,42 @@
   },
   "islamic-priority": {
    "adds": 0.5,
-   "checks": 148.6,
+   "checks": 149.7,
    "lastDate": "2026-12-25"
   },
   "kolkata-regional": {
-   "adds": 0.6,
+   "adds": 0.5,
    "checks": 39.6,
    "lastDate": "2026-12-25"
   },
   "natok": {
-   "adds": 3.3,
+   "adds": 3.0,
    "checks": 79.5,
    "lastDate": "2026-12-25"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 31.2,
+   "checks": 32.1,
    "lastDate": "2026-12-25"
   },
   "request": {
    "adds": 0.0,
-   "checks": 182.1,
+   "checks": 182.9,
    "lastDate": "2026-12-25"
   },
   "series": {
-   "adds": 1.4,
+   "adds": 1.3,
    "checks": 79.5,
    "lastDate": "2026-12-25"
   },
   "telefilm": {
-   "adds": 2.0,
+   "adds": 2.8,
    "checks": 39.6,
    "lastDate": "2026-12-25"
   },
   "urdu-dubbed": {
    "adds": 0.5,
-   "checks": 137.7,
+   "checks": 135.9,
    "lastDate": "2026-12-25"
   },
   "urdu-movie": {
@@ -6405,7 +6413,7 @@
   },
   "world-movie": {
    "adds": 0.5,
-   "checks": 76.7,
+   "checks": 77.0,
    "lastDate": "2026-12-25"
   }
  },
@@ -6419,6 +6427,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "Traceback (most recent call last):\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 10277, in main\n    rc = _main()\n         ^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 8784, in _main\n    _write_feed(args.root, feed, style=\"pretty\")\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 3017, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2847, in _validate_feed_candidate\n    raise FeedGuardError(\nFeedGuardError: news-provider entry refused (FREE_AI_GUIDE rule 1): 'BanglaVision NEWS (Official)'"
  },
- "totalTitles": 6026,
+ "totalTitles": 6027,
  "windowDays": 7
 }

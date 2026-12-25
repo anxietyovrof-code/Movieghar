@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-25T08:42:59.261938+06:00",
+ "checkedAt": "2026-12-25T09:28:07.837310+06:00",
  "liveChannels": 102,
  "recentFixes": [
   "Laadli সম্পূর্ণ ৮৫ পর্ব + Girls Squad সব সিজন যোগ হয়েছে",
@@ -7,10 +7,10 @@
   "Free AI শিক্ষা Chapter DK: লেবেল ভিতর যাচাই করে বসাতে হবে"
  ],
  "titles": {
-  "total": 6026,
+  "total": 6027,
   "movies": 2900,
   "series": 576,
-  "natoks": 2550
+  "natoks": 2551
  },
- "version": "v463"
+ "version": "v464"
 }
