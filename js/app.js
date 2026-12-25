@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v466'; /* RECHECK_103_V466 LIVE_REFRESH_V464 TSPORTS_DEAD_ID_REMOVE_V461 SPORTS_SWITCH_FIX_V460 NBC_REFRESH_V459 NBC_REFRESH_V454 RECHECK_103_V448 NBC_REFRESH_V447 ROADMAP_PHASE910_V439 ROADMAP_PHASE78_V438 ROADMAP_PHASE56_V437 ROADMAP_AZ_PHASE12_V435 LOAD_FIX_V434 AZ_TEACH_ALL_V433 AI_FAILOVER_V432 SITE_STRONG_V431 BUG_AI_MISTRAL_V431 LINK_ALIVE_V431 PLAYER_FROZEN_V431 FREE_AI_BRAIN4_V430 THREE_AI_STRONG_V430 FREE_AI_BRAIN3_V429 ALL_AI_SAME_RULES_V429 FREE_AI_BRAIN2_V427 FREE_AI_BRAIN_V426 FREE_AI_UPGRADE_V425 CHANNEL_ONE_V424 EKATTOR_REFRESH_V423 ADULT_HUNT_V422 DEAD_AUDIT_ALL_KINDS_V421 SSS_REFRESH_V420 RECHECK_103_V419 DESH_TV_REFRESH_V419 BBC_GEO_ARIRANG_V417 RECHECK_103_V416 PLAYER_ALWAYS_UPDATE_V414 PLAYBACK_NO_SPIN_V413 NBC_REFRESH_V412 BUGFIX_SCAN_V411 OWNER_DELETE_OBVIOUS_V409 DUPLICATE_WARNING_V409 SSS_REFRESH_V408 OWNER_PAGE_LINK_NAME_FIX_V407 SUBTITLE_BELOW_WHITE_V407 OWNER_PAGE_LINK_V406 OWNER_ANY_SITE_LINK_V405 DOWNLOADABLE_ORIGINAL_V404 BUGFIX_SCAN_V403 INSTALL_ABOVE_CLEAN_V396 RESTORE_DUB_COLLECTIONS_V402 REMOVE_CHARGE_SINGULARITY_V401 SMART_CHIPS_REMOVE_V400 TOP_ACTORS_DEDUP_V399 TV_INTERFACE_V398 SEARCH_SUGGEST_V397 DESKTOP_CLEAR_SEARCH_V395 DUB_SEARCH_CHIPS_V394 STICKY_TABS_V393 MASTER_PLAN_STAGE30_V392 MASTER_PLAN_STAGE29_V391 MASTER_PLAN_STAGE28_V390 MASTER_PLAN_STAGE27_V389 MASTER_PLAN_STAGE26_V388 MASTER_PLAN_STAGE25_V387 MASTER_PLAN_STAGE24_V386 MASTER_PLAN_STAGE23_V385 MASTER_PLAN_STAGE22_V384 MASTER_PLAN_STAGE21_V383 MASTER_PLAN_STAGE20_V382 MASTER_PLAN_STAGE19_V381 MASTER_PLAN_STAGE18_V380 MASTER_PLAN_STAGE17_V379 MASTER_PLAN_STAGE16_V378 MASTER_PLAN_STAGE15_V377 MASTER_PLAN_STAGE14_V376 MASTER_PLAN_STAGE13_V375 MASTER_PLAN_STAGE12_V374 MASTER_PLAN_STAGE11_V373 MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v467'; /* EPISODE_COUNT_V467 RECHECK_103_V466 LIVE_REFRESH_V464 TSPORTS_DEAD_ID_REMOVE_V461 SPORTS_SWITCH_FIX_V460 NBC_REFRESH_V459 NBC_REFRESH_V454 RECHECK_103_V448 NBC_REFRESH_V447 ROADMAP_PHASE910_V439 ROADMAP_PHASE78_V438 ROADMAP_PHASE56_V437 ROADMAP_AZ_PHASE12_V435 LOAD_FIX_V434 AZ_TEACH_ALL_V433 AI_FAILOVER_V432 SITE_STRONG_V431 BUG_AI_MISTRAL_V431 LINK_ALIVE_V431 PLAYER_FROZEN_V431 FREE_AI_BRAIN4_V430 THREE_AI_STRONG_V430 FREE_AI_BRAIN3_V429 ALL_AI_SAME_RULES_V429 FREE_AI_BRAIN2_V427 FREE_AI_BRAIN_V426 FREE_AI_UPGRADE_V425 CHANNEL_ONE_V424 EKATTOR_REFRESH_V423 ADULT_HUNT_V422 DEAD_AUDIT_ALL_KINDS_V421 SSS_REFRESH_V420 RECHECK_103_V419 DESH_TV_REFRESH_V419 BBC_GEO_ARIRANG_V417 RECHECK_103_V416 PLAYER_ALWAYS_UPDATE_V414 PLAYBACK_NO_SPIN_V413 NBC_REFRESH_V412 BUGFIX_SCAN_V411 OWNER_DELETE_OBVIOUS_V409 DUPLICATE_WARNING_V409 SSS_REFRESH_V408 OWNER_PAGE_LINK_NAME_FIX_V407 SUBTITLE_BELOW_WHITE_V407 OWNER_PAGE_LINK_V406 OWNER_ANY_SITE_LINK_V405 DOWNLOADABLE_ORIGINAL_V404 BUGFIX_SCAN_V403 INSTALL_ABOVE_CLEAN_V396 RESTORE_DUB_COLLECTIONS_V402 REMOVE_CHARGE_SINGULARITY_V401 SMART_CHIPS_REMOVE_V400 TOP_ACTORS_DEDUP_V399 TV_INTERFACE_V398 SEARCH_SUGGEST_V397 DESKTOP_CLEAR_SEARCH_V395 DUB_SEARCH_CHIPS_V394 STICKY_TABS_V393 MASTER_PLAN_STAGE30_V392 MASTER_PLAN_STAGE29_V391 MASTER_PLAN_STAGE28_V390 MASTER_PLAN_STAGE27_V389 MASTER_PLAN_STAGE26_V388 MASTER_PLAN_STAGE25_V387 MASTER_PLAN_STAGE24_V386 MASTER_PLAN_STAGE23_V385 MASTER_PLAN_STAGE22_V384 MASTER_PLAN_STAGE21_V383 MASTER_PLAN_STAGE20_V382 MASTER_PLAN_STAGE19_V381 MASTER_PLAN_STAGE18_V380 MASTER_PLAN_STAGE17_V379 MASTER_PLAN_STAGE16_V378 MASTER_PLAN_STAGE15_V377 MASTER_PLAN_STAGE14_V376 MASTER_PLAN_STAGE13_V375 MASTER_PLAN_STAGE12_V374 MASTER_PLAN_STAGE11_V373 MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -732,7 +732,7 @@ async function syncMegaRepo(live) {
   renderSyncPill();
 }
 function mgCatalogCounts() { /* PROBLEM_FIX_V325: ONE count source everywhere — the actually-loaded catalog, never stale status.json / library incl. adult+custom */
-  const c = (S.catalog && S.catalog.length) ? S.catalog : (S.library || []).filter(x => !x.adult);
+  const c = ((S.catalog && S.catalog.length) ? S.catalog : (S.library || [])).filter(x => !x.adult); /* EPISODE_COUNT_V467: public count excludes 18+ */
   const n = k => c.filter(x => x.kind === k).length;
   return { total: c.length, movies: n('movie'), series: n('series'), natoks: n('natok') };
 }
@@ -1567,6 +1567,28 @@ function interleaveHome(items) {
   while (n < natoks.length) out.push(natoks[n++]);
   return out;
 }
+/* EPISODE_COUNT_V467: bundle entries (e.g. "Episode 1-6", "Episode 8-30")
+   cover many episodes in one video, so counting entries undercounts
+   ("1 of 6" for a complete bundle). Count covered episode numbers
+   instead; totalEpisodes stays the true series total when known. */
+function coveredEpisodes(item) {
+  const eps = (item && item.episodes) || [];
+  const seen = new Set(); let extra = 0;
+  for (const ep of eps) {
+    const t = String((ep && ep.title) || '');
+    let m = t.match(/(?:episodes?|ep|পর্ব)\s*0*(\d+)\s*[–—-]\s*0*(\d+)/i);
+    if (m) { const a = +m[1], b = +m[2]; if (b >= a && b - a < 500) { for (let n = a; n <= b; n++) seen.add(n); continue; } }
+    m = t.match(/(?:episodes?|ep|পর্ব)\s*0*(\d+)/i);
+    if (m) seen.add(+m[1]); else extra++;
+  }
+  return seen.size + extra;
+}
+function episodeCountLabel(item) {
+  const covered = coveredEpisodes(item);
+  const total = item && item.totalEpisodes;
+  if (total && covered < total) return covered + ' of ' + total;
+  return String(total && covered >= total ? total : covered);
+}
 function cardEl(item, opts) {
   const card = h('div', { class: 'card', role: 'button', tabindex: '0', onclick: () => openDetail(item) });
   card.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openDetail(item); } });
@@ -1599,7 +1621,7 @@ function cardEl(item, opts) {
   card.append(poster);
   const body = h('div', { class: 'card-body' });
   body.append(h('p', { class: 'card-name', text: item.name }));
-  body.append(h('p', { class: 'card-sub', text: [item.year || '', item.genre || '', labelEn(item.language || ''), item.episodes && item.episodes.length ? item.episodes.length + ' ' + t('episodes') : ''].filter(Boolean).join(' · ') || ' ' })); /* v135: series cards show the episode count */
+  body.append(h('p', { class: 'card-sub', text: [item.year || '', item.genre || '', labelEn(item.language || ''), item.episodes && item.episodes.length ? episodeCountLabel(item) + ' ' + t('episodes') : ''].filter(Boolean).join(' · ') || ' ' })); /* v135: series cards show the episode count */
   card.append(body);
   if (!item.adult) {
     const acts = h('div', { class: 'card-actions' });
@@ -3429,7 +3451,7 @@ function openDetail(item) {
   const poster = posterFor(item);
   const img = $('#detailPoster'); img.alt = (item.name || '') + (item.year ? ' (' + item.year + ')' : '') + ' poster';
   if (poster) { img.style.display = ''; setPosterSrc(img, poster, () => { img.style.display = 'none'; }); } else { img.style.display = 'none'; }
-  $('#detailMeta').textContent = [item.year || '', item.genre || '', labelEn(item.language || ''), item.kind === 'series' ? t('series') : item.kind === 'natok' ? t('natok') : item.kind === 'other' ? t('other') : t('movies'), item.episodes && item.episodes.length ? (item.totalEpisodes ? item.episodes.length + ' of ' + item.totalEpisodes + ' ' : item.episodes.length + ' ') + t('episodes') : '', item.rating ? 'IMDb ★ ' + item.rating.toFixed(1) : '', item.providerName || ''].filter(Boolean).join(' · '); /* v135: episode count at the top of the detail view */
+  $('#detailMeta').textContent = [item.year || '', item.genre || '', labelEn(item.language || ''), item.kind === 'series' ? t('series') : item.kind === 'natok' ? t('natok') : item.kind === 'other' ? t('other') : t('movies'), item.episodes && item.episodes.length ? episodeCountLabel(item) + ' ' + t('episodes') : '', item.rating ? 'IMDb ★ ' + item.rating.toFixed(1) : '', item.providerName || ''].filter(Boolean).join(' · '); /* v135: episode count at the top of the detail view */
   $('#detailDesc').textContent = item.description || '';
   // v223: actor page — tappable cast chips. Tapping a name runs the
   // existing actor search (filteredItems already matches it.cast since
@@ -3598,7 +3620,7 @@ function openDetail(item) {
   const eps = $('#detailEpisodes');
   if (item.episodes && item.episodes.length) {
     eps.hidden = false; eps.textContent = '';
-    eps.append(h('h3', { text: t('episodes') + ' (' + item.episodes.length + (item.totalEpisodes ? ' of ' + item.totalEpisodes : '') + ')' })); /* v135: show the total when known */
+    eps.append(h('h3', { text: t('episodes') + ' (' + episodeCountLabel(item) + ')' })); /* v135: show the total when known */
     item.episodes.forEach((ep, i) => {
       if (mgDeadLinkSet().has(ep.youtubeId)) return; /* DEAD_LINK_AUTO_RESTORE_V360 */
       const b = h('button', { class: 'episode', type: 'button' });
