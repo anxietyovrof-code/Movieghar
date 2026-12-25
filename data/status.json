@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-25T21:10:26.771903+06:00",
+ "checkedAt": "2026-12-25T21:30:58.800204+06:00",
  "liveChannels": 102,
  "recentFixes": [
   "Kee duplicate সরানো, status প্রতিটা push-এ refresh বাধ্যতামূলক (Stage 7)",
@@ -8,9 +8,9 @@
  ],
  "titles": {
   "movies": 2926,
-  "natoks": 2606,
+  "natoks": 2607,
   "series": 577,
-  "total": 6109
+  "total": 6110
  },
  "version": "v473"
 }
