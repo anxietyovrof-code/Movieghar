@@ -1,10 +1,10 @@
 {
- "checkedAt": "2026-12-25T09:47:13.073063+06:00",
+ "checkedAt": "2026-12-25T09:47:22.868754+06:00",
  "liveChannels": 102,
  "recentFixes": [
-  "সাইট স্বাস্থ্য যাচাই: দুই হোস্টই ঠিক চলছে (v464)",
-  "Laadli সম্পূর্ণ ৮৫ পর্ব + Girls Squad সব সিজন যোগ হয়েছে",
-  "Mafia ভুল পর্ব সরিয়ে আসল সিনেমা ঠিক করা হয়েছে"
+  "Metadata ৯২টা verified fill: Year/Genre/Industry/Country ফাঁক কমেছে",
+  "Dead-link full sweep: ৩০,৩৯১ ID যাচাই, dead ০",
+  "Bug scan: critical bug নেই, version v465 align"
  ],
  "titles": {
   "movies": 2900,
@@ -12,5 +12,5 @@
   "series": 576,
   "total": 6036
  },
- "version": "v464"
+ "version": "v465"
 }
