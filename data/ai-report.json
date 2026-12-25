@@ -1,28 +1,28 @@
 {
  "addedLast7Days": {
-  "movie": 784,
-  "natok": 471,
+  "movie": 794,
+  "natok": 488,
   "series": 104
  },
- "addedLast7DaysTotal": 1359,
+ "addedLast7DaysTotal": 1386,
  "bugScan": {
-  "checkedAt": "2026-12-25T07:26:54.394509+00:00",
-  "entries": 6039,
+  "checkedAt": "2026-12-25T08:27:55.189699+00:00",
+  "entries": 6066,
   "counts": {
-   "missing poster": 5839,
+   "missing poster": 5866,
    "missing year": 14,
-   "missing genre": 5,
-   "missing cast": 668,
+   "missing genre": 4,
+   "missing cast": 671,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
    "series no episodes": 0,
    "statusAgeHours": 0.0,
    "swPrefix": "movieghar",
-   "swVersion": "v466",
+   "swVersion": "v467",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 44,
+   "singleEpisodeSeries": 41,
    "singleEpisodeSample": [
     "Mach Konna",
     "Faad",
@@ -38,8 +38,8 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 576,
-    "episodes": 27850,
-    "singleEpisodeSeries": 38,
+    "episodes": 27961,
+    "singleEpisodeSeries": 35,
     "gappedSeries": 69,
     "reminderQueue": [
      {
@@ -253,20 +253,6 @@
       ]
      },
      {
-      "name": "The Beauty Inside AS MR Romantic Double",
-      "providerName": "DRM DRAMA  (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-21",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
       "name": "The Warrior Princess and the Barbaric King SUBDUB",
       "providerName": "Crunchyroll (Official)",
       "episodes": 1,
@@ -350,19 +336,6 @@
       ]
      },
      {
-      "name": "Benaam Subtitle Eng - 2nd November 2021 - ARY Digital Drama",
-      "providerName": "ARY Digital HD (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-22",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)"
-      ]
-     },
-     {
       "name": "Driver",
       "providerName": "Bioscope+ (Official)",
       "episodes": 1,
@@ -370,19 +343,6 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-13",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)"
-      ]
-     },
-     {
-      "name": "Dunk Subtitle English",
-      "providerName": "ARY Digital HD (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-17",
       "reasons": [
        "single-episode",
        "recently active (running?)"
@@ -452,19 +412,58 @@
        "single-episode",
        "recently active (running?)"
       ]
+     },
+     {
+      "name": "Metro Park - New Beginnings",
+      "providerName": "Eros Universe (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-21",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
+     },
+     {
+      "name": "Mismatched",
+      "providerName": "Netflix India (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-16",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
+     },
+     {
+      "name": "No Longer Allowed in Another World (Hindi Dubbed)",
+      "providerName": "Crunchyroll India (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-12",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 27850,
+   "totalEpisodes": 27961,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "metadataPct": {
-    "cast": 77.0,
-    "genre": 99.8,
-    "rating": 28.8,
+    "cast": 76.9,
+    "genre": 99.9,
+    "rating": 28.7,
     "poster": 3.3,
-    "director": 31.4
+    "director": 31.5
    },
    "aiRulesMarker": "ALL_AI_SAME_RULES_V429",
    "aiBrainMarker": "SITE_STRONG_V431",
@@ -480,13 +479,13 @@
     "proposals": [],
     "autoFixable": [],
     "swPrefix": "movieghar",
-    "swVersion": "v466",
+    "swVersion": "v467",
     "statusAgeHours": 0.0,
-    "statusTitles": 6039,
-    "appVersion": "v466",
-    "manifestVersion": "v466",
+    "statusTitles": 6066,
+    "appVersion": "v467",
+    "manifestVersion": "v467",
     "sitemapLastmod": "2026-12-25",
-    "backupAgeHours": 17.0,
+    "backupAgeHours": 0.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-25",
     "daysSinceNewest": 0,
@@ -501,8 +500,8 @@
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "poster-upgrade mode repairs posters hourly",
-   "44 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 38 single-episode + 69 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "41 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 35 single-episode + 69 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
@@ -616,7 +615,7 @@
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 72
+     "latencyMs": 82
     }
    }
   },
@@ -628,12 +627,12 @@
   ]
  },
  "byKind": {
-  "movie": 2900,
-  "natok": 2563,
+  "movie": 2910,
+  "natok": 2580,
   "series": 576
  },
  "complaints": {
-  "checkedAt": "2026-12-25T07:26:45.192912+00:00",
+  "checkedAt": "2026-12-25T08:27:44.484230+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -5917,22 +5916,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 17.0,
-   "entries": 6000,
+   "ageHours": 0.0,
+   "entries": 6066,
    "present": true
   },
   "checkedDate": "2026-12-25",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 6039,
+  "feedEntries": 6066,
   "hosts": [
    {
-    "feedEntries": 6039,
+    "feedEntries": 6057,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 6039,
+    "feedEntries": 6057,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -5955,7 +5954,7 @@
   "site": "Movieghar",
   "status": "ok",
   "swPrefix": "movieghar",
-  "swVersion": 466,
+  "swVersion": 467,
   "verdict": "ok"
  },
  "importLog": [
@@ -6182,6 +6181,14 @@
    "proposals": 1,
    "reviewQueue": 1,
    "scanned": 6039
+  },
+  {
+   "date": "2026-12-25",
+   "duplicateIds": 0,
+   "mode": "dup-check",
+   "proposals": 1,
+   "reviewQueue": 1,
+   "scanned": 6066
   }
  ],
  "lastRestore": {
@@ -6203,9 +6210,9 @@
   }
  ],
  "mergeProposalsDate": "2026-12-25",
- "moviesTotal": 2900,
- "moviesWithCast": 2232,
- "moviesWithGenre": 2895,
+ "moviesTotal": 2910,
+ "moviesWithCast": 2239,
+ "moviesWithGenre": 2906,
  "newestTitles": [
   {
    "addedDate": "2026-12-25",
@@ -6220,12 +6227,17 @@
   {
    "addedDate": "2026-12-25",
    "kind": "natok",
+   "name": "বাংলাদেশ টেলিভিশনের ৬২ বছর পূর্তিতেফরিদুর রেজা সাগর"
+  },
+  {
+   "addedDate": "2026-12-25",
+   "kind": "natok",
    "name": "বাংলাদেশ টেলিভিশনের ৬২ বছর পূর্তি"
   },
   {
    "addedDate": "2026-12-25",
    "kind": "movie",
-   "name": "Vishnu Vishal Comedy Movie"
+   "name": "Villain"
   },
   {
    "addedDate": "2026-12-25",
@@ -6239,6 +6251,26 @@
   },
   {
    "addedDate": "2026-12-25",
+   "kind": "movie",
+   "name": "Tiger"
+  },
+  {
+   "addedDate": "2026-12-25",
+   "kind": "movie",
+   "name": "Thikka"
+  },
+  {
+   "addedDate": "2026-12-25",
+   "kind": "natok",
+   "name": "The Shoe Box"
+  },
+  {
+   "addedDate": "2026-12-25",
+   "kind": "movie",
+   "name": "The Fighterman Singham 2 (Silukkuvarupatti Singam)"
+  },
+  {
+   "addedDate": "2026-12-25",
    "kind": "natok",
    "name": "Tamanna Ki Tamanna"
   },
@@ -6249,8 +6281,23 @@
   },
   {
    "addedDate": "2026-12-25",
+   "kind": "natok",
+   "name": "Sotto Motin (সত্য মতিন)"
+  },
+  {
+   "addedDate": "2026-12-25",
+   "kind": "natok",
+   "name": "Songshar Jala Boro Jala"
+  },
+  {
+   "addedDate": "2026-12-25",
    "kind": "movie",
    "name": "Shivangi Lioness"
+  },
+  {
+   "addedDate": "2026-12-25",
+   "kind": "natok",
+   "name": "Shera Ruposhi (সেরা রূপসী)"
   },
   {
    "addedDate": "2026-12-25",
@@ -6260,59 +6307,19 @@
   {
    "addedDate": "2026-12-25",
    "kind": "natok",
+   "name": "Rongin Choshma (রঙিন চশমা)"
+  },
+  {
+   "addedDate": "2026-12-25",
+   "kind": "natok",
    "name": "Porpurush (পরপুরুষ)"
-  },
-  {
-   "addedDate": "2026-12-25",
-   "kind": "natok",
-   "name": "Pappu Ki Padosan"
-  },
-  {
-   "addedDate": "2026-12-25",
-   "kind": "natok",
-   "name": "Mr & Mrs Chooza"
-  },
-  {
-   "addedDate": "2026-12-25",
-   "kind": "natok",
-   "name": "Macher Manush"
-  },
-  {
-   "addedDate": "2026-12-25",
-   "kind": "natok",
-   "name": "Kheyali Batas (খেয়ালি বাতাস)"
-  },
-  {
-   "addedDate": "2026-12-25",
-   "kind": "natok",
-   "name": "Jaygay Break (জায়গায় ব্রেক)"
-  },
-  {
-   "addedDate": "2026-12-25",
-   "kind": "natok",
-   "name": "Hum Chalay Aaye"
-  },
-  {
-   "addedDate": "2026-12-25",
-   "kind": "natok",
-   "name": "Hotath Biye (হঠাৎ বিয়ে)"
-  },
-  {
-   "addedDate": "2026-12-25",
-   "kind": "natok",
-   "name": "Hawkar"
-  },
-  {
-   "addedDate": "2026-12-25",
-   "kind": "natok",
-   "name": "Hath Safai (হাত সাফাই)"
   }
  ],
  "providerHealth": {
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 72
+   "latencyMs": 82
   }
  },
  "reviewQueue": [
@@ -6330,7 +6337,7 @@
  ],
  "searchLearning": {
   "a-rated": {
-   "adds": 0.5,
+   "adds": 3.5,
    "checks": 39.6,
    "lastDate": "2026-12-25"
   },
@@ -6340,33 +6347,33 @@
    "lastDate": "2026-12-25"
   },
   "bengali-dubbed": {
-   "adds": 0.5,
-   "checks": 174.2,
+   "adds": 1.4,
+   "checks": 172.8,
    "lastDate": "2026-12-25"
   },
   "cartoon-animation": {
    "adds": 0.5,
-   "checks": 118.0,
+   "checks": 118.2,
    "lastDate": "2026-12-25"
   },
   "documentary": {
    "adds": 0.5,
-   "checks": 38.8,
+   "checks": 38.9,
    "lastDate": "2026-12-25"
   },
   "hindi-dubbed": {
    "adds": 0.5,
-   "checks": 177.9,
+   "checks": 178.1,
    "lastDate": "2026-12-25"
   },
   "hindi-movie": {
-   "adds": 0.5,
+   "adds": 1.4,
    "checks": 39.6,
    "lastDate": "2026-12-25"
   },
   "islamic-priority": {
    "adds": 0.5,
-   "checks": 147.4,
+   "checks": 145.7,
    "lastDate": "2026-12-25"
   },
   "kolkata-regional": {
@@ -6375,37 +6382,37 @@
    "lastDate": "2026-12-25"
   },
   "natok": {
-   "adds": 2.0,
+   "adds": 1.8,
    "checks": 79.5,
    "lastDate": "2026-12-25"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 29.6,
+   "checks": 30.6,
    "lastDate": "2026-12-25"
   },
   "request": {
    "adds": 0.0,
-   "checks": 181.1,
+   "checks": 181.0,
    "lastDate": "2026-12-25"
   },
   "series": {
-   "adds": 0.9,
+   "adds": 0.8,
    "checks": 79.5,
    "lastDate": "2026-12-25"
   },
   "telefilm": {
-   "adds": 3.4,
+   "adds": 3.1,
    "checks": 39.6,
    "lastDate": "2026-12-25"
   },
   "urdu-dubbed": {
    "adds": 0.5,
-   "checks": 134.5,
+   "checks": 130.1,
    "lastDate": "2026-12-25"
   },
   "urdu-movie": {
-   "adds": 0.5,
+   "adds": 1.4,
    "checks": 39.6,
    "lastDate": "2026-12-25"
   },
@@ -6416,7 +6423,7 @@
   },
   "world-movie": {
    "adds": 0.5,
-   "checks": 78.0,
+   "checks": 78.2,
    "lastDate": "2026-12-25"
   }
  },
@@ -6430,6 +6437,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "Traceback (most recent call last):\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 10277, in main\n    rc = _main()\n         ^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 8784, in _main\n    _write_feed(args.root, feed, style=\"pretty\")\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 3017, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2847, in _validate_feed_candidate\n    raise FeedGuardError(\nFeedGuardError: news-provider entry refused (FREE_AI_GUIDE rule 1): 'BanglaVision NEWS (Official)'"
  },
- "totalTitles": 6039,
+ "totalTitles": 6066,
  "windowDays": 7
 }
