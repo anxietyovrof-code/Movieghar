@@ -1,16 +1,16 @@
 {
- "checkedAt": "2026-12-25T09:47:22.868754+06:00",
+ "checkedAt": "2026-12-25T09:55:00+06:00",
  "liveChannels": 102,
  "recentFixes": [
+  "রিচেক ১০৩: ডুপ্লিকেট Super Housewife 2 একটা রাখা হয়েছে, চার ভার্সন v466 মিলানো হয়েছে",
   "Metadata ৯২টা verified fill: Year/Genre/Industry/Country ফাঁক কমেছে",
-  "Dead-link full sweep: ৩০,৩৯১ ID যাচাই, dead ০",
-  "Bug scan: critical bug নেই, version v465 align"
+  "Dead-link full sweep: ৩০,৩৯১ ID যাচাই, dead ০"
  ],
  "titles": {
-  "movies": 2900,
+  "movies": 2899,
   "natoks": 2560,
   "series": 576,
-  "total": 6036
+  "total": 6035
  },
- "version": "v465"
+ "version": "v466"
 }
