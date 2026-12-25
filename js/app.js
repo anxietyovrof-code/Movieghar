@@ -3047,7 +3047,8 @@ const LIVE_CHANNELS = [
   // v327: ID refreshed 2026-12-15 11:00 sweep — M93ftiZ74MI DEAD ("live stream recording is not available"); new Is3g4Kolsy8 verified live via /live, oEmbed 200 author "Super Simple Songs - Kids Songs", channelId match, is_live True, 1080p.
   // v408: ID refreshed 2026-12-18 04:15 sweep — Is3g4Kolsy8 DEAD ("live stream recording is not available"); new 0qr7F-I16Ws verified via /live, oEmbed 200 author "Super Simple Songs - Kids Songs", watch-page isLiveContent/isLive/playableInEmbed true, channelId match, started 2026-12-16T14:30:11Z, 1080p.
   // v420: ID refreshed 2026-12-20 11:30 sweep — 0qr7F-I16Ws DEAD ("live stream recording is not available", oEmbed title/author missing); new _R0REgW-0ZM verified via /live top, oEmbed 200 author "Super Simple Songs - Kids Songs", is_live True, 1080p.
-  { name: 'Super Simple Songs', nameBn: 'সুপার সিম্পল সংস', cat: 'kids', youtubeId: 'LKi3iI5tnZc', liveChannel: 'UCLsooMJoIpl_7ux2jvdPB-Q' },
+  // v463 SSS_REFRESH_V463: ID refreshed 2026-12-25 06:00 sweep — LKi3iI5tnZc DEAD ("live stream recording is not available"); new mKcnytTHacc verified via /live top, oEmbed 200 author "Super Simple Songs - Kids Songs", channelId match, is_live, 1080p.
+  { name: 'Super Simple Songs', nameBn: 'সুপার সিম্পল সংস', cat: 'kids', youtubeId: 'mKcnytTHacc', liveChannel: 'UCLsooMJoIpl_7ux2jvdPB-Q' },
   { name: 'Pinkfong', nameBn: 'পিংকফং (বেবি শার্ক)', cat: 'kids', youtubeId: '-Clso8l93WU', liveChannel: 'UCcdwLMPsaU2ezNSJU1nFoBQ' },
   // v41: JOJO TV — the only verified 24/7 movie-led live channel found
   // (2026-12-05 hunt): official FAST channel of JOJO Limited, live
