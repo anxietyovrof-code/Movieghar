@@ -343,6 +343,12 @@ SKIP_WORDS = [
     "funny scene", "comedy scene", "action scene", "trailer launch",
     "episode", "serial", "web series", "season", "audition", "reels",
     "birthday special", "special collection", "jukebox", "all songs",
+    # NO_ANNIVERSARY_PROGRAMME_DL (2026-12-25): anniversary/celebration
+    # programmes are not movies/natoks/series — BTV 62nd anniversary
+    # programmes were wrongly added as natoks and removed by owner order.
+    "anniversary", "celebration programme", "celebration program",
+    "বার্ষিকী", "বর্ষপূর্তি", "পূর্তি", "প্রতিষ্ঠাবার্ষিকী", "জন্মবার্ষিকী",
+    "অনুষ্ঠান",
     "compilation", "countdown", "tribute", "top 10", "top 5",
     "all movies", "movie collection", "best movies", "superhit movies",
     "action movies", "comedy movies",
@@ -437,6 +443,8 @@ NATOK_CHANNELS = [
 NATOK_SKIP_WORDS = [
     "web film", "youtube film", "full film", "full movie", "combo",
     "ধারাবাহিক", "coming soon", "prank", "vlog", "reaction",
+    "anniversary", "celebration", "বার্ষিকী", "বর্ষপূর্তি", "পূর্তি",
+    "প্রতিষ্ঠাবার্ষিকী", "জন্মবার্ষিকী", "অনুষ্ঠান",  # NO_ANNIVERSARY_PROGRAMME_DL
 ]
 EP_RE = re.compile(r"\bep\.?\s*\d+\b", re.I)
 
@@ -670,6 +678,8 @@ SERIES_SKIP_WORDS = [
     "full natok", "web film", "youtube film", "live",
     "movie", "film", "মুভি", "ফিল্ম",
     "highlight", "special", "বিশেষ", "recap", "best moment",
+    "anniversary", "celebration", "বার্ষিকী", "বর্ষপূর্তি", "পূর্তি",
+    "প্রতিষ্ঠাবার্ষিকী", "জন্মবার্ষিকী", "অনুষ্ঠান",  # NO_ANNIVERSARY_PROGRAMME_DL
     "recipe", "cooking", "রেসিপি", "রান্না",
     "ট্রেলার", "টিজার", "গান", "ক্লিপ", "প্রোমো", "দৃশ্য", "শর্ট",
     "सीन", "कॉमेडी सीन", "एक्शन सीन", "फनी सीन", "मजेदार",
@@ -8965,6 +8975,7 @@ LEGAL_FREE_SOURCES = ("upload.wikimedia.org", "images-assets.nasa.gov",
                       "download.blender.org", "cdn.eso.org", "www.eso.org",
                       "www.esa.int", "www.loc.gov", "tile.loc.gov",
                       "catalog.archives.gov")  # ALL_LEGAL_SOURCES_V315
+NO_ANNIVERSARY_PROGRAMME_DL = True  # 2026-12-25 owner: anniversary/বার্ষিকী/অনুষ্ঠান programmes are never natok/movie/series; inside-check category first (guide Chapter DL)
 STAGE3_IMPORTER_V456 = True  # Stage 3 importer/automation audit 2026-12-24: ownerAdded dead-link report-only (top+episode), write-time name+year+language duplicate prevention, reviewQueue+importLog in ai-report (guide ch. DJ)
 FRESH_CODE_MARKERS = {
     "index.html": ("PLAYER_ALWAYS_UPDATE_V414", "ctrlLock", "ctrlCcTop", "ctrlCast", "ctrlFullTop", "playerCenter", "ctrlPlay", "ctrlAudio", "ctrlSpeed", "ctrlPip", "ctrlQuality", "ctrlFit", "ctrlEpisodes", "playerNoticeRetry", "playerNoticeOpenSrc", "Install app", "google-site-verification", "hreflang", "rel=\"icon\"", "icons/icon.svg", "apple-touch-icon",
@@ -8988,8 +8999,8 @@ FRESH_CODE_MARKERS = {
     "css/app.css": ("LIVE_TV_ONLY_V324", "PERF_DEEP_V323", "PERF_NO_HANG_V322", "DOWNLOAD_QUALITY_V321", "dl-badge", "dl-main", "TRENDING_LAYOUT_V318", "mgTrendCountry", "mgShimmer", "mg-sub-safe", "::cue", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "SUBTITLE_BELOW_WHITE_V407", "--mg-sub-frame-w", "--mg-sub-frame-h", "imdb-rating-badge", "mg-roadmap", "mg-kids", "mg-fav-star", "ROADMAP_MISSING_V313", "mg313-toast", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "oa-preview", "ai-import", "STICKY_TABS_V393", "DUB_SEARCH_CHIPS_V394", "DESKTOP_CLEAR_SEARCH_V395", "INSTALL_ABOVE_CLEAN_V396", ".search-kbd", ".mg-dub-bar", ".site-head{position:sticky"),  # v289
     "player.html": ("og:title", "canonical", "মুভিঘর", "rel=\"icon\"", "icons/icon.svg"),
     "robots.txt": ("Sitemap:",),
-    "docs/FREE_AI_GUIDE.md": ("STAGE3_IMPORTER_V456", "FREE_AI_UPGRADE_V449", "FREE_AI_RESILIENCE_V446", "FREE_AI_NO_FAIL_V442", "SITE_STRONG_V431", "BUG_AI_MISTRAL_V431", "AI_DIVISION_V431", "AI_FAILOVER_V432", "AZ_TEACH_ALL_V433", "LINK_ALIVE_V431", "FREE_AI_BRAIN4_V430", "THREE_AI_STRONG_V430", "FREE_AI_BRAIN3_V429", "ALL_AI_SAME_RULES_V429", "FREE_AI_BRAIN2_V427", "FREE_AI_BRAIN_V426", "FREE_AI_UPGRADE_V425", "DEAD_AUDIT_ALL_KINDS_V421", "AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "PROBLEM_FIX_V325", "ADULT_LEGAL_SOURCES_V328", "ADULT_NEW_FIRST_V329", "ADULT_PLAY_FIX_V330", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332", "ALL_EPISODES_COMPLETE_V333", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "CHATGPT_ANY_AI_V346", "DEAD_LINK_AUTO_RESTORE_V360", "MASTER_PLAN_STAGE1_V363", "MASTER_PLAN_STAGE2_V364", "MASTER_PLAN_STAGE3_V365", "MASTER_PLAN_STAGE4_V366", "MASTER_PLAN_STAGE5_V367", "MASTER_PLAN_STAGE6_V368", "MASTER_PLAN_STAGE7_V369", "MASTER_PLAN_STAGE8_V370", "MASTER_PLAN_STAGE9_V371", "MASTER_PLAN_STAGE10_V372", "MASTER_PLAN_STAGE11_V373", "MASTER_PLAN_STAGE12_V374", "MASTER_PLAN_STAGE13_V375", "MASTER_PLAN_STAGE14_V376", "MASTER_PLAN_STAGE15_V377", "MASTER_PLAN_STAGE16_V378", "MASTER_PLAN_STAGE17_V379", "MASTER_PLAN_STAGE18_V380", "MASTER_PLAN_STAGE19_V381", "MASTER_PLAN_STAGE20_V382", "MASTER_PLAN_STAGE21_V383", "MASTER_PLAN_STAGE22_V384", "MASTER_PLAN_STAGE23_V385", "MASTER_PLAN_STAGE24_V386", "MASTER_PLAN_STAGE25_V387", "MASTER_PLAN_STAGE26_V388", "MASTER_PLAN_STAGE27_V389", "MASTER_PLAN_STAGE28_V390", "MASTER_PLAN_STAGE29_V391", "MASTER_PLAN_STAGE30_V392", "STICKY_TABS_V393", "DUB_SEARCH_CHIPS_V394", "SUBTITLE_BELOW_WHITE_V407", "OWNER_PAGE_LINK_NAME_FIX_V407", "PLAYER_ALWAYS_UPDATE_V414", "PLAYBACK_NO_SPIN_V413"),
-    "scripts/free_ai_hunt.py": ("STAGE3_IMPORTER_V456", "FREE_AI_UPGRADE_V449", "FREE_AI_RESILIENCE_V446", "FREE_AI_NO_FAIL_V442", "SITE_STRONG_V431", "BUG_AI_MISTRAL_V431", "_bug_ai_review", "AI_DIVISION_V431", "AI_FAILOVER_V432", "AZ_TEACH_ALL_V433", "_role_owner", "AI_ROLES", "LINK_ALIVE_V431", "FREE_AI_BRAIN4_V430", "THREE_AI_STRONG_V430", "_ensemble_second_opinion", "_provider_score", "providerHealth", "FREE_AI_BRAIN3_V429", "ALL_AI_SAME_RULES_V429", "AI_RULES_SYSTEM_PROMPT", "_learned_query_order", "searchLearning", "FREE_AI_BRAIN2_V427", "dedupe_title_key", "_AI_METRICS", "CEREBRAS_API_KEY", "MISTRAL_API_KEY", "FREE_AI_BRAIN_V426", "GEMINI_STRONG_MODELS", "_strong_second_opinion", "errorLearning", "FREE_AI_UPGRADE_V425", "MODE_TIME_BUDGETS", "_maybe_checkpoint", "DEAD_AUDIT_ALL_KINDS_V421", "PLAYER_ALWAYS_UPDATE_V414", "GOOD_MOVIE_MIN_RATING",
+    "docs/FREE_AI_GUIDE.md": ("NO_ANNIVERSARY_PROGRAMME_DL", "STAGE3_IMPORTER_V456", "FREE_AI_UPGRADE_V449", "FREE_AI_RESILIENCE_V446", "FREE_AI_NO_FAIL_V442", "SITE_STRONG_V431", "BUG_AI_MISTRAL_V431", "AI_DIVISION_V431", "AI_FAILOVER_V432", "AZ_TEACH_ALL_V433", "LINK_ALIVE_V431", "FREE_AI_BRAIN4_V430", "THREE_AI_STRONG_V430", "FREE_AI_BRAIN3_V429", "ALL_AI_SAME_RULES_V429", "FREE_AI_BRAIN2_V427", "FREE_AI_BRAIN_V426", "FREE_AI_UPGRADE_V425", "DEAD_AUDIT_ALL_KINDS_V421", "AZ_COMPLETE_20261214", "SUPABASE_ADMIN_20261214", "AZ_MASTER_V296", "ROADMAP_MISSING_V313", "BEST_MOVIE_HUNT_20261214", "ALL_LEGAL_SOURCES_V315", "DOWNLOADABLE_MP4_20261214", "TRENDING_LAYOUT_V318", "BACK_HISTORY_V320", "DOWNLOAD_QUALITY_V321", "PERF_NO_HANG_V322", "PERF_DEEP_V323", "LIVE_TV_ONLY_V324", "PROBLEM_FIX_V325", "ADULT_LEGAL_SOURCES_V328", "ADULT_NEW_FIRST_V329", "ADULT_PLAY_FIX_V330", "DUB_HOURLY_ALL_SOURCES_V331", "ALL_HOURLY_EVERYTHING_V332", "ALL_EPISODES_COMPLETE_V333", "SUBTITLE_BLACK_V335", "SUBTITLE_HIGHER_V336", "SUBTITLE_BELOW_PICTURE_V337", "OWNER_ADD_ANYTHING_V338", "AI_IMPORT_V339", "CHATGPT_ANY_AI_V346", "DEAD_LINK_AUTO_RESTORE_V360", "MASTER_PLAN_STAGE1_V363", "MASTER_PLAN_STAGE2_V364", "MASTER_PLAN_STAGE3_V365", "MASTER_PLAN_STAGE4_V366", "MASTER_PLAN_STAGE5_V367", "MASTER_PLAN_STAGE6_V368", "MASTER_PLAN_STAGE7_V369", "MASTER_PLAN_STAGE8_V370", "MASTER_PLAN_STAGE9_V371", "MASTER_PLAN_STAGE10_V372", "MASTER_PLAN_STAGE11_V373", "MASTER_PLAN_STAGE12_V374", "MASTER_PLAN_STAGE13_V375", "MASTER_PLAN_STAGE14_V376", "MASTER_PLAN_STAGE15_V377", "MASTER_PLAN_STAGE16_V378", "MASTER_PLAN_STAGE17_V379", "MASTER_PLAN_STAGE18_V380", "MASTER_PLAN_STAGE19_V381", "MASTER_PLAN_STAGE20_V382", "MASTER_PLAN_STAGE21_V383", "MASTER_PLAN_STAGE22_V384", "MASTER_PLAN_STAGE23_V385", "MASTER_PLAN_STAGE24_V386", "MASTER_PLAN_STAGE25_V387", "MASTER_PLAN_STAGE26_V388", "MASTER_PLAN_STAGE27_V389", "MASTER_PLAN_STAGE28_V390", "MASTER_PLAN_STAGE29_V391", "MASTER_PLAN_STAGE30_V392", "STICKY_TABS_V393", "DUB_SEARCH_CHIPS_V394", "SUBTITLE_BELOW_WHITE_V407", "OWNER_PAGE_LINK_NAME_FIX_V407", "PLAYER_ALWAYS_UPDATE_V414", "PLAYBACK_NO_SPIN_V413"),
+    "scripts/free_ai_hunt.py": ("NO_ANNIVERSARY_PROGRAMME_DL", "STAGE3_IMPORTER_V456", "FREE_AI_UPGRADE_V449", "FREE_AI_RESILIENCE_V446", "FREE_AI_NO_FAIL_V442", "SITE_STRONG_V431", "BUG_AI_MISTRAL_V431", "_bug_ai_review", "AI_DIVISION_V431", "AI_FAILOVER_V432", "AZ_TEACH_ALL_V433", "_role_owner", "AI_ROLES", "LINK_ALIVE_V431", "FREE_AI_BRAIN4_V430", "THREE_AI_STRONG_V430", "_ensemble_second_opinion", "_provider_score", "providerHealth", "FREE_AI_BRAIN3_V429", "ALL_AI_SAME_RULES_V429", "AI_RULES_SYSTEM_PROMPT", "_learned_query_order", "searchLearning", "FREE_AI_BRAIN2_V427", "dedupe_title_key", "_AI_METRICS", "CEREBRAS_API_KEY", "MISTRAL_API_KEY", "FREE_AI_BRAIN_V426", "GEMINI_STRONG_MODELS", "_strong_second_opinion", "errorLearning", "FREE_AI_UPGRADE_V425", "MODE_TIME_BUDGETS", "_maybe_checkpoint", "DEAD_AUDIT_ALL_KINDS_V421", "PLAYER_ALWAYS_UPDATE_V414", "GOOD_MOVIE_MIN_RATING",
                                 "_good_movie_block",  # v284 good-movie gate
                                 "BUG_FIX_LOOP_MAX",
                                 "_bug_fix_once", "LEGAL_FREE_SOURCES",

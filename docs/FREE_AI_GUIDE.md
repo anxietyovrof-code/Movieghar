@@ -1902,3 +1902,20 @@ Phase 9 PWA/APK + Phase 10 Final QA, completing the 10-phase A-to-Z roadmap with
   বসাও, event stream স্থায়ী ID হিসেবে নয়।
 - Poster best (maxresdefault আগে), duplicate নিয়ম, player freeze,
   piracy line অপরিবর্তিত।
+
+## Chapter DL — NO_ANNIVERSARY_PROGRAMME_DL (2026-12-25)
+- Marker `NO_ANNIVERSARY_PROGRAMME_DL` হারালে প্রতি ঘণ্টার bug-scan-এ বাগ।
+- **Anniversary / বার্ষিকী / বর্ষপূর্তি / পূর্তি / celebration programme /
+  অনুষ্ঠান নাটক-মুভি-সিরিজ না — কখনো add করবে না।** উদাহরণ:
+  "বাংলাদেশ টেলিভিশনের ৬২ বছর পূর্তি"-র ২টা অনুষ্ঠান (Channel i) নাটক
+  হিসেবে ঢুকে গিয়েছিল, মালিকের কথায় সরানো হয়েছে (2026-12-25)।
+- Title-এ anniversary, বার্ষিকী, বর্ষপূর্তি, পূর্তি, প্রতিষ্ঠাবার্ষিকী,
+  জন্মবার্ষিকী, celebration, অনুষ্ঠান থাকলেই skip — channel official
+  হলেও, duration natok-এর মতো হলেও নয়।
+- **ভিতরে check করে category ঠিক করো (Chapter DK-এরই ধারাবাহিকতা):**
+  যোগের আগে oEmbed আসল title + ভিতরের বিষয় দেখো — সাক্ষাৎকার,
+  স্মৃতিচারণ, পুরস্কার/উদ্বোধনী অনুষ্ঠান, talk show হলে সেটা নাটক না।
+  সন্দেহ হলে add নয়, review-তে রাখো।
+- Code-এও filter বসানো: SKIP_WORDS / NATOK_SKIP_WORDS /
+  SERIES_SKIP_WORDS-এ এই শব্দগুলো আছে — সরানো যাবে না।
+- Poster best, duplicate নিয়ম, player freeze, piracy line অপরিবর্তিত।
