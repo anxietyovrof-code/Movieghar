@@ -1,0 +1,11 @@
+{
+ "version": "v474",
+ "total": 6109,
+ "parts": {
+  "movies": 2926,
+  "series": 577,
+  "natoks": 2606
+ },
+ "generatedAt": "2026-12-25T21:20:00+06:00",
+ "note": "FEED_SPLIT_V474: split catalog; app falls back to data/feed.json if counts mismatch status"
+}
