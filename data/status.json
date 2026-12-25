@@ -1,16 +1,16 @@
 {
- "checkedAt": "2026-12-25T20:41:30.873832+06:00",
+ "checkedAt": "2026-12-25T20:32:36+06:00",
  "liveChannels": 102,
  "recentFixes": [
+  "Importer ঠিক: একই duplicate check সব lane-এ, import history + review queue (Stage 5, v472)",
   "Security ঠিক: XSS esc() আসল escape বসানো (Stage 4, v471)",
-  "Cache ও update system ঠিক: version v470 সব জায়গায় মিলানো (Stage 2)",
-  "Desh TV-এর লাইভ আইডি বদলানো হয়েছে (v469)"
+  "Cache ও update system ঠিক: version v470 সব জায়গায় মিলানো (Stage 2)"
  ],
  "titles": {
-  "total": 6107,
   "movies": 2924,
+  "natoks": 2606,
   "series": 577,
-  "natoks": 2606
+  "total": 6107
  },
- "version": "v471"
+ "version": "v472"
 }
