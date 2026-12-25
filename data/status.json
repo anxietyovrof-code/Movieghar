@@ -1,10 +1,10 @@
 {
- "checkedAt": "2026-12-25T21:03:18+06:00",
+ "checkedAt": "2026-12-25T21:07:54+06:00",
  "liveChannels": 102,
  "recentFixes": [
+  "Mobile performance: search 20x দ্রুত, scroll smooth low-end phone-এ (Stage 6, v473)",
   "Importer ঠিক: একই duplicate check সব lane-এ, import history + review queue (Stage 5, v472)",
-  "Security ঠিক: XSS esc() আসল escape বসানো (Stage 4, v471)",
-  "Cache ও update system ঠিক: version v470 সব জায়গায় মিলানো (Stage 2)"
+  "Security ঠিক: XSS esc() আসল escape বসানো (Stage 4, v471)"
  ],
  "titles": {
   "movies": 2924,
@@ -12,5 +12,5 @@
   "series": 577,
   "total": 6107
  },
- "version": "v472"
+ "version": "v473"
 }
