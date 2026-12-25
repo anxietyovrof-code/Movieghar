@@ -1,15 +1,15 @@
 {
  "addedLast7Days": {
   "movie": 797,
-  "natok": 490,
+  "natok": 494,
   "series": 104
  },
- "addedLast7DaysTotal": 1391,
+ "addedLast7DaysTotal": 1395,
  "bugScan": {
-  "checkedAt": "2026-12-25T11:28:29.714417+00:00",
-  "entries": 6071,
+  "checkedAt": "2026-12-25T12:26:31.816150+00:00",
+  "entries": 6075,
   "counts": {
-   "missing poster": 5871,
+   "missing poster": 5875,
    "missing year": 14,
    "missing genre": 6,
    "missing cast": 672,
@@ -38,7 +38,7 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 576,
-    "episodes": 27962,
+    "episodes": 27967,
     "singleEpisodeSeries": 35,
     "gappedSeries": 69,
     "reminderQueue": [
@@ -455,7 +455,7 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 27962,
+   "totalEpisodes": 27967,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "metadataPct": {
@@ -481,11 +481,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v467",
     "statusAgeHours": 0.0,
-    "statusTitles": 6071,
+    "statusTitles": 6075,
     "appVersion": "v467",
     "manifestVersion": "v467",
     "sitemapLastmod": "2026-12-25",
-    "backupAgeHours": 3.0,
+    "backupAgeHours": 4.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-25",
     "daysSinceNewest": 0,
@@ -508,10 +508,11 @@
    "rule": "অনবরত বাগ ফিক্স: প্রতি ঘণ্টায় স্ক্যান→নিরাপদ ফিক্স→আবার স্ক্যান, বলতে হবে না; কোড/প্লেয়ার বাগ জোরে রিপোর্টে থাকবে যতক্ষণ না ঠিক হয় (v286)",
    "rounds": 2,
    "fixed": [
+    "totalEpisodes->12: Ei Ghor Ei Shongshar (এই ঘর এই সংসার)",
     "az-maintain: status/sitemap/version refreshed",
     "az-maintain: status/sitemap/version refreshed"
    ],
-   "fixedCount": 2,
+   "fixedCount": 3,
    "remainingBugs": [
     "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club"
    ],
@@ -615,7 +616,7 @@
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 74
+     "latencyMs": 82
     }
    }
   },
@@ -628,11 +629,11 @@
  },
  "byKind": {
   "movie": 2913,
-  "natok": 2582,
+  "natok": 2586,
   "series": 576
  },
  "complaints": {
-  "checkedAt": "2026-12-25T11:28:19.992790+00:00",
+  "checkedAt": "2026-12-25T12:26:20.520648+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -5916,22 +5917,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 3.0,
+   "ageHours": 4.0,
    "entries": 6066,
    "present": true
   },
   "checkedDate": "2026-12-25",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 6071,
+  "feedEntries": 6075,
   "hosts": [
    {
-    "feedEntries": 6069,
+    "feedEntries": 6076,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 6069,
+    "feedEntries": 6076,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -5958,14 +5959,6 @@
   "verdict": "ok"
  },
  "importLog": [
-  {
-   "date": "2026-12-24",
-   "duplicateIds": 0,
-   "mode": "dup-check",
-   "proposals": 1,
-   "reviewQueue": 1,
-   "scanned": 5980
-  },
   {
    "date": "2026-12-24",
    "duplicateIds": 0,
@@ -6197,6 +6190,14 @@
    "proposals": 1,
    "reviewQueue": 1,
    "scanned": 6071
+  },
+  {
+   "date": "2026-12-25",
+   "duplicateIds": 0,
+   "mode": "dup-check",
+   "proposals": 1,
+   "reviewQueue": 1,
+   "scanned": 6075
   }
  ],
  "lastRestore": {
@@ -6235,12 +6236,12 @@
   {
    "addedDate": "2026-12-25",
    "kind": "natok",
-   "name": "বাংলাদেশ টেলিভিশনের ৬২ বছর পূর্তিতেফরিদুর রেজা সাগর"
+   "name": "বৃত্ত"
   },
   {
    "addedDate": "2026-12-25",
    "kind": "natok",
-   "name": "বাংলাদেশ টেলিভিশনের ৬২ বছর পূর্তি"
+   "name": "কোটিপতি মিজান"
   },
   {
    "addedDate": "2026-12-25",
@@ -6295,7 +6296,17 @@
   {
    "addedDate": "2026-12-25",
    "kind": "natok",
+   "name": "Songshare Shukh Nai (সংসারে সুখ নাই)"
+  },
+  {
+   "addedDate": "2026-12-25",
+   "kind": "natok",
    "name": "Songshar Jala Boro Jala"
+  },
+  {
+   "addedDate": "2026-12-25",
+   "kind": "natok",
+   "name": "Shomvoboto Prem"
   },
   {
    "addedDate": "2026-12-25",
@@ -6305,29 +6316,19 @@
   {
    "addedDate": "2026-12-25",
    "kind": "natok",
+   "name": "Sheshta Sundor (শেষটা সুন্দর)"
+  },
+  {
+   "addedDate": "2026-12-25",
+   "kind": "natok",
    "name": "Shera Ruposhi (সেরা রূপসী)"
-  },
-  {
-   "addedDate": "2026-12-25",
-   "kind": "natok",
-   "name": "Runner (রানার)"
-  },
-  {
-   "addedDate": "2026-12-25",
-   "kind": "natok",
-   "name": "Rongin Choshma (রঙিন চশমা)"
-  },
-  {
-   "addedDate": "2026-12-25",
-   "kind": "natok",
-   "name": "Porpurush (পরপুরুষ)"
   }
  ],
  "providerHealth": {
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 74
+   "latencyMs": 82
   }
  },
  "reviewQueue": [
@@ -6345,7 +6346,7 @@
  ],
  "searchLearning": {
   "a-rated": {
-   "adds": 2.8,
+   "adds": 2.5,
    "checks": 39.6,
    "lastDate": "2026-12-25"
   },
@@ -6355,33 +6356,33 @@
    "lastDate": "2026-12-25"
   },
   "bengali-dubbed": {
-   "adds": 3.1,
-   "checks": 168.4,
+   "adds": 2.8,
+   "checks": 169.6,
    "lastDate": "2026-12-25"
   },
   "cartoon-animation": {
    "adds": 0.5,
-   "checks": 116.2,
+   "checks": 116.6,
    "lastDate": "2026-12-25"
   },
   "documentary": {
    "adds": 0.5,
-   "checks": 39.2,
+   "checks": 39.3,
    "lastDate": "2026-12-25"
   },
   "hindi-dubbed": {
    "adds": 0.5,
-   "checks": 178.7,
+   "checks": 178.8,
    "lastDate": "2026-12-25"
   },
   "hindi-movie": {
-   "adds": 1.9,
+   "adds": 1.7,
    "checks": 39.6,
    "lastDate": "2026-12-25"
   },
   "islamic-priority": {
    "adds": 0.5,
-   "checks": 148.8,
+   "checks": 149.9,
    "lastDate": "2026-12-25"
   },
   "kolkata-regional": {
@@ -6390,18 +6391,18 @@
    "lastDate": "2026-12-25"
   },
   "natok": {
-   "adds": 1.3,
+   "adds": 2.2,
    "checks": 79.5,
    "lastDate": "2026-12-25"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 30.5,
+   "checks": 31.4,
    "lastDate": "2026-12-25"
   },
   "request": {
    "adds": 0.0,
-   "checks": 176.3,
+   "checks": 176.7,
    "lastDate": "2026-12-25"
   },
   "series": {
@@ -6410,17 +6411,17 @@
    "lastDate": "2026-12-25"
   },
   "telefilm": {
-   "adds": 3.1,
-   "checks": 38.6,
+   "adds": 3.8,
+   "checks": 38.7,
    "lastDate": "2026-12-25"
   },
   "urdu-dubbed": {
    "adds": 0.5,
-   "checks": 141.9,
+   "checks": 139.7,
    "lastDate": "2026-12-25"
   },
   "urdu-movie": {
-   "adds": 1.1,
+   "adds": 1.0,
    "checks": 39.6,
    "lastDate": "2026-12-25"
   },
@@ -6431,7 +6432,7 @@
   },
   "world-movie": {
    "adds": 0.5,
-   "checks": 78.7,
+   "checks": 78.8,
    "lastDate": "2026-12-25"
   }
  },
@@ -6445,6 +6446,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "Traceback (most recent call last):\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 10277, in main\n    rc = _main()\n         ^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 8784, in _main\n    _write_feed(args.root, feed, style=\"pretty\")\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 3017, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2847, in _validate_feed_candidate\n    raise FeedGuardError(\nFeedGuardError: news-provider entry refused (FREE_AI_GUIDE rule 1): 'BanglaVision NEWS (Official)'"
  },
- "totalTitles": 6071,
+ "totalTitles": 6075,
  "windowDays": 7
 }
