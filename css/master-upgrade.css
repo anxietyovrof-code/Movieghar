@@ -1,0 +1,11 @@
+/* MASTER_STAGE3_13_V478 — additive performance/UI/accessibility layer.
+   Player appearance untouched (freeze). */
+:focus-visible{outline:2px solid #d4af37;outline-offset:2px}
+.card,.poster-card{content-visibility:auto;contain-intrinsic-size:auto 320px}
+body.mg-low-data *{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+body.mg-low-data .hero-backdrop,body.mg-low-data .backdrop{filter:none!important}
+.mg-channel-search{width:100%;margin:.6rem 0;padding:.7rem .9rem;border-radius:12px;border:1px solid rgba(212,175,55,.45);background:#111;color:#fff;font:inherit}
+.mg-empty-note{padding:1rem;text-align:center;opacity:.85}
+.mg-update-toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:9999;background:#161616;color:#fff;border:1px solid #d4af37;border-radius:999px;padding:.6rem 1rem;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.mg-update-toast button{margin-left:.6rem;background:#d4af37;border:0;border-radius:999px;padding:.35rem .8rem;font-weight:700}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
