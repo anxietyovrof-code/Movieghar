@@ -6,10 +6,10 @@
  },
  "addedLast7DaysTotal": 1379,
  "bugScan": {
-  "checkedAt": "2026-12-26T00:27:28.331623+00:00",
+  "checkedAt": "2026-12-26T01:27:25.163522+00:00",
   "entries": 6122,
   "counts": {
-   "missing poster": 5715,
+   "missing poster": 5669,
    "missing year": 14,
    "missing genre": 7,
    "missing cast": 676,
@@ -19,10 +19,10 @@
    "series no episodes": 0,
    "statusAgeHours": 0.0,
    "swPrefix": "movieghar",
-   "swVersion": "v473",
+   "swVersion": "v474",
    "brandMovieghar": 30,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 44,
+   "singleEpisodeSeries": 43,
    "singleEpisodeSample": [
     "Tin Bekarer Kormoshala",
     "Mach Konna",
@@ -38,8 +38,8 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 580,
-    "episodes": 28123,
-    "singleEpisodeSeries": 37,
+    "episodes": 28148,
+    "singleEpisodeSeries": 36,
     "gappedSeries": 71,
     "reminderQueue": [
      {
@@ -456,14 +456,14 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 28123,
+   "totalEpisodes": 28148,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "metadataPct": {
     "cast": 76.9,
     "genre": 99.8,
     "rating": 28.7,
-    "poster": 6.6,
+    "poster": 7.4,
     "director": 31.8
    },
    "aiRulesMarker": "ALL_AI_SAME_RULES_V429",
@@ -477,20 +477,20 @@
    "freshness": {
     "rule": "কোড/ডেটা পুরনো হলেই দ্রুত আপডেট; সবকিছু সবসময় নতুন রাখতে হবে (guide rules 11-13)",
     "bugs": [
-     "stale: manifest version v470 != sw v473"
+     "stale: manifest version v470 != sw v474"
     ],
     "proposals": [],
     "autoFixable": [
      "manifest.webmanifest version"
     ],
     "swPrefix": "movieghar",
-    "swVersion": "v473",
+    "swVersion": "v474",
     "statusAgeHours": 0.0,
     "statusTitles": 6122,
-    "appVersion": "v473",
+    "appVersion": "v474",
     "manifestVersion": "v470",
     "sitemapLastmod": "2026-12-26",
-    "backupAgeHours": 16.0,
+    "backupAgeHours": 17.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-26",
     "daysSinceNewest": 0,
@@ -500,14 +500,14 @@
   },
   "bugs": [
    "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
-   "stale: manifest version v470 != sw v473"
+   "stale: manifest version v470 != sw v474"
   ],
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "poster-upgrade mode repairs posters hourly",
-   "44 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 37 single-episode + 71 gapped series on the hourly watch queue (see counts.episodeWatch)",
+   "43 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 36 single-episode + 71 gapped series on the hourly watch queue (see counts.episodeWatch)",
    "az-maintain auto-refreshes stale derived files this run: manifest.webmanifest version"
   ],
   "note": "code/player never auto-edited; proposals need review",
@@ -521,7 +521,7 @@
    "fixedCount": 2,
    "remainingBugs": [
     "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
-    "stale: manifest version v470 != sw v473"
+    "stale: manifest version v470 != sw v474"
    ],
    "converged": false
   },
@@ -625,12 +625,12 @@
     "mistral": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 283
+     "latencyMs": 294
     },
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 77
+     "latencyMs": 75
     }
    }
   },
@@ -647,7 +647,7 @@
   "series": 580
  },
  "complaints": {
-  "checkedAt": "2026-12-26T00:27:16.836946+00:00",
+  "checkedAt": "2026-12-26T01:27:12.692624+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -5931,7 +5931,7 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 16.0,
+   "ageHours": 17.0,
    "entries": 6066,
    "present": true
   },
@@ -5969,18 +5969,10 @@
   "site": "Movieghar",
   "status": "ok",
   "swPrefix": "movieghar",
-  "swVersion": 473,
+  "swVersion": 474,
   "verdict": "ok"
  },
  "importLog": [
-  {
-   "date": "2026-12-25",
-   "duplicateIds": 0,
-   "mode": "dup-check",
-   "proposals": 2,
-   "reviewQueue": 2,
-   "scanned": 6009
-  },
   {
    "date": "2026-12-25",
    "duplicateIds": 0,
@@ -6212,6 +6204,14 @@
    "proposals": 1,
    "reviewQueue": 1,
    "scanned": 6122
+  },
+  {
+   "date": "2026-12-26",
+   "duplicateIds": 0,
+   "mode": "dup-check",
+   "proposals": 1,
+   "reviewQueue": 1,
+   "scanned": 6122
   }
  ],
  "lastRestore": {
@@ -6342,12 +6342,12 @@
   "mistral": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 283
+   "latencyMs": 294
   },
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 77
+   "latencyMs": 75
   }
  },
  "reviewQueue": [
@@ -6365,7 +6365,7 @@
  ],
  "searchLearning": {
   "a-rated": {
-   "adds": 1.4,
+   "adds": 1.3,
    "checks": 39.6,
    "lastDate": "2026-12-26"
   },
@@ -6375,13 +6375,13 @@
    "lastDate": "2026-12-26"
   },
   "bengali-dubbed": {
-   "adds": 0.8,
-   "checks": 172.9,
+   "adds": 0.7,
+   "checks": 173.6,
    "lastDate": "2026-12-26"
   },
   "cartoon-animation": {
-   "adds": 3.2,
-   "checks": 117.9,
+   "adds": 2.9,
+   "checks": 118.1,
    "lastDate": "2026-12-26"
   },
   "documentary": {
@@ -6391,7 +6391,7 @@
   },
   "hindi-dubbed": {
    "adds": 0.5,
-   "checks": 177.4,
+   "checks": 177.7,
    "lastDate": "2026-12-26"
   },
   "hindi-movie": {
@@ -6401,42 +6401,42 @@
   },
   "islamic-priority": {
    "adds": 0.5,
-   "checks": 152.3,
+   "checks": 153.1,
    "lastDate": "2026-12-26"
   },
   "kolkata-regional": {
-   "adds": 1.0,
+   "adds": 0.9,
    "checks": 39.6,
    "lastDate": "2026-12-26"
   },
   "natok": {
-   "adds": 3.9,
+   "adds": 3.5,
    "checks": 79.5,
    "lastDate": "2026-12-26"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 31.8,
+   "checks": 29.6,
    "lastDate": "2026-12-26"
   },
   "request": {
    "adds": 0.0,
-   "checks": 183.0,
+   "checks": 184.7,
    "lastDate": "2026-12-26"
   },
   "series": {
-   "adds": 1.4,
+   "adds": 1.3,
    "checks": 79.5,
    "lastDate": "2026-12-26"
   },
   "telefilm": {
-   "adds": 1.8,
+   "adds": 1.6,
    "checks": 39.6,
    "lastDate": "2026-12-26"
   },
   "urdu-dubbed": {
    "adds": 0.5,
-   "checks": 135.2,
+   "checks": 139.7,
    "lastDate": "2026-12-26"
   },
   "urdu-movie": {
@@ -6451,7 +6451,7 @@
   },
   "world-movie": {
    "adds": 0.5,
-   "checks": 76.9,
+   "checks": 77.2,
    "lastDate": "2026-12-26"
   }
  },
