@@ -1,15 +1,15 @@
 {
  "addedLast7Days": {
-  "movie": 788,
-  "natok": 505,
+  "movie": 789,
+  "natok": 507,
   "series": 92
  },
- "addedLast7DaysTotal": 1385,
+ "addedLast7DaysTotal": 1388,
  "bugScan": {
-  "checkedAt": "2026-12-26T08:28:18.945280+00:00",
-  "entries": 6128,
+  "checkedAt": "2026-12-26T09:29:04.616182+00:00",
+  "entries": 6131,
   "counts": {
-   "missing poster": 5482,
+   "missing poster": 5440,
    "missing year": 13,
    "missing genre": 9,
    "missing cast": 676,
@@ -460,11 +460,11 @@
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "metadataPct": {
-    "cast": 76.9,
+    "cast": 77.0,
     "genre": 99.7,
     "rating": 28.7,
-    "poster": 10.5,
-    "director": 31.8
+    "poster": 11.3,
+    "director": 31.7
    },
    "aiRulesMarker": "ALL_AI_SAME_RULES_V429",
    "aiBrainMarker": "SITE_STRONG_V431",
@@ -486,11 +486,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v475",
     "statusAgeHours": 0.0,
-    "statusTitles": 6128,
+    "statusTitles": 6131,
     "appVersion": "v475",
     "manifestVersion": "v470",
     "sitemapLastmod": "2026-12-26",
-    "backupAgeHours": 1.0,
+    "backupAgeHours": 2.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-26",
     "daysSinceNewest": 0,
@@ -625,12 +625,12 @@
     "mistral": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 237
+     "latencyMs": 297
     },
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 91
+     "latencyMs": 73
     }
    }
   },
@@ -642,12 +642,12 @@
   ]
  },
  "byKind": {
-  "movie": 2932,
-  "natok": 2615,
+  "movie": 2933,
+  "natok": 2617,
   "series": 581
  },
  "complaints": {
-  "checkedAt": "2026-12-26T08:28:08.922197+00:00",
+  "checkedAt": "2026-12-26T09:28:57.041626+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -5931,22 +5931,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 1.0,
+   "ageHours": 2.0,
    "entries": 6127,
    "present": true
   },
   "checkedDate": "2026-12-26",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 6128,
+  "feedEntries": 6131,
   "hosts": [
    {
-    "feedEntries": 6127,
+    "feedEntries": 6128,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 6127,
+    "feedEntries": 6128,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -5973,14 +5973,6 @@
   "verdict": "ok"
  },
  "importLog": [
-  {
-   "date": "2026-12-25",
-   "duplicateIds": 0,
-   "mode": "dup-check",
-   "proposals": 2,
-   "reviewQueue": 2,
-   "scanned": 6027
-  },
   {
    "date": "2026-12-25",
    "duplicateIds": 0,
@@ -6212,6 +6204,14 @@
    "proposals": 1,
    "reviewQueue": 1,
    "scanned": 6128
+  },
+  {
+   "date": "2026-12-26",
+   "duplicateIds": 0,
+   "mode": "dup-check",
+   "proposals": 1,
+   "reviewQueue": 1,
+   "scanned": 6131
   }
  ],
  "lastRestore": {
@@ -6233,9 +6233,9 @@
   }
  ],
  "mergeProposalsDate": "2026-12-26",
- "moviesTotal": 2932,
- "moviesWithCast": 2256,
- "moviesWithGenre": 2923,
+ "moviesTotal": 2933,
+ "moviesWithCast": 2257,
+ "moviesWithGenre": 2924,
  "newestTitles": [
   {
    "addedDate": "2026-12-26",
@@ -6259,6 +6259,11 @@
   },
   {
    "addedDate": "2026-12-26",
+   "kind": "natok",
+   "name": "Shesh Belay Shesh Porjonto"
+  },
+  {
+   "addedDate": "2026-12-26",
    "kind": "movie",
    "name": "Romantic Family Drama Movie"
   },
@@ -6266,6 +6271,16 @@
    "addedDate": "2026-12-26",
    "kind": "series",
    "name": "Naseeba"
+  },
+  {
+   "addedDate": "2026-12-26",
+   "kind": "movie",
+   "name": "Naachiyaar"
+  },
+  {
+   "addedDate": "2026-12-26",
+   "kind": "natok",
+   "name": "Mystery Of The Bomb"
   },
   {
    "addedDate": "2026-12-26",
@@ -6321,33 +6336,18 @@
    "addedDate": "2026-12-25",
    "kind": "natok",
    "name": "মনে রেখ নূরী (Mone Rekho Nuri)"
-  },
-  {
-   "addedDate": "2026-12-25",
-   "kind": "natok",
-   "name": "বৃত্ত"
-  },
-  {
-   "addedDate": "2026-12-25",
-   "kind": "natok",
-   "name": "প্রেমের তরী (Premer Tori)"
-  },
-  {
-   "addedDate": "2026-12-25",
-   "kind": "natok",
-   "name": "ডিজিটাল ফাঁদ"
   }
  ],
  "providerHealth": {
   "mistral": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 237
+   "latencyMs": 297
   },
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 91
+   "latencyMs": 73
   }
  },
  "reviewQueue": [
@@ -6365,7 +6365,7 @@
  ],
  "searchLearning": {
   "a-rated": {
-   "adds": 0.8,
+   "adds": 0.7,
    "checks": 39.6,
    "lastDate": "2026-12-26"
   },
@@ -6376,12 +6376,12 @@
   },
   "bengali-dubbed": {
    "adds": 0.5,
-   "checks": 171.4,
+   "checks": 170.3,
    "lastDate": "2026-12-26"
   },
   "cartoon-animation": {
-   "adds": 1.4,
-   "checks": 114.5,
+   "adds": 1.3,
+   "checks": 115.0,
    "lastDate": "2026-12-26"
   },
   "documentary": {
@@ -6391,7 +6391,7 @@
   },
   "hindi-dubbed": {
    "adds": 0.5,
-   "checks": 178.9,
+   "checks": 179.0,
    "lastDate": "2026-12-26"
   },
   "hindi-movie": {
@@ -6410,33 +6410,33 @@
    "lastDate": "2026-12-26"
   },
   "natok": {
-   "adds": 3.1,
+   "adds": 3.8,
    "checks": 79.5,
    "lastDate": "2026-12-26"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 31.8,
+   "checks": 32.6,
    "lastDate": "2026-12-26"
   },
   "request": {
    "adds": 0.0,
-   "checks": 181.3,
+   "checks": 183.2,
    "lastDate": "2026-12-26"
   },
   "series": {
-   "adds": 0.6,
+   "adds": 0.5,
    "checks": 79.5,
    "lastDate": "2026-12-26"
   },
   "telefilm": {
-   "adds": 1.8,
+   "adds": 2.6,
    "checks": 39.6,
    "lastDate": "2026-12-26"
   },
   "urdu-dubbed": {
    "adds": 0.5,
-   "checks": 139.9,
+   "checks": 137.9,
    "lastDate": "2026-12-26"
   },
   "urdu-movie": {
@@ -6445,13 +6445,13 @@
    "lastDate": "2026-12-26"
   },
   "web-series": {
-   "adds": 1.0,
+   "adds": 0.9,
    "checks": 39.6,
    "lastDate": "2026-12-26"
   },
   "world-movie": {
-   "adds": 1.3,
-   "checks": 78.7,
+   "adds": 1.2,
+   "checks": 78.8,
    "lastDate": "2026-12-26"
   }
  },
@@ -6465,6 +6465,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "Traceback (most recent call last):\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 10277, in main\n    rc = _main()\n         ^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 8784, in _main\n    _write_feed(args.root, feed, style=\"pretty\")\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 3017, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2847, in _validate_feed_candidate\n    raise FeedGuardError(\nFeedGuardError: news-provider entry refused (FREE_AI_GUIDE rule 1): 'BanglaVision NEWS (Official)'"
  },
- "totalTitles": 6128,
+ "totalTitles": 6131,
  "windowDays": 7
 }
