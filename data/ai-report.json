@@ -1,18 +1,18 @@
 {
  "addedLast7Days": {
-  "movie": 786,
+  "movie": 788,
   "natok": 504,
   "series": 92
  },
- "addedLast7DaysTotal": 1382,
+ "addedLast7DaysTotal": 1384,
  "bugScan": {
-  "checkedAt": "2026-12-26T06:30:36.014558+00:00",
-  "entries": 6125,
+  "checkedAt": "2026-12-26T07:28:31.763999+00:00",
+  "entries": 6127,
   "counts": {
-   "missing poster": 5564,
+   "missing poster": 5528,
    "missing year": 13,
-   "missing genre": 7,
-   "missing cast": 675,
+   "missing genre": 9,
+   "missing cast": 676,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
@@ -460,10 +460,10 @@
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "metadataPct": {
-    "cast": 77.0,
-    "genre": 99.8,
+    "cast": 76.9,
+    "genre": 99.7,
     "rating": 28.7,
-    "poster": 9.2,
+    "poster": 9.8,
     "director": 31.8
    },
    "aiRulesMarker": "ALL_AI_SAME_RULES_V429",
@@ -486,11 +486,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v474",
     "statusAgeHours": 0.0,
-    "statusTitles": 6125,
+    "statusTitles": 6127,
     "appVersion": "v474",
     "manifestVersion": "v470",
     "sitemapLastmod": "2026-12-26",
-    "backupAgeHours": 22.0,
+    "backupAgeHours": 0.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-26",
     "daysSinceNewest": 0,
@@ -625,12 +625,12 @@
     "mistral": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 324
+     "latencyMs": 260
     },
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 82
+     "latencyMs": 68
     }
    }
   },
@@ -642,12 +642,12 @@
   ]
  },
  "byKind": {
-  "movie": 2930,
+  "movie": 2932,
   "natok": 2614,
   "series": 581
  },
  "complaints": {
-  "checkedAt": "2026-12-26T06:30:21.430969+00:00",
+  "checkedAt": "2026-12-26T07:28:24.361311+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -5931,22 +5931,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 22.0,
-   "entries": 6066,
+   "ageHours": 0.0,
+   "entries": 6127,
    "present": true
   },
   "checkedDate": "2026-12-26",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 6125,
+  "feedEntries": 6127,
   "hosts": [
    {
-    "feedEntries": 6124,
+    "feedEntries": 6125,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 6124,
+    "feedEntries": 6125,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -5973,14 +5973,6 @@
   "verdict": "ok"
  },
  "importLog": [
-  {
-   "date": "2026-12-25",
-   "duplicateIds": 0,
-   "mode": "dup-check",
-   "proposals": 2,
-   "reviewQueue": 2,
-   "scanned": 6026
-  },
   {
    "date": "2026-12-25",
    "duplicateIds": 0,
@@ -6212,6 +6204,14 @@
    "proposals": 1,
    "reviewQueue": 1,
    "scanned": 6125
+  },
+  {
+   "date": "2026-12-26",
+   "duplicateIds": 0,
+   "mode": "dup-check",
+   "proposals": 1,
+   "reviewQueue": 1,
+   "scanned": 6127
   }
  ],
  "lastRestore": {
@@ -6233,8 +6233,8 @@
   }
  ],
  "mergeProposalsDate": "2026-12-26",
- "moviesTotal": 2930,
- "moviesWithCast": 2255,
+ "moviesTotal": 2932,
+ "moviesWithCast": 2256,
  "moviesWithGenre": 2923,
  "newestTitles": [
   {
@@ -6251,6 +6251,11 @@
    "addedDate": "2026-12-26",
    "kind": "natok",
    "name": "Sweet Love"
+  },
+  {
+   "addedDate": "2026-12-26",
+   "kind": "movie",
+   "name": "Romantic Family Drama Movie"
   },
   {
    "addedDate": "2026-12-26",
@@ -6276,6 +6281,11 @@
    "addedDate": "2026-12-26",
    "kind": "natok",
    "name": "I Hate Married Life"
+  },
+  {
+   "addedDate": "2026-12-26",
+   "kind": "movie",
+   "name": "Full Thai Movie The Tiger Blade"
   },
   {
    "addedDate": "2026-12-26",
@@ -6326,28 +6336,18 @@
    "addedDate": "2026-12-25",
    "kind": "natok",
    "name": "জলকৌড়ি (Jolkuri)"
-  },
-  {
-   "addedDate": "2026-12-25",
-   "kind": "natok",
-   "name": "ছুঁয়ে দে আমায় (Chuye De Amay)"
-  },
-  {
-   "addedDate": "2026-12-25",
-   "kind": "natok",
-   "name": "কোটিপতি মিজান"
   }
  ],
  "providerHealth": {
   "mistral": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 324
+   "latencyMs": 260
   },
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 82
+   "latencyMs": 68
   }
  },
  "reviewQueue": [
@@ -6376,12 +6376,12 @@
   },
   "bengali-dubbed": {
    "adds": 0.5,
-   "checks": 173.8,
+   "checks": 170.4,
    "lastDate": "2026-12-26"
   },
   "cartoon-animation": {
-   "adds": 1.7,
-   "checks": 115.7,
+   "adds": 1.5,
+   "checks": 116.1,
    "lastDate": "2026-12-26"
   },
   "documentary": {
@@ -6391,7 +6391,7 @@
   },
   "hindi-dubbed": {
    "adds": 0.5,
-   "checks": 178.7,
+   "checks": 178.8,
    "lastDate": "2026-12-26"
   },
   "hindi-movie": {
@@ -6401,7 +6401,7 @@
   },
   "islamic-priority": {
    "adds": 0.5,
-   "checks": 150.7,
+   "checks": 149.6,
    "lastDate": "2026-12-26"
   },
   "kolkata-regional": {
@@ -6410,33 +6410,33 @@
    "lastDate": "2026-12-26"
   },
   "natok": {
-   "adds": 3.8,
+   "adds": 3.4,
    "checks": 79.5,
    "lastDate": "2026-12-26"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 33.2,
+   "checks": 30.9,
    "lastDate": "2026-12-26"
   },
   "request": {
    "adds": 0.0,
-   "checks": 181.7,
+   "checks": 181.5,
    "lastDate": "2026-12-26"
   },
   "series": {
-   "adds": 0.8,
+   "adds": 0.7,
    "checks": 79.5,
    "lastDate": "2026-12-26"
   },
   "telefilm": {
-   "adds": 1.0,
+   "adds": 0.9,
    "checks": 39.6,
    "lastDate": "2026-12-26"
   },
   "urdu-dubbed": {
    "adds": 0.5,
-   "checks": 137.9,
+   "checks": 142.1,
    "lastDate": "2026-12-26"
   },
   "urdu-movie": {
@@ -6445,13 +6445,13 @@
    "lastDate": "2026-12-26"
   },
   "web-series": {
-   "adds": 1.2,
+   "adds": 1.1,
    "checks": 39.6,
    "lastDate": "2026-12-26"
   },
   "world-movie": {
-   "adds": 0.5,
-   "checks": 78.4,
+   "adds": 1.4,
+   "checks": 78.6,
    "lastDate": "2026-12-26"
   }
  },
@@ -6465,6 +6465,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "Traceback (most recent call last):\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 10277, in main\n    rc = _main()\n         ^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 8784, in _main\n    _write_feed(args.root, feed, style=\"pretty\")\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 3017, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2847, in _validate_feed_candidate\n    raise FeedGuardError(\nFeedGuardError: news-provider entry refused (FREE_AI_GUIDE rule 1): 'BanglaVision NEWS (Official)'"
  },
- "totalTitles": 6125,
+ "totalTitles": 6127,
  "windowDays": 7
 }
