@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-26T18:53:52.378873+06:00",
+ "checkedAt": "2026-12-26T19:06:34.159083+06:00",
  "liveChannels": 102,
  "recentFixes": [
   "স্বাস্থ্য পরীক্ষা ঠিক আছে: 6160 টাইটেল, 102 লাইভ চ্যানেল (v476)",
@@ -7,10 +7,10 @@
   "Kee duplicate সরানো, status প্রতিটা push-এ refresh বাধ্যতামূলক (Stage 7)"
  ],
  "titles": {
-  "total": 6160,
   "movies": 2936,
+  "natoks": 2643,
   "series": 581,
-  "natoks": 2643
+  "total": 6160
  },
  "version": "v476"
 }
