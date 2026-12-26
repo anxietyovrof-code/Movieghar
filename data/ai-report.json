@@ -6,10 +6,10 @@
  },
  "addedLast7DaysTotal": 544,
  "bugScan": {
-  "checkedAt": "2026-12-26T19:28:56.295223+00:00",
+  "checkedAt": "2026-12-26T20:28:09.740330+00:00",
   "entries": 6171,
   "counts": {
-   "missing poster": 5508,
+   "missing poster": 5504,
    "missing year": 13,
    "missing genre": 11,
    "missing cast": 677,
@@ -38,9 +38,9 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 584,
-    "episodes": 28214,
+    "episodes": 28215,
     "singleEpisodeSeries": 35,
-    "gappedSeries": 72,
+    "gappedSeries": 73,
     "reminderQueue": [
      {
       "name": "Betrothed to my Sisters Ex Anime Times",
@@ -454,14 +454,14 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 28214,
+   "totalEpisodes": 28215,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "metadataPct": {
     "cast": 77.0,
     "genre": 99.6,
     "rating": 28.6,
-    "poster": 10.7,
+    "poster": 10.8,
     "director": 31.8
    },
    "aiRulesMarker": "ALL_AI_SAME_RULES_V429",
@@ -484,7 +484,7 @@
     "appVersion": "v478",
     "manifestVersion": "v478",
     "sitemapLastmod": "2026-12-27",
-    "backupAgeHours": 12.0,
+    "backupAgeHours": 13.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-26",
     "daysSinceNewest": 1,
@@ -500,7 +500,7 @@
    "cast-fill mode fills hero names hourly",
    "poster-upgrade mode repairs posters hourly",
    "42 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 35 single-episode + 72 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "episode-watch reminder: 35 single-episode + 73 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
@@ -616,12 +616,12 @@
     "mistral": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 241
+     "latencyMs": 220
     },
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 98
+     "latencyMs": 83
     }
    }
   },
@@ -638,7 +638,7 @@
   "series": 584
  },
  "complaints": {
-  "checkedAt": "2026-12-26T19:28:52.117751+00:00",
+  "checkedAt": "2026-12-26T20:28:01.784941+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -5944,7 +5944,7 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 12.0,
+   "ageHours": 13.0,
    "entries": 6127,
    "present": true
   },
@@ -5986,14 +5986,6 @@
   "verdict": "ok"
  },
  "importLog": [
-  {
-   "date": "2026-12-25",
-   "duplicateIds": 0,
-   "mode": "dup-check",
-   "proposals": 1,
-   "reviewQueue": 1,
-   "scanned": 6107
-  },
   {
    "date": "2026-12-25",
    "duplicateIds": 0,
@@ -6225,6 +6217,14 @@
    "proposals": 2,
    "reviewQueue": 2,
    "scanned": 6171
+  },
+  {
+   "date": "2026-12-27",
+   "duplicateIds": 0,
+   "mode": "dup-check",
+   "proposals": 2,
+   "reviewQueue": 2,
+   "scanned": 6171
   }
  ],
  "lastRestore": {
@@ -6366,12 +6366,12 @@
   "mistral": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 241
+   "latencyMs": 220
   },
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 98
+   "latencyMs": 83
   }
  },
  "reviewQueue": [
@@ -6405,18 +6405,18 @@
    "lastDate": "2026-12-27"
   },
   "bangladeshi-movie": {
-   "adds": 1.2,
+   "adds": 1.1,
    "checks": 39.6,
    "lastDate": "2026-12-27"
   },
   "bengali-dubbed": {
    "adds": 0.5,
-   "checks": 175.6,
+   "checks": 172.0,
    "lastDate": "2026-12-27"
   },
   "cartoon-animation": {
    "adds": 0.5,
-   "checks": 118.3,
+   "checks": 118.5,
    "lastDate": "2026-12-27"
   },
   "documentary": {
@@ -6436,7 +6436,7 @@
   },
   "islamic-priority": {
    "adds": 0.5,
-   "checks": 145.0,
+   "checks": 145.5,
    "lastDate": "2026-12-27"
   },
   "kolkata-regional": {
@@ -6445,33 +6445,33 @@
    "lastDate": "2026-12-27"
   },
   "natok": {
-   "adds": 2.9,
+   "adds": 2.6,
    "checks": 79.5,
    "lastDate": "2026-12-27"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 29.4,
+   "checks": 30.5,
    "lastDate": "2026-12-27"
   },
   "request": {
    "adds": 0.0,
-   "checks": 182.9,
+   "checks": 182.6,
    "lastDate": "2026-12-27"
   },
   "series": {
-   "adds": 1.3,
+   "adds": 1.2,
    "checks": 79.5,
    "lastDate": "2026-12-27"
   },
   "telefilm": {
-   "adds": 2.0,
+   "adds": 1.8,
    "checks": 39.6,
    "lastDate": "2026-12-27"
   },
   "urdu-dubbed": {
-   "adds": 0.5,
-   "checks": 136.6,
+   "adds": 1.4,
+   "checks": 134.9,
    "lastDate": "2026-12-27"
   },
   "urdu-movie": {
@@ -6480,12 +6480,12 @@
    "lastDate": "2026-12-27"
   },
   "web-series": {
-   "adds": 1.1,
+   "adds": 1.0,
    "checks": 39.6,
    "lastDate": "2026-12-27"
   },
   "world-movie": {
-   "adds": 1.4,
+   "adds": 1.3,
    "checks": 79.5,
    "lastDate": "2026-12-27"
   }
