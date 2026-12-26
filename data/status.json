@@ -1,16 +1,16 @@
 {
- "checkedAt": "2026-12-26T13:42:36.671290+06:00",
+ "checkedAt": "2026-12-26T13:55:33.762104+06:00",
  "liveChannels": 102,
  "recentFixes": [
+  "নতুন 28টা টাইটেল যোগ: Langoti Man, Zombivli, Khiladi ki Jungসহ টেলিফিল্ম/নাটক",
   "Kee duplicate সরানো, status প্রতিটা push-এ refresh বাধ্যতামূলক (Stage 7)",
-  "Mobile performance: search 20x দ্রুত, scroll smooth low-end phone-এ (Stage 6, v473)",
-  "Importer ঠিক: একই duplicate check সব lane-এ, import history + review queue (Stage 5, v472)"
+  "Mobile performance: search 20x দ্রুত, scroll smooth low-end phone-এ (Stage 6, v473)"
  ],
  "titles": {
-  "total": 6127,
-  "movies": 2932,
+  "total": 6153,
+  "movies": 2933,
   "series": 581,
-  "natoks": 2614
+  "natoks": 2639
  },
- "version": "v474"
+ "version": "v475"
 }
