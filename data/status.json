@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-27T03:40:47.088217+06:00",
+ "checkedAt": "2026-12-27T04:30:23.655833+06:00",
  "liveChannels": 102,
  "recentFixes": [
   "Madani Channel Bangla মরা HLS (404) বদলে অফিসিয়াল YouTube liveChannel (v477)",
@@ -7,10 +7,10 @@
   "স্বাস্থ্য পরীক্ষা ঠিক আছে: 6160 টাইটেল, 102 লাইভ চ্যানেল (v476)"
  ],
  "titles": {
-  "total": 6172,
   "movies": 2939,
-  "series": 584,
-  "natoks": 2649
+  "natoks": 2650,
+  "series": 585,
+  "total": 6174
  },
  "version": "v478"
 }
