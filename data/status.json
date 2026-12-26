@@ -1,16 +1,15 @@
 {
- "checkedAt": "2026-12-26T20:32:43.454761+06:00",
+ "checkedAt": "2026-12-26T20:19:50.565841+06:00",
  "liveChannels": 102,
  "recentFixes": [
-  "Madani Channel Bangla মরা HLS (404) বদলে অফিসিয়াল YouTube liveChannel (v477)",
-  "স্বাস্থ্য পরীক্ষা ঠিক আছে: 6160 টাইটেল, 102 লাইভ চ্যানেল (v477)",
-  "স্বাস্থ্য পরীক্ষা ঠিক আছে: 6160 টাইটেল, 102 লাইভ চ্যানেল (v476)"
+  "Master Plan Stage 3-13 upgrade: low-data, Live TV search, health log (v478)",
+  "নতুন নাটক রোমিও (Romeo) যোগ হয়েছে"
  ],
  "titles": {
   "movies": 2937,
-  "natoks": 2645,
+  "natoks": 2646,
   "series": 581,
-  "total": 6163
+  "total": 6164
  },
- "version": "v477"
+ "version": "v478"
 }
