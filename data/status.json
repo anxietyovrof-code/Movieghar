@@ -1,10 +1,10 @@
 {
- "checkedAt": "2026-12-26T18:54:48.275466+06:00",
+ "checkedAt": "2026-12-26T18:53:52.378873+06:00",
  "liveChannels": 102,
  "recentFixes": [
-  "বাগ ফিক্স v476: manifest version v470→v476, চারটা version এক করা হয়েছে",
-  "স্বাস্থ্য পরীক্ষা ঠিক আছে: 6160 টাইটেল, 102 লাইভ চ্যানেল (v475)",
-  "নতুন 28টা টাইটেল যোগ: Langoti Man, Zombivli, Khiladi ki Jungসহ টেলিফিল্ম/নাটক"
+  "স্বাস্থ্য পরীক্ষা ঠিক আছে: 6160 টাইটেল, 102 লাইভ চ্যানেল (v476)",
+  "নতুন 28টা টাইটেল যোগ: Langoti Man, Zombivli, Khiladi ki Jungসহ টেলিফিল্ম/নাটক",
+  "Kee duplicate সরানো, status প্রতিটা push-এ refresh বাধ্যতামূলক (Stage 7)"
  ],
  "titles": {
   "total": 6160,
