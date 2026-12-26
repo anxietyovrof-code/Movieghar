@@ -6,10 +6,10 @@
  },
  "addedLast7DaysTotal": 1388,
  "bugScan": {
-  "checkedAt": "2026-12-26T09:29:04.616182+00:00",
+  "checkedAt": "2026-12-26T10:28:20.631862+00:00",
   "entries": 6131,
   "counts": {
-   "missing poster": 5440,
+   "missing poster": 5405,
    "missing year": 13,
    "missing genre": 9,
    "missing cast": 676,
@@ -463,7 +463,7 @@
     "cast": 77.0,
     "genre": 99.7,
     "rating": 28.7,
-    "poster": 11.3,
+    "poster": 11.8,
     "director": 31.7
    },
    "aiRulesMarker": "ALL_AI_SAME_RULES_V429",
@@ -490,7 +490,7 @@
     "appVersion": "v475",
     "manifestVersion": "v470",
     "sitemapLastmod": "2026-12-26",
-    "backupAgeHours": 2.0,
+    "backupAgeHours": 3.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-26",
     "daysSinceNewest": 0,
@@ -625,12 +625,12 @@
     "mistral": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 297
+     "latencyMs": 294
     },
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 73
+     "latencyMs": 90
     }
    }
   },
@@ -647,7 +647,7 @@
   "series": 581
  },
  "complaints": {
-  "checkedAt": "2026-12-26T09:28:57.041626+00:00",
+  "checkedAt": "2026-12-26T10:28:07.449789+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -5931,7 +5931,7 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 2.0,
+   "ageHours": 3.0,
    "entries": 6127,
    "present": true
   },
@@ -5940,13 +5940,13 @@
   "feedEntries": 6131,
   "hosts": [
    {
-    "feedEntries": 6128,
+    "feedEntries": 6131,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 6128,
+    "feedEntries": 6131,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -5973,14 +5973,6 @@
   "verdict": "ok"
  },
  "importLog": [
-  {
-   "date": "2026-12-25",
-   "duplicateIds": 0,
-   "mode": "dup-check",
-   "proposals": 1,
-   "reviewQueue": 1,
-   "scanned": 6036
-  },
   {
    "date": "2026-12-25",
    "duplicateIds": 0,
@@ -6212,6 +6204,14 @@
    "proposals": 1,
    "reviewQueue": 1,
    "scanned": 6131
+  },
+  {
+   "date": "2026-12-26",
+   "duplicateIds": 0,
+   "mode": "dup-check",
+   "proposals": 1,
+   "reviewQueue": 1,
+   "scanned": 6131
   }
  ],
  "lastRestore": {
@@ -6342,12 +6342,12 @@
   "mistral": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 297
+   "latencyMs": 294
   },
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 73
+   "latencyMs": 90
   }
  },
  "reviewQueue": [
@@ -6376,12 +6376,12 @@
   },
   "bengali-dubbed": {
    "adds": 0.5,
-   "checks": 170.3,
+   "checks": 171.3,
    "lastDate": "2026-12-26"
   },
   "cartoon-animation": {
-   "adds": 1.3,
-   "checks": 115.0,
+   "adds": 1.2,
+   "checks": 115.5,
    "lastDate": "2026-12-26"
   },
   "documentary": {
@@ -6391,7 +6391,7 @@
   },
   "hindi-dubbed": {
    "adds": 0.5,
-   "checks": 179.0,
+   "checks": 179.1,
    "lastDate": "2026-12-26"
   },
   "hindi-movie": {
@@ -6401,7 +6401,7 @@
   },
   "islamic-priority": {
    "adds": 0.5,
-   "checks": 149.6,
+   "checks": 150.6,
    "lastDate": "2026-12-26"
   },
   "kolkata-regional": {
@@ -6410,18 +6410,18 @@
    "lastDate": "2026-12-26"
   },
   "natok": {
-   "adds": 3.8,
+   "adds": 3.4,
    "checks": 79.5,
    "lastDate": "2026-12-26"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 32.6,
+   "checks": 30.3,
    "lastDate": "2026-12-26"
   },
   "request": {
    "adds": 0.0,
-   "checks": 183.2,
+   "checks": 182.9,
    "lastDate": "2026-12-26"
   },
   "series": {
@@ -6430,13 +6430,13 @@
    "lastDate": "2026-12-26"
   },
   "telefilm": {
-   "adds": 2.6,
+   "adds": 2.3,
    "checks": 39.6,
    "lastDate": "2026-12-26"
   },
   "urdu-dubbed": {
    "adds": 0.5,
-   "checks": 137.9,
+   "checks": 136.1,
    "lastDate": "2026-12-26"
   },
   "urdu-movie": {
@@ -6445,13 +6445,13 @@
    "lastDate": "2026-12-26"
   },
   "web-series": {
-   "adds": 0.9,
+   "adds": 0.8,
    "checks": 39.6,
    "lastDate": "2026-12-26"
   },
   "world-movie": {
-   "adds": 1.2,
-   "checks": 78.8,
+   "adds": 1.1,
+   "checks": 78.9,
    "lastDate": "2026-12-26"
   }
  },
