@@ -242,13 +242,14 @@ jobs:
       - name: Publish movie and natok checkpoint before series hunt
         id: publish-checkpoint
         timeout-minutes: 10
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python3 -m json.tool data/feed.json > /dev/null
           pattern='(AIza[0-9A-Za-z_-]{20,}|gsk_[0-9A-Za-z_-]{20,}|sk-or-v1-[0-9A-Za-z_-]{20,}|gh[pousr]_[0-9A-Za-z]{20,}|github_pat_[0-9A-Za-z_]{20,}|xox[baprs]-[0-9A-Za-z-]{10,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----)'
-          if git diff -- data/feed.json js/app.js sw.js data/ai-report.json data/feed-backup.json data/feed-backup.meta.json data/status.json sitemap.xml | grep -E '^\\+' | grep -Ev '^\\+\\+\\+' | grep -Eq "$pattern"; then
+          if git diff -- data/feed.json data/feed-movies.json data/feed-series.json data/feed-natoks.json data/feed-other.json data/feed-index.json js/app.js sw.js data/ai-report.json data/feed-backup.json data/feed-backup.meta.json data/status.json sitemap.xml | grep -E '^\+' | grep -Ev '^\+\+\+' | grep -E "$pattern" > /dev/null; then
             echo "::error::Possible secret found in checkpoint changes; refusing to publish"
             exit 1
           fi
@@ -291,14 +292,14 @@ jobs:
         timeout-minutes: 5
         run: |
           set -euo pipefail
-          allowed='^(data/feed\.json|js/app\.js|sw\.js|data/ai-report\.json|data/feed-backup\.json|data/feed-backup\.meta\.json|data/status\.json|sitemap\.xml)$'
+          allowed='^(data/feed\.json|data/feed-movies\.json|data/feed-series\.json|data/feed-natoks\.json|data/feed-other\.json|data/feed-index\.json|js/app\.js|sw\.js|data/ai-report\.json|data/feed-backup\.json|data/feed-backup\.meta\.json|data/status\.json|sitemap\.xml)$'
           unexpected="$(git status --porcelain --untracked-files=all | cut -c4- | grep -Ev "$allowed" || true)"
           if [ -n "$unexpected" ]; then
             echo "::error::Unexpected files changed; refusing to commit:"
             echo "$unexpected"
             exit 1
           fi
-          git add -- data/feed.json js/app.js sw.js data/ai-report.json data/feed-backup.json data/feed-backup.meta.json data/status.json sitemap.xml
+          git add -- data/feed.json data/feed-movies.json data/feed-series.json data/feed-natoks.json data/feed-index.json js/app.js sw.js data/ai-report.json data/feed-backup.json data/feed-backup.meta.json data/status.json sitemap.xml
           git diff --cached --name-only --diff-filter=ACM | while IFS= read -r f; do
             if [ -L "$f" ]; then
               echo "::error::Refusing to commit symlink: $f"
@@ -328,7 +329,7 @@ jobs:
           print("JSON integrity OK")
           PY
           pattern='(AIza[0-9A-Za-z_-]{20,}|gsk_[0-9A-Za-z_-]{20,}|sk-or-v1-[0-9A-Za-z_-]{20,}|gh[pousr]_[0-9A-Za-z]{20,}|github_pat_[0-9A-Za-z_]{20,}|xox[baprs]-[0-9A-Za-z-]{10,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----)'
-          if git diff --cached -U0 | grep -E '^\+' | grep -Ev '^\+\+\+' | grep -Eq "$pattern"; then
+          if git diff --cached -U0 | grep -E '^\+' | grep -Ev '^\+\+\+' | grep -E "$pattern" > /dev/null; then
             echo "::error::Possible secret found in staged changes; refusing to commit"
             exit 1
           fi
@@ -342,7 +343,7 @@ jobs:
         run: bash scripts/free_ai_commit.sh
 
       - name: Fail loudly if any free AI mode failed
-        if: ${{ always() && (steps.self-repair.outcome == 'failure' || steps.movie.outcome == 'failure' || steps.natok.outcome == 'failure' || steps.series.outcome == 'failure' || steps.replace-dead.outcome == 'failure' || steps.livetv-replace.outcome == 'failure' || steps.cast-fill.outcome == 'failure' || steps.genre-fill.outcome == 'failure' || steps.poster-upgrade.outcome == 'failure' || steps.dup-check.outcome == 'failure' || steps.weekly-report.outcome == 'failure' || steps.backup.outcome == 'failure' || steps.health-check.outcome == 'failure' || steps.az-maintain.outcome == 'failure' || steps.gate.outcome == 'failure') }}
+        if: ${{ always() && (steps.publish-checkpoint.outcome == 'failure' || steps.self-repair.outcome == 'failure' || steps.movie.outcome == 'failure' || steps.natok.outcome == 'failure' || steps.series.outcome == 'failure' || steps.replace-dead.outcome == 'failure' || steps.livetv-replace.outcome == 'failure' || steps.cast-fill.outcome == 'failure' || steps.genre-fill.outcome == 'failure' || steps.poster-upgrade.outcome == 'failure' || steps.dup-check.outcome == 'failure' || steps.weekly-report.outcome == 'failure' || steps.backup.outcome == 'failure' || steps.health-check.outcome == 'failure' || steps.az-maintain.outcome == 'failure' || steps.gate.outcome == 'failure') }}
         timeout-minutes: 5
         run: |
           echo "::error::One or more free AI modes failed (see step outcomes above)"
