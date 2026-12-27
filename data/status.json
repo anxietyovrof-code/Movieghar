@@ -1,16 +1,16 @@
 {
- "checkedAt": "2026-12-27T17:38:59.351683+06:00",
+ "checkedAt": "2026-12-27T17:44:17.052664+06:00",
  "liveChannels": 102,
  "recentFixes": [
+  "সাইটের সব কিছু প্রিমিয়াম পলিশ: গিল্ট-ফ্রেম গোল্ড, কার্ড/হিরো/ট্যাব/সার্চ/লাইভ টিভি/ডিটেইল (v484)",
   "Duplicate fix: Uri (2019) + Table No. 21 (2013) এক কপি করে রাখা, যাচাই করা metadata fill (v483)",
-  "Master Plan finish: EPG (Al Jazeera/ABC official), screen-lock fix, offline page, assetlinks, metadata fills, Sangdil label fix (v482)",
-  "Master checklist: director search + admin daily-added/deployment report (v481)"
+  "Master Plan finish: EPG (Al Jazeera/ABC official), screen-lock fix, offline page, assetlinks, metadata fills, Sangdil label fix (v482)"
  ],
  "titles": {
-  "movies": 2943,
-  "natoks": 2656,
+  "movies": 2947,
+  "natoks": 2658,
   "series": 591,
-  "total": 6190
+  "total": 6196
  },
- "version": "v483"
+ "version": "v484"
 }
