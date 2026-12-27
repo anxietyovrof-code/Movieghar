@@ -1,10 +1,10 @@
 {
- "checkedAt": "2026-12-27T06:33:30.989262+06:00",
+ "checkedAt": "2026-12-27T06:37:47.358794+06:00",
  "liveChannels": 102,
  "recentFixes": [
+  "Master checklist: director search + admin daily-added/deployment report (v481)",
   "SEO + Telegram/deep-link share + feed split fallback (v480)",
-  "Super Simple Songs লাইভ আইডি রিফ্রেশ (v479)",
-  "Ekai Eksho (Khaleja) বাংলা ডাবড + Uri + Kala Shah Kala (6178 টাইটেল)"
+  "Super Simple Songs লাইভ আইডি রিফ্রেশ (v479)"
  ],
  "titles": {
   "total": 6178,
@@ -12,5 +12,5 @@
   "series": 586,
   "natoks": 2650
  },
- "version": "v480"
+ "version": "v481"
 }
