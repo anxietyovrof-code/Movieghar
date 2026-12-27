@@ -1,16 +1,16 @@
 {
- "checkedAt": "2026-12-27T06:28:58.993177+06:00",
+ "checkedAt": "2026-12-27T06:33:30.989262+06:00",
  "liveChannels": 102,
  "recentFixes": [
-  "Madani Channel Bangla মরা HLS (404) বদলে অফিসিয়াল YouTube liveChannel (v477)",
-  "স্বাস্থ্য পরীক্ষা ঠিক আছে: 6160 টাইটেল, 102 লাইভ চ্যানেল (v477)",
-  "স্বাস্থ্য পরীক্ষা ঠিক আছে: 6160 টাইটেল, 102 লাইভ চ্যানেল (v476)"
+  "SEO + Telegram/deep-link share + feed split fallback (v480)",
+  "Super Simple Songs লাইভ আইডি রিফ্রেশ (v479)",
+  "Ekai Eksho (Khaleja) বাংলা ডাবড + Uri + Kala Shah Kala (6178 টাইটেল)"
  ],
  "titles": {
-  "movies": 2939,
-  "natoks": 2650,
+  "total": 6178,
+  "movies": 2942,
   "series": 586,
-  "total": 6175
+  "natoks": 2650
  },
- "version": "v478"
+ "version": "v480"
 }
