@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>মুভিঘর — অফলাইন / Offline</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;display:flex;align-items:center;justify-content:center;
+       background:#000;color:#f5ecd2;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+       text-align:center;padding:1.5rem}
+  .card{max-width:26rem;width:100%;border:1px solid rgba(212,175,55,.55);border-radius:1rem;
+        padding:2.2rem 1.6rem;background:#0a0a0a}
+  .ring{width:4.6rem;height:4.6rem;margin:0 auto 1.1rem;border-radius:50%;
+        border:2px solid #d4af37;box-shadow:0 0 0 4px #000,0 0 0 5px rgba(212,175,55,.45);
+        display:flex;align-items:center;justify-content:center;font-size:1.9rem}
+  h1{margin:.2rem 0 .4rem;font-size:1.55rem;color:#e8c96a}
+  p{margin:.45rem 0;line-height:1.65;color:#d8cfb4}
+  .en{color:#9c9377;font-size:.92rem}
+  button{margin-top:1.3rem;padding:.75rem 1.9rem;border-radius:999px;border:1px solid #d4af37;
+         background:#d4af37;color:#000;font-size:1rem;font-weight:700;cursor:pointer}
+  button:active{transform:scale(.97)}
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="ring" aria-hidden="true">🎬</div>
+    <h1>মুভিঘর</h1>
+    <p>ইন্টারনেট সংযোগ নেই।<br>নেট ফিরলেই মুভি, নাটক আর লাইভ টিভি আবার চলবে।</p>
+    <p class="en">No internet connection. Movies, natoks and Live TV will be back as soon as you are online.</p>
+    <button type="button" onclick="location.reload()">↻ আবার চেষ্টা করুন / Retry</button>
+  </main>
+<script>
+  // Net back = go straight back into the app, no tap needed.
+  window.addEventListener('online', function () { location.reload(); });
+</script>
+</body>
+</html>

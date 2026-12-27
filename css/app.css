@@ -979,3 +979,12 @@ body{min-height:100vh;min-height:100dvh}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+/* SCREEN_LOCK_FINISH: screen-lock completion only — player look otherwise
+   frozen (v209). Transparent overlay above video/iframe/gesture (z 3),
+   loading (5), center (6), top/bottom controls (7) and menu (9, hidden
+   while locked anyway); below the unlock button (z 10). */
+.player-lock-overlay{position:absolute;inset:0;z-index:9;background:transparent;touch-action:none}
+.player-wrap.locked .player-lock-overlay{display:block}
+.player-modal.mg-locked .player-notice{display:none!important}
+.player-lockbtn{border-color:rgba(212,175,55,.65);color:#e8c96a}

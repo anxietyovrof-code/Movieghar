@@ -1,16 +1,16 @@
 {
- "checkedAt": "2026-12-27T06:37:47.358794+06:00",
+ "checkedAt": "2026-12-27T09:21:35.266846+06:00",
  "liveChannels": 102,
  "recentFixes": [
+  "Master Plan finish: EPG (Al Jazeera/ABC official), screen-lock fix, offline page, assetlinks, metadata fills, Sangdil label fix (v482)",
   "Master checklist: director search + admin daily-added/deployment report (v481)",
-  "SEO + Telegram/deep-link share + feed split fallback (v480)",
-  "Super Simple Songs লাইভ আইডি রিফ্রেশ (v479)"
+  "SEO + Telegram/deep-link share + feed split fallback (v480)"
  ],
  "titles": {
-  "total": 6178,
-  "movies": 2942,
-  "series": 586,
-  "natoks": 2650
+  "total": 6184,
+  "movies": 2944,
+  "series": 587,
+  "natoks": 2653
  },
- "version": "v481"
+ "version": "v482"
 }

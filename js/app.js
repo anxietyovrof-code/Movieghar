@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v481'; /* MASTER_CHECKLIST_V481 */ /* SEO_SHARE_FEED_SPLIT_V480 SSS_REFRESH_V479 */ /* MADANI_REFRESH_V477 RTV_REFRESH_V475 STAGE6_MOBILE_PERF_V473 STAGE5_IMPORTER_V472 /* STAGE2_CACHE_UPDATE_V470 NBC_REFRESH_V469 EPISODE_COUNT_V467 RECHECK_103_V466 LIVE_REFRESH_V464 TSPORTS_DEAD_ID_REMOVE_V461 SPORTS_SWITCH_FIX_V460 NBC_REFRESH_V459 NBC_REFRESH_V454 RECHECK_103_V448 NBC_REFRESH_V447 ROADMAP_PHASE910_V439 ROADMAP_PHASE78_V438 ROADMAP_PHASE56_V437 ROADMAP_AZ_PHASE12_V435 LOAD_FIX_V434 AZ_TEACH_ALL_V433 AI_FAILOVER_V432 SITE_STRONG_V431 BUG_AI_MISTRAL_V431 LINK_ALIVE_V431 PLAYER_FROZEN_V431 FREE_AI_BRAIN4_V430 THREE_AI_STRONG_V430 FREE_AI_BRAIN3_V429 ALL_AI_SAME_RULES_V429 FREE_AI_BRAIN2_V427 FREE_AI_BRAIN_V426 FREE_AI_UPGRADE_V425 CHANNEL_ONE_V424 EKATTOR_REFRESH_V423 ADULT_HUNT_V422 DEAD_AUDIT_ALL_KINDS_V421 SSS_REFRESH_V420 RECHECK_103_V419 DESH_TV_REFRESH_V419 BBC_GEO_ARIRANG_V417 RECHECK_103_V416 PLAYER_ALWAYS_UPDATE_V414 PLAYBACK_NO_SPIN_V413 NBC_REFRESH_V412 BUGFIX_SCAN_V411 OWNER_DELETE_OBVIOUS_V409 DUPLICATE_WARNING_V409 SSS_REFRESH_V408 OWNER_PAGE_LINK_NAME_FIX_V407 SUBTITLE_BELOW_WHITE_V407 OWNER_PAGE_LINK_V406 OWNER_ANY_SITE_LINK_V405 DOWNLOADABLE_ORIGINAL_V404 BUGFIX_SCAN_V403 INSTALL_ABOVE_CLEAN_V396 RESTORE_DUB_COLLECTIONS_V402 REMOVE_CHARGE_SINGULARITY_V401 SMART_CHIPS_REMOVE_V400 TOP_ACTORS_DEDUP_V399 TV_INTERFACE_V398 SEARCH_SUGGEST_V397 DESKTOP_CLEAR_SEARCH_V395 DUB_SEARCH_CHIPS_V394 STICKY_TABS_V393 MASTER_PLAN_STAGE30_V392 MASTER_PLAN_STAGE29_V391 MASTER_PLAN_STAGE28_V390 MASTER_PLAN_STAGE27_V389 MASTER_PLAN_STAGE26_V388 MASTER_PLAN_STAGE25_V387 MASTER_PLAN_STAGE24_V386 MASTER_PLAN_STAGE23_V385 MASTER_PLAN_STAGE22_V384 MASTER_PLAN_STAGE21_V383 MASTER_PLAN_STAGE20_V382 MASTER_PLAN_STAGE19_V381 MASTER_PLAN_STAGE18_V380 MASTER_PLAN_STAGE17_V379 MASTER_PLAN_STAGE16_V378 MASTER_PLAN_STAGE15_V377 MASTER_PLAN_STAGE14_V376 MASTER_PLAN_STAGE13_V375 MASTER_PLAN_STAGE12_V374 MASTER_PLAN_STAGE11_V373 MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v482'; /* FINISH_MASTER_V482 EPG_OFFICIAL_V482 SCREEN_LOCK_FINISH_V482 */ /* SEO_SHARE_FEED_SPLIT_V480 SSS_REFRESH_V479 */ /* MADANI_REFRESH_V477 RTV_REFRESH_V475 STAGE6_MOBILE_PERF_V473 STAGE5_IMPORTER_V472 /* STAGE2_CACHE_UPDATE_V470 NBC_REFRESH_V469 EPISODE_COUNT_V467 RECHECK_103_V466 LIVE_REFRESH_V464 TSPORTS_DEAD_ID_REMOVE_V461 SPORTS_SWITCH_FIX_V460 NBC_REFRESH_V459 NBC_REFRESH_V454 RECHECK_103_V448 NBC_REFRESH_V447 ROADMAP_PHASE910_V439 ROADMAP_PHASE78_V438 ROADMAP_PHASE56_V437 ROADMAP_AZ_PHASE12_V435 LOAD_FIX_V434 AZ_TEACH_ALL_V433 AI_FAILOVER_V432 SITE_STRONG_V431 BUG_AI_MISTRAL_V431 LINK_ALIVE_V431 PLAYER_FROZEN_V431 FREE_AI_BRAIN4_V430 THREE_AI_STRONG_V430 FREE_AI_BRAIN3_V429 ALL_AI_SAME_RULES_V429 FREE_AI_BRAIN2_V427 FREE_AI_BRAIN_V426 FREE_AI_UPGRADE_V425 CHANNEL_ONE_V424 EKATTOR_REFRESH_V423 ADULT_HUNT_V422 DEAD_AUDIT_ALL_KINDS_V421 SSS_REFRESH_V420 RECHECK_103_V419 DESH_TV_REFRESH_V419 BBC_GEO_ARIRANG_V417 RECHECK_103_V416 PLAYER_ALWAYS_UPDATE_V414 PLAYBACK_NO_SPIN_V413 NBC_REFRESH_V412 BUGFIX_SCAN_V411 OWNER_DELETE_OBVIOUS_V409 DUPLICATE_WARNING_V409 SSS_REFRESH_V408 OWNER_PAGE_LINK_NAME_FIX_V407 SUBTITLE_BELOW_WHITE_V407 OWNER_PAGE_LINK_V406 OWNER_ANY_SITE_LINK_V405 DOWNLOADABLE_ORIGINAL_V404 BUGFIX_SCAN_V403 INSTALL_ABOVE_CLEAN_V396 RESTORE_DUB_COLLECTIONS_V402 REMOVE_CHARGE_SINGULARITY_V401 SMART_CHIPS_REMOVE_V400 TOP_ACTORS_DEDUP_V399 TV_INTERFACE_V398 SEARCH_SUGGEST_V397 DESKTOP_CLEAR_SEARCH_V395 DUB_SEARCH_CHIPS_V394 STICKY_TABS_V393 MASTER_PLAN_STAGE30_V392 MASTER_PLAN_STAGE29_V391 MASTER_PLAN_STAGE28_V390 MASTER_PLAN_STAGE27_V389 MASTER_PLAN_STAGE26_V388 MASTER_PLAN_STAGE25_V387 MASTER_PLAN_STAGE24_V386 MASTER_PLAN_STAGE23_V385 MASTER_PLAN_STAGE22_V384 MASTER_PLAN_STAGE21_V383 MASTER_PLAN_STAGE20_V382 MASTER_PLAN_STAGE19_V381 MASTER_PLAN_STAGE18_V380 MASTER_PLAN_STAGE17_V379 MASTER_PLAN_STAGE16_V378 MASTER_PLAN_STAGE15_V377 MASTER_PLAN_STAGE14_V376 MASTER_PLAN_STAGE13_V375 MASTER_PLAN_STAGE12_V374 MASTER_PLAN_STAGE11_V373 MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -3323,6 +3323,28 @@ function isShownNotLive(ch) { return (ch.noLive || isMarkedNotLive(ch)) && !isMa
 function mgFavChannels(){ try{ const v=JSON.parse(localStorage.getItem('cg_favChannels')||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
 function mgIsFavChannel(ch){ return mgFavChannels().includes(ch.name); }
 function mgToggleFavChannel(ch){ const a=mgFavChannels(); const i=a.indexOf(ch.name); if(i>=0)a.splice(i,1); else a.push(ch.name); try{localStorage.setItem('cg_favChannels',JSON.stringify(a));}catch(e){} renderLiveTv(); }
+
+/* EPG_OFFICIAL_V482: official-source programme guide for Al Jazeera English
+   + ABC News Australia only (data/epg.json, server-scraped from official
+   sites). Other channels: no official free guide exists — nothing invented.
+   Auto-hides when data is stale (>36h) or no current programme. */
+let _epg=null,_epgTried=false;
+function mgEpgLine(ch,el){
+  if(!ch||!['Al Jazeera English','ABC News Australia'].includes(ch.name))return;
+  const render=()=>{try{
+    if(!_epg||Date.now()-Date.parse(_epg.fetchedAt)>36*3600*1000)return;
+    const c=(_epg.channels||{})[ch.name]; if(!c)return;
+    const now=Date.now(); let cur=null,nxt=null;
+    for(const pr of c.programmes){const t=Date.parse(pr.start); if(t<=now)cur=pr; else{nxt=pr;break;}}
+    if(!cur||now-Date.parse(cur.start)>6*3600*1000)return;
+    const fmt=t=>new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+    el.textContent='📺 '+cur.title+(nxt?' · Next '+fmt(nxt.start)+' '+nxt.title:'');
+    el.title='EPG source: '+c.source;
+  }catch(e){}};
+  if(_epg){render();return;}
+  if(_epgTried)return; _epgTried=true;
+  fetch('data/epg.json').then(r=>r.json()).then(j=>{_epg=j;document.querySelectorAll('.epg-line').forEach(e=>{const n=e.dataset.ch;mgEpgLine({name:n},e);});}).catch(()=>{});
+}
 function liveCardEl(ch) {
   const play = () => {
     const list = liveListNow();
@@ -3352,6 +3374,7 @@ function liveCardEl(ch) {
   body.append(h('p', { class: 'card-name', text: ch.name }));
   body.append(h('p', { class: 'card-sub', text: (S.settings.lang === 'bn' && ch.nameBn ? ch.nameBn + ' · ' : '') + t(ch.cat === 'bd' ? 'catBd' : ch.cat === 'pk' ? 'catPk' : ch.cat === 'in' ? 'catIn' : ch.cat === 'intl' ? 'catIntl' : ch.cat === 'ent' ? 'catEnt' : ch.cat === 'music' ? 'catMusic' : ch.cat === 'kids' ? 'catKids' : ch.cat === 'sports' ? 'catSports' : 'catRel') })); /* v134: Bengali channel name only in Bengali mode — English mode shows just the category */
   if (ch.custom) body.append(h('span', { class: 'mine-badge', text: t('chMine') }));
+  const _epgEl=h('p',{class:'card-sub epg-line'}); _epgEl.dataset.ch=ch.name; body.append(_epgEl); mgEpgLine(ch,_epgEl); /* EPG_OFFICIAL_V482 */
   card.append(body);
   return card;
 }
@@ -4849,7 +4872,11 @@ async function openPlayer(item, opts) {
   $('#playerTitle').textContent = epItem.name;
   $('#playerSub').textContent = playerSubFor(item, epItem);
   $('#ctrlEpisodes').hidden = !(item.episodes && item.episodes.length > 1);
-  setPlayerLock(false, true);
+  /* SCREEN_LOCK_FINISH: do NOT unlock here. openPlayer also runs for live
+     auto-shift and next-episode, where a locked screen must stay locked.
+     stopPlayer() unlocks on close, so a fresh open still starts unlocked.
+     Re-assert the current state so overlay/unlock button stay in sync. */
+  setPlayerLock(!!P.locked, true);
   // v209: default fit is 'fit' (Vega-style — whole picture visible, a
   // little black on the sides, portrait AND landscape fullscreen).
   // One-time migration: a stored 'crop' was the v201–v208 default, not
@@ -5951,12 +5978,30 @@ function playerSubFor(item, epItem) {
   return [item.year, item.language, item.providerName].filter(Boolean).join(' · ');
 }
 function setPlayerLock(on, silent) {
+  /* SCREEN_LOCK_FINISH (owner order: finish screen lock completely).
+     Same player for VOD + Live TV, so this covers both. While locked:
+     top/center/bottom controls + menu are display:none (CSS), the
+     transparent overlay swallows every tap (incl. YouTube/embed frames
+     whose gesture layer is pointer-events:none), the failure notice
+     below the video is hidden, and gesture/keyboard handlers already
+     return early when P.locked. Only the floating unlock button (above
+     the overlay) and Escape/Back (close; native fullscreen-exit first)
+     still work. Unlock restores controls via showControls(). */
   P.locked = !!on;
   const wrap = $('#playerWrap'); if (wrap) wrap.classList.toggle('locked', P.locked);
+  const modal = $('#playerModal'); if (modal) modal.classList.toggle('mg-locked', P.locked);
   const b = $('#playerLockBtn'); if (b) b.hidden = !P.locked;
-  const tb = $('#ctrlLock'); if (tb) tb.classList.toggle('active', P.locked);
-  if (P.locked) { $('#playerMenu').hidden = true; P.menuKind = null; if (!silent) toast(t('lockedNote')); }
-  else { if (!silent) toast(t('unlockedNote')); showControls(); }
+  const ov = $('#playerLockOverlay'); if (ov) ov.hidden = !P.locked;
+  const tb = $('#ctrlLock'); if (tb) { tb.classList.toggle('active', P.locked); tb.setAttribute('aria-pressed', P.locked ? 'true' : 'false'); }
+  if (P.locked) {
+    $('#playerMenu').hidden = true; P.menuKind = null;
+    /* a tap/hold started just before locking must not seek or hold 2x */
+    clearTimeout(P.tapTimer); P.tapTimer = null; P.tapCount = 0;
+    if (P.holdCleanup) { try { P.holdCleanup(); } catch (e) {} }
+    const gt = $('#playerGestureToast'); if (gt) gt.hidden = true;
+    const hb = $('#holdSpeedBadge'); if (hb) hb.hidden = true;
+    if (!silent) toast(t('lockedNote'));
+  } else { if (!silent) toast(t('unlockedNote')); showControls(); }
 }
 // v209: default fit is 'fit' (Vega-style) — the whole picture is visible
 // with a little black on the sides, in portrait AND in landscape
@@ -6594,6 +6639,11 @@ function bindPlayer() {
   // v202: landscape / fullscreen (top bar, top-right — user asked 2026-12-09).
   $('#ctrlFullTop').addEventListener('click', toggleFullscreenLandscape);
   $('#playerLockBtn').addEventListener('click', () => setPlayerLock(false));
+  /* SCREEN_LOCK_FINISH: overlay swallows taps while locked (defense in
+     depth — covering the wrap already blocks them reaching the video). */
+  const lockOv = $('#playerLockOverlay');
+  if (lockOv) ['pointerdown', 'pointerup', 'click', 'touchstart'].forEach((evName) =>
+    lockOv.addEventListener(evName, (ev) => { ev.preventDefault(); ev.stopPropagation(); }, { passive: false }));
   $('#ctrlFit').addEventListener('click', cycleFit);
   $('#ctrlEpisodes').addEventListener('click', () => openPlayerMenu('episodes'));
   // Live channel switching (v21): prev/next + channel picker, live only.
@@ -9875,7 +9925,7 @@ if ('serviceWorker' in navigator) {
   const _today=new Date(Date.now()+6*3600e3).toISOString().slice(0,10);const _yday=new Date(Date.now()+6*3600e3-86400e3).toISOString().slice(0,10);
   const _addedToday=feed.filter(x=>x.addedDate===_today).length;const _addedYday=feed.filter(x=>x.addedDate===_yday).length;
   let _dep='—';try{const _st=await(await fetch('data/status.json?cb='+Date.now())).json();_dep=esc(_st.version||'?')+' · '+esc((_st.titles||{}).total||'?')+' titles · checked '+esc(String(_st.checkedAt||'').slice(0,16).replace('T',' '))+((_st.version===(typeof APP_VERSION!=='undefined'?APP_VERSION:''))?' ✅ live':' ⚠️ version mismatch')}catch(e){_dep='status.json পড়া যায়নি'}
-  box.innerHTML='<b>🩺 System Health (v481)</b><br>'
+  box.innerHTML='<b>🩺 System Health (v482)</b><br>'
    +'🚀 Deployment: '+_dep+'<br>'
    +'🆕 Added today/yesterday: '+_addedToday+'/'+_addedYday+' · Missing country/poster: '+miss('country')+'/'+feed.filter(x=>!x.poster&&!x.youtubeId).length+'<br>' /* MASTER_CHECKLIST_V481 admin daily-added/deployment/content-quality */
 
