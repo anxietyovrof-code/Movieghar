@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-27T17:44:17.052664+06:00",
+ "checkedAt": "2026-12-27T18:03:42.368232+06:00",
  "liveChannels": 102,
  "recentFixes": [
   "সাইটের সব কিছু প্রিমিয়াম পলিশ: গিল্ট-ফ্রেম গোল্ড, কার্ড/হিরো/ট্যাব/সার্চ/লাইভ টিভি/ডিটেইল (v484)",
@@ -7,10 +7,10 @@
   "Master Plan finish: EPG (Al Jazeera/ABC official), screen-lock fix, offline page, assetlinks, metadata fills, Sangdil label fix (v482)"
  ],
  "titles": {
-  "movies": 2947,
-  "natoks": 2658,
+  "movies": 2949,
+  "natoks": 2659,
   "series": 591,
-  "total": 6196
+  "total": 6199
  },
  "version": "v484"
 }
