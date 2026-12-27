@@ -988,3 +988,35 @@ body{min-height:100vh;min-height:100dvh}
 .player-wrap.locked .player-lock-overlay{display:block}
 .player-modal.mg-locked .player-notice{display:none!important}
 .player-lockbtn{border-color:rgba(212,175,55,.65);color:#e8c96a}
+
+/* PREMIUM_BEAUTY2_V485: cinematic hero, Top 10, detail blur backdrop,
+   richer Continue Watching. Visual only; player untouched. */
+/* 1) Cinematic hero: slow Ken Burns zoom + gold shimmer sweep */
+.hero-media{overflow:hidden}
+.hero-media img{transform:scale(1.08);animation:mgKenBurns 18s ease-in-out infinite alternate}
+@keyframes mgKenBurns{from{transform:scale(1.08) translate(0,0)}to{transform:scale(1.18) translate(-1.5%,1.5%)}}
+.hero-shade{overflow:hidden}
+.hero-shade::after{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(105deg,transparent 42%,rgba(246,211,101,.16) 50%,transparent 58%);transform:translateX(-70%);animation:mgGoldSweep 7s ease-in-out infinite;pointer-events:none}
+@keyframes mgGoldSweep{0%,55%{transform:translateX(-70%)}85%,100%{transform:translateX(70%)}}
+body.mg-datasaver .hero-media img,body.mg-reduce-motion .hero-media img,.slow-net .hero-media img{animation:none;transform:none}
+body.mg-datasaver .hero-shade::after,body.mg-reduce-motion .hero-shade::after,.slow-net .hero-shade::after{display:none}
+@media (prefers-reduced-motion:reduce){.hero-media img{animation:none;transform:none}.hero-shade::after{display:none}}
+/* 2) Top 10: big gold outlined rank numbers beside posters */
+.top10-row{align-items:stretch;gap:.9rem;padding:.4rem .1rem .8rem}
+.top10-item{display:flex;align-items:flex-end;flex:0 0 auto}
+.top10-rank{font-family:var(--font-display);font-weight:900;font-size:5.2rem;line-height:.78;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:2px rgba(212,175,55,.9);text-shadow:0 6px 24px rgba(212,175,55,.18);margin-right:-.55rem;z-index:1;user-select:none}
+.top10-item .card{width:9.2rem}
+@media (max-width:640px){.top10-rank{font-size:4.2rem}.top10-item .card{width:8.2rem}}
+/* 3) Detail poster-blur backdrop behind clear info */
+.detail-hero{overflow:hidden;border-bottom:1px solid rgba(212,175,55,.45)}
+.detail-hero::after{content:"";position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(transparent,rgba(0,0,0,.92));pointer-events:none}
+.detail-hero-play{z-index:3}
+.detail-body{position:relative;isolation:isolate;background:#000}
+.detail-body::before{content:"";position:absolute;inset:0;z-index:-1;background-image:var(--mg-detail-bg,none);background-size:cover;background-position:center;filter:blur(30px) brightness(.38) saturate(1.15);transform:scale(1.25);opacity:.85;pointer-events:none}
+.detail-body::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.94) 70%);pointer-events:none}
+body.mg-datasaver .detail-body::before{filter:brightness(.3)}
+/* 4) Continue Watching: premium progress + remaining-time badge */
+#continueRow .card{border-color:rgba(212,175,55,.35)}
+.card-progress{height:5px;background:rgba(255,255,255,.18)}
+.card-progress i{background:linear-gradient(90deg,#b8860b,#f6d365);box-shadow:0 0 10px rgba(246,211,101,.65)}
+.continue-badge{background:rgba(0,0,0,.78);border:1px solid rgba(212,175,55,.55);color:#f6d365;border-radius:999px;padding:.14rem .5rem;font-weight:800}

@@ -63,7 +63,7 @@
 <!-- v23: hls.js is no longer loaded on every visit (624KB parsed before first
      paint). It loads on demand when an HLS channel is opened (see ensureHls). -->
 <!-- PERF_SMOOTH_V347: Supabase loads lazily on admin/cloud use, never blocks first paint -->
-<script defer src="js/app.js?v=484"></script>
+<script defer src="js/app.js?v=485"></script>
 <script defer src="js/player.js"></script>
 <script defer src="js/site-meta.js"></script>
 <script defer src="js/master-upgrade.js"></script><!-- MASTER_STAGE3_13_V478 --><!-- DESKTOP_CLEAR_SEARCH_V395 BUGFIX_SCAN_V403 -->
@@ -168,6 +168,13 @@
       <button class="show-all" id="trendingShowAll" type="button" data-i18n="showAll">View all</button>
     </div>
     <div class="row" id="trendingRow"></div>
+  </section>
+
+  <section id="top10Sec" class="row-sec" hidden>
+    <div class="row-head">
+      <h2 class="row-title">🏆 <span data-i18n="top10">Top 10</span></h2>
+    </div>
+    <div class="row top10-row" id="top10Row"></div>
   </section>
 
   <section id="recentSec" class="row-sec"><div class="row-head"><h2 class="row-title">🆕 Recently Added</h2><button class="show-all" id="recentShowAll" type="button">See All ›</button><button class="show-all" id="randomBtn" type="button">🎲 Random</button></div><div class="row" id="recentRow"></div></section>
