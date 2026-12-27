@@ -1996,3 +1996,21 @@ Phase 9 PWA/APK + Phase 10 Final QA, completing the 10-phase A-to-Z roadmap with
   field merge করে অন্যটা সরাও (Kee 2019 Hindi dubbed: Goldmines
   maxres copy রাখা, পুরনো copy সরানো)। ভিন্ন ডাব/ভিন্ন মুভি =
   দুটোই থাকবে; সন্দেহে delete নয়।
+
+## Chapter DP — FEED_SPLIT_ALLOWLIST_FIX_20261227 (2026-12-27)
+- **Split ফাইলও commit-এর ফাইল:** `_write_feed` প্রতি feed write-এ
+  `data/feed-movies.json`, `data/feed-series.json`,
+  `data/feed-natoks.json`, `data/feed-other.json` (থাকলে) আর
+  `data/feed-index.json` refresh করে (FEED_SPLIT_V479)। এগুলো
+  `scripts/free_ai_commit.sh`-এর allowlist-এ আছে; workflow gate-এও
+  থাকতে হবে — এক জায়গায় নাম বাদ পড়লেই পুরো hourly run
+  "unexpected files" বলে মরে যায় (2026-12-27 runs #517–#531 ঠিক
+  এভাবেই fail হয়েছিল, কিছুই publish হয়নি)।
+- **Split হাতে edit নয়:** union-merge-এর পর commit script merged
+  `data/feed.json` থেকে split আবার বানায়। Hunt-এর split copy করলে
+  merged feed-এর সাথে মিল নাও থাকতে পারে — stale catalog চলবে।
+- **নতুন generated ফাইল যোগ করলে** একই push-এ তিন জায়গায় নাম
+  দিতে হবে: script-এর write, `free_ai_commit.sh` allowlist, আর
+  workflow gate/checkpoint scan (workflow Muse push করতে পারে না —
+  Ovro-কে line যোগ করতে হয়)। একটা বাদ = hourly run বন্ধ।
+- Duplicate নিয়ম, player freeze, piracy line অপরিবর্তিত।

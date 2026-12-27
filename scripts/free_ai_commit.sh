@@ -7,10 +7,16 @@
 # feed.json by youtubeId (fill blanks from hunt), three-way merge app.js/sw.js,
 # copy generated reports, then commit+push with merge-retry.
 set -euo pipefail
-FILES="data/feed.json js/app.js sw.js data/ai-report.json data/feed-backup.json data/feed-backup.meta.json data/status.json sitemap.xml"
+# FEED_SPLIT_ALLOWLIST_FIX_20261227: FEED_SPLIT_V479 made every feed
+# write also refresh data/feed-{movies,series,natoks,other,index}.json,
+# but this allowlist (and the workflow gate) never learned those names,
+# so runs #517-#531 all died here in ~1s with "unexpected files" and
+# published nothing. Split files are first-class commit files now;
+# merge_onto_latest regenerates them from the merged feed below.
+FILES="data/feed.json data/feed-movies.json data/feed-series.json data/feed-natoks.json data/feed-other.json data/feed-index.json js/app.js sw.js data/ai-report.json data/feed-backup.json data/feed-backup.meta.json data/status.json sitemap.xml"
 git config user.name "github-actions[bot]"
 git config user.email "github-actions[bot]@users.noreply.github.com"
-unexpected="$(git status --porcelain --untracked-files=all | cut -c4- | grep -Ev '^(data/feed\.json|js/app\.js|sw\.js|data/ai-report\.json|data/feed-backup\.json|data/feed-backup\.meta\.json|data/status\.json|sitemap\.xml)$' || true)"
+unexpected="$(git status --porcelain --untracked-files=all | cut -c4- | grep -Ev '^(data/feed\.json|data/feed-movies\.json|data/feed-series\.json|data/feed-natoks\.json|data/feed-other\.json|data/feed-index\.json|js/app\.js|sw\.js|data/ai-report\.json|data/feed-backup\.json|data/feed-backup\.meta\.json|data/status\.json|sitemap\.xml)$' || true)"
 if [ -n "$unexpected" ]; then echo "ERROR: unexpected files changed:"; echo "$unexpected"; exit 1; fi
 if [ -z "$(git status --porcelain -- $FILES)" ]; then echo "No feed changes to commit."; exit 0; fi
 auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
@@ -132,11 +138,69 @@ PYEOF
     fi
   done
   python3 -m json.tool data/feed.json > /dev/null
+  # FEED_SPLIT_ALLOWLIST_FIX_20261227: regenerate the split catalog
+  # from the MERGED feed (never copy the hunt's splits: after a union
+  # merge they can disagree with feed.json, and the app would serve a
+  # stale catalog). Same shapes as FEED_SPLIT_V479 in free_ai_hunt.py.
+  python3 - <<'PYEOF'
+import datetime, json, os
+feed = json.load(open("data/feed.json", encoding="utf-8"))
+parts = {}
+for kind, name in (("movie", "movies"), ("series", "series"),
+                   ("natok", "natoks")):
+    sub = [e for e in feed if isinstance(e, dict) and e.get("kind") == kind]
+    parts[name] = len(sub)
+    with open(os.path.join("data", "feed-" + name + ".json"), "w",
+              encoding="utf-8") as fh:
+        fh.write(json.dumps(sub, ensure_ascii=False,
+                            separators=(",", ":")) + "\n")
+other = [e for e in feed if isinstance(e, dict)
+         and e.get("kind") not in ("movie", "series", "natok")]
+if other:
+    parts["other"] = len(other)
+    with open(os.path.join("data", "feed-other.json"), "w",
+              encoding="utf-8") as fh:
+        fh.write(json.dumps(other, ensure_ascii=False,
+                            separators=(",", ":")) + "\n")
+elif os.path.exists(os.path.join("data", "feed-other.json")):
+    os.remove(os.path.join("data", "feed-other.json"))
+ver = ""
+try:
+    ver = json.load(open("data/status.json",
+                         encoding="utf-8")).get("version", "")
+except Exception:
+    pass
+if not ver:
+    try:
+        ver = json.load(open("data/feed-index.json",
+                             encoding="utf-8")).get("version", "")
+    except Exception:
+        pass
+with open(os.path.join("data", "feed-index.json"), "w",
+          encoding="utf-8") as fh:
+    fh.write(json.dumps(
+        {"version": ver, "total": len(feed), "parts": parts,
+         "generatedAt": datetime.datetime.now(
+             datetime.timezone(datetime.timedelta(hours=6))).isoformat(),
+         "note": "FEED_SPLIT split catalog; "
+                 "feed.json fallback on mismatch"},
+        ensure_ascii=False, indent=1) + "\n")
+print(f"split regenerated from merged feed: total {len(feed)} {parts}")
+PYEOF
 }
 for i in 1 2 3 4 5; do
   merge_onto_latest
   for f in $FILES; do if [ -e "$f" ]; then git add -- "$f"; fi; done
   if git diff --cached --quiet; then echo "Nothing left to commit after merge."; exit 0; fi
+  # Same secret-shape scan as the workflow gate, applied to ALL staged
+  # files (split catalog included) before any checkpoint publish.
+  pattern='(AIza[0-9A-Za-z_-]{20,}|gsk_[0-9A-Za-z_-]{20,}|sk-or-v1-[0-9A-Za-z_-]{20,}|gh[pousr]_[0-9A-Za-z]{20,}|github_pat_[0-9A-Za-z_]{20,}|xox[baprs]-[0-9A-Za-z-]{10,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----)'
+  # NOTE: no grep -q here — with pipefail, grep -q exiting on first
+  # match SIGPIPEs the upstream greps on the huge one-line feed diff
+  # and the scan silently passes (verified in local simulation).
+  if git diff --cached -U0 | grep -E '^\+' | grep -Ev '^\+\+\+' | grep -E "$pattern" > /dev/null; then
+    echo "ERROR: possible secret in staged changes; refusing to commit"; exit 1
+  fi
   git commit -m "Free AI hunt: add verified movies, natoks and series episodes"
   if gitc_net push origin HEAD:main; then echo "Pushed on attempt $i"; exit 0; fi
   echo "Push rejected (concurrent writer), re-merging, attempt $i of 5"; sleep $((5 * i))
