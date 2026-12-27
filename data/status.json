@@ -1,16 +1,16 @@
 {
- "checkedAt": "2026-12-27T19:40:16.982056+06:00",
+ "checkedAt": "2026-12-27T19:41:17.914922+06:00",
  "liveChannels": 102,
  "recentFixes": [
-  "সাইটের সব কিছু প্রিমিয়াম পলিশ: গিল্ট-ফ্রেম গোল্ড, কার্ড/হিরো/ট্যাব/সার্চ/লাইভ টিভি/ডিটেইল (v484)",
-  "Duplicate fix: Uri (2019) + Table No. 21 (2013) এক কপি করে রাখা, যাচাই করা metadata fill (v483)",
-  "Master Plan finish: EPG (Al Jazeera/ABC official), screen-lock fix, offline page, assetlinks, metadata fills, Sangdil label fix (v482)"
+  "নতুন রং/স্টাইল: মিডনাইট নেভি + বেগুনি-লাল গ্রেডিয়েন্ট, গোল্ড গিল্ট লুক বদলে (v486)",
+  "প্রিমিয়াম বিউটি ২: সিনেমাটিক হিরো, Top 10, ডিটেইল পোস্টার-ব্লার, Continue Watching উন্নত (v485)",
+  "সাইটের সব কিছু প্রিমিয়াম পলিশ (v484)"
  ],
  "titles": {
-  "total": 6209,
   "movies": 2954,
+  "natoks": 2664,
   "series": 591,
-  "natoks": 2664
+  "total": 6209
  },
- "version": "v484"
+ "version": "v486"
 }
