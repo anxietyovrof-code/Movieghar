@@ -1,28 +1,28 @@
 {
  "addedLast7Days": {
-  "movie": 225,
-  "natok": 273,
-  "series": 50
+  "movie": 238,
+  "natok": 284,
+  "series": 55
  },
- "addedLast7DaysTotal": 548,
+ "addedLast7DaysTotal": 577,
  "bugScan": {
-  "checkedAt": "2026-12-27T00:26:48.006625+00:00",
-  "entries": 6175,
+  "checkedAt": "2026-12-27T12:25:24.584773+00:00",
+  "entries": 6202,
   "counts": {
-   "missing poster": 5390,
-   "missing year": 13,
-   "missing genre": 11,
-   "missing cast": 677,
+   "missing poster": 5414,
+   "missing year": 12,
+   "missing genre": 2,
+   "missing cast": 678,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
    "series no episodes": 0,
    "statusAgeHours": 0.0,
    "swPrefix": "movieghar",
-   "swVersion": "v478",
-   "brandMovieghar": 30,
+   "swVersion": "v484",
+   "brandMovieghar": 37,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 43,
+   "singleEpisodeSeries": 44,
    "singleEpisodeSample": [
     "Tin Bekarer Kormoshala",
     "Mach Konna",
@@ -37,10 +37,10 @@
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 586,
-    "episodes": 28250,
-    "singleEpisodeSeries": 36,
-    "gappedSeries": 73,
+    "series": 591,
+    "episodes": 28300,
+    "singleEpisodeSeries": 37,
+    "gappedSeries": 72,
     "reminderQueue": [
      {
       "name": "Betrothed to my Sisters Ex Anime Times",
@@ -400,6 +400,19 @@
       ]
      },
      {
+      "name": "Kacher Putul",
+      "providerName": "NTV Natok (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-27",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
+     },
+     {
       "name": "Masamune-kun's Revenge Full English Dub",
       "providerName": "Crunchyroll (Official)",
       "episodes": 1,
@@ -437,32 +450,19 @@
        "single-episode",
        "recently active (running?)"
       ]
-     },
-     {
-      "name": "Paatal Lok पाताल लोक",
-      "providerName": "Prime Video India (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-16",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)"
-      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 28250,
+   "totalEpisodes": 28300,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "metadataPct": {
     "cast": 77.0,
-    "genre": 99.6,
-    "rating": 28.5,
+    "genre": 99.9,
+    "rating": 28.6,
     "poster": 12.7,
-    "director": 31.8
+    "director": 32.0
    },
    "aiRulesMarker": "ALL_AI_SAME_RULES_V429",
    "aiBrainMarker": "SITE_STRONG_V431",
@@ -474,33 +474,39 @@
    ],
    "freshness": {
     "rule": "কোড/ডেটা পুরনো হলেই দ্রুত আপডেট; সবকিছু সবসময় নতুন রাখতে হবে (guide rules 11-13)",
-    "bugs": [],
+    "bugs": [
+     "stale: manifest version v483 != sw v484"
+    ],
     "proposals": [],
-    "autoFixable": [],
+    "autoFixable": [
+     "manifest.webmanifest version"
+    ],
     "swPrefix": "movieghar",
-    "swVersion": "v478",
+    "swVersion": "v484",
     "statusAgeHours": 0.0,
-    "statusTitles": 6175,
-    "appVersion": "v478",
-    "manifestVersion": "v478",
+    "statusTitles": 6202,
+    "appVersion": "v484",
+    "manifestVersion": "v483",
     "sitemapLastmod": "2026-12-27",
-    "backupAgeHours": 17.0,
+    "backupAgeHours": 0.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-27",
     "daysSinceNewest": 0,
-    "fresh": true
+    "fresh": false
    },
    "oembedSampleDead": []
   },
   "bugs": [
-   "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club"
+   "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
+   "stale: manifest version v483 != sw v484"
   ],
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "poster-upgrade mode repairs posters hourly",
-   "43 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 36 single-episode + 73 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "44 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 37 single-episode + 72 gapped series on the hourly watch queue (see counts.episodeWatch)",
+   "az-maintain auto-refreshes stale derived files this run: manifest.webmanifest version"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
@@ -512,7 +518,8 @@
    ],
    "fixedCount": 2,
    "remainingBugs": [
-    "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club"
+    "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
+    "stale: manifest version v483 != sw v484"
    ],
    "converged": false
   },
@@ -545,7 +552,7 @@
     "bug-scan + Mistral fix proposals (player frozen)",
     "health: both hosts live, versions equal, feed sane"
    ],
-   "bugsRemaining": 1,
+   "bugsRemaining": 2,
    "bugAiStatus": "unavailable",
    "failover": {
     "coordinator": {
@@ -616,12 +623,12 @@
     "mistral": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 231
+     "latencyMs": 232
     },
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 88
+     "latencyMs": 73
     }
    }
   },
@@ -633,12 +640,12 @@
   ]
  },
  "byKind": {
-  "movie": 2939,
-  "natok": 2650,
-  "series": 586
+  "movie": 2950,
+  "natok": 2661,
+  "series": 591
  },
  "complaints": {
-  "checkedAt": "2026-12-27T00:26:34.833504+00:00",
+  "checkedAt": "2026-12-27T12:25:11.701349+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -5944,22 +5951,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 17.0,
-   "entries": 6127,
+   "ageHours": 0.0,
+   "entries": 6202,
    "present": true
   },
   "checkedDate": "2026-12-27",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 6175,
+  "feedEntries": 6202,
   "hosts": [
    {
-    "feedEntries": 6178,
+    "feedEntries": 6199,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 6178,
+    "feedEntries": 6199,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -5982,18 +5989,10 @@
   "site": "Movieghar",
   "status": "ok",
   "swPrefix": "movieghar",
-  "swVersion": 478,
+  "swVersion": 484,
   "verdict": "ok"
  },
  "importLog": [
-  {
-   "date": "2026-12-26",
-   "duplicateIds": 0,
-   "mode": "dup-check",
-   "proposals": 1,
-   "reviewQueue": 1,
-   "scanned": 6119
-  },
   {
    "date": "2026-12-26",
    "duplicateIds": 0,
@@ -6225,6 +6224,14 @@
    "proposals": 2,
    "reviewQueue": 2,
    "scanned": 6175
+  },
+  {
+   "date": "2026-12-27",
+   "duplicateIds": 0,
+   "mode": "dup-check",
+   "proposals": 1,
+   "reviewQueue": 1,
+   "scanned": 6202
   }
  ],
  "lastRestore": {
@@ -6243,28 +6250,67 @@
    "keep": "ft. Ziaul Faruq Apurba",
    "keepYoutubeId": "SvpSTM6xMQs",
    "reason": "same name+year+language ft ziaul faruq apurba (2017, বাংলা)"
-  },
-  {
-   "drop": [
-    "Table No. 21"
-   ],
-   "dropYoutubeIds": [
-    "Un8JMyZDg0E"
-   ],
-   "keep": "Table No. 21",
-   "keepYoutubeId": "Ma0kJ52-XNY",
-   "reason": "same name+year+language table no 21 (2013, হিন্দি)"
   }
  ],
  "mergeProposalsDate": "2026-12-27",
- "moviesTotal": 2939,
- "moviesWithCast": 2262,
- "moviesWithGenre": 2928,
+ "moviesTotal": 2950,
+ "moviesWithCast": 2272,
+ "moviesWithGenre": 2948,
  "newestTitles": [
   {
    "addedDate": "2026-12-27",
    "kind": "natok",
+   "name": "শঙ্খ সকাল প্রকৃতি"
+  },
+  {
+   "addedDate": "2026-12-27",
+   "kind": "natok",
    "name": "ভালো থেকো প্রিয়"
+  },
+  {
+   "addedDate": "2026-12-27",
+   "kind": "movie",
+   "name": "Uri: The Surgical Strike"
+  },
+  {
+   "addedDate": "2026-12-27",
+   "kind": "movie",
+   "name": "Unn Sawali"
+  },
+  {
+   "addedDate": "2026-12-27",
+   "kind": "movie",
+   "name": "Sathamanam Bhavathi (S/O Krishnamurthy)"
+  },
+  {
+   "addedDate": "2026-12-27",
+   "kind": "natok",
+   "name": "Rumal O Valobasha (রুমাল ও ভালোবাসা)"
+  },
+  {
+   "addedDate": "2026-12-27",
+   "kind": "movie",
+   "name": "Ramdhanu"
+  },
+  {
+   "addedDate": "2026-12-27",
+   "kind": "series",
+   "name": "Mohabbat Ka Guroor"
+  },
+  {
+   "addedDate": "2026-12-27",
+   "kind": "natok",
+   "name": "Khola Janala (খোলা জানালা)"
+  },
+  {
+   "addedDate": "2026-12-27",
+   "kind": "natok",
+   "name": "Kheyal (খেয়াল)"
+  },
+  {
+   "addedDate": "2026-12-27",
+   "kind": "movie",
+   "name": "Kala Shah Kala"
   },
   {
    "addedDate": "2026-12-27",
@@ -6274,104 +6320,54 @@
   {
    "addedDate": "2026-12-27",
    "kind": "natok",
-   "name": "Gojodontini"
+   "name": "Jol Bou (জলবউ)"
+  },
+  {
+   "addedDate": "2026-12-27",
+   "kind": "movie",
+   "name": "Hello Guru Prema Kosame (Dumdaar Khiladi)"
   },
   {
    "addedDate": "2026-12-27",
    "kind": "series",
-   "name": "Dahaad"
+   "name": "Hamesha Ke Liye Juda"
   },
   {
-   "addedDate": "2026-12-26",
+   "addedDate": "2026-12-27",
    "kind": "natok",
-   "name": "রোমিও (Romeo)"
+   "name": "Gorib Beshe Kotipoti 11"
   },
   {
-   "addedDate": "2026-12-26",
-   "kind": "natok",
-   "name": "রাজনীতি"
-  },
-  {
-   "addedDate": "2026-12-26",
-   "kind": "natok",
-   "name": "মেঘমিলন"
-  },
-  {
-   "addedDate": "2026-12-26",
-   "kind": "natok",
-   "name": "ভালোবাসার মায়াজাল (Bhalobashar Mayajal)"
-  },
-  {
-   "addedDate": "2026-12-26",
-   "kind": "natok",
-   "name": "বউ বেশি বুঝে"
-  },
-  {
-   "addedDate": "2026-12-26",
-   "kind": "natok",
-   "name": "প্রেমিকা আবশ্যক (Premika Abosshok)"
-  },
-  {
-   "addedDate": "2026-12-26",
-   "kind": "natok",
-   "name": "ধড়িবাজ গোপাল"
-  },
-  {
-   "addedDate": "2026-12-26",
-   "kind": "natok",
-   "name": "ঢাকাইয়া জামাই Dhakaiya Jamai"
-  },
-  {
-   "addedDate": "2026-12-26",
-   "kind": "natok",
-   "name": "জাহান্নাম ২"
-  },
-  {
-   "addedDate": "2026-12-26",
-   "kind": "natok",
-   "name": "ছাপোষা (Chaposha)"
-  },
-  {
-   "addedDate": "2026-12-26",
-   "kind": "natok",
-   "name": "এখানে তো কোন ভুল ছিলো না (Ekhane To Kono Bhul Chilo Na)"
-  },
-  {
-   "addedDate": "2026-12-26",
-   "kind": "natok",
-   "name": "অন্ধ জলছবি (Ondho Jolchobi)"
-  },
-  {
-   "addedDate": "2026-12-26",
-   "kind": "series",
-   "name": "Zulm - 𝐂𝐂 - 20 Nov 23 - Sponsored By Happilac Paint Sandal Cosmetics Nisa Collagen Booster"
-  },
-  {
-   "addedDate": "2026-12-26",
+   "addedDate": "2026-12-27",
    "kind": "movie",
-   "name": "Zombivli"
+   "name": "Goreyan Nu Daffa Karo"
   },
   {
-   "addedDate": "2026-12-26",
+   "addedDate": "2026-12-27",
    "kind": "natok",
-   "name": "Tepantorer Math Periye (তেপান্তরের মাঠ পেরিয়ে)"
+   "name": "Gojodontini"
   },
   {
-   "addedDate": "2026-12-26",
+   "addedDate": "2026-12-27",
+   "kind": "movie",
+   "name": "Ekai Eksho (Khaleja)"
+  },
+  {
+   "addedDate": "2026-12-27",
    "kind": "natok",
-   "name": "Tar Nam Crescent Thimam"
+   "name": "Dui Shalike Shukh (দুই শালিকে সুখ)"
   }
  ],
  "providerHealth": {
   "mistral": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 231
+   "latencyMs": 232
   },
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 88
+   "latencyMs": 73
   }
  },
  "reviewQueue": [
@@ -6385,17 +6381,6 @@
     "SvpSTM6xMQs",
     "X3-PacPBlY4"
    ]
-  },
-  {
-   "copies": 2,
-   "language": "হিন্দি",
-   "name": "table no 21",
-   "reason": "same name+year+language; verify same film before deleting one",
-   "year": "2013",
-   "youtubeIds": [
-    "Ma0kJ52-XNY",
-    "Un8JMyZDg0E"
-   ]
   }
  ],
  "searchLearning": {
@@ -6405,18 +6390,18 @@
    "lastDate": "2026-12-27"
   },
   "bangladeshi-movie": {
-   "adds": 0.7,
+   "adds": 0.6,
    "checks": 39.6,
    "lastDate": "2026-12-27"
   },
   "bengali-dubbed": {
    "adds": 0.5,
-   "checks": 173.8,
+   "checks": 174.4,
    "lastDate": "2026-12-27"
   },
   "cartoon-animation": {
    "adds": 0.5,
-   "checks": 117.6,
+   "checks": 117.8,
    "lastDate": "2026-12-27"
   },
   "documentary": {
@@ -6436,7 +6421,7 @@
   },
   "islamic-priority": {
    "adds": 0.5,
-   "checks": 149.0,
+   "checks": 150.1,
    "lastDate": "2026-12-27"
   },
   "kolkata-regional": {
@@ -6445,33 +6430,33 @@
    "lastDate": "2026-12-27"
   },
   "natok": {
-   "adds": 2.5,
+   "adds": 2.2,
    "checks": 79.5,
    "lastDate": "2026-12-27"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 31.4,
+   "checks": 32.3,
    "lastDate": "2026-12-27"
   },
   "request": {
    "adds": 0.0,
-   "checks": 178.3,
+   "checks": 176.5,
    "lastDate": "2026-12-27"
   },
   "series": {
-   "adds": 1.7,
+   "adds": 1.5,
    "checks": 79.5,
    "lastDate": "2026-12-27"
   },
   "telefilm": {
-   "adds": 1.9,
+   "adds": 2.7,
    "checks": 39.6,
    "lastDate": "2026-12-27"
   },
   "urdu-dubbed": {
-   "adds": 1.0,
-   "checks": 132.2,
+   "adds": 0.9,
+   "checks": 137.0,
    "lastDate": "2026-12-27"
   },
   "urdu-movie": {
@@ -6480,12 +6465,12 @@
    "lastDate": "2026-12-27"
   },
   "web-series": {
-   "adds": 1.4,
+   "adds": 1.3,
    "checks": 39.6,
    "lastDate": "2026-12-27"
   },
   "world-movie": {
-   "adds": 0.9,
+   "adds": 0.8,
    "checks": 79.5,
    "lastDate": "2026-12-27"
   }
@@ -6500,6 +6485,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "Traceback (most recent call last):\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 10277, in main\n    rc = _main()\n         ^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 8784, in _main\n    _write_feed(args.root, feed, style=\"pretty\")\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 3017, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2847, in _validate_feed_candidate\n    raise FeedGuardError(\nFeedGuardError: news-provider entry refused (FREE_AI_GUIDE rule 1): 'BanglaVision NEWS (Official)'"
  },
- "totalTitles": 6175,
+ "totalTitles": 6202,
  "windowDays": 7
 }
