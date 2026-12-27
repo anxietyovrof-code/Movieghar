@@ -1,11 +1,11 @@
 {
- "version": "v476",
- "total": 6160,
+ "version": "v479",
+ "total": 6178,
  "parts": {
-  "movies": 2936,
-  "series": 581,
-  "natoks": 2643
+  "movies": 2942,
+  "series": 586,
+  "natoks": 2650
  },
- "generatedAt": "2026-12-26T19:11:49.999545+06:00",
- "note": "FEED_SPLIT: regenerated Stage 2 from live feed; app falls back to data/feed.json if counts mismatch status"
+ "generatedAt": "2026-12-27T06:24:28.208600+06:00",
+ "note": "FEED_SPLIT_V479 split catalog; feed.json fallback on mismatch"
 }

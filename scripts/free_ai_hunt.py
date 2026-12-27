@@ -3127,6 +3127,43 @@ def _write_feed(root, feed, style="repo", allow_dead_ids=frozenset()):
         _validate_feed_candidate(reparsed, baseline_info["feed"])
         _atomic_write_text(path, text)
         _refresh_status_for_feed(root, reparsed)
+        # FEED_SPLIT_V479: write split catalog + index in the SAME commit
+        # so the app never sees stale parts. feed.json stays untouched as
+        # fallback; split failure must never fail the feed write.
+        try:
+            _parts = {}
+            for _kind, _name in (("movie", "movies"), ("series", "series"),
+                                 ("natok", "natoks")):
+                _sub = [e for e in reparsed if e.get("kind") == _kind]
+                _parts[_name] = len(_sub)
+                _atomic_write_text(
+                    os.path.join(root, "data", "feed-" + _name + ".json"),
+                    json.dumps(_sub, ensure_ascii=False,
+                               separators=(",", ":")) + "\n")
+            _other = [e for e in reparsed
+                      if e.get("kind") not in ("movie", "series", "natok")]
+            if _other:
+                _parts["other"] = len(_other)
+                _atomic_write_text(
+                    os.path.join(root, "data", "feed-other.json"),
+                    json.dumps(_other, ensure_ascii=False,
+                               separators=(",", ":")) + "\n")
+            _ver = "v479"
+            try:
+                _ver = json.load(open(os.path.join(
+                    root, "data", "status.json"), encoding="utf-8")).get(
+                    "version", _ver)
+            except Exception:
+                pass
+            _atomic_write_text(
+                os.path.join(root, "data", "feed-index.json"),
+                json.dumps({"version": _ver, "total": len(reparsed),
+                            "parts": _parts,
+                            "note": "FEED_SPLIT split catalog; "
+                                    "feed.json fallback on mismatch"},
+                           ensure_ascii=False, indent=1) + "\n")
+        except Exception as _e:
+            log(f"  feed split write skipped: {_e}")
     except _WatchdogTimeout:
         log("WATCHDOG: mode exceeded its hard budget — deferred "
             "safely to the next hourly attempt (not a run failure). "
