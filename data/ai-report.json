@@ -1,28 +1,28 @@
 {
  "addedLast7Days": {
-  "movie": 242,
+  "movie": 243,
   "natok": 287,
   "series": 55
  },
- "addedLast7DaysTotal": 584,
+ "addedLast7DaysTotal": 585,
  "bugScan": {
-  "checkedAt": "2026-12-27T13:26:22.304538+00:00",
-  "entries": 6209,
+  "checkedAt": "2026-12-27T14:29:37.603838+00:00",
+  "entries": 6210,
   "counts": {
-   "missing poster": 5421,
+   "missing poster": 5390,
    "missing year": 12,
    "missing genre": 2,
-   "missing cast": 678,
+   "missing cast": 679,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
    "series no episodes": 0,
    "statusAgeHours": 0.0,
    "swPrefix": "movieghar",
-   "swVersion": "v484",
+   "swVersion": "v486",
    "brandMovieghar": 37,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 44,
+   "singleEpisodeSeries": 43,
    "singleEpisodeSample": [
     "Tin Bekarer Kormoshala",
     "Mach Konna",
@@ -38,9 +38,9 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 591,
-    "episodes": 28302,
-    "singleEpisodeSeries": 37,
-    "gappedSeries": 72,
+    "episodes": 28328,
+    "singleEpisodeSeries": 36,
+    "gappedSeries": 73,
     "reminderQueue": [
      {
       "name": "Betrothed to my Sisters Ex Anime Times",
@@ -400,19 +400,6 @@
       ]
      },
      {
-      "name": "Kacher Putul",
-      "providerName": "NTV Natok (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-27",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)"
-      ]
-     },
-     {
       "name": "Masamune-kun's Revenge Full English Dub",
       "providerName": "Crunchyroll (Official)",
       "episodes": 1,
@@ -450,18 +437,31 @@
        "single-episode",
        "recently active (running?)"
       ]
+     },
+     {
+      "name": "Paatal Lok पाताल लोक",
+      "providerName": "Prime Video India (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-16",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 28302,
+   "totalEpisodes": 28328,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "metadataPct": {
     "cast": 77.0,
     "genre": 99.9,
     "rating": 28.6,
-    "poster": 12.7,
+    "poster": 13.2,
     "director": 32.1
    },
    "aiRulesMarker": "ALL_AI_SAME_RULES_V429",
@@ -475,20 +475,20 @@
    "freshness": {
     "rule": "কোড/ডেটা পুরনো হলেই দ্রুত আপডেট; সবকিছু সবসময় নতুন রাখতে হবে (guide rules 11-13)",
     "bugs": [
-     "stale: manifest version v483 != sw v484"
+     "stale: manifest version v459 != sw v486"
     ],
     "proposals": [],
     "autoFixable": [
      "manifest.webmanifest version"
     ],
     "swPrefix": "movieghar",
-    "swVersion": "v484",
+    "swVersion": "v486",
     "statusAgeHours": 0.0,
-    "statusTitles": 6209,
-    "appVersion": "v484",
-    "manifestVersion": "v483",
+    "statusTitles": 6210,
+    "appVersion": "v486",
+    "manifestVersion": "v459",
     "sitemapLastmod": "2026-12-27",
-    "backupAgeHours": 1.0,
+    "backupAgeHours": 2.1,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-27",
     "daysSinceNewest": 0,
@@ -498,14 +498,14 @@
   },
   "bugs": [
    "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
-   "stale: manifest version v483 != sw v484"
+   "stale: manifest version v459 != sw v486"
   ],
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "poster-upgrade mode repairs posters hourly",
-   "44 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 37 single-episode + 72 gapped series on the hourly watch queue (see counts.episodeWatch)",
+   "43 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 36 single-episode + 73 gapped series on the hourly watch queue (see counts.episodeWatch)",
    "az-maintain auto-refreshes stale derived files this run: manifest.webmanifest version"
   ],
   "note": "code/player never auto-edited; proposals need review",
@@ -519,7 +519,7 @@
    "fixedCount": 2,
    "remainingBugs": [
     "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
-    "stale: manifest version v483 != sw v484"
+    "stale: manifest version v459 != sw v486"
    ],
    "converged": false
   },
@@ -623,7 +623,7 @@
     "mistral": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 267
+     "latencyMs": 285
     },
     "openrouter": {
      "ok": 0,
@@ -640,12 +640,12 @@
   ]
  },
  "byKind": {
-  "movie": 2954,
+  "movie": 2955,
   "natok": 2664,
   "series": 591
  },
  "complaints": {
-  "checkedAt": "2026-12-27T13:26:11.928916+00:00",
+  "checkedAt": "2026-12-27T14:29:29.239042+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -5951,13 +5951,13 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 1.0,
+   "ageHours": 2.1,
    "entries": 6202,
    "present": true
   },
   "checkedDate": "2026-12-27",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 6209,
+  "feedEntries": 6210,
   "hosts": [
    {
     "feedEntries": 6209,
@@ -5989,18 +5989,10 @@
   "site": "Movieghar",
   "status": "ok",
   "swPrefix": "movieghar",
-  "swVersion": 484,
+  "swVersion": 486,
   "verdict": "ok"
  },
  "importLog": [
-  {
-   "date": "2026-12-26",
-   "duplicateIds": 0,
-   "mode": "dup-check",
-   "proposals": 1,
-   "reviewQueue": 1,
-   "scanned": 6122
-  },
   {
    "date": "2026-12-26",
    "duplicateIds": 0,
@@ -6232,6 +6224,14 @@
    "proposals": 1,
    "reviewQueue": 1,
    "scanned": 6209
+  },
+  {
+   "date": "2026-12-27",
+   "duplicateIds": 0,
+   "mode": "dup-check",
+   "proposals": 1,
+   "reviewQueue": 1,
+   "scanned": 6210
   }
  ],
  "lastRestore": {
@@ -6253,9 +6253,9 @@
   }
  ],
  "mergeProposalsDate": "2026-12-27",
- "moviesTotal": 2954,
+ "moviesTotal": 2955,
  "moviesWithCast": 2276,
- "moviesWithGenre": 2952,
+ "moviesWithGenre": 2953,
  "newestTitles": [
   {
    "addedDate": "2026-12-27",
@@ -6340,6 +6340,11 @@
   {
    "addedDate": "2026-12-27",
    "kind": "movie",
+   "name": "Jagame Maaya"
+  },
+  {
+   "addedDate": "2026-12-27",
+   "kind": "movie",
    "name": "Hello Guru Prema Kosame (Dumdaar Khiladi)"
   },
   {
@@ -6351,18 +6356,13 @@
    "addedDate": "2026-12-27",
    "kind": "natok",
    "name": "Gorvo (গর্ভ)"
-  },
-  {
-   "addedDate": "2026-12-27",
-   "kind": "natok",
-   "name": "Gorib Beshe Kotipoti 11"
   }
  ],
  "providerHealth": {
   "mistral": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 267
+   "latencyMs": 285
   },
   "openrouter": {
    "ok": 0,
@@ -6390,18 +6390,18 @@
    "lastDate": "2026-12-27"
   },
   "bangladeshi-movie": {
-   "adds": 0.6,
+   "adds": 0.5,
    "checks": 39.6,
    "lastDate": "2026-12-27"
   },
   "bengali-dubbed": {
    "adds": 0.5,
-   "checks": 174.4,
+   "checks": 175.0,
    "lastDate": "2026-12-27"
   },
   "cartoon-animation": {
    "adds": 0.5,
-   "checks": 117.8,
+   "checks": 118.0,
    "lastDate": "2026-12-27"
   },
   "documentary": {
@@ -6421,7 +6421,7 @@
   },
   "islamic-priority": {
    "adds": 0.5,
-   "checks": 150.1,
+   "checks": 148.1,
    "lastDate": "2026-12-27"
   },
   "kolkata-regional": {
@@ -6430,33 +6430,33 @@
    "lastDate": "2026-12-27"
   },
   "natok": {
-   "adds": 2.2,
+   "adds": 2.0,
    "checks": 79.5,
    "lastDate": "2026-12-27"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 32.3,
+   "checks": 33.1,
    "lastDate": "2026-12-27"
   },
   "request": {
    "adds": 0.0,
-   "checks": 176.5,
+   "checks": 177.8,
    "lastDate": "2026-12-27"
   },
   "series": {
-   "adds": 1.5,
+   "adds": 1.4,
    "checks": 79.5,
    "lastDate": "2026-12-27"
   },
   "telefilm": {
-   "adds": 2.7,
+   "adds": 2.4,
    "checks": 39.6,
    "lastDate": "2026-12-27"
   },
   "urdu-dubbed": {
-   "adds": 0.9,
-   "checks": 137.0,
+   "adds": 0.8,
+   "checks": 135.3,
    "lastDate": "2026-12-27"
   },
   "urdu-movie": {
@@ -6465,12 +6465,12 @@
    "lastDate": "2026-12-27"
   },
   "web-series": {
-   "adds": 1.3,
+   "adds": 1.2,
    "checks": 39.6,
    "lastDate": "2026-12-27"
   },
   "world-movie": {
-   "adds": 0.8,
+   "adds": 0.7,
    "checks": 79.5,
    "lastDate": "2026-12-27"
   }
@@ -6485,6 +6485,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "Traceback (most recent call last):\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 10277, in main\n    rc = _main()\n         ^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 8784, in _main\n    _write_feed(args.root, feed, style=\"pretty\")\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 3017, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2847, in _validate_feed_candidate\n    raise FeedGuardError(\nFeedGuardError: news-provider entry refused (FREE_AI_GUIDE rule 1): 'BanglaVision NEWS (Official)'"
  },
- "totalTitles": 6209,
+ "totalTitles": 6210,
  "windowDays": 7
 }
