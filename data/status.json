@@ -1,16 +1,16 @@
 {
- "checkedAt": "2026-12-27T09:21:35.266846+06:00",
+ "checkedAt": "2026-12-27T13:53:45.111102+06:00",
  "liveChannels": 102,
  "recentFixes": [
+  "Duplicate fix: Uri (2019) + Table No. 21 (2013) এক কপি করে রাখা, যাচাই করা metadata fill (v483)",
   "Master Plan finish: EPG (Al Jazeera/ABC official), screen-lock fix, offline page, assetlinks, metadata fills, Sangdil label fix (v482)",
-  "Master checklist: director search + admin daily-added/deployment report (v481)",
-  "SEO + Telegram/deep-link share + feed split fallback (v480)"
+  "Master checklist: director search + admin daily-added/deployment report (v481)"
  ],
  "titles": {
-  "total": 6184,
-  "movies": 2944,
-  "series": 587,
-  "natoks": 2653
+  "movies": 2943,
+  "natoks": 2656,
+  "series": 591,
+  "total": 6190
  },
- "version": "v482"
+ "version": "v483"
 }
