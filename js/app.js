@@ -2695,7 +2695,7 @@ const LIVE_CHANNELS = [
   // after 2026-12-07 12:55Z.
   // v344 CBC_DEAD_ID_V344: stored ID 5vfaDsMhCF4 dead (live recording not available, 2026-12-16 12:15 sweep), channel not live then — dead fixed ID REMOVED; liveChannel embed follows next live.
   { name: 'CBC News', nameBn: 'সিবিসি নিউজ', cat: 'intl', liveChannel: 'UCuFFtHWoLl5fauMMD5Ww2jA' },
-  { name: 'Fox Weather', nameBn: 'ফক্স ওয়েদার', cat: 'intl', youtubeId: 'IV_cer-SUCI', liveChannel: 'UC1FbPiXx59_ltnFVx7IxWow' },
+  { name: 'Fox Weather', nameBn: 'ফক্স ওয়েদার', cat: 'intl', youtubeId: 'wt6SIE7BXS8', liveChannel: 'UC1FbPiXx59_ltnFVx7IxWow' },
   // v176: ID refreshed 2026-12-08 18:15 sweep — old 70YWHdZlO7I ended
   // 2026-12-08T11:56:49Z; new ep_R2F9KSvg verified: oEmbed author
   // "CBS News", isLiveNow:true, play OK, started 2026-12-08T12:00:39Z,
