@@ -847,7 +847,7 @@ html{scroll-behavior:smooth}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #d4af37;outline-offset:2px}
 
 /* MASTER_PLAN_STAGE7_V369 */
-#mgStorageNotice{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));z-index:9997;background:#141414;color:#ffe9b8;border:1px solid rgba(212,175,55,.6);border-radius:14px;padding:.7rem .9rem;max-width:min(94vw,560px);display:flex;gap:.7rem;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.55);font-size:.9rem}
+#mgStorageNotice{position:fixed;left:12px;right:12px;margin:0 auto;bottom:calc(76px + env(safe-area-inset-bottom));z-index:9997;background:#141414;color:#ffe9b8;border:1px solid rgba(212,175,55,.6);border-radius:14px;padding:.6rem .8rem;width:auto;max-width:560px;max-height:32vh;overflow:auto;display:flex;gap:.7rem;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.55);font-size:.85rem;pointer-events:auto} /* BUGFIX_ROUND2_V492: was left:50% shrink-to-fit = 195px-wide 583px-tall column blocking grid taps on mobile; now a compact full-width bottom bar, only the bar itself takes taps */
 #mgStorageNotice .sh-chip{flex:0 0 auto;background:#d4af37;color:#000;font-weight:700}
 
 

@@ -59,7 +59,7 @@
 <link rel="preload" href="data/feed-index.json" as="fetch" crossorigin="anonymous"><!-- FEED_SPLIT_V479: small index first, split parts parallel, feed.json fallback; crossorigin REQUIRED to match fetch() CORS mode -->
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/master-upgrade.css"><!-- MASTER_STAGE3_13_V478 -->
-<link rel="stylesheet" href="css/finder.css" media="print" onload="this.media='all'"><!-- STAGE6_MOBILE_PERF_V473: finder modal CSS off the render-blocking path --><noscript><link rel="stylesheet" href="css/finder.css"></noscript>
+<link rel="stylesheet" href="css/finder.css"><!-- BUGFIX_ROUND2_V492: was media=print+inline onload, which CSP blocks, so finder CSS never applied on screen. 128 lines / ~11KB, normal load is fine. -->
 <!-- v23: hls.js is no longer loaded on every visit (624KB parsed before first
      paint). It loads on demand when an HLS channel is opened (see ensureHls). -->
 <!-- PERF_SMOOTH_V347: Supabase loads lazily on admin/cloud use, never blocks first paint -->
@@ -131,7 +131,7 @@
     <select id="filterIndustry" aria-label="Industry"></select>
     <select id="filterCountry" aria-label="Country"></select> <!-- MASTER_PLAN_STAGE17_V379 -->
     <select id="filterYear" aria-label="Year"></select>
-    <select id="filterProvider" aria-label="Provider"></select>
+    <select id="filterProvider" aria-label="Provider" style="display:none"></select><!-- BUGFIX_ROUND2_V492: shown by JS only when >=2 options -->
     <select id="filterStudio" aria-label="Studio"></select> <!-- MASTER_PLAN_STAGE21_V383 -->
     <select id="filterARated" aria-label="A-Rated"><option value="">All ratings</option><option value="1">A-Rated only</option></select> <!-- MASTER_PLAN_STAGE25_V387 -->
     <select id="filterSort" aria-label="Sort">
