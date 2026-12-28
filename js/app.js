@@ -4529,12 +4529,31 @@ function setTab(tab) {
   // tapped. Consent is session-only (S.adultEntered, never saved), so
   // leaving the tab and coming back asks again.
   if (tab !== 'adult') S.adultEntered = false;
+  /* KIDS_GATE_V490: Kids Mode must block the 18+ folder completely —
+     previously the age gate still opened and Yes entered. Kids state
+     lives in mgRoadmapV310 (settings box), read it directly. */
+  if (tab === 'adult') {
+    let _kids = false;
+    try { _kids = !!(JSON.parse(localStorage.getItem('mgRoadmapV310') || '{}').kids); } catch (e) {}
+    if (_kids) { toast('👶 Kids Mode চালু — 18+ বন্ধ আছে'); return; }
+  }
   if (tab === 'adult' && !S.adultEntered) { showModal('adultGateModal'); return; }
   S.tab = tab; S.gridShown = 24; if (tab === 'livetv') S.liveCustomShown = 50;
   // v171: remember the tab so a refresh lands back on the same tab (Series,
   // 18+ etc.) instead of Home. Saved only on a real switch — the 18+ gate
   // above returns early, so a blocked adult tap never saves 'adult'.
   LS.set('tab', tab);
+  /* TAB_DEEPLINK_V490: keep ?tab= in the URL so the current tab is
+     shareable/bookmarkable; home stays clean. replaceState only —
+     no history spam, Back behaviour unchanged. Skip while a ?watch=
+     detail link is open so its URL is not clobbered. */
+  try {
+    const _qs = new URLSearchParams(location.search);
+    if (!_qs.has('watch')) {
+      const _want = tab === 'home' ? '' : '?tab=' + tab;
+      if (location.search !== _want) history.replaceState(null, '', location.pathname + _want + location.hash);
+    }
+  } catch (e) {}
   const as = $('#adultSites'); if (as) as.hidden = tab !== 'adult';
   const lc = $('#liveCats'); if (lc) lc.hidden = tab !== 'livetv';
   const flt = $('#filters'); if (flt) flt.style.display = (tab === 'adult' || tab === 'livetv') ? 'none' : ''; /* v242: genre/lang filters do nothing on 18+/Live TV */
@@ -9384,7 +9403,18 @@ async function init() {
   const savedTab = LS.get('tab', 'home');
   const navType = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0] || {}).type;
   const restoreTab = (savedTab === 'adult' && navType !== 'reload') ? 'home' : savedTab;
-  setTab(VALID_TABS.includes(restoreTab) ? restoreTab : 'home');
+  /* TAB_DEEPLINK_V490: ?tab= deep link (APK shortcuts / shared links).
+     Explicit URL wins over the saved tab; aliases live->livetv etc.;
+     unknown values fall back to the saved tab. 'adult' still goes
+     through the every-tap age gate inside setTab (never bypassed).
+     A ?watch= title link keeps priority for its detail modal. */
+  const TAB_ALIASES = { live: 'livetv', 'live-tv': 'livetv', tv: 'livetv', movie: 'movies', natoks: 'natok', serieses: 'series', cartoons: 'cartoon', list: 'watchlist' };
+  let urlTab = '';
+  try { urlTab = (new URLSearchParams(location.search).get('tab') || '').toLowerCase().trim(); } catch (e) {}
+  urlTab = TAB_ALIASES[urlTab] || urlTab;
+  const startTab = VALID_TABS.includes(urlTab) ? urlTab
+    : (VALID_TABS.includes(restoreTab) ? restoreTab : 'home');
+  setTab(startTab);
   // v23: custom repos used to be fetched (up to 6 sequential network
   // round-trips) BEFORE the first paint. They only feed the providers
   // section below the fold, so load them after the first render instead;
@@ -9911,8 +9941,10 @@ if ('serviceWorker' in navigator) {
   document.body.classList.toggle('mg-reduce-motion',!!S.reduceMotion);
   const tr=document.getElementById('trendingSec');if(tr&&S.hideTrending)tr.style.display='none';else if(tr)tr.style.display='';
   const gm=document.getElementById('gemsSec');if(gm&&S.hideGems)gm.style.display='none';else if(gm)gm.style.display='';
+  const _at=document.querySelector('#tabs .tab[data-tab="adult"]');if(_at)_at.style.display=S.kids?'none':''; /* KIDS_GATE_V490 */
   document.querySelectorAll('img').forEach(im=>{if(!im.loading)im.loading='lazy';im.decoding='async';
-   if(S.dataSaver&&im.src&&im.src.includes('maxresdefault'))im.src=im.src.replace('maxresdefault','hqdefault')});
+   /* DATASAVER_V490: never downgrade hero/detail posters (big surfaces) */
+   if(S.dataSaver&&im.src&&im.src.includes('maxresdefault')&&!(im.closest&&im.closest('#hero,#detailModal')))im.src=im.src.replace('maxresdefault','hqdefault')});
   if(S.kids)document.querySelectorAll('.card,.row .card').forEach(c=>{if(/A rated|18\+/.test(c.textContent||''))c.style.display='none'});};
  // auto skip-intro (native video only, no UI change — player freeze)
  document.addEventListener('play',e=>{const v=e.target;if(S.skipIntro&&v&&v.tagName==='VIDEO'&&v.currentTime<5&&v.duration>600&&!v.dataset.mgSkipped){v.dataset.mgSkipped='1';try{v.currentTime=85}catch(err){}}},true);
@@ -10001,6 +10033,9 @@ if ('serviceWorker' in navigator) {
  const build2=()=>{const k=document.getElementById('mgKids');if(k)k.checked=!!S.kids};
  let _p=false;const _sched=()=>{if(_p)return;_p=true;setTimeout(()=>{_p=false;build();apply()},400)};new MutationObserver(_sched).observe(document.body,{childList:true,subtree:true}); /* PERF_DEEP_V323: debounced, was full-page scan per mutation batch */
  document.addEventListener('DOMContentLoaded',()=>{build();apply()});build();apply();
+ /* SETTINGS_BOX_V490: rebuild the settings box when Settings opens, in
+    case the modal content was re-rendered after first build. */
+ document.addEventListener('click',e=>{if(e.target&&e.target.closest&&e.target.closest('#settingsBtn'))setTimeout(()=>{build();apply()},60)});
 }catch(e){}})();
 
 /* ROADMAP_REMAINING_V312 — owner 2026-12-14 "যা যা হয় না চেষ্টা করুন".
