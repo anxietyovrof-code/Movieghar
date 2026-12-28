@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-29T03:34:00.586284+06:00",
+ "checkedAt": "2026-12-29T03:45:23.200264+06:00",
  "liveChannels": 102,
  "recentFixes": [
   "বাগ ফিক্স রাউন্ড ২: split-feed, দ্বিগুণ feed ডাউনলোড, ব্যাকআপ, finder CSS, storage notice, cloud catalog, view counter (v492)",
@@ -7,10 +7,10 @@
   "প্রিমিয়াম বিউটি ২: সিনেমাটিক হিরো, Top 10, ডিটেইল পোস্টার-ব্লার, Continue Watching উন্নত (v485)"
  ],
  "titles": {
+  "total": 6239,
   "movies": 2964,
-  "natoks": 2683,
   "series": 592,
-  "total": 6239
+  "natoks": 2683
  },
  "version": "v492"
 }
