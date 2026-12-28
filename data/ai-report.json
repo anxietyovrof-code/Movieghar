@@ -1,15 +1,15 @@
 {
  "addedLast7Days": {
   "movie": 153,
-  "natok": 228,
+  "natok": 229,
   "series": 35
  },
- "addedLast7DaysTotal": 416,
+ "addedLast7DaysTotal": 417,
  "bugScan": {
-  "checkedAt": "2026-12-28T13:33:03.427342+00:00",
-  "entries": 6233,
+  "checkedAt": "2026-12-28T14:28:07.707705+00:00",
+  "entries": 6234,
   "counts": {
-   "missing poster": 5072,
+   "missing poster": 5031,
    "missing year": 12,
    "missing genre": 4,
    "missing cast": 681,
@@ -459,7 +459,7 @@
     "cast": 77.0,
     "genre": 99.9,
     "rating": 28.6,
-    "poster": 18.6,
+    "poster": 19.3,
     "director": 32.3
    },
    "aiRulesMarker": "ALL_AI_SAME_RULES_V429",
@@ -478,11 +478,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v492",
     "statusAgeHours": 0.0,
-    "statusTitles": 6233,
+    "statusTitles": 6234,
     "appVersion": "v492",
     "manifestVersion": "v492",
     "sitemapLastmod": "2026-12-28",
-    "backupAgeHours": 1.1,
+    "backupAgeHours": 2.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-28",
     "daysSinceNewest": 0,
@@ -614,12 +614,12 @@
     "mistral": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 273
+     "latencyMs": 262
     },
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 97
+     "latencyMs": 94
     }
    }
   },
@@ -632,11 +632,11 @@
  },
  "byKind": {
   "movie": 2964,
-  "natok": 2678,
+  "natok": 2679,
   "series": 591
  },
  "complaints": {
-  "checkedAt": "2026-12-28T13:32:48.398770+00:00",
+  "checkedAt": "2026-12-28T14:27:58.509372+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -6086,22 +6086,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 1.0,
+   "ageHours": 2.0,
    "entries": 6233,
    "present": true
   },
   "checkedDate": "2026-12-28",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 6233,
+  "feedEntries": 6234,
   "hosts": [
    {
-    "feedEntries": 6233,
+    "feedEntries": 6235,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 6233,
+    "feedEntries": 6235,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -6128,14 +6128,6 @@
   "verdict": "ok"
  },
  "importLog": [
-  {
-   "date": "2026-12-27",
-   "duplicateIds": 0,
-   "mode": "dup-check",
-   "proposals": 2,
-   "reviewQueue": 2,
-   "scanned": 6172
-  },
   {
    "date": "2026-12-27",
    "duplicateIds": 0,
@@ -6367,6 +6359,14 @@
    "proposals": 1,
    "reviewQueue": 1,
    "scanned": 6233
+  },
+  {
+   "date": "2026-12-28",
+   "duplicateIds": 0,
+   "mode": "dup-check",
+   "proposals": 1,
+   "reviewQueue": 1,
+   "scanned": 6234
   }
  ],
  "lastRestore": {
@@ -6440,6 +6440,11 @@
   {
    "addedDate": "2026-12-28",
    "kind": "natok",
+   "name": "Peppa Pig Tales 2026 Peppa's CHRISTMAS Lights TRAINPresent Delivery"
+  },
+  {
+   "addedDate": "2026-12-28",
+   "kind": "natok",
    "name": "Nayok (নায়ক)"
   },
   {
@@ -6486,23 +6491,18 @@
    "addedDate": "2026-12-28",
    "kind": "movie",
    "name": "Brother"
-  },
-  {
-   "addedDate": "2026-12-28",
-   "kind": "natok",
-   "name": "Borof Gola Gorom (বরফ গলা গরম)"
   }
  ],
  "providerHealth": {
   "mistral": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 273
+   "latencyMs": 262
   },
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 97
+   "latencyMs": 94
   }
  },
  "reviewQueue": [
@@ -6531,12 +6531,12 @@
   },
   "bengali-dubbed": {
    "adds": 0.5,
-   "checks": 173.9,
+   "checks": 172.5,
    "lastDate": "2026-12-28"
   },
   "cartoon-animation": {
    "adds": 0.5,
-   "checks": 117.7,
+   "checks": 117.9,
    "lastDate": "2026-12-28"
   },
   "documentary": {
@@ -6556,7 +6556,7 @@
   },
   "islamic-priority": {
    "adds": 0.5,
-   "checks": 148.1,
+   "checks": 146.3,
    "lastDate": "2026-12-28"
   },
   "kolkata-regional": {
@@ -6565,18 +6565,18 @@
    "lastDate": "2026-12-28"
   },
   "natok": {
-   "adds": 2.5,
+   "adds": 2.2,
    "checks": 79.5,
    "lastDate": "2026-12-28"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 29.3,
+   "checks": 30.4,
    "lastDate": "2026-12-28"
   },
   "request": {
    "adds": 0.0,
-   "checks": 176.7,
+   "checks": 177.0,
    "lastDate": "2026-12-28"
   },
   "series": {
@@ -6585,13 +6585,13 @@
    "lastDate": "2026-12-28"
   },
   "telefilm": {
-   "adds": 0.5,
+   "adds": 1.4,
    "checks": 39.6,
    "lastDate": "2026-12-28"
   },
   "urdu-dubbed": {
    "adds": 0.5,
-   "checks": 145.2,
+   "checks": 142.7,
    "lastDate": "2026-12-28"
   },
   "urdu-movie": {
@@ -6606,7 +6606,7 @@
   },
   "world-movie": {
    "adds": 0.5,
-   "checks": 77.9,
+   "checks": 78.1,
    "lastDate": "2026-12-28"
   }
  },
@@ -6620,6 +6620,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "Traceback (most recent call last):\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 10277, in main\n    rc = _main()\n         ^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 8784, in _main\n    _write_feed(args.root, feed, style=\"pretty\")\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 3017, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2847, in _validate_feed_candidate\n    raise FeedGuardError(\nFeedGuardError: news-provider entry refused (FREE_AI_GUIDE rule 1): 'BanglaVision NEWS (Official)'"
  },
- "totalTitles": 6233,
+ "totalTitles": 6234,
  "windowDays": 7
 }

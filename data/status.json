@@ -1,16 +1,16 @@
 {
- "checkedAt": "2026-12-28T20:03:09.550083+06:00",
+ "checkedAt": "2026-12-28T20:30:53.504074+06:00",
  "liveChannels": 102,
  "recentFixes": [
   "বাগ ফিক্স রাউন্ড ২: split-feed, দ্বিগুণ feed ডাউনলোড, ব্যাকআপ, finder CSS, storage notice, cloud catalog, view counter (v492)",
-  "NBC News NOW-এর মরা লাইভ আইডি বদলে নতুন লাইভ আইডি (v491)",
-  "বাগ ফিক্স: Kids Mode-এ 18+ বন্ধ, ?tab= লিংক, সেটিংস বক্স (v490)"
+  "নতুন রং/স্টাইল: মিডনাইট নেভি + বেগুনি-লাল গ্রেডিয়েন্ট, গোল্ড গিল্ট লুক বদলে (v486)",
+  "প্রিমিয়াম বিউটি ২: সিনেমাটিক হিরো, Top 10, ডিটেইল পোস্টার-ব্লার, Continue Watching উন্নত (v485)"
  ],
  "titles": {
   "movies": 2964,
-  "natoks": 2678,
+  "natoks": 2679,
   "series": 591,
-  "total": 6233
+  "total": 6234
  },
  "version": "v492"
 }
