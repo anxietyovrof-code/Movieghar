@@ -7,7 +7,7 @@
 <meta name="description" content="মুভিঘর — free movies, natoks, series and Live TV. Watch official full movies, Bengali natoks, dramas and 24/7 live channels, free.">
 <meta name="google-site-verification" content="VyR108uEfJoT0735IV9_ZdGnE70pn9e4T4fBtS6XUMY" />
 <meta name="google-site-verification" content="9yXGQYgcur8pfEWrES4_v2Z8fY9ZzI6GFi33PZerzhA" />
-<meta name="theme-color" content="#070a14">
+<meta name="theme-color" content="#000000">
 <meta name="referrer" content="strict-origin-when-cross-origin"><!-- SITE_STRONG_V431 -->
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="মুভিঘর — Movieghar">
@@ -58,12 +58,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,600&family=Inter:wght@400;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap">
 <link rel="preload" href="data/feed-index.json" as="fetch" crossorigin="anonymous"><!-- FEED_SPLIT_V479: small index first, split parts parallel, feed.json fallback; crossorigin REQUIRED to match fetch() CORS mode -->
 <link rel="stylesheet" href="css/app.css">
-<link rel="stylesheet" href="css/master-upgrade.css?v=484"><!-- MASTER_STAGE3_13_V478 -->
+<link rel="stylesheet" href="css/master-upgrade.css"><!-- MASTER_STAGE3_13_V478 -->
 <link rel="stylesheet" href="css/finder.css" media="print" onload="this.media='all'"><!-- STAGE6_MOBILE_PERF_V473: finder modal CSS off the render-blocking path --><noscript><link rel="stylesheet" href="css/finder.css"></noscript>
 <!-- v23: hls.js is no longer loaded on every visit (624KB parsed before first
      paint). It loads on demand when an HLS channel is opened (see ensureHls). -->
 <!-- PERF_SMOOTH_V347: Supabase loads lazily on admin/cloud use, never blocks first paint -->
-<script defer src="js/app.js?v=485"></script>
+<script defer src="js/app.js"></script>
 <script defer src="js/player.js"></script>
 <script defer src="js/site-meta.js"></script>
 <script defer src="js/master-upgrade.js"></script><!-- MASTER_STAGE3_13_V478 --><!-- DESKTOP_CLEAR_SEARCH_V395 BUGFIX_SCAN_V403 -->
@@ -168,13 +168,6 @@
       <button class="show-all" id="trendingShowAll" type="button" data-i18n="showAll">View all</button>
     </div>
     <div class="row" id="trendingRow"></div>
-  </section>
-
-  <section id="top10Sec" class="row-sec" hidden>
-    <div class="row-head">
-      <h2 class="row-title">🏆 <span data-i18n="top10">Top 10</span></h2>
-    </div>
-    <div class="row top10-row" id="top10Row"></div>
   </section>
 
   <section id="recentSec" class="row-sec"><div class="row-head"><h2 class="row-title">🆕 Recently Added</h2><button class="show-all" id="recentShowAll" type="button">See All ›</button><button class="show-all" id="randomBtn" type="button">🎲 Random</button></div><div class="row" id="recentRow"></div></section>

@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v486'; /* RESTYLE_MIDNIGHT_V486 */ /* PREMIUM_EVERYTHING_V484 */ /* RECHECK_103_V483 FINISH_MASTER_V482 EPG_OFFICIAL_V482 SCREEN_LOCK_FINISH_V482 */ /* SEO_SHARE_FEED_SPLIT_V480 SSS_REFRESH_V479 */ /* MADANI_REFRESH_V477 RTV_REFRESH_V475 STAGE6_MOBILE_PERF_V473 STAGE5_IMPORTER_V472 /* STAGE2_CACHE_UPDATE_V470 NBC_REFRESH_V469 EPISODE_COUNT_V467 RECHECK_103_V466 LIVE_REFRESH_V464 TSPORTS_DEAD_ID_REMOVE_V461 SPORTS_SWITCH_FIX_V460 NBC_REFRESH_V459 NBC_REFRESH_V454 RECHECK_103_V448 NBC_REFRESH_V447 ROADMAP_PHASE910_V439 ROADMAP_PHASE78_V438 ROADMAP_PHASE56_V437 ROADMAP_AZ_PHASE12_V435 LOAD_FIX_V434 AZ_TEACH_ALL_V433 AI_FAILOVER_V432 SITE_STRONG_V431 BUG_AI_MISTRAL_V431 LINK_ALIVE_V431 PLAYER_FROZEN_V431 FREE_AI_BRAIN4_V430 THREE_AI_STRONG_V430 FREE_AI_BRAIN3_V429 ALL_AI_SAME_RULES_V429 FREE_AI_BRAIN2_V427 FREE_AI_BRAIN_V426 FREE_AI_UPGRADE_V425 CHANNEL_ONE_V424 EKATTOR_REFRESH_V423 ADULT_HUNT_V422 DEAD_AUDIT_ALL_KINDS_V421 SSS_REFRESH_V420 RECHECK_103_V419 DESH_TV_REFRESH_V419 BBC_GEO_ARIRANG_V417 RECHECK_103_V416 PLAYER_ALWAYS_UPDATE_V414 PLAYBACK_NO_SPIN_V413 NBC_REFRESH_V412 BUGFIX_SCAN_V411 OWNER_DELETE_OBVIOUS_V409 DUPLICATE_WARNING_V409 SSS_REFRESH_V408 OWNER_PAGE_LINK_NAME_FIX_V407 SUBTITLE_BELOW_WHITE_V407 OWNER_PAGE_LINK_V406 OWNER_ANY_SITE_LINK_V405 DOWNLOADABLE_ORIGINAL_V404 BUGFIX_SCAN_V403 INSTALL_ABOVE_CLEAN_V396 RESTORE_DUB_COLLECTIONS_V402 REMOVE_CHARGE_SINGULARITY_V401 SMART_CHIPS_REMOVE_V400 TOP_ACTORS_DEDUP_V399 TV_INTERFACE_V398 SEARCH_SUGGEST_V397 DESKTOP_CLEAR_SEARCH_V395 DUB_SEARCH_CHIPS_V394 STICKY_TABS_V393 MASTER_PLAN_STAGE30_V392 MASTER_PLAN_STAGE29_V391 MASTER_PLAN_STAGE28_V390 MASTER_PLAN_STAGE27_V389 MASTER_PLAN_STAGE26_V388 MASTER_PLAN_STAGE25_V387 MASTER_PLAN_STAGE24_V386 MASTER_PLAN_STAGE23_V385 MASTER_PLAN_STAGE22_V384 MASTER_PLAN_STAGE21_V383 MASTER_PLAN_STAGE20_V382 MASTER_PLAN_STAGE19_V381 MASTER_PLAN_STAGE18_V380 MASTER_PLAN_STAGE17_V379 MASTER_PLAN_STAGE16_V378 MASTER_PLAN_STAGE15_V377 MASTER_PLAN_STAGE14_V376 MASTER_PLAN_STAGE13_V375 MASTER_PLAN_STAGE12_V374 MASTER_PLAN_STAGE11_V373 MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v488'; /* LAND_ALL_BUNDLES_V488 REVERT_ORIGINAL_LOOK_V487 */ /* RESTYLE_MIDNIGHT_V486 */ /* PREMIUM_EVERYTHING_V484 */ /* RECHECK_103_V483 FINISH_MASTER_V482 EPG_OFFICIAL_V482 SCREEN_LOCK_FINISH_V482 */ /* SEO_SHARE_FEED_SPLIT_V480 SSS_REFRESH_V479 */ /* MADANI_REFRESH_V477 RTV_REFRESH_V475 STAGE6_MOBILE_PERF_V473 STAGE5_IMPORTER_V472 /* STAGE2_CACHE_UPDATE_V470 NBC_REFRESH_V469 EPISODE_COUNT_V467 RECHECK_103_V466 LIVE_REFRESH_V464 TSPORTS_DEAD_ID_REMOVE_V461 SPORTS_SWITCH_FIX_V460 NBC_REFRESH_V459 NBC_REFRESH_V454 RECHECK_103_V448 NBC_REFRESH_V447 ROADMAP_PHASE910_V439 ROADMAP_PHASE78_V438 ROADMAP_PHASE56_V437 ROADMAP_AZ_PHASE12_V435 LOAD_FIX_V434 AZ_TEACH_ALL_V433 AI_FAILOVER_V432 SITE_STRONG_V431 BUG_AI_MISTRAL_V431 LINK_ALIVE_V431 PLAYER_FROZEN_V431 FREE_AI_BRAIN4_V430 THREE_AI_STRONG_V430 FREE_AI_BRAIN3_V429 ALL_AI_SAME_RULES_V429 FREE_AI_BRAIN2_V427 FREE_AI_BRAIN_V426 FREE_AI_UPGRADE_V425 CHANNEL_ONE_V424 EKATTOR_REFRESH_V423 ADULT_HUNT_V422 DEAD_AUDIT_ALL_KINDS_V421 SSS_REFRESH_V420 RECHECK_103_V419 DESH_TV_REFRESH_V419 BBC_GEO_ARIRANG_V417 RECHECK_103_V416 PLAYER_ALWAYS_UPDATE_V414 PLAYBACK_NO_SPIN_V413 NBC_REFRESH_V412 BUGFIX_SCAN_V411 OWNER_DELETE_OBVIOUS_V409 DUPLICATE_WARNING_V409 SSS_REFRESH_V408 OWNER_PAGE_LINK_NAME_FIX_V407 SUBTITLE_BELOW_WHITE_V407 OWNER_PAGE_LINK_V406 OWNER_ANY_SITE_LINK_V405 DOWNLOADABLE_ORIGINAL_V404 BUGFIX_SCAN_V403 INSTALL_ABOVE_CLEAN_V396 RESTORE_DUB_COLLECTIONS_V402 REMOVE_CHARGE_SINGULARITY_V401 SMART_CHIPS_REMOVE_V400 TOP_ACTORS_DEDUP_V399 TV_INTERFACE_V398 SEARCH_SUGGEST_V397 DESKTOP_CLEAR_SEARCH_V395 DUB_SEARCH_CHIPS_V394 STICKY_TABS_V393 MASTER_PLAN_STAGE30_V392 MASTER_PLAN_STAGE29_V391 MASTER_PLAN_STAGE28_V390 MASTER_PLAN_STAGE27_V389 MASTER_PLAN_STAGE26_V388 MASTER_PLAN_STAGE25_V387 MASTER_PLAN_STAGE24_V386 MASTER_PLAN_STAGE23_V385 MASTER_PLAN_STAGE22_V384 MASTER_PLAN_STAGE21_V383 MASTER_PLAN_STAGE20_V382 MASTER_PLAN_STAGE19_V381 MASTER_PLAN_STAGE18_V380 MASTER_PLAN_STAGE17_V379 MASTER_PLAN_STAGE16_V378 MASTER_PLAN_STAGE15_V377 MASTER_PLAN_STAGE14_V376 MASTER_PLAN_STAGE13_V375 MASTER_PLAN_STAGE12_V374 MASTER_PLAN_STAGE11_V373 MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -323,7 +323,7 @@ function applyI18n() {
 }
 
 /* ---------------- settings & storage ---------------- */
-const THEMES = [['lux', 'linear-gradient(120deg,#7c3aed,#c026d3,#f43f5e)'], ['aurora', 'linear-gradient(135deg,#8b5cf6,#ec4899,#38bdf8)'], ['gold', '#e8b64c'], ['crimson', '#ff4d6d'], ['emerald', '#2dd4a7'], ['sapphire', '#5b8cff'], ['violet', '#a78bfa'], ['rose', '#f472b6']];
+const THEMES = [['lux', 'linear-gradient(135deg,#f7ecc8,#d4af37,#8a6d1b)'], ['aurora', 'linear-gradient(135deg,#8b5cf6,#ec4899,#38bdf8)'], ['gold', '#e8b64c'], ['crimson', '#ff4d6d'], ['emerald', '#2dd4a7'], ['sapphire', '#5b8cff'], ['violet', '#a78bfa'], ['rose', '#f472b6']];
 const LS = {
   get(k, d) { try { const v = localStorage.getItem('cg_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem('cg_' + k, JSON.stringify(v)); } catch (e) { /* storage full — ignore */ } },
@@ -1409,7 +1409,6 @@ function syncSectionVisibility() {
   const show = (sel, on) => { const el = $(sel); if (el) el.style.display = on ? '' : 'none'; };
   show('#trendingSec', !filtering && (S.tab === 'home' || S.tab === 'movies' || S.tab === 'series' || S.tab === 'cartoon'));
   show('#continueSec', !filtering && S.tab === 'home');
-  show('#top10Sec', !filtering && (S.tab === 'home' || S.tab === 'movies')); /* PREMIUM_BEAUTY2_V485 */
   show('#collectionsSec', !filtering && S.tab === 'home');
   show('#statusStripSec', !filtering && S.tab === 'home');
   for (const id of ['#recentSec', '#latestSeriesSec', '#latestNatokSec', '#downloadSec', '#topRatedSec', '#popularSec', '#aRatedSec', '#docuSec', '#horrorSec', '#comedySec' /* MASTER_PLAN_STAGE30_V392 */, '#animationSec', '#telefilmSec' /* MASTER_PLAN_STAGE29_V391 */, '#gemsSec', '#forYouSec', '#viewedSec']) /* MASTER_PLAN_STAGE28_V390 */ /* MASTER_PLAN_STAGE25_V387 */ show(id, !filtering && S.tab === 'home'); /* MASTER_PLAN_STAGE3_V365 */
@@ -1453,7 +1452,7 @@ function mgPersonCounts(libAll,field){
   const liveOnly = (S.tab === 'livetv' || S.tab === 'adult');
   show('#providersSec', !liveOnly);
   show('#filters', !liveOnly);
-  if (liveOnly) { for (const id of ['#hero','#trendingSec','#top10Sec','#continueSec','#collectionsSec','#statusStripSec','#recentSec','#latestSeriesSec','#latestNatokSec','#downloadSec','#topRatedSec','#popularSec','#aRatedSec','#telefilmSec','#docuSec','#horrorSec','#comedySec','#animationSec' /* MASTER_PLAN_STAGE30_V392 */,'#gemsSec' /* MASTER_PLAN_STAGE29_V391 */ /* MASTER_PLAN_STAGE28_V390 */ /* MASTER_PLAN_STAGE26_V388 */,'#forYouSec','#viewedSec','#genreChipsSec' /* MASTER_PLAN_STAGE25_V387 */,'#industryChipsSec','#languageChipsSec','#countryChipsSec','#yearChipsSec','#ratingChipsSec','#kindChipsSec','#studioChipsSec','#actorChipsSec','#directorChipsSec','#writerChipsSec']) /* MASTER_PLAN_STAGE24_V386 */ show(id, false); clearInterval(S.heroTimer); return; }
+  if (liveOnly) { for (const id of ['#hero','#trendingSec','#continueSec','#collectionsSec','#statusStripSec','#recentSec','#latestSeriesSec','#latestNatokSec','#downloadSec','#topRatedSec','#popularSec','#aRatedSec','#telefilmSec','#docuSec','#horrorSec','#comedySec','#animationSec' /* MASTER_PLAN_STAGE30_V392 */,'#gemsSec' /* MASTER_PLAN_STAGE29_V391 */ /* MASTER_PLAN_STAGE28_V390 */ /* MASTER_PLAN_STAGE26_V388 */,'#forYouSec','#viewedSec','#genreChipsSec' /* MASTER_PLAN_STAGE25_V387 */,'#industryChipsSec','#languageChipsSec','#countryChipsSec','#yearChipsSec','#ratingChipsSec','#kindChipsSec','#studioChipsSec','#actorChipsSec','#directorChipsSec','#writerChipsSec']) /* MASTER_PLAN_STAGE24_V386 */ show(id, false); clearInterval(S.heroTimer); return; }
   if (filtering) { const hero = $('#hero'); if (hero) hero.style.display = 'none'; clearInterval(S.heroTimer); }
   else renderHero();
 }
@@ -1788,37 +1787,6 @@ function renderTrending() {
   for (const it of items.slice(0, 12)) row.append(cardEl(it)); /* PERF_NO_HANG_V322 */
 }
 
-/* PREMIUM_BEAUTY2_V485 Top 10: verified rating (>=6.5, poster badge rule)
-   plus a small recency bonus from real addedDate — no fake popularity
-   counts. Movies only, 18+ out via visibleLibrary, Kids hides aRated. */
-function renderTop10() {
-  const sec = $('#top10Sec'); const row = $('#top10Row');
-  if (!sec || !row) return;
-  if (!(S.tab === 'home' || S.tab === 'movies') || anyFilterActive()) { sec.hidden = true; return; }
-  let kids = false; try { kids = !!(JSON.parse(localStorage.getItem('mgRoadmapV310') || '{}').kids); } catch (e) {}
-  const now = Date.now();
-  const seen = new Set();
-  const items = visibleLibrary()
-    .filter(it => it.kind === 'movie' && Number(it.year) >= 2010 && !it.adult && !(kids && it.aRated) && typeof it.rating === 'number' && it.rating >= 6.5 && posterFor(it))
-    .map(it => {
-      const added = it.addedDate ? Date.parse(it.addedDate) : NaN;
-      const ageDays = isFinite(added) ? Math.max(0, (now - added) / 86400000) : 9999;
-      const bonus = ageDays <= 7 ? 0.3 : ageDays <= 30 ? 0.15 : 0;
-      return { it, score: it.rating + bonus };
-    })
-    .sort((a, b) => b.score - a.score || (b.it.rating - a.it.rating) || String(b.it.addedDate || '').localeCompare(String(a.it.addedDate || '')) || ((b.it.year || 0) - (a.it.year || 0)))
-    .map(x => x.it)
-    .filter(it => { const k = String(it.name || '').toLowerCase() + '|' + (it.year || ''); if (seen.has(k)) return false; seen.add(k); return true; })
-    .slice(0, 10);
-  sec.hidden = items.length < 3;
-  row.textContent = '';
-  items.forEach((it, i) => {
-    const wrap = h('div', { class: 'top10-item' });
-    wrap.append(h('span', { class: 'top10-rank', text: String(i + 1), 'aria-hidden': 'true' }));
-    wrap.append(cardEl(it));
-    row.append(wrap);
-  });
-}
 /* v110 (2026-12-07, user): Collections — themed text-led rows derived from
    the live feed (emoji + English industry/language name + live count).
    Clicking one clears the other filters, applies that collection's filter
@@ -3564,7 +3532,6 @@ function openDetail(item) {
   const poster = posterFor(item);
   const img = $('#detailPoster'); img.alt = (item.name || '') + (item.year ? ' (' + item.year + ')' : '') + ' poster';
   if (poster) { img.style.display = ''; setPosterSrc(img, poster, () => { img.style.display = 'none'; }); } else { img.style.display = 'none'; }
-  try { const _dc = document.querySelector('#detailModal .detail-card'); if (_dc) { if (poster && !item.adult) _dc.style.setProperty('--mg-detail-bg', 'url("' + String(poster).replace(/"/g, '%22') + '")'); else _dc.style.removeProperty('--mg-detail-bg'); } } catch (e) {} /* PREMIUM_BEAUTY2_V485 detail blur backdrop, same poster, no extra image */
   $('#detailMeta').textContent = [item.year || '', item.genre || '', labelEn(item.language || ''), item.kind === 'series' ? t('series') : item.kind === 'natok' ? t('natok') : item.kind === 'other' ? t('other') : t('movies'), item.episodes && item.episodes.length ? episodeCountLabel(item) + ' ' + t('episodes') : '', item.rating ? 'IMDb ★ ' + item.rating.toFixed(1) : '', item.providerName || ''].filter(Boolean).join(' · '); /* v135: episode count at the top of the detail view */
   $('#detailDesc').textContent = item.description || '';
   // v223: actor page — tappable cast chips. Tapping a name runs the
@@ -4542,7 +4509,7 @@ function renderAll() { /* PERF_DEEP_V323: coalesce bursts (init+setTab+cloud+meg
   requestAnimationFrame(()=>{_mgRenderQueued=false;_mgRenderAllNow()});
 }
 function _mgRenderAllNow() { /* PERF_NO_HANG_V322: paint first screen first, heavy rows when idle — phone must not hang on entry */
-  renderHero(); renderContinue(); renderTrending(); renderTop10(); /* PREMIUM_BEAUTY2_V485 */
+  renderHero(); renderContinue(); renderTrending();
   const idle = window.requestIdleCallback ? cb => requestIdleCallback(cb, { timeout: 1200 }) : cb => setTimeout(cb, 350);
   idle(() => { try { renderDiscovery(); renderCollections(); } catch (e) {} });
   // v53: the adult tab has its own grid — renderGrid() would wipe it with
@@ -4578,7 +4545,6 @@ function setTab(tab) {
   // v116: discoverSec removed from index.html — no Discover section to show/hide.
   $('#trendingSec').style.display = (tab === 'home' || tab === 'movies' || tab === 'series' || tab === 'cartoon') ? '' : 'none';
   $('#continueSec').style.display = tab === 'home' ? '' : 'none';
-  { const _t10 = $('#top10Sec'); if (_t10) _t10.style.display = (tab === 'home' || tab === 'movies') ? '' : 'none'; } /* PREMIUM_BEAUTY2_V485 */
   $('#collectionsSec').style.display = tab === 'home' ? '' : 'none'; // v110: Collections on Home only
   $('#statusStripSec').style.display = tab === 'home' ? '' : 'none'; // v155: status strip on Home only
   syncSectionVisibility(); /* v277 */
