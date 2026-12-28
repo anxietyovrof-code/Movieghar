@@ -6,10 +6,10 @@
  },
  "addedLast7DaysTotal": 399,
  "bugScan": {
-  "checkedAt": "2026-12-27T23:29:47.249807+00:00",
+  "checkedAt": "2026-12-28T00:30:46.992809+00:00",
   "entries": 6219,
   "counts": {
-   "missing poster": 5212,
+   "missing poster": 5177,
    "missing year": 12,
    "missing genre": 3,
    "missing cast": 680,
@@ -459,7 +459,7 @@
     "cast": 77.0,
     "genre": 99.9,
     "rating": 28.6,
-    "poster": 16.2,
+    "poster": 16.8,
     "director": 32.1
    },
    "aiRulesMarker": "ALL_AI_SAME_RULES_V429",
@@ -486,7 +486,7 @@
     "appVersion": "v486",
     "manifestVersion": "v459",
     "sitemapLastmod": "2026-12-28",
-    "backupAgeHours": 11.1,
+    "backupAgeHours": 12.1,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-28",
     "daysSinceNewest": 0,
@@ -621,12 +621,12 @@
     "mistral": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 275
+     "latencyMs": 261
     },
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 86
+     "latencyMs": 87
     }
    }
   },
@@ -643,7 +643,7 @@
   "series": 591
  },
  "complaints": {
-  "checkedAt": "2026-12-27T23:29:32.337003+00:00",
+  "checkedAt": "2026-12-28T00:30:35.517477+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -5949,7 +5949,7 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 11.1,
+   "ageHours": 12.1,
    "entries": 6202,
    "present": true
   },
@@ -5958,13 +5958,13 @@
   "feedEntries": 6219,
   "hosts": [
    {
-    "feedEntries": 6218,
+    "feedEntries": 6219,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 6218,
+    "feedEntries": 6219,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -5991,14 +5991,6 @@
   "verdict": "ok"
  },
  "importLog": [
-  {
-   "date": "2026-12-26",
-   "duplicateIds": 0,
-   "mode": "dup-check",
-   "proposals": 1,
-   "reviewQueue": 1,
-   "scanned": 6127
-  },
   {
    "date": "2026-12-26",
    "duplicateIds": 0,
@@ -6230,6 +6222,14 @@
    "proposals": 1,
    "reviewQueue": 1,
    "scanned": 6219
+  },
+  {
+   "date": "2026-12-28",
+   "duplicateIds": 0,
+   "mode": "dup-check",
+   "proposals": 1,
+   "reviewQueue": 1,
+   "scanned": 6219
   }
  ],
  "lastRestore": {
@@ -6360,12 +6360,12 @@
   "mistral": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 275
+   "latencyMs": 261
   },
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 86
+   "latencyMs": 87
   }
  },
  "reviewQueue": [
@@ -6394,12 +6394,12 @@
   },
   "bengali-dubbed": {
    "adds": 0.5,
-   "checks": 175.6,
+   "checks": 176.0,
    "lastDate": "2026-12-28"
   },
   "cartoon-animation": {
-   "adds": 1.2,
-   "checks": 116.4,
+   "adds": 1.1,
+   "checks": 116.8,
    "lastDate": "2026-12-28"
   },
   "documentary": {
@@ -6408,7 +6408,7 @@
    "lastDate": "2026-12-28"
   },
   "hindi-dubbed": {
-   "adds": 0.9,
+   "adds": 0.8,
    "checks": 179.6,
    "lastDate": "2026-12-28"
   },
@@ -6419,7 +6419,7 @@
   },
   "islamic-priority": {
    "adds": 0.5,
-   "checks": 152.4,
+   "checks": 151.2,
    "lastDate": "2026-12-28"
   },
   "kolkata-regional": {
@@ -6428,18 +6428,18 @@
    "lastDate": "2026-12-28"
   },
   "natok": {
-   "adds": 3.6,
+   "adds": 3.2,
    "checks": 79.5,
    "lastDate": "2026-12-28"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 31.2,
+   "checks": 32.1,
    "lastDate": "2026-12-28"
   },
   "request": {
    "adds": 0.0,
-   "checks": 174.8,
+   "checks": 173.3,
    "lastDate": "2026-12-28"
   },
   "series": {
@@ -6448,13 +6448,13 @@
    "lastDate": "2026-12-28"
   },
   "telefilm": {
-   "adds": 2.0,
+   "adds": 1.8,
    "checks": 39.6,
    "lastDate": "2026-12-28"
   },
   "urdu-dubbed": {
    "adds": 0.5,
-   "checks": 143.5,
+   "checks": 142.2,
    "lastDate": "2026-12-28"
   },
   "urdu-movie": {
