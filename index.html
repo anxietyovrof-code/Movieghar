@@ -87,7 +87,7 @@
     <kbd class="search-kbd" aria-hidden="true" title="Press / to search">/</kbd><button id="searchClear" class="icon-btn" type="button" aria-label="Clear search">✕</button>
   </div>
   <nav class="top-actions" aria-label="Top actions">
-    <button id="installBtn" class="pill-btn accent install-btn" type="button" aria-label="Install app" hidden>⬇ <span data-i18n="installApp">Install app</span></button>
+    <!-- APK_DOWNLOAD_V494: owner asked app download link where Install app was (header pill) --><a id="apkDownloadBtn" class="pill-btn accent install-btn" href="https://movieghar-app.pages.dev/movieghar.apk" download aria-label="Download app" style="text-decoration:none">📱 <span>অ্যাপ ডাউনলোড</span></a>
     <button id="finderBtn" class="pill-btn accent" type="button">▶ <span data-i18n="player">Player</span></button>
     <button id="settingsBtn" class="pill-btn" type="button">⚙ <span data-i18n="settings">Settings</span></button>
     <button id="adminBtn" class="pill-btn accent" type="button">🔒 <span data-i18n="admin">Admin</span></button>
@@ -773,7 +773,7 @@
     <button class="icon-btn close-x" type="button" data-close="guideModal" aria-label="Close">✕</button>
     <h2 id="guideTitle" data-i18n="guideTitle">সহায়ক</h2>
     <!-- INSTALL_ABOVE_CLEAN_V396: owner asked to remove items above Install app in guide panel -->
-    <button id="installBtnGuide" class="btn primary install-guide-btn" type="button" aria-label="Install app">⬇ <span data-i18n="installApp">Install app</span></button>
+    <a id="apkDownloadBtnGuide" class="btn primary install-guide-btn" href="https://movieghar-app.pages.dev/movieghar.apk" download aria-label="Download app" style="text-decoration:none">📱 <span>অ্যাপ ডাউনলোড / Download app — v2.0.1 • 2.2 MB</span></a>
     <button id="viewStatsBtn" class="btn complaint-guide-btn" type="button">📊 ভিউ পরিসংখ্যান / View stats</button>
     <div id="viewStatsBox" class="guide-status" aria-live="polite" hidden></div>
     <button id="complaintBtnGuide" class="btn complaint-guide-btn" type="button">📩 <span data-i18n="complaintBtn">অভিযোগ / অনুরোধ</span></button>
