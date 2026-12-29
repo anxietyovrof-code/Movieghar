@@ -1,15 +1,15 @@
 {
  "addedLast7Days": {
   "movie": 113,
-  "natok": 201,
+  "natok": 202,
   "series": 29
  },
- "addedLast7DaysTotal": 343,
+ "addedLast7DaysTotal": 344,
  "bugScan": {
-  "checkedAt": "2026-12-29T12:25:10.998845+00:00",
-  "entries": 6253,
+  "checkedAt": "2026-12-29T13:30:33.046542+00:00",
+  "entries": 6254,
   "counts": {
-   "missing poster": 4901,
+   "missing poster": 4892,
    "missing year": 12,
    "missing genre": 6,
    "missing cast": 684,
@@ -19,7 +19,7 @@
    "series no episodes": 0,
    "statusAgeHours": 0.0,
    "swPrefix": "movieghar",
-   "swVersion": "v494",
+   "swVersion": "v496",
    "brandMovieghar": 37,
    "brandLegacy": 0,
    "singleEpisodeSeries": 44,
@@ -38,7 +38,7 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 594,
-    "episodes": 28433,
+    "episodes": 28436,
     "singleEpisodeSeries": 37,
     "gappedSeries": 72,
     "reminderQueue": [
@@ -451,14 +451,14 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 28433,
+   "totalEpisodes": 28436,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "metadataPct": {
     "cast": 77.0,
     "genre": 99.8,
     "rating": 28.7,
-    "poster": 21.6,
+    "poster": 21.8,
     "director": 33.0
    },
    "aiRulesMarker": "ALL_AI_SAME_RULES_V429",
@@ -472,20 +472,20 @@
    "freshness": {
     "rule": "কোড/ডেটা পুরনো হলেই দ্রুত আপডেট; সবকিছু সবসময় নতুন রাখতে হবে (guide rules 11-13)",
     "bugs": [
-     "stale: manifest version v492 != sw v494"
+     "stale: manifest version v492 != sw v496"
     ],
     "proposals": [],
     "autoFixable": [
      "manifest.webmanifest version"
     ],
     "swPrefix": "movieghar",
-    "swVersion": "v494",
+    "swVersion": "v496",
     "statusAgeHours": 0.0,
-    "statusTitles": 6253,
-    "appVersion": "v494",
+    "statusTitles": 6254,
+    "appVersion": "v496",
     "manifestVersion": "v492",
     "sitemapLastmod": "2026-12-29",
-    "backupAgeHours": 23.9,
+    "backupAgeHours": 0.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-29",
     "daysSinceNewest": 0,
@@ -495,7 +495,7 @@
   },
   "bugs": [
    "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
-   "stale: manifest version v492 != sw v494"
+   "stale: manifest version v492 != sw v496"
   ],
   "proposedFixes": [
    "genre-fill mode fills verified genres hourly",
@@ -516,7 +516,7 @@
    "fixedCount": 2,
    "remainingBugs": [
     "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club",
-    "stale: manifest version v492 != sw v494"
+    "stale: manifest version v492 != sw v496"
    ],
    "converged": false
   },
@@ -620,12 +620,12 @@
     "mistral": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 336
+     "latencyMs": 380
     },
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 81
+     "latencyMs": 86
     }
    }
   },
@@ -638,11 +638,11 @@
  },
  "byKind": {
   "movie": 2968,
-  "natok": 2691,
+  "natok": 2692,
   "series": 594
  },
  "complaints": {
-  "checkedAt": "2026-12-29T12:25:02.453962+00:00",
+  "checkedAt": "2026-12-29T13:30:22.638037+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -6158,22 +6158,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 23.9,
-   "entries": 6233,
+   "ageHours": 0.0,
+   "entries": 6254,
    "present": true
   },
   "checkedDate": "2026-12-29",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 6253,
+  "feedEntries": 6254,
   "hosts": [
    {
-    "feedEntries": 6250,
+    "feedEntries": 6254,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 6250,
+    "feedEntries": 6254,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -6196,18 +6196,10 @@
   "site": "Movieghar",
   "status": "ok",
   "swPrefix": "movieghar",
-  "swVersion": 494,
+  "swVersion": 496,
   "verdict": "ok"
  },
  "importLog": [
-  {
-   "date": "2026-12-28",
-   "duplicateIds": 0,
-   "mode": "dup-check",
-   "proposals": 1,
-   "reviewQueue": 1,
-   "scanned": 6220
-  },
   {
    "date": "2026-12-28",
    "duplicateIds": 0,
@@ -6439,6 +6431,14 @@
    "proposals": 1,
    "reviewQueue": 1,
    "scanned": 6253
+  },
+  {
+   "date": "2026-12-29",
+   "duplicateIds": 0,
+   "mode": "dup-check",
+   "proposals": 1,
+   "reviewQueue": 1,
+   "scanned": 6254
   }
  ],
  "lastRestore": {
@@ -6526,6 +6526,11 @@
   },
   {
    "addedDate": "2026-12-29",
+   "kind": "natok",
+   "name": "Nache Gane Bhorpur"
+  },
+  {
+   "addedDate": "2026-12-29",
    "kind": "series",
    "name": "Mujhay Vida Kar Subtitle Eng ARY Digital Drama"
   },
@@ -6558,23 +6563,18 @@
    "addedDate": "2026-12-28",
    "kind": "natok",
    "name": "চাকরি কোন ব্যাপার না Chakri Kono Beparr Na"
-  },
-  {
-   "addedDate": "2026-12-28",
-   "kind": "natok",
-   "name": "এমন বউ চাই"
   }
  ],
  "providerHealth": {
   "mistral": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 336
+   "latencyMs": 380
   },
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 81
+   "latencyMs": 86
   }
  },
  "reviewQueue": [
@@ -6603,12 +6603,12 @@
   },
   "bengali-dubbed": {
    "adds": 0.5,
-   "checks": 173.1,
+   "checks": 173.8,
    "lastDate": "2026-12-29"
   },
   "cartoon-animation": {
    "adds": 0.5,
-   "checks": 117.1,
+   "checks": 115.4,
    "lastDate": "2026-12-29"
   },
   "documentary": {
@@ -6618,7 +6618,7 @@
   },
   "hindi-dubbed": {
    "adds": 0.5,
-   "checks": 176.7,
+   "checks": 177.0,
    "lastDate": "2026-12-29"
   },
   "hindi-movie": {
@@ -6637,33 +6637,33 @@
    "lastDate": "2026-12-29"
   },
   "natok": {
-   "adds": 1.3,
+   "adds": 1.2,
    "checks": 79.5,
    "lastDate": "2026-12-29"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 33.7,
+   "checks": 32.3,
    "lastDate": "2026-12-29"
   },
   "request": {
    "adds": 0.0,
-   "checks": 171.6,
+   "checks": 169.4,
    "lastDate": "2026-12-29"
   },
   "series": {
-   "adds": 1.6,
+   "adds": 1.4,
    "checks": 79.5,
    "lastDate": "2026-12-29"
   },
   "telefilm": {
-   "adds": 2.5,
-   "checks": 38.8,
+   "adds": 2.2,
+   "checks": 38.9,
    "lastDate": "2026-12-29"
   },
   "urdu-dubbed": {
-   "adds": 0.7,
-   "checks": 141.6,
+   "adds": 0.6,
+   "checks": 142.4,
    "lastDate": "2026-12-29"
   },
   "urdu-movie": {
@@ -6678,7 +6678,7 @@
   },
   "world-movie": {
    "adds": 0.5,
-   "checks": 78.5,
+   "checks": 78.7,
    "lastDate": "2026-12-29"
   }
  },
@@ -6692,6 +6692,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "Traceback (most recent call last):\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 10607, in main\n    rc = _main()\n         ^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 9109, in _main\n    _write_feed(args.root, feed, style=\"pretty\")\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 3091, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2873, in _validate_feed_candidate\n    raise FeedGuardError(\nFeedGuardError: news-provider entry refused (FREE_AI_GUIDE rule 1): 'BanglaVision NEWS (Official)'"
  },
- "totalTitles": 6253,
+ "totalTitles": 6254,
  "windowDays": 7
 }
