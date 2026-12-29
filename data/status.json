@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-29T19:33:24.090392+06:00",
+ "checkedAt": "2026-12-29T19:44:46.526079+06:00",
  "liveChannels": 102,
  "recentFixes": [
   "NBC News NOW ও Super Simple Songs-এর বন্ধ লাইভ আইডি বদলে যাচাই করা লাইভ আইডি বসানো হয়েছে (v495)",
@@ -7,10 +7,10 @@
   "NBC News NOW-এর বন্ধ লাইভ স্ট্রিম বদলে যাচাই করা লাইভ স্ট্রিম বসানো হয়েছে (v493)"
  ],
  "titles": {
+  "total": 6254,
   "movies": 2968,
-  "natoks": 2692,
   "series": 594,
-  "total": 6254
+  "natoks": 2692
  },
  "version": "v496"
 }
