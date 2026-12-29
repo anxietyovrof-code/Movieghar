@@ -1,16 +1,16 @@
 {
- "checkedAt": "2026-12-29T18:38:48.555513+06:00",
+ "checkedAt": "2026-12-29T18:53:40.382720+06:00",
  "liveChannels": 102,
  "recentFixes": [
-  "বাগ ফিক্স রাউন্ড ২: split-feed, দ্বিগুণ feed ডাউনলোড, ব্যাকআপ, finder CSS, storage notice, cloud catalog, view counter (v492)",
-  "নতুন রং/স্টাইল: মিডনাইট নেভি + বেগুনি-লাল গ্রেডিয়েন্ট, গোল্ড গিল্ট লুক বদলে (v486)",
-  "প্রিমিয়াম বিউটি ২: সিনেমাটিক হিরো, Top 10, ডিটেইল পোস্টার-ব্লার, Continue Watching উন্নত (v485)"
+  "NBC News NOW ও Super Simple Songs-এর বন্ধ লাইভ আইডি বদলে যাচাই করা লাইভ আইডি বসানো হয়েছে (v495)",
+  "অ্যাপ ডাউনলোড লিংক আগের Install app-এর জায়গায় (হেডার + Guide), v2.0.1 APK (v494)",
+  "NBC News NOW-এর বন্ধ লাইভ স্ট্রিম বদলে যাচাই করা লাইভ স্ট্রিম বসানো হয়েছে (v493)"
  ],
  "titles": {
-  "total": 6253,
   "movies": 2968,
+  "natoks": 2692,
   "series": 594,
-  "natoks": 2691
+  "total": 6254
  },
- "version": "v494"
+ "version": "v495"
 }
