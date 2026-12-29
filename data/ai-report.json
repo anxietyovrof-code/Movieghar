@@ -6,7 +6,7 @@
  },
  "addedLast7DaysTotal": 340,
  "bugScan": {
-  "checkedAt": "2026-12-29T10:28:06.910464+00:00",
+  "checkedAt": "2026-12-29T11:28:47.259454+00:00",
   "entries": 6250,
   "counts": {
    "missing poster": 4898,
@@ -485,7 +485,7 @@
     "appVersion": "v494",
     "manifestVersion": "v492",
     "sitemapLastmod": "2026-12-29",
-    "backupAgeHours": 22.0,
+    "backupAgeHours": 23.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-29",
     "daysSinceNewest": 0,
@@ -620,12 +620,12 @@
     "mistral": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 338
+     "latencyMs": 324
     },
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 76
+     "latencyMs": 86
     }
    }
   },
@@ -642,7 +642,7 @@
   "series": 594
  },
  "complaints": {
-  "checkedAt": "2026-12-29T10:27:55.739129+00:00",
+  "checkedAt": "2026-12-29T11:28:37.155486+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -6158,7 +6158,7 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 22.0,
+   "ageHours": 23.0,
    "entries": 6233,
    "present": true
   },
@@ -6200,14 +6200,6 @@
   "verdict": "ok"
  },
  "importLog": [
-  {
-   "date": "2026-12-28",
-   "duplicateIds": 0,
-   "mode": "dup-check",
-   "proposals": 1,
-   "reviewQueue": 1,
-   "scanned": 6221
-  },
   {
    "date": "2026-12-28",
    "duplicateIds": 0,
@@ -6439,6 +6431,14 @@
    "proposals": 1,
    "reviewQueue": 1,
    "scanned": 6250
+  },
+  {
+   "date": "2026-12-29",
+   "duplicateIds": 0,
+   "mode": "dup-check",
+   "proposals": 1,
+   "reviewQueue": 1,
+   "scanned": 6250
   }
  ],
  "lastRestore": {
@@ -6569,12 +6569,12 @@
   "mistral": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 338
+   "latencyMs": 324
   },
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 76
+   "latencyMs": 86
   }
  },
  "reviewQueue": [
@@ -6603,12 +6603,12 @@
   },
   "bengali-dubbed": {
    "adds": 0.5,
-   "checks": 173.7,
+   "checks": 172.3,
    "lastDate": "2026-12-29"
   },
   "cartoon-animation": {
    "adds": 0.5,
-   "checks": 118.9,
+   "checks": 119.0,
    "lastDate": "2026-12-29"
   },
   "documentary": {
@@ -6618,7 +6618,7 @@
   },
   "hindi-dubbed": {
    "adds": 0.5,
-   "checks": 179.6,
+   "checks": 178.6,
    "lastDate": "2026-12-29"
   },
   "hindi-movie": {
@@ -6628,7 +6628,7 @@
   },
   "islamic-priority": {
    "adds": 0.5,
-   "checks": 151.6,
+   "checks": 150.4,
    "lastDate": "2026-12-29"
   },
   "kolkata-regional": {
@@ -6637,33 +6637,33 @@
    "lastDate": "2026-12-29"
   },
   "natok": {
-   "adds": 1.5,
+   "adds": 1.4,
    "checks": 79.5,
    "lastDate": "2026-12-29"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 32.2,
+   "checks": 33.0,
    "lastDate": "2026-12-29"
   },
   "request": {
    "adds": 0.0,
-   "checks": 173.4,
+   "checks": 175.1,
    "lastDate": "2026-12-29"
   },
   "series": {
-   "adds": 2.0,
+   "adds": 1.8,
    "checks": 79.5,
    "lastDate": "2026-12-29"
   },
   "telefilm": {
-   "adds": 1.9,
-   "checks": 38.6,
+   "adds": 1.7,
+   "checks": 38.7,
    "lastDate": "2026-12-29"
   },
   "urdu-dubbed": {
-   "adds": 0.9,
-   "checks": 150.4,
+   "adds": 0.8,
+   "checks": 148.4,
    "lastDate": "2026-12-29"
   },
   "urdu-movie": {
@@ -6678,7 +6678,7 @@
   },
   "world-movie": {
    "adds": 0.5,
-   "checks": 78.1,
+   "checks": 78.3,
    "lastDate": "2026-12-29"
   }
  },
