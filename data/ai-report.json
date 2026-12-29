@@ -1,18 +1,18 @@
 {
  "addedLast7Days": {
-  "movie": 111,
-  "natok": 193,
+  "movie": 112,
+  "natok": 194,
   "series": 28
  },
- "addedLast7DaysTotal": 332,
+ "addedLast7DaysTotal": 334,
  "bugScan": {
-  "checkedAt": "2026-12-29T01:25:11.431502+00:00",
-  "entries": 6242,
+  "checkedAt": "2026-12-29T02:27:52.078617+00:00",
+  "entries": 6244,
   "counts": {
-   "missing poster": 5017,
+   "missing poster": 5019,
    "missing year": 12,
    "missing genre": 5,
-   "missing cast": 682,
+   "missing cast": 683,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
@@ -481,11 +481,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v494",
     "statusAgeHours": 0.0,
-    "statusTitles": 6242,
+    "statusTitles": 6244,
     "appVersion": "v494",
     "manifestVersion": "v492",
     "sitemapLastmod": "2026-12-29",
-    "backupAgeHours": 12.9,
+    "backupAgeHours": 14.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-29",
     "daysSinceNewest": 0,
@@ -625,7 +625,7 @@
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 73
+     "latencyMs": 93
     }
    }
   },
@@ -637,12 +637,12 @@
   ]
  },
  "byKind": {
-  "movie": 2966,
-  "natok": 2683,
+  "movie": 2967,
+  "natok": 2684,
   "series": 593
  },
  "complaints": {
-  "checkedAt": "2026-12-29T01:25:03.978484+00:00",
+  "checkedAt": "2026-12-29T02:27:37.285303+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -6158,22 +6158,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 12.9,
+   "ageHours": 14.0,
    "entries": 6233,
    "present": true
   },
   "checkedDate": "2026-12-29",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 6242,
+  "feedEntries": 6244,
   "hosts": [
    {
-    "feedEntries": 6241,
+    "feedEntries": 6242,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 6241,
+    "feedEntries": 6242,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -6200,14 +6200,6 @@
   "verdict": "ok"
  },
  "importLog": [
-  {
-   "date": "2026-12-28",
-   "duplicateIds": 0,
-   "mode": "dup-check",
-   "proposals": 1,
-   "reviewQueue": 1,
-   "scanned": 6217
-  },
   {
    "date": "2026-12-28",
    "duplicateIds": 0,
@@ -6439,6 +6431,14 @@
    "proposals": 1,
    "reviewQueue": 1,
    "scanned": 6242
+  },
+  {
+   "date": "2026-12-29",
+   "duplicateIds": 0,
+   "mode": "dup-check",
+   "proposals": 1,
+   "reviewQueue": 1,
+   "scanned": 6244
   }
  ],
  "lastRestore": {
@@ -6460,9 +6460,9 @@
   }
  ],
  "mergeProposalsDate": "2026-12-29",
- "moviesTotal": 2966,
+ "moviesTotal": 2967,
  "moviesWithCast": 2284,
- "moviesWithGenre": 2961,
+ "moviesWithGenre": 2962,
  "newestTitles": [
   {
    "addedDate": "2026-12-29",
@@ -6477,7 +6477,17 @@
   {
    "addedDate": "2026-12-29",
    "kind": "movie",
+   "name": "Waaris"
+  },
+  {
+   "addedDate": "2026-12-29",
+   "kind": "movie",
    "name": "VIRUS VILLAGE - Full Horror Movie"
+  },
+  {
+   "addedDate": "2026-12-29",
+   "kind": "natok",
+   "name": "Onyo Opalaa"
   },
   {
    "addedDate": "2026-12-29",
@@ -6553,16 +6563,6 @@
    "addedDate": "2026-12-28",
    "kind": "natok",
    "name": "Nayok (নায়ক)"
-  },
-  {
-   "addedDate": "2026-12-28",
-   "kind": "movie",
-   "name": "Nanban"
-  },
-  {
-   "addedDate": "2026-12-28",
-   "kind": "natok",
-   "name": "Munshi Barir Dushtu Bou"
   }
  ],
  "providerHealth": {
@@ -6574,7 +6574,7 @@
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 73
+   "latencyMs": 93
   }
  },
  "reviewQueue": [
@@ -6603,12 +6603,12 @@
   },
   "bengali-dubbed": {
    "adds": 0.5,
-   "checks": 173.4,
+   "checks": 171.1,
    "lastDate": "2026-12-29"
   },
   "cartoon-animation": {
    "adds": 0.5,
-   "checks": 118.4,
+   "checks": 118.6,
    "lastDate": "2026-12-29"
   },
   "documentary": {
@@ -6617,8 +6617,8 @@
    "lastDate": "2026-12-29"
   },
   "hindi-dubbed": {
-   "adds": 1.4,
-   "checks": 179.2,
+   "adds": 1.3,
+   "checks": 179.3,
    "lastDate": "2026-12-29"
   },
   "hindi-movie": {
@@ -6628,7 +6628,7 @@
   },
   "islamic-priority": {
    "adds": 0.5,
-   "checks": 149.4,
+   "checks": 149.5,
    "lastDate": "2026-12-29"
   },
   "kolkata-regional": {
@@ -6637,33 +6637,33 @@
    "lastDate": "2026-12-29"
   },
   "natok": {
-   "adds": 2.1,
+   "adds": 1.9,
    "checks": 79.5,
    "lastDate": "2026-12-29"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 31.4,
+   "checks": 32.3,
    "lastDate": "2026-12-29"
   },
   "request": {
    "adds": 0.0,
-   "checks": 173.4,
+   "checks": 175.1,
    "lastDate": "2026-12-29"
   },
   "series": {
-   "adds": 5.1,
+   "adds": 4.6,
    "checks": 79.5,
    "lastDate": "2026-12-29"
   },
   "telefilm": {
-   "adds": 1.3,
+   "adds": 2.2,
    "checks": 39.6,
    "lastDate": "2026-12-29"
   },
   "urdu-dubbed": {
    "adds": 0.5,
-   "checks": 146.2,
+   "checks": 149.6,
    "lastDate": "2026-12-29"
   },
   "urdu-movie": {
@@ -6678,7 +6678,7 @@
   },
   "world-movie": {
    "adds": 0.5,
-   "checks": 77.8,
+   "checks": 78.0,
    "lastDate": "2026-12-29"
   }
  },
@@ -6692,6 +6692,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "Traceback (most recent call last):\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 10607, in main\n    rc = _main()\n         ^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 9109, in _main\n    _write_feed(args.root, feed, style=\"pretty\")\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 3091, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2873, in _validate_feed_candidate\n    raise FeedGuardError(\nFeedGuardError: news-provider entry refused (FREE_AI_GUIDE rule 1): 'BanglaVision NEWS (Official)'"
  },
- "totalTitles": 6242,
+ "totalTitles": 6244,
  "windowDays": 7
 }
