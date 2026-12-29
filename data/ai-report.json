@@ -1,15 +1,15 @@
 {
  "addedLast7Days": {
-  "movie": 124,
-  "natok": 244,
-  "series": 30
+  "movie": 108,
+  "natok": 236,
+  "series": 27
  },
- "addedLast7DaysTotal": 398,
+ "addedLast7DaysTotal": 371,
  "bugScan": {
-  "checkedAt": "2026-12-29T17:29:36.212751+00:00",
-  "entries": 6308,
+  "checkedAt": "2026-12-29T18:27:40.827738+00:00",
+  "entries": 6318,
   "counts": {
-   "missing poster": 4940,
+   "missing poster": 4950,
    "missing year": 12,
    "missing genre": 7,
    "missing cast": 685,
@@ -22,7 +22,7 @@
    "swVersion": "v497",
    "brandMovieghar": 37,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 44,
+   "singleEpisodeSeries": 43,
    "singleEpisodeSample": [
     "Tin Bekarer Kormoshala",
     "Mach Konna",
@@ -38,8 +38,8 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 595,
-    "episodes": 28458,
-    "singleEpisodeSeries": 37,
+    "episodes": 28464,
+    "singleEpisodeSeries": 36,
     "gappedSeries": 73,
     "reminderQueue": [
      {
@@ -78,20 +78,6 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-16",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "Cells at Work Anime Times",
-      "providerName": "Anime Times India (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-15",
       "reasons": [
        "single-episode",
        "recently active (running?)",
@@ -169,20 +155,6 @@
       ]
      },
      {
-      "name": "Morichika",
-      "providerName": "Chorki (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-15",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
       "name": "SYNDICATE",
       "providerName": "Chorki (Official)",
       "episodes": 1,
@@ -204,20 +176,6 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-18",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life SUBDUB",
-      "providerName": "Crunchyroll (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-29",
       "reasons": [
        "single-episode",
        "recently active (running?)",
@@ -253,19 +211,6 @@
       ]
      },
      {
-      "name": "Alya Sometimes Hides Her Feelings in Russian Full English Dub",
-      "providerName": "Crunchyroll (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-15",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)"
-      ]
-     },
-     {
       "name": "Dahaad",
       "providerName": "Prime Video India (Official)",
       "episodes": 1,
@@ -286,19 +231,6 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-22",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)"
-      ]
-     },
-     {
-      "name": "Fatih Sultan of Conquests",
-      "providerName": "tabii watch (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-15",
       "reasons": [
        "single-episode",
        "recently active (running?)"
@@ -447,11 +379,81 @@
        "active last 45d (running?)",
        "new series"
       ]
+     },
+     {
+      "name": "Cells at Work Anime Times",
+      "providerName": "Anime Times India (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-15",
+      "reasons": [
+       "single-episode",
+       "active last 45d (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Dekin no Mogura: The Earthbound Mole (Hindi Dubbed)",
+      "providerName": "Anime Times India (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-12",
+      "reasons": [
+       "single-episode",
+       "active last 45d (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Morichika",
+      "providerName": "Chorki (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-15",
+      "reasons": [
+       "single-episode",
+       "active last 45d (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Tomb Raider King SUBDUB",
+      "providerName": "Crunchyroll (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-14",
+      "reasons": [
+       "single-episode",
+       "active last 45d (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "WITCH WATCH Anime Times",
+      "providerName": "Anime Times India (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-13",
+      "reasons": [
+       "single-episode",
+       "active last 45d (running?)",
+       "new series"
+      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 28458,
+   "totalEpisodes": 28464,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "metadataPct": {
@@ -481,13 +483,13 @@
     "swPrefix": "movieghar",
     "swVersion": "v497",
     "statusAgeHours": 0.0,
-    "statusTitles": 6308,
+    "statusTitles": 6318,
     "appVersion": "v497",
     "manifestVersion": "v492",
-    "sitemapLastmod": "2026-12-29",
-    "backupAgeHours": 4.0,
+    "sitemapLastmod": "2026-12-30",
+    "backupAgeHours": 0.0,
     "aiReportAgeHours": 0.0,
-    "newestAddedDate": "2026-12-29",
+    "newestAddedDate": "2026-12-30",
     "daysSinceNewest": 0,
     "fresh": false
    },
@@ -501,8 +503,8 @@
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "poster-upgrade mode repairs posters hourly",
-   "44 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 37 single-episode + 73 gapped series on the hourly watch queue (see counts.episodeWatch)",
+   "43 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 36 single-episode + 73 gapped series on the hourly watch queue (see counts.episodeWatch)",
    "az-maintain auto-refreshes stale derived files this run: manifest.webmanifest version"
   ],
   "note": "code/player never auto-edited; proposals need review",
@@ -620,12 +622,12 @@
     "mistral": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 391
+     "latencyMs": 332
     },
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 94
+     "latencyMs": 90
     }
    }
   },
@@ -638,11 +640,11 @@
  },
  "byKind": {
   "movie": 2979,
-  "natok": 2734,
+  "natok": 2744,
   "series": 595
  },
  "complaints": {
-  "checkedAt": "2026-12-29T17:29:24.202201+00:00",
+  "checkedAt": "2026-12-29T18:27:31.870620+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -6293,27 +6295,27 @@
    "signature": "movie:FeedGuardError"
   }
  ],
- "generatedDate": "2026-12-29",
+ "generatedDate": "2026-12-30",
  "health": {
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 4.0,
-   "entries": 6254,
+   "ageHours": 0.0,
+   "entries": 6318,
    "present": true
   },
-  "checkedDate": "2026-12-29",
+  "checkedDate": "2026-12-30",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 6308,
+  "feedEntries": 6318,
   "hosts": [
    {
-    "feedEntries": 6296,
+    "feedEntries": 6308,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 6296,
+    "feedEntries": 6308,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -6324,7 +6326,7 @@
    "entries": 3978,
    "reason": "feed count 4016 implausibly low vs backup 4078"
   },
-  "newestAddedDate": "2026-12-29",
+  "newestAddedDate": "2026-12-30",
   "problems": [],
   "reasons": [],
   "selfDiagnosis": {
@@ -6340,14 +6342,6 @@
   "verdict": "ok"
  },
  "importLog": [
-  {
-   "date": "2026-12-28",
-   "duplicateIds": 0,
-   "mode": "dup-check",
-   "proposals": 1,
-   "reviewQueue": 1,
-   "scanned": 6233
-  },
   {
    "date": "2026-12-28",
    "duplicateIds": 0,
@@ -6579,6 +6573,14 @@
    "proposals": 1,
    "reviewQueue": 1,
    "scanned": 6308
+  },
+  {
+   "date": "2026-12-30",
+   "duplicateIds": 0,
+   "mode": "dup-check",
+   "proposals": 1,
+   "reviewQueue": 1,
+   "scanned": 6318
   }
  ],
  "lastRestore": {
@@ -6599,11 +6601,61 @@
    "reason": "same name+year+language ft ziaul faruq apurba (2017, বাংলা)"
   }
  ],
- "mergeProposalsDate": "2026-12-29",
+ "mergeProposalsDate": "2026-12-30",
  "moviesTotal": 2979,
  "moviesWithCast": 2294,
  "moviesWithGenre": 2972,
  "newestTitles": [
+  {
+   "addedDate": "2026-12-30",
+   "kind": "natok",
+   "name": "আঁধার"
+  },
+  {
+   "addedDate": "2026-12-30",
+   "kind": "natok",
+   "name": "Vibe"
+  },
+  {
+   "addedDate": "2026-12-30",
+   "kind": "natok",
+   "name": "Torulotar Biye"
+  },
+  {
+   "addedDate": "2026-12-30",
+   "kind": "natok",
+   "name": "Parul"
+  },
+  {
+   "addedDate": "2026-12-30",
+   "kind": "natok",
+   "name": "Nitur Jonno"
+  },
+  {
+   "addedDate": "2026-12-30",
+   "kind": "natok",
+   "name": "Megho Milon"
+  },
+  {
+   "addedDate": "2026-12-30",
+   "kind": "natok",
+   "name": "Gaye Holuder Raate"
+  },
+  {
+   "addedDate": "2026-12-30",
+   "kind": "natok",
+   "name": "Coffee Boy - কফি বয়"
+  },
+  {
+   "addedDate": "2026-12-30",
+   "kind": "natok",
+   "name": "Bhoot er Girlfriend"
+  },
+  {
+   "addedDate": "2026-12-30",
+   "kind": "natok",
+   "name": "Bed No 3"
+  },
   {
    "addedDate": "2026-12-29",
    "kind": "natok",
@@ -6653,68 +6705,18 @@
    "addedDate": "2026-12-29",
    "kind": "natok",
    "name": "বিউটি কুইন"
-  },
-  {
-   "addedDate": "2026-12-29",
-   "kind": "natok",
-   "name": "প্রিয়া আমার জানের জান"
-  },
-  {
-   "addedDate": "2026-12-29",
-   "kind": "natok",
-   "name": "প্রজাপতির ডানা"
-  },
-  {
-   "addedDate": "2026-12-29",
-   "kind": "natok",
-   "name": "পাশের বাড়ির মেয়েটা"
-  },
-  {
-   "addedDate": "2026-12-29",
-   "kind": "natok",
-   "name": "নামে নামে প্রেমে টানে"
-  },
-  {
-   "addedDate": "2026-12-29",
-   "kind": "natok",
-   "name": "তোমাতেই মগ্ন থাকি"
-  },
-  {
-   "addedDate": "2026-12-29",
-   "kind": "natok",
-   "name": "জহুরা বেগম-এর ইচ্ছাপত্র"
-  },
-  {
-   "addedDate": "2026-12-29",
-   "kind": "natok",
-   "name": "গোলাপ আর কাঁটা"
-  },
-  {
-   "addedDate": "2026-12-29",
-   "kind": "natok",
-   "name": "গন্তব্যের খোঁজে"
-  },
-  {
-   "addedDate": "2026-12-29",
-   "kind": "natok",
-   "name": "খরগোশ নাকি লাভবার্ড'স"
-  },
-  {
-   "addedDate": "2026-12-29",
-   "kind": "natok",
-   "name": "একজন ভালো মানুষ"
   }
  ],
  "providerHealth": {
   "mistral": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 391
+   "latencyMs": 332
   },
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 94
+   "latencyMs": 90
   }
  },
  "reviewQueue": [
@@ -6734,92 +6736,92 @@
   "a-rated": {
    "adds": 0.5,
    "checks": 39.6,
-   "lastDate": "2026-12-29"
+   "lastDate": "2026-12-30"
   },
   "bangladeshi-movie": {
    "adds": 0.5,
    "checks": 39.6,
-   "lastDate": "2026-12-29"
+   "lastDate": "2026-12-30"
   },
   "bengali-dubbed": {
-   "adds": 1.3,
-   "checks": 175.2,
-   "lastDate": "2026-12-29"
+   "adds": 1.2,
+   "checks": 173.7,
+   "lastDate": "2026-12-30"
   },
   "cartoon-animation": {
-   "adds": 0.5,
-   "checks": 116.3,
-   "lastDate": "2026-12-29"
+   "adds": 1.4,
+   "checks": 116.7,
+   "lastDate": "2026-12-30"
   },
   "documentary": {
    "adds": 0.5,
    "checks": 39.6,
-   "lastDate": "2026-12-29"
+   "lastDate": "2026-12-30"
   },
   "hindi-dubbed": {
    "adds": 0.5,
-   "checks": 178.0,
-   "lastDate": "2026-12-29"
+   "checks": 178.2,
+   "lastDate": "2026-12-30"
   },
   "hindi-movie": {
    "adds": 0.5,
    "checks": 39.6,
-   "lastDate": "2026-12-29"
+   "lastDate": "2026-12-30"
   },
   "islamic-priority": {
    "adds": 0.5,
-   "checks": 153.1,
-   "lastDate": "2026-12-29"
+   "checks": 153.8,
+   "lastDate": "2026-12-30"
   },
   "kolkata-regional": {
    "adds": 0.5,
    "checks": 39.6,
-   "lastDate": "2026-12-29"
+   "lastDate": "2026-12-30"
   },
   "natok": {
-   "adds": 1.7,
+   "adds": 1.5,
    "checks": 79.5,
-   "lastDate": "2026-12-29"
+   "lastDate": "2026-12-30"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 33.2,
-   "lastDate": "2026-12-29"
+   "checks": 33.9,
+   "lastDate": "2026-12-30"
   },
   "request": {
    "adds": 0.0,
-   "checks": 168.8,
-   "lastDate": "2026-12-29"
+   "checks": 167.9,
+   "lastDate": "2026-12-30"
   },
   "series": {
-   "adds": 1.9,
+   "adds": 1.7,
    "checks": 79.5,
-   "lastDate": "2026-12-29"
+   "lastDate": "2026-12-30"
   },
   "telefilm": {
-   "adds": 2.2,
-   "checks": 39.3,
-   "lastDate": "2026-12-29"
+   "adds": 2.0,
+   "checks": 39.4,
+   "lastDate": "2026-12-30"
   },
   "urdu-dubbed": {
    "adds": 0.5,
-   "checks": 145.8,
-   "lastDate": "2026-12-29"
+   "checks": 145.2,
+   "lastDate": "2026-12-30"
   },
   "urdu-movie": {
    "adds": 0.5,
    "checks": 39.6,
-   "lastDate": "2026-12-29"
+   "lastDate": "2026-12-30"
   },
   "web-series": {
    "adds": 0.5,
    "checks": 39.6,
-   "lastDate": "2026-12-29"
+   "lastDate": "2026-12-30"
   },
   "world-movie": {
    "adds": 0.5,
-   "checks": 79.1,
-   "lastDate": "2026-12-29"
+   "checks": 79.2,
+   "lastDate": "2026-12-30"
   }
  },
  "selfDiagnosis": {
@@ -6832,6 +6834,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "Traceback (most recent call last):\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 10607, in main\n    rc = _main()\n         ^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 9109, in _main\n    _write_feed(args.root, feed, style=\"pretty\")\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 3091, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2873, in _validate_feed_candidate\n    raise FeedGuardError(\nFeedGuardError: news-provider entry refused (FREE_AI_GUIDE rule 1): 'BanglaVision NEWS (Official)'"
  },
- "totalTitles": 6308,
+ "totalTitles": 6318,
  "windowDays": 7
 }
