@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-30T00:30:00.780745+06:00",
+ "checkedAt": "2026-12-30T00:41:21.570071+06:00",
  "liveChannels": 102,
  "recentFixes": [
   "Remo (Hindi)-এর বন্ধ লিংক বদলে অফিসিয়াল Goldmines লিংক বসানো হয়েছে (v497)",
@@ -7,10 +7,10 @@
   "NBC News NOW ও Super Simple Songs-এর বন্ধ লাইভ আইডি বদলে যাচাই করা লাইভ আইডি বসানো হয়েছে (v495)"
  ],
  "titles": {
+  "total": 6318,
   "movies": 2979,
-  "natoks": 2744,
   "series": 595,
-  "total": 6318
+  "natoks": 2744
  },
  "version": "v497"
 }
