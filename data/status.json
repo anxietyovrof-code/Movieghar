@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-29T20:47:17+06:00",
+ "checkedAt": "2026-12-29T21:30:04.704314+06:00",
  "liveChannels": 102,
  "recentFixes": [
   "Remo (Hindi)-এর বন্ধ লিংক বদলে অফিসিয়াল Goldmines লিংক বসানো হয়েছে (v497)",
@@ -8,9 +8,9 @@
  ],
  "titles": {
   "movies": 2978,
-  "natoks": 2695,
+  "natoks": 2708,
   "series": 594,
-  "total": 6267
+  "total": 6280
  },
  "version": "v497"
 }
