@@ -6,10 +6,10 @@
  },
  "addedLast7DaysTotal": 399,
  "bugScan": {
-  "checkedAt": "2026-12-30T10:26:54.366321+00:00",
+  "checkedAt": "2026-12-30T11:26:00.331764+00:00",
   "entries": 6346,
   "counts": {
-   "missing poster": 4797,
+   "missing poster": 4786,
    "missing year": 12,
    "missing genre": 8,
    "missing cast": 686,
@@ -460,7 +460,7 @@
     "cast": 77.0,
     "genre": 99.7,
     "rating": 28.4,
-    "poster": 24.4,
+    "poster": 24.6,
     "director": 33.3
    },
    "aiRulesMarker": "ALL_AI_SAME_RULES_V429",
@@ -483,7 +483,7 @@
     "appVersion": "v503",
     "manifestVersion": "v503",
     "sitemapLastmod": "2026-12-30",
-    "backupAgeHours": 16.0,
+    "backupAgeHours": 17.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-30",
     "daysSinceNewest": 0,
@@ -615,12 +615,12 @@
     "mistral": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 264
+     "latencyMs": 240
     },
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 96
+     "latencyMs": 77
     }
    }
   },
@@ -637,7 +637,7 @@
   "series": 596
  },
  "complaints": {
-  "checkedAt": "2026-12-30T10:26:41.245501+00:00",
+  "checkedAt": "2026-12-30T11:25:56.163365+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -6326,7 +6326,7 @@
   },
   {
    "category": "data-guard",
-   "count": 9,
+   "count": 10,
    "firstDate": "2026-12-22",
    "lastDate": "2026-12-30",
    "signature": "movie:FeedGuardError"
@@ -6337,7 +6337,7 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 16.0,
+   "ageHours": 17.0,
    "entries": 6318,
    "present": true
   },
@@ -6379,14 +6379,6 @@
   "verdict": "ok"
  },
  "importLog": [
-  {
-   "date": "2026-12-29",
-   "duplicateIds": 0,
-   "mode": "dup-check",
-   "proposals": 1,
-   "reviewQueue": 1,
-   "scanned": 6246
-  },
   {
    "date": "2026-12-29",
    "duplicateIds": 0,
@@ -6618,6 +6610,14 @@
    "proposals": 1,
    "reviewQueue": 1,
    "scanned": 6346
+  },
+  {
+   "date": "2026-12-30",
+   "duplicateIds": 0,
+   "mode": "dup-check",
+   "proposals": 1,
+   "reviewQueue": 1,
+   "scanned": 6346
   }
  ],
  "lastRestore": {
@@ -6748,12 +6748,12 @@
   "mistral": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 264
+   "latencyMs": 240
   },
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 96
+   "latencyMs": 77
   }
  },
  "reviewQueue": [
@@ -6776,18 +6776,18 @@
    "lastDate": "2026-12-30"
   },
   "bangladeshi-movie": {
-   "adds": 0.5,
+   "adds": 1.4,
    "checks": 39.6,
    "lastDate": "2026-12-30"
   },
   "bengali-dubbed": {
    "adds": 0.5,
-   "checks": 174.8,
+   "checks": 173.3,
    "lastDate": "2026-12-30"
   },
   "cartoon-animation": {
-   "adds": 0.8,
-   "checks": 114.3,
+   "adds": 0.7,
+   "checks": 114.9,
    "lastDate": "2026-12-30"
   },
   "documentary": {
@@ -6807,7 +6807,7 @@
   },
   "islamic-priority": {
    "adds": 0.5,
-   "checks": 147.9,
+   "checks": 147.1,
    "lastDate": "2026-12-30"
   },
   "kolkata-regional": {
@@ -6816,33 +6816,33 @@
    "lastDate": "2026-12-30"
   },
   "natok": {
-   "adds": 0.9,
+   "adds": 0.8,
    "checks": 79.5,
    "lastDate": "2026-12-30"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 31.6,
+   "checks": 32.4,
    "lastDate": "2026-12-30"
   },
   "request": {
    "adds": 0.0,
-   "checks": 161.5,
+   "checks": 163.3,
    "lastDate": "2026-12-30"
   },
   "series": {
-   "adds": 0.5,
+   "adds": 2.5,
    "checks": 79.5,
    "lastDate": "2026-12-30"
   },
   "telefilm": {
-   "adds": 2.1,
-   "checks": 38.8,
+   "adds": 2.9,
+   "checks": 38.9,
    "lastDate": "2026-12-30"
   },
   "urdu-dubbed": {
    "adds": 0.5,
-   "checks": 143.9,
+   "checks": 147.5,
    "lastDate": "2026-12-30"
   },
   "urdu-movie": {
@@ -6851,7 +6851,7 @@
    "lastDate": "2026-12-30"
   },
   "web-series": {
-   "adds": 1.7,
+   "adds": 1.5,
    "checks": 39.6,
    "lastDate": "2026-12-30"
   },
@@ -6869,7 +6869,7 @@
   "mode": "movie",
   "proposal": null,
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
-  "tracebackTail": "Traceback (most recent call last):\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 10607, in main\n    rc = _main()\n         ^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 9109, in _main\n    _write_feed(args.root, feed, style=\"pretty\")\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 3091, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2873, in _validate_feed_candidate\n    raise FeedGuardError(\nFeedGuardError: news-provider entry refused (FREE_AI_GUIDE rule 1): 'BanglaVision NEWS (Official)'"
+  "tracebackTail": "Traceback (most recent call last):\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 10608, in main\n    rc = _main()\n         ^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 9109, in _main\n    _write_feed(args.root, feed, style=\"pretty\")\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 3091, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2873, in _validate_feed_candidate\n    raise FeedGuardError(\nFeedGuardError: news-provider entry refused (FREE_AI_GUIDE rule 1): 'BanglaVision NEWS (Official)'"
  },
  "totalTitles": 6346,
  "windowDays": 7
