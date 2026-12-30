@@ -1,18 +1,18 @@
 {
  "addedLast7Days": {
-  "movie": 113,
+  "movie": 114,
   "natok": 258,
-  "series": 28
+  "series": 29
  },
- "addedLast7DaysTotal": 399,
+ "addedLast7DaysTotal": 401,
  "bugScan": {
-  "checkedAt": "2026-12-30T11:26:00.331764+00:00",
-  "entries": 6346,
+  "checkedAt": "2026-12-30T12:03:26.204150+00:00",
+  "entries": 6348,
   "counts": {
-   "missing poster": 4786,
+   "missing poster": 4780,
    "missing year": 12,
    "missing genre": 8,
-   "missing cast": 686,
+   "missing cast": 687,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
@@ -22,7 +22,7 @@
    "swVersion": "v503",
    "brandMovieghar": 37,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 44,
+   "singleEpisodeSeries": 45,
    "singleEpisodeSample": [
     "Tin Bekarer Kormoshala",
     "Mach Konna",
@@ -37,9 +37,9 @@
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 596,
-    "episodes": 28470,
-    "singleEpisodeSeries": 37,
+    "series": 597,
+    "episodes": 28472,
+    "singleEpisodeSeries": 38,
     "gappedSeries": 73,
     "reminderQueue": [
      {
@@ -277,6 +277,19 @@
       ]
      },
      {
+      "name": "Maat",
+      "providerName": "HUM TV (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-30",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)"
+      ]
+     },
+     {
       "name": "Masamune-kun's Revenge Full English Dub",
       "providerName": "Crunchyroll (Official)",
       "episodes": 1,
@@ -435,32 +448,18 @@
        "active last 45d (running?)",
        "new series"
       ]
-     },
-     {
-      "name": "Tomb Raider King SUBDUB",
-      "providerName": "Crunchyroll (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-14",
-      "reasons": [
-       "single-episode",
-       "active last 45d (running?)",
-       "new series"
-      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 28470,
+   "totalEpisodes": 28472,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "metadataPct": {
     "cast": 77.0,
     "genre": 99.7,
     "rating": 28.4,
-    "poster": 24.6,
+    "poster": 24.7,
     "director": 33.3
    },
    "aiRulesMarker": "ALL_AI_SAME_RULES_V429",
@@ -479,11 +478,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v503",
     "statusAgeHours": 0.0,
-    "statusTitles": 6346,
+    "statusTitles": 6348,
     "appVersion": "v503",
     "manifestVersion": "v503",
     "sitemapLastmod": "2026-12-30",
-    "backupAgeHours": 17.0,
+    "backupAgeHours": 17.6,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-30",
     "daysSinceNewest": 0,
@@ -498,8 +497,8 @@
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "poster-upgrade mode repairs posters hourly",
-   "44 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 37 single-episode + 73 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "45 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 38 single-episode + 73 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
@@ -615,12 +614,12 @@
     "mistral": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 240
+     "latencyMs": 279
     },
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 77
+     "latencyMs": 108
     }
    }
   },
@@ -632,12 +631,12 @@
   ]
  },
  "byKind": {
-  "movie": 2984,
+  "movie": 2985,
   "natok": 2766,
-  "series": 596
+  "series": 597
  },
  "complaints": {
-  "checkedAt": "2026-12-30T11:25:56.163365+00:00",
+  "checkedAt": "2026-12-30T12:03:13.127658+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -6337,13 +6336,13 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 17.0,
+   "ageHours": 17.6,
    "entries": 6318,
    "present": true
   },
   "checkedDate": "2026-12-30",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 6346,
+  "feedEntries": 6348,
   "hosts": [
    {
     "feedEntries": 6346,
@@ -6379,14 +6378,6 @@
   "verdict": "ok"
  },
  "importLog": [
-  {
-   "date": "2026-12-29",
-   "duplicateIds": 0,
-   "mode": "dup-check",
-   "proposals": 1,
-   "reviewQueue": 1,
-   "scanned": 6248
-  },
   {
    "date": "2026-12-29",
    "duplicateIds": 0,
@@ -6618,6 +6609,14 @@
    "proposals": 1,
    "reviewQueue": 1,
    "scanned": 6346
+  },
+  {
+   "date": "2026-12-30",
+   "duplicateIds": 0,
+   "mode": "dup-check",
+   "proposals": 1,
+   "reviewQueue": 1,
+   "scanned": 6348
   }
  ],
  "lastRestore": {
@@ -6639,9 +6638,9 @@
   }
  ],
  "mergeProposalsDate": "2026-12-30",
- "moviesTotal": 2984,
+ "moviesTotal": 2985,
  "moviesWithCast": 2298,
- "moviesWithGenre": 2976,
+ "moviesWithGenre": 2977,
  "newestTitles": [
   {
    "addedDate": "2026-12-30",
@@ -6748,12 +6747,12 @@
   "mistral": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 240
+   "latencyMs": 279
   },
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 77
+   "latencyMs": 108
   }
  },
  "reviewQueue": [
@@ -6776,18 +6775,18 @@
    "lastDate": "2026-12-30"
   },
   "bangladeshi-movie": {
-   "adds": 1.4,
+   "adds": 1.3,
    "checks": 39.6,
    "lastDate": "2026-12-30"
   },
   "bengali-dubbed": {
    "adds": 0.5,
-   "checks": 173.3,
+   "checks": 169.0,
    "lastDate": "2026-12-30"
   },
   "cartoon-animation": {
-   "adds": 0.7,
-   "checks": 114.9,
+   "adds": 0.6,
+   "checks": 115.4,
    "lastDate": "2026-12-30"
   },
   "documentary": {
@@ -6807,7 +6806,7 @@
   },
   "islamic-priority": {
    "adds": 0.5,
-   "checks": 147.1,
+   "checks": 146.4,
    "lastDate": "2026-12-30"
   },
   "kolkata-regional": {
@@ -6816,33 +6815,33 @@
    "lastDate": "2026-12-30"
   },
   "natok": {
-   "adds": 0.8,
+   "adds": 0.7,
    "checks": 79.5,
    "lastDate": "2026-12-30"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 32.4,
+   "checks": 33.2,
    "lastDate": "2026-12-30"
   },
   "request": {
    "adds": 0.0,
-   "checks": 163.3,
+   "checks": 167.0,
    "lastDate": "2026-12-30"
   },
   "series": {
-   "adds": 2.5,
+   "adds": 4.2,
    "checks": 79.5,
    "lastDate": "2026-12-30"
   },
   "telefilm": {
-   "adds": 2.9,
-   "checks": 38.9,
+   "adds": 2.6,
+   "checks": 39.0,
    "lastDate": "2026-12-30"
   },
   "urdu-dubbed": {
    "adds": 0.5,
-   "checks": 147.5,
+   "checks": 150.8,
    "lastDate": "2026-12-30"
   },
   "urdu-movie": {
@@ -6851,7 +6850,7 @@
    "lastDate": "2026-12-30"
   },
   "web-series": {
-   "adds": 1.5,
+   "adds": 1.4,
    "checks": 39.6,
    "lastDate": "2026-12-30"
   },
@@ -6871,6 +6870,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "Traceback (most recent call last):\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 10608, in main\n    rc = _main()\n         ^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 9109, in _main\n    _write_feed(args.root, feed, style=\"pretty\")\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 3091, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2873, in _validate_feed_candidate\n    raise FeedGuardError(\nFeedGuardError: news-provider entry refused (FREE_AI_GUIDE rule 1): 'BanglaVision NEWS (Official)'"
  },
- "totalTitles": 6346,
+ "totalTitles": 6348,
  "windowDays": 7
 }
