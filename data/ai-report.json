@@ -6,10 +6,10 @@
  },
  "addedLast7DaysTotal": 371,
  "bugScan": {
-  "checkedAt": "2026-12-30T18:38:41.298825+00:00",
+  "checkedAt": "2026-12-30T19:29:51.427967+00:00",
   "entries": 6369,
   "counts": {
-   "missing poster": 4767,
+   "missing poster": 4764,
    "missing year": 12,
    "missing genre": 10,
    "missing cast": 689,
@@ -38,7 +38,7 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 597,
-    "episodes": 28500,
+    "episodes": 28503,
     "singleEpisodeSeries": 36,
     "gappedSeries": 73,
     "reminderQueue": [
@@ -463,7 +463,7 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 28500,
+   "totalEpisodes": 28503,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "metadataPct": {
@@ -497,7 +497,7 @@
     "appVersion": "v504",
     "manifestVersion": "v503",
     "sitemapLastmod": "2026-12-31",
-    "backupAgeHours": 0.0,
+    "backupAgeHours": 0.9,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-30",
     "daysSinceNewest": 1,
@@ -632,12 +632,12 @@
     "mistral": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 276
+     "latencyMs": 258
     },
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 107
+     "latencyMs": 104
     }
    }
   },
@@ -654,7 +654,7 @@
   "series": 597
  },
  "complaints": {
-  "checkedAt": "2026-12-30T18:38:29.520147+00:00",
+  "checkedAt": "2026-12-30T19:29:40.688509+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -6494,7 +6494,7 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 0.0,
+   "ageHours": 0.9,
    "entries": 6369,
    "present": true
   },
@@ -6536,14 +6536,6 @@
   "verdict": "ok"
  },
  "importLog": [
-  {
-   "date": "2026-12-29",
-   "duplicateIds": 0,
-   "mode": "dup-check",
-   "proposals": 1,
-   "reviewQueue": 1,
-   "scanned": 6280
-  },
   {
    "date": "2026-12-29",
    "duplicateIds": 0,
@@ -6775,6 +6767,14 @@
    "proposals": 1,
    "reviewQueue": 1,
    "scanned": 6369
+  },
+  {
+   "date": "2026-12-31",
+   "duplicateIds": 0,
+   "mode": "dup-check",
+   "proposals": 1,
+   "reviewQueue": 1,
+   "scanned": 6369
   }
  ],
  "lastRestore": {
@@ -6905,12 +6905,12 @@
   "mistral": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 276
+   "latencyMs": 258
   },
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 107
+   "latencyMs": 104
   }
  },
  "reviewQueue": [
@@ -6939,12 +6939,12 @@
   },
   "bengali-dubbed": {
    "adds": 0.5,
-   "checks": 171.6,
+   "checks": 172.4,
    "lastDate": "2026-12-31"
   },
   "cartoon-animation": {
    "adds": 0.5,
-   "checks": 114.6,
+   "checks": 115.1,
    "lastDate": "2026-12-31"
   },
   "documentary": {
@@ -6964,7 +6964,7 @@
   },
   "islamic-priority": {
    "adds": 0.5,
-   "checks": 152.2,
+   "checks": 149.0,
    "lastDate": "2026-12-31"
   },
   "kolkata-regional": {
@@ -6973,7 +6973,7 @@
    "lastDate": "2026-12-31"
   },
   "natok": {
-   "adds": 4.5,
+   "adds": 4.0,
    "checks": 79.5,
    "lastDate": "2026-12-31"
   },
@@ -6984,22 +6984,22 @@
   },
   "request": {
    "adds": 0.0,
-   "checks": 167.6,
+   "checks": 168.8,
    "lastDate": "2026-12-31"
   },
   "series": {
-   "adds": 3.7,
+   "adds": 3.3,
    "checks": 79.5,
    "lastDate": "2026-12-31"
   },
   "telefilm": {
-   "adds": 2.9,
+   "adds": 2.6,
    "checks": 39.6,
    "lastDate": "2026-12-31"
   },
   "urdu-dubbed": {
    "adds": 0.5,
-   "checks": 143.4,
+   "checks": 146.1,
    "lastDate": "2026-12-31"
   },
   "urdu-movie": {
@@ -7008,7 +7008,7 @@
    "lastDate": "2026-12-31"
   },
   "web-series": {
-   "adds": 0.6,
+   "adds": 0.5,
    "checks": 39.6,
    "lastDate": "2026-12-31"
   },
