@@ -1,15 +1,15 @@
 {
  "addedLast7Days": {
-  "movie": 126,
-  "natok": 268,
-  "series": 29
+  "movie": 108,
+  "natok": 242,
+  "series": 21
  },
- "addedLast7DaysTotal": 423,
+ "addedLast7DaysTotal": 371,
  "bugScan": {
-  "checkedAt": "2026-12-30T17:28:33.962822+00:00",
+  "checkedAt": "2026-12-30T18:09:11.330755+00:00",
   "entries": 6369,
   "counts": {
-   "missing poster": 4775,
+   "missing poster": 4767,
    "missing year": 12,
    "missing genre": 10,
    "missing cast": 689,
@@ -50,20 +50,6 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-23",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "CO-ED Full",
-      "providerName": "MX Player by Prime Video (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-16",
       "reasons": [
        "single-episode",
        "recently active (running?)",
@@ -113,20 +99,6 @@
       ]
      },
      {
-      "name": "Maamla Legal Hai",
-      "providerName": "Netflix India (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-16",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
       "name": "Mangolik",
       "providerName": "Hoichoi (Official)",
       "episodes": 1,
@@ -134,20 +106,6 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-21",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "SYNDICATE",
-      "providerName": "Chorki (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-16",
       "reasons": [
        "single-episode",
        "recently active (running?)",
@@ -237,32 +195,6 @@
       ]
      },
      {
-      "name": "Highway Love Full",
-      "providerName": "MX Player by Prime Video (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-16",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)"
-      ]
-     },
-     {
-      "name": "Indu",
-      "providerName": "Hoichoi (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-16",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)"
-      ]
-     },
-     {
       "name": "Masamune-kun's Revenge Full English Dub",
       "providerName": "Crunchyroll (Official)",
       "episodes": 1,
@@ -289,19 +221,6 @@
       ]
      },
      {
-      "name": "Mismatched",
-      "providerName": "Netflix India (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-16",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)"
-      ]
-     },
-     {
       "name": "Mujhay Vida Kar Subtitle Eng ARY Digital Drama",
       "providerName": "ARY Digital HD (Official)",
       "episodes": 1,
@@ -309,19 +228,6 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-29",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)"
-      ]
-     },
-     {
-      "name": "Paatal Lok पाताल लोक",
-      "providerName": "Prime Video India (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-16",
       "reasons": [
        "single-episode",
        "recently active (running?)"
@@ -381,6 +287,20 @@
       ]
      },
      {
+      "name": "CO-ED Full",
+      "providerName": "MX Player by Prime Video (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-16",
+      "reasons": [
+       "single-episode",
+       "active last 45d (running?)",
+       "new series"
+      ]
+     },
+     {
       "name": "Cells at Work Anime Times",
       "providerName": "Anime Times India (Official)",
       "episodes": 1,
@@ -409,6 +329,20 @@
       ]
      },
      {
+      "name": "Maamla Legal Hai",
+      "providerName": "Netflix India (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-16",
+      "reasons": [
+       "single-episode",
+       "active last 45d (running?)",
+       "new series"
+      ]
+     },
+     {
       "name": "Morichika",
       "providerName": "Chorki (Official)",
       "episodes": 1,
@@ -416,6 +350,20 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-15",
+      "reasons": [
+       "single-episode",
+       "active last 45d (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "SYNDICATE",
+      "providerName": "Chorki (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-16",
       "reasons": [
        "single-episode",
        "active last 45d (running?)",
@@ -449,6 +397,68 @@
        "active last 45d (running?)",
        "new series"
       ]
+     },
+     {
+      "name": "ZOMBIE LAND SAGA REVENGE Anime Times",
+      "providerName": "Anime Times India (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-13",
+      "reasons": [
+       "single-episode",
+       "active last 45d (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Daraar",
+      "providerName": "LTN FAMILY (Official)",
+      "episodes": 14,
+      "maxEpisode": 16,
+      "missingCount": 2,
+      "missingSample": [
+       14,
+       15
+      ],
+      "lastAdded": "2026-12-25",
+      "reasons": [
+       "near-complete (finish first)",
+       "2 missing episode(s)",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Middle Class Family (মিডল ক্লাস ফ্যামিলি)",
+      "providerName": "Maasranga TV (Official)",
+      "episodes": 192,
+      "maxEpisode": 193,
+      "missingCount": 1,
+      "missingSample": [
+       9
+      ],
+      "lastAdded": "2026-12-30",
+      "reasons": [
+       "near-complete (finish first)",
+       "1 missing episode(s)",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Alya Sometimes Hides Her Feelings in Russian Full English Dub",
+      "providerName": "Crunchyroll (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-15",
+      "reasons": [
+       "single-episode",
+       "active last 45d (running?)"
+      ]
      }
     ]
    },
@@ -460,7 +470,7 @@
     "cast": 77.0,
     "genre": 99.7,
     "rating": 28.5,
-    "poster": 25.0,
+    "poster": 25.2,
     "director": 33.5
    },
    "aiRulesMarker": "ALL_AI_SAME_RULES_V429",
@@ -486,11 +496,11 @@
     "statusTitles": 6369,
     "appVersion": "v504",
     "manifestVersion": "v503",
-    "sitemapLastmod": "2026-12-30",
-    "backupAgeHours": 23.0,
+    "sitemapLastmod": "2026-12-31",
+    "backupAgeHours": 23.7,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-30",
-    "daysSinceNewest": 0,
+    "daysSinceNewest": 1,
     "fresh": false
    },
    "oembedSampleDead": []
@@ -622,12 +632,12 @@
     "mistral": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 255
+     "latencyMs": 295
     },
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 75
+     "latencyMs": 88
     }
    }
   },
@@ -644,7 +654,7 @@
   "series": 597
  },
  "complaints": {
-  "checkedAt": "2026-12-30T17:28:25.503343+00:00",
+  "checkedAt": "2026-12-30T18:09:01.221624+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -6473,23 +6483,23 @@
   },
   {
    "category": "data-guard",
-   "count": 11,
+   "count": 12,
    "firstDate": "2026-12-22",
    "lastDate": "2026-12-30",
    "signature": "movie:FeedGuardError"
   }
  ],
- "generatedDate": "2026-12-30",
+ "generatedDate": "2026-12-31",
  "health": {
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 23.0,
+   "ageHours": 23.7,
    "entries": 6318,
    "present": true
   },
-  "checkedDate": "2026-12-30",
-  "daysSinceNewestAddition": 0,
+  "checkedDate": "2026-12-31",
+  "daysSinceNewestAddition": 1,
   "feedEntries": 6369,
   "hosts": [
    {
@@ -6526,14 +6536,6 @@
   "verdict": "ok"
  },
  "importLog": [
-  {
-   "date": "2026-12-29",
-   "duplicateIds": 0,
-   "mode": "dup-check",
-   "proposals": 1,
-   "reviewQueue": 1,
-   "scanned": 6254
-  },
   {
    "date": "2026-12-29",
    "duplicateIds": 0,
@@ -6765,6 +6767,14 @@
    "proposals": 1,
    "reviewQueue": 1,
    "scanned": 6369
+  },
+  {
+   "date": "2026-12-31",
+   "duplicateIds": 0,
+   "mode": "dup-check",
+   "proposals": 1,
+   "reviewQueue": 1,
+   "scanned": 6369
   }
  ],
  "lastRestore": {
@@ -6785,7 +6795,7 @@
    "reason": "same name+year+language ft ziaul faruq apurba (2017, বাংলা)"
   }
  ],
- "mergeProposalsDate": "2026-12-30",
+ "mergeProposalsDate": "2026-12-31",
  "moviesTotal": 2996,
  "moviesWithCast": 2307,
  "moviesWithGenre": 2986,
@@ -6895,12 +6905,12 @@
   "mistral": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 255
+   "latencyMs": 295
   },
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 75
+   "latencyMs": 88
   }
  },
  "reviewQueue": [
@@ -6918,23 +6928,23 @@
  ],
  "searchLearning": {
   "a-rated": {
-   "adds": 1.3,
+   "adds": 1.2,
    "checks": 39.6,
    "lastDate": "2026-12-30"
   },
   "bangladeshi-movie": {
-   "adds": 0.7,
+   "adds": 0.6,
    "checks": 39.6,
    "lastDate": "2026-12-30"
   },
   "bengali-dubbed": {
    "adds": 0.5,
-   "checks": 169.7,
+   "checks": 170.7,
    "lastDate": "2026-12-30"
   },
   "cartoon-animation": {
    "adds": 0.5,
-   "checks": 114.5,
+   "checks": 114.0,
    "lastDate": "2026-12-30"
   },
   "documentary": {
@@ -6954,7 +6964,7 @@
   },
   "islamic-priority": {
    "adds": 0.5,
-   "checks": 152.8,
+   "checks": 153.5,
    "lastDate": "2026-12-30"
   },
   "kolkata-regional": {
@@ -6963,33 +6973,33 @@
    "lastDate": "2026-12-30"
   },
   "natok": {
-   "adds": 4.5,
+   "adds": 5.0,
    "checks": 79.5,
    "lastDate": "2026-12-30"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 33.9,
+   "checks": 34.5,
    "lastDate": "2026-12-30"
   },
   "request": {
    "adds": 0.0,
-   "checks": 169.5,
+   "checks": 169.6,
    "lastDate": "2026-12-30"
   },
   "series": {
-   "adds": 2.2,
+   "adds": 3.0,
    "checks": 79.5,
    "lastDate": "2026-12-30"
   },
   "telefilm": {
-   "adds": 2.4,
+   "adds": 3.2,
    "checks": 39.6,
    "lastDate": "2026-12-30"
   },
   "urdu-dubbed": {
    "adds": 0.5,
-   "checks": 150.3,
+   "checks": 149.3,
    "lastDate": "2026-12-30"
   },
   "urdu-movie": {
@@ -6998,7 +7008,7 @@
    "lastDate": "2026-12-30"
   },
   "web-series": {
-   "adds": 0.8,
+   "adds": 0.7,
    "checks": 39.6,
    "lastDate": "2026-12-30"
   },
