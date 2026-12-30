@@ -2,9 +2,9 @@
  "checkedAt": "2026-12-30T09:55:19.099103+06:00",
  "liveChannels": 102,
  "recentFixes": [
+  "১০৩ পয়েন্ট রিচেক: সব version (app/sw/status/manifest/feed-index) v502-তে মেলানো হয়েছে (v502)",
   "অ্যাপ ডাউনলোড লেবেল v2.2.0 করা হয়েছে (v501)",
-  "১০৩ পয়েন্ট রিচেক: manifest version v492 থেকে মিলিয়ে সব version v500 করা হয়েছে (v500)",
-  "অ্যাপ ডাউনলোড লেবেল v2.1.0 করা হয়েছে, Race Gurram যোগ ও Damal-এর তথ্য ঠিক করা হয়েছে (v499)"
+  "১০৩ পয়েন্ট রিচেক: manifest version v492 থেকে মিলিয়ে সব version v500 করা হয়েছে (v500)"
  ],
  "titles": {
   "total": 6340,
@@ -12,5 +12,5 @@
   "series": 596,
   "natoks": 2762
  },
- "version": "v501"
+ "version": "v502"
 }
