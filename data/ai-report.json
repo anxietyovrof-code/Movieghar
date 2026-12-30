@@ -6,10 +6,10 @@
  },
  "addedLast7DaysTotal": 391,
  "bugScan": {
-  "checkedAt": "2026-12-30T00:29:09.433626+00:00",
+  "checkedAt": "2026-12-30T01:27:24.334820+00:00",
   "entries": 6338,
   "counts": {
-   "missing poster": 4862,
+   "missing poster": 4849,
    "missing year": 12,
    "missing genre": 7,
    "missing cast": 685,
@@ -38,7 +38,7 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 596,
-    "episodes": 28463,
+    "episodes": 28467,
     "singleEpisodeSeries": 37,
     "gappedSeries": 73,
     "reminderQueue": [
@@ -453,14 +453,14 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 28463,
+   "totalEpisodes": 28467,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "metadataPct": {
     "cast": 77.0,
     "genre": 99.8,
     "rating": 28.4,
-    "poster": 23.3,
+    "poster": 23.5,
     "director": 33.2
    },
    "aiRulesMarker": "ALL_AI_SAME_RULES_V429",
@@ -487,7 +487,7 @@
     "appVersion": "v499",
     "manifestVersion": "v492",
     "sitemapLastmod": "2026-12-30",
-    "backupAgeHours": 6.0,
+    "backupAgeHours": 7.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-30",
     "daysSinceNewest": 0,
@@ -622,12 +622,12 @@
     "mistral": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 342
+     "latencyMs": 340
     },
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 121
+     "latencyMs": 102
     }
    }
   },
@@ -644,7 +644,7 @@
   "series": 596
  },
  "complaints": {
-  "checkedAt": "2026-12-30T00:28:55.679824+00:00",
+  "checkedAt": "2026-12-30T01:27:10.400541+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -6344,7 +6344,7 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 6.0,
+   "ageHours": 7.0,
    "entries": 6318,
    "present": true
   },
@@ -6386,14 +6386,6 @@
   "verdict": "ok"
  },
  "importLog": [
-  {
-   "date": "2026-12-29",
-   "duplicateIds": 0,
-   "mode": "dup-check",
-   "proposals": 1,
-   "reviewQueue": 1,
-   "scanned": 6237
-  },
   {
    "date": "2026-12-29",
    "duplicateIds": 0,
@@ -6625,6 +6617,14 @@
    "proposals": 1,
    "reviewQueue": 1,
    "scanned": 6338
+  },
+  {
+   "date": "2026-12-30",
+   "duplicateIds": 0,
+   "mode": "dup-check",
+   "proposals": 1,
+   "reviewQueue": 1,
+   "scanned": 6338
   }
  ],
  "lastRestore": {
@@ -6755,12 +6755,12 @@
   "mistral": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 342
+   "latencyMs": 340
   },
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 121
+   "latencyMs": 102
   }
  },
  "reviewQueue": [
@@ -6788,13 +6788,13 @@
    "lastDate": "2026-12-30"
   },
   "bengali-dubbed": {
-   "adds": 0.6,
-   "checks": 175.8,
+   "adds": 0.5,
+   "checks": 176.2,
    "lastDate": "2026-12-30"
   },
   "cartoon-animation": {
-   "adds": 0.8,
-   "checks": 114.3,
+   "adds": 0.7,
+   "checks": 114.9,
    "lastDate": "2026-12-30"
   },
   "documentary": {
@@ -6803,8 +6803,8 @@
    "lastDate": "2026-12-30"
   },
   "hindi-dubbed": {
-   "adds": 1.2,
-   "checks": 179.0,
+   "adds": 1.1,
+   "checks": 179.1,
    "lastDate": "2026-12-30"
   },
   "hindi-movie": {
@@ -6814,7 +6814,7 @@
   },
   "islamic-priority": {
    "adds": 0.5,
-   "checks": 145.1,
+   "checks": 146.6,
    "lastDate": "2026-12-30"
   },
   "kolkata-regional": {
@@ -6823,33 +6823,33 @@
    "lastDate": "2026-12-30"
   },
   "natok": {
-   "adds": 0.9,
+   "adds": 0.8,
    "checks": 79.5,
    "lastDate": "2026-12-30"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 33.9,
+   "checks": 31.5,
    "lastDate": "2026-12-30"
   },
   "request": {
    "adds": 0.0,
-   "checks": 163.3,
+   "checks": 165.0,
    "lastDate": "2026-12-30"
   },
   "series": {
-   "adds": 1.0,
+   "adds": 0.9,
    "checks": 79.5,
    "lastDate": "2026-12-30"
   },
   "telefilm": {
-   "adds": 1.1,
+   "adds": 1.0,
    "checks": 39.6,
    "lastDate": "2026-12-30"
   },
   "urdu-dubbed": {
    "adds": 0.5,
-   "checks": 152.2,
+   "checks": 155.0,
    "lastDate": "2026-12-30"
   },
   "urdu-movie": {
@@ -6858,7 +6858,7 @@
    "lastDate": "2026-12-30"
   },
   "web-series": {
-   "adds": 1.2,
+   "adds": 1.1,
    "checks": 39.6,
    "lastDate": "2026-12-30"
   },

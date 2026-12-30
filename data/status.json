@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-30T06:43:27.640691+06:00",
+ "checkedAt": "2026-12-30T07:30:50.078754+06:00",
  "liveChannels": 102,
  "recentFixes": [
   "অ্যাপ ডাউনলোড লেবেল v2.1.0 করা হয়েছে, Race Gurram যোগ ও Damal-এর তথ্য ঠিক করা হয়েছে (v499)",
@@ -7,10 +7,10 @@
   "Remo (Hindi)-এর বন্ধ লিংক বদলে অফিসিয়াল Goldmines লিংক বসানো হয়েছে (v497)"
  ],
  "titles": {
-  "total": 6338,
   "movies": 2981,
+  "natoks": 2761,
   "series": 596,
-  "natoks": 2761
+  "total": 6338
  },
  "version": "v499"
 }
