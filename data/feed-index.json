@@ -1,11 +1,11 @@
 {
- "generatedAt": "2026-12-30T13:42:00.676804+06:00",
- "note": "FEED_SPLIT split catalog; feed.json fallback on mismatch",
+ "version": "v503",
+ "total": 6342,
  "parts": {
   "movies": 2983,
-  "natoks": 2763,
-  "series": 596
+  "series": 596,
+  "natoks": 2763
  },
- "total": 6342,
- "version": "v502"
+ "generatedAt": "2026-12-30T13:43:39.713417+06:00",
+ "note": "FEED_SPLIT split catalog; feed.json fallback on mismatch"
 }
