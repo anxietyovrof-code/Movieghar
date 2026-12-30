@@ -9985,8 +9985,9 @@ def run_az_maintain(args):
                           "<priority>0.5</priority></url>")
             for _e in feed:
                 if _e.get("adult"): continue
-                _u=(_h+"?watch="+_slug313(_e.get("name"))+"-"
-                    +(_e.get("youtubeId") or ""))
+                from urllib.parse import quote as _q313
+                _u=(_h+"?watch="+_q313(_slug313(_e.get("name"))+"-"
+                    +(_e.get("youtubeId") or ""), safe="-._~"))
                 _lm=_e.get("addedDate") or _today
                 _lines.append(f"  <url><loc>{_u}</loc><lastmod>{_lm}"
                               "</lastmod><changefreq>weekly"
