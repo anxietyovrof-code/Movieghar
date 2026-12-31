@@ -773,7 +773,7 @@ async function testMoviegharProvider(provider) {
   }
   provider.testing = false;
   provider.testMessage = result.message;
-  provider.health = result.ok ? (result.code === 'feed_ok' || result.code === 'iptv_ok' ? 'ok' : 'metadata_ok') : result.code === 'needs_key' ? 'needs_key' : 'incompatible';
+  provider.health = result.ok ? (result.code === 'feed_ok' || result.code === 'iptv_ok' ? 'ok' : 'metadata_ok') : result.code === 'needs_key' ? 'needs_key' : result.code === 'timeout' || result.code === 'network-error' ? 'unreachable' : result.code === 'empty-playable-feed' || result.code === 'empty-playlist' ? 'empty' : 'incompatible';
   logSync('Provider test — ' + provider.name + ': ' + result.message, result.ok ? 'ok' : 'warn');
   renderProviders();
 }
@@ -848,14 +848,17 @@ function renderProviders() {
     card.append(h('h3', { text: p.name }));
     card.append(h('p', { text: p.description }));
     const row = h('div', { class: 'row-line' });
-    const healthTxt = p.health === 'ok' ? '● Feed checked' : p.health === 'metadata_ok' ? '● API checked' : p.health === 'needs_key' ? '● Needs key' : p.health === 'incompatible' ? '✕ Incompatible' : p.enabled ? '● Not tested' : '○ Off';
-    row.append(h('span', { class: 'pill ' + (p.health === 'ok' || p.health === 'metadata_ok' ? 'ok' : p.health === 'needs_key' || p.health === 'incompatible' ? 'warn' : p.enabled ? 'ok' : 'off'), text: healthTxt + ' · ' + p.type }));
+    const healthTxt = p.health === 'ok' ? '● Feed checked' : p.health === 'metadata_ok' ? '● API checked' : p.health === 'needs_key' ? '● Needs key' : p.health === 'unreachable' ? '⚠ Network/CORS error' : p.health === 'empty' ? '⚠ No usable entries' : p.health === 'incompatible' ? '✕ Unsupported' : p.enabled ? '● Not tested' : '○ Off';
+    const healthTone = p.health === 'ok' || p.health === 'metadata_ok' ? 'ok' : p.health === 'needs_key' || p.health === 'incompatible' || p.health === 'unreachable' || p.health === 'empty' ? 'warn' : p.enabled ? 'ok' : 'off';
+    row.append(h('span', { class: 'pill ' + healthTone, text: healthTxt + ' · ' + p.type }));
     const testBtn = h('button', { class: 'btn ghost', type: 'button', text: p.testing ? 'Testing…' : '🧪 Test' });
     testBtn.disabled = !!p.testing;
     testBtn.addEventListener('click', () => testMoviegharProvider(p));
     row.append(testBtn);
     const sw = h('input', { class: 'switch', type: 'checkbox', role: 'switch', 'aria-label': p.name });
     sw.checked = p.enabled;
+    sw.disabled = !!(p.compatibility && !p.compatibility.supported);
+    if (sw.disabled) sw.title = 'এই Provider-এর জন্য Movieghar-native Adapter নেই; চালু করা যাবে না।';
     sw.addEventListener('change', () => { p.enabled = sw.checked; saveProviderEnabled(); renderProviders(); renderAll(); });
     row.append(sw);
     card.append(row);
