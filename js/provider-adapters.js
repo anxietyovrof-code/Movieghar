@@ -99,5 +99,52 @@
       clearTimeout(timer);
     }
   }
-  global.MoviegharProviderAdapters = Object.freeze({ classify, test });
+  async function tmdbRequest(path, options) {
+    const key = options && options.tmdbKey;
+    if (!key) throw new Error('TMDb API key is required.');
+    if (typeof path !== 'string' || !path.startsWith('/') || path.includes('..')) {
+      throw new Error('Invalid TMDb API path.');
+    }
+    const url = new URL('https://api.themoviedb.org/3' + path);
+    url.searchParams.set('api_key', key);
+    if (options.language) url.searchParams.set('language', options.language);
+    const response = await fetch(url.toString(), {
+      method: 'GET', mode: 'cors', cache: 'no-store',
+      headers: { Accept: 'application/json' }
+    });
+    if (!response.ok) throw new Error('TMDb HTTP ' + response.status);
+    return response.json();
+  }
+  async function search(manifest, query, options) {
+    const check = classify(manifest);
+    if (!check.supported || !['tmdb-v3'].includes(check.code)) {
+      throw new Error('This provider does not support TMDb search.');
+    }
+    const q = String(query || '').trim();
+    if (!q) return [];
+    const mediaType = options && options.mediaType === 'tv' ? 'tv' : 'movie';
+    const data = await tmdbRequest('/search/' + mediaType + '?query=' + encodeURIComponent(q), options || {});
+    return Array.isArray(data.results) ? data.results : [];
+  }
+  async function details(manifest, id, options) {
+    const check = classify(manifest);
+    if (!check.supported || check.code !== 'tmdb-v3') {
+      throw new Error('This provider does not support TMDb details.');
+    }
+    const mediaType = options && options.mediaType === 'tv' ? 'tv' : 'movie';
+    const safeId = String(id || '');
+    if (!/^\\d+$/.test(safeId)) throw new Error('Invalid TMDb title ID.');
+    return tmdbRequest('/' + mediaType + '/' + safeId, options || {});
+  }
+  async function watchProviders(manifest, id, options) {
+    const check = classify(manifest);
+    if (!check.supported || check.code !== 'tmdb-watch-providers') {
+      throw new Error('This provider does not support watch-provider lookup.');
+    }
+    const mediaType = options && options.mediaType === 'tv' ? 'tv' : 'movie';
+    const safeId = String(id || '');
+    if (!/^\\d+$/.test(safeId)) throw new Error('Invalid TMDb title ID.');
+    return tmdbRequest('/' + mediaType + '/' + safeId + '/watch/providers', options || {});
+  }
+  global.MoviegharProviderAdapters = Object.freeze({ classify, test, search, details, watchProviders });
 })(window);
