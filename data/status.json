@@ -1,16 +1,16 @@
 {
- "checkedAt": "2026-12-31T15:47:17.760154+06:00",
+ "checkedAt": "2026-12-31T18:17:08.353109+06:00",
  "liveChannels": 102,
  "recentFixes": [
+  "NBC News NOW-এর লাইভ আইডি বদলানো হয়েছে (v508)",
   "Channel One-এর মৃত লাইভ আইডি সরানো হয়েছে, পরের লাইভে যাবে (v507)",
-  "NBC News NOW-এর লাইভ আইডি বদলানো হয়েছে (v504)",
   "সাইটম্যাপ ঠিক করা হয়েছে: দুই হোস্টের লিংকই আছে, বাংলা লিংক percent-encoded (v503)"
  ],
  "titles": {
-  "movies": 3024,
-  "natoks": 2782,
-  "series": 602,
-  "total": 6408
+  "movies": 3027,
+  "natoks": 2783,
+  "series": 603,
+  "total": 6413
  },
- "version": "v507"
+ "version": "v508"
 }
