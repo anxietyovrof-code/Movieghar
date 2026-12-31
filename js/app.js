@@ -727,23 +727,37 @@ function saveProviderEnabled() {
   LS.set('providerEnabled', m);
 }
 async function checkHealth(p) {
-  const urls = {
-    'archive-org': 'https://archive.org/',
-    'blender-open-movies': 'https://download.blender.org/',
-    'cinemaghar-feed': 'https://raw.githubusercontent.com/anxietyovrof-code/cinemaghar/main/sample-repo.json',
-    'youtube-official': 'https://www.youtube.com/oembed',
-    'tmdb-discover': 'https://api.themoviedb.org/3/configuration',
-    'watch-providers': 'https://api.themoviedb.org/3/configuration',
-    'user-uploads': null
-  };
-  if (!urls[p.id]) { p.health = 'ok'; return; }
-  if (p.id === 'tmdb-discover' || p.id === 'watch-providers') { p.health = S.tmdbKey ? 'unknown' : 'needs_key'; return; }
+  const compatibility = window.MoviegharProviderAdapters
+    ? window.MoviegharProviderAdapters.classify(p.manifest || {})
+    : { supported: false, code: 'adapter-runtime-missing' };
+  p.compatibility = compatibility;
+  if (!compatibility.supported) { p.health = 'incompatible'; return; }
+  if (compatibility.code === 'tmdb-v3' || compatibility.code === 'tmdb-watch-providers') {
+    p.health = S.tmdbKey ? 'unknown' : 'needs_key';
+    return;
+  }
+  // Do not use no-cors HEAD here: opaque responses cannot prove a provider is online.
+  // A real, user-triggered adapter test is available on each provider card.
+  p.health = p.health === 'ok' ? 'ok' : 'unknown';
+}
+async function testMoviegharProvider(provider) {
+  if (!provider || provider.testing) return;
+  provider.testing = true;
+  renderProviders();
+  const adapter = window.MoviegharProviderAdapters;
+  let result;
   try {
-    const c = new AbortController(); const id = setTimeout(() => c.abort(), 6000);
-    const r = await fetch(urls[p.id], { method: 'HEAD', signal: c.signal, mode: 'no-cors' }).catch(() => null);
-    clearTimeout(id);
-    p.health = 'ok';
-  } catch (e) { p.health = 'unknown'; }
+    result = adapter
+      ? await adapter.test(provider.manifest || {}, { tmdbKey: S.tmdbKey })
+      : { ok: false, code: 'adapter-runtime-missing', message: 'Provider adapter runtime did not load.' };
+  } catch (error) {
+    result = { ok: false, code: 'test-error', message: error.message || 'Provider test failed.' };
+  }
+  provider.testing = false;
+  provider.testMessage = result.message;
+  provider.health = result.ok ? result.code : result.code === 'needs_key' ? 'needs_key' : 'incompatible';
+  logSync('Provider test — ' + provider.name + ': ' + result.message, result.ok ? 'ok' : 'warn');
+  renderProviders();
 }
 async function syncMegaRepo(live) {
   logSync(t('syncing'), 'info');
@@ -816,8 +830,12 @@ function renderProviders() {
     card.append(h('h3', { text: p.name }));
     card.append(h('p', { text: p.description }));
     const row = h('div', { class: 'row-line' });
-    const healthTxt = p.health === 'ok' ? '● Connected' : p.health === 'needs_key' ? '● Needs key' : p.enabled ? '● On' : '○ Off';
-    row.append(h('span', { class: 'pill ' + (p.health === 'ok' ? 'ok' : p.health === 'needs_key' ? 'warn' : p.enabled ? 'ok' : 'off'), text: healthTxt + ' · ' + p.type }));
+    const healthTxt = p.health === 'ok' ? '● Feed checked' : p.health === 'metadata_ok' ? '● API checked' : p.health === 'needs_key' ? '● Needs key' : p.health === 'incompatible' ? '✕ Incompatible' : p.enabled ? '● Not tested' : '○ Off';
+    row.append(h('span', { class: 'pill ' + (p.health === 'ok' || p.health === 'metadata_ok' ? 'ok' : p.health === 'needs_key' || p.health === 'incompatible' ? 'warn' : p.enabled ? 'ok' : 'off'), text: healthTxt + ' · ' + p.type }));
+    const testBtn = h('button', { class: 'btn ghost', type: 'button', text: p.testing ? 'Testing…' : '🧪 Test' });
+    testBtn.disabled = !!p.testing;
+    testBtn.addEventListener('click', () => testMoviegharProvider(p));
+    row.append(testBtn);
     const sw = h('input', { class: 'switch', type: 'checkbox', role: 'switch', 'aria-label': p.name });
     sw.checked = p.enabled;
     sw.addEventListener('change', () => { p.enabled = sw.checked; saveProviderEnabled(); renderProviders(); renderAll(); });
@@ -6983,7 +7001,8 @@ async function addCustomRepo(url) {
       // provider — it gets a unique suffixed id instead of being dropped.
       let pid = providerIdFor(p);
       if (S.providers.some(x => x.id === pid)) { let n = 2; while (S.providers.some(x => x.id === pid + '@custom' + n)) n++; pid = pid + '@custom' + n; }
-      const prov = { id: pid, name: p.name, type: p.type, cost: p.cost, status: p.status, enabled: saved[pid] !== false, health: p.requiresApiKey ? 'needs_key' : 'unknown', description: p.description || '', source: 'custom', manifest: p, repoUrl: url };
+      const compatibility = window.MoviegharProviderAdapters.classify(p);
+      const prov = { id: pid, name: p.name, type: p.type, cost: p.cost, status: p.status, enabled: saved[pid] !== false, health: !compatibility.supported ? 'incompatible' : p.requiresApiKey ? 'needs_key' : 'unknown', compatibility, description: p.description || '', source: 'custom', manifest: p, repoUrl: url };
       S.providers.push(prov);
       added++;
       loadProviderFeed(prov);
@@ -6998,8 +7017,16 @@ async function addCustomRepo(url) {
 }
 /* Load a provider's movie feed into the catalog (direct-mp4-feed providers). */
 async function loadProviderFeed(provider) {
+  const compatibility = window.MoviegharProviderAdapters.classify(provider.manifest || {});
+  provider.compatibility = compatibility;
+  // Only Movieghar-native direct-feed adapters may import catalogue entries.
+  // CloudStream .cs3/Kotlin metadata is never treated as executable JavaScript.
+  if (!compatibility.supported || compatibility.code !== 'direct-mp4-feed') {
+    if (!compatibility.supported) provider.health = 'incompatible';
+    return;
+  }
   const feedUrl = provider.manifest && provider.manifest.adapter && provider.manifest.adapter.feedUrl;
-  if (!feedUrl || !/^https?:\/\//i.test(feedUrl)) return;
+  if (!feedUrl || !/^https:\/\//i.test(feedUrl)) return;
   try {
     const feed = await fetchJSON(feedUrl, 10000);
     const raw = Array.isArray(feed) ? feed : (feed.movies || feed.items || []);
@@ -7029,7 +7056,8 @@ async function loadCustomRepos() {
         let pid = providerIdFor(p);
         if (S.providers.some(x => x.id === pid)) { let n = 2; while (S.providers.some(x => x.id === pid + '@custom' + n)) n++; pid = pid + '@custom' + n; }
         if (S.providers.some(x => x.repoUrl === r.url && x.name === p.name)) continue;
-        const prov = { id: pid, name: p.name, type: p.type, cost: p.cost, status: p.status, enabled: saved[pid] !== false && r.enabled !== false, health: p.requiresApiKey ? 'needs_key' : 'unknown', description: p.description || '', source: 'custom', manifest: p, repoUrl: r.url };
+        const compatibility = window.MoviegharProviderAdapters.classify(p);
+        const prov = { id: pid, name: p.name, type: p.type, cost: p.cost, status: p.status, enabled: saved[pid] !== false && r.enabled !== false, health: !compatibility.supported ? 'incompatible' : p.requiresApiKey ? 'needs_key' : 'unknown', compatibility, description: p.description || '', source: 'custom', manifest: p, repoUrl: r.url };
         S.providers.push(prov);
         await loadProviderFeed(prov);
       }
