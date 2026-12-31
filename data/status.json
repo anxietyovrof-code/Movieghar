@@ -1,16 +1,16 @@
 {
- "checkedAt": "2026-12-31T19:09:31.459107+06:00",
+ "checkedAt": "2026-12-31T19:37:16.181787+06:00",
  "liveChannels": 102,
  "recentFixes": [
-  "TalkTV, Dunya News ও Samaa TV-এর লাইভ আইডি বদলানো হয়েছে (v512)",
   "GNN ও BOL News-এর লাইভ আইডি বদলানো হয়েছে (v511)",
-  "Channel One-এর মৃত লাইভ আইডি সরানো হয়েছে, পরের লাইভে যাবে (v507)"
+  "Channel One-এর মৃত লাইভ আইডি সরানো হয়েছে, পরের লাইভে যাবে (v507)",
+  "NBC News NOW-এর লাইভ আইডি বদলানো হয়েছে (v504)"
  ],
  "titles": {
-  "total": 6422,
-  "movies": 3035,
+  "movies": 3037,
+  "natoks": 2784,
   "series": 603,
-  "natoks": 2784
+  "total": 6424
  },
- "version": "v512"
+ "version": "v511"
 }
