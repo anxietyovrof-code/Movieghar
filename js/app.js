@@ -747,9 +747,18 @@ async function testMoviegharProvider(provider) {
   const adapter = window.MoviegharProviderAdapters;
   let result;
   try {
-    result = adapter
-      ? await adapter.test(provider.manifest || {}, { tmdbKey: S.tmdbKey })
-      : { ok: false, code: 'adapter-runtime-missing', message: 'Provider adapter runtime did not load.' };
+    if (!adapter) {
+      result = { ok: false, code: 'adapter-runtime-missing', message: 'Provider adapter runtime did not load.' };
+    } else {
+      const selfCheck = typeof adapter.selfTest === 'function' ? adapter.selfTest() : { ok: false, passed: 0, total: 0 };
+      if (!selfCheck.ok) {
+        const failed = selfCheck.results.filter(item => !item.pass).map(item => item.name);
+        result = { ok: false, code: 'adapter-self-test-failed', message: 'Adapter self-test failed (' + selfCheck.passed + '/' + selfCheck.total + '): ' + failed.join(', ') };
+      } else {
+        result = await adapter.test(provider.manifest || {}, { tmdbKey: S.tmdbKey });
+        result.message = 'Adapter self-test passed (' + selfCheck.passed + '/' + selfCheck.total + '). ' + result.message;
+      }
+    }
   } catch (error) {
     result = { ok: false, code: 'test-error', message: error.message || 'Provider test failed.' };
   }
@@ -7018,7 +7027,7 @@ async function addCustomRepo(url) {
   } catch (e) { toast(t('importFail') + ' — ' + e.message); }
 }
 /* Load a provider's movie feed into the catalog (direct-mp4-feed providers). */
-async async function loadProviderFeed(provider) {
+async function loadProviderFeed(provider) {
   const compatibility = window.MoviegharProviderAdapters.classify(provider.manifest || {});
   provider.compatibility = compatibility;
   // Only Movieghar-native direct-feed adapters may import catalogue entries.
