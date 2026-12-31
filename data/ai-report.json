@@ -1,15 +1,15 @@
 {
  "addedLast7Days": {
-  "movie": 155,
-  "natok": 252,
+  "movie": 158,
+  "natok": 253,
   "series": 27
  },
- "addedLast7DaysTotal": 434,
+ "addedLast7DaysTotal": 438,
  "bugScan": {
-  "checkedAt": "2026-12-31T15:30:23.241375+00:00",
-  "entries": 6431,
+  "checkedAt": "2026-12-31T16:28:57.853359+00:00",
+  "entries": 6435,
   "counts": {
-   "missing poster": 4733,
+   "missing poster": 4707,
    "missing year": 12,
    "missing genre": 16,
    "missing cast": 698,
@@ -19,7 +19,7 @@
    "series no episodes": 0,
    "statusAgeHours": 0.0,
    "swPrefix": "movieghar",
-   "swVersion": "v515",
+   "swVersion": "v516",
    "brandMovieghar": 37,
    "brandLegacy": 0,
    "singleEpisodeSeries": 46,
@@ -38,7 +38,7 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 603,
-    "episodes": 28648,
+    "episodes": 28652,
     "singleEpisodeSeries": 39,
     "gappedSeries": 73,
     "reminderQueue": [
@@ -456,14 +456,14 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 28648,
+   "totalEpisodes": 28652,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "metadataPct": {
     "cast": 77.1,
     "genre": 99.5,
     "rating": 28.7,
-    "poster": 26.4,
+    "poster": 26.9,
     "director": 34.7
    },
    "aiRulesMarker": "ALL_AI_SAME_RULES_V429",
@@ -480,13 +480,13 @@
     "proposals": [],
     "autoFixable": [],
     "swPrefix": "movieghar",
-    "swVersion": "v515",
+    "swVersion": "v516",
     "statusAgeHours": 0.0,
-    "statusTitles": 6431,
-    "appVersion": "v515",
-    "manifestVersion": "v515",
+    "statusTitles": 6435,
+    "appVersion": "v516",
+    "manifestVersion": "v516",
     "sitemapLastmod": "2026-12-31",
-    "backupAgeHours": 20.9,
+    "backupAgeHours": 0.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-31",
     "daysSinceNewest": 0,
@@ -509,11 +509,10 @@
    "rule": "অনবরত বাগ ফিক্স: প্রতি ঘণ্টায় স্ক্যান→নিরাপদ ফিক্স→আবার স্ক্যান, বলতে হবে না; কোড/প্লেয়ার বাগ জোরে রিপোর্টে থাকবে যতক্ষণ না ঠিক হয় (v286)",
    "rounds": 2,
    "fixed": [
-    "totalEpisodes->18: Kaniz Fatima Bangla (কানিজ ফাতিমা বাংলা)",
     "az-maintain: status/sitemap/version refreshed",
     "az-maintain: status/sitemap/version refreshed"
    ],
-   "fixedCount": 3,
+   "fixedCount": 2,
    "remainingBugs": [
     "junk-name entries: Anime Times Friends circle - - Sejal Gupta MP anime club"
    ],
@@ -619,12 +618,12 @@
     "mistral": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 288
+     "latencyMs": 299
     },
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 89
+     "latencyMs": 116
     }
    }
   },
@@ -636,12 +635,12 @@
   ]
  },
  "byKind": {
-  "movie": 3043,
-  "natok": 2785,
+  "movie": 3046,
+  "natok": 2786,
   "series": 603
  },
  "complaints": {
-  "checkedAt": "2026-12-31T15:30:07.852878+00:00",
+  "checkedAt": "2026-12-31T16:28:43.714000+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -6613,22 +6612,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 20.9,
-   "entries": 6369,
+   "ageHours": 0.0,
+   "entries": 6435,
    "present": true
   },
   "checkedDate": "2026-12-31",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 6431,
+  "feedEntries": 6435,
   "hosts": [
    {
-    "feedEntries": 6432,
+    "feedEntries": 6434,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 6432,
+    "feedEntries": 6434,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -6651,18 +6650,10 @@
   "site": "Movieghar",
   "status": "ok",
   "swPrefix": "movieghar",
-  "swVersion": 515,
+  "swVersion": 516,
   "verdict": "ok"
  },
  "importLog": [
-  {
-   "date": "2026-12-30",
-   "duplicateIds": 0,
-   "mode": "dup-check",
-   "proposals": 1,
-   "reviewQueue": 1,
-   "scanned": 6346
-  },
   {
    "date": "2026-12-30",
    "duplicateIds": 0,
@@ -6894,6 +6885,14 @@
    "proposals": 1,
    "reviewQueue": 1,
    "scanned": 6431
+  },
+  {
+   "date": "2026-12-31",
+   "duplicateIds": 0,
+   "mode": "dup-check",
+   "proposals": 1,
+   "reviewQueue": 1,
+   "scanned": 6435
   }
  ],
  "lastRestore": {
@@ -6915,14 +6914,19 @@
   }
  ],
  "mergeProposalsDate": "2026-12-31",
- "moviesTotal": 3043,
- "moviesWithCast": 2345,
- "moviesWithGenre": 3027,
+ "moviesTotal": 3046,
+ "moviesWithCast": 2348,
+ "moviesWithGenre": 3030,
  "newestTitles": [
   {
    "addedDate": "2026-12-31",
    "kind": "natok",
    "name": "বউয়ের সাথে ভূত"
+  },
+  {
+   "addedDate": "2026-12-31",
+   "kind": "natok",
+   "name": "ছোট বউ"
   },
   {
    "addedDate": "2026-12-31",
@@ -6963,6 +6967,11 @@
    "addedDate": "2026-12-31",
    "kind": "series",
    "name": "Tootti Dour"
+  },
+  {
+   "addedDate": "2026-12-31",
+   "kind": "movie",
+   "name": "Thiruttu Payale 2"
   },
   {
    "addedDate": "2026-12-31",
@@ -7008,28 +7017,18 @@
    "addedDate": "2026-12-31",
    "kind": "movie",
    "name": "Sattam En Kaiyil"
-  },
-  {
-   "addedDate": "2026-12-31",
-   "kind": "series",
-   "name": "Samjhota"
-  },
-  {
-   "addedDate": "2026-12-31",
-   "kind": "movie",
-   "name": "Ramchandra Purushottam Joshi"
   }
  ],
  "providerHealth": {
   "mistral": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 288
+   "latencyMs": 299
   },
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 89
+   "latencyMs": 116
   }
  },
  "reviewQueue": [
@@ -7052,18 +7051,18 @@
    "lastDate": "2026-12-31"
   },
   "bangladeshi-movie": {
-   "adds": 1.0,
+   "adds": 0.9,
    "checks": 39.6,
    "lastDate": "2026-12-31"
   },
   "bengali-dubbed": {
-   "adds": 1.0,
-   "checks": 170.6,
+   "adds": 0.9,
+   "checks": 171.5,
    "lastDate": "2026-12-31"
   },
   "cartoon-animation": {
    "adds": 0.5,
-   "checks": 115.9,
+   "checks": 116.3,
    "lastDate": "2026-12-31"
   },
   "documentary": {
@@ -7077,13 +7076,13 @@
    "lastDate": "2026-12-31"
   },
   "hindi-movie": {
-   "adds": 1.1,
+   "adds": 1.0,
    "checks": 39.6,
    "lastDate": "2026-12-31"
   },
   "islamic-priority": {
-   "adds": 0.6,
-   "checks": 153.4,
+   "adds": 0.5,
+   "checks": 152.1,
    "lastDate": "2026-12-31"
   },
   "kolkata-regional": {
@@ -7092,33 +7091,33 @@
    "lastDate": "2026-12-31"
   },
   "natok": {
-   "adds": 2.0,
+   "adds": 2.8,
    "checks": 79.5,
    "lastDate": "2026-12-31"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 32.8,
+   "checks": 30.5,
    "lastDate": "2026-12-31"
   },
   "request": {
    "adds": 0.0,
-   "checks": 174.0,
+   "checks": 172.6,
    "lastDate": "2026-12-31"
   },
   "series": {
-   "adds": 1.6,
+   "adds": 1.4,
    "checks": 79.5,
    "lastDate": "2026-12-31"
   },
   "telefilm": {
-   "adds": 1.3,
+   "adds": 1.2,
    "checks": 39.6,
    "lastDate": "2026-12-31"
   },
   "urdu-dubbed": {
    "adds": 0.5,
-   "checks": 138.7,
+   "checks": 140.8,
    "lastDate": "2026-12-31"
   },
   "urdu-movie": {
@@ -7127,7 +7126,7 @@
    "lastDate": "2026-12-31"
   },
   "web-series": {
-   "adds": 0.9,
+   "adds": 0.8,
    "checks": 39.6,
    "lastDate": "2026-12-31"
   },
@@ -7147,6 +7146,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "Traceback (most recent call last):\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 10608, in main\n    rc = _main()\n         ^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 9109, in _main\n    _write_feed(args.root, feed, style=\"pretty\")\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 3091, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2873, in _validate_feed_candidate\n    raise FeedGuardError(\nFeedGuardError: news-provider entry refused (FREE_AI_GUIDE rule 1): 'BanglaVision NEWS (Official)'"
  },
- "totalTitles": 6431,
+ "totalTitles": 6435,
  "windowDays": 7
 }
