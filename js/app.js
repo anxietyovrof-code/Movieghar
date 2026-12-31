@@ -7018,7 +7018,7 @@ async function addCustomRepo(url) {
   } catch (e) { toast(t('importFail') + ' — ' + e.message); }
 }
 /* Load a provider's movie feed into the catalog (direct-mp4-feed providers). */
-async function loadProviderFeed(provider) {
+async async function loadProviderFeed(provider) {
   const compatibility = window.MoviegharProviderAdapters.classify(provider.manifest || {});
   provider.compatibility = compatibility;
   // Only Movieghar-native direct-feed adapters may import catalogue entries.
