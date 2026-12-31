@@ -175,7 +175,7 @@
   }
   function parseM3U(source) {
     if (typeof source !== 'string' || source.length > 12 * 1024 * 1024) return [];
-    const lines = source.replace(/^\\uFEFF/, '').split(/\\r?\\n/);
+    const lines = source.replace(/^\uFEFF/, '').split(/\r?\n/);
     const channels = [];
     let pending = null;
     for (const raw of lines) {
@@ -186,7 +186,7 @@
         const attrs = line.slice(0, comma < 0 ? line.length : comma);
         const name = comma < 0 ? '' : line.slice(comma + 1).trim();
         const getAttr = key => {
-          const match = attrs.match(new RegExp('(?:^|\\\\s)' + key + '="([^"]*)"'));
+          const match = attrs.match(new RegExp('(?:^|\\s)' + key + '="([^"]*)"'));
           return match ? match[1] : '';
         };
         pending = {
