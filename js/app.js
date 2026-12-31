@@ -7118,7 +7118,9 @@ function removeCustomRepo(url) {
   S.customRepos = S.customRepos.filter(x => x.url !== url);
   const ids = S.providers.filter(p => p.repoUrl === url).map(p => p.id);
   S.providers = S.providers.filter(p => p.repoUrl !== url);
-  S.catalog = S.catalog.filter(it => !ids.includes(it.provider));
+  // Keep already imported catalogue entries when a repository is removed.
+  // providerEnabled() treats entries with no registered provider as visible,
+  // so removing the adapter does not erase the user's previously imported titles.
   LS.set('repos', S.customRepos);
   saveProviderEnabled(); renderProviders(); refreshLibrary();
 }
