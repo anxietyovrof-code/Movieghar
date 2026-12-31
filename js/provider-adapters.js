@@ -320,5 +320,24 @@
       return { ...item, url: safeUrl, matchScore: score };
     }).filter(Boolean).sort((a,b) => b.matchScore - a.matchScore);
   }
-  global.MoviegharProviderAdapters = Object.freeze({ classify, test, search, details, watchProviders, parseM3U, fetchChannels, normalizeSubtitleText, rankSubtitleCandidates, dedupeChannels, findEpgProgramme });
+  function selfTest() {
+    const results = [];
+    const check = (name, pass) => results.push({ name, pass: !!pass });
+    const cloudstream = classify({ internalName: 'Example', file: 'provider.cs3' });
+    check('CloudStream binary is rejected', !cloudstream.supported && cloudstream.code === 'cloudstream-binary');
+    const missing = classify({ name: 'No adapter' });
+    check('Missing adapter is rejected', !missing.supported && missing.code === 'missing-adapter');
+    const channels = parseM3U('#EXTM3U\\n#EXTINF:-1 tvg-id="bd.news" group-title="News",Bangla News\\nhttps://example.org/live.m3u8');
+    check('M3U HTTPS channel parses', channels.length === 1 && channels[0].id === 'bd.news' && channels[0].name === 'Bangla News');
+    check('M3U duplicate channels collapse', dedupeChannels(channels.concat(channels)).length === 1);
+    const cues = normalizeSubtitleText('1\\n00:00:01,000 --> 00:00:02,500\\nHello\\nWorld', 'srt');
+    check('SRT multiline cue parses', cues.length === 1 && cues[0].text === 'Hello\\nWorld');
+    const ranked = rankSubtitleCandidates([
+      { title: 'Example Film', year: 2020, language: 'bn', url: 'https://example.org/bn.srt' },
+      { title: 'Other Film', year: 2020, language: 'bn', url: 'https://example.org/other.srt' }
+    ], { title: 'Example Film', year: 2020 }, { language: 'bn' });
+    check('Subtitle matching ranks exact title and language', ranked.length === 1 && ranked[0].matchScore >= 90);
+    return { ok: results.every(item => item.pass), passed: results.filter(item => item.pass).length, total: results.length, results };
+  }
+  global.MoviegharProviderAdapters = Object.freeze({ classify, test, search, details, watchProviders, parseM3U, fetchChannels, normalizeSubtitleText, rankSubtitleCandidates, dedupeChannels, findEpgProgramme, selfTest });
 })(window);
