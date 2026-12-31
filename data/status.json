@@ -1,5 +1,5 @@
 {
- "checkedAt": "2027-01-01T01:33:30.459659+06:00",
+ "checkedAt": "2027-01-01T01:41:45.030491+06:00",
  "liveChannels": 102,
  "recentFixes": [
   "GNN ও BOL News-এর লাইভ আইডি বদলানো হয়েছে (v511)",
@@ -7,10 +7,10 @@
   "NBC News NOW-এর লাইভ আইডি বদলানো হয়েছে (v504)"
  ],
  "titles": {
-  "movies": 3048,
-  "natoks": 2787,
+  "total": 6441,
+  "movies": 3051,
   "series": 603,
-  "total": 6438
+  "natoks": 2787
  },
- "version": "v516"
+ "version": "v517"
 }
