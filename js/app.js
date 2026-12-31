@@ -456,10 +456,19 @@ function isApprovedRepoFeedItem(item) {
   return repoLicenseEvidence(item);
 }
 function dedupe(items) {
-  const seen = new Set(); const out = [];
-  for (const it of items) {
-    const k = (norm(it.name) || String(it.name || '').toLowerCase()) + '|' + (it.year || '') + '|' + (it.kind || '') + '|' + (it.language || ''); /* v242: unicode-bold names norm to '' and collided; language variants (Bengali/Hindi dub of same film) were hidden */
-    if (seen.has(k) && !it.ownerAdded) continue; seen.add(k); out.push(it); /* OWNER_ANY_SITE_LINK_V405: owner-added link must always show, never deduped away */
+  const seen = new Set();
+  const out = [];
+  for (const it of Array.isArray(items) ? items : []) {
+    if (!it || typeof it !== 'object') continue;
+    const rawName = String(it.name || '').normalize('NFKC').trim();
+    const titleKey = (norm(rawName) || rawName.toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu, ' ').trim()).replace(/\\s+/g, ' ');
+    // Do not collapse nameless entries together: retain them for owner review.
+    const identity = titleKey
+      ? [titleKey, String(Number(it.year) || ''), String(it.kind || 'movie').toLowerCase(), String(it.language || '').normalize('NFKC').trim().toLowerCase()].join('|')
+      : 'unkeyed:' + String(it.id || out.length);
+    if (seen.has(identity) && !it.ownerAdded) continue;
+    seen.add(identity);
+    out.push(it);
   }
   return out;
 }
@@ -727,23 +736,46 @@ function saveProviderEnabled() {
   LS.set('providerEnabled', m);
 }
 async function checkHealth(p) {
-  const urls = {
-    'archive-org': 'https://archive.org/',
-    'blender-open-movies': 'https://download.blender.org/',
-    'cinemaghar-feed': 'https://raw.githubusercontent.com/anxietyovrof-code/cinemaghar/main/sample-repo.json',
-    'youtube-official': 'https://www.youtube.com/oembed',
-    'tmdb-discover': 'https://api.themoviedb.org/3/configuration',
-    'watch-providers': 'https://api.themoviedb.org/3/configuration',
-    'user-uploads': null
-  };
-  if (!urls[p.id]) { p.health = 'ok'; return; }
-  if (p.id === 'tmdb-discover' || p.id === 'watch-providers') { p.health = S.tmdbKey ? 'unknown' : 'needs_key'; return; }
+  const compatibility = window.MoviegharProviderAdapters
+    ? window.MoviegharProviderAdapters.classify(p.manifest || {})
+    : { supported: false, code: 'adapter-runtime-missing' };
+  p.compatibility = compatibility;
+  if (!compatibility.supported) { p.health = 'incompatible'; return; }
+  if (compatibility.code === 'tmdb-v3' || compatibility.code === 'tmdb-watch-providers') {
+    p.health = S.tmdbKey ? 'unknown' : 'needs_key';
+    return;
+  }
+  // Do not use no-cors HEAD here: opaque responses cannot prove a provider is online.
+  // A real, user-triggered adapter test is available on each provider card.
+  p.health = p.health === 'ok' ? 'ok' : 'unknown';
+}
+async function testMoviegharProvider(provider) {
+  if (!provider || provider.testing) return;
+  provider.testing = true;
+  renderProviders();
+  const adapter = window.MoviegharProviderAdapters;
+  let result;
   try {
-    const c = new AbortController(); const id = setTimeout(() => c.abort(), 6000);
-    const r = await fetch(urls[p.id], { method: 'HEAD', signal: c.signal, mode: 'no-cors' }).catch(() => null);
-    clearTimeout(id);
-    p.health = 'ok';
-  } catch (e) { p.health = 'unknown'; }
+    if (!adapter) {
+      result = { ok: false, code: 'adapter-runtime-missing', message: 'Provider adapter runtime did not load.' };
+    } else {
+      const selfCheck = typeof adapter.selfTest === 'function' ? adapter.selfTest() : { ok: false, passed: 0, total: 0 };
+      if (!selfCheck.ok) {
+        const failed = selfCheck.results.filter(item => !item.pass).map(item => item.name);
+        result = { ok: false, code: 'adapter-self-test-failed', message: 'Adapter self-test failed (' + selfCheck.passed + '/' + selfCheck.total + '): ' + failed.join(', ') };
+      } else {
+        result = await adapter.test(provider.manifest || {}, { tmdbKey: S.tmdbKey });
+        result.message = 'Adapter self-test passed (' + selfCheck.passed + '/' + selfCheck.total + '). ' + result.message;
+      }
+    }
+  } catch (error) {
+    result = { ok: false, code: 'test-error', message: error.message || 'Provider test failed.' };
+  }
+  provider.testing = false;
+  provider.testMessage = result.message;
+  provider.health = result.ok ? (result.code === 'feed_ok' || result.code === 'iptv_ok' ? 'ok' : 'metadata_ok') : result.code === 'needs_key' ? 'needs_key' : 'incompatible';
+  logSync('Provider test — ' + provider.name + ': ' + result.message, result.ok ? 'ok' : 'warn');
+  renderProviders();
 }
 async function syncMegaRepo(live) {
   logSync(t('syncing'), 'info');
@@ -816,13 +848,19 @@ function renderProviders() {
     card.append(h('h3', { text: p.name }));
     card.append(h('p', { text: p.description }));
     const row = h('div', { class: 'row-line' });
-    const healthTxt = p.health === 'ok' ? '● Connected' : p.health === 'needs_key' ? '● Needs key' : p.enabled ? '● On' : '○ Off';
-    row.append(h('span', { class: 'pill ' + (p.health === 'ok' ? 'ok' : p.health === 'needs_key' ? 'warn' : p.enabled ? 'ok' : 'off'), text: healthTxt + ' · ' + p.type }));
+    const healthTxt = p.health === 'ok' ? '● Feed checked' : p.health === 'metadata_ok' ? '● API checked' : p.health === 'needs_key' ? '● Needs key' : p.health === 'incompatible' ? '✕ Incompatible' : p.enabled ? '● Not tested' : '○ Off';
+    row.append(h('span', { class: 'pill ' + (p.health === 'ok' || p.health === 'metadata_ok' ? 'ok' : p.health === 'needs_key' || p.health === 'incompatible' ? 'warn' : p.enabled ? 'ok' : 'off'), text: healthTxt + ' · ' + p.type }));
+    const testBtn = h('button', { class: 'btn ghost', type: 'button', text: p.testing ? 'Testing…' : '🧪 Test' });
+    testBtn.disabled = !!p.testing;
+    testBtn.addEventListener('click', () => testMoviegharProvider(p));
+    row.append(testBtn);
     const sw = h('input', { class: 'switch', type: 'checkbox', role: 'switch', 'aria-label': p.name });
     sw.checked = p.enabled;
     sw.addEventListener('change', () => { p.enabled = sw.checked; saveProviderEnabled(); renderProviders(); renderAll(); });
     row.append(sw);
     card.append(row);
+    if (p.testMessage) card.append(h('p', { class: 'hint', text: p.testMessage }));
+    if (p.compatibility && !p.compatibility.supported) card.append(h('p', { class: 'hint', text: p.compatibility.message }));
     wrap.append(card);
   }
   if (list.length > shown.length) wrap.append(h('p', { class: 'hint', text: t('providersShown').replace('{shown}', String(shown.length)).replace('{total}', String(list.length)) }));
@@ -6968,38 +7006,82 @@ function providerIdFor(p) {
   return 'cs-' + String(base).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 }
 async function addCustomRepo(url) {
-  if (!/^https?:\/\//i.test(url)) { toast(t('importFail')); return; }
+  let canonicalUrl;
   try {
-    const repo = await fetchJSON(url, 10000);
+    const parsed = new URL(String(url || '').trim());
+    if (parsed.protocol !== 'https:' || !parsed.hostname || parsed.username || parsed.password) throw new Error('Use a valid HTTPS repository URL without embedded credentials.');
+    parsed.hash = '';
+    canonicalUrl = parsed.toString();
+  } catch (error) {
+    toast(t('importFail') + ' — ' + (error.message || 'Invalid repository URL'));
+    return;
+  }
+  const existingRepo = S.customRepos.find(r => {
+    try { const saved = new URL(r.url); saved.hash = ''; return saved.toString() === canonicalUrl; } catch (_) { return false; }
+  });
+  if (existingRepo) {
+    existingRepo.enabled = true;
+    for (const provider of S.providers) if (provider.repoUrl === existingRepo.url) provider.enabled = true;
+    LS.set('repos', S.customRepos);
+    saveProviderEnabled(); renderProviders(); renderRepoList(); renderAll();
+    logSync('repo already added — enabled existing entry: ' + (existingRepo.name || canonicalUrl), 'info');
+    toast('এই Repo আগে থেকেই যুক্ত আছে; পুনরায় ডুপ্লিকেট করা হয়নি।');
+    return;
+  }
+  try {
+    const repo = await fetchJSON(canonicalUrl, 10000);
     const listUrl = (repo.pluginLists || [])[0];
+    if (typeof listUrl !== 'string') throw new Error('Repository pluginLists URL is missing.');
+    const parsedListUrl = new URL(listUrl, canonicalUrl);
+    if (parsedListUrl.protocol !== 'https:' || !parsedListUrl.hostname || parsedListUrl.username || parsedListUrl.password) throw new Error('Plugin list must use a valid HTTPS URL.');
+    const safeListUrl = parsedListUrl.toString();
     if (!listUrl) throw new Error('no pluginLists');
-    const plugins = await fetchJSON(listUrl, 10000);
+    const plugins = await fetchJSON(safeListUrl, 10000);
     const list = normalizePluginList(plugins);
     if (!list.length) throw new Error('no plugins');
     const saved = LS.get('providerEnabled', {});
     let added = 0;
     for (const p of list) {
-      // Fully open-ended: a custom repo may reuse an id from a built-in
-      // provider — it gets a unique suffixed id instead of being dropped.
+      // Ignore malformed entries and repeated providers from this same repo.
+      if (!p || typeof p !== 'object' || Array.isArray(p)) continue;
+      const providerName = String(p.name || p.internalName || '').trim();
+      if (!providerName) continue;
+      const alreadyLoaded = S.providers.some(x =>
+        x.repoUrl === canonicalUrl &&
+        (x.name === providerName || (p.id && x.manifest && String(x.manifest.id || '') === String(p.id)))
+      );
+      if (alreadyLoaded) continue;
+      // A repo may reuse a built-in or another repo's ID; keep every
+      // provider by assigning a collision-free suffix within this session.
       let pid = providerIdFor(p);
       if (S.providers.some(x => x.id === pid)) { let n = 2; while (S.providers.some(x => x.id === pid + '@custom' + n)) n++; pid = pid + '@custom' + n; }
-      const prov = { id: pid, name: p.name, type: p.type, cost: p.cost, status: p.status, enabled: saved[pid] !== false, health: p.requiresApiKey ? 'needs_key' : 'unknown', description: p.description || '', source: 'custom', manifest: p, repoUrl: url };
+      const compatibility = window.MoviegharProviderAdapters.classify(p);
+      const prov = { id: pid, name: providerName, type: p.type, cost: p.cost, status: p.status, enabled: saved[pid] !== false, health: !compatibility.supported ? 'incompatible' : p.requiresApiKey ? 'needs_key' : 'unknown', compatibility, description: p.description || '', source: 'custom', manifest: p, repoUrl: canonicalUrl };
       S.providers.push(prov);
       added++;
       loadProviderFeed(prov);
     }
-    S.customRepos = S.customRepos.filter(r => r.url !== url);
-    S.customRepos.push({ url, name: repo.name || url, enabled: true });
+    if (!added && !S.providers.some(x => x.repoUrl === canonicalUrl)) throw new Error('No valid new providers found in repository.');
+    S.customRepos = S.customRepos.filter(r => r.url !== canonicalUrl);
+    S.customRepos.push({ url: canonicalUrl, name: repo.name || canonicalUrl, enabled: true });
     LS.set('repos', S.customRepos);
     renderProviders(); renderRepoList(); renderSyncPill();
-    logSync('repo added: ' + (repo.name || url) + ' — ' + added + ' providers', 'ok');
+    logSync('repo added: ' + (repo.name || canonicalUrl) + ' — ' + added + ' providers', 'ok');
     toast(t('repoAdded'));
   } catch (e) { toast(t('importFail') + ' — ' + e.message); }
 }
 /* Load a provider's movie feed into the catalog (direct-mp4-feed providers). */
 async function loadProviderFeed(provider) {
+  const compatibility = window.MoviegharProviderAdapters.classify(provider.manifest || {});
+  provider.compatibility = compatibility;
+  // Only Movieghar-native direct-feed adapters may import catalogue entries.
+  // CloudStream .cs3/Kotlin metadata is never treated as executable JavaScript.
+  if (!compatibility.supported || compatibility.code !== 'direct-mp4-feed') {
+    if (!compatibility.supported) provider.health = 'incompatible';
+    return;
+  }
   const feedUrl = provider.manifest && provider.manifest.adapter && provider.manifest.adapter.feedUrl;
-  if (!feedUrl || !/^https?:\/\//i.test(feedUrl)) return;
+  if (!feedUrl || !/^https:\/\//i.test(feedUrl)) return;
   try {
     const feed = await fetchJSON(feedUrl, 10000);
     const raw = Array.isArray(feed) ? feed : (feed.movies || feed.items || []);
@@ -7010,9 +7092,13 @@ async function loadProviderFeed(provider) {
       logSync('repo feed held: ' + provider.name + ' — no entries passed year/license/720p/host checks', 'warn');
       return;
     }
-    S.catalog = dedupe([...S.catalog, ...items]);
+    const previousCount = S.catalog.length;
+    const merged = dedupe([...S.catalog, ...items]);
+    const addedCount = merged.length - previousCount;
+    S.catalog = merged;
     refreshLibrary();
-    logSync('repo feed checked: ' + provider.name + ' — imported ' + items.length +
+    logSync('repo feed checked: ' + provider.name + ' — added ' + Math.max(0, addedCount) +
+      ', duplicate/retained ' + Math.max(0, items.length - addedCount) +
       ' (eligible ' + eligible.length + ', rejected ' + (raw.length - eligible.length) +
       ', test cap ' + REPO_IMPORT_LIMIT + ')', 'ok');
   } catch (e) { logSync('feed failed: ' + provider.name + ' (' + e.message + ')', 'warn'); }
@@ -7026,10 +7112,17 @@ async function loadCustomRepos() {
       const plugins = await fetchJSON(listUrl, 8000);
       const saved = LS.get('providerEnabled', {});
       for (const p of normalizePluginList(plugins)) {
+        if (!p || typeof p !== 'object' || Array.isArray(p)) continue;
+        const providerName = String(p.name || p.internalName || '').trim();
+        if (!providerName) continue;
+        if (S.providers.some(x =>
+          x.repoUrl === r.url &&
+          (x.name === providerName || (p.id && x.manifest && String(x.manifest.id || '') === String(p.id)))
+        )) continue;
         let pid = providerIdFor(p);
         if (S.providers.some(x => x.id === pid)) { let n = 2; while (S.providers.some(x => x.id === pid + '@custom' + n)) n++; pid = pid + '@custom' + n; }
-        if (S.providers.some(x => x.repoUrl === r.url && x.name === p.name)) continue;
-        const prov = { id: pid, name: p.name, type: p.type, cost: p.cost, status: p.status, enabled: saved[pid] !== false && r.enabled !== false, health: p.requiresApiKey ? 'needs_key' : 'unknown', description: p.description || '', source: 'custom', manifest: p, repoUrl: r.url };
+        const compatibility = window.MoviegharProviderAdapters.classify(p);
+        const prov = { id: pid, name: providerName, type: p.type, cost: p.cost, status: p.status, enabled: saved[pid] !== false && r.enabled !== false, health: !compatibility.supported ? 'incompatible' : p.requiresApiKey ? 'needs_key' : 'unknown', compatibility, description: p.description || '', source: 'custom', manifest: p, repoUrl: r.url };
         S.providers.push(prov);
         await loadProviderFeed(prov);
       }
@@ -7041,7 +7134,9 @@ function removeCustomRepo(url) {
   S.customRepos = S.customRepos.filter(x => x.url !== url);
   const ids = S.providers.filter(p => p.repoUrl === url).map(p => p.id);
   S.providers = S.providers.filter(p => p.repoUrl !== url);
-  S.catalog = S.catalog.filter(it => !ids.includes(it.provider));
+  // Keep already imported catalogue entries when a repository is removed.
+  // providerEnabled() treats entries with no registered provider as visible,
+  // so removing the adapter does not erase the user's previously imported titles.
   LS.set('repos', S.customRepos);
   saveProviderEnabled(); renderProviders(); refreshLibrary();
 }
@@ -8167,7 +8262,7 @@ function parseM3U(text) {
       while ((m = re.exec(line))) attrs[m[1]] = m[2];
       const comma = line.indexOf(',');
       const name = (comma >= 0 ? line.slice(comma + 1).trim() : '') || attrs['tvg-name'] || '';
-      pending = { name, group: attrs['group-title'] || '', logo: attrs['tvg-logo'] || '', url: '' };
+      pending = { name, group: attrs['group-title'] || '', logo: attrs['tvg-logo'] || '', tvgId: attrs['tvg-id'] || '', country: attrs['tvg-country'] || '', language: attrs['tvg-language'] || '', url: '' };
     } else if (line.startsWith('#')) continue; // #EXTGRP, #PLAYLIST, #EXTVLCOPT…
     else if (pending) { pending.url = line; out.push(pending); pending = null; }
   }
@@ -8181,13 +8276,22 @@ function isImportableStreamUrl(u) {
 }
 function plSetStatus(msg) { const st = $('#plStatus'); if (st) st.textContent = msg || ''; }
 function plAnalyze(list) {
-  const seen = new Set(customChannels().map(x => (x.hlsUrl || x.youtubeId || '').toLowerCase()));
+  const seen = new Set();
+  for (const x of customChannels()) {
+    const url = String(x.hlsUrl || x.youtubeId || '').toLowerCase();
+    const id = String(x.tvgId || x.epgId || '').trim().toLowerCase();
+    if (url) seen.add('url:' + url);
+    if (id) seen.add('id:' + id);
+  }
   let skipped = 0;
   plParsed = list.map(e => {
+    const url = String(e.url || '').toLowerCase();
+    const id = String(e.tvgId || '').trim().toLowerCase();
     const ok = !!e.name && isImportableStreamUrl(e.url);
-    const dup = ok && seen.has(e.url.toLowerCase());
+    const dup = ok && (seen.has('url:' + url) || (id && seen.has('id:' + id)));
     if (!ok || dup) skipped++;
-    return { name: e.name, group: e.group, logo: e.logo, url: e.url, ok, dup };
+    if (ok) { seen.add('url:' + url); if (id) seen.add('id:' + id); }
+    return { name: e.name, group: e.group, logo: e.logo, tvgId: e.tvgId || '', country: e.country || '', language: e.language || '', url: e.url, ok, dup };
   }).filter(e => e.ok && !e.dup);
   const total = list.length;
   if (!total) plSetStatus(t('plEmpty'));
@@ -8262,7 +8366,7 @@ function plImportSelected() {
     const url = cb.dataset.url;
     const e = plParsed.find(x => x.url === url);
     if (!e || have.has(url.toLowerCase())) continue;
-    customChannels().push({ id: 'live-custom-pl-' + now + '-' + added, name: e.name.slice(0, 200), nameBn: e.name.slice(0, 200), cat, hlsUrl: url, custom: true });
+    customChannels().push({ id: 'live-custom-pl-' + now + '-' + added, name: e.name.slice(0, 200), nameBn: e.name.slice(0, 200), cat, hlsUrl: url, tvgId: e.tvgId || '', epgId: e.tvgId || '', logo: e.logo || '', group: e.group || '', country: e.country || '', language: e.language || '', source: 'm3u-import', custom: true });
     have.add(url.toLowerCase());
     added++;
   }

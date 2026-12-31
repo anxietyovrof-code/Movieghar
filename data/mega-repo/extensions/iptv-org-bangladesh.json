@@ -1,0 +1,40 @@
+{
+  "id": "iptv-org-bangladesh",
+  "name": "IPTV-org Bangladesh Playlist",
+  "type": "live-tv",
+  "status": "community",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-31",
+  "minAppVersion": "1.0.0",
+  "cost": "free",
+  "license": "Playlist channel streams are provided by individual broadcasters; verify each stream's rights and availability.",
+  "languages": [
+    "bn",
+    "en",
+    "hi"
+  ],
+  "categories": [
+    "live-tv",
+    "bangladesh"
+  ],
+  "description": "Parses the community-maintained IPTV-org Bangladesh M3U playlist. Channel-list discovery only; individual stream availability and redistribution rights are not guaranteed.",
+  "adapter": {
+    "kind": "iptv-m3u",
+    "playlistUrl": "https://iptv-org.github.io/iptv/countries/bd.m3u",
+    "format": "m3u",
+    "maxBytes": 12582912,
+    "maxChannels": 5000,
+    "fields": [
+      "tvg-id",
+      "tvg-name",
+      "tvg-logo",
+      "group-title",
+      "tvg-country",
+      "tvg-language"
+    ]
+  },
+  "healthCheck": {
+    "type": "m3u-parse",
+    "url": "https://iptv-org.github.io/iptv/countries/bd.m3u"
+  }
+}
