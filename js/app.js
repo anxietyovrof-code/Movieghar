@@ -7053,7 +7053,7 @@ async function addCustomRepo(url) {
       loadProviderFeed(prov);
     }
     S.customRepos = S.customRepos.filter(r => r.url !== canonicalUrl);
-    S.customRepos.push({ url, name: repo.name || url, enabled: true });
+    S.customRepos.push({ url: canonicalUrl, name: repo.name || canonicalUrl, enabled: true });
     LS.set('repos', S.customRepos);
     renderProviders(); renderRepoList(); renderSyncPill();
     logSync('repo added: ' + (repo.name || canonicalUrl) + ' — ' + added + ' providers', 'ok');
