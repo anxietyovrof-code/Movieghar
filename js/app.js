@@ -456,10 +456,19 @@ function isApprovedRepoFeedItem(item) {
   return repoLicenseEvidence(item);
 }
 function dedupe(items) {
-  const seen = new Set(); const out = [];
-  for (const it of items) {
-    const k = (norm(it.name) || String(it.name || '').toLowerCase()) + '|' + (it.year || '') + '|' + (it.kind || '') + '|' + (it.language || ''); /* v242: unicode-bold names norm to '' and collided; language variants (Bengali/Hindi dub of same film) were hidden */
-    if (seen.has(k) && !it.ownerAdded) continue; seen.add(k); out.push(it); /* OWNER_ANY_SITE_LINK_V405: owner-added link must always show, never deduped away */
+  const seen = new Set();
+  const out = [];
+  for (const it of Array.isArray(items) ? items : []) {
+    if (!it || typeof it !== 'object') continue;
+    const rawName = String(it.name || '').normalize('NFKC').trim();
+    const titleKey = (norm(rawName) || rawName.toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu, ' ').trim()).replace(/\\s+/g, ' ');
+    // Do not collapse nameless entries together: retain them for owner review.
+    const identity = titleKey
+      ? [titleKey, String(Number(it.year) || ''), String(it.kind || 'movie').toLowerCase(), String(it.language || '').normalize('NFKC').trim().toLowerCase()].join('|')
+      : 'unkeyed:' + String(it.id || out.length);
+    if (seen.has(identity) && !it.ownerAdded) continue;
+    seen.add(identity);
+    out.push(it);
   }
   return out;
 }
@@ -7048,9 +7057,13 @@ async function loadProviderFeed(provider) {
       logSync('repo feed held: ' + provider.name + ' — no entries passed year/license/720p/host checks', 'warn');
       return;
     }
-    S.catalog = dedupe([...S.catalog, ...items]);
+    const previousCount = S.catalog.length;
+    const merged = dedupe([...S.catalog, ...items]);
+    const addedCount = merged.length - previousCount;
+    S.catalog = merged;
     refreshLibrary();
-    logSync('repo feed checked: ' + provider.name + ' — imported ' + items.length +
+    logSync('repo feed checked: ' + provider.name + ' — added ' + Math.max(0, addedCount) +
+      ', duplicate/retained ' + Math.max(0, items.length - addedCount) +
       ' (eligible ' + eligible.length + ', rejected ' + (raw.length - eligible.length) +
       ', test cap ' + REPO_IMPORT_LIMIT + ')', 'ok');
   } catch (e) { logSync('feed failed: ' + provider.name + ' (' + e.message + ')', 'warn'); }
