@@ -755,7 +755,7 @@ async function testMoviegharProvider(provider) {
   }
   provider.testing = false;
   provider.testMessage = result.message;
-  provider.health = result.ok ? result.code : result.code === 'needs_key' ? 'needs_key' : 'incompatible';
+  provider.health = result.ok ? (result.code === 'feed_ok' ? 'ok' : 'metadata_ok') : result.code === 'needs_key' ? 'needs_key' : 'incompatible';
   logSync('Provider test — ' + provider.name + ': ' + result.message, result.ok ? 'ok' : 'warn');
   renderProviders();
 }
@@ -841,6 +841,8 @@ function renderProviders() {
     sw.addEventListener('change', () => { p.enabled = sw.checked; saveProviderEnabled(); renderProviders(); renderAll(); });
     row.append(sw);
     card.append(row);
+    if (p.testMessage) card.append(h('p', { class: 'hint', text: p.testMessage }));
+    if (p.compatibility && !p.compatibility.supported) card.append(h('p', { class: 'hint', text: p.compatibility.message }));
     wrap.append(card);
   }
   if (list.length > shown.length) wrap.append(h('p', { class: 'hint', text: t('providersShown').replace('{shown}', String(shown.length)).replace('{total}', String(list.length)) }));
