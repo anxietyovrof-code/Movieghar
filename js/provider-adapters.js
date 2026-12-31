@@ -233,25 +233,25 @@
     if (typeof source !== 'string' || source.length > 5 * 1024 * 1024) throw new Error('Subtitle file is empty or exceeds the 5 MB safety limit.');
     const kind = String(format || '').toLowerCase();
     if (!['srt', 'vtt'].includes(kind)) throw new Error('Only SRT and WebVTT subtitles are supported.');
-    let text = source.replace(/^\\uFEFF/, '').replace(/\\r\\n?/g, '\\n');
-    if (kind === 'vtt') text = text.replace(/^WEBVTT[^\\n]*\\n+/i, '');
-    const blocks = text.split(/\\n{2,}/);
+    let text = source.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+    if (kind === 'vtt') text = text.replace(/^WEBVTT[^\n]*\n+/i, '');
+    const blocks = text.split(/\n{2,}/);
     const cues = [];
     const stamp = value => {
-      const m = value.trim().replace(',', '.').match(/^(?:(\\d{1,2}):)?(\\d{2}):(\\d{2})\\.(\\d{3})$/);
+      const m = value.trim().replace(',', '.').match(/^(?:(\d{1,2}):)?(\d{2}):(\d{2})\.(\d{3})$/);
       if (!m) return null;
       return ((Number(m[1] || 0) * 3600 + Number(m[2]) * 60 + Number(m[3])) * 1000) + Number(m[4]);
     };
     for (const block of blocks) {
-      const lines = block.split('\\n').map(x => x.trim()).filter(Boolean);
+      const lines = block.split('\n').map(x => x.trim()).filter(Boolean);
       const ti = lines.findIndex(x => x.includes('-->'));
       if (ti < 0) continue;
-      const pair = lines[ti].split('-->').map(x => x.trim().split(/\\s+/)[0]);
+      const pair = lines[ti].split('-->').map(x => x.trim().split(/\s+/)[0]);
       if (pair.length !== 2) continue;
       const start = stamp(pair[0]), end = stamp(pair[1]);
-      const body = lines.slice(ti + 1).filter(x => !/^NOTE(?:\\s|$)/.test(x)).join('\\n');
+      const body = lines.slice(ti + 1).filter(x => !/^NOTE(?:\s|$)/.test(x)).join('\\n');
       if (start === null || end === null || end <= start || !body) continue;
-      cues.push({ start, end, text: body.replace(/<\\/?(?:c|i|b|u|font|v|ruby|rt)(?:\\s[^>]*)?>/gi, '').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>') });
+      cues.push({ start, end, text: body.replace(/<\/?(?:c|i|b|u|font|v|ruby|rt)(?:\s[^>]*)?>/gi, '').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>') });
       if (cues.length >= 20000) break;
     }
     return cues;
