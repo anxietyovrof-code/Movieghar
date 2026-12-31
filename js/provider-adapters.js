@@ -8,7 +8,7 @@
   function classify(manifest) {
     const adapter = manifest && manifest.adapter;
     if (!adapter || !adapter.kind) {
-      const cloudstream = !!(manifest && (manifest.internalName || /\\.cs3(?:$|[?#])/i.test(manifest.url || manifest.file || '')));
+      const cloudstream = !!(manifest && (manifest.internalName || /\.cs3(?:$|[?#])/i.test(manifest.url || manifest.file || '')));
       return {
         supported: false,
         code: cloudstream ? 'cloudstream-binary' : 'missing-adapter',
