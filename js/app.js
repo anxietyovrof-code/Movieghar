@@ -7112,11 +7112,17 @@ async function loadCustomRepos() {
       const plugins = await fetchJSON(listUrl, 8000);
       const saved = LS.get('providerEnabled', {});
       for (const p of normalizePluginList(plugins)) {
+        if (!p || typeof p !== 'object' || Array.isArray(p)) continue;
+        const providerName = String(p.name || p.internalName || '').trim();
+        if (!providerName) continue;
+        if (S.providers.some(x =>
+          x.repoUrl === r.url &&
+          (x.name === providerName || (p.id && x.manifest && String(x.manifest.id || '') === String(p.id)))
+        )) continue;
         let pid = providerIdFor(p);
         if (S.providers.some(x => x.id === pid)) { let n = 2; while (S.providers.some(x => x.id === pid + '@custom' + n)) n++; pid = pid + '@custom' + n; }
-        if (S.providers.some(x => x.repoUrl === r.url && x.name === p.name)) continue;
         const compatibility = window.MoviegharProviderAdapters.classify(p);
-        const prov = { id: pid, name: p.name, type: p.type, cost: p.cost, status: p.status, enabled: saved[pid] !== false && r.enabled !== false, health: !compatibility.supported ? 'incompatible' : p.requiresApiKey ? 'needs_key' : 'unknown', compatibility, description: p.description || '', source: 'custom', manifest: p, repoUrl: r.url };
+        const prov = { id: pid, name: providerName, type: p.type, cost: p.cost, status: p.status, enabled: saved[pid] !== false && r.enabled !== false, health: !compatibility.supported ? 'incompatible' : p.requiresApiKey ? 'needs_key' : 'unknown', compatibility, description: p.description || '', source: 'custom', manifest: p, repoUrl: r.url };
         S.providers.push(prov);
         await loadProviderFeed(prov);
       }
