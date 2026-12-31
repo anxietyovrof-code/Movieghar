@@ -1,16 +1,16 @@
 {
- "checkedAt": "2026-12-31T20:02:58.366084+06:00",
+ "checkedAt": "2026-12-31T20:28:22.500300+06:00",
  "liveChannels": 102,
  "recentFixes": [
+  "হারানো ৫টা নেপালি মুভি ফিরিয়ে সব ফিড v515 মেলানো হয়েছে (v515)",
   "Geo News-এর শেষ হয়ে যাওয়া লাইভ আইডি বদলে মূল 24/7 লাইভ বসানো হয়েছে (v514)",
-  "TalkTV, Dunya News ও Samaa TV-এর লাইভ আইডি বদলানো হয়েছে (v512)",
-  "GNN ও BOL News-এর লাইভ আইডি বদলানো হয়েছে (v511)"
+  "TalkTV, Dunya News ও Samaa TV-এর লাইভ আইডি বদলানো হয়েছে (v512)"
  ],
  "titles": {
-  "total": 6424,
-  "movies": 3037,
+  "movies": 3042,
+  "natoks": 2784,
   "series": 603,
-  "natoks": 2784
+  "total": 6429
  },
- "version": "v514"
+ "version": "v515"
 }
