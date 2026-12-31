@@ -9,7 +9,7 @@
 'use strict';
 
 /* v155: the app's own version (shown in Site Status; bump on every release). */
-const APP_VERSION = 'v508'; /* NBC_REFRESH_V508 */ /* CHANNEL_ONE_DEAD_ID_REMOVE_V507 */ /* NBC_REFRESH_V505 */ /* NBC_REFRESH_V504 */ /* REMO_REFRESH_V497 */ /* NBC_SSS_REFRESH_V495 */ /* BUGFIX_ROUND2_V492 */ /* LAND_ALL_BUNDLES_V488 REVERT_ORIGINAL_LOOK_V487 */ /* RESTYLE_MIDNIGHT_V486 */ /* PREMIUM_EVERYTHING_V484 */ /* RECHECK_103_V483 FINISH_MASTER_V482 EPG_OFFICIAL_V482 SCREEN_LOCK_FINISH_V482 */ /* SEO_SHARE_FEED_SPLIT_V480 SSS_REFRESH_V479 */ /* MADANI_REFRESH_V477 RTV_REFRESH_V475 STAGE6_MOBILE_PERF_V473 STAGE5_IMPORTER_V472 /* STAGE2_CACHE_UPDATE_V470 NBC_REFRESH_V469 EPISODE_COUNT_V467 RECHECK_103_V466 LIVE_REFRESH_V464 TSPORTS_DEAD_ID_REMOVE_V461 SPORTS_SWITCH_FIX_V460 NBC_REFRESH_V459 NBC_REFRESH_V454 RECHECK_103_V448 NBC_REFRESH_V447 ROADMAP_PHASE910_V439 ROADMAP_PHASE78_V438 ROADMAP_PHASE56_V437 ROADMAP_AZ_PHASE12_V435 LOAD_FIX_V434 AZ_TEACH_ALL_V433 AI_FAILOVER_V432 SITE_STRONG_V431 BUG_AI_MISTRAL_V431 LINK_ALIVE_V431 PLAYER_FROZEN_V431 FREE_AI_BRAIN4_V430 THREE_AI_STRONG_V430 FREE_AI_BRAIN3_V429 ALL_AI_SAME_RULES_V429 FREE_AI_BRAIN2_V427 FREE_AI_BRAIN_V426 FREE_AI_UPGRADE_V425 CHANNEL_ONE_V424 EKATTOR_REFRESH_V423 ADULT_HUNT_V422 DEAD_AUDIT_ALL_KINDS_V421 SSS_REFRESH_V420 RECHECK_103_V419 DESH_TV_REFRESH_V419 BBC_GEO_ARIRANG_V417 RECHECK_103_V416 PLAYER_ALWAYS_UPDATE_V414 PLAYBACK_NO_SPIN_V413 NBC_REFRESH_V412 BUGFIX_SCAN_V411 OWNER_DELETE_OBVIOUS_V409 DUPLICATE_WARNING_V409 SSS_REFRESH_V408 OWNER_PAGE_LINK_NAME_FIX_V407 SUBTITLE_BELOW_WHITE_V407 OWNER_PAGE_LINK_V406 OWNER_ANY_SITE_LINK_V405 DOWNLOADABLE_ORIGINAL_V404 BUGFIX_SCAN_V403 INSTALL_ABOVE_CLEAN_V396 RESTORE_DUB_COLLECTIONS_V402 REMOVE_CHARGE_SINGULARITY_V401 SMART_CHIPS_REMOVE_V400 TOP_ACTORS_DEDUP_V399 TV_INTERFACE_V398 SEARCH_SUGGEST_V397 DESKTOP_CLEAR_SEARCH_V395 DUB_SEARCH_CHIPS_V394 STICKY_TABS_V393 MASTER_PLAN_STAGE30_V392 MASTER_PLAN_STAGE29_V391 MASTER_PLAN_STAGE28_V390 MASTER_PLAN_STAGE27_V389 MASTER_PLAN_STAGE26_V388 MASTER_PLAN_STAGE25_V387 MASTER_PLAN_STAGE24_V386 MASTER_PLAN_STAGE23_V385 MASTER_PLAN_STAGE22_V384 MASTER_PLAN_STAGE21_V383 MASTER_PLAN_STAGE20_V382 MASTER_PLAN_STAGE19_V381 MASTER_PLAN_STAGE18_V380 MASTER_PLAN_STAGE17_V379 MASTER_PLAN_STAGE16_V378 MASTER_PLAN_STAGE15_V377 MASTER_PLAN_STAGE14_V376 MASTER_PLAN_STAGE13_V375 MASTER_PLAN_STAGE12_V374 MASTER_PLAN_STAGE11_V373 MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
+const APP_VERSION = 'v509'; /* LIVE_REFRESH14_V509 */ /* NBC_REFRESH_V508 */ /* CHANNEL_ONE_DEAD_ID_REMOVE_V507 */ /* NBC_REFRESH_V505 */ /* NBC_REFRESH_V504 */ /* REMO_REFRESH_V497 */ /* NBC_SSS_REFRESH_V495 */ /* BUGFIX_ROUND2_V492 */ /* LAND_ALL_BUNDLES_V488 REVERT_ORIGINAL_LOOK_V487 */ /* RESTYLE_MIDNIGHT_V486 */ /* PREMIUM_EVERYTHING_V484 */ /* RECHECK_103_V483 FINISH_MASTER_V482 EPG_OFFICIAL_V482 SCREEN_LOCK_FINISH_V482 */ /* SEO_SHARE_FEED_SPLIT_V480 SSS_REFRESH_V479 */ /* MADANI_REFRESH_V477 RTV_REFRESH_V475 STAGE6_MOBILE_PERF_V473 STAGE5_IMPORTER_V472 /* STAGE2_CACHE_UPDATE_V470 NBC_REFRESH_V469 EPISODE_COUNT_V467 RECHECK_103_V466 LIVE_REFRESH_V464 TSPORTS_DEAD_ID_REMOVE_V461 SPORTS_SWITCH_FIX_V460 NBC_REFRESH_V459 NBC_REFRESH_V454 RECHECK_103_V448 NBC_REFRESH_V447 ROADMAP_PHASE910_V439 ROADMAP_PHASE78_V438 ROADMAP_PHASE56_V437 ROADMAP_AZ_PHASE12_V435 LOAD_FIX_V434 AZ_TEACH_ALL_V433 AI_FAILOVER_V432 SITE_STRONG_V431 BUG_AI_MISTRAL_V431 LINK_ALIVE_V431 PLAYER_FROZEN_V431 FREE_AI_BRAIN4_V430 THREE_AI_STRONG_V430 FREE_AI_BRAIN3_V429 ALL_AI_SAME_RULES_V429 FREE_AI_BRAIN2_V427 FREE_AI_BRAIN_V426 FREE_AI_UPGRADE_V425 CHANNEL_ONE_V424 EKATTOR_REFRESH_V423 ADULT_HUNT_V422 DEAD_AUDIT_ALL_KINDS_V421 SSS_REFRESH_V420 RECHECK_103_V419 DESH_TV_REFRESH_V419 BBC_GEO_ARIRANG_V417 RECHECK_103_V416 PLAYER_ALWAYS_UPDATE_V414 PLAYBACK_NO_SPIN_V413 NBC_REFRESH_V412 BUGFIX_SCAN_V411 OWNER_DELETE_OBVIOUS_V409 DUPLICATE_WARNING_V409 SSS_REFRESH_V408 OWNER_PAGE_LINK_NAME_FIX_V407 SUBTITLE_BELOW_WHITE_V407 OWNER_PAGE_LINK_V406 OWNER_ANY_SITE_LINK_V405 DOWNLOADABLE_ORIGINAL_V404 BUGFIX_SCAN_V403 INSTALL_ABOVE_CLEAN_V396 RESTORE_DUB_COLLECTIONS_V402 REMOVE_CHARGE_SINGULARITY_V401 SMART_CHIPS_REMOVE_V400 TOP_ACTORS_DEDUP_V399 TV_INTERFACE_V398 SEARCH_SUGGEST_V397 DESKTOP_CLEAR_SEARCH_V395 DUB_SEARCH_CHIPS_V394 STICKY_TABS_V393 MASTER_PLAN_STAGE30_V392 MASTER_PLAN_STAGE29_V391 MASTER_PLAN_STAGE28_V390 MASTER_PLAN_STAGE27_V389 MASTER_PLAN_STAGE26_V388 MASTER_PLAN_STAGE25_V387 MASTER_PLAN_STAGE24_V386 MASTER_PLAN_STAGE23_V385 MASTER_PLAN_STAGE22_V384 MASTER_PLAN_STAGE21_V383 MASTER_PLAN_STAGE20_V382 MASTER_PLAN_STAGE19_V381 MASTER_PLAN_STAGE18_V380 MASTER_PLAN_STAGE17_V379 MASTER_PLAN_STAGE16_V378 MASTER_PLAN_STAGE15_V377 MASTER_PLAN_STAGE14_V376 MASTER_PLAN_STAGE13_V375 MASTER_PLAN_STAGE12_V374 MASTER_PLAN_STAGE11_V373 MASTER_PLAN_STAGE10_V372 MASTER_PLAN_STAGE9_V371 MASTER_PLAN_STAGE8_V370 MASTER_PLAN_STAGE7_V369 MASTER_PLAN_STAGE6_V368 MASTER_PLAN_STAGE5_V367 MASTER_PLAN_STAGE4_V366 MASTER_PLAN_STAGE3_V365 MASTER_PLAN_STAGE2_V364 MASTER_PLAN_STAGE1_V363 DEAD_LINK_AUTO_RESTORE_V360 OWNER_DETAILS_BACKFILL_V360 OWNER_AUTOFILL_V359 RECENTLY_ALL_NEW_V358 NBC_REFRESH_V357 DEAD_VOD_REPLACE_V356 CHANNELI_REFRESH_V355 RECHECK_103_V354 COMPLAINT_FIX_V349 NBC_REFRESH_V348 PERF_SMOOTH_V347 CHATGPT_ANY_AI_V346 RECHECK_103_V345 OWNER_ANY_AI_RULE_V340 AI_IMPORT_V339 OWNER_ADD_ANYTHING_V338 SUBTITLE_BELOW_PICTURE_V337 SUBTITLE_HIGHER_V336 SUBTITLE_BLACK_V335 NBC_REFRESH_V334 ALL_EPISODES_COMPLETE_V333 LIVE_FIX_V331 ADULT_PLAY_FIX_V330 ADULT_NEW_FIRST_V329 ADULT_LEGAL_SOURCES_V328 SSS_REFRESH_V327 NBC_REFRESH_V326 PROBLEM_FIX_V325 LIVE_TV_ONLY_V324 PERF_DEEP_V323 PERF_NO_HANG_V322 DOWNLOAD_QUALITY_V321 BACK_HISTORY_V320 TRENDING_LAYOUT_V318 */
 
 /* Supabase Admin authentication. Publishable keys are designed for browser use;
    authorization is enforced by the is_movieghar_admin() database function. */
@@ -2561,16 +2561,16 @@ const LIVE_CHANNELS = [
   // 2026-12-06T06:50:51Z; new 5FW9ZVMR_7M verified: oEmbed author
   // "ARY News", isLiveNow:true, play OK, one unbroken 24/7 run
   // since 2026-07-25, max 1080p, embedding allowed.
-  { name: 'ARY News', nameBn: 'এআরওয়াই নিউজ', cat: 'pk', youtubeId: '5FW9ZVMR_7M', liveChannel: 'UCMmpLL2ucRHAXbNHiCPyIyg' },
+  { name: 'ARY News', nameBn: 'এআরওয়াই নিউজ', cat: 'pk', youtubeId: 'XE6D-2_jpJs', liveChannel: 'UCMmpLL2ucRHAXbNHiCPyIyg' },
   // v30: Geo News ID refreshed — old O3DPVlynUM0 is dead ("This live stream
   // recording is not available"); new t3fvgmDDmdc verified 2026-12-03:
   // oEmbed author "Geo News", isLive:true, started 2026-06-23, one
   // unbroken run (~3,900h), max 720p.
-  { name: 'Geo News', nameBn: 'জিও নিউজ', cat: 'pk', youtubeId: 't3fvgmDDmdc', liveChannel: 'UC_vt34wimdCzdkrzVejwX9g' },
+  { name: 'Geo News', nameBn: 'জিও নিউজ', cat: 'pk', youtubeId: 'tjdbQSSTukI', liveChannel: 'UC_vt34wimdCzdkrzVejwX9g' },
   { name: 'Hum News', nameBn: 'হাম নিউজ', cat: 'pk', youtubeId: 'AHEhtZUMML8', liveChannel: 'UC0Um3pnZ2WGBEeoA3BX2sKw' },
   { name: '92 News', nameBn: '৯২ নিউজ', cat: 'pk', youtubeId: 'A6ZQOpoh5mc', liveChannel: 'UCsgC5cbz3DE2Shh34gNKiog' },
-  { name: 'GNN', nameBn: 'জিএনএন', cat: 'pk', youtubeId: 'Pzv58lUgiVo', liveChannel: 'UC35KuZBNIj4S5Ls0yjY-UHQ' },
-  { name: 'BOL News', nameBn: 'বোল নিউজ', cat: 'pk', youtubeId: 'E22w0mNGfwg', liveChannel: 'UCz2yxQJZgiB_5elTzqV7FiQ' },
+  { name: 'GNN', nameBn: 'জিএনএন', cat: 'pk', youtubeId: '7tmMzo9ViDU', liveChannel: 'UC35KuZBNIj4S5Ls0yjY-UHQ' },
+  { name: 'BOL News', nameBn: 'বোল নিউজ', cat: 'pk', youtubeId: 'hbTjU5FlpF8', liveChannel: 'UCz2yxQJZgiB_5elTzqV7FiQ' },
   // v30: Express News — verified 2026-12-03: oEmbed author "Express News",
   // isLive:true, started 2026-05-24, one unbroken run (~4,600h), max 720p.
   { name: 'Express News', nameBn: 'এক্সপ্রেস নিউজ', cat: 'pk', youtubeId: 'KNvaWHgOBMw', liveChannel: 'UCTur7oM6mLL0rM2k0znuZpQ' },
@@ -2632,11 +2632,11 @@ const LIVE_CHANNELS = [
   // verified strict: oEmbed author "Aaj Tak", isLiveNow:true, play OK,
   // started 2022-11-20T19:08:04Z (unbroken 24/7 run), max 1080p,
   // embedding allowed, channelId matches, "Aaj Tak LIVE TV".
-  { name: 'Aaj Tak', nameBn: 'আজ তক', cat: 'in', youtubeId: 'Nq2wYlWFucg', liveChannel: 'UCt4t-jeY85JegMlZ-E5UWtA' },
+  { name: 'Aaj Tak', nameBn: 'আজ তক', cat: 'in', youtubeId: 'x2_CH08HI6A', liveChannel: 'UCt4t-jeY85JegMlZ-E5UWtA' },
   { name: 'Al Jazeera English', nameBn: 'আল জাজিরা ইংলিশ', cat: 'intl', youtubeId: 'gCNeDWCI0vo', liveChannel: 'UCNye-wNBqNL5ZzHSJj3l8Bg' },
   { name: 'DW News', nameBn: 'ডিডব্লিউ নিউজ', cat: 'intl', youtubeId: 'LuKwFajn37U', liveChannel: 'UCknLrEdhRCp1aegoMqRaCZg' },
   { name: 'TRT World', nameBn: 'টিআরটি ওয়ার্ল্ড', cat: 'intl', youtubeId: 'inJSphFFhaw', liveChannel: 'UC7fWeaHhqgM4Ry-RMpM2YYw' },
-  { name: 'Sky News', nameBn: 'স্কাই নিউজ', cat: 'intl', youtubeId: '53SxFKpbKDE', liveChannel: 'UCoMdktPbSTixAyNGwb-UYkQ' },
+  { name: 'Sky News', nameBn: 'স্কাই নিউজ', cat: 'intl', youtubeId: 'q4VMCe9NDug', liveChannel: 'UCoMdktPbSTixAyNGwb-UYkQ' },
   { name: 'ABC News Australia', nameBn: 'এবিসি নিউজ অস্ট্রেলিয়া', cat: 'intl', youtubeId: 'vOTiJkg1voo', liveChannel: 'UCVgO39Bk5sMo66-6o6Spn6Q' },
   // v32: back as a channel-embed — ABC News US rotates a new live ID
   // daily, so no stored video ID can stay valid; the channel-embed
@@ -2645,7 +2645,7 @@ const LIVE_CHANNELS = [
   // 2026-12-03T18:52Z; new KQhNZQ_Uag8 verified: oEmbed author "ABC
   // News", isLive:true, play OK, unbroken 24/7 run since 2026-10-24,
   // max 720p, embedding allowed.
-  { name: 'ABC News Live', nameBn: 'এবিসি নিউজ লাইভ', cat: 'intl', youtubeId: 'KQhNZQ_Uag8', liveChannel: 'UCBi2mrWuNuyYy4gbM6fU18Q' },
+  { name: 'ABC News Live', nameBn: 'এবিসি নিউজ লাইভ', cat: 'intl', youtubeId: 'WYrDIICbcaE', liveChannel: 'UCBi2mrWuNuyYy4gbM6fU18Q' },
   // v176: ID refreshed 2026-12-08 18:15 sweep — old l4YcgWusdwk ended
   // 2026-12-08T11:46:44Z; new eH6alBeXhEc verified: oEmbed author
   // "NBC News", isLiveNow:true, play OK, started 2026-12-08T11:46:42Z,
@@ -2733,7 +2733,7 @@ const LIVE_CHANNELS = [
   // allowed, title "LIVE: Talk 24/7", one unbroken run since
   // 2024-04-27T09:53Z (~2.5 years). Max quality 1080p. UK talk/news,
   // liveChannel so the embed follows the current live.
-  { name: 'TalkTV', nameBn: 'টকটিভি', cat: 'intl', youtubeId: 'DFYaNjzI1aI', liveChannel: 'UCm0yTweyAa0PwEIp0l3N_gA' },
+  { name: 'TalkTV', nameBn: 'টকটিভি', cat: 'intl', youtubeId: 'W5J2p_YDfDw', liveChannel: 'UCm0yTweyAa0PwEIp0l3N_gA' },
   { name: 'Euronews English', nameBn: 'ইউরোনিউজ ইংলিশ', cat: 'intl', youtubeId: 'pykpO5kQJ98', liveChannel: 'UCSrZ3UV4jOidv8ppoVuvW9Q' },
   { name: 'NHK WORLD-JAPAN', nameBn: 'এনএইচকে ওয়ার্ল্ড-জাপান', cat: 'intl', youtubeId: 'IimtbuqYIE8', liveChannel: 'UCSPEjw8F2nQDtmUKPFNF7_A' },
   { name: 'CNA', nameBn: 'সিএনএ', cat: 'intl', youtubeId: '-PWMxjBgr0k', liveChannel: 'UC83jt4dlz1Gjl58fzQrrKZg' },
@@ -2759,10 +2759,10 @@ const LIVE_CHANNELS = [
   // (v30 + v33 audits agree); its streams tab top item is not even a
   // live video. Deleted per the user's rule.
   { name: 'Bloomberg TV', nameBn: 'ব্লুমবার্গ টিভি', cat: 'intl', youtubeId: 'QB5BNdBFujE', liveChannel: 'UCIALMKvObZNtJ6AmdCLP7Lg' },
-  { name: 'CGTN', nameBn: 'সিজিটিএন', cat: 'intl', youtubeId: '0i7n3r01L2U', liveChannel: 'UCgrNz-aDmcr2uuto8_DL2jg' },
+  { name: 'CGTN', nameBn: 'সিজিটিএন', cat: 'intl', youtubeId: 'jv9r39xSKjw', liveChannel: 'UCgrNz-aDmcr2uuto8_DL2jg' },
   // v440 LIVE_FIX_V440: stored ID 8aw1QnkbgRU dead (live recording not available, 2026-12-21 16:15 sweep), channel /live top kKAmFBxgwdw upcoming only — dead fixed ID REMOVED; liveChannel embed follows next live.
   { name: 'CGTN Europe', nameBn: 'সিজিটিএন ইউরোপ', cat: 'intl', liveChannel: 'UCj0TppyxzQWm9JbMg3CP8Rg' },
-  { name: 'Sky News Arabia', nameBn: 'স্কাই নিউজ আরবিয়া', cat: 'intl', youtubeId: 'ppgTP8xQQsM', liveChannel: 'UCIJXOvggjKtCagMfxvcCzAA' },
+  { name: 'Sky News Arabia', nameBn: 'স্কাই নিউজ আরবিয়া', cat: 'intl', youtubeId: 'wMT77GIGPqQ', liveChannel: 'UCIJXOvggjKtCagMfxvcCzAA' },
   { name: 'Africanews', nameBn: 'আফ্রিকানিউজ', cat: 'intl', youtubeId: 'NQjabLGdP5g', liveChannel: 'UC1_E8NeF5QHY2dtdLRBCCLA' },
   // v53: CNN Headlines REMOVED (user-approved 2026-12-05 22:10 — the 22:00
   // sweep found it playing the same stream as CNN).
@@ -3072,12 +3072,12 @@ const LIVE_CHANNELS = [
   // unbroken since 2022-02-03. FIXED youtubeId only, NO liveChannel:
   // both channels' /live pages rotate to breaking-news streams, so
   // the fixed 24/7 feed IDs are stored instead.
-  { name: 'Dunya News', nameBn: 'দুনিয়া নিউজ', cat: 'pk', youtubeId: 'MNBVAYMxFhI', liveChannel: 'UCnMBV5Iw4WqKILKue1nP6Hg' },
+  { name: 'Dunya News', nameBn: 'দুনিয়া নিউজ', cat: 'pk', youtubeId: 'WPbdIxdQMwA', liveChannel: 'UCnMBV5Iw4WqKILKue1nP6Hg' },
   // v47: Samaa TV — verified 2026-12-05 19:19 sweep: oEmbed author
   // "SAMAA TV" + isLive:true + play OK + embedding allowed, 720p, one
   // unbroken run since 2026-11-26 (~9 days), title "SAMAA TV News Live
   // 24/7". Pakistani news, watched in Bangladesh.
-  { name: 'Samaa TV', nameBn: 'সামা টিভি', cat: 'pk', youtubeId: 'aiod9yHW7kU', liveChannel: 'UCJekW1Vj5fCVEGdye_mBN6Q' },
+  { name: 'Samaa TV', nameBn: 'সামা টিভি', cat: 'pk', youtubeId: '0aUmx-yaq54', liveChannel: 'UCJekW1Vj5fCVEGdye_mBN6Q' },
   // v53: 24 News HD + Neo News — verified 2026-12-05 22:00 sweep
   // (re-verified from 21:45 queue): 24 News oEmbed "24 News HD",
   // 720p, unbroken since 2026-12-05T02:01Z; Neo oEmbed "Neo News
@@ -3155,7 +3155,7 @@ const LIVE_CHANNELS = [
   // v90: stored ID refreshed — old zB8-73KNMA4 ended; current 24/7 live
   // PUS9EDAJbvc verified 2026-12-06 20:45 (/live canonical + oEmbed
   // author "Masha and The Bear", isLiveContent:true, playability OK).
-  { name: 'Masha and the Bear', nameBn: 'মাশা অ্যান্ড দ্য বিয়ার', cat: 'kids', youtubeId: 'O9ikce5phOU', liveChannel: 'UCu59yAFE8fM0sVNTipR4edw' },
+  { name: 'Masha and the Bear', nameBn: 'মাশা অ্যান্ড দ্য বিয়ার', cat: 'kids', youtubeId: 'XfMnRq1EOdo', liveChannel: 'UCu59yAFE8fM0sVNTipR4edw' },
   // v77: Super Simple Songs + Pinkfong — first verified 24/7 kids live
   // streams (2026-12-06 15:45 sweep): both official channels, isLiveNow
   // true with unbroken runs (Super Simple since 2026-12-04T15:15Z,
@@ -3168,7 +3168,7 @@ const LIVE_CHANNELS = [
   // v463 SSS_REFRESH_V463: ID refreshed 2026-12-25 06:00 sweep — LKi3iI5tnZc DEAD ("live stream recording is not available"); new mKcnytTHacc verified via /live top, oEmbed 200 author "Super Simple Songs - Kids Songs", channelId match, is_live, 1080p.
   // v479 SSS_REFRESH_V479: ID refreshed 2026-12-27 06:15 sweep — mKcnytTHacc DEAD ("live stream recording is not available"); new wRdG0h6Y6xo verified via /live top, oEmbed 200 author "Super Simple Songs - Kids Songs", channelId match, is_live, 1080p.
   // v495 SSS_REFRESH_V495: wRdG0h6Y6xo DEAD ("live stream recording is not available"); EdgnO_927Sc verified via /live top, oEmbed 200 author "Super Simple Songs - Kids Songs", channelId match, is_live, 1080p.
-  { name: 'Super Simple Songs', nameBn: 'সুপার সিম্পল সংস', cat: 'kids', youtubeId: 'EdgnO_927Sc', liveChannel: 'UCLsooMJoIpl_7ux2jvdPB-Q' },
+  { name: 'Super Simple Songs', nameBn: 'সুপার সিম্পল সংস', cat: 'kids', youtubeId: 'TpIUuRa9BFI', liveChannel: 'UCLsooMJoIpl_7ux2jvdPB-Q' },
   { name: 'Pinkfong', nameBn: 'পিংকফং (বেবি শার্ক)', cat: 'kids', youtubeId: 'X-95mg4mKfA', liveChannel: 'UCcdwLMPsaU2ezNSJU1nFoBQ' },
   // v41: JOJO TV — the only verified 24/7 movie-led live channel found
   // (2026-12-05 hunt): official FAST channel of JOJO Limited, live
