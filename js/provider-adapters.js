@@ -249,7 +249,7 @@
       const pair = lines[ti].split('-->').map(x => x.trim().split(/\s+/)[0]);
       if (pair.length !== 2) continue;
       const start = stamp(pair[0]), end = stamp(pair[1]);
-      const body = lines.slice(ti + 1).filter(x => !/^NOTE(?:\s|$)/.test(x)).join('\\n');
+      const body = lines.slice(ti + 1).filter(x => !/^NOTE(?:\s|$)/.test(x)).join('\n');
       if (start === null || end === null || end <= start || !body) continue;
       cues.push({ start, end, text: body.replace(/<\/?(?:c|i|b|u|font|v|ruby|rt)(?:\s[^>]*)?>/gi, '').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>') });
       if (cues.length >= 20000) break;
