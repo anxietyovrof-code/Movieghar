@@ -7006,12 +7006,37 @@ function providerIdFor(p) {
   return 'cs-' + String(base).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 }
 async function addCustomRepo(url) {
-  if (!/^https?:\/\//i.test(url)) { toast(t('importFail')); return; }
+  let canonicalUrl;
   try {
-    const repo = await fetchJSON(url, 10000);
+    const parsed = new URL(String(url || '').trim());
+    if (parsed.protocol !== 'https:' || !parsed.hostname || parsed.username || parsed.password) throw new Error('Use a valid HTTPS repository URL without embedded credentials.');
+    parsed.hash = '';
+    canonicalUrl = parsed.toString();
+  } catch (error) {
+    toast(t('importFail') + ' — ' + (error.message || 'Invalid repository URL'));
+    return;
+  }
+  const existingRepo = S.customRepos.find(r => {
+    try { const saved = new URL(r.url); saved.hash = ''; return saved.toString() === canonicalUrl; } catch (_) { return false; }
+  });
+  if (existingRepo) {
+    existingRepo.enabled = true;
+    for (const provider of S.providers) if (provider.repoUrl === existingRepo.url) provider.enabled = true;
+    LS.set('repos', S.customRepos);
+    saveProviderEnabled(); renderProviders(); renderRepoList(); renderAll();
+    logSync('repo already added — enabled existing entry: ' + (existingRepo.name || canonicalUrl), 'info');
+    toast('এই Repo আগে থেকেই যুক্ত আছে; পুনরায় ডুপ্লিকেট করা হয়নি।');
+    return;
+  }
+  try {
+    const repo = await fetchJSON(canonicalUrl, 10000);
     const listUrl = (repo.pluginLists || [])[0];
+    if (typeof listUrl !== 'string') throw new Error('Repository pluginLists URL is missing.');
+    const parsedListUrl = new URL(listUrl, canonicalUrl);
+    if (parsedListUrl.protocol !== 'https:' || !parsedListUrl.hostname || parsedListUrl.username || parsedListUrl.password) throw new Error('Plugin list must use a valid HTTPS URL.');
+    const safeListUrl = parsedListUrl.toString();
     if (!listUrl) throw new Error('no pluginLists');
-    const plugins = await fetchJSON(listUrl, 10000);
+    const plugins = await fetchJSON(safeListUrl, 10000);
     const list = normalizePluginList(plugins);
     if (!list.length) throw new Error('no plugins');
     const saved = LS.get('providerEnabled', {});
@@ -7022,16 +7047,16 @@ async function addCustomRepo(url) {
       let pid = providerIdFor(p);
       if (S.providers.some(x => x.id === pid)) { let n = 2; while (S.providers.some(x => x.id === pid + '@custom' + n)) n++; pid = pid + '@custom' + n; }
       const compatibility = window.MoviegharProviderAdapters.classify(p);
-      const prov = { id: pid, name: p.name, type: p.type, cost: p.cost, status: p.status, enabled: saved[pid] !== false, health: !compatibility.supported ? 'incompatible' : p.requiresApiKey ? 'needs_key' : 'unknown', compatibility, description: p.description || '', source: 'custom', manifest: p, repoUrl: url };
+      const prov = { id: pid, name: p.name, type: p.type, cost: p.cost, status: p.status, enabled: saved[pid] !== false, health: !compatibility.supported ? 'incompatible' : p.requiresApiKey ? 'needs_key' : 'unknown', compatibility, description: p.description || '', source: 'custom', manifest: p, repoUrl: canonicalUrl };
       S.providers.push(prov);
       added++;
       loadProviderFeed(prov);
     }
-    S.customRepos = S.customRepos.filter(r => r.url !== url);
+    S.customRepos = S.customRepos.filter(r => r.url !== canonicalUrl);
     S.customRepos.push({ url, name: repo.name || url, enabled: true });
     LS.set('repos', S.customRepos);
     renderProviders(); renderRepoList(); renderSyncPill();
-    logSync('repo added: ' + (repo.name || url) + ' — ' + added + ' providers', 'ok');
+    logSync('repo added: ' + (repo.name || canonicalUrl) + ' — ' + added + ' providers', 'ok');
     toast(t('repoAdded'));
   } catch (e) { toast(t('importFail') + ' — ' + e.message); }
 }
