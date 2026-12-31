@@ -1,15 +1,15 @@
 {
  "addedLast7Days": {
-  "movie": 108,
-  "natok": 246,
+  "movie": 117,
+  "natok": 248,
   "series": 24
  },
- "addedLast7DaysTotal": 378,
+ "addedLast7DaysTotal": 389,
  "bugScan": {
-  "checkedAt": "2026-12-31T00:29:32.545505+00:00",
-  "entries": 6376,
+  "checkedAt": "2026-12-31T01:31:31.636068+00:00",
+  "entries": 6387,
   "counts": {
-   "missing poster": 4716,
+   "missing poster": 4718,
    "missing year": 12,
    "missing genre": 10,
    "missing cast": 689,
@@ -38,7 +38,7 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 600,
-    "episodes": 28523,
+    "episodes": 28524,
     "singleEpisodeSeries": 39,
     "gappedSeries": 73,
     "reminderQueue": [
@@ -457,15 +457,15 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 28523,
+   "totalEpisodes": 28524,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "metadataPct": {
-    "cast": 77.0,
+    "cast": 77.1,
     "genre": 99.7,
     "rating": 28.5,
-    "poster": 26.0,
-    "director": 33.5
+    "poster": 26.1,
+    "director": 33.7
    },
    "aiRulesMarker": "ALL_AI_SAME_RULES_V429",
    "aiBrainMarker": "SITE_STRONG_V431",
@@ -487,11 +487,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v505",
     "statusAgeHours": 0.0,
-    "statusTitles": 6376,
+    "statusTitles": 6387,
     "appVersion": "v505",
     "manifestVersion": "v503",
     "sitemapLastmod": "2026-12-31",
-    "backupAgeHours": 5.9,
+    "backupAgeHours": 6.9,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-31",
     "daysSinceNewest": 0,
@@ -626,12 +626,12 @@
     "mistral": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 265
+     "latencyMs": 278
     },
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 93
+     "latencyMs": 97
     }
    }
   },
@@ -643,12 +643,12 @@
   ]
  },
  "byKind": {
-  "movie": 2996,
-  "natok": 2780,
+  "movie": 3005,
+  "natok": 2782,
   "series": 600
  },
  "complaints": {
-  "checkedAt": "2026-12-31T00:29:19.433680+00:00",
+  "checkedAt": "2026-12-31T01:31:19.821956+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -6488,22 +6488,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 5.9,
+   "ageHours": 6.9,
    "entries": 6369,
    "present": true
   },
   "checkedDate": "2026-12-31",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 6376,
+  "feedEntries": 6387,
   "hosts": [
    {
-    "feedEntries": 6386,
+    "feedEntries": 6387,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 6386,
+    "feedEntries": 6387,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -6530,14 +6530,6 @@
   "verdict": "ok"
  },
  "importLog": [
-  {
-   "date": "2026-12-30",
-   "duplicateIds": 0,
-   "mode": "dup-check",
-   "proposals": 1,
-   "reviewQueue": 1,
-   "scanned": 6329
-  },
   {
    "date": "2026-12-30",
    "duplicateIds": 0,
@@ -6769,6 +6761,14 @@
    "proposals": 1,
    "reviewQueue": 1,
    "scanned": 6376
+  },
+  {
+   "date": "2026-12-31",
+   "duplicateIds": 0,
+   "mode": "dup-check",
+   "proposals": 1,
+   "reviewQueue": 1,
+   "scanned": 6387
   }
  ],
  "lastRestore": {
@@ -6790,9 +6790,9 @@
   }
  ],
  "mergeProposalsDate": "2026-12-31",
- "moviesTotal": 2996,
- "moviesWithCast": 2307,
- "moviesWithGenre": 2986,
+ "moviesTotal": 3005,
+ "moviesWithCast": 2316,
+ "moviesWithGenre": 2995,
  "newestTitles": [
   {
    "addedDate": "2026-12-31",
@@ -6811,8 +6811,38 @@
   },
   {
    "addedDate": "2026-12-31",
+   "kind": "movie",
+   "name": "When We Went MAD!"
+  },
+  {
+   "addedDate": "2026-12-31",
+   "kind": "movie",
+   "name": "Trunk"
+  },
+  {
+   "addedDate": "2026-12-31",
    "kind": "series",
    "name": "Tootti Dour"
+  },
+  {
+   "addedDate": "2026-12-31",
+   "kind": "movie",
+   "name": "Silence: A Musical Journey"
+  },
+  {
+   "addedDate": "2026-12-31",
+   "kind": "movie",
+   "name": "Sattam En Kaiyil"
+  },
+  {
+   "addedDate": "2026-12-31",
+   "kind": "movie",
+   "name": "Ramchandra Purushottam Joshi"
+  },
+  {
+   "addedDate": "2026-12-31",
+   "kind": "natok",
+   "name": "Megher Danay Tui"
   },
   {
    "addedDate": "2026-12-31",
@@ -6826,8 +6856,33 @@
   },
   {
    "addedDate": "2026-12-31",
+   "kind": "movie",
+   "name": "Hearts Beat Loud"
+  },
+  {
+   "addedDate": "2026-12-31",
+   "kind": "movie",
+   "name": "Godhi Banna Sadharana Mykattu"
+  },
+  {
+   "addedDate": "2026-12-31",
+   "kind": "natok",
+   "name": "Chotto Pakhi"
+  },
+  {
+   "addedDate": "2026-12-31",
    "kind": "natok",
    "name": "Chandni"
+  },
+  {
+   "addedDate": "2026-12-31",
+   "kind": "movie",
+   "name": "Bheema"
+  },
+  {
+   "addedDate": "2026-12-31",
+   "kind": "movie",
+   "name": "Asehi Ekada Vhave"
   },
   {
    "addedDate": "2026-12-30",
@@ -6838,73 +6893,18 @@
    "addedDate": "2026-12-30",
    "kind": "natok",
    "name": "লোফার"
-  },
-  {
-   "addedDate": "2026-12-30",
-   "kind": "natok",
-   "name": "মিস বার্বার"
-  },
-  {
-   "addedDate": "2026-12-30",
-   "kind": "natok",
-   "name": "মাউসট্র্যাপ"
-  },
-  {
-   "addedDate": "2026-12-30",
-   "kind": "natok",
-   "name": "বুকের খাঁচায় আগুন"
-  },
-  {
-   "addedDate": "2026-12-30",
-   "kind": "natok",
-   "name": "প্রেমরোগ নিরাময় কেন্দ্র"
-  },
-  {
-   "addedDate": "2026-12-30",
-   "kind": "natok",
-   "name": "নুরজাহানের গল্প"
-  },
-  {
-   "addedDate": "2026-12-30",
-   "kind": "natok",
-   "name": "দোষ কার নেই New Eid 2023"
-  },
-  {
-   "addedDate": "2026-12-30",
-   "kind": "natok",
-   "name": "কেঁচো খুঁড়তে সাপ"
-  },
-  {
-   "addedDate": "2026-12-30",
-   "kind": "natok",
-   "name": "কদমবনে বৃষ্টি"
-  },
-  {
-   "addedDate": "2026-12-30",
-   "kind": "natok",
-   "name": "উপেক্ষিত"
-  },
-  {
-   "addedDate": "2026-12-30",
-   "kind": "natok",
-   "name": "আঁধার"
-  },
-  {
-   "addedDate": "2026-12-30",
-   "kind": "movie",
-   "name": "Vijay Antony's South Action Thriller Movie Yaman"
   }
  ],
  "providerHealth": {
   "mistral": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 265
+   "latencyMs": 278
   },
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 93
+   "latencyMs": 97
   }
  },
  "reviewQueue": [
@@ -6933,12 +6933,12 @@
   },
   "bengali-dubbed": {
    "adds": 0.5,
-   "checks": 169.1,
+   "checks": 170.2,
    "lastDate": "2026-12-31"
   },
   "cartoon-animation": {
    "adds": 0.5,
-   "checks": 117.1,
+   "checks": 114.4,
    "lastDate": "2026-12-31"
   },
   "documentary": {
@@ -6958,7 +6958,7 @@
   },
   "islamic-priority": {
    "adds": 0.5,
-   "checks": 149.3,
+   "checks": 150.4,
    "lastDate": "2026-12-31"
   },
   "kolkata-regional": {
@@ -6967,33 +6967,33 @@
    "lastDate": "2026-12-31"
   },
   "natok": {
-   "adds": 3.3,
+   "adds": 3.0,
    "checks": 79.5,
    "lastDate": "2026-12-31"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 34.7,
+   "checks": 32.2,
    "lastDate": "2026-12-31"
   },
   "request": {
    "adds": 0.0,
-   "checks": 172.3,
+   "checks": 175.1,
    "lastDate": "2026-12-31"
   },
   "series": {
-   "adds": 2.7,
+   "adds": 3.4,
    "checks": 79.5,
    "lastDate": "2026-12-31"
   },
   "telefilm": {
-   "adds": 3.9,
+   "adds": 3.5,
    "checks": 39.6,
    "lastDate": "2026-12-31"
   },
   "urdu-dubbed": {
    "adds": 0.5,
-   "checks": 141.1,
+   "checks": 145.0,
    "lastDate": "2026-12-31"
   },
   "urdu-movie": {
@@ -7022,6 +7022,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "Traceback (most recent call last):\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 10608, in main\n    rc = _main()\n         ^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 9109, in _main\n    _write_feed(args.root, feed, style=\"pretty\")\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 3091, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2873, in _validate_feed_candidate\n    raise FeedGuardError(\nFeedGuardError: news-provider entry refused (FREE_AI_GUIDE rule 1): 'BanglaVision NEWS (Official)'"
  },
- "totalTitles": 6376,
+ "totalTitles": 6387,
  "windowDays": 7
 }
