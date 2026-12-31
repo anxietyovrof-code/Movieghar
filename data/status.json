@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-31T18:17:08.353109+06:00",
+ "checkedAt": "2026-12-31T18:26:39.838129+06:00",
  "liveChannels": 102,
  "recentFixes": [
   "NBC News NOW-এর লাইভ আইডি বদলানো হয়েছে (v508)",
@@ -7,10 +7,10 @@
   "সাইটম্যাপ ঠিক করা হয়েছে: দুই হোস্টের লিংকই আছে, বাংলা লিংক percent-encoded (v503)"
  ],
  "titles": {
-  "movies": 3027,
-  "natoks": 2783,
+  "movies": 3031,
+  "natoks": 2784,
   "series": 603,
-  "total": 6413
+  "total": 6418
  },
  "version": "v508"
 }
