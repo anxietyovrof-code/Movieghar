@@ -7042,16 +7042,26 @@ async function addCustomRepo(url) {
     const saved = LS.get('providerEnabled', {});
     let added = 0;
     for (const p of list) {
-      // Fully open-ended: a custom repo may reuse an id from a built-in
-      // provider — it gets a unique suffixed id instead of being dropped.
+      // Ignore malformed entries and repeated providers from this same repo.
+      if (!p || typeof p !== 'object' || Array.isArray(p)) continue;
+      const providerName = String(p.name || p.internalName || '').trim();
+      if (!providerName) continue;
+      const alreadyLoaded = S.providers.some(x =>
+        x.repoUrl === canonicalUrl &&
+        (x.name === providerName || (p.id && x.manifest && String(x.manifest.id || '') === String(p.id)))
+      );
+      if (alreadyLoaded) continue;
+      // A repo may reuse a built-in or another repo's ID; keep every
+      // provider by assigning a collision-free suffix within this session.
       let pid = providerIdFor(p);
       if (S.providers.some(x => x.id === pid)) { let n = 2; while (S.providers.some(x => x.id === pid + '@custom' + n)) n++; pid = pid + '@custom' + n; }
       const compatibility = window.MoviegharProviderAdapters.classify(p);
-      const prov = { id: pid, name: p.name, type: p.type, cost: p.cost, status: p.status, enabled: saved[pid] !== false, health: !compatibility.supported ? 'incompatible' : p.requiresApiKey ? 'needs_key' : 'unknown', compatibility, description: p.description || '', source: 'custom', manifest: p, repoUrl: canonicalUrl };
+      const prov = { id: pid, name: providerName, type: p.type, cost: p.cost, status: p.status, enabled: saved[pid] !== false, health: !compatibility.supported ? 'incompatible' : p.requiresApiKey ? 'needs_key' : 'unknown', compatibility, description: p.description || '', source: 'custom', manifest: p, repoUrl: canonicalUrl };
       S.providers.push(prov);
       added++;
       loadProviderFeed(prov);
     }
+    if (!added && !S.providers.some(x => x.repoUrl === canonicalUrl)) throw new Error('No valid new providers found in repository.');
     S.customRepos = S.customRepos.filter(r => r.url !== canonicalUrl);
     S.customRepos.push({ url: canonicalUrl, name: repo.name || canonicalUrl, enabled: true });
     LS.set('repos', S.customRepos);
