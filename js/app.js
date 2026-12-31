@@ -755,7 +755,7 @@ async function testMoviegharProvider(provider) {
   }
   provider.testing = false;
   provider.testMessage = result.message;
-  provider.health = result.ok ? (result.code === 'feed_ok' ? 'ok' : 'metadata_ok') : result.code === 'needs_key' ? 'needs_key' : 'incompatible';
+  provider.health = result.ok ? (result.code === 'feed_ok' || result.code === 'iptv_ok' ? 'ok' : 'metadata_ok') : result.code === 'needs_key' ? 'needs_key' : 'incompatible';
   logSync('Provider test — ' + provider.name + ': ' + result.message, result.ok ? 'ok' : 'warn');
   renderProviders();
 }
