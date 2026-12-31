@@ -229,5 +229,60 @@
       return channels;
     } finally { clearTimeout(timer); }
   }
-  global.MoviegharProviderAdapters = Object.freeze({ classify, test, search, details, watchProviders, parseM3U, fetchChannels });
+  function normalizeSubtitleText(source, format) {
+    if (typeof source !== 'string' || source.length > 5 * 1024 * 1024) throw new Error('Subtitle file is empty or exceeds the 5 MB safety limit.');
+    const kind = String(format || '').toLowerCase();
+    if (!['srt', 'vtt'].includes(kind)) throw new Error('Only SRT and WebVTT subtitles are supported.');
+    let text = source.replace(/^\\uFEFF/, '').replace(/\\r\\n?/g, '\\n');
+    if (kind === 'vtt') text = text.replace(/^WEBVTT[^\\n]*\\n+/i, '');
+    const blocks = text.split(/\\n{2,}/);
+    const cues = [];
+    const stamp = value => {
+      const m = value.trim().replace(',', '.').match(/^(?:(\\d{1,2}):)?(\\d{2}):(\\d{2})\\.(\\d{3})$/);
+      if (!m) return null;
+      return ((Number(m[1] || 0) * 3600 + Number(m[2]) * 60 + Number(m[3])) * 1000) + Number(m[4]);
+    };
+    for (const block of blocks) {
+      const lines = block.split('\\n').map(x => x.trim()).filter(Boolean);
+      const ti = lines.findIndex(x => x.includes('-->'));
+      if (ti < 0) continue;
+      const pair = lines[ti].split('-->').map(x => x.trim().split(/\\s+/)[0]);
+      if (pair.length !== 2) continue;
+      const start = stamp(pair[0]), end = stamp(pair[1]);
+      const body = lines.slice(ti + 1).filter(x => !/^NOTE(?:\\s|$)/.test(x)).join('\\n');
+      if (start === null || end === null || end <= start || !body) continue;
+      cues.push({ start, end, text: body.replace(/<\\/?(?:c|i|b|u|font|v|ruby|rt)(?:\\s[^>]*)?>/gi, '').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>') });
+      if (cues.length >= 20000) break;
+    }
+    return cues;
+  }
+  function dedupeChannels(channels) {
+    const seen = new Set(), out = [];
+    for (const item of Array.isArray(channels) ? channels : []) {
+      if (!item || typeof item !== 'object') continue;
+      let url;
+      try { url = new URL(item.url || item.hlsUrl || ''); } catch (_) { continue; }
+      if (!['https:','http:'].includes(url.protocol) || url.username || url.password) continue;
+      const id = String(item.id || item.tvgId || '').trim().toLowerCase();
+      const key = id ? 'id:' + id : 'url:' + url.toString().toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push({ ...item, url: url.toString() });
+    }
+    return out;
+  }
+  function findEpgProgramme(epg, channelName, now) {
+    const channel = epg && epg.channels && epg.channels[channelName];
+    if (!channel || !Array.isArray(channel.programmes)) return null;
+    const time = Number(now || Date.now());
+    let current = null, next = null;
+    for (const programme of channel.programmes) {
+      const start = Date.parse(programme.start);
+      if (!Number.isFinite(start)) continue;
+      if (start <= time) current = programme;
+      else { next = programme; break; }
+    }
+    return current ? { current, next, source: channel.source || '' } : null;
+  }
+  global.MoviegharProviderAdapters = Object.freeze({ classify, test, search, details, watchProviders, parseM3U, fetchChannels, normalizeSubtitleText, dedupeChannels, findEpgProgramme });
 })(window);
