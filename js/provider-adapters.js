@@ -284,5 +284,41 @@
     }
     return current ? { current, next, source: channel.source || '' } : null;
   }
-  global.MoviegharProviderAdapters = Object.freeze({ classify, test, search, details, watchProviders, parseM3U, fetchChannels, normalizeSubtitleText, dedupeChannels, findEpgProgramme });
+  function normalizeMatchText(value) {
+    return String(value || '').normalize('NFKD').replace(/[\\u0300-\\u036f]/g, '')
+      .toLowerCase().replace(/[^a-z0-9\\u0980-\\u09ff]+/g, ' ').trim().replace(/\\s+/g, ' ');
+  }
+  function rankSubtitleCandidates(candidates, media, options) {
+    const list = Array.isArray(candidates) ? candidates : [];
+    const wantedTitle = normalizeMatchText(media && (media.title || media.name));
+    const wantedYear = Number(media && media.year) || null;
+    const wantedSeason = Number(media && media.season) || null;
+    const wantedEpisode = Number(media && media.episode) || null;
+    const language = String(options && options.language || '').toLowerCase();
+    return list.map(item => {
+      if (!item || typeof item !== 'object') return null;
+      const title = normalizeMatchText(item.title || item.name || item.fileName);
+      if (!title || !wantedTitle) return null;
+      let score = title === wantedTitle ? 60 : (title.includes(wantedTitle) || wantedTitle.includes(title) ? 35 : 0);
+      if (!score) return null;
+      const year = Number(item.year) || null;
+      if (wantedYear && year) score += year === wantedYear ? 20 : -15;
+      const itemSeason = Number(item.season) || null;
+      const itemEpisode = Number(item.episode) || null;
+      if (wantedSeason && itemSeason) score += wantedSeason === itemSeason ? 10 : -20;
+      if (wantedEpisode && itemEpisode) score += wantedEpisode === itemEpisode ? 10 : -20;
+      const langs = [item.language, ...(Array.isArray(item.languages) ? item.languages : [])]
+        .filter(Boolean).map(x => String(x).toLowerCase());
+      if (language && langs.includes(language)) score += 15;
+      const url = String(item.url || item.downloadUrl || '');
+      let safeUrl = '';
+      try {
+        const parsed = new URL(url);
+        if (parsed.protocol !== 'https:' || parsed.username || parsed.password) return null;
+        safeUrl = parsed.toString();
+      } catch (_) { return null; }
+      return { ...item, url: safeUrl, matchScore: score };
+    }).filter(Boolean).sort((a,b) => b.matchScore - a.matchScore);
+  }
+  global.MoviegharProviderAdapters = Object.freeze({ classify, test, search, details, watchProviders, parseM3U, fetchChannels, normalizeSubtitleText, rankSubtitleCandidates, dedupeChannels, findEpgProgramme });
 })(window);
