@@ -2561,7 +2561,7 @@ const LIVE_CHANNELS = [
   // 2026-12-06T06:50:51Z; new 5FW9ZVMR_7M verified: oEmbed author
   // "ARY News", isLiveNow:true, play OK, one unbroken 24/7 run
   // since 2026-07-25, max 1080p, embedding allowed.
-  { name: 'ARY News', nameBn: 'এআরওয়াই নিউজ', cat: 'pk', youtubeId: 'XE6D-2_jpJs', liveChannel: 'UCMmpLL2ucRHAXbNHiCPyIyg' },
+  { name: 'ARY News', nameBn: 'এআরওয়াই নিউজ', cat: 'pk', youtubeId: '5FW9ZVMR_7M', liveChannel: 'UCMmpLL2ucRHAXbNHiCPyIyg' },
   // v30: Geo News ID refreshed — old O3DPVlynUM0 is dead ("This live stream
   // recording is not available"); new t3fvgmDDmdc verified 2026-12-03:
   // oEmbed author "Geo News", isLive:true, started 2026-06-23, one
