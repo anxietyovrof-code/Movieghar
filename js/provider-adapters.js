@@ -40,7 +40,9 @@
           ? 'Internet Archive metadata search adapter'
           : adapter.kind === 'tmdb-v3'
             ? 'TMDb metadata API adapter'
-            : 'TMDb legal watch-provider link-out adapter'
+            : adapter.kind === 'iptv-m3u'
+              ? 'IPTV M3U channel-list adapter'
+              : 'TMDb legal watch-provider link-out adapter'
     };
   }
   async function test(manifest, options) {
