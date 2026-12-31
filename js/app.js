@@ -8197,7 +8197,7 @@ function parseM3U(text) {
       while ((m = re.exec(line))) attrs[m[1]] = m[2];
       const comma = line.indexOf(',');
       const name = (comma >= 0 ? line.slice(comma + 1).trim() : '') || attrs['tvg-name'] || '';
-      pending = { name, group: attrs['group-title'] || '', logo: attrs['tvg-logo'] || '', url: '' };
+      pending = { name, group: attrs['group-title'] || '', logo: attrs['tvg-logo'] || '', tvgId: attrs['tvg-id'] || '', country: attrs['tvg-country'] || '', language: attrs['tvg-language'] || '', url: '' };
     } else if (line.startsWith('#')) continue; // #EXTGRP, #PLAYLIST, #EXTVLCOPT…
     else if (pending) { pending.url = line; out.push(pending); pending = null; }
   }
@@ -8211,13 +8211,22 @@ function isImportableStreamUrl(u) {
 }
 function plSetStatus(msg) { const st = $('#plStatus'); if (st) st.textContent = msg || ''; }
 function plAnalyze(list) {
-  const seen = new Set(customChannels().map(x => (x.hlsUrl || x.youtubeId || '').toLowerCase()));
+  const seen = new Set();
+  for (const x of customChannels()) {
+    const url = String(x.hlsUrl || x.youtubeId || '').toLowerCase();
+    const id = String(x.tvgId || x.epgId || '').trim().toLowerCase();
+    if (url) seen.add('url:' + url);
+    if (id) seen.add('id:' + id);
+  }
   let skipped = 0;
   plParsed = list.map(e => {
+    const url = String(e.url || '').toLowerCase();
+    const id = String(e.tvgId || '').trim().toLowerCase();
     const ok = !!e.name && isImportableStreamUrl(e.url);
-    const dup = ok && seen.has(e.url.toLowerCase());
+    const dup = ok && (seen.has('url:' + url) || (id && seen.has('id:' + id)));
     if (!ok || dup) skipped++;
-    return { name: e.name, group: e.group, logo: e.logo, url: e.url, ok, dup };
+    if (ok) { seen.add('url:' + url); if (id) seen.add('id:' + id); }
+    return { name: e.name, group: e.group, logo: e.logo, tvgId: e.tvgId || '', country: e.country || '', language: e.language || '', url: e.url, ok, dup };
   }).filter(e => e.ok && !e.dup);
   const total = list.length;
   if (!total) plSetStatus(t('plEmpty'));
@@ -8292,7 +8301,7 @@ function plImportSelected() {
     const url = cb.dataset.url;
     const e = plParsed.find(x => x.url === url);
     if (!e || have.has(url.toLowerCase())) continue;
-    customChannels().push({ id: 'live-custom-pl-' + now + '-' + added, name: e.name.slice(0, 200), nameBn: e.name.slice(0, 200), cat, hlsUrl: url, custom: true });
+    customChannels().push({ id: 'live-custom-pl-' + now + '-' + added, name: e.name.slice(0, 200), nameBn: e.name.slice(0, 200), cat, hlsUrl: url, tvgId: e.tvgId || '', epgId: e.tvgId || '', logo: e.logo || '', group: e.group || '', country: e.country || '', language: e.language || '', source: 'm3u-import', custom: true });
     have.add(url.toLowerCase());
     added++;
   }
