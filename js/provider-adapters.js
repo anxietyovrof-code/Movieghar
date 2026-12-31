@@ -28,7 +28,11 @@
       code: adapter.kind,
       message: adapter.kind === 'direct-mp4-feed'
         ? 'Movieghar JSON feed adapter'
-        : 'TMDb metadata adapter (metadata only; no video playback)'
+        : adapter.kind === 'archive-org-search'
+          ? 'Internet Archive metadata search adapter'
+          : adapter.kind === 'tmdb-v3'
+            ? 'TMDb metadata API adapter'
+            : 'TMDb legal watch-provider link-out adapter'
     };
   }
   async function test(manifest, options) {
@@ -133,7 +137,7 @@
     }
     const mediaType = options && options.mediaType === 'tv' ? 'tv' : 'movie';
     const safeId = String(id || '');
-    if (!/^\\d+$/.test(safeId)) throw new Error('Invalid TMDb title ID.');
+    if (!/^\d+$/.test(safeId)) throw new Error('Invalid TMDb title ID.');
     return tmdbRequest('/' + mediaType + '/' + safeId, options || {});
   }
   async function watchProviders(manifest, id, options) {
@@ -143,7 +147,7 @@
     }
     const mediaType = options && options.mediaType === 'tv' ? 'tv' : 'movie';
     const safeId = String(id || '');
-    if (!/^\\d+$/.test(safeId)) throw new Error('Invalid TMDb title ID.');
+    if (!/^\d+$/.test(safeId)) throw new Error('Invalid TMDb title ID.');
     return tmdbRequest('/' + mediaType + '/' + safeId + '/watch/providers', options || {});
   }
   global.MoviegharProviderAdapters = Object.freeze({ classify, test, search, details, watchProviders });
