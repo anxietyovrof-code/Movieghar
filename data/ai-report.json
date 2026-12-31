@@ -1,28 +1,28 @@
 {
  "addedLast7Days": {
-  "movie": 149,
-  "natok": 251,
+  "movie": 155,
+  "natok": 252,
   "series": 27
  },
- "addedLast7DaysTotal": 427,
+ "addedLast7DaysTotal": 434,
  "bugScan": {
-  "checkedAt": "2026-12-31T14:30:05.909458+00:00",
-  "entries": 6424,
+  "checkedAt": "2026-12-31T15:30:23.241375+00:00",
+  "entries": 6431,
   "counts": {
-   "missing poster": 4730,
+   "missing poster": 4733,
    "missing year": 12,
    "missing genre": 16,
-   "missing cast": 697,
+   "missing cast": 698,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
    "series no episodes": 0,
    "statusAgeHours": 0.0,
    "swPrefix": "movieghar",
-   "swVersion": "v512",
+   "swVersion": "v515",
    "brandMovieghar": 37,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 47,
+   "singleEpisodeSeries": 46,
    "singleEpisodeSample": [
     "Tin Bekarer Kormoshala",
     "Mach Konna",
@@ -38,8 +38,8 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 603,
-    "episodes": 28641,
-    "singleEpisodeSeries": 40,
+    "episodes": 28648,
+    "singleEpisodeSeries": 39,
     "gappedSeries": 73,
     "reminderQueue": [
      {
@@ -162,20 +162,6 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-18",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
-      "name": "Tootti Dour",
-      "providerName": "LTN FAMILY (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-31",
       "reasons": [
        "single-episode",
        "recently active (running?)",
@@ -452,19 +438,33 @@
        "active last 45d (running?)",
        "new series"
       ]
+     },
+     {
+      "name": "ZOMBIE LAND SAGA REVENGE Anime Times",
+      "providerName": "Anime Times India (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-13",
+      "reasons": [
+       "single-episode",
+       "active last 45d (running?)",
+       "new series"
+      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 28641,
+   "totalEpisodes": 28648,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "metadataPct": {
-    "cast": 77.0,
+    "cast": 77.1,
     "genre": 99.5,
-    "rating": 28.6,
+    "rating": 28.7,
     "poster": 26.4,
-    "director": 34.6
+    "director": 34.7
    },
    "aiRulesMarker": "ALL_AI_SAME_RULES_V429",
    "aiBrainMarker": "SITE_STRONG_V431",
@@ -480,13 +480,13 @@
     "proposals": [],
     "autoFixable": [],
     "swPrefix": "movieghar",
-    "swVersion": "v512",
+    "swVersion": "v515",
     "statusAgeHours": 0.0,
-    "statusTitles": 6424,
-    "appVersion": "v512",
-    "manifestVersion": "v512",
+    "statusTitles": 6431,
+    "appVersion": "v515",
+    "manifestVersion": "v515",
     "sitemapLastmod": "2026-12-31",
-    "backupAgeHours": 19.9,
+    "backupAgeHours": 20.9,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-31",
     "daysSinceNewest": 0,
@@ -501,8 +501,8 @@
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "poster-upgrade mode repairs posters hourly",
-   "47 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 40 single-episode + 73 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "46 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 39 single-episode + 73 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
@@ -619,7 +619,7 @@
     "mistral": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 293
+     "latencyMs": 288
     },
     "openrouter": {
      "ok": 0,
@@ -636,12 +636,12 @@
   ]
  },
  "byKind": {
-  "movie": 3037,
-  "natok": 2784,
+  "movie": 3043,
+  "natok": 2785,
   "series": 603
  },
  "complaints": {
-  "checkedAt": "2026-12-31T14:29:52.001792+00:00",
+  "checkedAt": "2026-12-31T15:30:07.852878+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -6613,22 +6613,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 19.9,
+   "ageHours": 20.9,
    "entries": 6369,
    "present": true
   },
   "checkedDate": "2026-12-31",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 6424,
+  "feedEntries": 6431,
   "hosts": [
    {
-    "feedEntries": 6429,
+    "feedEntries": 6432,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 6429,
+    "feedEntries": 6432,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -6651,18 +6651,10 @@
   "site": "Movieghar",
   "status": "ok",
   "swPrefix": "movieghar",
-  "swVersion": 512,
+  "swVersion": 515,
   "verdict": "ok"
  },
  "importLog": [
-  {
-   "date": "2026-12-30",
-   "duplicateIds": 0,
-   "mode": "dup-check",
-   "proposals": 1,
-   "reviewQueue": 1,
-   "scanned": 6346
-  },
   {
    "date": "2026-12-30",
    "duplicateIds": 0,
@@ -6894,6 +6886,14 @@
    "proposals": 1,
    "reviewQueue": 1,
    "scanned": 6424
+  },
+  {
+   "date": "2026-12-31",
+   "duplicateIds": 0,
+   "mode": "dup-check",
+   "proposals": 1,
+   "reviewQueue": 1,
+   "scanned": 6431
   }
  ],
  "lastRestore": {
@@ -6915,9 +6915,9 @@
   }
  ],
  "mergeProposalsDate": "2026-12-31",
- "moviesTotal": 3037,
- "moviesWithCast": 2340,
- "moviesWithGenre": 3021,
+ "moviesTotal": 3043,
+ "moviesWithCast": 2345,
+ "moviesWithGenre": 3027,
  "newestTitles": [
   {
    "addedDate": "2026-12-31",
@@ -6933,6 +6933,11 @@
    "addedDate": "2026-12-31",
    "kind": "natok",
    "name": "উদ্দেশ্যে"
+  },
+  {
+   "addedDate": "2026-12-31",
+   "kind": "natok",
+   "name": "অভিযোগ"
   },
   {
    "addedDate": "2026-12-31",
@@ -7013,18 +7018,13 @@
    "addedDate": "2026-12-31",
    "kind": "movie",
    "name": "Ramchandra Purushottam Joshi"
-  },
-  {
-   "addedDate": "2026-12-31",
-   "kind": "movie",
-   "name": "Rahu Ketu Comedy Hindi Movie"
   }
  ],
  "providerHealth": {
   "mistral": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 293
+   "latencyMs": 288
   },
   "openrouter": {
    "ok": 0,
@@ -7052,18 +7052,18 @@
    "lastDate": "2026-12-31"
   },
   "bangladeshi-movie": {
-   "adds": 1.1,
+   "adds": 1.0,
    "checks": 39.6,
    "lastDate": "2026-12-31"
   },
   "bengali-dubbed": {
-   "adds": 1.1,
-   "checks": 169.5,
+   "adds": 1.0,
+   "checks": 170.6,
    "lastDate": "2026-12-31"
   },
   "cartoon-animation": {
    "adds": 0.5,
-   "checks": 115.4,
+   "checks": 115.9,
    "lastDate": "2026-12-31"
   },
   "documentary": {
@@ -7077,13 +7077,13 @@
    "lastDate": "2026-12-31"
   },
   "hindi-movie": {
-   "adds": 1.2,
+   "adds": 1.1,
    "checks": 39.6,
    "lastDate": "2026-12-31"
   },
   "islamic-priority": {
-   "adds": 0.7,
-   "checks": 152.7,
+   "adds": 0.6,
+   "checks": 153.4,
    "lastDate": "2026-12-31"
   },
   "kolkata-regional": {
@@ -7092,33 +7092,33 @@
    "lastDate": "2026-12-31"
   },
   "natok": {
-   "adds": 2.2,
+   "adds": 2.0,
    "checks": 79.5,
    "lastDate": "2026-12-31"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 32.0,
+   "checks": 32.8,
    "lastDate": "2026-12-31"
   },
   "request": {
    "adds": 0.0,
-   "checks": 176.7,
+   "checks": 174.0,
    "lastDate": "2026-12-31"
   },
   "series": {
-   "adds": 1.8,
+   "adds": 1.6,
    "checks": 79.5,
    "lastDate": "2026-12-31"
   },
   "telefilm": {
-   "adds": 1.4,
+   "adds": 1.3,
    "checks": 39.6,
    "lastDate": "2026-12-31"
   },
   "urdu-dubbed": {
    "adds": 0.5,
-   "checks": 138.6,
+   "checks": 138.7,
    "lastDate": "2026-12-31"
   },
   "urdu-movie": {
@@ -7127,7 +7127,7 @@
    "lastDate": "2026-12-31"
   },
   "web-series": {
-   "adds": 1.0,
+   "adds": 0.9,
    "checks": 39.6,
    "lastDate": "2026-12-31"
   },
@@ -7147,6 +7147,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "Traceback (most recent call last):\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 10608, in main\n    rc = _main()\n         ^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 9109, in _main\n    _write_feed(args.root, feed, style=\"pretty\")\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 3091, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2873, in _validate_feed_candidate\n    raise FeedGuardError(\nFeedGuardError: news-provider entry refused (FREE_AI_GUIDE rule 1): 'BanglaVision NEWS (Official)'"
  },
- "totalTitles": 6424,
+ "totalTitles": 6431,
  "windowDays": 7
 }
