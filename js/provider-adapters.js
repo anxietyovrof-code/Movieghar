@@ -4,7 +4,7 @@
  */
 (function (global) {
   'use strict';
-  const SUPPORTED = new Set(['direct-mp4-feed', 'tmdb-v3', 'tmdb-watch-providers']);
+  const SUPPORTED = new Set(['direct-mp4-feed', 'archive-org-search', 'tmdb-v3', 'tmdb-watch-providers']);
   function classify(manifest) {
     const adapter = manifest && manifest.adapter;
     if (!adapter || !adapter.kind) {
@@ -59,6 +59,24 @@
           ok: true, code: 'feed_ok',
           message: 'Feed reachable; ' + candidates.length + ' candidate video link(s). Playback has not yet been verified.'
         };
+      }
+      if (adapter.kind === 'archive-org-search') {
+        const url = new URL(adapter.apiBase || 'https://archive.org/advancedsearch.php');
+        url.searchParams.set('q', 'mediatype:movies AND (licenseurl:*creativecommons.org* OR licenseurl:*publicdomain*)');
+        url.searchParams.append('fl[]', 'identifier');
+        url.searchParams.append('fl[]', 'title');
+        url.searchParams.set('rows', '1');
+        url.searchParams.set('page', '1');
+        url.searchParams.set('output', 'json');
+        const response = await fetch(url.toString(), {
+          method: 'GET', mode: 'cors', cache: 'no-store', signal: controller.signal,
+          headers: { Accept: 'application/json' }
+        });
+        if (!response.ok) throw new Error('Internet Archive HTTP ' + response.status);
+        const payload = await response.json();
+        const docs = payload && payload.response && payload.response.docs;
+        if (!Array.isArray(docs)) throw new Error('Unexpected Internet Archive search response');
+        return { ok: true, code: 'metadata_ok', message: 'Internet Archive search reachable; metadata results: ' + (payload.response.numFound || 0) + '. Playback links are not yet imported.' };
       }
       const key = options && options.tmdbKey;
       if (!key) return { ok: false, code: 'needs_key', message: 'TMDb API key is required for this metadata provider.' };
