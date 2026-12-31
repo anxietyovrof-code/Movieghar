@@ -1,18 +1,18 @@
 {
  "addedLast7Days": {
-  "movie": 128,
-  "natok": 248,
+  "movie": 129,
+  "natok": 249,
   "series": 26
  },
- "addedLast7DaysTotal": 402,
+ "addedLast7DaysTotal": 404,
  "bugScan": {
-  "checkedAt": "2026-12-31T05:27:15.035627+00:00",
-  "entries": 6400,
+  "checkedAt": "2026-12-31T06:28:15.781700+00:00",
+  "entries": 6402,
   "counts": {
-   "missing poster": 4731,
+   "missing poster": 4733,
    "missing year": 12,
-   "missing genre": 11,
-   "missing cast": 690,
+   "missing genre": 12,
+   "missing cast": 691,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
@@ -22,7 +22,7 @@
    "swVersion": "v506",
    "brandMovieghar": 37,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 48,
+   "singleEpisodeSeries": 46,
    "singleEpisodeSample": [
     "Tin Bekarer Kormoshala",
     "Mach Konna",
@@ -38,8 +38,8 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 602,
-    "episodes": 28528,
-    "singleEpisodeSeries": 41,
+    "episodes": 28608,
+    "singleEpisodeSeries": 39,
     "gappedSeries": 73,
     "reminderQueue": [
      {
@@ -237,19 +237,6 @@
       ]
      },
      {
-      "name": "Hum Dono - - CC 23 Jul 24 - Kinza Hashmi Azaan Sami Zaviyaar Nauman - Happilac Paints",
-      "providerName": "HUM TV (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-31",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)"
-      ]
-     },
-     {
       "name": "Masamune-kun's Revenge Full English Dub",
       "providerName": "Crunchyroll (Official)",
       "episodes": 1,
@@ -296,19 +283,6 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-24",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)"
-      ]
-     },
-     {
-      "name": "Samjhota",
-      "providerName": "ARY Digital HD (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-31",
       "reasons": [
        "single-episode",
        "recently active (running?)"
@@ -451,11 +425,39 @@
        "active last 45d (running?)",
        "new series"
       ]
+     },
+     {
+      "name": "WITCH WATCH Anime Times",
+      "providerName": "Anime Times India (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-13",
+      "reasons": [
+       "single-episode",
+       "active last 45d (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "ZOMBIE LAND SAGA REVENGE Anime Times",
+      "providerName": "Anime Times India (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2026-12-13",
+      "reasons": [
+       "single-episode",
+       "active last 45d (running?)",
+       "new series"
+      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 28528,
+   "totalEpisodes": 28608,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "metadataPct": {
@@ -481,11 +483,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v506",
     "statusAgeHours": 0.0,
-    "statusTitles": 6400,
+    "statusTitles": 6402,
     "appVersion": "v506",
     "manifestVersion": "v506",
     "sitemapLastmod": "2026-12-31",
-    "backupAgeHours": 10.8,
+    "backupAgeHours": 11.8,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2026-12-31",
     "daysSinceNewest": 0,
@@ -500,8 +502,8 @@
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "poster-upgrade mode repairs posters hourly",
-   "48 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 41 single-episode + 73 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "46 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 39 single-episode + 73 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
@@ -617,12 +619,12 @@
     "mistral": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 230
+     "latencyMs": 248
     },
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 82
+     "latencyMs": 84
     }
    }
   },
@@ -634,12 +636,12 @@
   ]
  },
  "byKind": {
-  "movie": 3016,
-  "natok": 2782,
+  "movie": 3017,
+  "natok": 2783,
   "series": 602
  },
  "complaints": {
-  "checkedAt": "2026-12-31T05:27:07.657101+00:00",
+  "checkedAt": "2026-12-31T06:28:04.131181+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -6479,22 +6481,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 10.8,
+   "ageHours": 11.8,
    "entries": 6369,
    "present": true
   },
   "checkedDate": "2026-12-31",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 6400,
+  "feedEntries": 6402,
   "hosts": [
    {
-    "feedEntries": 6398,
+    "feedEntries": 6400,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 6398,
+    "feedEntries": 6400,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -6521,14 +6523,6 @@
   "verdict": "ok"
  },
  "importLog": [
-  {
-   "date": "2026-12-30",
-   "duplicateIds": 0,
-   "mode": "dup-check",
-   "proposals": 1,
-   "reviewQueue": 1,
-   "scanned": 6339
-  },
   {
    "date": "2026-12-30",
    "duplicateIds": 0,
@@ -6760,6 +6754,14 @@
    "proposals": 1,
    "reviewQueue": 1,
    "scanned": 6400
+  },
+  {
+   "date": "2026-12-31",
+   "duplicateIds": 0,
+   "mode": "dup-check",
+   "proposals": 1,
+   "reviewQueue": 1,
+   "scanned": 6402
   }
  ],
  "lastRestore": {
@@ -6781,7 +6783,7 @@
   }
  ],
  "mergeProposalsDate": "2026-12-31",
- "moviesTotal": 3016,
+ "moviesTotal": 3017,
  "moviesWithCast": 2326,
  "moviesWithGenre": 3005,
  "newestTitles": [
@@ -6863,6 +6865,11 @@
   {
    "addedDate": "2026-12-31",
    "kind": "movie",
+   "name": "New Release Action Movie 2026"
+  },
+  {
+   "addedDate": "2026-12-31",
+   "kind": "movie",
    "name": "Mohar"
   },
   {
@@ -6879,23 +6886,18 @@
    "addedDate": "2026-12-31",
    "kind": "series",
    "name": "Kaisa Ye Sitam"
-  },
-  {
-   "addedDate": "2026-12-31",
-   "kind": "movie",
-   "name": "Jhingedaau"
   }
  ],
  "providerHealth": {
   "mistral": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 230
+   "latencyMs": 248
   },
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 82
+   "latencyMs": 84
   }
  },
  "reviewQueue": [
@@ -6924,12 +6926,12 @@
   },
   "bengali-dubbed": {
    "adds": 0.5,
-   "checks": 169.8,
+   "checks": 170.8,
    "lastDate": "2026-12-31"
   },
   "cartoon-animation": {
    "adds": 0.5,
-   "checks": 116.4,
+   "checks": 116.8,
    "lastDate": "2026-12-31"
   },
   "documentary": {
@@ -6943,13 +6945,13 @@
    "lastDate": "2026-12-31"
   },
   "hindi-movie": {
-   "adds": 1.3,
+   "adds": 1.2,
    "checks": 39.6,
    "lastDate": "2026-12-31"
   },
   "islamic-priority": {
-   "adds": 0.5,
-   "checks": 152.8,
+   "adds": 1.4,
+   "checks": 150.5,
    "lastDate": "2026-12-31"
   },
   "kolkata-regional": {
@@ -6958,33 +6960,33 @@
    "lastDate": "2026-12-31"
   },
   "natok": {
-   "adds": 3.6,
+   "adds": 3.2,
    "checks": 79.5,
    "lastDate": "2026-12-31"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 32.2,
+   "checks": 33.0,
    "lastDate": "2026-12-31"
   },
   "request": {
    "adds": 0.0,
-   "checks": 175.9,
+   "checks": 176.3,
    "lastDate": "2026-12-31"
   },
   "series": {
-   "adds": 4.2,
+   "adds": 3.8,
    "checks": 79.5,
    "lastDate": "2026-12-31"
   },
   "telefilm": {
-   "adds": 2.2,
+   "adds": 3.0,
    "checks": 39.6,
    "lastDate": "2026-12-31"
   },
   "urdu-dubbed": {
    "adds": 0.5,
-   "checks": 141.3,
+   "checks": 143.2,
    "lastDate": "2026-12-31"
   },
   "urdu-movie": {
@@ -7013,6 +7015,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "Traceback (most recent call last):\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 10608, in main\n    rc = _main()\n         ^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 9109, in _main\n    _write_feed(args.root, feed, style=\"pretty\")\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 3091, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2873, in _validate_feed_candidate\n    raise FeedGuardError(\nFeedGuardError: news-provider entry refused (FREE_AI_GUIDE rule 1): 'BanglaVision NEWS (Official)'"
  },
- "totalTitles": 6400,
+ "totalTitles": 6402,
  "windowDays": 7
 }
