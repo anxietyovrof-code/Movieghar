@@ -4,7 +4,7 @@
  */
 (function (global) {
   'use strict';
-  const SUPPORTED = new Set(['direct-mp4-feed', 'archive-org-search', 'tmdb-v3', 'tmdb-watch-providers']);
+  const SUPPORTED = new Set(['direct-mp4-feed', 'archive-org-search', 'tmdb-v3', 'tmdb-watch-providers', 'iptv-m3u']);
   function classify(manifest) {
     const adapter = manifest && manifest.adapter;
     if (!adapter || !adapter.kind) {
@@ -22,6 +22,14 @@
     }
     if (adapter.kind === 'direct-mp4-feed' && !/^https:\/\//i.test(adapter.feedUrl || '')) {
       return { supported: false, code: 'invalid-feed-url', message: 'A valid HTTPS feedUrl is required.' };
+    }
+    if (adapter.kind === 'iptv-m3u') {
+      try {
+        const url = new URL(adapter.playlistUrl || '');
+        if (url.protocol !== 'https:' || !url.hostname || url.username || url.password) throw new Error('invalid');
+      } catch (_) {
+        return { supported: false, code: 'invalid-playlist-url', message: 'A valid HTTPS M3U playlist URL is required.' };
+      }
     }
     return {
       supported: true,
@@ -63,6 +71,19 @@
           ok: true, code: 'feed_ok',
           message: 'Feed reachable; ' + candidates.length + ' candidate video link(s). Playback has not yet been verified.'
         };
+      }
+      if (adapter.kind === 'iptv-m3u') {
+        const response = await fetch(adapter.playlistUrl, {
+          method: 'GET', mode: 'cors', cache: 'no-store', signal: controller.signal,
+          headers: { Accept: 'audio/x-mpegurl, application/vnd.apple.mpegurl, text/plain' }
+        });
+        if (!response.ok) throw new Error('M3U HTTP ' + response.status);
+        const text = await response.text();
+        if (text.length > 12 * 1024 * 1024) throw new Error('Playlist exceeds the 12 MB safety limit.');
+        const channels = parseM3U(text);
+        return channels.length
+          ? { ok: true, code: 'iptv_ok', message: 'M3U playlist reachable; ' + channels.length + ' valid channel entries parsed. Stream playback has not been verified.' }
+          : { ok: false, code: 'empty-playlist', message: 'Playlist loaded but contained no valid EXTINF + HTTPS stream entries.' };
       }
       if (adapter.kind === 'archive-org-search') {
         const url = new URL(adapter.apiBase || 'https://archive.org/advancedsearch.php');
@@ -150,5 +171,61 @@
     if (!/^\d+$/.test(safeId)) throw new Error('Invalid TMDb title ID.');
     return tmdbRequest('/' + mediaType + '/' + safeId + '/watch/providers', options || {});
   }
-  global.MoviegharProviderAdapters = Object.freeze({ classify, test, search, details, watchProviders });
+  function parseM3U(source) {
+    if (typeof source !== 'string' || source.length > 12 * 1024 * 1024) return [];
+    const lines = source.replace(/^\\uFEFF/, '').split(/\\r?\\n/);
+    const channels = [];
+    let pending = null;
+    for (const raw of lines) {
+      const line = raw.trim();
+      if (!line) continue;
+      if (line.startsWith('#EXTINF:')) {
+        const comma = line.indexOf(',');
+        const attrs = line.slice(0, comma < 0 ? line.length : comma);
+        const name = comma < 0 ? '' : line.slice(comma + 1).trim();
+        const getAttr = key => {
+          const match = attrs.match(new RegExp('(?:^|\\\\s)' + key + '="([^"]*)"'));
+          return match ? match[1] : '';
+        };
+        pending = {
+          name: name || getAttr('tvg-name') || 'Unnamed channel',
+          id: getAttr('tvg-id'),
+          logo: getAttr('tvg-logo'),
+          group: getAttr('group-title'),
+          country: getAttr('tvg-country'),
+          language: getAttr('tvg-language')
+        };
+      } else if (!line.startsWith('#') && pending) {
+        try {
+          const url = new URL(line);
+          if (url.protocol === 'https:' && !url.username && !url.password) {
+            channels.push({ ...pending, url: url.toString() });
+          }
+        } catch (_) {}
+        pending = null;
+        if (channels.length >= 5000) break;
+      }
+    }
+    return channels;
+  }
+  async function fetchChannels(manifest, options) {
+    const check = classify(manifest);
+    if (!check.supported || check.code !== 'iptv-m3u') throw new Error('This provider does not support M3U playlists.');
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+    try {
+      const response = await fetch(manifest.adapter.playlistUrl, {
+        method: 'GET', mode: 'cors', cache: 'no-store', signal: controller.signal,
+        headers: { Accept: 'audio/x-mpegurl, application/vnd.apple.mpegurl, text/plain' }
+      });
+      if (!response.ok) throw new Error('M3U HTTP ' + response.status);
+      const source = await response.text();
+      if (source.length > 12 * 1024 * 1024) throw new Error('Playlist exceeds the 12 MB safety limit.');
+      let channels = parseM3U(source);
+      const country = String(options && options.country || '').toLowerCase();
+      if (country) channels = channels.filter(item => String(item.country || '').toLowerCase().split(/[;,]/).includes(country));
+      return channels;
+    } finally { clearTimeout(timer); }
+  }
+  global.MoviegharProviderAdapters = Object.freeze({ classify, test, search, details, watchProviders, parseM3U, fetchChannels });
 })(window);
