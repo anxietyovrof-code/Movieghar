@@ -1,15 +1,15 @@
 {
  "addedLast7Days": {
   "movie": 140,
-  "natok": 182,
+  "natok": 183,
   "series": 31
  },
- "addedLast7DaysTotal": 353,
+ "addedLast7DaysTotal": 354,
  "bugScan": {
-  "checkedAt": "2027-01-01T06:29:00.280553+00:00",
-  "entries": 6451,
+  "checkedAt": "2027-01-01T07:27:45.228611+00:00",
+  "entries": 6452,
   "counts": {
-   "missing poster": 4699,
+   "missing poster": 4700,
    "missing year": 12,
    "missing genre": 18,
    "missing cast": 703,
@@ -490,11 +490,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v523",
     "statusAgeHours": 0.0,
-    "statusTitles": 6451,
+    "statusTitles": 6452,
     "appVersion": "v523",
     "manifestVersion": "v523",
     "sitemapLastmod": "2027-01-01",
-    "backupAgeHours": 14.0,
+    "backupAgeHours": 15.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2027-01-01",
     "daysSinceNewest": 0,
@@ -626,12 +626,12 @@
     "mistral": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 225
+     "latencyMs": 221
     },
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 73
+     "latencyMs": 80
     }
    }
   },
@@ -644,11 +644,11 @@
  },
  "byKind": {
   "movie": 3054,
-  "natok": 2789,
+  "natok": 2790,
   "series": 608
  },
  "complaints": {
-  "checkedAt": "2027-01-01T06:28:51.330456+00:00",
+  "checkedAt": "2027-01-01T07:27:36.118277+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -7000,13 +7000,13 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 14.0,
+   "ageHours": 15.0,
    "entries": 6435,
    "present": true
   },
   "checkedDate": "2027-01-01",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 6451,
+  "feedEntries": 6452,
   "hosts": [
    {
     "feedEntries": 6451,
@@ -7042,14 +7042,6 @@
   "verdict": "ok"
  },
  "importLog": [
-  {
-   "date": "2026-12-31",
-   "duplicateIds": 0,
-   "mode": "dup-check",
-   "proposals": 1,
-   "reviewQueue": 1,
-   "scanned": 6376
-  },
   {
    "date": "2026-12-31",
    "duplicateIds": 0,
@@ -7281,6 +7273,14 @@
    "proposals": 1,
    "reviewQueue": 1,
    "scanned": 6451
+  },
+  {
+   "date": "2027-01-01",
+   "duplicateIds": 0,
+   "mode": "dup-check",
+   "proposals": 1,
+   "reviewQueue": 1,
+   "scanned": 6452
   }
  ],
  "lastRestore": {
@@ -7388,6 +7388,11 @@
   },
   {
    "addedDate": "2027-01-01",
+   "kind": "natok",
+   "name": "Hotath Elo Brishti"
+  },
+  {
+   "addedDate": "2027-01-01",
    "kind": "movie",
    "name": "Hostel 3"
   },
@@ -7400,23 +7405,18 @@
    "addedDate": "2027-01-01",
    "kind": "movie",
    "name": "Hajar Juni Samma"
-  },
-  {
-   "addedDate": "2027-01-01",
-   "kind": "movie",
-   "name": "Guti Malhar"
   }
  ],
  "providerHealth": {
   "mistral": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 225
+   "latencyMs": 221
   },
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 73
+   "latencyMs": 80
   }
  },
  "reviewQueue": [
@@ -7439,18 +7439,18 @@
    "lastDate": "2027-01-01"
   },
   "bangladeshi-movie": {
-   "adds": 0.7,
+   "adds": 0.6,
    "checks": 39.6,
    "lastDate": "2027-01-01"
   },
   "bengali-dubbed": {
    "adds": 0.5,
-   "checks": 170.1,
+   "checks": 168.1,
    "lastDate": "2027-01-01"
   },
   "cartoon-animation": {
    "adds": 0.5,
-   "checks": 114.9,
+   "checks": 115.4,
    "lastDate": "2027-01-01"
   },
   "documentary": {
@@ -7460,7 +7460,7 @@
   },
   "hindi-dubbed": {
    "adds": 0.5,
-   "checks": 179.0,
+   "checks": 179.1,
    "lastDate": "2027-01-01"
   },
   "hindi-movie": {
@@ -7470,7 +7470,7 @@
   },
   "islamic-priority": {
    "adds": 0.5,
-   "checks": 147.7,
+   "checks": 148.9,
    "lastDate": "2027-01-01"
   },
   "kolkata-regional": {
@@ -7479,7 +7479,7 @@
    "lastDate": "2027-01-01"
   },
   "natok": {
-   "adds": 2.3,
+   "adds": 3.1,
    "checks": 79.5,
    "lastDate": "2027-01-01"
   },
@@ -7490,22 +7490,22 @@
   },
   "request": {
    "adds": 0.0,
-   "checks": 172.9,
+   "checks": 173.6,
    "lastDate": "2027-01-01"
   },
   "series": {
-   "adds": 1.0,
+   "adds": 0.9,
    "checks": 79.5,
    "lastDate": "2027-01-01"
   },
   "telefilm": {
    "adds": 0.5,
-   "checks": 39.5,
+   "checks": 39.6,
    "lastDate": "2027-01-01"
   },
   "urdu-dubbed": {
    "adds": 0.5,
-   "checks": 147.2,
+   "checks": 150.5,
    "lastDate": "2027-01-01"
   },
   "urdu-movie": {
@@ -7519,7 +7519,7 @@
    "lastDate": "2027-01-01"
   },
   "world-movie": {
-   "adds": 0.6,
+   "adds": 0.5,
    "checks": 79.5,
    "lastDate": "2027-01-01"
   }
@@ -7534,6 +7534,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "Traceback (most recent call last):\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 10608, in main\n    rc = _main()\n         ^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 9109, in _main\n    _write_feed(args.root, feed, style=\"pretty\")\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 3091, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2873, in _validate_feed_candidate\n    raise FeedGuardError(\nFeedGuardError: news-provider entry refused (FREE_AI_GUIDE rule 1): 'BanglaVision NEWS (Official)'"
  },
- "totalTitles": 6451,
+ "totalTitles": 6452,
  "windowDays": 7
 }
