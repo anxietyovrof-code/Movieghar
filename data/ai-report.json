@@ -1,15 +1,15 @@
 {
  "addedLast7Days": {
-  "movie": 160,
-  "natok": 189,
-  "series": 35
+  "movie": 161,
+  "natok": 190,
+  "series": 36
  },
- "addedLast7DaysTotal": 384,
+ "addedLast7DaysTotal": 387,
  "bugScan": {
-  "checkedAt": "2027-01-01T14:29:00.280765+00:00",
-  "entries": 6482,
+  "checkedAt": "2027-01-01T15:25:22.185966+00:00",
+  "entries": 6485,
   "counts": {
-   "missing poster": 4688,
+   "missing poster": 4710,
    "missing year": 12,
    "missing genre": 18,
    "missing cast": 705,
@@ -22,7 +22,7 @@
    "swVersion": "v524",
    "brandMovieghar": 37,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 47,
+   "singleEpisodeSeries": 48,
    "singleEpisodeSample": [
     "Shodorghater Tiger (সদরঘাটের টাইগার)",
     "Shodorghater Tiger — Season 2 (সদরঘাটের টাইগার সিজন ২)",
@@ -37,9 +37,9 @@
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 612,
-    "episodes": 28793,
-    "singleEpisodeSeries": 38,
+    "series": 613,
+    "episodes": 28794,
+    "singleEpisodeSeries": 39,
     "gappedSeries": 72,
     "reminderQueue": [
      {
@@ -134,6 +134,20 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-30",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Table For Everyone",
+      "providerName": "Hoichoi (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2027-01-01",
       "reasons": [
        "single-episode",
        "recently active (running?)",
@@ -447,31 +461,18 @@
        "recently active (running?)",
        "new series"
       ]
-     },
-     {
-      "name": "Alya Sometimes Hides Her Feelings in Russian Full English Dub",
-      "providerName": "Crunchyroll (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2026-12-15",
-      "reasons": [
-       "single-episode",
-       "active last 45d (running?)"
-      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 28793,
+   "totalEpisodes": 28794,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "metadataPct": {
     "cast": 77.1,
     "genre": 99.4,
     "rating": 28.6,
-    "poster": 27.7,
+    "poster": 27.4,
     "director": 35.0
    },
    "aiRulesMarker": "ALL_AI_SAME_RULES_V429",
@@ -490,11 +491,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v524",
     "statusAgeHours": 0.0,
-    "statusTitles": 6482,
+    "statusTitles": 6485,
     "appVersion": "v524",
     "manifestVersion": "v524",
     "sitemapLastmod": "2027-01-01",
-    "backupAgeHours": 22.0,
+    "backupAgeHours": 22.9,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2027-01-01",
     "daysSinceNewest": 0,
@@ -509,8 +510,8 @@
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "poster-upgrade mode repairs posters hourly",
-   "47 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 38 single-episode + 72 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "48 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 39 single-episode + 72 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
@@ -626,12 +627,12 @@
     "mistral": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 255
+     "latencyMs": 235
     },
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 77
+     "latencyMs": 65
     }
    }
   },
@@ -643,12 +644,12 @@
   ]
  },
  "byKind": {
-  "movie": 3074,
-  "natok": 2796,
-  "series": 612
+  "movie": 3075,
+  "natok": 2797,
+  "series": 613
  },
  "complaints": {
-  "checkedAt": "2027-01-01T14:28:49.377827+00:00",
+  "checkedAt": "2027-01-01T15:25:14.839921+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -7105,22 +7106,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 22.0,
+   "ageHours": 22.9,
    "entries": 6435,
    "present": true
   },
   "checkedDate": "2027-01-01",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 6482,
+  "feedEntries": 6485,
   "hosts": [
    {
-    "feedEntries": 6482,
+    "feedEntries": 6484,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 6482,
+    "feedEntries": 6484,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -7147,14 +7148,6 @@
   "verdict": "ok"
  },
  "importLog": [
-  {
-   "date": "2026-12-31",
-   "duplicateIds": 0,
-   "mode": "dup-check",
-   "proposals": 1,
-   "reviewQueue": 1,
-   "scanned": 6408
-  },
   {
    "date": "2026-12-31",
    "duplicateIds": 0,
@@ -7386,6 +7379,14 @@
    "proposals": 1,
    "reviewQueue": 1,
    "scanned": 6482
+  },
+  {
+   "date": "2027-01-01",
+   "duplicateIds": 0,
+   "mode": "dup-check",
+   "proposals": 1,
+   "reviewQueue": 1,
+   "scanned": 6485
   }
  ],
  "lastRestore": {
@@ -7407,14 +7408,19 @@
   }
  ],
  "mergeProposalsDate": "2027-01-01",
- "moviesTotal": 3074,
- "moviesWithCast": 2369,
- "moviesWithGenre": 3056,
+ "moviesTotal": 3075,
+ "moviesWithCast": 2370,
+ "moviesWithGenre": 3057,
  "newestTitles": [
   {
    "addedDate": "2027-01-01",
    "kind": "natok",
    "name": "নিয়তি"
+  },
+  {
+   "addedDate": "2027-01-01",
+   "kind": "natok",
+   "name": "তিন কবুল"
   },
   {
    "addedDate": "2027-01-01",
@@ -7463,6 +7469,11 @@
   },
   {
    "addedDate": "2027-01-01",
+   "kind": "series",
+   "name": "Table For Everyone"
+  },
+  {
+   "addedDate": "2027-01-01",
    "kind": "movie",
    "name": "Super Romeo"
   },
@@ -7500,28 +7511,18 @@
    "addedDate": "2027-01-01",
    "kind": "natok",
    "name": "Rakkhosh"
-  },
-  {
-   "addedDate": "2027-01-01",
-   "kind": "movie",
-   "name": "Prakash"
-  },
-  {
-   "addedDate": "2027-01-01",
-   "kind": "movie",
-   "name": "Pitambar"
   }
  ],
  "providerHealth": {
   "mistral": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 255
+   "latencyMs": 235
   },
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 77
+   "latencyMs": 65
   }
  },
  "reviewQueue": [
@@ -7539,7 +7540,7 @@
  ],
  "searchLearning": {
   "a-rated": {
-   "adds": 2.2,
+   "adds": 2.0,
    "checks": 39.6,
    "lastDate": "2027-01-01"
   },
@@ -7550,12 +7551,12 @@
   },
   "bengali-dubbed": {
    "adds": 0.5,
-   "checks": 170.9,
+   "checks": 171.8,
    "lastDate": "2027-01-01"
   },
   "cartoon-animation": {
    "adds": 0.5,
-   "checks": 111.6,
+   "checks": 112.4,
    "lastDate": "2027-01-01"
   },
   "documentary": {
@@ -7575,7 +7576,7 @@
   },
   "islamic-priority": {
    "adds": 0.5,
-   "checks": 151.1,
+   "checks": 151.0,
    "lastDate": "2027-01-01"
   },
   "kolkata-regional": {
@@ -7584,18 +7585,18 @@
    "lastDate": "2027-01-01"
   },
   "natok": {
-   "adds": 5.5,
+   "adds": 6.0,
    "checks": 79.5,
    "lastDate": "2027-01-01"
   },
   "open-license": {
-   "adds": 0.8,
-   "checks": 31.2,
+   "adds": 0.7,
+   "checks": 32.1,
    "lastDate": "2027-01-01"
   },
   "request": {
    "adds": 0.0,
-   "checks": 174.3,
+   "checks": 173.9,
    "lastDate": "2027-01-01"
   },
   "series": {
@@ -7609,8 +7610,8 @@
    "lastDate": "2027-01-01"
   },
   "urdu-dubbed": {
-   "adds": 1.2,
-   "checks": 146.9,
+   "adds": 1.1,
+   "checks": 145.2,
    "lastDate": "2027-01-01"
   },
   "urdu-movie": {
@@ -7639,6 +7640,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "Traceback (most recent call last):\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 10608, in main\n    rc = _main()\n         ^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 9109, in _main\n    _write_feed(args.root, feed, style=\"pretty\")\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 3091, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2873, in _validate_feed_candidate\n    raise FeedGuardError(\nFeedGuardError: news-provider entry refused (FREE_AI_GUIDE rule 1): 'BanglaVision NEWS (Official)'"
  },
- "totalTitles": 6482,
+ "totalTitles": 6485,
  "windowDays": 7
 }
