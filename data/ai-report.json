@@ -1,18 +1,18 @@
 {
  "addedLast7Days": {
-  "movie": 147,
-  "natok": 189,
-  "series": 31
+  "movie": 160,
+  "natok": 188,
+  "series": 35
  },
- "addedLast7DaysTotal": 367,
+ "addedLast7DaysTotal": 383,
  "bugScan": {
-  "checkedAt": "2027-01-01T11:26:46.041371+00:00",
-  "entries": 6465,
+  "checkedAt": "2027-01-01T12:30:54.656112+00:00",
+  "entries": 6481,
   "counts": {
-   "missing poster": 4712,
+   "missing poster": 4706,
    "missing year": 12,
    "missing genre": 18,
-   "missing cast": 703,
+   "missing cast": 705,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
@@ -22,8 +22,10 @@
    "swVersion": "v524",
    "brandMovieghar": 37,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 45,
+   "singleEpisodeSeries": 47,
    "singleEpisodeSample": [
+    "Shodorghater Tiger (সদরঘাটের টাইগার)",
+    "Shodorghater Tiger — Season 2 (সদরঘাটের টাইগার সিজন ২)",
     "Tin Bekarer Kormoshala",
     "Mach Konna",
     "Faad",
@@ -31,14 +33,12 @@
     "Case 45",
     "Wistoria: Wand and Sword (Hindi Dubbed)",
     "No Longer Allowed in Another World (Hindi Dubbed)",
-    "Dekin no Mogura: The Earthbound Mole (Hindi Dubbed)",
-    "Driver",
-    "ZOMBIE LAND SAGA REVENGE Anime Times"
+    "Dekin no Mogura: The Earthbound Mole (Hindi Dubbed)"
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 608,
-    "episodes": 28776,
+    "series": 612,
+    "episodes": 28789,
     "singleEpisodeSeries": 38,
     "gappedSeries": 72,
     "reminderQueue": [
@@ -464,15 +464,15 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 28776,
+   "totalEpisodes": 28789,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "metadataPct": {
-    "cast": 77.0,
+    "cast": 77.1,
     "genre": 99.4,
-    "rating": 28.7,
-    "poster": 27.1,
-    "director": 34.9
+    "rating": 28.6,
+    "poster": 27.4,
+    "director": 35.0
    },
    "aiRulesMarker": "ALL_AI_SAME_RULES_V429",
    "aiBrainMarker": "SITE_STRONG_V431",
@@ -490,11 +490,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v524",
     "statusAgeHours": 0.0,
-    "statusTitles": 6465,
+    "statusTitles": 6481,
     "appVersion": "v524",
     "manifestVersion": "v524",
     "sitemapLastmod": "2027-01-01",
-    "backupAgeHours": 19.0,
+    "backupAgeHours": 20.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2027-01-01",
     "daysSinceNewest": 0,
@@ -509,7 +509,7 @@
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "poster-upgrade mode repairs posters hourly",
-   "45 single-episode series need full episode completion from official YouTube",
+   "47 single-episode series need full episode completion from official YouTube",
    "episode-watch reminder: 38 single-episode + 72 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
@@ -626,12 +626,12 @@
     "mistral": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 237
+     "latencyMs": 248
     },
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 75
+     "latencyMs": 74
     }
    }
   },
@@ -643,12 +643,12 @@
   ]
  },
  "byKind": {
-  "movie": 3061,
-  "natok": 2796,
-  "series": 608
+  "movie": 3074,
+  "natok": 2795,
+  "series": 612
  },
  "complaints": {
-  "checkedAt": "2027-01-01T11:26:41.931063+00:00",
+  "checkedAt": "2027-01-01T12:30:44.956911+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -7105,22 +7105,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 19.0,
+   "ageHours": 20.0,
    "entries": 6435,
    "present": true
   },
   "checkedDate": "2027-01-01",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 6465,
+  "feedEntries": 6481,
   "hosts": [
    {
-    "feedEntries": 6464,
+    "feedEntries": 6478,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 6464,
+    "feedEntries": 6478,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -7147,14 +7147,6 @@
   "verdict": "ok"
  },
  "importLog": [
-  {
-   "date": "2026-12-31",
-   "duplicateIds": 0,
-   "mode": "dup-check",
-   "proposals": 1,
-   "reviewQueue": 1,
-   "scanned": 6400
-  },
   {
    "date": "2026-12-31",
    "duplicateIds": 0,
@@ -7386,6 +7378,14 @@
    "proposals": 1,
    "reviewQueue": 1,
    "scanned": 6465
+  },
+  {
+   "date": "2027-01-01",
+   "duplicateIds": 0,
+   "mode": "dup-check",
+   "proposals": 1,
+   "reviewQueue": 1,
+   "scanned": 6481
   }
  ],
  "lastRestore": {
@@ -7407,19 +7407,14 @@
   }
  ],
  "mergeProposalsDate": "2027-01-01",
- "moviesTotal": 3061,
- "moviesWithCast": 2358,
- "moviesWithGenre": 3043,
+ "moviesTotal": 3074,
+ "moviesWithCast": 2369,
+ "moviesWithGenre": 3056,
  "newestTitles": [
   {
    "addedDate": "2027-01-01",
    "kind": "natok",
    "name": "নিয়তি"
-  },
-  {
-   "addedDate": "2027-01-01",
-   "kind": "natok",
-   "name": "তুমি আমার বউ Tumi Amar Bou"
   },
   {
    "addedDate": "2027-01-01",
@@ -7435,6 +7430,21 @@
    "addedDate": "2027-01-01",
    "kind": "natok",
    "name": "আমাদের ছোট্ট সংসার"
+  },
+  {
+   "addedDate": "2027-01-01",
+   "kind": "movie",
+   "name": "Window Seat"
+  },
+  {
+   "addedDate": "2027-01-01",
+   "kind": "movie",
+   "name": "Viraaji"
+  },
+  {
+   "addedDate": "2027-01-01",
+   "kind": "movie",
+   "name": "Vijay Raghavan"
   },
   {
    "addedDate": "2027-01-01",
@@ -7455,6 +7465,16 @@
    "addedDate": "2027-01-01",
    "kind": "natok",
    "name": "Shopner Shesh Thikana"
+  },
+  {
+   "addedDate": "2027-01-01",
+   "kind": "series",
+   "name": "Shodorghater Tiger — Season 2 (সদরঘাটের টাইগার সিজন ২)"
+  },
+  {
+   "addedDate": "2027-01-01",
+   "kind": "series",
+   "name": "Shodorghater Tiger (সদরঘাটের টাইগার)"
   },
   {
    "addedDate": "2027-01-01",
@@ -7489,39 +7509,19 @@
   {
    "addedDate": "2027-01-01",
    "kind": "movie",
-   "name": "Pakboys Takusa"
-  },
-  {
-   "addedDate": "2027-01-01",
-   "kind": "movie",
-   "name": "Outlaw: Dafa 219"
-  },
-  {
-   "addedDate": "2027-01-01",
-   "kind": "movie",
-   "name": "Nadhoo Khan"
-  },
-  {
-   "addedDate": "2027-01-01",
-   "kind": "movie",
-   "name": "Mantra: A Himalayan Love Story"
-  },
-  {
-   "addedDate": "2027-01-01",
-   "kind": "movie",
-   "name": "Malli Malli Idi Rani Roju"
+   "name": "Panche Baja"
   }
  ],
  "providerHealth": {
   "mistral": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 237
+   "latencyMs": 248
   },
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 75
+   "latencyMs": 74
   }
  },
  "reviewQueue": [
@@ -7539,7 +7539,7 @@
  ],
  "searchLearning": {
   "a-rated": {
-   "adds": 0.5,
+   "adds": 2.5,
    "checks": 39.6,
    "lastDate": "2027-01-01"
   },
@@ -7550,12 +7550,12 @@
   },
   "bengali-dubbed": {
    "adds": 0.5,
-   "checks": 168.7,
+   "checks": 168.8,
    "lastDate": "2027-01-01"
   },
   "cartoon-animation": {
    "adds": 0.5,
-   "checks": 117.0,
+   "checks": 114.3,
    "lastDate": "2027-01-01"
   },
   "documentary": {
@@ -7565,7 +7565,7 @@
   },
   "hindi-dubbed": {
    "adds": 0.5,
-   "checks": 179.5,
+   "checks": 179.6,
    "lastDate": "2027-01-01"
   },
   "hindi-movie": {
@@ -7575,7 +7575,7 @@
   },
   "islamic-priority": {
    "adds": 0.5,
-   "checks": 151.9,
+   "checks": 152.7,
    "lastDate": "2027-01-01"
   },
   "kolkata-regional": {
@@ -7584,18 +7584,18 @@
    "lastDate": "2027-01-01"
   },
   "natok": {
-   "adds": 6.2,
+   "adds": 5.6,
    "checks": 79.5,
    "lastDate": "2027-01-01"
   },
   "open-license": {
-   "adds": 1.1,
-   "checks": 31.7,
+   "adds": 1.0,
+   "checks": 32.5,
    "lastDate": "2027-01-01"
   },
   "request": {
    "adds": 0.0,
-   "checks": 175.7,
+   "checks": 174.1,
    "lastDate": "2027-01-01"
   },
   "series": {
@@ -7609,8 +7609,8 @@
    "lastDate": "2027-01-01"
   },
   "urdu-dubbed": {
-   "adds": 0.5,
-   "checks": 144.0,
+   "adds": 1.4,
+   "checks": 146.6,
    "lastDate": "2027-01-01"
   },
   "urdu-movie": {
@@ -7639,6 +7639,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "Traceback (most recent call last):\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 10608, in main\n    rc = _main()\n         ^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 9109, in _main\n    _write_feed(args.root, feed, style=\"pretty\")\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 3091, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2873, in _validate_feed_candidate\n    raise FeedGuardError(\nFeedGuardError: news-provider entry refused (FREE_AI_GUIDE rule 1): 'BanglaVision NEWS (Official)'"
  },
- "totalTitles": 6465,
+ "totalTitles": 6481,
  "windowDays": 7
 }
