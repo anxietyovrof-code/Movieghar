@@ -2,14 +2,14 @@
  "addedLast7Days": {
   "movie": 161,
   "natok": 190,
-  "series": 36
+  "series": 37
  },
- "addedLast7DaysTotal": 387,
+ "addedLast7DaysTotal": 388,
  "bugScan": {
-  "checkedAt": "2027-01-01T15:25:22.185966+00:00",
-  "entries": 6485,
+  "checkedAt": "2027-01-01T16:27:14.315533+00:00",
+  "entries": 6486,
   "counts": {
-   "missing poster": 4710,
+   "missing poster": 4711,
    "missing year": 12,
    "missing genre": 18,
    "missing cast": 705,
@@ -37,8 +37,8 @@
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 613,
-    "episodes": 28794,
+    "series": 614,
+    "episodes": 28806,
     "singleEpisodeSeries": 39,
     "gappedSeries": 72,
     "reminderQueue": [
@@ -141,20 +141,6 @@
       ]
      },
      {
-      "name": "Table For Everyone",
-      "providerName": "Hoichoi (Official)",
-      "episodes": 1,
-      "maxEpisode": 1,
-      "missingCount": 0,
-      "missingSample": [],
-      "lastAdded": "2027-01-01",
-      "reasons": [
-       "single-episode",
-       "recently active (running?)",
-       "new series"
-      ]
-     },
-     {
       "name": "The Warrior Princess and the Barbaric King SUBDUB",
       "providerName": "Crunchyroll (Official)",
       "episodes": 1,
@@ -162,6 +148,20 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-18",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Valobashar Golpo",
+      "providerName": "CD Choice Drama Series (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2027-01-01",
       "reasons": [
        "single-episode",
        "recently active (running?)",
@@ -465,13 +465,13 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 28794,
+   "totalEpisodes": 28806,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "metadataPct": {
     "cast": 77.1,
     "genre": 99.4,
-    "rating": 28.6,
+    "rating": 28.7,
     "poster": 27.4,
     "director": 35.0
    },
@@ -491,11 +491,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v524",
     "statusAgeHours": 0.0,
-    "statusTitles": 6485,
+    "statusTitles": 6486,
     "appVersion": "v524",
     "manifestVersion": "v524",
     "sitemapLastmod": "2027-01-01",
-    "backupAgeHours": 22.9,
+    "backupAgeHours": 24.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2027-01-01",
     "daysSinceNewest": 0,
@@ -627,12 +627,12 @@
     "mistral": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 235
+     "latencyMs": 265
     },
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 65
+     "latencyMs": 67
     }
    }
   },
@@ -646,10 +646,10 @@
  "byKind": {
   "movie": 3075,
   "natok": 2797,
-  "series": 613
+  "series": 614
  },
  "complaints": {
-  "checkedAt": "2027-01-01T15:25:14.839921+00:00",
+  "checkedAt": "2027-01-01T16:27:03.310915+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -7106,22 +7106,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 22.9,
+   "ageHours": 24.0,
    "entries": 6435,
    "present": true
   },
   "checkedDate": "2027-01-01",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 6485,
+  "feedEntries": 6486,
   "hosts": [
    {
-    "feedEntries": 6484,
+    "feedEntries": 6485,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 6484,
+    "feedEntries": 6485,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -7148,14 +7148,6 @@
   "verdict": "ok"
  },
  "importLog": [
-  {
-   "date": "2026-12-31",
-   "duplicateIds": 0,
-   "mode": "dup-check",
-   "proposals": 1,
-   "reviewQueue": 1,
-   "scanned": 6410
-  },
   {
    "date": "2026-12-31",
    "duplicateIds": 0,
@@ -7387,6 +7379,14 @@
    "proposals": 1,
    "reviewQueue": 1,
    "scanned": 6485
+  },
+  {
+   "date": "2027-01-01",
+   "duplicateIds": 0,
+   "mode": "dup-check",
+   "proposals": 1,
+   "reviewQueue": 1,
+   "scanned": 6486
   }
  ],
  "lastRestore": {
@@ -7459,6 +7459,11 @@
   },
   {
    "addedDate": "2027-01-01",
+   "kind": "series",
+   "name": "Valobashar Golpo"
+  },
+  {
+   "addedDate": "2027-01-01",
    "kind": "natok",
    "name": "Tumi Amar Khub Priyo- Full"
   },
@@ -7506,23 +7511,18 @@
    "addedDate": "2027-01-01",
    "kind": "movie",
    "name": "Saheb Barir Bhoot"
-  },
-  {
-   "addedDate": "2027-01-01",
-   "kind": "natok",
-   "name": "Rakkhosh"
   }
  ],
  "providerHealth": {
   "mistral": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 235
+   "latencyMs": 265
   },
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 65
+   "latencyMs": 67
   }
  },
  "reviewQueue": [
@@ -7551,12 +7551,12 @@
   },
   "bengali-dubbed": {
    "adds": 0.5,
-   "checks": 171.8,
+   "checks": 170.6,
    "lastDate": "2027-01-01"
   },
   "cartoon-animation": {
    "adds": 0.5,
-   "checks": 112.4,
+   "checks": 113.2,
    "lastDate": "2027-01-01"
   },
   "documentary": {
@@ -7576,7 +7576,7 @@
   },
   "islamic-priority": {
    "adds": 0.5,
-   "checks": 151.0,
+   "checks": 150.9,
    "lastDate": "2027-01-01"
   },
   "kolkata-regional": {
@@ -7585,7 +7585,7 @@
    "lastDate": "2027-01-01"
   },
   "natok": {
-   "adds": 6.0,
+   "adds": 5.4,
    "checks": 79.5,
    "lastDate": "2027-01-01"
   },
@@ -7596,7 +7596,7 @@
   },
   "request": {
    "adds": 0.0,
-   "checks": 173.9,
+   "checks": 173.5,
    "lastDate": "2027-01-01"
   },
   "series": {
@@ -7610,8 +7610,8 @@
    "lastDate": "2027-01-01"
   },
   "urdu-dubbed": {
-   "adds": 1.1,
-   "checks": 145.2,
+   "adds": 1.0,
+   "checks": 144.7,
    "lastDate": "2027-01-01"
   },
   "urdu-movie": {
@@ -7620,7 +7620,7 @@
    "lastDate": "2027-01-01"
   },
   "web-series": {
-   "adds": 0.5,
+   "adds": 1.4,
    "checks": 39.6,
    "lastDate": "2027-01-01"
   },
@@ -7640,6 +7640,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "Traceback (most recent call last):\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 10608, in main\n    rc = _main()\n         ^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 9109, in _main\n    _write_feed(args.root, feed, style=\"pretty\")\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 3091, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2873, in _validate_feed_candidate\n    raise FeedGuardError(\nFeedGuardError: news-provider entry refused (FREE_AI_GUIDE rule 1): 'BanglaVision NEWS (Official)'"
  },
- "totalTitles": 6485,
+ "totalTitles": 6486,
  "windowDays": 7
 }
