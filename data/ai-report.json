@@ -1,15 +1,15 @@
 {
  "addedLast7Days": {
   "movie": 147,
-  "natok": 184,
+  "natok": 187,
   "series": 31
  },
- "addedLast7DaysTotal": 362,
+ "addedLast7DaysTotal": 365,
  "bugScan": {
-  "checkedAt": "2027-01-01T08:30:50.934592+00:00",
-  "entries": 6460,
+  "checkedAt": "2027-01-01T09:27:58.810732+00:00",
+  "entries": 6463,
   "counts": {
-   "missing poster": 4707,
+   "missing poster": 4710,
    "missing year": 12,
    "missing genre": 18,
    "missing cast": 703,
@@ -490,11 +490,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v524",
     "statusAgeHours": 0.0,
-    "statusTitles": 6460,
+    "statusTitles": 6463,
     "appVersion": "v524",
     "manifestVersion": "v524",
     "sitemapLastmod": "2027-01-01",
-    "backupAgeHours": 16.0,
+    "backupAgeHours": 17.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2027-01-01",
     "daysSinceNewest": 0,
@@ -626,12 +626,12 @@
     "mistral": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 257
+     "latencyMs": 258
     },
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 79
+     "latencyMs": 90
     }
    }
   },
@@ -644,11 +644,11 @@
  },
  "byKind": {
   "movie": 3061,
-  "natok": 2791,
+  "natok": 2794,
   "series": 608
  },
  "complaints": {
-  "checkedAt": "2027-01-01T08:30:35.503822+00:00",
+  "checkedAt": "2027-01-01T09:27:46.922488+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -7000,22 +7000,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 16.0,
+   "ageHours": 17.0,
    "entries": 6435,
    "present": true
   },
   "checkedDate": "2027-01-01",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 6460,
+  "feedEntries": 6463,
   "hosts": [
    {
-    "feedEntries": 6457,
+    "feedEntries": 6460,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 6457,
+    "feedEntries": 6460,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -7042,14 +7042,6 @@
   "verdict": "ok"
  },
  "importLog": [
-  {
-   "date": "2026-12-31",
-   "duplicateIds": 0,
-   "mode": "dup-check",
-   "proposals": 1,
-   "reviewQueue": 1,
-   "scanned": 6387
-  },
   {
    "date": "2026-12-31",
    "duplicateIds": 0,
@@ -7281,6 +7273,14 @@
    "proposals": 1,
    "reviewQueue": 1,
    "scanned": 6460
+  },
+  {
+   "date": "2027-01-01",
+   "duplicateIds": 0,
+   "mode": "dup-check",
+   "proposals": 1,
+   "reviewQueue": 1,
+   "scanned": 6463
   }
  ],
  "lastRestore": {
@@ -7309,7 +7309,17 @@
   {
    "addedDate": "2027-01-01",
    "kind": "natok",
+   "name": "নিয়তি"
+  },
+  {
+   "addedDate": "2027-01-01",
+   "kind": "natok",
    "name": "কঠিন বউ Shabnur"
+  },
+  {
+   "addedDate": "2027-01-01",
+   "kind": "natok",
+   "name": "ওলট পালট"
   },
   {
    "addedDate": "2027-01-01",
@@ -7395,28 +7405,18 @@
    "addedDate": "2027-01-01",
    "kind": "movie",
    "name": "Ma Yesto Geet Gauchhu 2"
-  },
-  {
-   "addedDate": "2027-01-01",
-   "kind": "movie",
-   "name": "Lakka Jawan"
-  },
-  {
-   "addedDate": "2027-01-01",
-   "kind": "movie",
-   "name": "Kolkatar Harry - Bangla - Oishika Guhathakurata Soham Chakraborty Priyanka Sarkar"
   }
  ],
  "providerHealth": {
   "mistral": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 257
+   "latencyMs": 258
   },
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 79
+   "latencyMs": 90
   }
  },
  "reviewQueue": [
@@ -7445,12 +7445,12 @@
   },
   "bengali-dubbed": {
    "adds": 0.5,
-   "checks": 167.3,
+   "checks": 168.6,
    "lastDate": "2027-01-01"
   },
   "cartoon-animation": {
    "adds": 0.5,
-   "checks": 115.9,
+   "checks": 116.3,
    "lastDate": "2027-01-01"
   },
   "documentary": {
@@ -7460,7 +7460,7 @@
   },
   "hindi-dubbed": {
    "adds": 0.5,
-   "checks": 179.2,
+   "checks": 179.3,
    "lastDate": "2027-01-01"
   },
   "hindi-movie": {
@@ -7479,22 +7479,22 @@
    "lastDate": "2027-01-01"
   },
   "natok": {
-   "adds": 3.8,
+   "adds": 6.4,
    "checks": 79.5,
    "lastDate": "2027-01-01"
   },
   "open-license": {
-   "adds": 1.4,
-   "checks": 32.3,
+   "adds": 1.3,
+   "checks": 33.1,
    "lastDate": "2027-01-01"
   },
   "request": {
    "adds": 0.0,
-   "checks": 174.2,
+   "checks": 175.8,
    "lastDate": "2027-01-01"
   },
   "series": {
-   "adds": 0.8,
+   "adds": 0.7,
    "checks": 79.5,
    "lastDate": "2027-01-01"
   },
@@ -7505,7 +7505,7 @@
   },
   "urdu-dubbed": {
    "adds": 0.5,
-   "checks": 149.5,
+   "checks": 148.6,
    "lastDate": "2027-01-01"
   },
   "urdu-movie": {
@@ -7534,6 +7534,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "Traceback (most recent call last):\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 10608, in main\n    rc = _main()\n         ^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 9109, in _main\n    _write_feed(args.root, feed, style=\"pretty\")\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 3091, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2873, in _validate_feed_candidate\n    raise FeedGuardError(\nFeedGuardError: news-provider entry refused (FREE_AI_GUIDE rule 1): 'BanglaVision NEWS (Official)'"
  },
- "totalTitles": 6460,
+ "totalTitles": 6463,
  "windowDays": 7
 }
