@@ -575,7 +575,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .card-strip{position:absolute;left:0;right:0;bottom:0;padding:.95rem .55rem .3rem;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#f0ead6;font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 .continue-badge{bottom:1.65rem}
 /* v134 (user): Collections as a gilt-marquee tile grid — MovieLinkBD's grid
-   STRUCTURE (several columns of big tappable category tiles) in Cinema Jhuli's
+   STRUCTURE (several columns of big tappable category tiles) in Movieghar's
    OWN unique style: gilt-framed plaques with a marquee light bar, warm gold
    glow and serif names. NOT red buttons, NOT a Netflix row, NOT any OTT grid.
    3 columns on phone; the series collection is a full-width marquee tile. */
