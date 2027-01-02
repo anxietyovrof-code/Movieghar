@@ -1,18 +1,18 @@
 {
  "addedLast7Days": {
-  "movie": 191,
-  "natok": 161,
-  "series": 33
+  "movie": 202,
+  "natok": 164,
+  "series": 35
  },
- "addedLast7DaysTotal": 385,
+ "addedLast7DaysTotal": 401,
  "bugScan": {
-  "checkedAt": "2027-01-02T11:28:54.669020+00:00",
-  "entries": 6539,
+  "checkedAt": "2027-01-02T12:27:22.055345+00:00",
+  "entries": 6555,
   "counts": {
-   "missing poster": 4665,
+   "missing poster": 4675,
    "missing year": 12,
    "missing genre": 21,
-   "missing cast": 726,
+   "missing cast": 717,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
@@ -22,7 +22,7 @@
    "swVersion": "v528",
    "brandMovieghar": 37,
    "brandLegacy": 0,
-   "singleEpisodeSeries": 48,
+   "singleEpisodeSeries": 49,
    "singleEpisodeSample": [
     "Shodorghater Tiger (সদরঘাটের টাইগার)",
     "Shodorghater Tiger — Season 2 (সদরঘাটের টাইগার সিজন ২)",
@@ -37,10 +37,10 @@
    ],
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
-    "series": 617,
-    "episodes": 28845,
-    "singleEpisodeSeries": 39,
-    "gappedSeries": 71,
+    "series": 619,
+    "episodes": 28873,
+    "singleEpisodeSeries": 40,
+    "gappedSeries": 72,
     "reminderQueue": [
      {
       "name": "Bhaukaal Full",
@@ -120,6 +120,20 @@
       "missingCount": 0,
       "missingSample": [],
       "lastAdded": "2026-12-31",
+      "reasons": [
+       "single-episode",
+       "recently active (running?)",
+       "new series"
+      ]
+     },
+     {
+      "name": "Woh",
+      "providerName": "HUM TV (Official)",
+      "episodes": 1,
+      "maxEpisode": 1,
+      "missingCount": 0,
+      "missingSample": [],
+      "lastAdded": "2027-01-02",
       "reasons": [
        "single-episode",
        "recently active (running?)",
@@ -444,36 +458,19 @@
        "recently active (running?)",
        "new series"
       ]
-     },
-     {
-      "name": "Middle Class Family (মিডল ক্লাস ফ্যামিলি)",
-      "providerName": "Maasranga TV (Official)",
-      "episodes": 193,
-      "maxEpisode": 194,
-      "missingCount": 1,
-      "missingSample": [
-       9
-      ],
-      "lastAdded": "2026-12-31",
-      "reasons": [
-       "near-complete (finish first)",
-       "1 missing episode(s)",
-       "recently active (running?)",
-       "new series"
-      ]
      }
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 28845,
+   "totalEpisodes": 28873,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "metadataPct": {
-    "cast": 76.7,
+    "cast": 77.1,
     "genre": 99.3,
-    "rating": 28.6,
+    "rating": 28.5,
     "poster": 28.7,
-    "director": 35.4
+    "director": 35.5
    },
    "aiRulesMarker": "ALL_AI_SAME_RULES_V429",
    "aiBrainMarker": "SITE_STRONG_V431",
@@ -491,11 +488,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v528",
     "statusAgeHours": 0.0,
-    "statusTitles": 6539,
+    "statusTitles": 6555,
     "appVersion": "v528",
     "manifestVersion": "v528",
     "sitemapLastmod": "2027-01-02",
-    "backupAgeHours": 18.0,
+    "backupAgeHours": 0.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2027-01-02",
     "daysSinceNewest": 0,
@@ -510,8 +507,8 @@
    "genre-fill mode fills verified genres hourly",
    "cast-fill mode fills hero names hourly",
    "poster-upgrade mode repairs posters hourly",
-   "48 single-episode series need full episode completion from official YouTube",
-   "episode-watch reminder: 39 single-episode + 71 gapped series on the hourly watch queue (see counts.episodeWatch)"
+   "49 single-episode series need full episode completion from official YouTube",
+   "episode-watch reminder: 40 single-episode + 72 gapped series on the hourly watch queue (see counts.episodeWatch)"
   ],
   "note": "code/player never auto-edited; proposals need review",
   "loop": {
@@ -627,12 +624,12 @@
     "mistral": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 373
+     "latencyMs": 322
     },
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 105
+     "latencyMs": 89
     }
    }
   },
@@ -644,12 +641,12 @@
   ]
  },
  "byKind": {
-  "movie": 3114,
-  "natok": 2808,
-  "series": 617
+  "movie": 3125,
+  "natok": 2811,
+  "series": 619
  },
  "complaints": {
-  "checkedAt": "2027-01-02T11:28:45.257674+00:00",
+  "checkedAt": "2027-01-02T12:27:13.367462+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -7338,22 +7335,22 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 18.0,
-   "entries": 6486,
+   "ageHours": 0.0,
+   "entries": 6555,
    "present": true
   },
   "checkedDate": "2027-01-02",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 6539,
+  "feedEntries": 6555,
   "hosts": [
    {
-    "feedEntries": 6543,
+    "feedEntries": 6554,
     "feedHttp": 200,
     "http": 200,
     "url": "https://anxietyovrof-code.github.io/Movieghar/"
    },
    {
-    "feedEntries": 6543,
+    "feedEntries": 6554,
     "feedHttp": 200,
     "http": 200,
     "url": "https://movieghar-32l.pages.dev/"
@@ -7380,14 +7377,6 @@
   "verdict": "ok"
  },
  "importLog": [
-  {
-   "date": "2027-01-01",
-   "duplicateIds": 0,
-   "mode": "dup-check",
-   "proposals": 1,
-   "reviewQueue": 1,
-   "scanned": 6451
-  },
   {
    "date": "2027-01-01",
    "duplicateIds": 0,
@@ -7619,6 +7608,14 @@
    "proposals": 1,
    "reviewQueue": 1,
    "scanned": 6539
+  },
+  {
+   "date": "2027-01-02",
+   "duplicateIds": 0,
+   "mode": "dup-check",
+   "proposals": 1,
+   "reviewQueue": 1,
+   "scanned": 6555
   }
  ],
  "lastRestore": {
@@ -7640,9 +7637,9 @@
   }
  ],
  "mergeProposalsDate": "2027-01-02",
- "moviesTotal": 3114,
- "moviesWithCast": 2388,
- "moviesWithGenre": 3093,
+ "moviesTotal": 3125,
+ "moviesWithCast": 2408,
+ "moviesWithGenre": 3104,
  "newestTitles": [
   {
    "addedDate": "2027-01-02",
@@ -7671,6 +7668,11 @@
   },
   {
    "addedDate": "2027-01-02",
+   "kind": "series",
+   "name": "Woh"
+  },
+  {
+   "addedDate": "2027-01-02",
    "kind": "natok",
    "name": "Vanishing Man (ভ্যানিশিং ম্যান)"
   },
@@ -7682,12 +7684,32 @@
   {
    "addedDate": "2027-01-02",
    "kind": "movie",
+   "name": "Undga"
+  },
+  {
+   "addedDate": "2027-01-02",
+   "kind": "movie",
+   "name": "U Turn"
+  },
+  {
+   "addedDate": "2027-01-02",
+   "kind": "movie",
    "name": "Timi Sanga"
   },
   {
    "addedDate": "2027-01-02",
    "kind": "movie",
+   "name": "Thurthu Nirgamana"
+  },
+  {
+   "addedDate": "2027-01-02",
+   "kind": "movie",
    "name": "The Wolfman"
+  },
+  {
+   "addedDate": "2027-01-02",
+   "kind": "natok",
+   "name": "TAAN (টান)"
   },
   {
    "addedDate": "2027-01-02",
@@ -7718,43 +7740,18 @@
    "addedDate": "2027-01-02",
    "kind": "movie",
    "name": "Sanjeevani"
-  },
-  {
-   "addedDate": "2027-01-02",
-   "kind": "movie",
-   "name": "Rambo Straight Forward (Mr. and Mrs. Ramachari)"
-  },
-  {
-   "addedDate": "2027-01-02",
-   "kind": "movie",
-   "name": "Raju Awara"
-  },
-  {
-   "addedDate": "2027-01-02",
-   "kind": "natok",
-   "name": "Puraskar 50 Lakh (পুরস্কার ৫০ লক্ষ)"
-  },
-  {
-   "addedDate": "2027-01-02",
-   "kind": "movie",
-   "name": "Purano Bullet"
-  },
-  {
-   "addedDate": "2027-01-02",
-   "kind": "movie",
-   "name": "Oh My Friend"
   }
  ],
  "providerHealth": {
   "mistral": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 373
+   "latencyMs": 322
   },
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 105
+   "latencyMs": 89
   }
  },
  "reviewQueue": [
@@ -7782,13 +7779,13 @@
    "lastDate": "2027-01-02"
   },
   "bengali-dubbed": {
-   "adds": 2.5,
-   "checks": 173.7,
+   "adds": 2.2,
+   "checks": 174.3,
    "lastDate": "2027-01-02"
   },
   "cartoon-animation": {
    "adds": 0.5,
-   "checks": 112.4,
+   "checks": 113.2,
    "lastDate": "2027-01-02"
   },
   "documentary": {
@@ -7797,8 +7794,8 @@
    "lastDate": "2027-01-02"
   },
   "hindi-dubbed": {
-   "adds": 1.2,
-   "checks": 179.1,
+   "adds": 1.1,
+   "checks": 179.2,
    "lastDate": "2027-01-02"
   },
   "hindi-movie": {
@@ -7808,7 +7805,7 @@
   },
   "islamic-priority": {
    "adds": 0.5,
-   "checks": 154.4,
+   "checks": 154.0,
    "lastDate": "2027-01-02"
   },
   "kolkata-regional": {
@@ -7817,33 +7814,33 @@
    "lastDate": "2027-01-02"
   },
   "natok": {
-   "adds": 4.6,
+   "adds": 4.1,
    "checks": 79.5,
    "lastDate": "2027-01-02"
   },
   "open-license": {
-   "adds": 1.8,
-   "checks": 32.4,
+   "adds": 1.6,
+   "checks": 33.2,
    "lastDate": "2027-01-02"
   },
   "request": {
    "adds": 0.0,
-   "checks": 180.2,
+   "checks": 181.2,
    "lastDate": "2027-01-02"
   },
   "series": {
-   "adds": 0.5,
+   "adds": 1.4,
    "checks": 79.5,
    "lastDate": "2027-01-02"
   },
   "telefilm": {
-   "adds": 2.2,
+   "adds": 2.0,
    "checks": 39.6,
    "lastDate": "2027-01-02"
   },
   "urdu-dubbed": {
    "adds": 0.5,
-   "checks": 144.4,
+   "checks": 142.0,
    "lastDate": "2027-01-02"
   },
   "urdu-movie": {
@@ -7857,7 +7854,7 @@
    "lastDate": "2027-01-02"
   },
   "world-movie": {
-   "adds": 1.1,
+   "adds": 1.0,
    "checks": 79.5,
    "lastDate": "2027-01-02"
   }
@@ -7872,6 +7869,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "Traceback (most recent call last):\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 10608, in main\n    rc = _main()\n         ^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 9109, in _main\n    _write_feed(args.root, feed, style=\"pretty\")\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 3091, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2873, in _validate_feed_candidate\n    raise FeedGuardError(\nFeedGuardError: news-provider entry refused (FREE_AI_GUIDE rule 1): 'BanglaVision NEWS (Official)'"
  },
- "totalTitles": 6539,
+ "totalTitles": 6555,
  "windowDays": 7
 }
