@@ -1,18 +1,18 @@
 {
  "addedLast7Days": {
-  "movie": 182,
-  "natok": 156,
+  "movie": 183,
+  "natok": 158,
   "series": 32
  },
- "addedLast7DaysTotal": 370,
+ "addedLast7DaysTotal": 373,
  "bugScan": {
-  "checkedAt": "2027-01-02T04:28:08.341481+00:00",
-  "entries": 6524,
+  "checkedAt": "2027-01-02T05:27:44.637335+00:00",
+  "entries": 6527,
   "counts": {
-   "missing poster": 4672,
+   "missing poster": 4674,
    "missing year": 12,
    "missing genre": 20,
-   "missing cast": 718,
+   "missing cast": 719,
    "blank name": 0,
    "blank kind": 0,
    "bad addedDate": 0,
@@ -38,7 +38,7 @@
    "episodeWatch": {
     "rule": "আনলে সব এপিসোড আনতে হবে; রানিং ড্রামার নতুন পর্ব রিলিজের পরের ঘণ্টার রানেই যোগ হবে; অসম্পূর্ণ সিরিজ এই রিমাইন্ডারে থাকবে",
     "series": 616,
-    "episodes": 28826,
+    "episodes": 28827,
     "singleEpisodeSeries": 39,
     "gappedSeries": 71,
     "reminderQueue": [
@@ -465,7 +465,7 @@
     ]
    },
    "newsProviderEntries": 0,
-   "totalEpisodes": 28826,
+   "totalEpisodes": 28827,
    "posterIdMismatch": 0,
    "industrySynonym": 0,
    "metadataPct": {
@@ -491,11 +491,11 @@
     "swPrefix": "movieghar",
     "swVersion": "v527",
     "statusAgeHours": 0.0,
-    "statusTitles": 6524,
+    "statusTitles": 6527,
     "appVersion": "v527",
     "manifestVersion": "v527",
     "sitemapLastmod": "2027-01-02",
-    "backupAgeHours": 11.0,
+    "backupAgeHours": 12.0,
     "aiReportAgeHours": 0.0,
     "newestAddedDate": "2027-01-02",
     "daysSinceNewest": 0,
@@ -627,12 +627,12 @@
     "mistral": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 247
+     "latencyMs": 258
     },
     "openrouter": {
      "ok": 0,
      "fail": 1,
-     "latencyMs": 80
+     "latencyMs": 91
     }
    }
   },
@@ -644,12 +644,12 @@
   ]
  },
  "byKind": {
-  "movie": 3105,
-  "natok": 2803,
+  "movie": 3106,
+  "natok": 2805,
   "series": 616
  },
  "complaints": {
-  "checkedAt": "2027-01-02T04:28:00.156929+00:00",
+  "checkedAt": "2027-01-02T05:27:32.168582+00:00",
   "solved": [
    {
     "class": "movieRequest",
@@ -7211,13 +7211,13 @@
   "aiReportPresent": true,
   "aiReportValid": true,
   "backup": {
-   "ageHours": 11.0,
+   "ageHours": 12.0,
    "entries": 6486,
    "present": true
   },
   "checkedDate": "2027-01-02",
   "daysSinceNewestAddition": 0,
-  "feedEntries": 6524,
+  "feedEntries": 6527,
   "hosts": [
    {
     "feedEntries": 6524,
@@ -7253,14 +7253,6 @@
   "verdict": "ok"
  },
  "importLog": [
-  {
-   "date": "2027-01-01",
-   "duplicateIds": 0,
-   "mode": "dup-check",
-   "proposals": 1,
-   "reviewQueue": 1,
-   "scanned": 6446
-  },
   {
    "date": "2027-01-01",
    "duplicateIds": 0,
@@ -7492,6 +7484,14 @@
    "proposals": 1,
    "reviewQueue": 1,
    "scanned": 6524
+  },
+  {
+   "date": "2027-01-02",
+   "duplicateIds": 0,
+   "mode": "dup-check",
+   "proposals": 1,
+   "reviewQueue": 1,
+   "scanned": 6527
   }
  ],
  "lastRestore": {
@@ -7513,10 +7513,20 @@
   }
  ],
  "mergeProposalsDate": "2027-01-02",
- "moviesTotal": 3105,
+ "moviesTotal": 3106,
  "moviesWithCast": 2387,
- "moviesWithGenre": 3085,
+ "moviesWithGenre": 3086,
  "newestTitles": [
+  {
+   "addedDate": "2027-01-02",
+   "kind": "natok",
+   "name": "বেঈমান প্রিয়তমা"
+  },
+  {
+   "addedDate": "2027-01-02",
+   "kind": "natok",
+   "name": "বিয়ের প্যারা"
+  },
   {
    "addedDate": "2027-01-02",
    "kind": "movie",
@@ -7606,28 +7616,18 @@
    "addedDate": "2027-01-02",
    "kind": "movie",
    "name": "Love Reddy"
-  },
-  {
-   "addedDate": "2027-01-02",
-   "kind": "movie",
-   "name": "Kacche Dhaagey"
-  },
-  {
-   "addedDate": "2027-01-02",
-   "kind": "movie",
-   "name": "Johnny Gentleman"
   }
  ],
  "providerHealth": {
   "mistral": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 247
+   "latencyMs": 258
   },
   "openrouter": {
    "ok": 0,
    "fail": 1,
-   "latencyMs": 80
+   "latencyMs": 91
   }
  },
  "reviewQueue": [
@@ -7656,12 +7656,12 @@
   },
   "bengali-dubbed": {
    "adds": 0.5,
-   "checks": 171.4,
+   "checks": 171.3,
    "lastDate": "2027-01-02"
   },
   "cartoon-animation": {
    "adds": 0.5,
-   "checks": 113.2,
+   "checks": 112.9,
    "lastDate": "2027-01-02"
   },
   "documentary": {
@@ -7675,7 +7675,7 @@
    "lastDate": "2027-01-02"
   },
   "hindi-movie": {
-   "adds": 1.0,
+   "adds": 0.9,
    "checks": 39.6,
    "lastDate": "2027-01-02"
   },
@@ -7690,18 +7690,18 @@
    "lastDate": "2027-01-02"
   },
   "natok": {
-   "adds": 2.6,
+   "adds": 4.3,
    "checks": 79.5,
    "lastDate": "2027-01-02"
   },
   "open-license": {
    "adds": 0.5,
-   "checks": 33.9,
+   "checks": 34.5,
    "lastDate": "2027-01-02"
   },
   "request": {
    "adds": 0.0,
-   "checks": 182.6,
+   "checks": 181.3,
    "lastDate": "2027-01-02"
   },
   "series": {
@@ -7716,7 +7716,7 @@
   },
   "urdu-dubbed": {
    "adds": 0.5,
-   "checks": 146.9,
+   "checks": 144.2,
    "lastDate": "2027-01-02"
   },
   "urdu-movie": {
@@ -7745,6 +7745,6 @@
   "status": "PROPOSED — not applied; needs human/Muse review and testing before any code change",
   "tracebackTail": "Traceback (most recent call last):\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 10608, in main\n    rc = _main()\n         ^^^^^^^\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 9109, in _main\n    _write_feed(args.root, feed, style=\"pretty\")\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 3091, in _write_feed\n    _validate_feed_candidate(feed, baseline_info[\"feed\"])\n  File \"/home/runner/work/Movieghar/Movieghar/scripts/free_ai_hunt.py\", line 2873, in _validate_feed_candidate\n    raise FeedGuardError(\nFeedGuardError: news-provider entry refused (FREE_AI_GUIDE rule 1): 'BanglaVision NEWS (Official)'"
  },
- "totalTitles": 6524,
+ "totalTitles": 6527,
  "windowDays": 7
 }
